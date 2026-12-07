@@ -18364,7 +18364,7 @@
     "journal": "Journal of Labor Economics",
     "group": "jole",
     "title": "Measurement Error in Income and Schooling and the Bias of Linear Estimators",
-    "summary": "Links survey reports of income and schooling for Danish respondents to the same variables in the registers. Measurement errors in survey income and schooling are correlated and non-classical, so standard corrections fail, and the paper quantifies the resulting bias in linear estimators such as returns to schooling.",
+    "summary": "Links survey reports of income and schooling for Danish SHARE respondents to the same variables in the registers, allowing for errors in the registers themselves. Measurement error in income turns out to be classical, but error in schooling is non-classical and inflates instrumental-variable estimates of the returns to schooling by 38 percent.",
     "themes": [
       "methods",
       "education"
