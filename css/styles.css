@@ -691,4 +691,3 @@ html[lang^="zh"] .st-j { font-style: italic; }
 .idea-title { max-width: 80ch; display: flex; align-items: baseline; gap: 12px; font-size: 1.35rem; color: var(--navy); margin-bottom: 10px; }
 .idea-n { flex: 0 0 auto; display: inline-grid; place-items: center; width: 1.8em; height: 1.8em; border-radius: 50%; background: var(--navy); color: #fff; font-size: 0.8em; }
 .idea p { max-width: 80ch; margin-bottom: 10px; }
-ul.idea-qs { margin: 6px 0 14px 1.2em; display: grid; gap: 6px; max-width: 80ch; }

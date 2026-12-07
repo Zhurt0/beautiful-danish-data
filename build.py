@@ -762,21 +762,10 @@ def definitions_sections():
 
 IDEAS = [
     ("wp-vs-published", "What changes between the working paper and the published paper?",
-     ["Most papers collected here first appeared as working papers, at NBER, IZA, CEPR, SSRN or a Danish series such as CEBI, often years before the journal version. Comparing the first public version with the published article shows what refereeing and revision actually change.",],
-     ["How long does it take from the first public version to publication, and does that differ by journal or over time?",
-      "Do the main estimates move between versions, and by how much?",
-      "What is added along the way: robustness checks, appendix tables, new registers or variables, a longer sample period?",
-      "Do the title, the framing or the author team change?"],
-     "What it needs: the earliest working-paper version and the published article for each paper. The registers and variables each paper uses are already coded on this site."),
+     "Most papers here circulated as working papers for years before they appeared in a journal. What changes on the way, in the estimates, the robustness checks and the registers used, and how long does it take?"),
     ("replication", "What is in the replication packages, and how can register-based results be reproduced?",
-     ["Danish register data cannot be shared, so a replication package for these papers can hold only code, documentation and instructions for getting access through Statistics Denmark. How useful such packages are to someone who wants to check or build on a result is an open question.",],
-     ["How many papers deposit a package, and has that changed since journals began to require one?",
-      "What do the packages contain: the full code, log files, public input data, a list of the registers and variables used, the Statistics Denmark project number?",
-      "Could a researcher with approved access reproduce the results from the package alone? How clear are the instructions, and how long would getting access take?",
-      "Do the code and log files match the numbers printed in the published paper? A recent large-scale check of top-journal packages with a language-model workflow is <a href=\"https://www.nber.org/papers/w35782\" target=\"_blank\" rel=\"noopener\">Schwartz, Andrews and Shapiro (NBER Working Paper 35782)</a>."],
-     "What it needs: the replication package of each paper, where one exists, from openICPSR, Harvard Dataverse, Zenodo or the journal's site."),
+     "Danish register data cannot be shared, so a replication package can hold only code and instructions for access through Statistics Denmark. What do these packages actually contain, and could someone with approved access reproduce the published results from them?"),
 ]
-
 
 def build_ideas():
     out = head(
@@ -792,15 +781,12 @@ def build_ideas():
         </div>
     </section>
 """
-    for n, (key, title, paras, qs, needs) in enumerate(IDEAS, 1):
+    for n, (key, title, text) in enumerate(IDEAS, 1):
         out += f"""    <section class="section idea" id="{key}">
         <div class="container">
             <h3 class="idea-title"><span class="idea-n">{n}</span>{e(title)}</h3>
 """
-        for para in paras:
-            out += f"            <p>{e(para)}</p>\n"
-        out += '            <ul class="idea-qs">\n' + "".join(f"                <li>{q if '<a ' in q else e(q)}</li>\n" for q in qs) + "            </ul>\n"
-        out += f'            <p class="note">{e(needs)}</p>\n        </div>\n    </section>\n'
+        out += f"            <p>{e(text)}</p>\n        </div>\n    </section>\n"
     out += FOOTER
     return out
 

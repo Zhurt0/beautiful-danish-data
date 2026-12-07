@@ -1742,20 +1742,9 @@
   "Open research questions that the papers collected in Beautiful Danish Data make it possible to study: how working papers change before publication, and what replication packages for register-based research contain.": "借助 Beautiful Danish Data 收录的论文可以研究的开放问题：工作论文在发表前发生了哪些变化，以及基于登记数据的研究，其复现包里包含什么。",
   "Questions that the papers collected on this site make it possible to study. They are open: if you would like to work on one, or have a related idea, please get in touch or open an issue on GitHub.": "借助本站收录的论文可以研究的问题。这些问题都是开放的：如果你想做其中一个，或有相关想法，欢迎联系我，或在 GitHub 上提交 issue。",
   "What changes between the working paper and the published paper?": "工作论文和正式发表版本之间有什么不同？",
-  "Most papers collected here first appeared as working papers, at NBER, IZA, CEPR, SSRN or a Danish series such as CEBI, often years before the journal version. Comparing the first public version with the published article shows what refereeing and revision actually change.": "这里收录的大多数论文最早以工作论文形式出现在 NBER、IZA、CEPR、SSRN 或 CEBI 等丹麦系列中，往往比期刊版本早好几年。把第一个公开版本和正式发表的文章对比，可以看出审稿和修改到底改变了什么。",
-  "How long does it take from the first public version to publication, and does that differ by journal or over time?": "从第一个公开版本到正式发表需要多久？不同期刊、不同年代之间有没有差别？",
-  "Do the main estimates move between versions, and by how much?": "主要估计值在不同版本之间有没有变化，变化多大？",
-  "What is added along the way: robustness checks, appendix tables, new registers or variables, a longer sample period?": "修改过程中增加了什么：稳健性检验、附录表格、新的登记库或变量、更长的样本期？",
-  "Do the title, the framing or the author team change?": "标题、论述框架或作者团队有没有变化？",
-  "What it needs: the earliest working-paper version and the published article for each paper. The registers and variables each paper uses are already coded on this site.": "所需材料：每篇论文最早的工作论文版本和正式发表的文章。每篇论文使用的登记库和变量，本站已经整理好。",
   "What is in the replication packages, and how can register-based results be reproduced?": "复现包里有什么？基于登记数据的结果怎样才能复现？",
-  "Danish register data cannot be shared, so a replication package for these papers can hold only code, documentation and instructions for getting access through Statistics Denmark. How useful such packages are to someone who wants to check or build on a result is an open question.": "丹麦登记数据不能公开分享，所以这些论文的复现包只能包含代码、说明文档，以及如何通过丹麦统计局获取数据的指引。这样的复现包对想要核查或延伸研究结果的人有多大用处，仍是一个开放问题。",
-  "How many papers deposit a package, and has that changed since journals began to require one?": "有多少论文提交了复现包？期刊开始强制要求之后，情况有没有变化？",
-  "What do the packages contain: the full code, log files, public input data, a list of the registers and variables used, the Statistics Denmark project number?": "复现包里有什么：完整代码、日志文件、公开的输入数据、所用登记库和变量的清单、丹麦统计局的项目编号？",
-  "Could a researcher with approved access reproduce the results from the package alone? How clear are the instructions, and how long would getting access take?": "一个获得数据访问许可的研究者，仅凭复现包能否复现结果？说明是否清楚？获取数据访问权限需要多长时间？",
-  "What it needs: the replication package of each paper, where one exists, from openICPSR, Harvard Dataverse, Zenodo or the journal&#x27;s site.": "所需材料：每篇论文的复现包（如有），来自 openICPSR、Harvard Dataverse、Zenodo 或期刊网站。",
-  "What it needs: the replication package of each paper, where one exists, from openICPSR, Harvard Dataverse, Zenodo or the journal&#x{0};s site.": "所需材料：每篇论文的复现包（如有），来自 openICPSR、Harvard Dataverse、Zenodo 或期刊网站。",
-  "Do the code and log files match the numbers printed in the published paper? A recent large-scale check of top-journal packages with a language-model workflow is <a href=\"https://www.nber.org/papers/w35782\" target=\"_blank\" rel=\"noopener\">Schwartz, Andrews and Shapiro (NBER Working Paper 35782)</a>.": "代码和日志文件与正式发表论文中的数字是否一致？最近有一项研究用大语言模型工作流对顶级期刊的复现包做了大规模检查：<a href=\"https://www.nber.org/papers/w35782\" target=\"_blank\" rel=\"noopener\">Schwartz、Andrews 和 Shapiro（NBER 工作论文 35782）</a>。"
+  "Most papers here circulated as working papers for years before they appeared in a journal. What changes on the way, in the estimates, the robustness checks and the registers used, and how long does it take?": "这里的大多数论文在登上期刊之前，已经以工作论文的形式流传了好几年。这一路上，估计值、稳健性检验和所用的登记数据发生了哪些变化？又花了多长时间？",
+  "Danish register data cannot be shared, so a replication package can hold only code and instructions for access through Statistics Denmark. What do these packages actually contain, and could someone with approved access reproduce the published results from them?": "丹麦登记数据不能公开分享，所以复现包只能包含代码，以及如何通过丹麦统计局获取数据的说明。这些复现包里实际有什么？获得数据访问许可的人能否凭它们复现已发表的结果？"
  },
  "js": {
   "Age": "年龄",
