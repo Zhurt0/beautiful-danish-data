@@ -58,6 +58,21 @@ THEMES = [
     ("innovation", "Innovation", "Product innovation and growth at the firm level."),
 ]
 THEME_NAME = {k: n for k, n, _ in THEMES}
+# The life-course page walks through these stages in order of age. Each stage gathers the papers of one or more themes.
+STAGES = [
+    ("born", "Born", 0, "Age 0", ["children"], "Birth, parents and the first years: what children inherit and how early conditions last."),
+    ("school", "At school", 10, "Ages 6 to 25", ["education"], "School starting age, tracking, student aid and what schooling pays."),
+    ("youth", "Coming of age", 18, "Ages 15 to 25", ["crime"], "Neighbourhoods, peers and the first contact with the police."),
+    ("work", "Working", 24, "Ages 18 to 65", ["labor"], "Jobs, wages, job loss and who works with whom."),
+    ("arrive", "Arriving and settling", 27, "Any age", ["migration"], "Refugees, immigrants and the places they are sent to or choose."),
+    ("family", "Partner and children", 31, "Ages 25 to 45", ["family", "gender"], "Couples, parenthood, child penalties and how families insure each other."),
+    ("money", "Home and money", 35, "Ages 30 to 60", ["housing", "household-finance"], "Buying a home, saving, borrowing and spending."),
+    ("firm", "Inside the firm", 40, "Ages 25 to 65", ["firms", "trade", "innovation"], "The firms people work in: owners, managers, trade and new products."),
+    ("state", "Taxes and the state", 45, "Working life", ["taxation", "politics", "macro"], "Taxes, audits, benefits and the wider economy."),
+    ("health", "Health", 60, "Any age, mostly after 50", ["health"], "Illness, hospital stays, prescriptions and what they do to work and family."),
+    ("legacy", "Looking back", 80, "A whole life", ["inequality", "methods"], "Who ends up with what, what is passed on, and how a life is measured in registers."),
+]
+STAGE_OF = {t: k for k, _, _, _, ts, _ in STAGES for t in ts}
 PAPER_BY_ID = {p["id"]: p for p in PAPERS}
 LEVEL_LABEL = {"individual": "Individual", "firm": "Firm", "both": "Individual + firm"}
 
@@ -97,8 +112,8 @@ def head(title, description, canonical):
 """
 
 
-NAV_MAIN = [("index.html", "Summary"), ("papers.html", "Papers"), ("themes.html", "Themes"), ("samples.html", "Data & samples"), ("codebook.html", "Codebook")]
-NAV_MORE = [("variables.html", "Variable map"), ("lifecycle.html", "Life course"), ("survey.html", "Survey"), ("network.html", "Author network"), ("schools.html", "Copenhagen vs Aarhus"), ("publication.html", "Publication analysis"), ("assistants.html", "Research assistants"), ("acknowledgments.html", "Funding and thanks"), ("productivity.html", "Papers per researcher")]
+NAV_MAIN = [("index.html", "Summary"), ("papers.html", "Papers"), ("lifecycle.html", "Life course"), ("samples.html", "Data & samples"), ("variables.html", "Variables")]
+NAV_MORE = [("survey.html", "Survey"), ("network.html", "Author network"), ("schools.html", "Places and fields"), ("publication.html", "Publication analysis")]
 
 
 NAV_SCRIPT = """    <script>document.addEventListener('click', function (ev) { document.querySelectorAll('nav details[open]').forEach(function (d) { if (!d.contains(ev.target)) d.removeAttribute('open'); }); });</script>
@@ -121,7 +136,7 @@ def nav(active):
             <div class="head-right">
                 <p class="lang-switch"><span class="cur">EN</span><a href="zh/{active}" lang="zh-Hans" hreflang="zh-Hans">中文</a></p>
                 <nav aria-label="Pages">
-                    <ul>{lis}<li><a href="https://github.com/Zhurt0/beautiful-danish-data" target="_blank" rel="noopener">GitHub</a></li></ul>
+                    <ul>{lis}</ul>
                 </nav>
             </div>
         </div>
@@ -213,7 +228,7 @@ def paper_card(p, show_themes=True):
     themes = ""
     if show_themes:
         themes = '<p class="tags">' + " ".join(
-            f'<a class="tag" href="themes.html#{t}">{e(THEME_NAME[t])}</a>' for t in p["themes"]
+            f'<a class="tag" href="lifecycle.html#{STAGE_OF[t]}">{e(THEME_NAME[t])}</a>' for t in p["themes"]
         ) + "</p>"
     return f"""                <article class="paper" id="{p['id']}">
                     <h4><a href="{scholar(p['title'])}" target="_blank" rel="noopener">{e(p['title'])}</a></h4>
@@ -293,7 +308,7 @@ def build_index():
     out += f"""    <section class="section intro">
         <div class="container">
             <h2 class="section-title">Papers by journal</h2>
-            <p>{len(PAPERS)} papers from {len({p["journal"].replace(" (forthcoming)", "") for p in PAPERS})} journals, published {min(p["year"] for p in PAPERS)}&ndash;{max(p["year"] for p in PAPERS)}. Read them <a href="papers.html">by journal</a> or <a href="themes.html">by theme</a>, or see <a href="papers.html#selection">how the papers were selected</a>.</p>
+            <p>{len(PAPERS)} papers from {len({p["journal"].replace(" (forthcoming)", "") for p in PAPERS})} journals, published {min(p["year"] for p in PAPERS)}&ndash;{max(p["year"] for p in PAPERS)}. Read them <a href="papers.html">by journal</a> or <a href="lifecycle.html">by theme</a>, or see <a href="papers.html#selection">how the papers were selected</a>.</p>
             <ul class="counts">
 {"".join(f'                <li><a href="papers.html#{g}">{e(n)}</a><span>{counts[g]}</span></li>' + chr(10) for g, n, _ in GROUPS)}            </ul>
         </div>
@@ -357,7 +372,7 @@ def build_papers():
                     <div><dt>Excluded</dt><dd><em>AEA Papers and Proceedings</em>, finance journals, and papers whose only Danish input is aggregate statistics, a survey that is not linked to the registers, or a commercial database.</dd></div>
                 </dl>
             </div>
-            <p>The list covers {len(PAPERS)} papers. It will still miss papers whose title and abstract do not name the country, especially older ones whose abstracts are not in Crossref, so additions are welcome. Each paper lists its datasets, key variables, data period and sample size, and the <a href="samples.html">Data &amp; samples</a> page puts these in one sortable table. The <a href="themes.html">Themes</a> page regroups the same papers by topic, and the <a href="variables.html">Variable map</a> lists the registers and variables they rely on, at the individual and the firm level. If a paper is missing or a summary is wrong, open an issue or a pull request on GitHub.</p>
+            <p>The list covers {len(PAPERS)} papers. It will still miss papers whose title and abstract do not name the country, especially older ones whose abstracts are not in Crossref, so additions are welcome. Each paper lists its datasets, key variables, data period and sample size, and the <a href="samples.html">Data &amp; samples</a> page puts these in one sortable table. The <a href="lifecycle.html">Themes</a> page regroups the same papers by topic, and the <a href="variables.html">Variable map</a> lists the registers and variables they rely on, at the individual and the firm level. If a paper is missing or a summary is wrong, open an issue or a pull request on GitHub.</p>
             <ul class="counts">
 {"".join(f'                <li><a href="#{g}">{e(n)}</a><span>{counts[g]}</span></li>' + chr(10) for g, n, _ in GROUPS)}            </ul>
         </div>
@@ -377,44 +392,6 @@ def build_papers():
     </section>
 """
     out += PAPER_SEARCH
-    out += FOOTER
-    return out
-
-
-def build_themes():
-    out = head(
-        "Themes | Beautiful Danish Data",
-        "The same Danish-register papers grouped by theme: taxation, household finance, labour markets, trade, family, health, migration, crime, children and inequality.",
-        "themes.html",
-    )
-    out += nav("themes.html")
-    used = [(k, n, b) for k, n, b in THEMES if any(k in p["themes"] for p in PAPERS)]
-    out += """    <section class="section intro">
-        <div class="container">
-            <h2 class="section-title">By theme</h2>
-            <p>A paper can appear under more than one theme. Within each theme, papers are listed from newest to oldest.</p>
-            <ul class="toc">
-"""
-    for k, n, _ in used:
-        c = sum(1 for p in PAPERS if k in p["themes"])
-        out += f'                <li><a href="#{k}">{e(n)}</a><span>{c}</span></li>\n'
-    out += """            </ul>
-        </div>
-    </section>
-"""
-    for k, n, b in used:
-        papers = sorted((p for p in PAPERS if k in p["themes"]), key=lambda p: (-p["year"], p["authors"]))
-        out += f"""    <section class="section" id="{k}">
-        <div class="container">
-            <h2 class="section-title">{e(n)}</h2>
-            <p class="blurb">{e(b)}</p>
-            <div class="papers">
-"""
-        out += "".join(paper_card(p, show_themes=False) for p in papers)
-        out += """            </div>
-        </div>
-    </section>
-"""
     out += FOOTER
     return out
 
@@ -443,26 +420,8 @@ def register_block(r):
 """
 
 
-def build_variables():
-    out = head(
-        "Variable map | Beautiful Danish Data",
-        "A map of Statistics Denmark registers and variables used in the papers, at the individual level (BEF, IND, FORM, IDA, BFL, DREAM, UDDA, LPR, LMDB, MFR, DOD, crime) and the firm level (FIRM, FIRE, FIDA, UHDI, VAT, CVR, patents).",
-        "variables.html",
-    )
-    out += nav("variables.html")
-    out += """    <section class="section intro">
-        <div class="container">
-            <h2 class="section-title">Variable map</h2>
-            <p>Statistics Denmark delivers data as registers, one per topic, that all share the personal identifier (<code>PNR</code>) on the individual side and the firm identifier (<code>CVRNR</code>) on the firm side. The two sides are joined through the employer link in IDA, FIDA or the monthly payroll data. The map below lists the registers behind the papers on this site, the variables that matter most, and which papers use each register.</p>
-            <p class="note">Variable names follow Statistics Denmark's documentation of high-quality variables, but names and version suffixes (such as <code>_13</code>) change between years and projects. Treat the codes as pointers and check the current documentation at <a href="https://www.dst.dk/da/TilSalg/Forskningsservice/Dokumentation/hoejkvalitetsvariable" target="_blank" rel="noopener">dst.dk</a> before writing code.</p>
-            <ul class="toc">
-                <li><a href="#individual">Individual level</a><span>""" + str(len(VARS["individual"])) + """ registers</span></li>
-                <li><a href="#firm">Firm level</a><span>""" + str(len(VARS["firm"])) + """ registers</span></li>
-                <li><a href="#bridge">Linking the two</a></li>
-            </ul>
-        </div>
-    </section>
-    <section class="section" id="individual">
+def registers_sections():
+    out = """    <section class="section" id="individual">
         <div class="container">
             <h2 class="section-title">Individual level</h2>
             <p class="blurb">Keyed on <code>PNR</code>. One row per person per year unless noted.</p>
@@ -496,6 +455,126 @@ def build_variables():
         </div>
     </section>
 """
+    return out
+
+
+
+
+XLSX_NAME = "beautiful-danish-data-variables.xlsx"
+
+
+def write_xlsx(path, sheets):
+    """Write a plain .xlsx workbook with the standard library only. sheets = [(name, header, rows)]."""
+    import zipfile
+    from xml.sax.saxutils import escape
+
+    def col(n):
+        s = ""
+        while n >= 0:
+            s = chr(65 + n % 26) + s; n = n // 26 - 1
+        return s
+
+    def cell(r, c, v, style=0):
+        ref = f"{col(c)}{r}"
+        if isinstance(v, (int, float)):
+            return f'<c r="{ref}" s="{style}"><v>{v}</v></c>'
+        v = "" if v is None else str(v)
+        clean = "".join(ch for ch in v if ch in "\t\n" or ord(ch) >= 32)
+        return f'<c r="{ref}" s="{style}" t="inlineStr"><is><t xml:space="preserve">{escape(clean)}</t></is></c>'
+
+    def sheet(header, rows, widths):
+        cols = "".join(f'<col min="{i + 1}" max="{i + 1}" width="{w}" customWidth="1"/>' for i, w in enumerate(widths))
+        body = '<row r="1">' + "".join(cell(1, c, h, 1) for c, h in enumerate(header)) + "</row>"
+        for r, row in enumerate(rows, 2):
+            body += f'<row r="{r}">' + "".join(cell(r, c, v, 2) for c, v in enumerate(row)) + "</row>"
+        last = f"{col(len(header) - 1)}{len(rows) + 1}"
+        return ('<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">'
+                '<sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews>'
+                f'<cols>{cols}</cols><sheetData>{body}</sheetData><autoFilter ref="A1:{last}"/></worksheet>')
+
+    with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as z:
+        def put(name, data):   # fixed timestamp, so the file only changes when its content does
+            z.writestr(zipfile.ZipInfo(name, (2026, 1, 1, 0, 0, 0)), data, zipfile.ZIP_DEFLATED)
+        put("[Content_Types].xml", '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">'
+            '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/>'
+            '<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>'
+            '<Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>'
+            + "".join(f'<Override PartName="/xl/worksheets/sheet{i}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>' for i in range(1, len(sheets) + 1))
+            + "</Types>")
+        put("_rels/.rels", '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
+            '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>')
+        put("xl/workbook.xml", '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" '
+            'xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>'
+            + "".join(f'<sheet name="{escape(n)}" sheetId="{i}" r:id="rId{i}"/>' for i, (n, _, _, _) in enumerate(sheets, 1)) + "</sheets></workbook>")
+        put("xl/_rels/workbook.xml.rels", '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
+            + "".join(f'<Relationship Id="rId{i}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet{i}.xml"/>' for i in range(1, len(sheets) + 1))
+            + f'<Relationship Id="rId{len(sheets) + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>')
+        put("xl/styles.xml", '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">'
+            '<fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font></fonts>'
+            '<fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF03045E"/></patternFill></fill></fills>'
+            '<borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>'
+            '<cellXfs count="3"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>'
+            '<xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1"><alignment vertical="top" wrapText="1"/></xf>'
+            '<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf></cellXfs></styleSheet>')
+        for i, (_, header, rows, widths) in enumerate(sheets, 1):
+            put(f"xl/worksheets/sheet{i}.xml", sheet(header, rows, widths))
+
+
+def variables_workbook():
+    """The spreadsheet behind the Variables page: every definition, every register variable, and the papers."""
+    defs = []
+    for p in PAPERS:
+        for d in p.get("definitions") or []:
+            defs.append((d["concept"], d["variable"], d["definition"], ", ".join(d.get("registers") or []), d.get("codes") or "", short_cite(p), p["journal"], p["year"],
+                         d.get("source_type") or "", d.get("source_location") or "", d.get("source_url") or "", SITE + "papers.html#" + p["id"]))
+    defs.sort(key=lambda r: (r[0], r[1].lower(), -r[7]))
+    regs = []
+    strip = lambda s: re.sub(r"<[^>]+>", "", html.unescape(s or ""))
+    for level in ("individual", "firm"):
+        for r in VARS[level]:
+            for v in r.get("variables", []):
+                regs.append((level, r["register"], strip(r.get("what")), strip(v.get("name") if isinstance(v, dict) else v[0]), strip(v.get("description") if isinstance(v, dict) else v[1]), len(r.get("used_by", []))))
+    papers = [(short_cite(p), p["authors"], p["year"], p["journal"], p["title"], "; ".join(THEME_NAME[t] for t in p["themes"]), p.get("period") or "", p.get("sample_size") or "",
+               "; ".join(p.get("data") or []), SITE + "papers.html#" + p["id"]) for p in sorted(PAPERS, key=lambda p: (-p["year"], p["authors"]))]
+    about = [("Source", SITE), ("Content", "Variable definitions, register variables and papers from Beautiful Danish Data."),
+             ("Definitions", f"{len(defs)} definitions, one row each: how a paper builds a variable, with registers and codes where the authors state them."),
+             ("Registers", f"{len(regs)} register variables from Statistics Denmark documentation."), ("Papers", f"{len(papers)} papers."),
+             ("Caution", "Register variable names and codes change between years and projects. Check current Statistics Denmark documentation before reusing a code list."),
+             ("Missing values", "Blank cells mean the paper or its documentation does not state the item. Nothing is estimated.")]
+    write_xlsx(ROOT / "files" / XLSX_NAME, [
+        ("Definitions", ["Concept", "Variable", "Definition", "Registers", "Codes", "Paper", "Journal", "Year", "Source type", "Where in the source", "Source link", "Paper on the site"], defs, [26, 30, 70, 26, 30, 24, 26, 7, 16, 26, 40, 40]),
+        ("Registers", ["Level", "Register", "What it holds", "Variable", "Description", "Papers on the site using the register"], regs, [12, 34, 50, 22, 60, 14]),
+        ("Papers", ["Paper", "Authors", "Year", "Journal", "Title", "Themes", "Data period", "Sample size", "Data", "Paper on the site"], papers, [24, 40, 7, 26, 50, 30, 22, 30, 60, 40]),
+        ("About", ["Item", "Note"], about, [18, 110]),
+    ])
+    return len(defs), len(regs)
+
+
+def build_variables():
+    out = head(
+        "Variables | Beautiful Danish Data",
+        "Variables used in papers built on Danish register data and how each paper defines them, with register names and codes, plus the Statistics Denmark registers behind them. Downloadable as a spreadsheet.",
+        "variables.html",
+    )
+    out += nav("variables.html")
+    defs_html, n_defs, n_papers = definitions_sections()
+    n_regs = len(VARS["individual"]) + len(VARS["firm"])
+    out += f"""    <section class="section intro">
+        <div class="container">
+            <h2 class="section-title">Variables</h2>
+            <p>Every variable on this page comes with the way a paper defines it: the rule, the threshold, the register and, where the authors state them, the exact variable names and code values. There are {n_defs} definitions from {n_papers} papers, grouped by what they measure. The {n_regs} Statistics Denmark registers behind them are listed further down.</p>
+            <p class="dl"><a class="dl-btn" href="files/{XLSX_NAME}" download>Download as Excel</a> <span class="muted">Four sheets: definitions, register variables, papers, and notes.</span></p>
+            <p class="note">Definitions come from replication code, online appendices and data sections. Register variable names and codes change between years and projects, so check current Statistics Denmark documentation before reusing a code list.</p>
+            <ul class="toc">
+                <li><a href="#definitions">Variables and definitions</a><span>{n_defs}</span></li>
+                <li><a href="#individual">Registers, individual level</a><span>{len(VARS["individual"])}</span></li>
+                <li><a href="#firm">Registers, firm level</a><span>{len(VARS["firm"])}</span></li>
+                <li><a href="#bridge">Linking the two</a></li>
+            </ul>
+        </div>
+    </section>
+"""
+    out += defs_html + registers_sections()
     out += FOOTER
     return out
 
@@ -598,13 +677,8 @@ REG_SHORT = {
     "Company registers (CVR, ownership, management)": "Company registers (CVR)",
     "Patents and R&D (external, linked by firm)": "Patents and R&D",
 }
-def build_codebook():
-    out = head(
-        "Codebook | Beautiful Danish Data",
-        "How papers using Danish register data define their variables: GP visits, public-sector employment, earnings, hours, mass layoffs and more, with register variable names, codes and sources.",
-        "codebook.html",
-    )
-    out += nav("codebook.html")
+def definitions_sections():
+    out = ""
     entries = []
     for p in PAPERS:
         for d in p.get("definitions") or []:
@@ -615,15 +689,9 @@ def build_codebook():
         by_src[d.get("source_type")] = by_src.get(d.get("source_type"), 0) + 1
     present = [c for c in CONCEPTS if any(d["concept"] == c for d, _ in entries)]
     chips = "".join(f'<button type="button" class="chip" data-c="{slug(c)}">{e(c)}</button>' for c in present)
-    out += f"""    <section class="section intro">
+    out += f"""    <section class="section" id="definitions">
         <div class="container">
-            <h2 class="section-title">Codebook</h2>
-            <p>How each paper builds the variables it uses: the rule, the threshold, the register and, where the authors state them, the exact register variable names and code values. Definitions come from replication code where it is public, otherwise from online appendices, working-paper appendices or the paper itself, and each one links to its source.</p>
-            <p class="note">{len(entries)} definitions from {n_papers} papers. By source: {", ".join(f"{v} from {k}" for k, v in sorted(by_src.items(), key=lambda kv: -kv[1]))}. Register variable names and codes change between years and projects, so check the current Statistics Denmark documentation before reusing a code list. AEA replication packages sit on openICPSR, which could not be read for this page, so AEA papers rely on their appendices.</p>
-        </div>
-    </section>
-    <section class="section">
-        <div class="container">
+            <h2 class="section-title">Variables and how papers define them</h2>
             <input id="cfilter" class="filter" type="search" placeholder="Search variables, codes or registers, e.g. GP, SOCIO13, public sector" aria-label="Search the codebook">
             <div class="ctl-row cb-chips"><span class="ctl-label">Concept</span>{chips}<button type="button" class="chip ghost" id="call">All</button></div>
 """
@@ -681,8 +749,9 @@ def build_codebook():
     })();
     </script>
 """
-    out += FOOTER
-    return out
+    return out, len(entries), n_papers
+
+
 
 
 def build_survey():
@@ -865,228 +934,122 @@ LC_EVENTS = [
 ]
 
 
-def build_lifecycle():
-    regs = {r["register"]: r for r in VARS["individual"] + VARS["firm"]}
-    firm_used = sorted({pid for r in VARS["firm"] for pid in r["used_by"]})
-    lanes, info = [], {}
-    for k, full in LC_REG.items():
-        info[k] = dict(name=REG_SHORT[full], full=full, n=len(regs[full]["used_by"]), href="variables.html#reg-" + slug(full))
-    info["FIRMS"] = dict(name="Employer's firm registers", full="FIDA, FIRM/FIRE, foreign trade, VAT and company registers",
-                         n=len(firm_used), href="variables.html#firm")
-    for g, ls in LC_LANES:
-        lanes.append(dict(group=g, regs=[dict(k=k, spans=sp) for k, sp in ls]))
-    events = sorted(LC_EVENTS, key=lambda x: (x[1], x[2]))
-    ev = [dict(name=n, age=a, lo=lo, hi=hi, desc=d, regs=[dict(k=k, what=w) for k, w in rs]) for n, a, lo, hi, d, rs in events]
-    n_reg = len(info)
+def person_svg():
+    """A walking figure. CSS changes its size, posture and hair with the age set on the scene."""
+    return ('<svg class="walker" viewBox="0 0 80 150" aria-hidden="true">'
+            '<g class="w-body"><circle class="w-head" cx="40" cy="22" r="13"/><path class="w-hair" d="M27 20a13 13 0 0 1 26 0c-4-5-9-7-13-7s-9 2-13 7z"/>'
+            '<line class="w-torso" x1="40" y1="35" x2="40" y2="88"/>'
+            '<line class="w-arm a1" x1="40" y1="48" x2="24" y2="76"/><line class="w-arm a2" x1="40" y1="48" x2="56" y2="76"/>'
+            '<line class="w-leg l1" x1="40" y1="88" x2="27" y2="138"/><line class="w-leg l2" x1="40" y1="88" x2="53" y2="138"/>'
+            '<line class="w-cane" x1="58" y1="76" x2="64" y2="138"/></g></svg>')
 
+
+def build_lifecycle():
+    """Themes and life course in one page: a person walks from birth to old age, and each stage lists its papers."""
+    ev_by_stage = {k: [] for k, *_ in STAGES}
+    bounds = [s[2] for s in STAGES]
+    for ev in LC_EVENTS:
+        # an event belongs to the last stage that starts at or before its typical age
+        k = max((i for i, a in enumerate(bounds) if a <= ev[1]), default=0)
+        ev_by_stage[STAGES[k][0]].append(ev)
     out = head(
         "Life course | Beautiful Danish Data",
-        "The main events in a person's life, from birth to death, and the Danish registers that record each one.",
+        "Walk through a life in the Danish registers, from birth to old age: at each stage, the events the registers record and the economics papers written about it.",
         "lifecycle.html",
     )
     out += nav("lifecycle.html")
-    out += f"""    <section class="section intro">
+    STEP = 620
+    signs = ""; sections = ""
+    for i, (k, title, age, ages, themes, blurb) in enumerate(STAGES):
+        papers = sorted((p for p in PAPERS if set(p["themes"]) & set(themes)), key=lambda p: (-p["year"], p["authors"]))
+        side = -1 if i % 2 == 0 else 1
+        signs += (f'<a class="sign" href="#{k}" data-z="{(i + 1) * STEP}" style="transform: translate3d({side * 210}px, 0, {-(i + 1) * STEP}px)">'
+                  f'<span class="sign-age">{age}</span><span class="sign-title">{e(title)}</span><span class="sign-n">{len(papers)} papers</span></a>')
+        regs = []
+        for ev in ev_by_stage[k]:
+            for r, _ in ev[5]:
+                if r not in regs:
+                    regs.append(r)
+        events = "".join(f'<li><strong>{e(ev[0])}</strong> <span class="muted">(about age {ev[1]})</span> <span class="ev-d">{e(ev[4])}</span></li>' for ev in ev_by_stage[k])
+        ev_html = (f'                <details class="st-events"><summary>What the registers record here</summary><ul>{events}</ul>'
+                   f'<p class="st-regs"><span>Registers:</span> {", ".join(f"<code>{e(r)}</code>" for r in regs)}</p></details>\n') if events else ""
+        li = lambda p: (f'<li><a href="papers.html#{p["id"]}">{e(short_cite(p))}</a> <span class="st-t">{e(p["title"])}</span> '
+                        f'<span class="st-j">{e(p["journal"].replace(" (forthcoming)", ""))}</span></li>')
+        first, rest = papers[:6], papers[6:]
+        more = (f'<details class="st-more"><summary>Show all {len(papers)} papers</summary><ul class="st-papers">{"".join(li(p) for p in rest)}</ul></details>' if rest else "")
+        tags = " ".join(f'<span class="tag" id="{t}">{e(THEME_NAME[t])}</span>' for t in themes)
+        sections += f"""            <section class="stage" id="{k}" data-age="{age}" data-i="{i}">
+                <p class="st-age">{e(ages)}</p>
+                <h3 class="st-title">{e(title)}</h3>
+                <p class="st-blurb">{e(blurb)}</p>
+                <p class="tags">{tags}</p>
+{ev_html}                <ul class="st-papers">{"".join(li(p) for p in first)}</ul>
+                {more}
+            </section>
+"""
+    L = (len(STAGES) + 1) * STEP
+    out += f"""    <section class="section intro life-intro">
         <div class="container">
-            <h2 class="section-title">Life course in the registers</h2>
-            <p>A person living in Denmark leaves a trace in the registers at almost every turn of life. The chart follows one life from birth to death: the numbered events along the top are the main things that happen to people, and each row below is a register. A light blue bar shows the ages over which a register follows a person, and a dot marks an event that the register records.</p>
-            <p class="note">Ages are typical ages, for illustration. What exists also depends on the calendar year: monthly payroll (BFL) starts in 2008, prescriptions (LMDB) in 1995, weekly transfers (DREAM) in 1991, hospital records (LPR) in 1977 with outpatients from 1995, and the crime registers in 1980. Paper counts refer to the {len(PAPERS)} papers on this site. Income (IND), wealth (FORM) and labour-market status (AKM) are also updated every year whether or not anything happens.</p>
+            <h2 class="section-title">A life in the registers</h2>
+            <p>Scroll to walk through a life, from birth to old age. Each stop shows what the registers record at that age and the papers written about it. A paper appears at every stop that matches one of its themes, so stops overlap.</p>
         </div>
     </section>
-    <section class="section viz-section">
-        <div class="container">
-            <div class="lc-legend"><span><svg width="34" height="10" aria-hidden="true"><rect x="1" y="2" width="32" height="6" rx="3" fill="#a2deed"/></svg> The register follows the person over these ages</span><span><svg width="14" height="14" aria-hidden="true"><circle cx="7" cy="7" r="4.5" fill="#03045e" stroke="#ffffff" stroke-width="2"/></svg> The register records this event</span><span><svg width="14" height="14" aria-hidden="true"><circle cx="7" cy="7" r="6" fill="#3375b1" stroke="#ffffff" stroke-width="2"/></svg> Selected</span></div>
-            <div class="lc-scroll"><div id="lc" class="lc-chart" role="img" aria-label="Life-course chart: {len(ev)} life events by age, and the {n_reg} registers that record them. The table below gives the same information."></div></div>
-            <p class="viz-help">Hover or click an event number to see which registers record it and the range of ages it usually happens at; hover or click a register to see its events. On a phone, scroll the chart sideways.</p>
-            <div id="lc-panel" class="lc-panel" aria-live="polite"></div>
-
-            <h3 class="sub-title">Events and the registers that record them</h3>
-            <div class="table-wrap"><table class="lc-table">
-                <thead><tr><th>#</th><th>Event</th><th>Typical ages</th><th>Registers and what they record</th></tr></thead>
-                <tbody>
-"""
-    for i, x in enumerate(ev, 1):
-        ages = f'{x["lo"]}&ndash;{x["hi"]}' if x["hi"] > x["lo"] else str(x["lo"])
-        items = "".join(f'<li><a href="{info[r["k"]]["href"]}">{e(info[r["k"]]["name"])}</a>: {e(r["what"])}</li>' for r in x["regs"])
-        out += (f'                    <tr id="ev-{i}"><td data-label="#">{i}</td><td data-label="Event"><strong>{e(x["name"])}</strong><br><span class="t">{e(x["desc"])}</span></td>'
-                f'<td data-label="Typical ages">{ages}</td><td data-label="Registers"><ul>{items}</ul></td></tr>\n')
-    out += """                </tbody>
-            </table></div>
+    <div class="container life">
+        <div class="scene-wrap">
+            <div class="scene" id="scene" data-step="{STEP}" data-age="0">
+                <div class="sky"></div>
+                <div class="world" id="world">
+                    <div class="ground" style="height:{L + 700}px"></div>
+                    {signs}
+                </div>
+                <div class="walker-wrap">{person_svg()}</div>
+                <p class="age-now"><span>Age</span> <b id="agenow">0</b></p>
+            </div>
         </div>
-    </section>
-"""
-    payload = json.dumps(dict(lanes=lanes, info=info, events=ev), ensure_ascii=False).replace("</", "<\\/")
-    out += LIFECYCLE_JS.replace("__DATA__", payload)
+        <div class="stages">
+{sections}        </div>
+    </div>
+""" + LIFE_SCRIPT
     out += FOOTER
     return out
 
 
-LIFECYCLE_JS = r"""    <script>
+LIFE_SCRIPT = """    <script>
     (function () {
-        var D = __DATA__;
-        var NS = 'http://www.w3.org/2000/svg';
-        var ACC = '#3375b1', INK = '#03045e', INK2 = '#4a5672', MUTED = '#76839b', GRID = '#dcebf2', BAR = '#a2deed', SURF = '#ffffff';
-        var W = 1000, LW = 250, X0 = LW + 12, X1 = W - 20, AMAX = 95;
-        function x(a) { return X0 + (X1 - X0) * a / AMAX; }
-        function el(tag, attrs, parent) {
-            var n = document.createElementNS(NS, tag);
-            for (var k in attrs) n.setAttribute(k, attrs[k]);
-            if (parent) parent.appendChild(n);
-            return n;
-        }
-        function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
-
-        // stack event markers into rows so that numbered circles never overlap
-        var rowsEnd = [], ER = 11;
-        D.events.forEach(function (ev, i) {
-            ev.i = i; ev.num = i + 1;
-            var px = x(ev.age), r = 0;
-            while (rowsEnd[r] !== undefined && rowsEnd[r] > px - 2 * ER - 4) r++;
-            rowsEnd[r] = px; ev.row = r;
-        });
-        var nRows = rowsEnd.length, TOP = 18, RH = 28, evH = TOP + nRows * RH;
-        var AXIS = evH + 20;
-        var y = AXIS + 14, laneY = {}, layout = [];
-        D.lanes.forEach(function (g) {
-            layout.push({ type: 'group', label: g.group, y: y + 12 }); y += 22;
-            g.regs.forEach(function (r) { laneY[r.k] = y + 13; layout.push({ type: 'lane', k: r.k, spans: r.spans, y: y + 13 }); y += 27; });
-            y += 4;
-        });
-        var H = y + 6;
-        var box = document.getElementById('lc');
-        var svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H, width: '100%', 'font-family': 'system-ui, -apple-system, "Segoe UI", sans-serif' }, box);
-
-        // highlight band (behind everything)
-        var band = el('rect', { x: 0, y: evH - 4, width: 0, height: H - evH, fill: ACC, 'fill-opacity': 0.07, visibility: 'hidden' }, svg);
-        var bandLine = el('line', { y1: evH - 4, y2: H, stroke: ACC, 'stroke-width': 1, 'stroke-dasharray': '3 3', visibility: 'hidden' }, svg);
-
-        // age axis and grid
-        for (var a = 0; a <= 90; a += 10) {
-            el('line', { x1: x(a), x2: x(a), y1: AXIS + 4, y2: H, stroke: GRID, 'stroke-width': 1 }, svg);
-            var t = el('text', { x: x(a), y: AXIS, 'text-anchor': 'middle', 'font-size': 12, fill: INK2 }, svg); t.textContent = a;
-        }
-        var at = el('text', { x: LW, y: AXIS, 'text-anchor': 'end', 'font-size': 12, fill: INK2 }, svg); at.textContent = 'Age';
-
-        // lanes
-        var laneEls = {};
-        layout.forEach(function (L) {
-            if (L.type === 'group') {
-                var gt = el('text', { x: 0, y: L.y, 'font-size': 11, 'font-weight': 700, fill: INK2, 'letter-spacing': '0.04em' }, svg);
-                gt.textContent = L.label.toUpperCase();
-                return;
-            }
-            var info = D.info[L.k];
-            var g = el('g', { 'class': 'lc-lane', 'data-k': L.k, tabindex: 0, role: 'button', 'aria-label': info.name }, svg);
-            el('rect', { x: 0, y: L.y - 13, width: W, height: 26, fill: 'transparent' }, g);
-            var lt = el('text', { x: 8, y: L.y + 4, 'font-size': 13, fill: INK }, g); lt.textContent = info.name;
-            var nt = el('text', { x: LW, y: L.y + 4, 'font-size': 11, 'text-anchor': 'end', fill: MUTED }, g); nt.textContent = info.n + (info.n === 1 ? ' paper' : ' papers');
-            L.spans.forEach(function (s) {
-                el('rect', { x: x(s[0]), y: L.y - 3, width: Math.max(x(s[1]) - x(s[0]), 6), height: 6, rx: 3, fill: BAR }, g);
+        var scene = document.getElementById('scene'), world = document.getElementById('world'), ageEl = document.getElementById('agenow');
+        var stages = Array.prototype.slice.call(document.querySelectorAll('.stage')), signs = Array.prototype.slice.call(document.querySelectorAll('.sign'));
+        var STEP = +scene.getAttribute('data-step'), stopTimer = null;
+        function update() {
+            // where the reading line (40% down the window) sits among the stage headings
+            var line = window.scrollY + window.innerHeight * 0.4, tops = stages.map(function (s) { return s.getBoundingClientRect().top + window.scrollY; });
+            var i = 0; while (i < tops.length - 1 && tops[i + 1] <= line) i++;
+            var next = i < tops.length - 1 ? tops[i + 1] : tops[i] + stages[i].offsetHeight;
+            var f = Math.max(0, Math.min(1, (line - tops[i]) / Math.max(1, next - tops[i])));
+            if (line < tops[0]) { i = 0; f = 0; }
+            var a0 = +stages[i].getAttribute('data-age'), a1 = i < stages.length - 1 ? +stages[i + 1].getAttribute('data-age') : a0 + 5;
+            var age = Math.round(a0 + f * (a1 - a0)), z = (i + f) * STEP;
+            world.style.transform = 'translateZ(' + z.toFixed(0) + 'px)';
+            signs.forEach(function (s) {
+                var d = +s.getAttribute('data-z') - z;   // distance ahead of the walker
+                s.style.opacity = d < 60 ? 0 : d > 2600 ? 0 : d > 1700 ? (2600 - d) / 900 : 1;
+                s.style.pointerEvents = d < 60 || d > 2600 ? 'none' : '';
             });
-            laneEls[L.k] = g;
-        });
-
-        // dots: one per (event, register)
-        var dots = [];
-        D.events.forEach(function (ev) {
-            ev.regs.forEach(function (r) {
-                var c = el('circle', { cx: x(ev.age), cy: laneY[r.k], r: 4.5, fill: INK2, stroke: SURF, 'stroke-width': 2, 'class': 'lc-dot' }, svg);
-                c.__d = { ev: ev, r: r }; dots.push(c);
-            });
-        });
-
-        // event markers
-        var evEls = [];
-        D.events.forEach(function (ev) {
-            var cy = TOP + ev.row * RH + 4;
-            var g = el('g', { 'class': 'lc-ev', tabindex: 0, role: 'button', 'aria-label': ev.num + '. ' + ev.name }, svg);
-            el('circle', { cx: x(ev.age), cy: cy, r: ER + 6, fill: 'transparent' }, g);
-            var c = el('circle', { cx: x(ev.age), cy: cy, r: ER, fill: SURF, stroke: INK2, 'stroke-width': 1.5 }, g);
-            var tx = el('text', { x: x(ev.age), y: cy + 4, 'text-anchor': 'middle', 'font-size': 11, 'font-weight': 700, fill: INK }, g);
-            tx.textContent = ev.num;
-            g.__ev = ev; g.__c = c; g.__t = tx; evEls.push(g);
-        });
-
-        var tip = document.createElement('div'); tip.className = 'net-tip'; tip.style.display = 'none'; box.appendChild(tip);
-        var panel = document.getElementById('lc-panel'), sticky = null;
-
-        function paint(sel) {
-            var evSel = sel && sel.type === 'ev' ? sel.ev : null, kSel = sel && sel.type === 'reg' ? sel.k : null;
-            var involved = {};
-            if (evSel) evSel.regs.forEach(function (r) { involved[r.k] = 1; });
-            dots.forEach(function (c) {
-                var on = (evSel && c.__d.ev === evSel) || (kSel && c.__d.r.k === kSel);
-                c.setAttribute('fill', on ? ACC : INK2); c.setAttribute('r', on ? 6 : 4.5);
-                c.setAttribute('opacity', sel && !on ? 0.25 : 1);
-            });
-            evEls.forEach(function (g) {
-                var on = (evSel && g.__ev === evSel) || (kSel && g.__ev.regs.some(function (r) { return r.k === kSel; }));
-                g.__c.setAttribute('fill', on ? ACC : SURF); g.__c.setAttribute('stroke', on ? ACC : INK2);
-                g.__t.setAttribute('fill', on ? '#ffffff' : INK); g.setAttribute('opacity', sel && !on ? 0.35 : 1);
-            });
-            Object.keys(laneEls).forEach(function (k) {
-                var on = (evSel && involved[k]) || kSel === k;
-                laneEls[k].setAttribute('opacity', sel && !on ? 0.35 : 1);
-                laneEls[k].querySelector('text').setAttribute('font-weight', on ? 700 : 400);
-            });
-            if (evSel) {
-                band.setAttribute('x', x(evSel.lo) - 6); band.setAttribute('width', x(evSel.hi) - x(evSel.lo) + 12); band.setAttribute('visibility', 'visible');
-                bandLine.setAttribute('x1', x(evSel.age)); bandLine.setAttribute('x2', x(evSel.age)); bandLine.setAttribute('visibility', 'visible');
-            } else { band.setAttribute('visibility', 'hidden'); bandLine.setAttribute('visibility', 'hidden'); }
+            ageEl.textContent = age; scene.setAttribute('data-age', age);
+            scene.className = 'scene ' + (age < 3 ? 'baby' : age < 13 ? 'child' : age < 20 ? 'teen' : age < 60 ? 'adult' : 'elder') + ' walking';
+            stages.forEach(function (s, k) { s.classList.toggle('on', k === i); });
+            clearTimeout(stopTimer); stopTimer = setTimeout(function () { scene.classList.remove('walking'); }, 220);
         }
-        function ages(ev) { return ev.hi > ev.lo ? ev.lo + '–' + ev.hi : String(ev.lo); }
-        function describe(sel) {
-            if (!sel) {
-                panel.innerHTML = '<p class="muted">Select an event number or a register in the chart. ' + D.events.length + ' events, ' + Object.keys(D.info).length + ' registers.</p>';
-                return;
-            }
-            var h;
-            if (sel.type === 'ev') {
-                var ev = sel.ev;
-                h = '<h3>' + ev.num + '. ' + esc(ev.name) + ' <span class="muted">(typical ages ' + ages(ev) + ')</span></h3><p>' + esc(ev.desc) + '</p><ul>';
-                ev.regs.forEach(function (r) { var i = D.info[r.k]; h += '<li><a href="' + i.href + '"><strong>' + esc(i.name) + '</strong></a> <span class="muted">(' + i.n + ' papers)</span>: ' + esc(r.what) + '</li>'; });
-                h += '</ul>';
-            } else {
-                var i = D.info[sel.k], evs = D.events.filter(function (ev) { return ev.regs.some(function (r) { return r.k === sel.k; }); });
-                h = '<h3><a href="' + i.href + '">' + esc(i.name) + '</a> <span class="muted">' + esc(i.full) + ', used by ' + i.n + ' papers</span></h3>';
-                h += evs.length ? '<ul>' : '<p class="muted">Follows the person every year; no single event.</p>';
-                evs.forEach(function (ev) { var r = ev.regs.filter(function (r) { return r.k === sel.k; })[0]; h += '<li><strong>' + ev.num + '. ' + esc(ev.name) + '</strong> <span class="muted">(' + ages(ev) + ')</span>: ' + esc(r.what) + '</li>'; });
-                if (evs.length) h += '</ul>';
-            }
-            panel.innerHTML = h;
-        }
-        function show(sel, isSticky) { if (isSticky) sticky = sel; paint(sel); describe(sel); }
-        function release() { paint(sticky); describe(sticky); }
-        function place(ev, html) {
-            var r = box.getBoundingClientRect();
-            tip.innerHTML = html; tip.style.display = 'block';
-            var left = ev.clientX - r.left + 14; if (left > r.width - 250) left = ev.clientX - r.left - 250;
-            tip.style.left = left + 'px'; tip.style.top = (ev.clientY - r.top + 14) + 'px';
-        }
-        evEls.forEach(function (g) {
-            var sel = { type: 'ev', ev: g.__ev };
-            g.addEventListener('mouseenter', function () { paint(sel); describe(sel); });
-            g.addEventListener('mousemove', function (e) { place(e, '<strong>' + g.__ev.num + '. ' + esc(g.__ev.name) + '</strong><br>Typical ages ' + ages(g.__ev) + '<br>' + g.__ev.regs.length + ' registers'); });
-            g.addEventListener('mouseleave', function () { tip.style.display = 'none'; release(); });
-            g.addEventListener('click', function (e) { e.stopPropagation(); show(sel, true); });
-            g.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); show(sel, true); } });
-        });
-        Object.keys(laneEls).forEach(function (k) {
-            var g = laneEls[k], sel = { type: 'reg', k: k };
-            g.addEventListener('mouseenter', function () { paint(sel); describe(sel); });
-            g.addEventListener('mouseleave', release);
-            g.addEventListener('click', function (e) { e.stopPropagation(); show(sel, true); });
-            g.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); show(sel, true); } });
-        });
-        dots.forEach(function (c) {
-            c.addEventListener('mousemove', function (e) { var d = c.__d; place(e, '<strong>' + esc(D.info[d.r.k].name) + '</strong><br>' + d.ev.num + '. ' + esc(d.ev.name) + '<br>' + esc(d.r.what)); });
-            c.addEventListener('mouseleave', function () { tip.style.display = 'none'; });
-            c.addEventListener('click', function (e) { e.stopPropagation(); show({ type: 'ev', ev: c.__d.ev }, true); });
-        });
-        svg.addEventListener('click', function () { show(null, true); });
-        describe(null);
+        var busy = false;
+        function onScroll() { if (!busy) { busy = true; requestAnimationFrame(function () { busy = false; update(); }); } }
+        window.addEventListener('scroll', onScroll, { passive: true }); window.addEventListener('resize', onScroll);
+        // old theme links such as #taxation point at a tag inside a stage: open that stage's full list
+        function openTarget() { var t = location.hash && document.getElementById(location.hash.slice(1)); var st = t && t.closest('.stage'); var m = st && st.querySelector('.st-more'); if (m && t !== st) m.open = true; }
+        window.addEventListener('hashchange', openTarget); openTarget(); update();
     })();
     </script>
 """
+
+
 
 
 _NW = ROOT / "data" / "network.json"
@@ -1381,7 +1344,8 @@ def build_network():
 
 
 # ---------- Copenhagen vs Aarhus ----------
-SCHOOLS = ("University of Copenhagen", "Aarhus University")
+# Three university cities. A paper counts for a city if any of its authors lists the university among their institutions.
+PLACES = [("Copenhagen", "University of Copenhagen", "s0"), ("Aarhus", "Aarhus University", "s2"), ("Odense", "University of Southern Denmark", "s1")]
 
 
 def fisher_p(a, b, c, d):
@@ -1394,80 +1358,53 @@ def fisher_p(a, b, c, d):
 
 
 def schools_data():
-    ku_name, au_name = SCHOOLS
+    """Papers per city, and for each theme the share of each city's papers that carry it."""
     where = {}
     for n in NETWORK["nodes"]:
-        if n["primary"]:
+        for inst in n["institutions"]:
             for pid in n["papers"]:
-                where.setdefault(pid, set()).add(n["primary"][0])
-    ku = [p for p in PAPERS if ku_name in where.get(p["id"], ()) and au_name not in where.get(p["id"], ())]
-    au = [p for p in PAPERS if au_name in where.get(p["id"], ()) and ku_name not in where.get(p["id"], ())]
-    both = [p for p in PAPERS if ku_name in where.get(p["id"], ()) and au_name in where.get(p["id"], ())]
+                where.setdefault(pid, set()).add(inst)
+    groups = [[p for p in PAPERS if uni in where.get(p["id"], ())] for _, uni, _ in PLACES]
     rows = []
     for k, name, _ in THEMES:
-        x, y = sum(k in p["themes"] for p in ku), sum(k in p["themes"] for p in au)
-        if x + y < 5:
+        xs = [sum(k in p["themes"] for p in g) for g in groups]
+        if sum(xs) < 8:
             continue
-        rows.append((100 * x / len(ku) - 100 * y / len(au), name, x, y, fisher_p(x, len(ku) - x, y, len(au) - y)))
-    rows.sort(key=lambda r: -r[0])
-    return ku, au, both, rows
+        shares = [100 * x / len(g) if g else 0 for x, g in zip(xs, groups)]
+        rows.append((name.split(",")[0].split(" and ")[0], shares, xs))
+    rows.sort(key=lambda r: -(max(r[1]) - min(r[1])))
+    return groups, rows
+
+
+def place_bars(rows):
+    top = max(max(s) for _, s, _ in rows) or 1
+    out = '            <div class="pb">\n'
+    for label, shares, xs in rows:
+        bars = "".join(f'<span class="pb-bar"><i class="{cls}" style="width:{84 * s / top:.1f}%"></i><b>{s:.0f}%</b></span>' for s, (_, _, cls) in zip(shares, PLACES))
+        out += f'                <div class="pb-row"><span class="pb-label">{e(label)}</span><span class="pb-bars">{bars}</span></div>\n'
+    return out + "            </div>\n"
 
 
 def build_schools():
-    ku, au, both, rows = schools_data()
-    bonf = 0.05 / len(rows)
-    sig = [r for r in rows if r[4] < 0.05]
-    strict = [r for r in rows if r[4] < bonf]
-    t5k, t5a = sum(p["group"] == "top5" for p in ku), sum(p["group"] == "top5" for p in au)
-    p_top5 = fisher_p(t5k, len(ku) - t5k, t5a, len(au) - t5a)
-
-    def cell(x, n, cls):
-        share = 100 * x / n
-        return (f'<td class="sch" data-label="{cls}"><span class="sbar"><i class="{cls}" style="width:{share:.0f}%"></i></span>'
-                f'<span class="sval">{share:.0f}%</span> <span class="muted">{x}/{n}</span></td>')
-
-    def pfmt(p):
-        return "&lt;0.001" if p < 0.001 else f"{p:.3f}"
-
-    def names(rs):
-        ns = [r[1].split(",")[0].split(" and ")[0].lower() for r in rs]
-        return ns[0] if len(ns) == 1 else ", ".join(ns[:-1]) + " and " + ns[-1]
-
-    more_ku = [r for r in sig if r[0] > 0]; more_au = [r for r in sig if r[0] < 0]
+    groups, rows = schools_data()
+    key = "".join(f'<span class="k"><i class="{cls}"></i><span>{city} ({len(g)} papers)</span></span>' for (city, _, cls), g in zip(PLACES, groups))
     out = head(
-        "Copenhagen vs Aarhus | Beautiful Danish Data",
-        "The University of Copenhagen and Aarhus University both publish with Danish register data, but on different topics: a comparison of themes across the two groups of papers.",
+        "Places and fields | Beautiful Danish Data",
+        "Economists in Copenhagen, Aarhus and Odense all publish with Danish register data, but on different topics: the share of each city's papers by theme.",
         "schools.html",
     )
     out += nav("schools.html")
     out += f"""    <section class="section intro">
         <div class="container">
-            <h2 class="section-title">Copenhagen and Aarhus do two kinds of economics</h2>
-            <p>Of the {len(PAPERS)} papers on this site, {len(ku)} have an author based at the University of Copenhagen and none at Aarhus University, and {len(au)} have an author at Aarhus and none at Copenhagen. Only {len(both)} have authors from both. The two groups work with the same registers but ask different questions: Copenhagen papers are more often about {names(more_ku) if more_ku else "the same themes"}, Aarhus papers about {names(more_au) if more_au else "the same themes"}.</p>
-            <div class="table-wrap">
-                <table class="schools">
-                    <thead><tr><th>Theme</th><th>Copenhagen <span class="muted">({len(ku)} papers)</span></th><th>Aarhus <span class="muted">({len(au)} papers)</span></th><th>Difference</th><th><em>p</em>-value</th></tr></thead>
-                    <tbody>
+            <h2 class="section-title">Different places, different fields</h2>
+            <p>The same registers are open to everyone, yet each university city has its own favourite questions. The chart shows, for papers with an author in Copenhagen, Aarhus or Odense, the share that work on each theme.</p>
+            <h3 class="cf-title">Share of each city's papers, by theme</h3>
+            <p class="stk-key">{key}</p>
+{place_bars(rows)}            <p class="note">A paper counts for a city if one of its authors lists the University of Copenhagen, Aarhus University or the University of Southern Denmark (Odense). A paper with authors in two cities counts for both, and a paper can carry several themes. Odense has few papers, so its shares move a lot with a single paper.</p>
 """
-    for diff, name, x, y, pv in rows:
-        mark = ' class="sig"' if pv < 0.05 else ""
-        out += (f'                        <tr{mark}><td data-label="Theme">{e(name)}</td>{cell(x, len(ku), "ku")}{cell(y, len(au), "au")}'
-                f'<td data-label="Difference">{("0" if round(diff) == 0 else f"{diff:+.0f}")} pp</td><td data-label="p-value">{pfmt(pv)}{"*" if pv < bonf else ""}</td></tr>\n')
-    out += f"""                    </tbody>
-                </table>
-            </div>
-            <p class="note">Share of each group's papers that carry the theme; a paper can carry several themes, so columns do not sum to 100. Themes with fewer than five papers across the two groups are left out. <em>p</em>-values are from two-sided Fisher exact tests; rows in bold are below 0.05. With {len(rows)} themes tested, a Bonferroni-corrected threshold is {bonf:.4f}: {("only " + names(strict) + (" passes" if len(strict) == 1 else " pass") + " it (marked *)") if strict else "no theme passes it"}, so read the other differences as suggestive.</p>
-        </div>
-    </section>
-    <section class="section">
-        <div class="container">
-            <h2 class="section-title">Same journals, different topics</h2>
-            <p>The two groups reach the Top 5 journals at similar rates: {t5k} of {len(ku)} Copenhagen papers ({100 * t5k / len(ku):.0f}%) and {t5a} of {len(au)} Aarhus papers ({100 * t5a / len(au):.0f}%), a difference that is not statistically significant (Fisher exact <em>p</em> = {p_top5:.2f}).</p>
-            <p class="note">How papers are assigned: an author's affiliation is the first institution listed for them on the <a href="network.html">Author network</a> page. A paper counts for a university if at least one of its authors is based there, so co-authors from other institutions do not change the assignment. The comparison covers only papers published in the journals on this list, and affiliations taken from publication records can be out of date.</p>
-"""
-    for label, ps in ((f"The {len(ku)} Copenhagen papers", ku), (f"The {len(au)} Aarhus papers", au), (f"The {len(both)} papers with authors from both", both)):
+    for (city, _, _), ps in zip(PLACES, groups):
         items = "".join(f'<li><a href="papers.html#{p["id"]}">{e(short_cite(p))}</a>, <em>{e(p["title"])}</em></li>' for p in sorted(ps, key=lambda p: (-p["year"], p["authors"])))
-        out += f'            <details class="net-all"><summary>{e(label)}</summary><ul class="plain">{items}</ul></details>\n'
+        out += f'            <details class="net-all"><summary>The {len(ps)} {city} papers</summary><ul class="plain">{items}</ul></details>\n'
     out += """        </div>
     </section>
 """
@@ -1555,7 +1492,7 @@ def lpr_details():
     out += f"""                    </ul>
                     <p class="note">{e(L["access_note"])}</p>
                     <h4>Papers on this site that use it</h4>
-                    <p>{len(papers)} of the {len(PAPERS)} papers use the register, and the <a href="codebook.html">Codebook</a> holds {n_defs} of their variable definitions that draw on it. The register goes back to 1977, but the first of these papers is {e(short_cite(first))}. Papers by publication year: {by_period}.</p>
+                    <p>{len(papers)} of the {len(PAPERS)} papers use the register, and the <a href="variables.html">Codebook</a> holds {n_defs} of their variable definitions that draw on it. The register goes back to 1977, but the first of these papers is {e(short_cite(first))}. Papers by publication year: {by_period}.</p>
                     <div class="table-wrap"><table class="lpr lpr-papers">
                         <thead><tr><th>Paper</th><th>Journal</th><th>What it takes from the register</th></tr></thead>
                         <tbody>
@@ -1588,21 +1525,21 @@ def lpr_details():
 
 # ---------- home page: three picture cards ----------
 def thumb_schools():
-    ku, au, _, rows = schools_data()
-    top = sorted(rows, key=lambda r: -abs(r[0]))[:5]
-    top.sort(key=lambda r: -r[0])
-    W, H, x0, bw = 420, 250, 132, 210
+    groups, rows = schools_data()
+    top = rows[:4]
+    W, H, x0, bw = 420, 250, 132, 200
+    col = {"s0": NAVY, "s1": BLUE, "s2": SKY}
     g = f'<svg viewBox="0 0 {W} {H}" role="img" aria-hidden="true">'
-    g += f'<rect x="{x0}" y="14" width="10" height="10" rx="2" fill="{NAVY}"/><text x="{x0 + 15}" y="23" font-size="12" fill="#4a5672">Copenhagen</text>'
-    g += f'<rect x="{x0 + 110}" y="14" width="10" height="10" rx="2" fill="{SKY}"/><text x="{x0 + 125}" y="23" font-size="12" fill="#4a5672">Aarhus</text>'
-    for i, (diff, name, x, y, _) in enumerate(top):
-        yy = 46 + i * 40
-        a, b = 100 * x / len(ku), 100 * y / len(au)
-        label = name.split(",")[0].split(" and ")[0]
-        g += f'<text x="{x0 - 10}" y="{yy + 16}" text-anchor="end" font-size="12.5" fill="#1f2a44">{e(label)}</text>'
-        g += f'<rect x="{x0}" y="{yy}" width="{max(2, bw * a / 50):.1f}" height="11" rx="2.5" fill="{NAVY}"/><text x="{x0 + max(2, bw * a / 50) + 6:.1f}" y="{yy + 10}" font-size="11.5" fill="#4a5672">{a:.0f}%</text>'
-        g += f'<rect x="{x0}" y="{yy + 14}" width="{max(2, bw * b / 50):.1f}" height="11" rx="2.5" fill="{SKY}"/><text x="{x0 + max(2, bw * b / 50) + 6:.1f}" y="{yy + 24}" font-size="11.5" fill="#4a5672">{b:.0f}%</text>'
-    return g + "</svg>", max(rows, key=lambda r: abs(r[0])), len(ku), len(au)
+    for i, (city, _, cls) in enumerate(PLACES):
+        g += f'<rect x="{x0 + i * 92}" y="12" width="10" height="10" rx="2" fill="{col[cls]}"/><text x="{x0 + i * 92 + 15}" y="21" font-size="12" fill="#4a5672">{city}</text>'
+    mx = max(max(s) for _, s, _ in top) or 1
+    for i, (label, shares, _) in enumerate(top):
+        yy = 40 + i * 52
+        g += f'<text x="{x0 - 10}" y="{yy + 22}" text-anchor="end" font-size="12.5" fill="#1f2a44">{e(label)}</text>'
+        for j, (s, (_, _, cls)) in enumerate(zip(shares, PLACES)):
+            w = max(2, bw * s / mx)
+            g += f'<rect x="{x0}" y="{yy + j * 13}" width="{w:.1f}" height="10" rx="2.5" fill="{col[cls]}"/><text x="{x0 + w + 6:.1f}" y="{yy + j * 13 + 9}" font-size="11" fill="#4a5672">{s:.0f}%</text>'
+    return g + "</svg>", top[0]
 
 
 def thumb_network():
@@ -1693,14 +1630,12 @@ def home_hero():
     panels = ""
     if NETWORK:
         stats.append((f"{len(NETWORK['nodes']):,}", "Authors"))
-        s_svg, top, n_ku, n_au = thumb_schools()
+        s_svg, top = thumb_schools()
         n_svg, n_big = thumb_network()
         l_svg, n_ev, n_reg = thumb_lifecycle()
-        a, b = 100 * top[2] / n_ku, 100 * top[3] / n_au
-        topic = top[1].split(",")[0].split(" and ")[0]
         tabs = [
             ("network.html", "Network", n_svg, "Author network", f"{len(NETWORK['nodes'])} authors and who they write with. {n_big} of them form one connected group."),
-            ("schools.html", "Two schools", s_svg, "Copenhagen vs Aarhus", f"Two universities, two kinds of economics. {topic}: {a:.0f}% of Copenhagen papers, {b:.0f}% of Aarhus papers."),
+            ("schools.html", "Places", s_svg, "Different places, different fields", f"Copenhagen, Aarhus and Odense use the same registers for different questions. {top[0]}: {top[1][0]:.0f}%, {top[1][1]:.0f}% and {top[1][2]:.0f}% of their papers."),
             ("lifecycle.html", "Life course", l_svg, "Life course", f"{n_ev} events in a life, from birth to death, and the {n_reg} registers that record them."),
         ]
         inputs = "".join(f'<input type="radio" name="explore" id="ex{i}"{" checked" if i == 1 else ""}>' for i in range(1, len(tabs) + 1))
@@ -1808,6 +1743,11 @@ def build_publication():
         </div>
     </section>
 """
+    # research assistants and funding used to be pages of their own
+    for fn, sid in ((build_assistants, "assistants"), (build_acknowledgments, "funding")):
+        if (ARA if sid == "assistants" else ACK):
+            page = fn()
+            out += page[page.index('    <section class="section intro">'):page.rindex(FOOTER)].replace('<section class="section intro">', f'<section class="section" id="{sid}">', 1)
     out += FOOTER
     return out
 
@@ -2169,22 +2109,32 @@ def sitemap(pages, with_zh):
     return out + "</urlset>\n"
 
 
+REDIRECTS = {"themes.html": "lifecycle.html", "codebook.html": "variables.html", "assistants.html": "publication.html#assistants", "acknowledgments.html": "publication.html#funding"}
+
+
+def redirect_page(target):
+    return f"""<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><title>Moved</title><meta name="robots" content="noindex">
+<link rel="canonical" href="{target}"><script>location.replace('{target}' + ('{target}'.indexOf('#') < 0 ? location.hash : ''));</script>
+<meta http-equiv="refresh" content="0; url={target}"></head><body><p>This page has moved to <a href="{target}">{target}</a>.</p></body></html>
+"""
+
+
 if __name__ == "__main__":
     built = {
-        "index.html": build_index(), "papers.html": build_papers(), "themes.html": build_themes(), "variables.html": build_variables(),
-        "samples.html": build_samples(), "lifecycle.html": build_lifecycle(), "codebook.html": build_codebook(),
+        "index.html": build_index(), "papers.html": build_papers(), "variables.html": build_variables(),
+        "samples.html": build_samples(), "lifecycle.html": build_lifecycle(),
         "survey.html": build_survey(),
     }
     if NETWORK:
         built["network.html"] = build_network(); built["schools.html"] = build_schools()
     if PUB:
         built["publication.html"] = build_publication()
-    if ARA:
-        built["assistants.html"] = build_assistants()
-    if ACK:
-        built["acknowledgments.html"] = build_acknowledgments()
-    if PROD:
-        built["productivity.html"] = build_productivity()
+    # "Papers per researcher" (build_productivity) is not published for now
+    variables_workbook()
+    for old, new in REDIRECTS.items():   # pages that were merged into others keep working as links
+        for d in ("", "zh/"):
+            (ROOT / (d + old)).write_text(redirect_page(new))
     for name, src in built.items():
         (ROOT / name).write_text(src)
     n_zh = build_zh(built)

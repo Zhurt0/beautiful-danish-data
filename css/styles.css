@@ -567,3 +567,80 @@ table.regvars tr.total td { border-top: 1px solid var(--navy); font-weight: 700;
 .pb-bar b { font-size: 0.8rem; font-weight: 600; color: var(--text-color); font-variant-numeric: tabular-nums; }
 .pb + .pb { margin-top: -14px; border-top: 1px solid var(--border-color); }
 @media (max-width: 700px) { .pb-row { grid-template-columns: 1fr; row-gap: 4px; } .pb-label { font-weight: 700; } }
+
+/* Variables page: download button */
+.dl { margin: 14px 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; font-size: 0.9rem; }
+.dl-btn { display: inline-block; font-family: var(--sans); font-size: 0.86rem; font-weight: 700; color: #fff; background: var(--navy); border-radius: 999px; padding: 8px 18px; }
+.dl-btn:hover { background: var(--blue); color: #fff; }
+.dl-btn::before { content: "\2193\00a0"; }
+
+/* Life course: a person walks down a road; the stops are the stages of a life */
+.life-intro { padding-bottom: 6px; }
+.life { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 44px; align-items: start; margin-bottom: 30px; }
+.scene-wrap { position: sticky; top: 14px; }
+.scene { position: relative; height: min(620px, calc(100vh - 28px)); border: 1px solid var(--border-color); border-radius: 14px; overflow: hidden; perspective: 620px; perspective-origin: 50% 34%; background: #fff; }
+.sky { position: absolute; inset: 0 0 34% 0; background: linear-gradient(var(--mist), #fff); }
+.world { position: absolute; left: 0; right: 0; bottom: 22%; height: 0; transform-style: preserve-3d; transition: transform 0.25s linear; }
+.ground { position: absolute; left: 50%; bottom: 0; width: 1500px; margin-left: -750px; transform-origin: 50% 100%; transform: translateZ(700px) rotateX(90deg);
+    background:
+        repeating-linear-gradient(to bottom, #fff 0 46px, transparent 46px 92px) 50% 0 / 6px 100% no-repeat,
+        linear-gradient(to right, transparent calc(50% - 86px), var(--pale) calc(50% - 86px), var(--pale) calc(50% + 86px), transparent calc(50% + 86px)),
+        linear-gradient(var(--mist), var(--mist)); }
+.sign { position: absolute; left: 50%; bottom: 0; width: 230px; margin-left: -115px; padding: 10px 12px 12px; text-align: center; font-family: var(--sans); color: var(--navy); background: #fff; border: 2px solid var(--navy); border-radius: 10px; box-shadow: 0 10px 0 -6px var(--navy); transition: opacity 0.25s linear; backface-visibility: hidden; }
+.sign::after { content: ""; position: absolute; left: 50%; top: 100%; width: 6px; height: 70px; margin-left: -3px; background: var(--navy); }
+.sign { bottom: 70px; }
+.sign:hover { color: var(--navy); border-color: var(--blue); }
+.sign-age { display: block; font-size: 2rem; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+.sign-title { display: block; font-size: 1rem; font-weight: 700; margin-top: 4px; line-height: 1.2; }
+.sign-n { display: block; font-size: 0.78rem; color: var(--blue); margin-top: 3px; }
+.walker-wrap { position: absolute; left: 50%; bottom: 5%; width: 0; display: flex; justify-content: center; pointer-events: none; }
+.walker { width: 96px; height: 180px; flex: none; transform-origin: 50% 100%; transition: transform 0.4s ease; overflow: visible; }
+.walker line { stroke: var(--navy); stroke-width: 7; stroke-linecap: round; }
+.w-head { fill: var(--navy); }
+.w-hair { fill: var(--navy); transition: fill 0.4s ease; }
+.w-cane { opacity: 0; stroke-width: 4 !important; transition: opacity 0.4s ease; }
+.w-body { transform-origin: 40px 138px; transition: transform 0.4s ease; }
+.w-leg, .w-arm { transform-box: fill-box; transform-origin: 50% 0; }
+.scene.walking .l1, .scene.walking .a2 { animation: swing 0.7s ease-in-out infinite alternate; }
+.scene.walking .l2, .scene.walking .a1 { animation: swing 0.7s ease-in-out infinite alternate-reverse; }
+@keyframes swing { from { transform: rotate(-16deg); } to { transform: rotate(16deg); } }
+.scene.baby .walker { transform: scale(0.36); }
+.scene.child .walker { transform: scale(0.58); }
+.scene.teen .walker { transform: scale(0.84); }
+.scene.elder .walker { transform: scale(0.94); }
+.scene.elder .w-body { transform: rotate(7deg); }
+.scene.elder .w-hair { fill: #c3cbd6; }
+.scene.elder .w-cane { opacity: 1; }
+.age-now { position: absolute; left: 16px; top: 12px; font-family: var(--sans); color: var(--navy); line-height: 1; }
+.age-now span { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--blue); }
+.age-now b { display: block; font-size: 2.6rem; font-variant-numeric: tabular-nums; margin-top: 2px; }
+.stage { padding: 26px 0 30px 18px; border-left: 3px solid var(--border-color); scroll-margin-top: 14px; }
+.stage.on { border-left-color: var(--navy); }
+.st-age { font-family: var(--sans); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--blue); }
+.st-title { font-size: 1.5rem; color: var(--navy); margin: 2px 0 6px; line-height: 1.25; }
+.st-blurb { margin-bottom: 8px; }
+.stage .tags { margin-bottom: 10px; }
+.stage .tag { scroll-margin-top: 90px; }
+.st-events, .st-more { margin: 8px 0; font-size: 0.92rem; }
+.st-events summary, .st-more summary { cursor: pointer; color: var(--accent-color); font-weight: 700; }
+.st-events ul { list-style: none; margin: 8px 0; display: grid; gap: 5px; }
+.st-regs { color: var(--secondary-color); }
+ul.st-papers { list-style: none; display: grid; gap: 9px; margin: 10px 0 4px; font-size: 0.93rem; }
+ul.st-papers li { line-height: 1.45; }
+.st-t { color: var(--text-color); }
+.st-j { color: var(--muted); font-size: 0.84rem; font-style: italic; white-space: nowrap; }
+html[lang^="zh"] .st-j { font-style: italic; }
+@media (prefers-reduced-motion: reduce) { .world, .walker, .w-body { transition: none; } .scene.walking .w-leg, .scene.walking .w-arm { animation: none; } }
+@media (max-width: 900px) {
+    .life { grid-template-columns: minmax(0, 1fr); gap: 0; }
+    .scene-wrap { top: 0; z-index: 5; margin: 0 -20px; }
+    .scene { height: 40vh; min-height: 250px; border-radius: 0; border-left: 0; border-right: 0; perspective-origin: 50% 30%; }
+    .walker { width: 60px; height: 112px; }
+    .sign { width: 150px; margin-left: -75px; }
+    .sign-age { font-size: 1.5rem; } .sign-title { font-size: 0.86rem; }
+    .stage { scroll-margin-top: calc(40vh + 10px); }
+    .age-now b { font-size: 1.9rem; }
+}
+
+/* Places and fields: three bars per theme, coloured by city */
+.pb-bar i.s0 { background: var(--navy); } .pb-bar i.s1 { background: var(--blue); } .pb-bar i.s2 { background: var(--sky); }

@@ -21,16 +21,6 @@
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://zhurt0.github.io/beautiful-danish-data/zh/papers.html"/>
   </url>
   <url>
-    <loc>https://zhurt0.github.io/beautiful-danish-data/themes.html</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://zhurt0.github.io/beautiful-danish-data/themes.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://zhurt0.github.io/beautiful-danish-data/zh/themes.html"/>
-  </url>
-  <url>
-    <loc>https://zhurt0.github.io/beautiful-danish-data/zh/themes.html</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://zhurt0.github.io/beautiful-danish-data/themes.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://zhurt0.github.io/beautiful-danish-data/zh/themes.html"/>
-  </url>
-  <url>
     <loc>https://zhurt0.github.io/beautiful-danish-data/variables.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://zhurt0.github.io/beautiful-danish-data/variables.html"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://zhurt0.github.io/beautiful-danish-data/zh/variables.html"/>
@@ -59,16 +49,6 @@
     <loc>https://zhurt0.github.io/beautiful-danish-data/zh/lifecycle.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://zhurt0.github.io/beautiful-danish-data/lifecycle.html"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://zhurt0.github.io/beautiful-danish-data/zh/lifecycle.html"/>
-  </url>
-  <url>
-    <loc>https://zhurt0.github.io/beautiful-danish-data/codebook.html</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://zhurt0.github.io/beautiful-danish-data/codebook.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://zhurt0.github.io/beautiful-danish-data/zh/codebook.html"/>
-  </url>
-  <url>
-    <loc>https://zhurt0.github.io/beautiful-danish-data/zh/codebook.html</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://zhurt0.github.io/beautiful-danish-data/codebook.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://zhurt0.github.io/beautiful-danish-data/zh/codebook.html"/>
   </url>
   <url>
     <loc>https://zhurt0.github.io/beautiful-danish-data/survey.html</loc>
@@ -109,35 +89,5 @@
     <loc>https://zhurt0.github.io/beautiful-danish-data/zh/publication.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://zhurt0.github.io/beautiful-danish-data/publication.html"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://zhurt0.github.io/beautiful-danish-data/zh/publication.html"/>
-  </url>
-  <url>
-    <loc>https://zhurt0.github.io/beautiful-danish-data/assistants.html</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://zhurt0.github.io/beautiful-danish-data/assistants.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://zhurt0.github.io/beautiful-danish-data/zh/assistants.html"/>
-  </url>
-  <url>
-    <loc>https://zhurt0.github.io/beautiful-danish-data/zh/assistants.html</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://zhurt0.github.io/beautiful-danish-data/assistants.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://zhurt0.github.io/beautiful-danish-data/zh/assistants.html"/>
-  </url>
-  <url>
-    <loc>https://zhurt0.github.io/beautiful-danish-data/acknowledgments.html</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://zhurt0.github.io/beautiful-danish-data/acknowledgments.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://zhurt0.github.io/beautiful-danish-data/zh/acknowledgments.html"/>
-  </url>
-  <url>
-    <loc>https://zhurt0.github.io/beautiful-danish-data/zh/acknowledgments.html</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://zhurt0.github.io/beautiful-danish-data/acknowledgments.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://zhurt0.github.io/beautiful-danish-data/zh/acknowledgments.html"/>
-  </url>
-  <url>
-    <loc>https://zhurt0.github.io/beautiful-danish-data/productivity.html</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://zhurt0.github.io/beautiful-danish-data/productivity.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://zhurt0.github.io/beautiful-danish-data/zh/productivity.html"/>
-  </url>
-  <url>
-    <loc>https://zhurt0.github.io/beautiful-danish-data/zh/productivity.html</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://zhurt0.github.io/beautiful-danish-data/productivity.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://zhurt0.github.io/beautiful-danish-data/zh/productivity.html"/>
   </url>
 </urlset>

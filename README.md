@@ -4,24 +4,19 @@ A field guide to economics published with Danish administrative register data.
 
 Live site: https://zhurt0.github.io/beautiful-danish-data/
 
-Fourteen pages, each also in Chinese under `zh/`. The header shows the five main pages and puts the rest under "More":
+Nine pages, each also in Chinese under `zh/`. The header shows five and puts the rest under "More":
 
-1. **Summary** (`index.html`): a short front page with the headline figures, a three-tab preview (Author network, Copenhagen vs Aarhus, Life course) whose small pictures are drawn from the data at build time, and the way into the papers by journal.
-1. **Papers** (`papers.html`): one-paragraph summaries of papers in the Top 5 journals, the *American Economic Journals* (Applied and Policy), the *Review of Economics and Statistics*, the *Economic Journal*, the *Journal of Labor Economics* and the *Journal of Public Economics* that are built on Danish registers, grouped by journal, with the note on how the papers were selected.
-1. **Themes** (`themes.html`): the same papers regrouped by topic (taxation, household finance, labour, trade, family, health, migration, crime, children, inequality).
+1. **Summary** (`index.html`): a short front page with the headline figures and a three-tab preview drawn from the data at build time.
+1. **Papers** (`papers.html`): one-paragraph summaries of the papers, grouped by journal, with a search box and the note on how papers were selected.
+1. **Life course** (`lifecycle.html`): themes and life course in one page. A figure walks down a road from birth to old age; each stop lists what the registers record at that age and the papers on the matching themes. The stops are defined in `STAGES` in `build.py`.
 1. **Data & samples** (`samples.html`): one sortable table with each paper's data period, sample size, level and datasets.
-1. **Life course** (`lifecycle.html`): the main events in a person's life from birth to death, by typical age, and the registers that record each one, with what they record and how many papers use them.
-1. **Codebook** (`codebook.html`): how each paper defines its key variables, with register names and codes, taken from the paper, its online appendix or its replication code.
-1. **Survey** (`survey.html`): the surveys linked to the registers in these papers, with questionnaires and codebooks. Statistics Denmark questionnaires are mirrored under `files/surveys/` with their SHA-256; other owners' documents are linked, not copied.
-1. **Variable map** (`variables.html`): the Statistics Denmark registers and variables behind those papers, at the individual level and at the firm level, with a short guide to linking the two sides. The National Patient Register (LPR) entry opens into a longer account: history, what a record contains, tables and variables, pitfalls, access, and the papers on this site that use it. That text lives in `data/lpr.json`, where every statement names its source.
-1. **Author network** (`network.html`): who wrote with whom, coloured by where each author was based, with tables of the most frequent pairs, institutions and all authors.
-1. **Copenhagen vs Aarhus** (`schools.html`): how the themes of papers with University of Copenhagen authors differ from those with Aarhus University authors, with Fisher exact tests; computed from `data/papers.json` and `data/network.json` at build time.
-1. **Publication analysis** (`publication.html`): coefficient charts (with the full regression table behind a toggle) of which paper features go with publication in a Top 5 journal (author team, institutions, data, seniority, citations). The results are stored in `data/publication.json`, produced by `analysis/publication_analysis.py`; the page does not rerun the regression. The page also shows the share of papers written with and without authors based outside Denmark, by journal and period, from `data/authors_ra.json`.
-1. **Research assistants** (`assistants.html`): the research assistants thanked in the acknowledgments: how many, in which papers, and where they went next. The page reads aggregates from `data/authors_ra.json`; names and individual positions are not in the repository, apart from the six assistants who later wrote a paper on this site.
-1. **Funding and thanks** (`acknowledgments.html`): which funders the acknowledgments name and who is thanked for comments, with Top 5 papers compared to the rest, the 30 people thanked most often and a chart of who is thanked together. Aggregates are in `data/acknowledgments.json`, made by `analysis/acknowledgments_analysis.py`.
-1. **Papers per researcher** (`productivity.html`): papers on this site per hundred economics researchers at each Danish institution, with the researcher counts taken from OpenAlex. The numbers are in `data/productivity.json`, made by `analysis/productivity_analysis.py`.
+1. **Variables** (`variables.html`): every variable definition taken from the papers, grouped by what it measures, followed by the Statistics Denmark registers and their variables. The same content is written to `files/beautiful-danish-data-variables.xlsx` at build time.
+1. **Survey** (`survey.html`): the surveys linked to the registers, with questionnaires and codebooks.
+1. **Author network** (`network.html`): who wrote with whom.
+1. **Places and fields** (`schools.html`): the share of papers on each theme for authors in Copenhagen, Aarhus and Odense.
+1. **Publication analysis** (`publication.html`): Top 5 papers against the other journals on the site (labelled Top 6-10): author teams, research assistants, funding and thanks.
 
-## Editing
+`themes.html`, `codebook.html`, `assistants.html` and `acknowledgments.html` were merged into the pages above and now only redirect. "Papers per researcher" (`build_productivity`) is not published for now. The build needs Python 3.12 or later.
 
 All content lives in JSON files under `data/`. The HTML pages are generated from them.
 
