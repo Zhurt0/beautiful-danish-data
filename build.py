@@ -765,6 +765,8 @@ IDEAS = [
      "Most papers here circulated as working papers for years before they appeared in a journal. What changes on the way, in the estimates, the robustness checks and the registers used, and how long does it take?"),
     ("replication", "What is in the replication packages, and how can register-based results be reproduced?",
      "Danish register data cannot be shared, so a replication package can hold only code and instructions for access through Statistics Denmark. What do these packages actually contain, and could someone with approved access reproduce the published results from them?"),
+    ("data-direction", "Does the availability of data shift the direction of economic research?",
+     "Many of the papers here exist because a particular register became available to researchers. Does access to data steer economists towards the questions that data can answer, and away from those it cannot?"),
 ]
 
 def build_ideas():
