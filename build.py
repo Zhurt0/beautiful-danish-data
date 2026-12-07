@@ -71,7 +71,7 @@ STAGES = [
     ("state", "Taxes and the state", 47, "Working life", ["taxation", "politics", "macro"], "Taxes, audits, benefits and the wider economy."),
     ("health", "Health", 55, "Adult life", ["health"], "Illness, hospital stays, prescriptions and what they do to work and family."),
     ("retire", "Retiring and old age", 67, "Ages 60 and up", [], "Leaving work, pensions, care, and what is left to the next generation."),
-    ("legacy", "Looking back", 82, "A whole life", ["inequality", "methods"], "Lifetime inequality, mobility across generations, and how a life is measured."),
+    ("legacy", "Looking back", 95, "A whole life", ["inequality", "methods"], "Lifetime inequality, mobility across generations, and how a life is measured."),
 ]
 STAGE_OF = {t: k for k, _, _, _, ts, _ in STAGES for t in ts}
 # Which stops each paper stands at, judged paper by paper from its summary and sample (not from its theme tags)
@@ -939,7 +939,7 @@ LC_EVENTS = [
 
 
 def _sv(body):
-    return f'<svg viewBox="0 0 220 200" aria-hidden="true">{body}</svg>'
+    return f'<svg viewBox="0 0 220 200" aria-hidden="true"><g filter="url(#paint)">{body}</g></svg>'
 
 
 _N, _B, _S, _P, _M, _W, _SK, _BR = "#03045e", "#3375b1", "#50b1d4", "#a2deed", "#d1eff7", "#ffffff", "#e3bf9f", "#7a5a3c"
@@ -956,15 +956,15 @@ def _person(x, h, shirt, pants, hair, dress=False):
 
 SCENERY = {
     # a pram
-    "born": _sv(f'<path d="M60 120 a55 55 0 0 1 110 0 z" fill="{_B}"/><path d="M60 120 h110 a55 40 0 0 1 -110 0 z" fill="{_N}"/><path d="M170 120 l28 -40" stroke="{_N}" stroke-width="6" stroke-linecap="round"/>'
+    "born": _sv(f'<path d="M60 120 a55 55 0 0 1 110 0 z" fill="{_P}"/><path d="M60 120 h110 a55 40 0 0 1 -110 0 z" fill="{_W}"/><path d="M170 120 l28 -40" stroke="{_W}" stroke-width="6" stroke-linecap="round"/>'
                 f'<circle cx="82" cy="178" r="20" fill="{_W}" stroke="{_N}" stroke-width="6"/><circle cx="150" cy="178" r="20" fill="{_W}" stroke="{_N}" stroke-width="6"/>'),
     # a school with a flag and a bell tower
     "school": _sv(f'<rect x="20" y="90" width="180" height="110" fill="{_W}" stroke="{_N}" stroke-width="5"/><path d="M10 92 L110 40 L210 92 z" fill="{_B}"/><rect x="96" y="150" width="28" height="50" fill="{_N}"/>'
                   + "".join(f'<rect x="{x}" y="112" width="26" height="26" fill="{_P}" stroke="{_N}" stroke-width="3"/>' for x in (36, 76, 118, 158))
                   + f'<circle cx="110" cy="72" r="10" fill="{_W}" stroke="{_N}" stroke-width="3"/><path d="M110 40 v-34" stroke="{_N}" stroke-width="4"/><path d="M110 8 h30 v18 h-30 z" fill="#c8102e"/><path d="M119 8 v18 M110 17 h30" stroke="{_W}" stroke-width="3.5"/>'),
     # a bicycle
-    "youth": _sv(f'<circle cx="56" cy="160" r="36" fill="none" stroke="{_N}" stroke-width="7"/><circle cx="164" cy="160" r="36" fill="none" stroke="{_N}" stroke-width="7"/>'
-                 f'<path d="M56 160 L96 96 L150 96 L164 160 M96 96 L110 160 L56 160 M110 160 L150 96 M86 84 h26 M142 78 l10 18 M136 76 h22" fill="none" stroke="{_B}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>'),
+    "youth": _sv(f'<circle cx="56" cy="160" r="36" fill="none" stroke="{_W}" stroke-width="7"/><circle cx="164" cy="160" r="36" fill="none" stroke="{_W}" stroke-width="7"/>'
+                 f'<path d="M56 160 L96 96 L150 96 L164 160 M96 96 L110 160 L56 160 M110 160 L150 96 M86 84 h26 M142 78 l10 18 M136 76 h22" fill="none" stroke="#fbe17a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>'),
     # an office block
     "work": _sv(f'<rect x="50" y="20" width="120" height="180" fill="{_N}"/>' + "".join(f'<rect x="{x}" y="{y}" width="20" height="18" fill="{_P}"/>' for x in (64, 100, 136) for y in (36, 68, 100, 132))
                 + f'<rect x="96" y="164" width="28" height="36" fill="{_S}"/>'),
@@ -993,6 +993,45 @@ SCENERY = {
     # a tall old tree
     "legacy": _sv(f'<path d="M100 200 q6 -70 -4 -110 h28 q-10 40 -4 110 z" fill="{_BR}"/><circle cx="110" cy="70" r="62" fill="{_N}"/><circle cx="64" cy="96" r="34" fill="{_B}"/><circle cx="160" cy="98" r="36" fill="{_B}"/><circle cx="112" cy="40" r="34" fill="{_S}"/>'),
 }
+
+
+def starry_sky():
+    """A night sky painted in short curling strokes, after Van Gogh: swirls, ringed stars, a crescent moon and dark hills.
+    Drawn with a fixed seed so the picture is the same on every build."""
+    import math, random
+    rnd = random.Random(1889)
+    W, H = 600, 420
+    out = (f'<svg viewBox="0 0 {W} {H}" preserveAspectRatio="xMidYMax slice" aria-hidden="true">'
+           '<defs><filter id="paint" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7" result="n"/>'
+           '<feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G"/></filter>'
+           '<linearGradient id="skyg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#03045e"/><stop offset="0.7" stop-color="#1f4f95"/><stop offset="1" stop-color="#3375b1"/></linearGradient></defs>'
+           f'<rect width="{W}" height="{H}" fill="url(#skyg)"/><g filter="url(#paint)" fill="none" stroke-linecap="round">')
+    cols = ["#50b1d4", "#a2deed", "#d1eff7", "#3375b1", "#ffffff"]
+    # long flowing bands of strokes across the sky
+    for k in range(26):
+        y0 = 20 + k * 13 + rnd.uniform(-5, 5); amp = rnd.uniform(8, 22); ph = rnd.uniform(0, 6.28); wl = rnd.uniform(160, 260)
+        d = "M" + " L".join(f"{x} {y0 + amp * math.sin(x / wl * 6.28 + ph) + 6 * math.sin(x / 47 + ph):.1f}" for x in range(-10, W + 20, 12))
+        out += f'<path d="{d}" stroke="{rnd.choice(cols)}" stroke-width="{rnd.uniform(2.5, 5):.1f}" stroke-dasharray="{rnd.randint(14, 30)} {rnd.randint(8, 18)}" opacity="{rnd.uniform(0.35, 0.8):.2f}"/>'
+    # two big swirls
+    for cx, cy, R, turns in ((250, 150, 78, 3.2), (410, 205, 52, 2.6)):
+        for j in range(3):
+            pts = []
+            for t in range(0, int(turns * 60)):
+                ang = t / 60 * 6.28 + j * 2.1; r = R * t / (turns * 60) + j * 3
+                pts.append(f"{cx + r * math.cos(ang):.1f} {cy + r * math.sin(ang) * 0.8:.1f}")
+            out += f'<path d="M{" L".join(pts)}" stroke="{["#d1eff7", "#50b1d4", "#ffffff"][j]}" stroke-width="{5 - j}" stroke-dasharray="22 10" opacity="0.85"/>'
+    # stars with rings, and a crescent moon
+    for x, y, r in ((70, 60, 9), (150, 34, 6), (330, 48, 8), (470, 90, 10), (540, 40, 6), (110, 150, 6), (560, 170, 7), (40, 220, 5)):
+        for ring, col, w in ((r + 12, "#a2deed", 3), (r + 6, "#f6e08a", 3.5)):
+            out += f'<circle cx="{x}" cy="{y}" r="{ring}" stroke="{col}" stroke-width="{w}" stroke-dasharray="7 5" opacity="0.9"/>'
+        out += f'<circle cx="{x}" cy="{y}" r="{r}" fill="#fbe17a" stroke="none"/>'
+    out += '<circle cx="520" cy="96" r="30" stroke="#f6e08a" stroke-width="4" stroke-dasharray="9 6" opacity="0.8"/><path d="M532 72 a26 26 0 1 0 6 44 a20 20 0 1 1 -6 -44 z" fill="#fbe17a" stroke="none"/>'
+    # hills on the horizon and a cypress
+    out += (f'</g><g filter="url(#paint)"><path d="M0 {H} V{H - 46} Q90 {H - 86} 190 {H - 52} T380 {H - 60} T{W} {H - 44} V{H} z" fill="#03045e"/>'
+            f'<path d="M0 {H} V{H - 24} Q120 {H - 52} 260 {H - 26} T{W} {H - 30} V{H} z" fill="#1b2a6b"/>'
+            f'<path d="M64 {H} q-22 -70 -6 -130 q8 -40 16 -70 q10 34 14 70 q14 62 -4 130 z" fill="#020338"/>'
+            f'<path d="M70 {H - 20} q-8 -60 4 -150 M82 {H - 30} q6 -60 -4 -120" fill="none" stroke="#1f4f95" stroke-width="3" stroke-linecap="round" stroke-dasharray="12 8"/></g></svg>')
+    return out
 
 
 def person_svg():
@@ -1100,7 +1139,7 @@ def build_lifecycle():
     <div class="container life">
         <div class="scene-wrap">
             <div class="scene" id="scene" data-step="{STEP}" data-age="0">
-                <div class="sky"></div>
+                <div class="sky">{starry_sky()}</div>
                 <div class="world" id="world">
                     <div class="ground" style="height:{L + 700}px"></div>
                     {signs}
@@ -1129,7 +1168,7 @@ LIFE_SCRIPT = """    <script>
             var next = i < tops.length - 1 ? tops[i + 1] : tops[i] + stages[i].offsetHeight;
             var f = Math.max(0, Math.min(1, (line - tops[i]) / Math.max(1, next - tops[i])));
             if (line < tops[0]) { i = 0; f = 0; }
-            var a0 = +stages[i].getAttribute('data-age'), a1 = i < stages.length - 1 ? +stages[i + 1].getAttribute('data-age') : a0 + 5;
+            var a0 = +stages[i].getAttribute('data-age'), a1 = i < stages.length - 1 ? +stages[i + 1].getAttribute('data-age') : a0;
             var age = Math.round(a0 + f * (a1 - a0)), z = (i + f) * STEP;
             world.style.transform = 'translateZ(' + z.toFixed(0) + 'px)';
             signs.forEach(function (s) {
