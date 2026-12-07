@@ -578,20 +578,17 @@ table.regvars tr.total td { border-top: 1px solid var(--navy); font-weight: 700;
 .life-intro { padding-bottom: 6px; }
 .life { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 44px; align-items: start; margin-bottom: 30px; }
 .scene-wrap { position: sticky; top: 14px; }
-.scene { position: relative; height: min(620px, calc(100vh - 28px)); border: 1px solid var(--border-color); border-radius: 14px; overflow: hidden; perspective: 620px; perspective-origin: 50% 34%; background: #2d6aa8; }
-.sky { position: absolute; inset: 0 0 30% 0; background: var(--navy); }
+.scene { position: relative; height: min(620px, calc(100vh - 28px)); border: 1px solid var(--border-color); border-radius: 14px; overflow: hidden; perspective: 620px; perspective-origin: 50% 34%; background: #fff; }
+.sky { position: absolute; inset: 0 0 32% 0; background: linear-gradient(#bfe6f3, var(--mist)); }
 .sky svg { display: block; width: 100%; height: 100%; }
 .world { position: absolute; left: 0; right: 0; bottom: 22%; height: 0; transform-style: preserve-3d; transition: transform 0.25s linear; }
 .ground { position: absolute; left: 50%; bottom: 0; width: 1500px; margin-left: -750px; transform-origin: 50% 100%; transform: translateZ(700px) rotateX(90deg);
-    /* a field painted in short strokes, with a pale road down the middle */
     background:
-        repeating-linear-gradient(to bottom, #fbe17a 0 40px, transparent 40px 92px) 50% 0 / 7px 100% no-repeat,
-        repeating-linear-gradient(88deg, transparent 0 9px, rgba(255, 255, 255, 0.22) 9px 12px) 50% 0 / 172px 100% no-repeat,
-        linear-gradient(to right, transparent calc(50% - 86px), #7fc4de calc(50% - 86px), #7fc4de calc(50% + 86px), transparent calc(50% + 86px)),
-        repeating-linear-gradient(72deg, transparent 0 14px, rgba(162, 222, 237, 0.28) 14px 18px),
-        repeating-linear-gradient(-64deg, transparent 0 22px, rgba(3, 4, 94, 0.22) 22px 27px),
-        linear-gradient(#2d6aa8, #3f86bf); }
-.sign { position: absolute; left: 50%; bottom: 0; width: 230px; margin-left: -115px; padding: 10px 12px 12px; text-align: center; font-family: var(--sans); color: var(--navy); background: #fff; border: 2px solid var(--navy); border-radius: 10px; box-shadow: 0 10px 0 -6px var(--navy); transition: opacity 0.25s linear; backface-visibility: hidden; }
+        repeating-linear-gradient(to bottom, #fff 0 46px, transparent 46px 92px) 50% 0 / 6px 100% no-repeat,
+        linear-gradient(to right, transparent calc(50% - 86px), var(--pale) calc(50% - 86px), var(--pale) calc(50% + 86px), transparent calc(50% + 86px)),
+        repeating-linear-gradient(to bottom, rgba(255, 255, 255, 0.35) 0 60px, transparent 60px 120px),
+        linear-gradient(var(--mist), var(--mist)); }
+.sign { position: absolute; left: 50%; bottom: 0; width: 200px; margin-left: -100px; padding: 10px 12px 12px; text-align: center; font-family: var(--sans); color: var(--navy); background: #fff; border: 2px solid var(--navy); border-radius: 10px; box-shadow: 0 10px 0 -6px var(--navy); transition: opacity 0.25s linear; backface-visibility: hidden; }
 .sign::after { content: ""; position: absolute; left: 50%; top: 100%; width: 6px; height: 70px; margin-left: -3px; background: var(--navy); }
 .sign { bottom: 70px; }
 .sign:hover { color: var(--navy); border-color: var(--blue); }
@@ -599,9 +596,9 @@ table.regvars tr.total td { border-top: 1px solid var(--navy); font-weight: 700;
 .sign-title { display: block; font-size: 1rem; font-weight: 700; margin-top: 4px; line-height: 1.2; }
 .sign-n { display: block; font-size: 0.78rem; color: var(--blue); margin-top: 3px; }
 .walker-wrap { position: absolute; left: 50%; bottom: 5%; width: 0; display: flex; justify-content: center; pointer-events: none; }
-.walker { width: 150px; height: 275px; flex: none; overflow: visible; filter: url(#paint); }
+.walker { width: 150px; height: 275px; flex: none; overflow: visible; }
 .fig { display: none; }
-.prop { position: absolute; left: 50%; bottom: 0; width: 300px; margin-left: -150px; transition: opacity 0.25s linear; pointer-events: none; }
+.prop { position: absolute; left: 50%; bottom: 0; width: 470px; margin-left: -235px; transition: opacity 0.25s linear; pointer-events: none; }
 .prop svg { display: block; width: 100%; height: auto; overflow: visible; }
 .scene.baby .f-baby, .scene.child .f-child, .scene.teen .f-teen, .scene.adult .f-adult, .scene.elder .f-elder { display: block; }
 .scene:not(.baby):not(.child):not(.teen):not(.adult):not(.elder) .f-baby { display: block; }
@@ -615,8 +612,8 @@ table.regvars tr.total td { border-top: 1px solid var(--navy); font-weight: 700;
 @keyframes bob { 0%, 100% { transform: translateY(0) rotate(-1.5deg); } 50% { transform: translateY(-3px) rotate(1.5deg); } }
 .bob { transform-origin: 60px 212px; }
 .scene.elder.walking .bob, .scene.elder.walking .leg, .scene.elder.walking .arm { animation-duration: 0.85s; }
-.age-now { position: absolute; left: 16px; top: 12px; font-family: var(--sans); color: #fff; line-height: 1; text-shadow: 0 1px 6px rgba(3, 4, 94, 0.8); }
-.age-now span { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #fbe17a; }
+.age-now { position: absolute; left: 16px; top: 12px; font-family: var(--sans); color: var(--navy); line-height: 1; }
+.age-now span { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--blue); }
 .age-now b { display: block; font-size: 2.6rem; font-variant-numeric: tabular-nums; margin-top: 2px; }
 .stage { padding: 26px 0 30px 18px; border-left: 3px solid var(--border-color); scroll-margin-top: 14px; }
 .stage.on { border-left-color: var(--navy); }
@@ -641,7 +638,7 @@ html[lang^="zh"] .st-j { font-style: italic; }
     .scene { height: 40vh; min-height: 250px; border-radius: 0; border-left: 0; border-right: 0; perspective-origin: 50% 30%; }
     .walker { width: 92px; height: 169px; }
     .sign { width: 150px; margin-left: -75px; }
-    .prop { width: 210px; margin-left: -105px; }
+    .prop { width: 270px; margin-left: -135px; }
     .sign-age { font-size: 1.5rem; } .sign-title { font-size: 0.86rem; }
     .stage { scroll-margin-top: calc(40vh + 10px); }
     .age-now b { font-size: 1.9rem; }

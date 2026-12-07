@@ -938,100 +938,169 @@ LC_EVENTS = [
 ]
 
 
+_N, _B, _S, _P, _M, _W, _SK, _BR, _RED, _SUN = "#03045e", "#3375b1", "#50b1d4", "#a2deed", "#d1eff7", "#ffffff", "#f3cfa9", "#7a5a3c", "#c8102e", "#fbe9a8"
+_G = 220   # ground line of every roadside picture
+
+
 def _sv(body):
-    return f'<svg viewBox="0 0 220 200" aria-hidden="true"><g filter="url(#paint)">{body}</g></svg>'
-
-
-_N, _B, _S, _P, _M, _W, _SK, _BR = "#03045e", "#3375b1", "#50b1d4", "#a2deed", "#d1eff7", "#ffffff", "#e3bf9f", "#7a5a3c"
+    return f'<svg viewBox="0 0 340 220" aria-hidden="true">{body}</svg>'
 
 
 def _person(x, h, shirt, pants, hair, dress=False):
-    """A small standing figure for the roadside scenes; feet at y=200."""
-    top = 200 - h; r = h * 0.11
-    body = (f'<path d="M{x - h * 0.13} {top + 2.4 * r} h{h * 0.26} l{h * 0.1} {h * 0.5} h-{h * 0.46} z" fill="{shirt}"/>' if dress else
-            f'<rect x="{x - h * 0.13}" y="{top + 2.3 * r}" width="{h * 0.26}" height="{h * 0.36}" rx="{h * 0.05}" fill="{shirt}"/>'
-            f'<rect x="{x - h * 0.11}" y="{top + 2.3 * r + h * 0.34}" width="{h * 0.1}" height="{h * 0.42}" rx="3" fill="{pants}"/><rect x="{x + h * 0.01}" y="{top + 2.3 * r + h * 0.34}" width="{h * 0.1}" height="{h * 0.42}" rx="3" fill="{pants}"/>')
-    return body + f'<circle cx="{x}" cy="{top + r}" r="{r}" fill="{_SK}"/><path d="M{x - r} {top + r} a{r} {r} 0 0 1 {2 * r} 0 z" fill="{hair}"/>'
+    """A small standing figure in the same chunky style as the walker; feet on the ground line."""
+    top = _G - h; r = h * 0.17
+    legs = "" if dress else (f'<rect x="{x - h * 0.13:.1f}" y="{_G - h * 0.3:.1f}" width="{h * 0.12:.1f}" height="{h * 0.3:.1f}" rx="3" fill="{pants}"/>'
+                              f'<rect x="{x + h * 0.01:.1f}" y="{_G - h * 0.3:.1f}" width="{h * 0.12:.1f}" height="{h * 0.3:.1f}" rx="3" fill="{pants}"/>')
+    body = (f'<path d="M{x - h * 0.14:.1f} {top + 1.9 * r:.1f} h{h * 0.28:.1f} l{h * 0.12:.1f} {h - 1.9 * r:.1f} h-{h * 0.52:.1f} z" fill="{shirt}"/>' if dress else
+            f'<rect x="{x - h * 0.17:.1f}" y="{top + 1.85 * r:.1f}" width="{h * 0.34:.1f}" height="{h * 0.4:.1f}" rx="{h * 0.07:.1f}" fill="{shirt}"/>')
+    return (legs + body + f'<rect x="{x - r:.1f}" y="{top:.1f}" width="{2 * r:.1f}" height="{1.9 * r:.1f}" rx="{r * 0.75:.1f}" fill="{_SK}"/>'
+            f'<path d="M{x - r:.1f} {top + r * 0.8:.1f} q0 -{r:.1f} {r:.1f} -{r:.1f} q{r:.1f} 0 {r:.1f} {r:.1f} q-{r:.1f} -{r * 0.4:.1f} -{2 * r:.1f} 0 z" fill="{hair}"/>'
+            f'<circle cx="{x - r * 0.38:.1f}" cy="{top + r:.1f}" r="{max(1.1, r * 0.13):.1f}" fill="{_N}"/><circle cx="{x + r * 0.38:.1f}" cy="{top + r:.1f}" r="{max(1.1, r * 0.13):.1f}" fill="{_N}"/>')
+
+
+def _tree(x, h, c1=None, c2=None):
+    c1 = c1 or _B; c2 = c2 or _S
+    return (f'<rect x="{x - 4}" y="{_G - h * 0.45:.0f}" width="8" height="{h * 0.45:.0f}" fill="{_BR}"/><circle cx="{x}" cy="{_G - h * 0.68:.0f}" r="{h * 0.3:.0f}" fill="{c1}"/>'
+            f'<circle cx="{x - h * 0.17:.0f}" cy="{_G - h * 0.55:.0f}" r="{h * 0.18:.0f}" fill="{c2}"/><circle cx="{x + h * 0.18:.0f}" cy="{_G - h * 0.58:.0f}" r="{h * 0.16:.0f}" fill="{c2}"/>')
+
+
+def _bush(x, r=14):
+    return f'<circle cx="{x}" cy="{_G - r * 0.6:.0f}" r="{r}" fill="{_S}"/><circle cx="{x + r:.0f}" cy="{_G - r * 0.45:.0f}" r="{r * 0.75:.0f}" fill="{_B}"/>'
+
+
+def _lamp(x, h=120):
+    return (f'<rect x="{x - 2.5}" y="{_G - h}" width="5" height="{h}" fill="{_N}"/><path d="M{x} {_G - h} q0 -12 16 -12" fill="none" stroke="{_N}" stroke-width="5"/>'
+            f'<circle cx="{x + 18}" cy="{_G - h - 10}" r="7" fill="{_SUN}" stroke="{_N}" stroke-width="2.5"/>')
+
+
+def _flag(x, top):
+    return (f'<rect x="{x - 2}" y="{top}" width="4" height="{_G - top}" fill="{_N}"/><rect x="{x + 2}" y="{top + 2}" width="36" height="24" fill="{_RED}"/>'
+            f'<path d="M{x + 13} {top + 2} v24 M{x + 2} {top + 14} h36" stroke="{_W}" stroke-width="4.5"/>')
+
+
+def _win(x, y, w=18, h=18, lit=False):
+    return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="2" fill="{_SUN if lit else _P}" stroke="{_N}" stroke-width="2.5"/><path d="M{x + w / 2} {y} v{h} M{x} {y + h / 2} h{w}" stroke="{_N}" stroke-width="1.5"/>'
+
+
+def _car(x, body):
+    return (f'<path d="M{x} {_G - 10} v-18 q0 -6 6 -6 h14 l10 -16 h36 l12 16 h14 q6 0 6 6 v18 z" fill="{body}"/><path d="M{x + 34} {_G - 34} l7 -11 h13 v11 z M{x + 58} {_G - 34} v-11 h10 l8 11 z" fill="{_M}"/>'
+            f'<circle cx="{x + 24}" cy="{_G - 10}" r="10" fill="{_N}"/><circle cx="{x + 24}" cy="{_G - 10}" r="4" fill="{_W}"/><circle cx="{x + 76}" cy="{_G - 10}" r="10" fill="{_N}"/><circle cx="{x + 76}" cy="{_G - 10}" r="4" fill="{_W}"/>')
 
 
 SCENERY = {
-    # a pram
-    "born": _sv(f'<path d="M60 120 a55 55 0 0 1 110 0 z" fill="{_P}"/><path d="M60 120 h110 a55 40 0 0 1 -110 0 z" fill="{_W}"/><path d="M170 120 l28 -40" stroke="{_W}" stroke-width="6" stroke-linecap="round"/>'
-                f'<circle cx="82" cy="178" r="20" fill="{_W}" stroke="{_N}" stroke-width="6"/><circle cx="150" cy="178" r="20" fill="{_W}" stroke="{_N}" stroke-width="6"/>'),
-    # a school with a flag and a bell tower
-    "school": _sv(f'<rect x="20" y="90" width="180" height="110" fill="{_W}" stroke="{_N}" stroke-width="5"/><path d="M10 92 L110 40 L210 92 z" fill="{_B}"/><rect x="96" y="150" width="28" height="50" fill="{_N}"/>'
-                  + "".join(f'<rect x="{x}" y="112" width="26" height="26" fill="{_P}" stroke="{_N}" stroke-width="3"/>' for x in (36, 76, 118, 158))
-                  + f'<circle cx="110" cy="72" r="10" fill="{_W}" stroke="{_N}" stroke-width="3"/><path d="M110 40 v-34" stroke="{_N}" stroke-width="4"/><path d="M110 8 h30 v18 h-30 z" fill="#c8102e"/><path d="M119 8 v18 M110 17 h30" stroke="{_W}" stroke-width="3.5"/>'),
-    # a bicycle
-    "youth": _sv(f'<circle cx="56" cy="160" r="36" fill="none" stroke="{_W}" stroke-width="7"/><circle cx="164" cy="160" r="36" fill="none" stroke="{_W}" stroke-width="7"/>'
-                 f'<path d="M56 160 L96 96 L150 96 L164 160 M96 96 L110 160 L56 160 M110 160 L150 96 M86 84 h26 M142 78 l10 18 M136 76 h22" fill="none" stroke="#fbe17a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>'),
-    # an office block
-    "work": _sv(f'<rect x="50" y="20" width="120" height="180" fill="{_N}"/>' + "".join(f'<rect x="{x}" y="{y}" width="20" height="18" fill="{_P}"/>' for x in (64, 100, 136) for y in (36, 68, 100, 132))
-                + f'<rect x="96" y="164" width="28" height="36" fill="{_S}"/>'),
-    # suitcases
-    "arrive": _sv(f'<rect x="40" y="96" width="92" height="104" rx="10" fill="{_B}"/><path d="M66 96 v-18 a8 8 0 0 1 8 -8 h24 a8 8 0 0 1 8 8 v18" fill="none" stroke="{_N}" stroke-width="7"/><path d="M40 130 h92 M40 166 h92" stroke="{_N}" stroke-width="5"/>'
-                  f'<rect x="124" y="138" width="64" height="62" rx="8" fill="{_S}" stroke="{_N}" stroke-width="5"/><path d="M144 138 v-10 h24 v10" fill="none" stroke="{_N}" stroke-width="5"/>'),
-    # a couple with a child, under a heart
-    "family": _sv(_person(72, 150, _N, "#2b3350", "#2d2118") + _person(132, 142, _W, _W, "#5a3d28", dress=True) + _person(104, 72, _S, _B, "#5a3d28")
-                  + '<path d="M102 22 c-12 -16 -34 0 -22 16 l22 22 l22 -22 c12 -16 -10 -32 -22 -16 z" fill="#c8102e"/>'),
-    # a house
-    "money": _sv(f'<path d="M20 104 L110 30 L200 104 z" fill="{_N}"/><rect x="38" y="104" width="144" height="96" fill="{_W}" stroke="{_N}" stroke-width="5"/><rect x="96" y="140" width="30" height="60" fill="{_B}"/>'
-                 f'<rect x="54" y="122" width="28" height="28" fill="{_P}" stroke="{_N}" stroke-width="3"/><rect x="140" y="122" width="28" height="28" fill="{_P}" stroke="{_N}" stroke-width="3"/><rect x="150" y="44" width="16" height="34" fill="{_N}"/>'),
-    # a factory
-    "firm": _sv(f'<rect x="150" y="20" width="26" height="110" fill="{_B}"/><circle cx="170" cy="10" r="12" fill="{_M}"/><circle cx="190" cy="-2" r="9" fill="{_M}"/>'
-                f'<path d="M14 200 V110 L64 136 V110 L114 136 V110 L164 136 H206 V200 z" fill="{_N}"/>' + "".join(f'<rect x="{x}" y="156" width="22" height="22" fill="{_P}"/>' for x in (32, 78, 124, 168))),
-    # a public building with columns
-    "state": _sv(f'<path d="M14 82 L110 26 L206 82 z" fill="{_N}"/><rect x="20" y="82" width="180" height="14" fill="{_B}"/>' + "".join(f'<rect x="{x}" y="96" width="16" height="84" fill="{_W}" stroke="{_N}" stroke-width="4"/>' for x in (32, 68, 102, 136, 172))
-                 + f'<rect x="14" y="180" width="192" height="20" fill="{_N}"/>'),
-    # a hospital
-    "health": _sv(f'<rect x="30" y="50" width="160" height="150" fill="{_W}" stroke="{_N}" stroke-width="5"/><rect x="88" y="14" width="44" height="44" fill="{_W}" stroke="{_N}" stroke-width="5"/>'
-                  f'<path d="M110 22 v28 M96 36 h28" stroke="#c8102e" stroke-width="9"/>' + "".join(f'<rect x="{x}" y="{y}" width="24" height="22" fill="{_P}" stroke="{_N}" stroke-width="3"/>' for x in (46, 98, 150) for y in (74, 112))
-                  + f'<rect x="94" y="156" width="32" height="44" fill="{_B}"/>'),
-    # a bench under a tree
-    "retire": _sv(f'<rect x="150" y="84" width="14" height="116" fill="{_BR}"/><circle cx="157" cy="62" r="52" fill="{_B}"/><circle cx="124" cy="84" r="30" fill="{_S}"/><circle cx="188" cy="88" r="26" fill="{_S}"/>'
-                  f'<rect x="14" y="140" width="110" height="10" rx="3" fill="{_BR}"/><rect x="14" y="116" width="110" height="9" rx="3" fill="{_BR}"/><path d="M24 116 v84 M114 116 v84" stroke="{_N}" stroke-width="6"/>'),
-    # a tall old tree
-    "legacy": _sv(f'<path d="M100 200 q6 -70 -4 -110 h28 q-10 40 -4 110 z" fill="{_BR}"/><circle cx="110" cy="70" r="62" fill="{_N}"/><circle cx="64" cy="96" r="34" fill="{_B}"/><circle cx="160" cy="98" r="36" fill="{_B}"/><circle cx="112" cy="40" r="34" fill="{_S}"/>'),
+    # nursery: pram, teddy bear, building blocks, a mobile of stars
+    "born": _sv(
+        f'<path d="M150 132 a58 58 0 0 1 116 0 z" fill="{_B}"/><path d="M150 132 a58 58 0 0 1 58 -58 v58 z" fill="{_S}"/><path d="M146 132 h124 a62 44 0 0 1 -124 0 z" fill="{_N}"/>'
+        f'<path d="M270 132 l30 -44" stroke="{_N}" stroke-width="6" stroke-linecap="round"/><path d="M176 172 l-10 22 M240 172 l10 22" stroke="{_N}" stroke-width="5"/>'
+        f'<circle cx="166" cy="198" r="20" fill="{_W}" stroke="{_N}" stroke-width="6"/><circle cx="166" cy="198" r="5" fill="{_N}"/><circle cx="250" cy="198" r="20" fill="{_W}" stroke="{_N}" stroke-width="6"/><circle cx="250" cy="198" r="5" fill="{_N}"/>'
+        # teddy
+        f'<circle cx="66" cy="186" r="26" fill="{_BR}"/><circle cx="66" cy="148" r="20" fill="{_BR}"/><circle cx="50" cy="132" r="8" fill="{_BR}"/><circle cx="82" cy="132" r="8" fill="{_BR}"/><circle cx="66" cy="154" r="9" fill="{_SK}"/>'
+        f'<circle cx="59" cy="144" r="2.4" fill="{_N}"/><circle cx="73" cy="144" r="2.4" fill="{_N}"/><circle cx="66" cy="152" r="2.6" fill="{_N}"/><circle cx="66" cy="190" r="13" fill="{_SK}"/>'
+        f'<circle cx="42" cy="206" r="10" fill="{_BR}"/><circle cx="90" cy="206" r="10" fill="{_BR}"/>'
+        # blocks
+        + "".join(f'<rect x="{x}" y="{y}" width="24" height="24" rx="3" fill="{c}" stroke="{_N}" stroke-width="2.5"/><text x="{x + 12}" y="{y + 18}" text-anchor="middle" font-size="16" font-weight="700" font-family="sans-serif" fill="{_N}">{t}</text>'
+                  for x, y, c, t in ((100, 196, _SUN, "A"), (124, 196, _P, "B"), (112, 172, _W, "C")))
+        # mobile
+        + f'<path d="M190 8 h80 M200 8 v22 M230 8 v34 M260 8 v20" stroke="{_N}" stroke-width="2.5"/>'
+        + "".join(f'<path d="M{x} {y - 9} l3 6 l7 1 l-5 5 l1 7 l-6 -3 l-6 3 l1 -7 l-5 -5 l7 -1 z" fill="{_SUN}" stroke="{_N}" stroke-width="1.5"/>' for x, y in ((200, 40), (230, 52), (260, 38)))),
+    # school: building with clock and flag, playground, children
+    "school": _sv(
+        _tree(30, 110) + f'<rect x="70" y="108" width="210" height="112" fill="{_W}" stroke="{_N}" stroke-width="5"/><path d="M58 110 L175 48 L292 110 z" fill="{_B}" stroke="{_N}" stroke-width="5" stroke-linejoin="round"/>'
+        f'<circle cx="175" cy="86" r="13" fill="{_W}" stroke="{_N}" stroke-width="3"/><path d="M175 86 v-8 M175 86 h6" stroke="{_N}" stroke-width="2.5" stroke-linecap="round"/>'
+        + "".join(_win(x, 126, 26, 26) for x in (86, 124, 200, 238)) + "".join(_win(x, 170, 26, 26) for x in (86, 238))
+        + f'<path d="M150 220 v-52 a25 25 0 0 1 50 0 v52 z" fill="{_N}"/><circle cx="191" cy="194" r="3" fill="{_SUN}"/><rect x="140" y="212" width="70" height="8" fill="{_S}"/>'
+        + _flag(175, 6) + _person(308, 62, _S, _N, "#5a3d28") + _person(326, 54, _RED, _B, "#2d2118") + f'<circle cx="292" cy="212" r="8" fill="{_W}" stroke="{_N}" stroke-width="2.5"/>'),
+    # youth: bicycle, a stack of books with a graduation cap, a street lamp
+    "youth": _sv(
+        _lamp(40, 150) + f'<circle cx="120" cy="178" r="38" fill="none" stroke="{_N}" stroke-width="7"/><circle cx="236" cy="178" r="38" fill="none" stroke="{_N}" stroke-width="7"/>'
+        + "".join(f'<path d="M{cx} 178 l{dx} {dy}" stroke="{_N}" stroke-width="1.5"/>' for cx in (120, 236) for dx, dy in ((0, -38), (33, -19), (33, 19), (0, 38), (-33, 19), (-33, -19)))
+        + f'<path d="M120 178 L164 108 L222 108 L236 178 M164 108 L178 178 L120 178 M178 178 L222 108 M152 94 h28 M214 86 l10 22 M206 84 h24" fill="none" stroke="{_B}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>'
+        f'<circle cx="178" cy="178" r="8" fill="{_N}"/><rect x="146" y="88" width="34" height="8" rx="4" fill="{_N}"/>'
+        f'<rect x="270" y="200" width="56" height="12" rx="2" fill="{_B}"/><rect x="274" y="188" width="50" height="12" rx="2" fill="{_SUN}" stroke="{_N}" stroke-width="2"/><rect x="268" y="176" width="54" height="12" rx="2" fill="{_S}"/><rect x="268" y="212" width="60" height="8" rx="2" fill="{_N}"/>'
+        f'<path d="M262 160 l33 -14 l33 14 l-33 14 z" fill="{_N}"/><path d="M278 167 v9 q17 9 34 0 v-9" fill="{_N}"/><path d="M328 160 v18" stroke="{_SUN}" stroke-width="3"/><circle cx="328" cy="180" r="4" fill="{_SUN}"/>'),
+    # work: an office district
+    "work": _sv(
+        f'<rect x="30" y="70" width="84" height="150" fill="{_B}" stroke="{_N}" stroke-width="4"/>' + "".join(_win(x, y, 16, 16, lit=(x + y) % 3 == 0) for x in (42, 64, 86) for y in (84, 110, 136, 162))
+        + f'<rect x="124" y="14" width="112" height="206" fill="{_N}"/>' + "".join(f'<rect x="{x}" y="{y}" width="18" height="16" rx="2" fill="{_SUN if (x * 7 + y) % 5 == 0 else _P}"/>' for x in (136, 162, 188, 212) for y in range(28, 168, 26))
+        + f'<rect x="160" y="184" width="40" height="36" fill="{_S}"/><path d="M180 184 v36" stroke="{_N}" stroke-width="2"/><path d="M150 184 h60 l8 -12 h-76 z" fill="{_RED}"/>'
+        f'<rect x="246" y="104" width="70" height="116" fill="{_W}" stroke="{_N}" stroke-width="4"/>' + "".join(_win(x, y, 16, 16) for x in (256, 290) for y in (116, 144, 172))
+        + _bush(28, 11) + _person(232, 60, _N, "#2b3350", "#2d2118") + f'<rect x="244" y="196" width="16" height="12" rx="2" fill="{_BR}"/>'),
+    # arriving: suitcases, a signpost and an aeroplane
+    "arrive": _sv(
+        f'<path d="M40 44 l70 -14 l-8 -14 l10 -2 l22 12 l40 -8 q16 -2 6 8 l-40 14 l-6 26 l-10 2 l-4 -22 l-36 12 l-8 14 l-8 2 l2 -18 l-22 -4 z" fill="{_W}" stroke="{_N}" stroke-width="3.5" stroke-linejoin="round"/>'
+        f'<rect x="258" y="70" width="7" height="150" fill="{_BR}"/><path d="M265 80 h52 l12 12 l-12 12 h-52 z" fill="{_B}" stroke="{_N}" stroke-width="3"/><path d="M258 116 h-52 l-12 12 l12 12 h52 z" fill="{_W}" stroke="{_N}" stroke-width="3"/>'
+        f'<rect x="60" y="112" width="100" height="108" rx="10" fill="{_B}" stroke="{_N}" stroke-width="4"/><path d="M88 112 v-18 a8 8 0 0 1 8 -8 h28 a8 8 0 0 1 8 8 v18" fill="none" stroke="{_N}" stroke-width="7"/><path d="M60 146 h100 M60 186 h100" stroke="{_N}" stroke-width="4"/>'
+        f'<rect x="76" y="124" width="26" height="16" rx="3" fill="{_SUN}" stroke="{_N}" stroke-width="2"/><circle cx="132" cy="166" r="9" fill="{_RED}"/>'
+        f'<rect x="150" y="154" width="72" height="66" rx="8" fill="{_S}" stroke="{_N}" stroke-width="4"/><path d="M172 154 v-10 h28 v10" fill="none" stroke="{_N}" stroke-width="5"/><path d="M150 186 h72" stroke="{_N}" stroke-width="3"/>'
+        f'<rect x="30" y="176" width="34" height="44" rx="6" fill="{_W}" stroke="{_N}" stroke-width="4"/><path d="M40 176 v-10 h14 v10" fill="none" stroke="{_N}" stroke-width="4"/>'),
+    # family: a wedding arch with flowers, the couple, a child, balloons
+    "family": _sv(
+        f'<path d="M70 220 V96 a100 100 0 0 1 200 0 V220" fill="none" stroke="{_W}" stroke-width="12"/><path d="M70 220 V96 a100 100 0 0 1 200 0 V220" fill="none" stroke="{_N}" stroke-width="3"/>'
+        + "".join(f'<circle cx="{x}" cy="{y}" r="9" fill="{c}"/><circle cx="{x}" cy="{y}" r="3.5" fill="{_SUN}"/>' for x, y, c in ((70, 150, _RED), (76, 100, _S), (100, 52, _RED), (140, 18, _P), (170, -2, _RED), (200, 18, _S), (240, 52, _RED), (264, 100, _P), (270, 150, _RED), (70, 190, _P), (270, 190, _S)))
+        + _person(138, 118, _N, "#2b3350", "#2d2118") + _person(200, 110, _W, _W, "#5a3d28", dress=True)
+        + f'<path d="M186 96 q14 -6 28 0 l8 30 q-22 -10 -44 0 z" fill="{_W}" opacity="0.7"/><circle cx="168" cy="176" r="9" fill="{_RED}"/><circle cx="160" cy="184" r="6" fill="{_SUN}"/><circle cx="176" cy="186" r="6" fill="{_P}"/>'
+        + _person(170, 46, _S, _B, "#5a3d28")
+        + f'<path d="M170 60 c-12 -16 -34 0 -22 16 l22 22 l22 -22 c12 -16 -10 -32 -22 -16 z" fill="{_RED}"/>'
+        + f'<path d="M36 210 q-6 -50 4 -86" stroke="{_N}" stroke-width="2" fill="none"/><ellipse cx="42" cy="104" rx="16" ry="20" fill="{_S}"/><path d="M26 212 q0 -40 -8 -66" stroke="{_N}" stroke-width="2" fill="none"/><ellipse cx="16" cy="126" rx="14" ry="18" fill="{_SUN}"/>'
+        + f'<path d="M306 212 q6 -50 -2 -92" stroke="{_N}" stroke-width="2" fill="none"/><ellipse cx="302" cy="100" rx="16" ry="20" fill="{_RED}"/>'),
+    # home and money: a house with a garden, fence, car and a For Sale sign turned Sold
+    "money": _sv(
+        _tree(302, 130) + f'<rect x="196" y="56" width="18" height="40" fill="{_N}"/><path d="M40 116 L140 36 L240 116 z" fill="{_N}"/><rect x="58" y="116" width="164" height="104" fill="{_W}" stroke="{_N}" stroke-width="5"/>'
+        + _win(74, 134, 32, 32, lit=True) + _win(174, 134, 32, 32) + f'<circle cx="140" cy="86" r="12" fill="{_P}" stroke="{_W}" stroke-width="3"/>'
+        f'<path d="M122 220 v-56 h36 v56 z" fill="{_B}"/><circle cx="150" cy="194" r="3" fill="{_SUN}"/><rect x="114" y="212" width="52" height="8" fill="{_S}"/>'
+        + "".join(f'<path d="M{x} 220 v-26 l5 -6 l5 6 v26 z" fill="{_W}" stroke="{_N}" stroke-width="2"/>' for x in range(0, 56, 14)) + f'<path d="M0 204 h56" stroke="{_N}" stroke-width="2.5"/>'
+        + f'<rect x="246" y="150" width="4" height="70" fill="{_N}"/><rect x="232" y="138" width="34" height="22" rx="2" fill="{_RED}"/><text x="249" y="154" text-anchor="middle" font-size="11" font-weight="700" font-family="sans-serif" fill="{_W}">SOLD</text>'
+        + _bush(226, 10)),
+    # the firm: factory with chimneys, a lorry and crates
+    "firm": _sv(
+        f'<rect x="196" y="20" width="24" height="120" fill="{_B}" stroke="{_N}" stroke-width="3"/><rect x="230" y="50" width="20" height="90" fill="{_S}" stroke="{_N}" stroke-width="3"/>'
+        f'<circle cx="212" cy="6" r="13" fill="{_M}"/><circle cx="232" cy="-8" r="10" fill="{_M}"/><circle cx="244" cy="38" r="9" fill="{_M}"/><circle cx="258" cy="26" r="7" fill="{_M}"/>'
+        f'<path d="M20 220 V118 L72 146 V118 L124 146 V118 L176 146 H270 V220 z" fill="{_N}"/>' + "".join(_win(x, 164, 24, 22, lit=x == 86) for x in (36, 86, 136, 186))
+        + f'<rect x="226" y="176" width="34" height="44" fill="{_S}"/><path d="M226 187 h34 M226 198 h34 M226 209 h34" stroke="{_N}" stroke-width="2"/>'
+        f'<rect x="268" y="170" width="46" height="34" rx="3" fill="{_W}" stroke="{_N}" stroke-width="3"/><path d="M314 180 h14 l10 12 v12 h-24 z" fill="{_B}" stroke="{_N}" stroke-width="3"/><rect x="318" y="184" width="10" height="8" fill="{_M}"/>'
+        f'<circle cx="282" cy="208" r="9" fill="{_N}"/><circle cx="282" cy="208" r="3.5" fill="{_W}"/><circle cx="324" cy="208" r="9" fill="{_N}"/><circle cx="324" cy="208" r="3.5" fill="{_W}"/>'
+        + "".join(f'<rect x="{x}" y="{y}" width="20" height="18" fill="{_BR}" stroke="{_N}" stroke-width="2"/><path d="M{x} {y} l20 18 M{x + 20} {y} l-20 18" stroke="{_N}" stroke-width="1.2"/>' for x, y in ((0, 202), (0, 184))),
+    ),
+    # the state: a public building with columns, steps and the flag
+    "state": _sv(
+        _flag(34, 30) + f'<path d="M64 92 L180 28 L296 92 z" fill="{_N}"/><circle cx="180" cy="66" r="12" fill="{_SUN}" stroke="{_W}" stroke-width="3"/><rect x="70" y="92" width="220" height="14" fill="{_B}"/>'
+        + "".join(f'<rect x="{x}" y="106" width="18" height="78" fill="{_W}" stroke="{_N}" stroke-width="3.5"/><path d="M{x + 6} 110 v70 M{x + 12} 110 v70" stroke="{_P}" stroke-width="1.5"/>' for x in (82, 122, 162, 202, 242, 262) if x != 262)
+        + f'<rect x="262" y="106" width="18" height="78" fill="{_W}" stroke="{_N}" stroke-width="3.5"/><rect x="146" y="130" width="10" height="54" fill="{_N}"/>'
+        f'<rect x="64" y="184" width="232" height="12" fill="{_W}" stroke="{_N}" stroke-width="3"/><rect x="52" y="196" width="256" height="12" fill="{_W}" stroke="{_N}" stroke-width="3"/><rect x="40" y="208" width="280" height="12" fill="{_N}"/>'
+        + _person(316, 58, _B, _N, "#2d2118") + f'<rect x="322" y="184" width="14" height="18" fill="{_W}" stroke="{_N}" stroke-width="2"/>'),
+    # health: a hospital and an ambulance
+    "health": _sv(
+        f'<rect x="20" y="64" width="190" height="156" fill="{_W}" stroke="{_N}" stroke-width="5"/><rect x="86" y="22" width="58" height="50" fill="{_W}" stroke="{_N}" stroke-width="5"/><path d="M115 32 v30 M100 47 h30" stroke="{_RED}" stroke-width="10"/>'
+        + "".join(_win(x, y, 26, 24, lit=(x == 92 and y == 126)) for x in (36, 92, 164 - 16) for y in (88, 126))
+        + f'<path d="M92 220 v-52 h46 v52 z" fill="{_S}"/><path d="M115 168 v52" stroke="{_N}" stroke-width="2.5"/><path d="M80 168 h70 l6 -10 h-82 z" fill="{_B}"/>'
+        f'<path d="M224 208 v-46 q0 -6 6 -6 h62 l22 20 q6 6 6 12 v20 z" fill="{_W}" stroke="{_N}" stroke-width="4" stroke-linejoin="round"/><path d="M292 160 l18 18 h-18 z" fill="{_M}" stroke="{_N}" stroke-width="2.5"/>'
+        f'<path d="M258 168 v22 M247 179 h22" stroke="{_RED}" stroke-width="7"/><rect x="262" y="146" width="12" height="10" rx="3" fill="{_B}"/><path d="M224 196 h96" stroke="{_RED}" stroke-width="4"/>'
+        f'<circle cx="246" cy="210" r="10" fill="{_N}"/><circle cx="246" cy="210" r="4" fill="{_W}"/><circle cx="300" cy="210" r="10" fill="{_N}"/><circle cx="300" cy="210" r="4" fill="{_W}"/>'),
+    # old age: a park bench under a tree, a lamp, an older couple
+    "retire": _sv(
+        _tree(250, 190) + _lamp(30, 140)
+        + f'<rect x="76" y="162" width="130" height="10" rx="3" fill="{_BR}"/><rect x="76" y="136" width="130" height="8" rx="3" fill="{_BR}"/><rect x="76" y="148" width="130" height="8" rx="3" fill="{_BR}"/><path d="M86 136 v84 M196 136 v84 M86 172 l-10 48 M196 172 l10 48" stroke="{_N}" stroke-width="6" stroke-linecap="round"/>'
+        + f'<g transform="translate(0 -52)">' + _person(118, 64, _S, "#4a5672", "#dfe4ea") + _person(160, 60, _P, "#4a5672", "#dfe4ea", dress=True) + '</g>'
+        + f'<path d="M286 40 q6 -8 12 0 q6 -8 12 0" fill="none" stroke="{_N}" stroke-width="2.5" stroke-linecap="round"/><path d="M308 62 q5 -7 10 0 q5 -7 10 0" fill="none" stroke="{_N}" stroke-width="2.5" stroke-linecap="round"/>'
+        + _bush(300, 12)),
+    # looking back: an old tree with a swing, three generations beside it
+    "legacy": _sv(
+        f'<path d="M160 220 q8 -80 -6 -124 h36 q-14 44 -6 124 z" fill="{_BR}"/><path d="M168 130 q-40 -10 -62 -40 M184 124 q40 -14 64 -44" stroke="{_BR}" stroke-width="10" fill="none" stroke-linecap="round"/>'
+        f'<circle cx="172" cy="62" r="66" fill="{_N}"/><circle cx="108" cy="84" r="40" fill="{_B}"/><circle cx="238" cy="80" r="42" fill="{_B}"/><circle cx="172" cy="30" r="38" fill="{_S}"/><circle cx="130" cy="44" r="22" fill="{_S}"/><circle cx="214" cy="46" r="22" fill="{_P}"/>'
+        f'<path d="M232 110 v70 M258 110 v70" stroke="{_N}" stroke-width="2.5"/><rect x="226" y="178" width="38" height="7" rx="2" fill="{_BR}"/>'
+        + _person(40, 70, _S, "#4a5672", "#dfe4ea") + _person(76, 80, _N, "#2b3350", "#2d2118") + _person(108, 44, _RED, _B, "#5a3d28")
+        + f'<circle cx="300" cy="60" r="26" fill="{_SUN}"/>'),
 }
 
 
-def starry_sky():
-    """A night sky painted in short curling strokes, after Van Gogh: swirls, ringed stars, a crescent moon and dark hills.
-    Drawn with a fixed seed so the picture is the same on every build."""
-    import math, random
-    rnd = random.Random(1889)
-    W, H = 600, 420
-    out = (f'<svg viewBox="0 0 {W} {H}" preserveAspectRatio="xMidYMax slice" aria-hidden="true">'
-           '<defs><filter id="paint" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7" result="n"/>'
-           '<feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G"/></filter>'
-           '<linearGradient id="skyg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#03045e"/><stop offset="0.7" stop-color="#1f4f95"/><stop offset="1" stop-color="#3375b1"/></linearGradient></defs>'
-           f'<rect width="{W}" height="{H}" fill="url(#skyg)"/><g filter="url(#paint)" fill="none" stroke-linecap="round">')
-    cols = ["#50b1d4", "#a2deed", "#d1eff7", "#3375b1", "#ffffff"]
-    # long flowing bands of strokes across the sky
-    for k in range(26):
-        y0 = 20 + k * 13 + rnd.uniform(-5, 5); amp = rnd.uniform(8, 22); ph = rnd.uniform(0, 6.28); wl = rnd.uniform(160, 260)
-        d = "M" + " L".join(f"{x} {y0 + amp * math.sin(x / wl * 6.28 + ph) + 6 * math.sin(x / 47 + ph):.1f}" for x in range(-10, W + 20, 12))
-        out += f'<path d="{d}" stroke="{rnd.choice(cols)}" stroke-width="{rnd.uniform(2.5, 5):.1f}" stroke-dasharray="{rnd.randint(14, 30)} {rnd.randint(8, 18)}" opacity="{rnd.uniform(0.35, 0.8):.2f}"/>'
-    # two big swirls
-    for cx, cy, R, turns in ((250, 150, 78, 3.2), (410, 205, 52, 2.6)):
-        for j in range(3):
-            pts = []
-            for t in range(0, int(turns * 60)):
-                ang = t / 60 * 6.28 + j * 2.1; r = R * t / (turns * 60) + j * 3
-                pts.append(f"{cx + r * math.cos(ang):.1f} {cy + r * math.sin(ang) * 0.8:.1f}")
-            out += f'<path d="M{" L".join(pts)}" stroke="{["#d1eff7", "#50b1d4", "#ffffff"][j]}" stroke-width="{5 - j}" stroke-dasharray="22 10" opacity="0.85"/>'
-    # stars with rings, and a crescent moon
-    for x, y, r in ((70, 60, 9), (150, 34, 6), (330, 48, 8), (470, 90, 10), (540, 40, 6), (110, 150, 6), (560, 170, 7), (40, 220, 5)):
-        for ring, col, w in ((r + 12, "#a2deed", 3), (r + 6, "#f6e08a", 3.5)):
-            out += f'<circle cx="{x}" cy="{y}" r="{ring}" stroke="{col}" stroke-width="{w}" stroke-dasharray="7 5" opacity="0.9"/>'
-        out += f'<circle cx="{x}" cy="{y}" r="{r}" fill="#fbe17a" stroke="none"/>'
-    out += '<circle cx="520" cy="96" r="30" stroke="#f6e08a" stroke-width="4" stroke-dasharray="9 6" opacity="0.8"/><path d="M532 72 a26 26 0 1 0 6 44 a20 20 0 1 1 -6 -44 z" fill="#fbe17a" stroke="none"/>'
-    # hills on the horizon and a cypress
-    out += (f'</g><g filter="url(#paint)"><path d="M0 {H} V{H - 46} Q90 {H - 86} 190 {H - 52} T380 {H - 60} T{W} {H - 44} V{H} z" fill="#03045e"/>'
-            f'<path d="M0 {H} V{H - 24} Q120 {H - 52} 260 {H - 26} T{W} {H - 30} V{H} z" fill="#1b2a6b"/>'
-            f'<path d="M64 {H} q-22 -70 -6 -130 q8 -40 16 -70 q10 34 14 70 q14 62 -4 130 z" fill="#020338"/>'
-            f'<path d="M70 {H - 20} q-8 -60 4 -150 M82 {H - 30} q6 -60 -4 -120" fill="none" stroke="#1f4f95" stroke-width="3" stroke-linecap="round" stroke-dasharray="12 8"/></g></svg>')
-    return out
+def sky_svg():
+    cloud = lambda x, y, s: (f'<g transform="translate({x} {y}) scale({s})" fill="#ffffff"><circle cx="0" cy="0" r="22"/><circle cx="26" cy="-12" r="28"/><circle cx="58" cy="-2" r="24"/><circle cx="84" cy="4" r="16"/><rect x="-10" y="0" width="100" height="22" rx="11"/></g>')
+    return ('<svg viewBox="0 0 600 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true">'
+            f'<circle cx="486" cy="96" r="44" fill="{_SUN}"/><circle cx="486" cy="96" r="62" fill="{_SUN}" opacity="0.35"/>'
+            + cloud(60, 110, 1.0) + cloud(250, 60, 0.75) + cloud(400, 190, 0.6) + cloud(150, 230, 0.5)
+            + f'<path d="M0 420 V352 Q80 300 170 340 T340 330 T520 336 T600 320 V420 z" fill="{_P}" opacity="0.7"/>'
+            f'<path d="M0 420 V376 Q110 336 230 372 T460 366 T600 360 V420 z" fill="{_S}" opacity="0.55"/>'
+            + "".join(f'<path d="M{x} 420 v-{h} l8 -14 l8 14 v{h} z" fill="{_B}" opacity="0.6"/>' for x, h in ((36, 30), (92, 22), (196, 26), (372, 24), (448, 32), (540, 22))) + '</svg>')
 
 
 def person_svg():
@@ -1104,8 +1173,12 @@ def build_lifecycle():
         papers = sorted((p for p in PAPERS if (k in PAPER_STOPS[p["id"]]["stops"] if p["id"] in PAPER_STOPS else bool(set(p["themes"]) & set(themes)))),
                         key=lambda p: (-p["year"], p["authors"]))
         side = -1 if i % 2 == 0 else 1
-        signs += f'<span class="prop" data-z="{(i + 1) * STEP - 40}" style="transform: translate3d({-side * 250}px, 0, {-(i + 1) * STEP + 40}px)">{SCENERY.get(k, "")}</span>'
-        signs += (f'<a class="sign" href="#{k}" data-z="{(i + 1) * STEP}" style="transform: translate3d({side * 210}px, 0, {-(i + 1) * STEP}px)">'
+        for q, (kind, dx) in enumerate((("tree", 560), ("tree", 600))):   # things along the road between two stops
+            zz = i * STEP + STEP * (0.35 + 0.3 * q)
+            pic = _sv(_tree(170, 200 if (i + q) % 2 else 160) + _bush(120, 16)) if kind == "tree" else _sv(_lamp(170, 190))
+            signs += f'<span class="prop filler" data-z="{zz:.0f}" style="transform: translate3d({(side if q == 0 else -side) * dx}px, 0, {-zz:.0f}px)">{pic}</span>'
+        signs += f'<span class="prop" data-z="{(i + 1) * STEP - 120}" style="transform: translate3d({-side * 330}px, 0, {-(i + 1) * STEP + 120}px)">{SCENERY.get(k, "")}</span>'
+        signs += (f'<a class="sign" href="#{k}" data-z="{(i + 1) * STEP}" style="transform: translate3d({side * 190}px, 0, {-(i + 1) * STEP}px)">'
                   f'<span class="sign-age">{age}</span><span class="sign-title">{e(title)}</span><span class="sign-n">{len(papers)} papers</span></a>')
         regs = []
         for ev in ev_by_stage[k]:
@@ -1139,7 +1212,7 @@ def build_lifecycle():
     <div class="container life">
         <div class="scene-wrap">
             <div class="scene" id="scene" data-step="{STEP}" data-age="0">
-                <div class="sky">{starry_sky()}</div>
+                <div class="sky">{sky_svg()}</div>
                 <div class="world" id="world">
                     <div class="ground" style="height:{L + 700}px"></div>
                     {signs}
