@@ -594,23 +594,21 @@ table.regvars tr.total td { border-top: 1px solid var(--navy); font-weight: 700;
 .sign-title { display: block; font-size: 1rem; font-weight: 700; margin-top: 4px; line-height: 1.2; }
 .sign-n { display: block; font-size: 0.78rem; color: var(--blue); margin-top: 3px; }
 .walker-wrap { position: absolute; left: 50%; bottom: 5%; width: 0; display: flex; justify-content: center; pointer-events: none; }
-.walker { width: 96px; height: 180px; flex: none; transform-origin: 50% 100%; transition: transform 0.4s ease; overflow: visible; }
-.walker line { stroke: var(--navy); stroke-width: 7; stroke-linecap: round; }
-.w-head { fill: var(--navy); }
-.w-hair { fill: var(--navy); transition: fill 0.4s ease; }
-.w-cane { opacity: 0; stroke-width: 4 !important; transition: opacity 0.4s ease; }
-.w-body { transform-origin: 40px 138px; transition: transform 0.4s ease; }
-.w-leg, .w-arm { transform-box: fill-box; transform-origin: 50% 0; }
-.scene.walking .l1, .scene.walking .a2 { animation: swing 0.7s ease-in-out infinite alternate; }
-.scene.walking .l2, .scene.walking .a1 { animation: swing 0.7s ease-in-out infinite alternate-reverse; }
-@keyframes swing { from { transform: rotate(-16deg); } to { transform: rotate(16deg); } }
-.scene.baby .walker { transform: scale(0.36); }
-.scene.child .walker { transform: scale(0.58); }
-.scene.teen .walker { transform: scale(0.84); }
-.scene.elder .walker { transform: scale(0.94); }
-.scene.elder .w-body { transform: rotate(7deg); }
-.scene.elder .w-hair { fill: #c3cbd6; }
-.scene.elder .w-cane { opacity: 1; }
+.walker { width: 150px; height: 275px; flex: none; overflow: visible; }
+.fig { display: none; }
+.prop { position: absolute; left: 50%; bottom: 0; width: 300px; margin-left: -150px; transition: opacity 0.25s linear; pointer-events: none; }
+.prop svg { display: block; width: 100%; height: auto; overflow: visible; }
+.scene.baby .f-baby, .scene.child .f-child, .scene.teen .f-teen, .scene.adult .f-adult, .scene.elder .f-elder { display: block; }
+.scene:not(.baby):not(.child):not(.teen):not(.adult):not(.elder) .f-baby { display: block; }
+.leg, .arm, .bob { transform-box: view-box; }
+.leg { transform-origin: 60px 150px; }
+.scene.walking .bob { animation: bob 0.56s ease-in-out infinite; }
+.scene.walking .leg.l, .scene.walking .arm.r { animation: stepA 0.56s ease-in-out infinite alternate; }
+.scene.walking .leg.r, .scene.walking .arm.l { animation: stepB 0.56s ease-in-out infinite alternate; }
+@keyframes stepA { from { transform: translateY(0) scaleY(1); } to { transform: translateY(-5px) scaleY(0.93); } }
+@keyframes stepB { from { transform: translateY(-5px) scaleY(0.93); } to { transform: translateY(0) scaleY(1); } }
+@keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2px); } }
+.scene.elder.walking .bob, .scene.elder.walking .leg, .scene.elder.walking .arm { animation-duration: 0.85s; }
 .age-now { position: absolute; left: 16px; top: 12px; font-family: var(--sans); color: var(--navy); line-height: 1; }
 .age-now span { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--blue); }
 .age-now b { display: block; font-size: 2.6rem; font-variant-numeric: tabular-nums; margin-top: 2px; }
@@ -630,13 +628,14 @@ ul.st-papers li { line-height: 1.45; }
 .st-t { color: var(--text-color); }
 .st-j { color: var(--muted); font-size: 0.84rem; font-style: italic; white-space: nowrap; }
 html[lang^="zh"] .st-j { font-style: italic; }
-@media (prefers-reduced-motion: reduce) { .world, .walker, .w-body { transition: none; } .scene.walking .w-leg, .scene.walking .w-arm { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .world { transition: none; } .scene.walking .leg, .scene.walking .arm, .scene.walking .bob { animation: none; } }
 @media (max-width: 900px) {
     .life { grid-template-columns: minmax(0, 1fr); gap: 0; }
     .scene-wrap { top: 0; z-index: 5; margin: 0 -20px; }
     .scene { height: 40vh; min-height: 250px; border-radius: 0; border-left: 0; border-right: 0; perspective-origin: 50% 30%; }
-    .walker { width: 60px; height: 112px; }
+    .walker { width: 92px; height: 169px; }
     .sign { width: 150px; margin-left: -75px; }
+    .prop { width: 210px; margin-left: -105px; }
     .sign-age { font-size: 1.5rem; } .sign-title { font-size: 0.86rem; }
     .stage { scroll-margin-top: calc(40vh + 10px); }
     .age-now b { font-size: 1.9rem; }

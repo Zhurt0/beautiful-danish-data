@@ -1,0 +1,1169 @@
+{
+ "chetty2014": {
+  "stops": [
+   "money"
+  ],
+  "why": "Retirement-account saving behaviour of the working-age population (18-60): a household saving decision, not near-retirement."
+ },
+ "kleven2014qje": {
+  "stops": [
+   "state"
+  ],
+  "why": "Tax-induced migration of high-earning foreigners under a preferential tax scheme: a tax-migration paper."
+ },
+ "jakobsen2020": {
+  "stops": [
+   "state",
+   "money"
+  ],
+  "why": "Wealth tax reform and its long-run effect on wealthy households' wealth accumulation."
+ },
+ "bennedsen2007": {
+  "stops": [
+   "firm"
+  ],
+  "why": "CEO succession in family firms and firm profitability."
+ },
+ "kleven2011": {
+  "stops": [
+   "state"
+  ],
+  "why": "Tax audit experiment on evasion and reporting."
+ },
+ "lentz2008": {
+  "stops": [
+   "firm"
+  ],
+  "why": "Firm growth through product innovation and productivity reallocation."
+ },
+ "lentz2023": {
+  "stops": [
+   "work"
+  ],
+  "why": "Sorting of workers across firms in wages and job mobility."
+ },
+ "bagger2014": {
+  "stops": [
+   "work"
+  ],
+  "why": "Wage dynamics over careers through tenure, experience and job mobility."
+ },
+ "bagger2019": {
+  "stops": [
+   "work"
+  ],
+  "why": "Wage dispersion and worker-firm sorting with search frictions."
+ },
+ "hummels2014": {
+  "stops": [
+   "work",
+   "firm"
+  ],
+  "why": "Firm offshoring and exporting and their effects on employees' wages."
+ },
+ "lethpetersen2010": {
+  "stops": [
+   "money"
+  ],
+  "why": "Household expenditure response to home-equity credit access."
+ },
+ "jensen2017": {
+  "stops": [
+   "money"
+  ],
+  "why": "Household borrowing and spending after their bank was hit by the financial crisis."
+ },
+ "andersen2020": {
+  "stops": [
+   "money"
+  ],
+  "why": "Households failing to refinance mortgages."
+ },
+ "alstadsaeter2019": {
+  "stops": [
+   "state"
+  ],
+  "why": "Tax evasion across the wealth distribution."
+ },
+ "fadlon2019": {
+  "stops": [
+   "health",
+   "family"
+  ],
+  "why": "Heart attack or stroke of a family member changes spouses' and adult children's health behaviour."
+ },
+ "damm2014": {
+  "stops": [
+   "arrive",
+   "youth"
+  ],
+  "why": "Refugee children quasi-randomly placed in neighbourhoods; outcome is youth crime at ages 15-21."
+ },
+ "dustmann2019": {
+  "stops": [
+   "arrive"
+  ],
+  "why": "Natives' voting response to refugee allocation."
+ },
+ "hvidberg2023": {
+  "stops": [
+   "legacy"
+  ],
+  "why": "Perceived income rank and fairness views on inequality among 45-50-year-olds; not tied to one life stage."
+ },
+ "kleven2019": {
+  "stops": [
+   "family"
+  ],
+  "why": "Child penalties around first birth and the gender earnings gap."
+ },
+ "foged2016": {
+  "stops": [
+   "arrive",
+   "work"
+  ],
+  "why": "Refugee immigration's effect on native workers' occupations and wages."
+ },
+ "fadlon2021": {
+  "stops": [
+   "health",
+   "family"
+  ],
+  "why": "Spouses' labour supply responses to a partner's death or severe health shock."
+ },
+ "kleven2014aej": {
+  "stops": [
+   "state"
+  ],
+  "why": "Taxable income responses to tax reforms."
+ },
+ "kreiner2016": {
+  "stops": [
+   "state"
+  ],
+  "why": "Shifting of wage income across months in response to a tax reform."
+ },
+ "kreiner2019": {
+  "stops": [
+   "money"
+  ],
+  "why": "Household spending out of a stimulus payout by liquidity-constraint tightness."
+ },
+ "nielsen2010": {
+  "stops": [
+   "youth"
+  ],
+  "why": "Student aid and college enrolment of high-school graduates."
+ },
+ "dustmann2024": {
+  "stops": [
+   "arrive"
+  ],
+  "why": "Benefit cut for newly arrived refugees: employment, income, crime."
+ },
+ "druedahl2022": {
+  "stops": [
+   "money"
+  ],
+  "why": "Heirs aged 25-50: saving dynamics after an unexpected inheritance."
+ },
+ "bingley2019": {
+  "stops": [
+   "legacy"
+  ],
+  "why": "Brothers' earnings correlation and intergenerational transmission."
+ },
+ "daysal2022": {
+  "stops": [
+   "born",
+   "school"
+  ],
+  "why": "Medical treatment of very-low-birth-weight newborns improves older siblings' school test scores."
+ },
+ "browning2003": {
+  "stops": [
+   "money"
+  ],
+  "why": "Method for measuring household consumption from income and wealth registers."
+ },
+ "munch2006": {
+  "stops": [
+   "work"
+  ],
+  "why": "Home ownership and unemployment duration / job finding."
+ },
+ "landerso2017": {
+  "stops": [
+   "school",
+   "youth"
+  ],
+  "why": "School starting age shifts crime at young ages (from 15)."
+ },
+ "boserup2018": {
+  "stops": [
+   "legacy"
+  ],
+  "why": "Wealth inequality from childhood into adulthood and intergenerational wealth correlations."
+ },
+ "kreiner2020": {
+  "stops": [
+   "legacy",
+   "money"
+  ],
+  "why": "Intergenerational persistence of loan default."
+ },
+ "chetty2011": {
+  "stops": [
+   "state"
+  ],
+  "why": "Labour supply responses to tax kinks (bunching) and adjustment frictions."
+ },
+ "traiberman2019": {
+  "stops": [
+   "work"
+  ],
+  "why": "Occupational choice and import competition's effect on workers' lifetime earnings."
+ },
+ "epper2020": {
+  "stops": [
+   "money",
+   "legacy"
+  ],
+  "why": "Patience and saving behaviour explaining positions in the wealth distribution (wealth inequality)."
+ },
+ "humlum2025": {
+  "stops": [
+   "work",
+   "health"
+  ],
+  "why": "Workers injured in work accidents reskill through higher education and move off disability benefits."
+ },
+ "kleven2025": {
+  "stops": [
+   "state"
+  ],
+  "why": "Short- versus long-run earnings elasticities to tax reform."
+ },
+ "daysal2026": {
+  "stops": [
+   "born",
+   "youth"
+  ],
+  "why": "Infant respiratory disease exposure from older siblings and later education, earnings and health at ages 18-32."
+ },
+ "jorgensen2026": {
+  "stops": [
+   "family"
+  ],
+  "why": "Fertility and couples' labour supply responses to tax changes."
+ },
+ "dustmann2021": {
+  "stops": [
+   "youth",
+   "family"
+  ],
+  "why": "Very young fathers' crime responds to having a son versus a daughter."
+ },
+ "taber2020": {
+  "stops": [
+   "work"
+  ],
+  "why": "Wages, job choice and turnover in a Roy/search model of the labour market."
+ },
+ "buhai2014": {
+  "stops": [
+   "work"
+  ],
+  "why": "Returns to tenure versus seniority in wages and separations."
+ },
+ "friedrich2021": {
+  "stops": [
+   "health"
+  ],
+  "why": "Nurses' parental leave creates shortages that worsen hospital and nursing-home outcomes."
+ },
+ "caplin2026": {
+  "stops": [
+   "work"
+  ],
+  "why": "Workers' subjective earnings risk from quitting and layoff."
+ },
+ "taubinsky2026": {
+  "stops": [
+   "money"
+  ],
+  "why": "Household inflation expectations react to own income shocks."
+ },
+ "andersen2026": {
+  "stops": [
+   "state"
+  ],
+  "why": "Disaggregated national accounts and the targeting of fiscal transfers; a macro paper with no life stage."
+ },
+ "agersnap2020": {
+  "stops": [
+   "arrive"
+  ],
+  "why": "Welfare benefit levels and immigration flows."
+ },
+ "kleven2021": {
+  "stops": [
+   "family"
+  ],
+  "why": "Child penalties in biological versus adoptive families."
+ },
+ "andersen2024": {
+  "stops": [
+   "money"
+  ],
+  "why": "Household spending responses to stock market wealth shocks."
+ },
+ "johannesen2026": {
+  "stops": [
+   "retire"
+  ],
+  "why": "Asset test for old-age support and liquid wealth of people aged 60+."
+ },
+ "fadlon2026": {
+  "stops": [
+   "health",
+   "retire"
+  ],
+  "why": "Mental health medication after a spouse's death among older couples (45-80) and the role of income loss."
+ },
+ "humlum2026": {
+  "stops": [
+   "work",
+   "health"
+  ],
+  "why": "Reskilling after work accidents and injured workers' earnings and mental health."
+ },
+ "bertheau2023": {
+  "stops": [
+   "work"
+  ],
+  "why": "Earnings losses after job loss in mass layoffs."
+ },
+ "utar2014": {
+  "stops": [
+   "firm"
+  ],
+  "why": "Textile firms' response to Chinese import competition."
+ },
+ "fadlon2016": {
+  "stops": [
+   "money",
+   "firm"
+  ],
+  "why": "Employer pension contributions at the workplace level respond to employees' saving incentives."
+ },
+ "hjort2017": {
+  "stops": [
+   "born",
+   "health"
+  ],
+  "why": "Infant home visiting programme and health/survival at ages 45-64."
+ },
+ "rossinslater2020": {
+  "stops": [
+   "born",
+   "legacy"
+  ],
+  "why": "Preschool for poor children: adult education, earnings, survival and next-generation education."
+ },
+ "anker2021": {
+  "stops": [
+   "youth"
+  ],
+  "why": "DNA database and re-offending among male offenders aged 18-30."
+ },
+ "andersen2023": {
+  "stops": [
+   "work",
+   "money"
+  ],
+  "why": "How households finance job loss: spending cuts, liquid assets, credit."
+ },
+ "dustmann2024app": {
+  "stops": [
+   "arrive",
+   "school"
+  ],
+  "why": "Refugee welfare cut's effect on children's grades, education and teenage crime."
+ },
+ "jensen2025": {
+  "stops": [
+   "arrive",
+   "legacy"
+  ],
+  "why": "Adult outcomes at 30 of children of immigrants relative to parental background."
+ },
+ "gruber2021": {
+  "stops": [
+   "money",
+   "state"
+  ],
+  "why": "Mortgage interest deduction reform and home buying, house size and debt."
+ },
+ "garciamiralles2024": {
+  "stops": [
+   "retire"
+  ],
+  "why": "Higher pension eligibility age and retirement saving among those near retirement."
+ },
+ "daysal2025": {
+  "stops": [
+   "health"
+  ],
+  "why": "Breast cancer radiotherapy and patients' survival, employment and earnings."
+ },
+ "renkin2024": {
+  "stops": [
+   "firm"
+  ],
+  "why": "Firms' pricing response to credit supply shocks."
+ },
+ "utar2018": {
+  "stops": [
+   "work"
+  ],
+  "why": "Textile workers' earnings and employment adjustment to import competition."
+ },
+ "kreiner2020restat": {
+  "stops": [
+   "youth"
+  ],
+  "why": "Minimum wage jump at age 18 and teen employment."
+ },
+ "dahl2024": {
+  "stops": [
+   "retire",
+   "legacy"
+  ],
+  "why": "Mortality and life expectancy inequality between rich and poor."
+ },
+ "foged2024": {
+  "stops": [
+   "arrive"
+  ],
+  "why": "Language training and refugees' earnings and integration."
+ },
+ "bargain2024": {
+  "stops": [
+   "youth"
+  ],
+  "why": "Social assistance increase at age 25 and young people's employment."
+ },
+ "altindag2024": {
+  "stops": [
+   "born"
+  ],
+  "why": "SIDS information campaign and infant mortality."
+ },
+ "kristiansen2025": {
+  "stops": [
+   "health"
+  ],
+  "why": "GP-patient socioeconomic match and adult patients' mortality and care."
+ },
+ "hansen2025": {
+  "stops": [
+   "health",
+   "family"
+  ],
+  "why": "New mothers' mental health affected by depressed peers in postnatal groups."
+ },
+ "buus2025": {
+  "stops": [
+   "firm"
+  ],
+  "why": "Export support programmes and firms' exports, prices and markups."
+ },
+ "albaek1998": {
+  "stops": [
+   "firm",
+   "work"
+  ],
+  "why": "Job creation/destruction and worker turnover across manufacturing plants."
+ },
+ "geerdsen2006": {
+  "stops": [
+   "work"
+  ],
+  "why": "Threat effect of activation on exit from unemployment in the UI system."
+ },
+ "heinesen2009": {
+  "stops": [
+   "school"
+  ],
+  "why": "Class size and 9th-grade exam marks."
+ },
+ "browning2013": {
+  "stops": [
+   "money"
+  ],
+  "why": "Housing wealth and household consumption."
+ },
+ "bagger2020": {
+  "stops": [
+   "family",
+   "legacy"
+  ],
+  "why": "Family size and birth order (parents' quantity-quality choice) and children's completed education."
+ },
+ "baker2026": {
+  "stops": [
+   "born",
+   "health"
+  ],
+  "why": "Toddler preventive health trial and adult health."
+ },
+ "sander2026": {
+  "stops": [
+   "family"
+  ],
+  "why": "Daycare availability and mothers' labour supply after first birth."
+ },
+ "lundborg2017": {
+  "stops": [
+   "family"
+  ],
+  "why": "Effect of having children on women's earnings using IVF success."
+ },
+ "andersen2022": {
+  "stops": [
+   "money"
+  ],
+  "why": "Homeowners' listing and selling decisions with loss aversion."
+ },
+ "jensen2026aer": {
+  "stops": [
+   "family"
+  ],
+  "why": "Adults' earnings and mental health after a parent's sudden death, incl. loss of grandparent childcare."
+ },
+ "faccini2026": {
+  "stops": [
+   "money"
+  ],
+  "why": "Household credit spreads, consumption and wealth dynamics."
+ },
+ "jakobsen2026": {
+  "stops": [
+   "state"
+  ],
+  "why": "Migration of the wealthy in response to wealth taxes."
+ },
+ "moscarini2012": {
+  "stops": [
+   "firm"
+  ],
+  "why": "Large versus small employers' job creation over the business cycle."
+ },
+ "gillingham2022": {
+  "stops": [
+   "money",
+   "state"
+  ],
+  "why": "Household car ownership choices and the effects of registration and fuel taxes."
+ },
+ "eika2019": {
+  "stops": [
+   "family",
+   "legacy"
+  ],
+  "why": "Educational assortative mating and household income inequality."
+ },
+ "degiorgi2019": {
+  "stops": [
+   "money"
+  ],
+  "why": "Household consumption spillovers among coworkers."
+ },
+ "keller2022": {
+  "stops": [
+   "work",
+   "family"
+  ],
+  "why": "Workers hit by a trade shock at their employer; the key response is women having children."
+ },
+ "lundborg2024": {
+  "stops": [
+   "school"
+  ],
+  "why": "Outcome is school children's national test scores as a function of parents' schooling."
+ },
+ "foerster2024": {
+  "stops": [
+   "family"
+  ],
+  "why": "Married couples' labour supply, divorce, child support and alimony."
+ },
+ "akcigit2024": {
+  "stops": [
+   "youth",
+   "state"
+  ],
+  "why": "Who among talented youth takes a PhD and becomes an inventor, and how education and R&D policy should be combined."
+ },
+ "altmann2026": {
+  "stops": [
+   "work"
+  ],
+  "why": "Unemployed job seekers given online search advice; employment and earnings outcomes."
+ },
+ "groes2015": {
+  "stops": [
+   "work"
+  ],
+  "why": "Employees switching occupations by their wage position."
+ },
+ "kleven2025atlas": {
+  "stops": [
+   "family"
+  ],
+  "why": "Child penalties in employment around first childbirth."
+ },
+ "ronchi2026": {
+  "stops": [
+   "firm",
+   "family"
+  ],
+  "why": "Establishment-level study of managers whose daughters' birth shifts gender gaps in pay and hiring."
+ },
+ "stoyanov2012": {
+  "stops": [
+   "firm"
+  ],
+  "why": "Firm productivity gains from hiring workers from more productive firms."
+ },
+ "andersen2026app": {
+  "stops": [
+   "health"
+  ],
+  "why": "Adults' cancer diagnosis as a health shock that raises crime."
+ },
+ "crawley2023": {
+  "stops": [
+   "money"
+  ],
+  "why": "Household consumption responses to income shocks by liquid wealth."
+ },
+ "munch2018": {
+  "stops": [
+   "firm"
+  ],
+  "why": "Export promotion effects on firm sales, value added and employment."
+ },
+ "bjerrenielsen2024": {
+  "stops": [
+   "school"
+  ],
+  "why": "School attendance boundaries and which school children enrol in."
+ },
+ "fluchtmann2024": {
+  "stops": [
+   "work",
+   "family"
+  ],
+  "why": "Unemployed men and women's job applications and the resulting gender wage gap."
+ },
+ "simonsen2025": {
+  "stops": [
+   "health",
+   "work"
+  ],
+  "why": "Workplace wellness programme and employees' health care use."
+ },
+ "cristea2016": {
+  "stops": [
+   "firm",
+   "state"
+  ],
+  "why": "Multinational firms' transfer pricing in response to corporate tax differences."
+ },
+ "eriksen2026": {
+  "stops": [
+   "school",
+   "legacy"
+  ],
+  "why": "Childhood diabetes diagnosis, adult earnings at 30 and how parental background shapes the penalty."
+ },
+ "torslov2023": {
+  "stops": [
+   "state",
+   "firm"
+  ],
+  "why": "Tax authority's enforcement of transfer price corrections against multinationals."
+ },
+ "olney2021": {
+  "stops": [
+   "arrive",
+   "firm"
+  ],
+  "why": "Refugee-driven immigrant inflows and firms' offshoring decisions."
+ },
+ "friedrich2022": {
+  "stops": [
+   "firm",
+   "work"
+  ],
+  "why": "Trade shocks change firm hierarchies and within-firm wage inequality."
+ },
+ "andersen2024restat": {
+  "stops": [
+   "money"
+  ],
+  "why": "Household spending when interest-only mortgages start amortising."
+ },
+ "bruze2024": {
+  "stops": [
+   "money"
+  ],
+  "why": "Court-ordered personal debt relief and long-run income, assets and wealth."
+ },
+ "hummels2025": {
+  "stops": [
+   "work",
+   "health"
+  ],
+  "why": "Rising workload at the firm raises hours and workers' stress, depression and heart disease."
+ },
+ "he2025": {
+  "stops": [
+   "work",
+   "firm"
+  ],
+  "why": "Manager-specific wage premiums for workers and manager replacement after acquisitions."
+ },
+ "serena2025": {
+  "stops": [
+   "health"
+  ],
+  "why": "Subsidised psychotherapy for adults and mental health care use."
+ },
+ "andersen2018restat": {
+  "stops": [
+   "money"
+  ],
+  "why": "Adults' risk attitudes and whether personal wealth is integrated into risky choices."
+ },
+ "chan2025": {
+  "stops": [
+   "firm"
+  ],
+  "why": "Horizontal mergers and the product mix and exports of firms."
+ },
+ "jensen2014restat": {
+  "stops": [
+   "born"
+  ],
+  "why": "Prenatal care quality and birth weight, preterm birth and Apgar scores."
+ },
+ "harrison2020": {
+  "stops": [
+   "legacy"
+  ],
+  "why": "Methods paper on selection and attrition when measuring adults' risk preferences."
+ },
+ "butikofer2024": {
+  "stops": [
+   "work"
+  ],
+  "why": "Bridge gives access to a larger labour market; commuting and wages of working-age residents."
+ },
+ "cosar2015": {
+  "stops": [
+   "firm"
+  ],
+  "why": "Border costs and market shares of wind turbine manufacturers."
+ },
+ "clark2009": {
+  "stops": [
+   "work"
+  ],
+  "why": "Employees' job satisfaction and co-workers' wages."
+ },
+ "ejrnaes2013": {
+  "stops": [
+   "firm",
+   "work"
+  ],
+  "why": "Self-employed with unemployment insurance closing their businesses and entering unemployment."
+ },
+ "bingley2013": {
+  "stops": [
+   "work",
+   "legacy"
+  ],
+  "why": "Wage dynamics and wage inequality over the whole working life by UI membership."
+ },
+ "joensen2016": {
+  "stops": [
+   "youth",
+   "work"
+  ],
+  "why": "Advanced maths choice in high school and earnings 18 years later."
+ },
+ "frederiksen2018": {
+  "stops": [
+   "work"
+  ],
+  "why": "Career histories and who is appointed to top management."
+ },
+ "black2021": {
+  "stops": [
+   "born",
+   "school"
+  ],
+  "why": "Early-childhood exposure to a disabled younger sibling and 9th grade exam results."
+ },
+ "bingley2021": {
+  "stops": [
+   "legacy"
+  ],
+  "why": "Sibling, school-peer and neighbour correlations in lifetime earnings."
+ },
+ "andersen2021ej": {
+  "stops": [
+   "money"
+  ],
+  "why": "Prices paid and received by men and women in home purchases and sales."
+ },
+ "dustmann2023ej": {
+  "stops": [
+   "arrive",
+   "school"
+  ],
+  "why": "Refugee children assigned to high gang-crime areas; teenage crime and teenage motherhood."
+ },
+ "houmark2025ej": {
+  "stops": [
+   "school"
+  ],
+  "why": "Genetic and socioeconomic gaps in elementary school test scores."
+ },
+ "ashournia2018": {
+  "stops": [
+   "work"
+  ],
+  "why": "Workers' costs of switching sectors and labour market adjustment to trade shocks."
+ },
+ "borjas2019": {
+  "stops": [
+   "work"
+  ],
+  "why": "Pre-emigration earnings of full-time working Danes who emigrate versus stayers."
+ },
+ "mulalic2014": {
+  "stops": [
+   "work"
+  ],
+  "why": "Wage compensation when a worker's commute lengthens after the firm relocates."
+ },
+ "bratsberg2007": {
+  "stops": [
+   "legacy"
+  ],
+  "why": "Father-son intergenerational earnings mobility across countries."
+ },
+ "browning2021": {
+  "stops": [
+   "family"
+  ],
+  "why": "How couples divide time, leisure, child care and spending."
+ },
+ "christensen2005": {
+  "stops": [
+   "work"
+  ],
+  "why": "On-the-job search, job-to-job moves and the wage distribution."
+ },
+ "damm2009": {
+  "stops": [
+   "arrive"
+  ],
+  "why": "Dispersed refugees, ethnic enclave size and their earnings."
+ },
+ "dahl2013": {
+  "stops": [
+   "work"
+  ],
+  "why": "Decentralised wage bargaining, wage premiums and wage dispersion."
+ },
+ "bruze2015": {
+  "stops": [
+   "family"
+  ],
+  "why": "Dynamic model of marriage, divorce and remarriage by education."
+ },
+ "bingley2017": {
+  "stops": [
+   "legacy"
+  ],
+  "why": "Methods paper on measurement error in survey income and schooling."
+ },
+ "gautier2018": {
+  "stops": [
+   "work"
+  ],
+  "why": "Job search assistance for the unemployed and displacement of other job seekers."
+ },
+ "breining2020": {
+  "stops": [
+   "school",
+   "youth"
+  ],
+  "why": "Second-born boys' school discipline, exam grades and criminal convictions by 16 and 21."
+ },
+ "bingley2020": {
+  "stops": [
+   "youth"
+  ],
+  "why": "Military conscription by draft lottery delays education and labour market entry."
+ },
+ "brenoe2020": {
+  "stops": [
+   "youth"
+  ],
+  "why": "High school peers' gender mix and enrolment in STEM university programmes."
+ },
+ "labanca2022": {
+  "stops": [
+   "work",
+   "state"
+  ],
+  "why": "Employees' working hours respond to a tax reform only in firms with flexible hours."
+ },
+ "vonessen2023": {
+  "stops": [
+   "work",
+   "family"
+  ],
+  "why": "Professional networks and the gender gap in first board appointments."
+ },
+ "hansen2024jole": {
+  "stops": [
+   "youth"
+  ],
+  "why": "University grades and earnings in the first years after graduation."
+ },
+ "fluchtmann2024jole": {
+  "stops": [
+   "work"
+  ],
+  "why": "What jobs the unemployed apply for and how search changes over the spell."
+ },
+ "brenoe2024": {
+  "stops": [
+   "firm",
+   "family"
+  ],
+  "why": "Effects on small firms and coworkers when a female employee gives birth and takes leave."
+ },
+ "foged2024jole": {
+  "stops": [
+   "arrive"
+  ],
+  "why": "Compares integration policies for refugees by employment and earnings."
+ },
+ "arendt2025": {
+  "stops": [
+   "arrive"
+  ],
+  "why": "Permanent residency requirements and refugees' employment and language learning."
+ },
+ "eshaghnia2025": {
+  "stops": [
+   "legacy"
+  ],
+  "why": "Level and timing of parental resources and intergenerational mobility in adulthood."
+ },
+ "heinesen2026": {
+  "stops": [
+   "youth"
+  ],
+  "why": "Returns to university field of study from admission cut-offs."
+ },
+ "frederiksen2026": {
+  "stops": [
+   "work",
+   "family"
+  ],
+  "why": "Working hours, top management appointments and the gender gap in reaching them."
+ },
+ "almar2026": {
+  "stops": [
+   "family",
+   "legacy"
+  ],
+  "why": "Marital sorting by educational ambition and its share of rising household income inequality."
+ },
+ "belzil2000": {
+  "stops": [
+   "work"
+  ],
+  "why": "Workers' wages in firms that are creating or destroying jobs."
+ },
+ "svarer2005": {
+  "stops": [
+   "work"
+  ],
+  "why": "Rent-controlled housing and unemployed workers' job finding."
+ },
+ "bingley2007": {
+  "stops": [
+   "retire"
+  ],
+  "why": "Married couples' joint retirement under the early retirement programme."
+ },
+ "graversen2008": {
+  "stops": [
+   "work"
+  ],
+  "why": "Mandatory activation programme and how fast the newly unemployed find jobs."
+ },
+ "dattagupta2010": {
+  "stops": [
+   "born"
+  ],
+  "why": "Mode of child care at age three and non-cognitive outcomes at seven."
+ },
+ "lemaire2013": {
+  "stops": [
+   "state"
+  ],
+  "why": "Self-employed bunching at tax kinks and income shifting."
+ },
+ "kreiner2015": {
+  "stops": [
+   "state",
+   "work"
+  ],
+  "why": "How taxes distort workers' search for better-paid jobs and the allocation of labour."
+ },
+ "joensen2018": {
+  "stops": [
+   "youth"
+  ],
+  "why": "Older sibling's high school maths choice spills over to the younger sibling's choice."
+ },
+ "rossinslater2018": {
+  "stops": [
+   "family"
+  ],
+  "why": "Separated fathers' responses to child support obligations, including new family formation."
+ },
+ "sogaard2019": {
+  "stops": [
+   "youth",
+   "state"
+  ],
+  "why": "University students' earnings bunching below the student grant income limit."
+ },
+ "daysal2021jpube": {
+  "stops": [
+   "family",
+   "born"
+  ],
+  "why": "Home price gains raise homeowners' fertility; birth outcomes and early child health examined."
+ },
+ "simonsen2021jpube": {
+  "stops": [
+   "health"
+  ],
+  "why": "Prescription drug purchases under a non-linear reimbursement scheme."
+ },
+ "jakobsen2022jpube": {
+  "stops": [
+   "state"
+  ],
+  "why": "Method for estimating taxable income responses to tax reforms."
+ },
+ "foged2023jpube": {
+  "stops": [
+   "arrive",
+   "school"
+  ],
+  "why": "Refugee parents' language training and their children's schooling and teenage crime."
+ },
+ "cairo2023": {
+  "stops": [
+   "state",
+   "work"
+  ],
+  "why": "Information about a welfare work requirement and recipients' employment."
+ },
+ "sigaard2023": {
+  "stops": [
+   "state",
+   "work"
+  ],
+  "why": "Wage earners' hours-worked responses to tax reforms."
+ },
+ "garciamiralles2024jpube": {
+  "stops": [
+   "retire"
+  ],
+  "why": "Spouses retiring together at pension eligibility ages."
+ },
+ "jensen2024jpube": {
+  "stops": [
+   "family"
+  ],
+  "why": "Cut in child benefits and mothers' labour supply."
+ },
+ "hasager2024": {
+  "stops": [
+   "arrive",
+   "family"
+  ],
+  "why": "Own refugee status for family-reunified women; integration, divorce and violence."
+ },
+ "jorgensen2024": {
+  "stops": [
+   "family"
+  ],
+  "why": "How mothers and fathers divide parental leave after a birth."
+ },
+ "hasager2026": {
+  "stops": [
+   "arrive",
+   "health"
+  ],
+  "why": "Refugees placed in poor neighbourhoods and later lifestyle-related disease."
+ },
+ "bratu2020": {
+  "stops": [
+   "arrive",
+   "family"
+  ],
+  "why": "Stricter family-reunification rules push citizens with immigrant background to move abroad with partners."
+ },
+ "christiansen2024": {
+  "stops": [
+   "state"
+  ],
+  "why": "Random tax audits of the self-employed and later compliance."
+ },
+ "guul2026": {
+  "stops": [
+   "school",
+   "youth"
+  ],
+  "why": "Year 8 'not ready' label, final school grades and upper-secondary completion."
+ },
+ "billings2024": {
+  "stops": [
+   "school"
+  ],
+  "why": "Neighbourhood quality for school-aged children in social housing and their education and crime."
+ },
+ "roemer2003": {
+  "stops": [
+   "state",
+   "legacy"
+  ],
+  "why": "Whether tax-transfer systems equalise income opportunities across parental-education backgrounds."
+ }
+}

@@ -60,19 +60,23 @@ THEMES = [
 THEME_NAME = {k: n for k, n, _ in THEMES}
 # The life-course page walks through these stages in order of age. Each stage gathers the papers of one or more themes.
 STAGES = [
-    ("born", "Born", 0, "Age 0", ["children"], "Birth, parents and the first years: what children inherit and how early conditions last."),
-    ("school", "At school", 10, "Ages 6 to 25", ["education"], "School starting age, tracking, student aid and what schooling pays."),
-    ("youth", "Coming of age", 18, "Ages 15 to 25", ["crime"], "Neighbourhoods, peers and the first contact with the police."),
-    ("work", "Working", 24, "Ages 18 to 65", ["labor"], "Jobs, wages, job loss and who works with whom."),
-    ("arrive", "Arriving and settling", 27, "Any age", ["migration"], "Refugees, immigrants and the places they are sent to or choose."),
-    ("family", "Partner and children", 31, "Ages 25 to 45", ["family", "gender"], "Couples, parenthood, child penalties and how families insure each other."),
-    ("money", "Home and money", 35, "Ages 30 to 60", ["housing", "household-finance"], "Buying a home, saving, borrowing and spending."),
-    ("firm", "Inside the firm", 40, "Ages 25 to 65", ["firms", "trade", "innovation"], "The firms people work in: owners, managers, trade and new products."),
-    ("state", "Taxes and the state", 45, "Working life", ["taxation", "politics", "macro"], "Taxes, audits, benefits and the wider economy."),
-    ("health", "Health", 60, "Any age, mostly after 50", ["health"], "Illness, hospital stays, prescriptions and what they do to work and family."),
-    ("legacy", "Looking back", 80, "A whole life", ["inequality", "methods"], "Who ends up with what, what is passed on, and how a life is measured in registers."),
+    ("born", "Born", 0, "Ages 0 to 5", ["children"], "Pregnancy, birth and the first years."),
+    ("school", "At school", 10, "Ages 6 to 18", ["education"], "School starting age, classmates, tests and tracking."),
+    ("youth", "Coming of age", 19, "Ages 16 to 25", ["crime"], "Study choices, student aid, youth crime and the first job."),
+    ("work", "Working", 26, "Ages 18 to 65", ["labor"], "Wages, careers, job loss and who works with whom."),
+    ("arrive", "Arriving and settling", 28, "Any age", ["migration"], "Refugees, immigrants and the places they are sent to or choose."),
+    ("family", "Partner and children", 31, "Ages 25 to 45", ["family", "gender"], "Marriage, divorce, having children, and how families share shocks."),
+    ("money", "Home and money", 36, "Ages 30 to 65", ["housing", "household-finance"], "Buying a home, saving, borrowing and spending."),
+    ("firm", "Inside the firm", 42, "Working life", ["firms", "trade", "innovation"], "The firm itself: owners, managers, trade and new products."),
+    ("state", "Taxes and the state", 47, "Working life", ["taxation", "politics", "macro"], "Taxes, audits, benefits and the wider economy."),
+    ("health", "Health", 55, "Adult life", ["health"], "Illness, hospital stays, prescriptions and what they do to work and family."),
+    ("retire", "Retiring and old age", 67, "Ages 60 and up", [], "Leaving work, pensions, care, and what is left to the next generation."),
+    ("legacy", "Looking back", 82, "A whole life", ["inequality", "methods"], "Lifetime inequality, mobility across generations, and how a life is measured."),
 ]
 STAGE_OF = {t: k for k, _, _, _, ts, _ in STAGES for t in ts}
+# Which stops each paper stands at, judged paper by paper from its summary and sample (not from its theme tags)
+_ST = ROOT / "data" / "stages.json"
+PAPER_STOPS = json.loads(_ST.read_text()) if _ST.exists() else {}
 PAPER_BY_ID = {p["id"]: p for p in PAPERS}
 LEVEL_LABEL = {"individual": "Individual", "firm": "Firm", "both": "Individual + firm"}
 
@@ -934,14 +938,114 @@ LC_EVENTS = [
 ]
 
 
+def _sv(body):
+    return f'<svg viewBox="0 0 220 200" aria-hidden="true">{body}</svg>'
+
+
+_N, _B, _S, _P, _M, _W, _SK, _BR = "#03045e", "#3375b1", "#50b1d4", "#a2deed", "#d1eff7", "#ffffff", "#e3bf9f", "#7a5a3c"
+
+
+def _person(x, h, shirt, pants, hair, dress=False):
+    """A small standing figure for the roadside scenes; feet at y=200."""
+    top = 200 - h; r = h * 0.11
+    body = (f'<path d="M{x - h * 0.13} {top + 2.4 * r} h{h * 0.26} l{h * 0.1} {h * 0.5} h-{h * 0.46} z" fill="{shirt}"/>' if dress else
+            f'<rect x="{x - h * 0.13}" y="{top + 2.3 * r}" width="{h * 0.26}" height="{h * 0.36}" rx="{h * 0.05}" fill="{shirt}"/>'
+            f'<rect x="{x - h * 0.11}" y="{top + 2.3 * r + h * 0.34}" width="{h * 0.1}" height="{h * 0.42}" rx="3" fill="{pants}"/><rect x="{x + h * 0.01}" y="{top + 2.3 * r + h * 0.34}" width="{h * 0.1}" height="{h * 0.42}" rx="3" fill="{pants}"/>')
+    return body + f'<circle cx="{x}" cy="{top + r}" r="{r}" fill="{_SK}"/><path d="M{x - r} {top + r} a{r} {r} 0 0 1 {2 * r} 0 z" fill="{hair}"/>'
+
+
+SCENERY = {
+    # a pram
+    "born": _sv(f'<path d="M60 120 a55 55 0 0 1 110 0 z" fill="{_B}"/><path d="M60 120 h110 a55 40 0 0 1 -110 0 z" fill="{_N}"/><path d="M170 120 l28 -40" stroke="{_N}" stroke-width="6" stroke-linecap="round"/>'
+                f'<circle cx="82" cy="178" r="20" fill="{_W}" stroke="{_N}" stroke-width="6"/><circle cx="150" cy="178" r="20" fill="{_W}" stroke="{_N}" stroke-width="6"/>'),
+    # a school with a flag and a bell tower
+    "school": _sv(f'<rect x="20" y="90" width="180" height="110" fill="{_W}" stroke="{_N}" stroke-width="5"/><path d="M10 92 L110 40 L210 92 z" fill="{_B}"/><rect x="96" y="150" width="28" height="50" fill="{_N}"/>'
+                  + "".join(f'<rect x="{x}" y="112" width="26" height="26" fill="{_P}" stroke="{_N}" stroke-width="3"/>' for x in (36, 76, 118, 158))
+                  + f'<circle cx="110" cy="72" r="10" fill="{_W}" stroke="{_N}" stroke-width="3"/><path d="M110 40 v-34" stroke="{_N}" stroke-width="4"/><path d="M110 8 h30 v18 h-30 z" fill="#c8102e"/><path d="M119 8 v18 M110 17 h30" stroke="{_W}" stroke-width="3.5"/>'),
+    # a bicycle
+    "youth": _sv(f'<circle cx="56" cy="160" r="36" fill="none" stroke="{_N}" stroke-width="7"/><circle cx="164" cy="160" r="36" fill="none" stroke="{_N}" stroke-width="7"/>'
+                 f'<path d="M56 160 L96 96 L150 96 L164 160 M96 96 L110 160 L56 160 M110 160 L150 96 M86 84 h26 M142 78 l10 18 M136 76 h22" fill="none" stroke="{_B}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>'),
+    # an office block
+    "work": _sv(f'<rect x="50" y="20" width="120" height="180" fill="{_N}"/>' + "".join(f'<rect x="{x}" y="{y}" width="20" height="18" fill="{_P}"/>' for x in (64, 100, 136) for y in (36, 68, 100, 132))
+                + f'<rect x="96" y="164" width="28" height="36" fill="{_S}"/>'),
+    # suitcases
+    "arrive": _sv(f'<rect x="40" y="96" width="92" height="104" rx="10" fill="{_B}"/><path d="M66 96 v-18 a8 8 0 0 1 8 -8 h24 a8 8 0 0 1 8 8 v18" fill="none" stroke="{_N}" stroke-width="7"/><path d="M40 130 h92 M40 166 h92" stroke="{_N}" stroke-width="5"/>'
+                  f'<rect x="124" y="138" width="64" height="62" rx="8" fill="{_S}" stroke="{_N}" stroke-width="5"/><path d="M144 138 v-10 h24 v10" fill="none" stroke="{_N}" stroke-width="5"/>'),
+    # a couple with a child, under a heart
+    "family": _sv(_person(72, 150, _N, "#2b3350", "#2d2118") + _person(132, 142, _W, _W, "#5a3d28", dress=True) + _person(104, 72, _S, _B, "#5a3d28")
+                  + '<path d="M102 22 c-12 -16 -34 0 -22 16 l22 22 l22 -22 c12 -16 -10 -32 -22 -16 z" fill="#c8102e"/>'),
+    # a house
+    "money": _sv(f'<path d="M20 104 L110 30 L200 104 z" fill="{_N}"/><rect x="38" y="104" width="144" height="96" fill="{_W}" stroke="{_N}" stroke-width="5"/><rect x="96" y="140" width="30" height="60" fill="{_B}"/>'
+                 f'<rect x="54" y="122" width="28" height="28" fill="{_P}" stroke="{_N}" stroke-width="3"/><rect x="140" y="122" width="28" height="28" fill="{_P}" stroke="{_N}" stroke-width="3"/><rect x="150" y="44" width="16" height="34" fill="{_N}"/>'),
+    # a factory
+    "firm": _sv(f'<rect x="150" y="20" width="26" height="110" fill="{_B}"/><circle cx="170" cy="10" r="12" fill="{_M}"/><circle cx="190" cy="-2" r="9" fill="{_M}"/>'
+                f'<path d="M14 200 V110 L64 136 V110 L114 136 V110 L164 136 H206 V200 z" fill="{_N}"/>' + "".join(f'<rect x="{x}" y="156" width="22" height="22" fill="{_P}"/>' for x in (32, 78, 124, 168))),
+    # a public building with columns
+    "state": _sv(f'<path d="M14 82 L110 26 L206 82 z" fill="{_N}"/><rect x="20" y="82" width="180" height="14" fill="{_B}"/>' + "".join(f'<rect x="{x}" y="96" width="16" height="84" fill="{_W}" stroke="{_N}" stroke-width="4"/>' for x in (32, 68, 102, 136, 172))
+                 + f'<rect x="14" y="180" width="192" height="20" fill="{_N}"/>'),
+    # a hospital
+    "health": _sv(f'<rect x="30" y="50" width="160" height="150" fill="{_W}" stroke="{_N}" stroke-width="5"/><rect x="88" y="14" width="44" height="44" fill="{_W}" stroke="{_N}" stroke-width="5"/>'
+                  f'<path d="M110 22 v28 M96 36 h28" stroke="#c8102e" stroke-width="9"/>' + "".join(f'<rect x="{x}" y="{y}" width="24" height="22" fill="{_P}" stroke="{_N}" stroke-width="3"/>' for x in (46, 98, 150) for y in (74, 112))
+                  + f'<rect x="94" y="156" width="32" height="44" fill="{_B}"/>'),
+    # a bench under a tree
+    "retire": _sv(f'<rect x="150" y="84" width="14" height="116" fill="{_BR}"/><circle cx="157" cy="62" r="52" fill="{_B}"/><circle cx="124" cy="84" r="30" fill="{_S}"/><circle cx="188" cy="88" r="26" fill="{_S}"/>'
+                  f'<rect x="14" y="140" width="110" height="10" rx="3" fill="{_BR}"/><rect x="14" y="116" width="110" height="9" rx="3" fill="{_BR}"/><path d="M24 116 v84 M114 116 v84" stroke="{_N}" stroke-width="6"/>'),
+    # a tall old tree
+    "legacy": _sv(f'<path d="M100 200 q6 -70 -4 -110 h28 q-10 40 -4 110 z" fill="{_BR}"/><circle cx="110" cy="70" r="62" fill="{_N}"/><circle cx="64" cy="96" r="34" fill="{_B}"/><circle cx="160" cy="98" r="36" fill="{_B}"/><circle cx="112" cy="40" r="34" fill="{_S}"/>'),
+}
+
+
 def person_svg():
-    """A walking figure. CSS changes its size, posture and hair with the age set on the scene."""
-    return ('<svg class="walker" viewBox="0 0 80 150" aria-hidden="true">'
-            '<g class="w-body"><circle class="w-head" cx="40" cy="22" r="13"/><path class="w-hair" d="M27 20a13 13 0 0 1 26 0c-4-5-9-7-13-7s-9 2-13 7z"/>'
-            '<line class="w-torso" x1="40" y1="35" x2="40" y2="88"/>'
-            '<line class="w-arm a1" x1="40" y1="48" x2="24" y2="76"/><line class="w-arm a2" x1="40" y1="48" x2="56" y2="76"/>'
-            '<line class="w-leg l1" x1="40" y1="88" x2="27" y2="138"/><line class="w-leg l2" x1="40" y1="88" x2="53" y2="138"/>'
-            '<line class="w-cane" x1="58" y1="76" x2="64" y2="138"/></g></svg>')
+    """The walker, seen from behind as they head down the road. Five figures, one per age band; CSS shows the one that
+    matches the age set on the scene and animates arms and legs while the page scrolls."""
+    SKIN, SHOE = "#e3bf9f", "#1b1f3a"
+    GROUND, CX = 212, 60
+
+    def fig(cls, H, r, sw, hw, th, shirt, pants, hair, extra="", sleeve=None, hair_d=None):
+        top = GROUND - H; hy = top + r; ty = top + 2 * r + 3; hip = ty + th; lw = hw / 2 - 1.5; aw = max(7, sw * 0.17)
+        leg_h = GROUND - 7 - hip + 4
+        sleeve = sleeve or shirt
+        torso = (f'M{CX - sw / 2} {ty + 9} Q{CX - sw / 2} {ty} {CX - sw / 2 + 9} {ty} L{CX + sw / 2 - 9} {ty} Q{CX + sw / 2} {ty} {CX + sw / 2} {ty + 9} '
+                 f'L{CX + hw / 2 + 1} {hip + 3} L{CX - hw / 2 - 1} {hip + 3} Z')
+        hair_d = hair_d or f'M{CX - r} {hy + 3} A{r} {r} 0 1 1 {CX + r} {hy + 3} Q{CX + r - 1} {hy + r * 0.75} {CX} {hy + r * 0.82} Q{CX - r + 1} {hy + r * 0.75} {CX - r} {hy + 3} Z'
+        legs = "".join(
+            f'<g class="leg {s}"><rect x="{x:.1f}" y="{hip - 4}" width="{lw:.1f}" height="{leg_h:.1f}" rx="{lw / 2.4:.1f}" fill="{pants}"/>'
+            f'<rect x="{x - 1.5:.1f}" y="{GROUND - 8}" width="{lw + 3:.1f}" height="8" rx="3.5" fill="{SHOE}"/></g>'
+            for s, x in (("l", CX - hw / 2), ("r", CX + 1.5)))
+        arm_len = th * 0.92
+        arms = "".join(
+            f'<g class="arm {s}" style="transform-origin:{x + aw / 2:.1f}px {ty + 5}px"><rect x="{x:.1f}" y="{ty + 3}" width="{aw:.1f}" height="{arm_len:.1f}" rx="{aw / 2:.1f}" fill="{sleeve}"/>'
+            f'<circle cx="{x + aw / 2:.1f}" cy="{ty + 3 + arm_len:.1f}" r="{aw / 2 + 0.6:.1f}" fill="{SKIN}"/></g>'
+            for s, x in (("l", CX - sw / 2 - aw + 2.5), ("r", CX + sw / 2 - 2.5)))
+        return (f'<g class="fig {cls}"><ellipse cx="{CX}" cy="{GROUND}" rx="{sw * 0.62:.0f}" ry="5" fill="#03045e" opacity="0.13"/>'
+                f'<g class="bob">{legs}{arms}<path d="{torso}" fill="{shirt}"/>'
+                f'<rect x="{CX - 4}" y="{ty - 5}" width="8" height="8" fill="{SKIN}"/>'
+                f'<circle cx="{CX - r + 0.5}" cy="{hy + 2}" r="2.6" fill="{SKIN}"/><circle cx="{CX + r - 0.5}" cy="{hy + 2}" r="2.6" fill="{SKIN}"/>'
+                f'<circle cx="{CX}" cy="{hy}" r="{r}" fill="{SKIN}"/><path d="{hair_d}" fill="{hair}"/>{extra.format(ty=ty, hip=hip, th=th, sw=sw)}</g></g>')
+
+    def at(ty, **k):   # small helper for extras that need numbers worked out from the torso position
+        return k
+
+    pack = ('<rect x="{x0}" y="{y0}" width="{w}" height="{h}" rx="6" fill="#50b1d4"/><rect x="{x1}" y="{y1}" width="{w1}" height="{h1}" rx="3" fill="#3375b1"/>')
+    child_ty = GROUND - 122 + 2 * 15 + 3
+    teen_ty = GROUND - 166 + 2 * 14 + 3
+    adult_ty = GROUND - 186 + 2 * 14 + 3
+    elder_ty = GROUND - 174 + 2 * 14 + 3
+    figs = [
+        fig("f-baby", 74, 15, 30, 26, 24, "#ffffff", "#ffffff", "#b98b5e",
+            hair_d=f"M{CX - 13} {GROUND - 74 + 12} A13 13 0 0 1 {CX + 13} {GROUND - 74 + 12} Q{CX} {GROUND - 74 + 2} {CX - 13} {GROUND - 74 + 12} Z"),
+        fig("f-child", 122, 15, 34, 28, 38, "#3375b1", "#03045e", "#5a3d28",
+            extra=pack.format(x0=CX - 13, y0=child_ty + 3, w=26, h=30, x1=CX - 8, y1=child_ty + 20, w1=16, h1=9)),
+        fig("f-teen", 166, 14, 40, 31, 54, "#d1eff7", "#3375b1", "#3b2a1e",
+            extra=pack.format(x0=CX - 14, y0=teen_ty + 5, w=28, h=36, x1=CX - 9, y1=teen_ty + 25, w1=18, h1=11)),
+        fig("f-adult", 186, 14, 46, 34, 62, "#03045e", "#2b3350", "#2d2118",
+            extra=(f'<rect x="{CX + 46 / 2 - 2}" y="{adult_ty + 62 * 0.92 + 6:.0f}" width="22" height="16" rx="3" fill="#7a5a3c"/>'
+                   f'<rect x="{CX + 46 / 2 + 5}" y="{adult_ty + 62 * 0.92 + 2:.0f}" width="8" height="5" rx="2" fill="none" stroke="#7a5a3c" stroke-width="2"/>')),
+        fig("f-elder", 174, 14, 42, 34, 58, "#50b1d4", "#4a5672", "#d9dee6", sleeve="#50b1d4",
+            extra=(f'<line x1="{CX + 42 / 2 + 3}" y1="{elder_ty + 58 * 0.92 + 3:.0f}" x2="{CX + 42 / 2 + 9}" y2="{GROUND}" stroke="#7a5a3c" stroke-width="3.5" stroke-linecap="round"/>'
+                   f'<path d="M{CX + 42 / 2 + 3} {elder_ty + 58 * 0.92 + 3:.0f} q-1 -7 6 -7" fill="none" stroke="#7a5a3c" stroke-width="3.5" stroke-linecap="round"/>')),
+    ]
+    return f'<svg class="walker" viewBox="0 0 120 220" aria-hidden="true">{"".join(figs)}</svg>'
 
 
 def build_lifecycle():
@@ -961,8 +1065,10 @@ def build_lifecycle():
     STEP = 620
     signs = ""; sections = ""
     for i, (k, title, age, ages, themes, blurb) in enumerate(STAGES):
-        papers = sorted((p for p in PAPERS if set(p["themes"]) & set(themes)), key=lambda p: (-p["year"], p["authors"]))
+        papers = sorted((p for p in PAPERS if (k in PAPER_STOPS[p["id"]]["stops"] if p["id"] in PAPER_STOPS else bool(set(p["themes"]) & set(themes)))),
+                        key=lambda p: (-p["year"], p["authors"]))
         side = -1 if i % 2 == 0 else 1
+        signs += f'<span class="prop" data-z="{(i + 1) * STEP - 40}" style="transform: translate3d({-side * 250}px, 0, {-(i + 1) * STEP + 40}px)">{SCENERY.get(k, "")}</span>'
         signs += (f'<a class="sign" href="#{k}" data-z="{(i + 1) * STEP}" style="transform: translate3d({side * 210}px, 0, {-(i + 1) * STEP}px)">'
                   f'<span class="sign-age">{age}</span><span class="sign-title">{e(title)}</span><span class="sign-n">{len(papers)} papers</span></a>')
         regs = []
@@ -991,7 +1097,7 @@ def build_lifecycle():
     out += f"""    <section class="section intro life-intro">
         <div class="container">
             <h2 class="section-title">A life in the registers</h2>
-            <p>Scroll to walk through a life, from birth to old age. Each stop shows what the registers record at that age and the papers written about it. A paper appears at every stop that matches one of its themes, so stops overlap.</p>
+            <p>Scroll to walk through a life, from birth to old age. Each stop shows what the registers record at that age and the papers about that point in life. Papers were placed one by one from what they study, so a paper on toddlers is at the first stop even if its theme is health. A paper that follows people from one stage to another appears at both.</p>
         </div>
     </section>
     <div class="container life">
@@ -1017,7 +1123,7 @@ def build_lifecycle():
 LIFE_SCRIPT = """    <script>
     (function () {
         var scene = document.getElementById('scene'), world = document.getElementById('world'), ageEl = document.getElementById('agenow');
-        var stages = Array.prototype.slice.call(document.querySelectorAll('.stage')), signs = Array.prototype.slice.call(document.querySelectorAll('.sign'));
+        var stages = Array.prototype.slice.call(document.querySelectorAll('.stage')), signs = Array.prototype.slice.call(document.querySelectorAll('.sign, .prop'));
         var STEP = +scene.getAttribute('data-step'), stopTimer = null;
         function update() {
             // where the reading line (40% down the window) sits among the stage headings
