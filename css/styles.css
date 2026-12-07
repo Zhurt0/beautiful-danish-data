@@ -314,7 +314,9 @@ html[lang^="zh"] th { letter-spacing: 0; }
     .head-right .lang-switch { position: absolute; top: 2px; right: 20px; }
     .brand { padding-right: 96px; }
     nav ul { justify-content: flex-start; margin-left: -10px; }
-    nav li.more ul { right: auto; left: 0; }
+    nav { position: relative; }
+    nav li.more { position: static; }
+    nav li.more ul { right: auto; left: 0; top: calc(100% + 4px); }
 }
 
 /* Register page (LPR) */

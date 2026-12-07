@@ -116,8 +116,8 @@ def head(title, description, canonical):
 """
 
 
-NAV_MAIN = [("index.html", "Summary"), ("papers.html", "Papers"), ("lifecycle.html", "Life course"), ("samples.html", "Data & samples"), ("variables.html", "Variables")]
-NAV_MORE = [("survey.html", "Survey"), ("network.html", "Author network"), ("schools.html", "Places and fields"), ("publication.html", "Publication analysis")]
+NAV_MAIN = [("index.html", "Summary"), ("papers.html", "Papers"), ("lifecycle.html", "Life course"), ("network.html", "Author network"), ("schools.html", "Places and fields")]
+NAV_MORE = [("publication.html", "Publication analysis"), ("survey.html", "Survey"), ("samples.html", "Data & samples"), ("variables.html", "Variables")]
 
 
 NAV_SCRIPT = """    <script>document.addEventListener('click', function (ev) { document.querySelectorAll('nav details[open]').forEach(function (d) { if (!d.contains(ev.target)) d.removeAttribute('open'); }); });</script>
