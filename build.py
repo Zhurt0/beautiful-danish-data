@@ -1777,152 +1777,34 @@ PUB_ROWS = [
 
 
 def build_publication():
-    ms = PUB["models"]
-    stars = lambda p: "***" if p < 0.01 else "**" if p < 0.05 else "*" if p < 0.1 else ""
-    num = lambda x: ("&minus;" if x < 0 else "") + f"{abs(x):.3f}"
-
-    def cell(m, k):
-        c = m["coef"].get(k)
-        if not c:
-            return "<td></td>"
-        st = stars(c["p"])
-        return (f'<td{" class=\"sig\"" if st else ""}><span class="est">{num(c["b"])}</span>'
-                + (f'<span class="stars">{st}</span>' if st else "") + f'<span class="se">({c["se"]:.3f})</span></td>')
-
+    """One chart and one table: Top 5 papers against the papers in the other journals on this site."""
+    M = PUB["means"]; lab = {k: l for k, l, _ in PUB_ROWS if k}
+    nT, nO = PUB["n_top5"], PUB["n_papers"] - PUB["n_top5"]
+    shares = ["top_inst", "us_author", "mixed", "abroad_only", "ku", "aarhus", "firm", "survey", "repl_pkg", "has_ra"]
+    rows = [(lab[k], 100 * M[k][1], 100 * M[k][0]) for k in shares if k in M]
+    avg = [("n_authors", "Number of authors", 2), ("sen_max", "Seniority of the most senior author, years", 1), ("sen_min", "Seniority of the most junior author, years", 1),
+           ("log_n", "Sample size (log10)", 2), ("span", "Years of data", 1), ("n_data", "Number of datasets", 1)]
+    t_rows = "".join(f"<tr><td>{l}</td><td>{M[k][1]:.{d}f}</td><td>{M[k][0]:.{d}f}</td></tr>" for k, l, d in avg)
+    t_rows += f'<tr><td>Citations, median</td><td>{PUB["median_cites"][1]:.0f}</td><td>{PUB["median_cites"][0]:.0f}</td></tr>'
     out = head(
         "Publication analysis | Beautiful Danish Data",
-        "Which features of a Danish register paper go with publication in a Top 5 journal: coefficient charts from a logit regression on author team, institutions, data, seniority and citations.",
+        "How Danish register papers in the Top 5 journals differ from those in the other journals on this site.",
         "publication.html",
     )
     out += nav("publication.html")
-    m5 = ms[4]
-    # full table, kept behind a disclosure as the table view of the charts
-    full = f"""                <table class="regtable">
-                    <thead><tr><th></th>{"".join(f'<th>{m["num"]}<span class="mlabel">{e(m["label"])}</span></th>' for m in ms)}</tr></thead>
-                    <tbody>
-"""
-    for k, label, _ in PUB_ROWS:
-        if k is None:
-            full += f'                        <tr class="rgroup"><td colspan="{len(ms) + 1}">{label}</td></tr>\n'
-        else:
-            full += f'                        <tr><td>{label}</td>{"".join(cell(m, k) for m in ms)}</tr>\n'
-    full += "                    </tbody>\n                </table>\n"
-    foot = [("Papers", lambda m: str(m["n"])), ("Top 5 papers", lambda m: str(m["top5"])), ("Pseudo R&sup2;", lambda m: f'{m["r2"]:.3f}'),
-            ("Cross-validated AUC", lambda m: f'{m["auc"]:.3f}'), ("Cross-validated accuracy", lambda m: f'{100 * m["acc"]:.1f}%'),
-            ("Accuracy of always guessing not Top 5", lambda m: f'{100 * m["base"]:.1f}%')]
-
-    # coefficient charts: one per block of variables, one line per specification the variable enters
-    LO, HI, TICKS = -0.5, 0.6, (-0.4, -0.2, 0.0, 0.2, 0.4)
-    pos = lambda x: 100 * (min(max(x, LO), HI) - LO) / (HI - LO)
-    grid = ", ".join(f"linear-gradient({'var(--secondary-color)' if t == 0 else 'var(--border-color)'}, {'var(--secondary-color)' if t == 0 else 'var(--border-color)'}) {pos(t):.2f}% 0 / 1px 100% no-repeat" for t in TICKS)
-    axis = ('<div class="cf-axis" aria-hidden="true"><span></span><span></span><div class="cf-ticks">'
-            + "".join(f'<span style="left:{pos(t):.2f}%">{"0" if t == 0 else ("&minus;" if t < 0 else "+") + f"{abs(t):.1f}"}</span>' for t in TICKS) + "</div></div>\n")
-
-    def chart(rows):
-        h = f'            <div class="coef" style="--grid: {grid}">\n                {axis}'
-        for k, label in rows:
-            h += f'                <div class="cv"><div class="cv-name">{label}</div><div class="cv-rows">'
-            for m in ms:
-                c = m["coef"].get(k)
-                if not c:
-                    continue
-                lo, hi = c["b"] - 1.96 * c["se"], c["b"] + 1.96 * c["se"]
-                sig = lo > 0 or hi < 0
-                tip = f'{m["num"]} {m["label"]}: {"−" if c["b"] < 0 else ""}{abs(c["b"]):.3f} (SE {c["se"]:.3f}), p = {c["p"]:.3f}'
-                h += (f'<div class="cr{" sig" if sig else ""}" title="{e(tip)}"><span class="sp">{m["num"]}</span><div class="track">'
-                      f'<i class="ci" style="left:{pos(lo):.2f}%;width:{pos(hi) - pos(lo):.2f}%"></i><i class="dot" style="left:{pos(c["b"]):.2f}%"></i></div></div>')
-            h += "</div></div>\n"
-        return h + f"                {axis}            </div>\n"
-
-    blocks, cur = [], None
-    for k, label, _ in PUB_ROWS:
-        if k is None:
-            cur = (label, []); blocks.append(cur)
-        elif not k.endswith("_miss"):
-            cur[1].append((k, label))
-
-    # raw means first: shares as paired dots on a 0-100% axis, the other variables as a small table
-    MEANS = PUB["means"]
-    CONT = ["n_authors", "sen_max", "sen_min", "year", "log_n", "span", "n_data", "log_cites"]
-    gridp = ", ".join(f"linear-gradient(var(--border-color), var(--border-color)) {t}% 0 / 1px 100% no-repeat" for t in (0, 25, 50, 75, 100))
-    axisp = ('<div class="cf-axis db-axis" aria-hidden="true"><span></span><span></span><div class="cf-ticks">'
-             + "".join(f'<span style="left:{t}%">{t}%</span>' for t in (0, 25, 50, 75, 100)) + "</div></div>\n")
-    raw = ""
-    for label, rows in blocks:
-        rows = [(k, l) for k, l in rows if k not in CONT]
-        raw += f'            <h3 class="cf-title">{label}</h3>\n            <div class="coef db" style="--grid: {gridp}">\n                {axisp}'
-        for k, l in rows:
-            a, b = 100 * MEANS[k][0], 100 * MEANS[k][1]
-            raw += (f'                <div class="cv"><div class="cv-name">{l}</div><div class="cr" title="{a:.0f}% of other papers, {b:.0f}% of Top 5 papers">'
-                    f'<div class="track"><i class="ci" style="left:{min(a, b):.1f}%;width:{abs(b - a):.1f}%"></i><i class="dot" style="left:{a:.1f}%"></i><i class="dot t" style="left:{b:.1f}%"></i></div>'
-                    f'<span class="db-val">{a:.0f}%</span><span class="db-val t">{b:.0f}%</span></div></div>\n')
-        raw += "            </div>\n"
-    lab = {k: l for k, l, _ in PUB_ROWS if k}
-    cont_rows = "".join(
-        f'<tr><td>{"Publication year" if k == "year" else lab[k]}</td><td>{MEANS[k][0] + (2015 if k == "year" else 0):.{1 if k == "year" else 2}f}</td><td>{MEANS[k][1] + (2015 if k == "year" else 0):.{1 if k == "year" else 2}f}</td></tr>'
-        for k in CONT if k != "log_cites")
-    cont_rows += f'<tr><td>Citations, median</td><td>{PUB["median_cites"][0]:.0f}</td><td>{PUB["median_cites"][1]:.0f}</td></tr>'
-
     out += f"""    <section class="section intro">
         <div class="container">
-            <h2 class="section-title">What goes with a Top 5 publication</h2>
-            <p>Of the {PUB["n_papers"]} papers on this site, {PUB["n_top5"]} appeared in a Top 5 journal. The charts ask which features of a paper go with being one of them. Papers with an author at a leading department, with larger samples and with more citations are more often in the Top 5. The seniority of the authors makes no detectable difference.</p>
-            <h2 class="section-title sub">The raw differences</h2>
-            <p>Before any regression, this is how Top 5 papers differ from the rest. Each line shows the share of papers with a feature in the two groups.</p>
-            <p class="cf-key"><span class="k"><span class="cr"><span class="track"><i class="dot" style="left:50%"></i></span></span> <span>Other journals</span></span><span class="k"><span class="cr"><span class="track"><i class="dot t" style="left:50%"></i></span></span> <span>Top 5</span></span></p>
-{raw}            <div class="table-wrap">
-                <table class="regvars cnt means">
-                    <thead><tr><th>Average</th><th>Other journals</th><th>Top 5</th></tr></thead>
-                    <tbody>{cont_rows}</tbody>
+            <h2 class="section-title">{TIER[0]} and {TIER[1]}</h2>
+            <p>How the {nT} papers in the Top 5 journals compare with the {nO} in the other journals on this site ({TIER[1]}).</p>
+            <h3 class="cf-title">Share of papers</h3>
+{PB_KEY}{paired_bars(rows)}            <h3 class="cf-title">Averages</h3>
+            <div class="table-wrap">
+                <table class="regvars cnt">
+                    <thead><tr><th></th><th>{TIER[0]}</th><th>{TIER[1]}</th></tr></thead>
+                    <tbody>{t_rows}</tbody>
                 </table>
             </div>
-            <p class="note">Shares and averages over all {PUB["n_papers"]} papers, except the research-assistant line, which covers the papers whose full text could be read. Seniority is in years and is defined in the table at the bottom of the page.</p>
-{author_location_block() if ARA else ""}            <h2 class="section-title sub">The regressions</h2>
-            <p>Each line is one estimate: the dot is the change in the probability of a Top 5 publication that goes with the variable, and the bar is its 95% confidence interval. A variable has one line for every specification it enters, numbered as below. Each specification adds variables to the one before.</p>
-            <ul class="cf-specs">{"".join(f'<li><b>{m["num"]}</b> {e(m["label"])}</li>' for m in ms)}</ul>
-            <p class="cf-key"><span class="k"><span class="cr sig"><span class="track"><i class="ci" style="left:0;width:100%"></i><i class="dot" style="left:50%"></i></span></span> <span>Interval excludes zero</span></span><span class="k"><span class="cr"><span class="track"><i class="ci" style="left:0;width:100%"></i><i class="dot" style="left:50%"></i></span></span> <span>Interval includes zero</span></span></p>
-"""
-    for label, rows in blocks:
-        out += f'            <h3 class="cf-title">{label}</h3>\n' + chart(rows)
-    out += f"""            <p class="note">Logit regressions; the outcome is one if the paper appeared in a Top 5 journal. Estimates are average marginal effects on a common scale, so 0.2 means 20 percentage points. Hover over a line for the numbers. The two indicators for a missing sample size and a missing citation count are in the regressions but not drawn. Specification (6) covers only the papers whose full text could be read, because the research-assistant variable comes from the acknowledgments.</p>
-            <h3 class="cf-title">Fit</h3>
-            <div class="table-wrap">
-                <table class="regtable fit">
-                    <thead><tr><th></th>{"".join(f'<th>{m["num"]}<span class="mlabel">{e(m["label"])}</span></th>' for m in ms)}</tr></thead>
-                    <tbody>
-"""
-    for label, fn in foot:
-        out += f'                        <tr class="rfit"><td>{label}</td>{"".join(f"<td>{fn(m)}</td>" for m in ms)}</tr>\n'
-    out += f"""                    </tbody>
-                </table>
-            </div>
-            <p class="note">The cross-validated figures are averages over 20 repetitions of five-fold cross-validation; an AUC of 0.5 is no better than chance.</p>
-            <details class="net-all"><summary>The same estimates as a table</summary>
-            <div class="table-wrap">
-{full}            </div>
-            <p class="note">Average marginal effects with standard errors in parentheses. * <em>p</em> &lt; 0.10, ** <em>p</em> &lt; 0.05, *** <em>p</em> &lt; 0.01.</p>
-            </details>
-        </div>
-    </section>
-    <section class="section">
-        <div class="container">
-            <h2 class="section-title">How to read it</h2>
-            <p>These are associations within a selected group, not causes. Every paper here was already published in a good journal, so the comparison is Top 5 against other good journals. Citations are counted after publication and a Top 5 publication itself brings citations, so column (5) describes the papers and does not predict anything in advance. Replication packages are required by the Top 5 journals, so that row may also reflect the outcome.</p>
-            <p>The models predict poorly. Column (5) classifies {100 * m5["acc"]:.1f}% of papers correctly out of sample, against {100 * m5["base"]:.1f}% for always guessing that a paper is not in the Top 5.</p>
-            <div class="table-wrap">
-                <table class="regvars">
-                    <thead><tr><th>Variable</th><th>Other journals</th><th>Top 5</th><th>How it is measured</th></tr></thead>
-                    <tbody>
-"""
-    for k, label, how in PUB_ROWS:
-        if k is None:
-            continue
-        a, b = PUB["means"][k]
-        out += f'                        <tr><td>{label}</td><td>{a:.2f}</td><td>{b:.2f}</td><td>{how}</td></tr>\n'
-    out += f"""                    </tbody>
-                </table>
-            </div>
-            <p class="note">Means by group; for yes-or-no variables the mean is the share of papers. The median paper outside the Top 5 has {PUB["median_cites"][0]:.0f} citations and the median Top 5 paper {PUB["median_cites"][1]:.0f}. Author locations come from the affiliations on each paper in OpenAlex where available, and otherwise from the <a href="network.html">Author network</a> page; the leading-department, Copenhagen and Aarhus variables use every institution listed for an author on that page. Seniority is missing for a few authors with no OpenAlex profile and is then taken over the remaining authors. The data and the script are in the <code>analysis</code> folder on <a href="https://github.com/Zhurt0/beautiful-danish-data" target="_blank" rel="noopener">GitHub</a>.</p>
+            <p class="note">These are differences between two groups of published papers, not causes. A leading department means Harvard, Chicago, Berkeley, Princeton, MIT, Stanford, LSE, Yale, Northwestern, Columbia, NYU or UCL. Seniority is the number of years since the author's first publication. The research-assistant line covers the papers whose full text could be read.</p>
         </div>
     </section>
 """
@@ -1981,11 +1863,11 @@ def author_location_block():
 """
 
 
-TIER = ("Top 5", "Top 5–10")   # the Top 5 journals, and the other journals on this site
+TIER = ("Top 5", "Top 6–10")   # the Top 5 journals, and the other journals on this site
 
 
 def paired_bars(rows, unit="%"):
-    """Two horizontal bars per row: Top 5 above, Top 5-10 below. rows = (label, top5 value, other value)."""
+    """Two horizontal bars per row: Top 5 above, Top 6-10 below. rows = (label, top5 value, other value)."""
     top = max(max(a, o) for _, a, o in rows) or 1
     fmt = (lambda v: f"{v:.0f}%") if unit == "%" else (lambda v: f"{v:.1f}")
     out = '            <div class="pb">\n'
