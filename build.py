@@ -19,6 +19,8 @@ _LPR = ROOT / "data" / "lpr.json"
 LPR = json.loads(_LPR.read_text()) if _LPR.exists() else None
 _SV = ROOT / "data" / "surveys.json"
 SURVEYS = json.loads(_SV.read_text()) if _SV.exists() else []
+_QZ = ROOT / "data" / "survey_quiz.json"
+QUIZ = {q["key"]: q for q in json.loads(_QZ.read_text())} if _QZ.exists() else {}
 SURVEYS_BY_PAPER = {}
 for _s in SURVEYS:
     for _pid in _s.get("papers", []):
@@ -772,60 +774,127 @@ def build_survey():
     out += f"""    <section class="section intro">
         <div class="container">
             <h2 class="section-title">Survey</h2>
-            <p>Many papers link register data to a survey through the personal identifier: the Labour Force Survey for hours and occupations, the Expenditure Survey to validate imputed consumption, children's cohort surveys, election studies, or a survey the authors fielded themselves. This page collects the questionnaires behind those surveys, so you can see exactly what respondents were asked.</p>
-            <p class="note">{len(SURVEYS)} surveys used by {len({pid for sv in SURVEYS for pid in sv.get("papers", [])})} papers; {with_q} have question wording online: a full questionnaire, a codebook with the questions, an appendix listing them, or at least the questions quoted in the paper ({n_docs} documents in all). Every document was opened and checked before it was listed. Statistics Denmark documents are also mirrored here, because its <a href="https://www.dst.dk/da/presse/kildeangivelse" target="_blank" rel="noopener">terms</a> allow free copying with the source credited. Each copy was checked before mirroring (a genuine PDF served from dst.dk, no embedded files, scripts or forms) and shows its SHA-256 checksum. SHARE questionnaires are linked rather than copied, because SHARE-ERIC holds the rights and its conditions of use grant no right to republish them; other documents link to their publishers. The microdata themselves are confidential and accessed through Statistics Denmark or the survey owner.</p>
+            <p>Many papers link register data to a survey through the personal identifier: the Labour Force Survey for hours and occupations, the Expenditure Survey to validate imputed consumption, children's cohort surveys, election studies, or a survey the authors fielded themselves. Each card below shows one thing respondents were actually asked. Answer it yourself, and the card shows what a paper did with the answers. The questionnaires are under each card.</p>
+            <details class="reg-more"><summary>About the questionnaires on this page</summary><p class="note">{len(SURVEYS)} surveys used by {len({pid for sv in SURVEYS for pid in sv.get("papers", [])})} papers; {with_q} have question wording online: a full questionnaire, a codebook with the questions, an appendix listing them, or at least the questions quoted in the paper ({n_docs} documents in all). Every document was opened and checked before it was listed. Statistics Denmark documents are also mirrored here, because its <a href="https://www.dst.dk/da/presse/kildeangivelse" target="_blank" rel="noopener">terms</a> allow free copying with the source credited. Each copy was checked before mirroring (a genuine PDF served from dst.dk, no embedded files, scripts or forms) and shows its SHA-256 checksum. SHARE questionnaires are linked rather than copied, because SHARE-ERIC holds the rights and its conditions of use grant no right to republish them; other documents link to their publishers. The microdata themselves are confidential and accessed through Statistics Denmark or the survey owner.</p></details>
         </div>
     </section>
     <section class="section">
         <div class="container">
-            <input id="sfilter" class="filter" type="search" placeholder="Filter surveys, e.g. labour force, children, SHARE, Kreiner" aria-label="Filter surveys">
 """
-    groups = [("Official and academic surveys", [sv for sv in SURVEYS if not sv.get("custom")]),
-              ("Surveys and experiments fielded by the authors", [sv for sv in SURVEYS if sv.get("custom")])]
+    GROUPS = [("home", "Households and money"), ("work", "Work"), ("kids", "Children and school"),
+              ("health", "Health and ageing"), ("views", "Politics and values"), ("firm", "Firms")]
+    GROUP_OF = {"des": "home", "dces": "home", "kll2019": "home", "kls2016": "home", "klw2020": "home", "hks": "views", "epper": "home", "clp": "work",
+                "aku": "work", "dwecs": "work", "echp": "work", "fluchtmann_aux": "work", "dtus": "home", "foreign_edu": "work",
+                "cyd": "kids", "dalsc": "kids", "trivsel": "kids", "dnhis": "health", "share": "health",
+                "dnes": "views", "issp2002": "views", "fire_survey": "firm", "ppi": "firm"}
     TYPE_LABEL = {"questionnaire": "Questionnaire", "codebook": "Codebook", "appendix with questions": "Questions in appendix", "questions quoted in paper": "Questions quoted in paper", "documentation": "Documentation"}
-    for gname, items in groups:
-        if not items:
-            continue
-        out += f'            <h3 class="cb-title">{e(gname)} <span>{len(items)}</span></h3>\n'
-        for sv in items:
-            papers = ", ".join(f'<a href="papers.html#{pid}">{e(short_cite(by_id[pid]))}</a>' for pid in sv.get("papers", []) if pid in by_id)
-            docs = ""
-            for d in sv.get("documents", []):
-                meta = " &middot; ".join(e(str(x)) for x in [d.get("language"), d.get("wave"), (f'{d["pages"]} pages' if d.get("pages") else None), d.get("location")] if x)
-                mirror = ""
-                if d.get("mirror"):
-                    m = d["mirror"]
-                    mirror = (f'<div class="mirror"><a href="{e(m["path"])}" download>Download copy (PDF, {m["pages"]} pages, {m["bytes"] / 1e6:.1f} MB)</a>'
-                              f' &middot; Source: {e(m["source"])}, <a href="{e(d["url"])}" target="_blank" rel="noopener">original</a>, retrieved {e(m["retrieved"])}'
-                              f' &middot; <span class="sha" title="SHA-256 {e(m["sha256"])}">sha256 {e(m["sha256"][:12])}&hellip;</span></div>')
-                docs += (f'<li><span class="dtype t-{slug(d.get("type") or "doc")}">{e(TYPE_LABEL.get(d.get("type"), d.get("type") or "Document"))}</span> '
-                         f'<a href="{e(d["url"])}" target="_blank" rel="noopener">{e(d["title"])}</a>'
-                         f'{" <span class=muted>" + meta + "</span>" if meta else ""}{mirror}</li>')
-            docs_html = f"<ul class=\"docs\">{docs}</ul>" if docs else '<p class="na">No questionnaire found online.</p>'
-            landing = f' &middot; <a href="{e(sv["landing_page"])}" target="_blank" rel="noopener">Survey home page</a>' if sv.get("landing_page") else ""
-            extra = ""
-            if sv.get("access"):
-                extra += f'<p class="sv-meta"><strong>Access:</strong> {e(sv["access"])}</p>'
-            if sv.get("notes"):
-                extra += f'<p class="sv-meta muted">{e(sv["notes"])}</p>'
-            out += f"""            <article class="survey" id="{e(sv['key'])}">
-                <h4>{e(sv['name'])}</h4>
-                <p class="meta">{e(sv.get('owner') or '')}{landing}</p>
-                <p class="summary">{e(sv.get('description') or '')}</p>
-                <p class="sv-meta"><strong>Used by:</strong> {papers} &middot; <strong>Waves used:</strong> {e(sv.get('waves_used') or 'not stated')}</p>
-                {docs_html}
-                {extra}
+    out += '            <p class="q-chips" role="group" aria-label="Who is asked"><button type="button" class="q-chip on" data-g="all">All</button>'
+    out += "".join(f'<button type="button" class="q-chip" data-g="{g}">{e(lab)}</button>' for g, lab in GROUPS) + "</p>\n"
+    out += '            <div class="q-grid">\n'
+    order = {g: n for n, (g, _) in enumerate(GROUPS)}
+    def rank(sv):
+        q = QUIZ.get(sv["key"], {})
+        lead = ["issp2002", "dnes", "dnhis", "fluchtmann_aux", "kls2016", "clp"]
+        if sv["key"] in lead:
+            return (0, lead.index(sv["key"]))
+        return (1 if q.get("options") and q.get("verbatim", True) else 2 if q.get("verbatim", True) else 3, order[GROUP_OF[sv["key"]]])
+    for sv in sorted(SURVEYS, key=rank):
+        q = QUIZ.get(sv["key"], {})
+        papers = ", ".join(f'<a href="papers.html#{pid}">{e(short_cite(by_id[pid]))}</a>' for pid in sv.get("papers", []) if pid in by_id)
+        docs = ""
+        for d in sv.get("documents", []):
+            meta = " &middot; ".join(e(str(x)) for x in [d.get("language"), d.get("wave"), (f'{d["pages"]} pages' if d.get("pages") else None), d.get("location")] if x)
+            mirror = ""
+            if d.get("mirror"):
+                m = d["mirror"]
+                mirror = (f'<div class="mirror"><a href="{e(m["path"])}" download>Download copy (PDF, {m["pages"]} pages, {m["bytes"] / 1e6:.1f} MB)</a>'
+                          f' &middot; Source: {e(m["source"])}, <a href="{e(d["url"])}" target="_blank" rel="noopener">original</a>, retrieved {e(m["retrieved"])}'
+                          f' &middot; <span class="sha" title="SHA-256 {e(m["sha256"])}">sha256 {e(m["sha256"][:12])}&hellip;</span></div>')
+            docs += (f'<li><span class="dtype t-{slug(d.get("type") or "doc")}">{e(TYPE_LABEL.get(d.get("type"), d.get("type") or "Document"))}</span> '
+                     f'<a href="{e(d["url"])}" target="_blank" rel="noopener">{e(d["title"])}</a>'
+                     f'{" <span class=muted>" + meta + "</span>" if meta else ""}{mirror}</li>')
+        docs_html = f"<ul class=\"docs\">{docs}</ul>" if docs else '<p class="na">No questionnaire found online.</p>'
+        landing = f' &middot; <a href="{e(sv["landing_page"])}" target="_blank" rel="noopener">Survey home page</a>' if sv.get("landing_page") else ""
+        extra = ""
+        if sv.get("access"):
+            extra += f'<p class="sv-meta"><strong>Access:</strong> {e(sv["access"])}</p>'
+        if sv.get("notes"):
+            extra += f'<p class="sv-meta muted">{e(sv["notes"])}</p>'
+        verb = q.get("verbatim", True)
+        opts = q.get("options") or []
+        dist = q.get("distribution") or []
+        if opts:
+            btns = ""
+            for n, o in enumerate(opts):
+                pct = dist[n] if n < len(dist) and dist[n] is not None else None
+                bar = f'<span class="q-bar" style="width:{pct:g}%"></span><span class="q-pct">{pct:g}%</span>' if pct is not None else ""
+                btns += f'<button type="button" class="q-opt"><span class="q-lab">{e(o)}</span>{bar}</button>'
+            answer = f'<div class="q-opts">{btns}</div>'
+        elif q.get("answer_type") == "number":
+            answer = (f'<div class="q-num"><input type="number" inputmode="decimal" aria-label="Your answer"><span class="q-unit">{e(q.get("unit") or "")}</span>'
+                      f'<button type="button" class="q-go">Answer</button></div>')
+        else:
+            answer = '<div class="q-num"><button type="button" class="q-go">See who used it</button></div>'
+        pid = q.get("paper_id")
+        cite = f'<a href="papers.html#{pid}">{e(short_cite(by_id[pid]))}</a>, <em>{e(by_id[pid]["journal"])}</em>' if pid in by_id else ""
+        back = ""
+        if dist and q.get("distribution_note"):
+            back += f'<p class="q-note"><span class="q-tag">How respondents answered</span>{e(q["distribution_note"])}</p>'
+        back += f'<p class="q-used"><span class="q-tag">What the paper did with it</span>{e(q.get("paper_use") or "")} <span class="q-cite">{cite}</span></p>'
+        if q.get("source_url"):
+            where = f', {e(str(q["source_page"]))}' if q.get("source_page") else ""
+            back += f'<p class="q-src">Source: <a href="{e(q["source_url"])}" target="_blank" rel="noopener">{e(q.get("source_title") or "the source document")}</a>{where}.</p>'
+        caveat = f'<p class="sv-meta"><strong>About the question shown:</strong> {e(q["caveat"])}</p>' if q.get("caveat") else ""
+        prompt = f'<p class="q-prompt">{e(q["prompt"])}</p>' if q.get("prompt") else ""
+        orig = f'<p class="q-orig" lang="da">{e(q["question_original"])}</p>' if q.get("question_original") else ""
+        kick = "Respondents were asked" if verb else "No wording online. What was asked"
+        out += f"""            <article class="survey q-card" id="{e(sv['key'])}" data-g="{GROUP_OF[sv['key']]}">
+                <p class="q-kicker">{e(sv['short'])} <span>{e(kick)}</span></p>
+                <p class="q-text">{e(q.get('question_en') or sv.get('description') or '')}</p>
+                {orig}
+                {prompt}
+                {answer}
+                <div class="q-back" hidden>
+                    {back}
+                </div>
+                <details class="q-more">
+                    <summary>Questionnaires and access</summary>
+                    <h4>{e(sv['name'])}</h4>
+                    <p class="meta">{e(sv.get('owner') or '')}{landing}</p>
+                    <p class="summary">{e(sv.get('description') or '')}</p>
+                    <p class="sv-meta"><strong>Used by:</strong> {papers} &middot; <strong>Waves used:</strong> {e(sv.get('waves_used') or 'not stated')}</p>
+                    {docs_html}
+                    {extra}
+                    {caveat}
+                </details>
             </article>
 """
-    out += """        </div>
+    out += """            </div>
+        </div>
     </section>
     <script>
-    document.getElementById('sfilter').addEventListener('input', function () {
-        var q = this.value.toLowerCase();
-        Array.prototype.forEach.call(document.querySelectorAll('article.survey'), function (a) {
-            a.style.display = a.innerText.toLowerCase().indexOf(q) === -1 ? 'none' : '';
+    (function () {
+        var cards = document.querySelectorAll('.q-card');
+        function reveal(card) { card.classList.add('answered'); card.querySelector('.q-back').hidden = false; }
+        Array.prototype.forEach.call(cards, function (card) {
+            Array.prototype.forEach.call(card.querySelectorAll('.q-opt'), function (b) {
+                b.addEventListener('click', function () {
+                    Array.prototype.forEach.call(card.querySelectorAll('.q-opt'), function (x) { x.classList.remove('picked'); });
+                    b.classList.add('picked'); reveal(card);
+                });
+            });
+            var go = card.querySelector('.q-go');
+            if (go) go.addEventListener('click', function () { reveal(card); });
         });
-    });
+        Array.prototype.forEach.call(document.querySelectorAll('.q-chip'), function (c) {
+            c.addEventListener('click', function () {
+                Array.prototype.forEach.call(document.querySelectorAll('.q-chip'), function (x) { x.classList.toggle('on', x === c); });
+                var g = c.getAttribute('data-g');
+                Array.prototype.forEach.call(cards, function (card) { card.style.display = (g === 'all' || card.getAttribute('data-g') === g) ? '' : 'none'; });
+            });
+        });
+        if (location.hash) { var t = document.getElementById(location.hash.slice(1)); if (t && t.classList.contains('q-card')) { t.querySelector('.q-more').open = true; } }
+    })();
     </script>
 """
     out += FOOTER

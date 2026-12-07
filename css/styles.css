@@ -197,6 +197,43 @@ ul.docs { list-style: none; display: grid; gap: 5px; margin: 8px 0; font-size: 0
 .mirror a[download] { font-weight: 700; }
 .sha { font-family: "SFMono-Regular", Menlo, Consolas, monospace; font-size: 0.75rem; }
 
+/* Survey question cards */
+.q-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 22px; }
+.q-chip { font: inherit; font-size: 0.86rem; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--border-color); background: #fff; color: var(--primary-color); cursor: pointer; }
+.q-chip:hover { border-color: var(--blue); }
+.q-chip.on { background: var(--navy); border-color: var(--navy); color: #fff; }
+.q-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; align-items: start; }
+article.survey.q-card { margin: 0; padding: 22px 24px 16px; border: 1px solid var(--border-color); border-left: 1px solid var(--border-color); border-top: 4px solid var(--sky); border-radius: 14px; background: #fff; box-shadow: 0 6px 18px rgba(3, 4, 94, 0.05); min-width: 0; scroll-margin-top: 20px; }
+article.survey.q-card.answered { border-top-color: var(--navy); }
+.q-kicker { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--blue); font-weight: 700; margin-bottom: 10px; }
+.q-kicker span { display: block; color: var(--muted); font-weight: 400; letter-spacing: 0.03em; text-transform: none; font-size: 0.8rem; margin-top: 2px; }
+.q-text { font-size: 1.22rem; line-height: 1.45; color: var(--navy); margin-bottom: 8px; overflow-wrap: anywhere; }
+.q-prompt { font-weight: 700; color: var(--blue); margin-top: 10px; }
+.q-orig { font-size: 0.86rem; font-style: italic; color: var(--muted); margin-bottom: 8px; overflow-wrap: anywhere; }
+.q-opts { display: grid; gap: 8px; margin: 14px 0 6px; }
+.q-opt { position: relative; overflow: hidden; display: flex; justify-content: space-between; align-items: center; gap: 12px; text-align: left; font: inherit; font-size: 0.95rem; padding: 9px 14px; border-radius: 10px; border: 1px solid var(--border-color); background: #fff; color: var(--primary-color); cursor: pointer; }
+.q-opt:hover { border-color: var(--blue); }
+.q-opt.picked { border-color: var(--navy); box-shadow: inset 0 0 0 1px var(--navy); font-weight: 700; }
+.q-lab, .q-pct { position: relative; z-index: 1; }
+.q-bar { position: absolute; left: 0; top: 0; bottom: 0; background: var(--mist); max-width: 100%; display: none; }
+.q-pct { display: none; font-size: 0.86rem; color: var(--blue); font-weight: 700; white-space: nowrap; }
+.q-card.answered .q-bar, .q-card.answered .q-pct { display: block; }
+.q-num { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 14px 0 6px; }
+.q-num input { font: inherit; width: 7.5em; padding: 8px 10px; border: 1px solid var(--border-color); border-radius: 10px; }
+.q-unit { color: var(--secondary-color); font-size: 0.92rem; }
+.q-go { font: inherit; font-size: 0.92rem; padding: 8px 16px; border-radius: 999px; border: 1px solid var(--navy); background: var(--navy); color: #fff; cursor: pointer; }
+.q-back { margin-top: 14px; padding: 14px 16px; border-radius: 10px; background: var(--section-bg); }
+.q-tag { display: block; font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--blue); font-weight: 700; margin-bottom: 4px; }
+.q-used { font-size: 0.98rem; color: var(--primary-color); }
+.q-cite { display: block; margin-top: 6px; font-size: 0.9rem; }
+.q-note { font-size: 0.84rem; color: var(--muted); margin-bottom: 10px; }
+.q-src { font-size: 0.82rem; color: var(--muted); margin-top: 10px; overflow-wrap: anywhere; }
+.q-more { margin-top: 14px; border-top: 1px dotted var(--border-color); padding-top: 10px; font-size: 0.92rem; }
+.q-more > summary { cursor: pointer; color: var(--accent-color); font-weight: 700; font-size: 0.88rem; }
+.q-more h4 { margin-top: 10px; font-size: 1rem; }
+.q-more ul.docs, .q-more .sv-meta, .q-more .mirror { overflow-wrap: anywhere; }
+@media (max-width: 860px) { .q-grid { grid-template-columns: 1fr; } article.survey.q-card { padding: 18px 16px 14px; } .q-text { font-size: 1.1rem; } }
+
 /* Author network */
 .net-legend .lg { font-size: 0.85rem; color: var(--secondary-color); margin-right: 12px; white-space: nowrap; }
 .sw { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; }
