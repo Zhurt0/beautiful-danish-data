@@ -1744,7 +1744,8 @@
   "What changes between the working paper and the published paper?": "工作论文和正式发表版本之间有什么不同？",
   "What is in the replication packages, and how can register-based results be reproduced?": "复现包里有什么？基于登记数据的结果怎样才能复现？",
   "Most papers here circulated as working papers for years before they appeared in a journal. What changes on the way, in the estimates, the robustness checks and the registers used, and how long does it take?": "这里的大多数论文在登上期刊之前，已经以工作论文的形式流传了好几年。这一路上，估计值、稳健性检验和所用的登记数据发生了哪些变化？又花了多长时间？",
-  "Danish register data cannot be shared, so a replication package can hold only code and instructions for access through Statistics Denmark. What do these packages actually contain, and could someone with approved access reproduce the published results from them?": "丹麦登记数据不能公开分享，所以复现包只能包含代码，以及如何通过丹麦统计局获取数据的说明。这些复现包里实际有什么？获得数据访问许可的人能否凭它们复现已发表的结果？"
+  "Danish register data cannot be shared, so a replication package can hold only code and instructions for access through Statistics Denmark. What do these packages actually contain, and could someone with approved access reproduce the published results from them?": "丹麦登记数据不能公开分享，所以复现包只能包含代码，以及如何通过丹麦统计局获取数据的说明。这些复现包里实际有什么？获得数据访问许可的人能否凭它们复现已发表的结果？",
+  "Scan to open this site on your phone": "手机扫码打开本站"
  },
  "js": {
   "Age": "年龄",

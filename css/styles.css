@@ -406,7 +406,9 @@ table.lpr-papers .t { color: var(--muted); font-size: 0.82rem; }
 #ex1:checked ~ .explore-head label[for="ex1"], #ex2:checked ~ .explore-head label[for="ex2"], #ex3:checked ~ .explore-head label[for="ex3"] { background: var(--ink); color: #fff; }
 #ex1:focus-visible ~ .explore-head label[for="ex1"], #ex2:focus-visible ~ .explore-head label[for="ex2"], #ex3:focus-visible ~ .explore-head label[for="ex3"] { outline: 2px solid var(--accent-color); outline-offset: 2px; }
 .panel { display: none; background: #fff; border: 1px solid var(--border-color); border-radius: 14px; overflow: hidden; color: var(--text-color); box-shadow: 0 1px 2px rgba(3, 4, 94, 0.04), 0 14px 34px rgba(3, 4, 94, 0.08); transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease; }
-#ex1:checked ~ .p1, #ex2:checked ~ .p2, #ex3:checked ~ .p3 { display: block; }
+#ex1:checked ~ .p1, #ex2:checked ~ .p2, #ex3:checked ~ .p3 { display: block; animation: panelIn 0.5s ease; }
+@keyframes panelIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { #ex1:checked ~ .p1, #ex2:checked ~ .p2, #ex3:checked ~ .p3 { animation: none; } }
 .panel:hover { color: var(--text-color); border-color: var(--accent-color); transform: translateY(-2px); box-shadow: 0 1px 2px rgba(3, 4, 94, 0.05), 0 18px 40px rgba(3, 4, 94, 0.13); }
 .panel-fig { display: block; padding: 14px 16px 8px; border-bottom: 1px solid var(--border-color); }
 .panel-fig svg { display: block; width: 100%; height: auto; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
@@ -691,3 +693,8 @@ html[lang^="zh"] .st-j { font-style: italic; }
 .idea-title { max-width: 80ch; display: flex; align-items: baseline; gap: 12px; font-size: 1.35rem; color: var(--navy); margin-bottom: 10px; }
 .idea-n { flex: 0 0 auto; display: inline-grid; place-items: center; width: 1.8em; height: 1.8em; border-radius: 50%; background: var(--navy); color: #fff; font-size: 0.8em; }
 .idea p { max-width: 80ch; margin-bottom: 10px; }
+
+/* QR code on the home page */
+.qr { display: flex; align-items: center; gap: 14px; margin-top: 22px; }
+.qr img { flex: 0 0 auto; width: 104px; height: 104px; background: #fff; border: 1px solid var(--border-color); border-radius: 10px; padding: 6px; }
+.qr p { font-size: 0.86rem; color: var(--muted); max-width: 16ch; line-height: 1.4; }

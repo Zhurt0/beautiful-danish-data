@@ -1938,6 +1938,26 @@ def thumb_lifecycle():
     return g + "</svg>", len(LC_EVENTS), len(LC_REG) + 1
 
 
+
+EXPLORE_JS = """            <script>
+            (function () {
+                var box = document.getElementById('explore');
+                if (!box || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+                var radios = box.querySelectorAll('input[name="explore"]'), paused = false, stopped = false;
+                box.addEventListener('mouseenter', function () { paused = true; });
+                box.addEventListener('mouseleave', function () { paused = false; });
+                box.addEventListener('focusin', function () { paused = true; });
+                box.addEventListener('focusout', function () { paused = false; });
+                Array.prototype.forEach.call(box.querySelectorAll('.seg label'), function (l) { l.addEventListener('click', function () { stopped = true; }); });
+                setInterval(function () {
+                    if (stopped || paused || document.hidden) return;
+                    for (var i = 0; i < radios.length; i++) if (radios[i].checked) break;
+                    radios[(i + 1) % radios.length].checked = true;
+                }, 6000);
+            })();
+            </script>
+"""
+
 def home_hero():
     n_defs = sum(len(p.get("definitions", [])) for p in PAPERS)
     n_regs = len(VARS["individual"]) + len(VARS["firm"])
@@ -1959,11 +1979,11 @@ def home_hero():
             f'\n                <a class="panel p{i}" href="{href}"><span class="panel-fig">{svg}</span><span class="panel-body"><span class="panel-title">{e(title)}</span>'
             f'<span class="panel-text">{e(text)}</span><span class="panel-link">Open the page</span></span></a>'
             for i, (href, _, svg, title, text) in enumerate(tabs, 1))
-        panels = f"""            <div class="explore">
+        panels = f"""            <div class="explore" id="explore">
                 {inputs}
                 <div class="explore-head"><span class="explore-label">Explore</span><div class="seg">{labels}</div></div>{cards}
             </div>
-"""
+{EXPLORE_JS}"""
     stats += [(f"{n_regs:,}", "Registers"), (f"{n_defs:,}", "Definitions")]
     st = "".join(f'<div><dt>{e(l)}</dt><dd>{v}</dd></div>' for v, l in stats)
     return f"""    <section class="hero">
@@ -1972,6 +1992,7 @@ def home_hero():
                 <h2 class="hero-title">What have economists learned from <em>Danish registers</em>?</h2>
                 <p class="hero-lead">{HOME_INTRO}</p>
                 <dl class="stats">{st}</dl>
+                <div class="qr"><img src="files/qr-beautiful-danish-data.svg" width="104" height="104" alt="QR code for zhurt0.github.io/beautiful-danish-data"><p>Scan to open this site on your phone</p></div>
             </div>
 {panels}        </div>
     </section>
