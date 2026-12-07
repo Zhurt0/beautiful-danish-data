@@ -119,7 +119,7 @@ def head(title, description, canonical):
 
 
 NAV_MAIN = [("index.html", "Summary"), ("papers.html", "Papers"), ("lifecycle.html", "Life course"), ("network.html", "Author network"), ("schools.html", "Places and fields")]
-NAV_MORE = [("publication.html", "Publication analysis"), ("survey.html", "Survey"), ("samples.html", "Data & samples"), ("variables.html", "Variables")]
+NAV_MORE = [("publication.html", "Publication analysis"), ("survey.html", "Survey"), ("samples.html", "Data & samples"), ("variables.html", "Variables"), ("ideas.html", "Ideas to work on")]
 
 
 NAV_SCRIPT = """    <script>document.addEventListener('click', function (ev) { document.querySelectorAll('nav details[open]').forEach(function (d) { if (!d.contains(ev.target)) d.removeAttribute('open'); }); });</script>
@@ -758,6 +758,51 @@ def definitions_sections():
     return out, len(entries), n_papers
 
 
+
+
+IDEAS = [
+    ("wp-vs-published", "What changes between the working paper and the published paper?",
+     ["Most papers collected here first appeared as working papers, at NBER, IZA, CEPR, SSRN or a Danish series such as CEBI, often years before the journal version. Comparing the first public version with the published article shows what refereeing and revision actually change.",],
+     ["How long does it take from the first public version to publication, and does that differ by journal or over time?",
+      "Do the main estimates move between versions, and by how much?",
+      "What is added along the way: robustness checks, appendix tables, new registers or variables, a longer sample period?",
+      "Do the title, the framing or the author team change?"],
+     "What it needs: the earliest working-paper version and the published article for each paper. The registers and variables each paper uses are already coded on this site."),
+    ("replication", "What is in the replication packages, and how can register-based results be reproduced?",
+     ["Danish register data cannot be shared, so a replication package for these papers can hold only code, documentation and instructions for getting access through Statistics Denmark. How useful such packages are to someone who wants to check or build on a result is an open question.",],
+     ["How many papers deposit a package, and has that changed since journals began to require one?",
+      "What do the packages contain: the full code, log files, public input data, a list of the registers and variables used, the Statistics Denmark project number?",
+      "Could a researcher with approved access reproduce the results from the package alone? How clear are the instructions, and how long would getting access take?",
+      "Do the code and log files match the numbers printed in the published paper? A recent large-scale check of top-journal packages with a language-model workflow is <a href=\"https://www.nber.org/papers/w35782\" target=\"_blank\" rel=\"noopener\">Schwartz, Andrews and Shapiro (NBER Working Paper 35782)</a>."],
+     "What it needs: the replication package of each paper, where one exists, from openICPSR, Harvard Dataverse, Zenodo or the journal's site."),
+]
+
+
+def build_ideas():
+    out = head(
+        "Ideas to work on | Beautiful Danish Data",
+        "Open research questions that the papers collected in Beautiful Danish Data make it possible to study: how working papers change before publication, and what replication packages for register-based research contain.",
+        "ideas.html",
+    )
+    out += nav("ideas.html")
+    out += """    <section class="section intro">
+        <div class="container">
+            <h2 class="section-title">Ideas to work on</h2>
+            <p>Questions that the papers collected on this site make it possible to study. They are open: if you would like to work on one, or have a related idea, please get in touch or open an issue on GitHub.</p>
+        </div>
+    </section>
+"""
+    for n, (key, title, paras, qs, needs) in enumerate(IDEAS, 1):
+        out += f"""    <section class="section idea" id="{key}">
+        <div class="container">
+            <h3 class="idea-title"><span class="idea-n">{n}</span>{e(title)}</h3>
+"""
+        for para in paras:
+            out += f"            <p>{e(para)}</p>\n"
+        out += '            <ul class="idea-qs">\n' + "".join(f"                <li>{q if '<a ' in q else e(q)}</li>\n" for q in qs) + "            </ul>\n"
+        out += f'            <p class="note">{e(needs)}</p>\n        </div>\n    </section>\n'
+    out += FOOTER
+    return out
 
 
 def build_survey():
@@ -2408,7 +2453,7 @@ if __name__ == "__main__":
     built = {
         "index.html": build_index(), "papers.html": build_papers(), "variables.html": build_variables(),
         "samples.html": build_samples(), "lifecycle.html": build_lifecycle(),
-        "survey.html": build_survey(),
+        "survey.html": build_survey(), "ideas.html": build_ideas(),
     }
     if NETWORK:
         built["network.html"] = build_network(); built["schools.html"] = build_schools()

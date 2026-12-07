@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>研究选题 | Beautiful Danish Data</title>
+    <meta name="description" content="借助 Beautiful Danish Data 收录的论文可以研究的开放问题：工作论文在发表前发生了哪些变化，以及基于登记数据的研究，其复现包里包含什么。">
+    <meta name="author" content="Rentian Zhu">
+    <link rel="canonical" href="https://zhurt0.github.io/beautiful-danish-data/zh/ideas.html">
+    <link rel="alternate" hreflang="en" href="https://zhurt0.github.io/beautiful-danish-data/ideas.html">
+    <link rel="alternate" hreflang="zh-Hans" href="https://zhurt0.github.io/beautiful-danish-data/zh/ideas.html">
+    <link rel="alternate" hreflang="x-default" href="https://zhurt0.github.io/beautiful-danish-data/ideas.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Beautiful Danish Data">
+    <meta property="og:locale" content="zh_CN">
+    <meta property="og:title" content="研究选题 | Beautiful Danish Data">
+    <meta property="og:description" content="借助 Beautiful Danish Data 收录的论文可以研究的开放问题：工作论文在发表前发生了哪些变化，以及基于登记数据的研究，其复现包里包含什么。">
+    <meta property="og:url" content="https://zhurt0.github.io/beautiful-danish-data/zh/ideas.html">
+    <link rel="stylesheet" href="../css/styles.css?v=e2dceb4d">
+</head>
+<body>
+    <header>
+        <div class="container head-row">
+            <div class="brand">
+                <p class="eyebrow"><a href="https://zhurt0.github.io/rentianzhu/">Rentian Zhu</a> &rsaquo; 实用链接</p>
+                <h1><a href="index.html">Beautiful Danish Data</a> <span class="beta" title="测试版：清单仍在核对和扩充">测试版</span></h1>
+                <p class="tagline">用丹麦行政登记数据做出来的经济学研究：一份指南</p>
+            </div>
+            <div class="head-right">
+                <p class="lang-switch"><a href="../ideas.html" lang="en" hreflang="en">EN</a><span class="cur">中文</span></p>
+                <nav aria-label="Pages">
+                    <ul><li><a href="index.html">概览</a></li><li><a href="papers.html">论文</a></li><li><a href="lifecycle.html">生命历程</a></li><li><a href="network.html">作者网络</a></li><li><a href="schools.html">地点与领域</a></li><li class="more"><details><summary class="active">更多</summary><ul><li><a href="publication.html">发表分析</a></li><li><a href="survey.html">调查</a></li><li><a href="samples.html">数据与样本</a></li><li><a href="variables.html">变量</a></li><li><a href="ideas.html" class="active">研究选题</a></li></ul></details></li></ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+    <script>document.addEventListener('click', function (ev) { document.querySelectorAll('nav details[open]').forEach(function (d) { if (!d.contains(ev.target)) d.removeAttribute('open'); }); });</script>
+    <section class="section intro">
+        <div class="container">
+            <h2 class="section-title">研究选题</h2>
+            <p>借助本站收录的论文可以研究的问题。这些问题都是开放的：如果你想做其中一个，或有相关想法，欢迎联系我，或在 GitHub 上提交 issue。</p>
+        </div>
+    </section>
+    <section class="section idea" id="wp-vs-published">
+        <div class="container">
+            <h3 class="idea-title"><span class="idea-n">1</span>工作论文和正式发表版本之间有什么不同？</h3>
+            <p>这里收录的大多数论文最早以工作论文形式出现在 NBER、IZA、CEPR、SSRN 或 CEBI 等丹麦系列中，往往比期刊版本早好几年。把第一个公开版本和正式发表的文章对比，可以看出审稿和修改到底改变了什么。</p>
+            <ul class="idea-qs">
+                <li>从第一个公开版本到正式发表需要多久？不同期刊、不同年代之间有没有差别？</li>
+                <li>主要估计值在不同版本之间有没有变化，变化多大？</li>
+                <li>修改过程中增加了什么：稳健性检验、附录表格、新的登记库或变量、更长的样本期？</li>
+                <li>标题、论述框架或作者团队有没有变化？</li>
+            </ul>
+            <p class="note">所需材料：每篇论文最早的工作论文版本和正式发表的文章。每篇论文使用的登记库和变量，本站已经整理好。</p>
+        </div>
+    </section>
+    <section class="section idea" id="replication">
+        <div class="container">
+            <h3 class="idea-title"><span class="idea-n">2</span>复现包里有什么？基于登记数据的结果怎样才能复现？</h3>
+            <p>丹麦登记数据不能公开分享，所以这些论文的复现包只能包含代码、说明文档，以及如何通过丹麦统计局获取数据的指引。这样的复现包对想要核查或延伸研究结果的人有多大用处，仍是一个开放问题。</p>
+            <ul class="idea-qs">
+                <li>有多少论文提交了复现包？期刊开始强制要求之后，情况有没有变化？</li>
+                <li>复现包里有什么：完整代码、日志文件、公开的输入数据、所用登记库和变量的清单、丹麦统计局的项目编号？</li>
+                <li>一个获得数据访问许可的研究者，仅凭复现包能否复现结果？说明是否清楚？获取数据访问权限需要多长时间？</li>
+                <li>代码和日志文件与正式发表论文中的数字是否一致？最近有一项研究用大语言模型工作流对顶级期刊的复现包做了大规模检查：<a href="https://www.nber.org/papers/w35782" target="_blank" rel="noopener">Schwartz、Andrews 和 Shapiro（NBER 工作论文 35782）</a>。</li>
+            </ul>
+            <p class="note">所需材料：每篇论文的复现包（如有），来自 openICPSR、Harvard Dataverse、Zenodo 或期刊网站。</p>
+        </div>
+    </section>
+    <footer>
+        <div class="container">
+            <p>由哥本哈根商学院的 <a href="https://zhurt0.github.io/rentianzhu/">Rentian Zhu（朱任天）</a> 维护。摘要是我本人对每篇论文的理解；欢迎在 <a href="https://github.com/Zhurt0/beautiful-danish-data" target="_blank" rel="noopener">GitHub</a> 上提交 pull request 更正或补充。中文版说明：论文标题、作者、期刊、数据集名称和变量定义保留原文；摘要等内容译自英文版，如有出入以英文版为准。</p>
+        </div>
+    </footer>
+</body>
+</html>

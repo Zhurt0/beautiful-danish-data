@@ -61,6 +61,16 @@
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://zhurt0.github.io/beautiful-danish-data/zh/survey.html"/>
   </url>
   <url>
+    <loc>https://zhurt0.github.io/beautiful-danish-data/ideas.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zhurt0.github.io/beautiful-danish-data/ideas.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://zhurt0.github.io/beautiful-danish-data/zh/ideas.html"/>
+  </url>
+  <url>
+    <loc>https://zhurt0.github.io/beautiful-danish-data/zh/ideas.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zhurt0.github.io/beautiful-danish-data/ideas.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://zhurt0.github.io/beautiful-danish-data/zh/ideas.html"/>
+  </url>
+  <url>
     <loc>https://zhurt0.github.io/beautiful-danish-data/network.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://zhurt0.github.io/beautiful-danish-data/network.html"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://zhurt0.github.io/beautiful-danish-data/zh/network.html"/>
