@@ -1981,55 +1981,65 @@ def author_location_block():
 """
 
 
+TIER = ("Top 5", "Top 5–10")   # the Top 5 journals, and the other journals on this site
+
+
+def paired_bars(rows, unit="%"):
+    """Two horizontal bars per row: Top 5 above, Top 5-10 below. rows = (label, top5 value, other value)."""
+    top = max(max(a, o) for _, a, o in rows) or 1
+    fmt = (lambda v: f"{v:.0f}%") if unit == "%" else (lambda v: f"{v:.1f}")
+    out = '            <div class="pb">\n'
+    for label, a, o in rows:
+        out += (f'                <div class="pb-row"><span class="pb-label">{e(label)}</span><span class="pb-bars">'
+                f'<span class="pb-bar t"><i style="width:{84 * a / top:.1f}%"></i><b>{fmt(a)}</b></span>'
+                f'<span class="pb-bar o"><i style="width:{84 * o / top:.1f}%"></i><b>{fmt(o)}</b></span></span></div>\n')
+    return out + "            </div>\n"
+
+
+PB_KEY = (f'            <p class="stk-key"><span class="k"><i class="s0"></i><span>{TIER[0]}</span></span>'
+          f'<span class="k"><i class="s2"></i><span>{TIER[1]}</span></span></p>\n')
+
+
+def ra_by_tier():
+    """Share of papers thanking one, and two or more, research assistants, for Top 5 and the other journals."""
+    import csv
+    f = ROOT / "analysis" / "top5_regression_data.csv"
+    n = {1: 0, 0: 0}; one = {1: 0, 0: 0}; two = {1: 0, 0: 0}
+    for r in csv.DictReader(f.open()):
+        if float(r["has_pdf"]) != 1:
+            continue
+        t = int(float(r["top5"])); n[t] += 1
+        k = float(r["n_ra"] or 0)
+        one[t] += k >= 1; two[t] += k >= 2
+    return n, one, two
+
+
 def build_assistants():
     R = ARA["ra"]
-    pct = lambda x, n: 100 * x / n if n else 0
     out = head(
         "Research assistants | Beautiful Danish Data",
         "Which Danish register papers thank research assistants in their acknowledgments, and where those assistants went next.",
         "assistants.html",
     )
     out += nav("assistants.html")
-    known = R["n_ra"] - dict(R["cats"])["unknown"]
+    n, one, two = ra_by_tier()
+    pct = lambda x, m: 100 * x / m if m else 0
+    rows = [("Thank a research assistant", pct(one[1], n[1]), pct(one[0], n[0])),
+            ("Thank two or more", pct(two[1], n[1]), pct(two[0], n[0]))]
     cmax = max(v for _, v in R["cats"])
     bars = "".join(
         f'                <div class="hb-row{" none" if k == "unknown" else ""}"><span class="hb-label">{ARA_CAT[k]}</span>'
         f'<span class="hb-track"><i style="width:{100 * v / cmax:.1f}%"></i><b>{v}</b></span></div>\n' for k, v in R["cats"])
-    tm = {k: (n, x) for k, n, x in R["by_team"]}
-    g_rows = "".join(f'<tr><td>{e(ARA_GROUP[g])}</td><td>{n}</td><td>{x}</td><td>{pct(x, n):.0f}%</td><td>{k}</td></tr>' for g, n, x, k in R["by_group"])
-    later = ""
-    for l in sorted(R["later"], key=lambda l: -len(l["papers"])):
-        rp = PAPER_BY_ID[l["ra_paper"]]
-        links = ", ".join(f'<a href="papers.html#{pid}">{e(short_cite(PAPER_BY_ID[pid]))}</a>' for pid in l["papers"] if pid in PAPER_BY_ID and pid != rp["id"])
-        mid = " was thanked in an early version of " if rp["id"] in l["papers"] else " was thanked in "
-        end = " became one of its authors, and is also an author of " if rp["id"] in l["papers"] else " and is an author of "
-        later += f'                <li><strong>{e(l["name"])}</strong>{mid}<a href="papers.html#{rp["id"]}">{e(short_cite(rp))}</a>,{end}{links}.</li>\n'
     out += f"""    <section class="section intro">
         <div class="container">
-            <h2 class="section-title">Research assistants and where they went</h2>
-            <p>The acknowledgments of {R["n_papers"]} papers thank someone for research assistance, out of the {R["n_pdf"]} whose full text could be read. They name {R["n_ra"]} people. A web search found what {known} of them did next: most went on to a PhD, and many are now on a university faculty.</p>
-            <div class="tiles">
-                <div class="tile"><b>{R["n_papers"]}</b><span>papers thank research assistants</span></div>
-                <div class="tile"><b>{R["n_ra"]}</b><span>people thanked</span></div>
-                <div class="tile"><b>{R["n_phd"]}</b><span>went on to a PhD, finished or in progress</span></div>
-                <div class="tile"><b>{len(R["later"])}</b><span>later wrote a paper on this site</span></div>
-            </div>
-            <h3 class="cf-title">Where they are now</h3>
+            <h2 class="section-title">Research assistants</h2>
+            <p>Share of papers whose acknowledgments thank someone for research assistance, in the Top 5 journals and in the other journals on this site ({TIER[1]}).</p>
+            <h3 class="cf-title">Papers that thank research assistants</h3>
+{PB_KEY}{paired_bars(rows)}            <p class="note">Based on the {n[1]} {TIER[0]} and {n[0]} {TIER[1]} papers whose full text could be read. Most texts are working-paper versions, whose acknowledgments can differ from the published ones.</p>
+            <h3 class="cf-title">Where the {R["n_ra"]} people thanked are now</h3>
             <div class="hb">
 {bars}            </div>
-            <p class="note">Latest position found for each of the {R["n_ra"]} people, from university pages, personal sites and publication records. The search relied on search results and could not open most pages, so some positions may be out of date. People who were not found are mostly student assistants in Denmark with no public profile; that says nothing about how they fared, and it tilts the picture towards academia. Names and individual positions are not published here.</p>
-            <h3 class="cf-title">Which papers thank research assistants</h3>
-            <p>Thanks for research assistance are concentrated in the Top 5 and in papers written across borders: {tm["Mixed"][1]} of the {tm["Mixed"][0]} papers with authors in Denmark and abroad thank an assistant ({pct(tm["Mixed"][1], tm["Mixed"][0]):.0f}%), against {tm["DK only"][1]} of {tm["DK only"][0]} with authors in Denmark only and {tm["Abroad only"][1]} of {tm["Abroad only"][0]} with authors abroad only.</p>
-            <div class="table-wrap">
-                <table class="regvars cnt">
-                    <thead><tr><th>Journal</th><th>Papers read</th><th>Thank assistants</th><th>Share</th><th>People thanked</th></tr></thead>
-                    <tbody>{g_rows}</tbody>
-                </table>
-            </div>
-            <p class="note">Most of the texts read are working-paper versions, whose acknowledgments can differ from the published ones. A person thanked in two papers is counted in both rows.</p>
-            <h3 class="cf-title">From research assistant to author</h3>
-            <ul class="plain ra-later">
-{later}            </ul>
+            <p class="note">Latest position found for each person, from university pages, personal sites and publication records. Some positions may be out of date.</p>
         </div>
     </section>
 """
@@ -2046,40 +2056,11 @@ PROD = json.loads(_PROD.read_text()) if _PROD.exists() else None
 
 def build_acknowledgments():
     K = ACK; T = K["thanks"]; nT, nO = K["n_top5"], K["n_other"]
-    pf = lambda p: "&lt; 0.001" if p < 0.001 else f"{p:.3f}"
-    MAXS = 40
-    gridp = ", ".join(f"linear-gradient(var(--border-color), var(--border-color)) {100 * t / MAXS:.0f}% 0 / 1px 100% no-repeat" for t in (0, 10, 20, 30, 40))
-    axisp = ('<div class="cf-axis db-axis" aria-hidden="true"><span></span><span></span><div class="cf-ticks">'
-             + "".join(f'<span style="left:{100 * t / MAXS:.0f}%">{t}%</span>' for t in (0, 10, 20, 30, 40)) + "</div></div>\n")
-    fund = f'            <div class="coef db" style="--grid: {gridp}">\n                {axisp}'
-    for r in K["funders"]:
-        a, b = 100 * r["share_other"], 100 * r["share_top5"]
-        fund += (f'                <div class="cv"><div class="cv-name">{e(r["name"])}</div><div class="cr" title="{a:.0f}% of other papers, {b:.0f}% of Top 5 papers">'
-                 f'<div class="track"><i class="ci" style="left:{min(a, b) * 100 / MAXS:.1f}%;width:{abs(b - a) * 100 / MAXS:.1f}%"></i><i class="dot" style="left:{a * 100 / MAXS:.1f}%"></i><i class="dot t" style="left:{b * 100 / MAXS:.1f}%"></i></div>'
-                 f'<span class="db-val">{a:.0f}%</span><span class="db-val t">{b:.0f}%</span></div></div>\n')
-    fund += "            </div>\n"
-    f_rows = "".join(f'<tr{" class=\"sig\"" if r["p"] < 0.05 else ""}><td>{e(r["name"])}</td><td>{r["other"]}</td><td>{r["top5"]}</td><td>{r["n"]}</td><td>{pf(r["p"])}</td></tr>' for r in K["funders"])
-    sigf = [r["name"] for r in K["funders"] if r["p"] < 0.05 and r["share_top5"] > r["share_other"]]
-    mmax = max(m["n"] for m in K["most"])
-    most = "".join(
-        f'                <div class="stk-row mt"><span class="stk-label">{e(m["name"])}{" <span class=\"here\" title=\"Author of a paper on this site\">&bull;</span>" if m["site"] else ""}</span>'
-        f'<span class="stk-bar" style="width:{100 * m["n"] / mmax:.1f}%">' + (f'<i class="s0" style="width:{100 * m["top5"] / m["n"]:.1f}%" title="{m["top5"]} Top 5 papers"></i>' if m["top5"] else "")
-        + (f'<i class="s2" style="width:{100 * (m["n"] - m["top5"]) / m["n"]:.1f}%" title="{m["n"] - m["top5"]} papers in other journals"></i>' if m["n"] > m["top5"] else "")
-        + f'</span><span class="stk-n">{m["n"]}</span></div>\n' for m in K["most"])
-    # network, laid out when the data file was made
-    W, Hh, PAD = 1000, 640, 60
-    px = lambda n: PAD + n["x"] * (W - 2 * PAD); py = lambda n: PAD / 2 + n["y"] * (Hh - PAD)
-    by = {n["name"]: n for n in K["net"]["nodes"]}
-    svg = f'<svg class="thx-net" viewBox="0 0 {W} {Hh}" role="img" aria-label="Network of the people thanked most often">'
-    for l in K["net"]["links"]:
-        a, b = by[l["a"]], by[l["b"]]
-        svg += f'<line x1="{px(a):.1f}" y1="{py(a):.1f}" x2="{px(b):.1f}" y2="{py(b):.1f}" stroke-width="{0.6 + 0.5 * (l["w"] - 2):.1f}"/>'
-    for n in sorted(K["net"]["nodes"], key=lambda n: n["n"]):
-        r = 3 + 1.6 * n["n"] ** 0.75
-        svg += (f'<g class="{n["site"] or "none"}"><circle cx="{px(n):.1f}" cy="{py(n):.1f}" r="{r:.1f}"><title>{e(n["name"])}: thanked in {n["n"]} papers</title></circle>'
-                f'<text x="{px(n):.1f}" y="{py(n) + r + 11:.1f}">{e(n["name"].split()[-1] if n["n"] < 5 else n["name"])}</text></g>')
-    svg += "</svg>"
     st = T["star"]
+    any_rows = [("Name at least one funder", 100 * K["any_funder"][1] / nT, 100 * K["any_funder"][0] / nO)]
+    f_rows = [(r["name"], 100 * r["share_top5"], 100 * r["share_other"]) for r in K["funders"]]
+    t_rows = [("Thank a highly cited economist", 100 * st[2] / st[3], 100 * st[0] / st[1])]
+    m_rows = [("People thanked per paper", T["mean"][1], T["mean"][0])]
     out = head(
         "Funding and thanks | Beautiful Danish Data",
         "What the acknowledgments of Danish register papers say: who funded the work, who is thanked for comments, and how Top 5 papers differ.",
@@ -2088,43 +2069,12 @@ def build_acknowledgments():
     out += nav("acknowledgments.html")
     out += f"""    <section class="section intro">
         <div class="container">
-            <h2 class="section-title">Who paid for the research</h2>
-            <p>An acknowledgment was found in {K["n_ack"]} of the {K["n_read"]} papers whose full text could be read: {nT} Top 5 papers and {nO} in the other journals. The two Danish research councils are named most often, and at similar rates in both groups. {("What sets the Top 5 papers apart is American money: " + " and ".join({"Other US foundations": "US foundations", "US National Science Foundation": "the US National Science Foundation"}.get(n, n) for n in sigf) + " are named far more often there.") if sigf else "No funder is clearly more common in the Top 5."}</p>
-            <p class="cf-key"><span class="k"><span class="cr"><span class="track"><i class="dot" style="left:50%"></i></span></span> <span>Other journals</span></span><span class="k"><span class="cr"><span class="track"><i class="dot t" style="left:50%"></i></span></span> <span>Top 5</span></span></p>
+            <h2 class="section-title">Funding and thanks</h2>
+            <p>What the acknowledgments say, for the {nT} papers in the Top 5 journals and the {nO} in the other journals on this site ({TIER[1]}).</p>
             <h3 class="cf-title">Share of papers naming each funder</h3>
-{fund}            <p class="note">A paper can name several funders. Research centres are counted under the body that funds them: CEBI, CAM, EPRU, FRIC and CREATES under the Danish National Research Foundation. Funders were found by searching the acknowledgment for their names, so one that is written in an unusual way is missed. {K["any_funder"][1]} of the {nT} Top 5 papers and {K["any_funder"][0]} of the {nO} others name at least one funder on this list.</p>
-            <details class="net-all"><summary>The same numbers as a table</summary>
-            <div class="table-wrap">
-                <table class="regvars cnt">
-                    <thead><tr><th>Funder</th><th>Other journals</th><th>Top 5</th><th>Papers</th><th><em>p</em>-value</th></tr></thead>
-                    <tbody>{f_rows}</tbody>
-                </table>
-            </div>
-            <p class="note">Number of papers naming the funder. <em>p</em>-values are from two-sided Fisher exact tests of the difference in shares; rows in bold are below 0.05. With {len(K["funders"])} funders tested, read single differences with care.</p>
-            </details>
-        </div>
-    </section>
-    <section class="section">
-        <div class="container">
-            <h2 class="section-title">Who is thanked</h2>
-            <p>The acknowledgments thank {T["n_people"]} different people for comments, discussions or help. Top 5 papers thank more of them, {T["mean"][1]:.1f} on average against {T["mean"][0]:.1f} in the other journals, and they more often thank someone highly cited: {st[2]} of {st[3]} Top 5 papers ({100 * st[2] / st[3]:.0f}%) against {st[0]} of {st[1]} others ({100 * st[0] / st[1]:.0f}%).</p>
-            <div class="tiles">
-                <div class="tile"><b>{T["n_people"]}</b><span>people thanked</span></div>
-                <div class="tile"><b>{T["mean"][1]:.1f}</b><span>people thanked by the average Top 5 paper</span></div>
-                <div class="tile"><b>{T["mean"][0]:.1f}</b><span>people thanked by the average paper in other journals</span></div>
-                <div class="tile"><b>{T["n_star"]}</b><span>of the people thanked are highly cited</span></div>
-            </div>
-            <p>Thanking a highly cited economist is not what gets a paper into the Top 5. In a regression that holds fixed where the authors are based, whether one is at a leading department, the sample size and the year, the difference shrinks to {100 * T["reg"]["star"]["b"]:.0f} percentage points and is no longer distinguishable from zero (<em>p</em> = {T["reg"]["star"]["p"]:.2f}). Teams with authors at leading departments both reach the Top 5 more often and know more of these people.</p>
-            <h3 class="cf-title">The 30 people thanked most often</h3>
-            <p class="stk-key"><span class="k"><i class="s0"></i><span>Top 5 papers</span></span><span class="k"><i class="s2"></i><span>Papers in other journals</span></span><span class="k"><span class="here">&bull;</span><span>Author of a paper on this site</span></span></p>
-            <div class="stk">
-{most}            </div>
-            <p class="note">Number of papers that thank each person. Authors are not counted for their own papers. Highly cited means an h-index of {T["star_h"]} or more in OpenAlex. Names were read from the acknowledgment by a script and matched by first initial and surname, so two people who share both are merged and a name split across lines can be missed. Most of the texts read are working-paper versions.</p>
-            <h3 class="cf-title">Who is thanked together</h3>
-            <p>The {len(K["net"]["nodes"])} people in the chart are each thanked in at least three papers. A line joins two people who are thanked together in at least two papers, and people who are thanked together often sit close to each other. Two groups stand out: economists in Copenhagen around Søren Leth-Petersen and Claus Thustrup Kreiner, and public-finance economists in the United States around Raj Chetty and Emmanuel Saez.</p>
-            <p class="stk-key"><span class="k"><i class="s0 round"></i><span>Author on this site, based in Denmark</span></span><span class="k"><i class="s1 round"></i><span>Author on this site, based abroad</span></span><span class="k"><i class="sn round"></i><span>Not an author on this site</span></span></p>
-            <div class="table-wrap">{svg}</div>
-            <p class="note">The size of a circle shows how many papers thank the person. {K["net"]["isolated"]} people thanked in three or more papers are left out because they share no pair of papers with anyone else in the chart.</p>
+{PB_KEY}{paired_bars(any_rows + f_rows)}            <p class="note">A paper can name several funders. Research centres are counted under the body that funds them.</p>
+            <h3 class="cf-title">Who is thanked</h3>
+{PB_KEY}{paired_bars(t_rows)}{paired_bars(m_rows, unit="n")}            <p class="note">Highly cited means an h-index of {T["star_h"]} or more in OpenAlex. Authors are not counted for their own papers.</p>
         </div>
     </section>
 """

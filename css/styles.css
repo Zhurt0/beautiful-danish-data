@@ -554,3 +554,16 @@ table.regvars tr.total td { border-top: 1px solid var(--navy); font-weight: 700;
 @media (max-width: 700px) { .stk-row.mt { grid-template-columns: 9.5em minmax(0, 1fr) 2em; } }
 .tiles + p { margin-top: 18px; }
 .hb-of { font-size: 0.78rem; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* Paired bars: Top 5 above, Top 5-10 below */
+.pb { font-family: var(--sans); margin: 8px 0 14px; border-bottom: 2px solid var(--navy); padding: 4px 0 8px; }
+.pb-row { display: grid; grid-template-columns: 19em 1fr; column-gap: 12px; align-items: center; padding: 7px 0; border-top: 1px solid var(--border-color); font-size: 0.88rem; }
+.pb-row:first-child { border-top: 0; }
+.pb-bars { display: grid; gap: 3px; }
+.pb-bar { display: flex; align-items: center; gap: 8px; }
+.pb-bar i { display: block; height: 13px; min-width: 2px; border-radius: 0 3px 3px 0; }
+.pb-bar.t i { background: var(--navy); }
+.pb-bar.o i { background: var(--sky); }
+.pb-bar b { font-size: 0.8rem; font-weight: 600; color: var(--text-color); font-variant-numeric: tabular-nums; }
+.pb + .pb { margin-top: -14px; border-top: 1px solid var(--border-color); }
+@media (max-width: 700px) { .pb-row { grid-template-columns: 1fr; row-gap: 4px; } .pb-label { font-weight: 700; } }
