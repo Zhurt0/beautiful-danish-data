@@ -246,7 +246,7 @@ def paper_card(p, show_themes=True):
 
 
 # ---------- selection note on the Summary page ----------
-HOME_INTRO = "Denmark links every resident, firm, hospital visit, tax return and job to a single identifier, and lets researchers work with the whole population from the 1980s onwards. This page is a reading list of the economics that has come out of that infrastructure in the top general-interest journals and in the two leading field journals for labour and public economics: what question each paper asks, what it finds, and which registers it is built from."
+HOME_INTRO = "Denmark links every resident, firm, hospital visit, tax return and job to a single identifier, and lets researchers work with the whole population from the 1980s onwards. This page is a reading list of the economics that has come out of that infrastructure in the top general-interest journals and in the two leading field journals for labour and public economics: what question each paper asks, what it finds, and which registers it is built from. It tells two stories: <a href=\"lifecycle.html\">the people in the data</a>, the Danes whose lives the registers record, and <a href=\"network.html\">the people who work on the data</a>, the economists who turn those records into research."
 SELECTION_AS_OF = "November 2026"
 SELECTION_EXTRA = ("The list was then checked twice. The <em>Review of Economic Studies</em> for 2005&ndash;2018 was screened article by article "
                    "(titles and abstracts of all 710 articles in volumes 72&ndash;85), which added one paper, "
