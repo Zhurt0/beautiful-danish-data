@@ -601,13 +601,14 @@ table.regvars tr.total td { border-top: 1px solid var(--navy); font-weight: 700;
 .scene.baby .f-baby, .scene.child .f-child, .scene.teen .f-teen, .scene.adult .f-adult, .scene.elder .f-elder { display: block; }
 .scene:not(.baby):not(.child):not(.teen):not(.adult):not(.elder) .f-baby { display: block; }
 .leg, .arm, .bob { transform-box: view-box; }
-.leg { transform-origin: 60px 150px; }
+.leg { transform-origin: 60px 170px; }
 .scene.walking .bob { animation: bob 0.56s ease-in-out infinite; }
 .scene.walking .leg.l, .scene.walking .arm.r { animation: stepA 0.56s ease-in-out infinite alternate; }
 .scene.walking .leg.r, .scene.walking .arm.l { animation: stepB 0.56s ease-in-out infinite alternate; }
-@keyframes stepA { from { transform: translateY(0) scaleY(1); } to { transform: translateY(-5px) scaleY(0.93); } }
-@keyframes stepB { from { transform: translateY(-5px) scaleY(0.93); } to { transform: translateY(0) scaleY(1); } }
-@keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2px); } }
+@keyframes stepA { from { transform: translateY(0) rotate(0deg); } to { transform: translateY(-7px) rotate(-7deg); } }
+@keyframes stepB { from { transform: translateY(-7px) rotate(7deg); } to { transform: translateY(0) rotate(0deg); } }
+@keyframes bob { 0%, 100% { transform: translateY(0) rotate(-1.5deg); } 50% { transform: translateY(-3px) rotate(1.5deg); } }
+.bob { transform-origin: 60px 212px; }
 .scene.elder.walking .bob, .scene.elder.walking .leg, .scene.elder.walking .arm { animation-duration: 0.85s; }
 .age-now { position: absolute; left: 16px; top: 12px; font-family: var(--sans); color: var(--navy); line-height: 1; }
 .age-now span { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--blue); }

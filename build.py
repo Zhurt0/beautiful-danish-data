@@ -996,54 +996,51 @@ SCENERY = {
 
 
 def person_svg():
-    """The walker, seen from behind as they head down the road. Five figures, one per age band; CSS shows the one that
-    matches the age set on the scene and animates arms and legs while the page scrolls."""
-    SKIN, SHOE = "#e3bf9f", "#1b1f3a"
-    GROUND, CX = 212, 60
+    """The walker: a chunky toy-like cartoon figure, facing the reader. Five versions, one per age band; CSS shows the one
+    that matches the age set on the scene and makes it step while the page scrolls."""
+    SKIN, INK, SHOE, BLUSH = "#f3cfa9", "#1b1f3a", "#1b1f3a", "#f08a7b"
 
-    def fig(cls, H, r, sw, hw, th, shirt, pants, hair, extra="", sleeve=None, hair_d=None):
-        top = GROUND - H; hy = top + r; ty = top + 2 * r + 3; hip = ty + th; lw = hw / 2 - 1.5; aw = max(7, sw * 0.17)
-        leg_h = GROUND - 7 - hip + 4
+    def fig(cls, s, shirt, pants, hair, hair_d, extra="", face="", sleeve=None):
         sleeve = sleeve or shirt
-        torso = (f'M{CX - sw / 2} {ty + 9} Q{CX - sw / 2} {ty} {CX - sw / 2 + 9} {ty} L{CX + sw / 2 - 9} {ty} Q{CX + sw / 2} {ty} {CX + sw / 2} {ty + 9} '
-                 f'L{CX + hw / 2 + 1} {hip + 3} L{CX - hw / 2 - 1} {hip + 3} Z')
-        hair_d = hair_d or f'M{CX - r} {hy + 3} A{r} {r} 0 1 1 {CX + r} {hy + 3} Q{CX + r - 1} {hy + r * 0.75} {CX} {hy + r * 0.82} Q{CX - r + 1} {hy + r * 0.75} {CX - r} {hy + 3} Z'
-        legs = "".join(
-            f'<g class="leg {s}"><rect x="{x:.1f}" y="{hip - 4}" width="{lw:.1f}" height="{leg_h:.1f}" rx="{lw / 2.4:.1f}" fill="{pants}"/>'
-            f'<rect x="{x - 1.5:.1f}" y="{GROUND - 8}" width="{lw + 3:.1f}" height="8" rx="3.5" fill="{SHOE}"/></g>'
-            for s, x in (("l", CX - hw / 2), ("r", CX + 1.5)))
-        arm_len = th * 0.92
         arms = "".join(
-            f'<g class="arm {s}" style="transform-origin:{x + aw / 2:.1f}px {ty + 5}px"><rect x="{x:.1f}" y="{ty + 3}" width="{aw:.1f}" height="{arm_len:.1f}" rx="{aw / 2:.1f}" fill="{sleeve}"/>'
-            f'<circle cx="{x + aw / 2:.1f}" cy="{ty + 3 + arm_len:.1f}" r="{aw / 2 + 0.6:.1f}" fill="{SKIN}"/></g>'
-            for s, x in (("l", CX - sw / 2 - aw + 2.5), ("r", CX + sw / 2 - 2.5)))
-        return (f'<g class="fig {cls}"><ellipse cx="{CX}" cy="{GROUND}" rx="{sw * 0.62:.0f}" ry="5" fill="#03045e" opacity="0.13"/>'
-                f'<g class="bob">{legs}{arms}<path d="{torso}" fill="{shirt}"/>'
-                f'<rect x="{CX - 4}" y="{ty - 5}" width="8" height="8" fill="{SKIN}"/>'
-                f'<circle cx="{CX - r + 0.5}" cy="{hy + 2}" r="2.6" fill="{SKIN}"/><circle cx="{CX + r - 0.5}" cy="{hy + 2}" r="2.6" fill="{SKIN}"/>'
-                f'<circle cx="{CX}" cy="{hy}" r="{r}" fill="{SKIN}"/><path d="{hair_d}" fill="{hair}"/>{extra.format(ty=ty, hip=hip, th=th, sw=sw)}</g></g>')
+            f'<g class="arm {k}" style="transform-origin:{ox}px 124px"><g transform="rotate({rot} {ox} 124)"><rect x="{x}" y="120" width="13" height="40" rx="6.5" fill="{sleeve}"/><circle cx="{x + 6.5}" cy="163" r="7.5" fill="{SKIN}"/></g></g>'
+            for k, x, ox, rot in (("l", 24, 31, 9), ("r", 83, 89, -9)))
+        legs = "".join(
+            f'<g class="leg {k}"><rect x="{x}" y="166" width="20" height="38" rx="6" fill="{pants}"/><rect x="{x - 2}" y="199" width="24" height="13" rx="6" fill="{SHOE}"/></g>' for k, x in (("l", 39), ("r", 61)))
+        body = ('<path d="M40 118 h40 a8 8 0 0 1 8 8 l3 40 a6 6 0 0 1 -6 7 h-50 a6 6 0 0 1 -6 -7 l3 -40 a8 8 0 0 1 8 -8 z" fill="%s"/>' % shirt)
+        head = (f'<rect x="30" y="62" width="60" height="54" rx="22" fill="{SKIN}"/>'
+                f'<circle cx="49" cy="92" r="3.4" fill="{INK}"/><circle cx="71" cy="92" r="3.4" fill="{INK}"/><circle cx="50.2" cy="90.8" r="1.1" fill="#fff"/><circle cx="72.2" cy="90.8" r="1.1" fill="#fff"/>'
+                f'<circle cx="42" cy="101" r="4.5" fill="{BLUSH}" opacity="0.45"/><circle cx="78" cy="101" r="4.5" fill="{BLUSH}" opacity="0.45"/>'
+                + (face or f'<path d="M51 102 Q60 110 69 102" fill="none" stroke="{INK}" stroke-width="2.6" stroke-linecap="round"/>')
+                + (f'<path d="{hair_d}" fill="{hair}"/>' if hair_d else ""))
+        return (f'<g class="fig {cls}"><ellipse cx="60" cy="212" rx="{30 * s:.0f}" ry="5" fill="#03045e" opacity="0.13"/>'
+                f'<g transform="translate(60 212) scale({s}) translate(-60 -212)"><g class="bob">{legs}{arms}{body}{extra}{head}</g></g></g>')
 
-    def at(ty, **k):   # small helper for extras that need numbers worked out from the torso position
-        return k
-
-    pack = ('<rect x="{x0}" y="{y0}" width="{w}" height="{h}" rx="6" fill="#50b1d4"/><rect x="{x1}" y="{y1}" width="{w1}" height="{h1}" rx="3" fill="#3375b1"/>')
-    child_ty = GROUND - 122 + 2 * 15 + 3
-    teen_ty = GROUND - 166 + 2 * 14 + 3
-    adult_ty = GROUND - 186 + 2 * 14 + 3
-    elder_ty = GROUND - 174 + 2 * 14 + 3
+    short = "M30 88 Q28 60 60 60 Q92 60 90 88 Q84 74 60 76 Q36 74 30 88 Z"
+    side = "M30 92 Q26 58 60 58 Q94 58 90 92 Q88 78 78 72 Q62 80 40 72 Q32 78 30 92 Z"
     figs = [
-        fig("f-baby", 74, 15, 30, 26, 24, "#ffffff", "#ffffff", "#b98b5e",
-            hair_d=f"M{CX - 13} {GROUND - 74 + 12} A13 13 0 0 1 {CX + 13} {GROUND - 74 + 12} Q{CX} {GROUND - 74 + 2} {CX - 13} {GROUND - 74 + 12} Z"),
-        fig("f-child", 122, 15, 34, 28, 38, "#3375b1", "#03045e", "#5a3d28",
-            extra=pack.format(x0=CX - 13, y0=child_ty + 3, w=26, h=30, x1=CX - 8, y1=child_ty + 20, w1=16, h1=9)),
-        fig("f-teen", 166, 14, 40, 31, 54, "#d1eff7", "#3375b1", "#3b2a1e",
-            extra=pack.format(x0=CX - 14, y0=teen_ty + 5, w=28, h=36, x1=CX - 9, y1=teen_ty + 25, w1=18, h1=11)),
-        fig("f-adult", 186, 14, 46, 34, 62, "#03045e", "#2b3350", "#2d2118",
-            extra=(f'<rect x="{CX + 46 / 2 - 2}" y="{adult_ty + 62 * 0.92 + 6:.0f}" width="22" height="16" rx="3" fill="#7a5a3c"/>'
-                   f'<rect x="{CX + 46 / 2 + 5}" y="{adult_ty + 62 * 0.92 + 2:.0f}" width="8" height="5" rx="2" fill="none" stroke="#7a5a3c" stroke-width="2"/>')),
-        fig("f-elder", 174, 14, 42, 34, 58, "#50b1d4", "#4a5672", "#d9dee6", sleeve="#50b1d4",
-            extra=(f'<line x1="{CX + 42 / 2 + 3}" y1="{elder_ty + 58 * 0.92 + 3:.0f}" x2="{CX + 42 / 2 + 9}" y2="{GROUND}" stroke="#7a5a3c" stroke-width="3.5" stroke-linecap="round"/>'
-                   f'<path d="M{CX + 42 / 2 + 3} {elder_ty + 58 * 0.92 + 3:.0f} q-1 -7 6 -7" fill="none" stroke="#7a5a3c" stroke-width="3.5" stroke-linecap="round"/>')),
+        # toddler: white romper, one curl, dummy
+        fig("f-baby", 0.5, "#ffffff", "#ffffff", "#b98b5e", "M54 64 q6 -12 14 -4 q-8 -2 -8 6 z",
+            extra='<path d="M52 118 h16 v10 a8 8 0 0 1 -16 0 z" fill="#a2deed"/>',
+            face=f'<circle cx="60" cy="104" r="5" fill="#50b1d4"/><circle cx="60" cy="104" r="2" fill="#fff"/>'),
+        # schoolchild: cap and rucksack straps
+        fig("f-child", 0.68, "#50b1d4", "#03045e", "#5a3d28", short,
+            extra='<rect x="44" y="118" width="7" height="34" rx="3" fill="#03045e"/><rect x="69" y="118" width="7" height="34" rx="3" fill="#03045e"/>'
+                  '<path d="M30 80 Q30 56 60 56 Q90 56 90 80 Z" fill="#3375b1"/><path d="M58 78 h44 a4 4 0 0 1 0 8 h-44 z" fill="#03045e"/>'),
+        # teenager: hoodie and headphones
+        fig("f-teen", 0.86, "#d1eff7", "#3375b1", "#3b2a1e", side,
+            extra='<path d="M46 150 h28 a4 4 0 0 1 4 4 v10 h-36 v-10 a4 4 0 0 1 4 -4 z" fill="#a2deed"/><path d="M52 118 l8 12 l8 -12" fill="none" stroke="#a2deed" stroke-width="4" stroke-linecap="round"/>'
+                  '<path d="M28 90 Q26 52 60 52 Q94 52 92 90" fill="none" stroke="#03045e" stroke-width="5" stroke-linecap="round"/><rect x="22" y="82" width="11" height="20" rx="5" fill="#03045e"/><rect x="87" y="82" width="11" height="20" rx="5" fill="#03045e"/>'),
+        # adult: jacket, tie and a briefcase
+        fig("f-adult", 1.0, "#03045e", "#2b3350", "#2d2118", short,
+            extra='<path d="M50 118 h20 l-10 16 z" fill="#ffffff"/><path d="M57 122 h6 l2 22 l-5 6 l-5 -6 z" fill="#50b1d4"/>'
+                  '<rect x="80" y="166" width="30" height="22" rx="4" fill="#7a5a3c"/><rect x="89" y="160" width="12" height="8" rx="3" fill="none" stroke="#7a5a3c" stroke-width="3"/><rect x="92" y="174" width="6" height="5" rx="1" fill="#e3bf9f"/>'),
+        # older: grey hair, glasses, cardigan and a stick
+        fig("f-elder", 0.94, "#50b1d4", "#4a5672", "#dfe4ea", "M30 86 Q30 60 60 60 Q90 60 90 86 Q84 78 76 78 Q76 68 60 68 Q44 68 44 78 Q36 78 30 86 Z",
+            extra='<path d="M56 118 h8 v54 h-8 z" fill="#d1eff7"/><circle cx="60" cy="134" r="2" fill="#03045e"/><circle cx="60" cy="148" r="2" fill="#03045e"/><circle cx="60" cy="162" r="2" fill="#03045e"/>'
+                  '<path d="M96 160 q-2 -12 9 -12" fill="none" stroke="#7a5a3c" stroke-width="4.5" stroke-linecap="round"/><line x1="96" y1="160" x2="100" y2="211" stroke="#7a5a3c" stroke-width="4.5" stroke-linecap="round"/>',
+            face=f'<circle cx="49" cy="92" r="8" fill="none" stroke="{INK}" stroke-width="2.2"/><circle cx="71" cy="92" r="8" fill="none" stroke="{INK}" stroke-width="2.2"/><path d="M57 92 h6" stroke="{INK}" stroke-width="2.2"/>'
+                 f'<path d="M52 104 Q60 110 68 104" fill="none" stroke="{INK}" stroke-width="2.6" stroke-linecap="round"/>'),
     ]
     return f'<svg class="walker" viewBox="0 0 120 220" aria-hidden="true">{"".join(figs)}</svg>'
 
