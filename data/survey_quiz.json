@@ -14,8 +14,9 @@
   "source_page": "p. 3",
   "paper_id": "bagger2014",
   "other_papers": [],
-  "paper_use": "Bagger, Fontaine, Postel-Vinay and Robin use the firm accounts survey (1999–2003) to measure firm productivity as value added per hour in a search model of wages. Human capital drives most early-career wage growth; job mobility and employer competition matter later.",
-  "caveat": "The form shown is the 2025 version; the form for the 1999–2003 waves used in the paper was not found online. The paper uses value added and hours, which are built from several account items; net turnover is one of them."
+  "paper_use": "Bagger, Fontaine, Postel-Vinay and Robin use firms' value added per worker from the accounts survey (1999–2003), converted to an hourly figure, to pin down firm productivity in a search model of wages. Job search accounts for much of wage growth in the first ten years of a career; after that, workers gain mainly within jobs by using outside offers. Human capital explains about half of wage growth for highly educated workers and a fifth to a quarter for others.",
+  "caveat": "This is a line on a firm's reporting form, filled in by the firm, not an interview question. The form shown is the 2025 version; the form for the 1999–2003 waves used in the paper was not found online. The paper describes its source only as Statistics Denmark's annual firm-accounts survey and uses value added, which is built from several account items; net turnover is one of them.",
+  "kicker": "firm"
  },
  {
   "key": "cyd",
@@ -42,7 +43,7 @@
   "key": "clp",
   "question_en": "Please think about your possible relationship with your current employer in 2021. Assign the probability in each possible case. The sum of the probability should be 100.",
   "question_original": null,
-  "answer_type": "choice",
+  "answer_type": "allocation",
   "options": [
    "Staying with the current employer during 2021",
    "Laid-off from current employer at some point during 2021",
@@ -56,7 +57,7 @@
    11,
    null
   ],
-  "distribution_note": "Average stated probability among employed respondents in January 2021 (the paper's Section 2.3). No average is printed for 'other reason'.",
+  "distribution_note": "Average stated probability (population-weighted) among the 10,942 respondents aged 20–65 who were employed in January 2021 (the paper's Section 2.3). These are averages of probabilities, not shares of respondents; no average is printed for 'other reason'.",
   "source_title": "Online Appendix for 'Subjective Earnings Risk' (Caplin, Gregory, Lee, Leth-Petersen, Sæverud), Appendix A: Survey Questionnaire",
   "source_url": "https://fraser.stlouisfed.org/files/docs/publications/frbsl_wp/2023-003_appendix.pdf",
   "source_page": "question Q_2_8",
@@ -79,7 +80,7 @@
   "source_page": "Appendix A.3, p. 64",
   "paper_id": "taubinsky2026",
   "paper_use": "Linked to register income, answers to this question show that people's inflation forecasts move strongly and negatively with their own recent and expected income changes, far more than actual inflation does, a departure from Bayesian rational expectations.",
-  "caveat": "English wording as printed in the paper's appendix; the Danish original is not reproduced there. Respondents expected prices to rise by 3.04 percentage points on average, against realised inflation of 0.66 over the following 12 months (the paper's Table B.2).",
+  "caveat": "English wording as printed in the paper's appendix; the Danish original is not reproduced there. The question is asked only after a qualitative question about how prices will develop, and only if that answer implies a change. In the paper's analysis sample (2012–2019, ages 25–60), respondents expected prices to rise by 3.04 percentage points on average, against realised inflation of 0.66 over the following 12 months (Table B.2).",
   "verbatim": true
  },
  {
@@ -100,13 +101,13 @@
    "lethpetersen2010",
    "eshaghnia2025"
   ],
-  "paper_use": "Browning and Leth-Petersen compare total expenditure reported in the 1994–96 survey with consumption imputed for the same households from register income minus the change in wealth. The imputation works well for most households but is noisy for those with housing transactions or large stock holdings.",
+  "paper_use": "Browning and Leth-Petersen compare total expenditure reported in the 1994–96 survey with consumption imputed for the same households from register income minus the change in wealth, and find the imputation promising.",
   "caveat": "The 1999 method description explains the diary and the interview but does not reproduce the diary form or the interview questions."
  },
  {
   "key": "dnhis",
   "question_en": "Within the past year how often have you found it difficult to pay your bills/expenses?",
-  "question_original": null,
+  "question_original": "116. Hvor ofte er det sket, at De inden for det sidste år har haft svært ved at betale Deres regninger?",
   "answer_type": "choice",
   "options": [
    "Every month",
@@ -120,11 +121,11 @@
    9.0,
    87.0
   ],
-  "distribution_note": "Danish Health and Morbidity Survey 2000, adults 16 and over, 16,690 interviews. Another 0.5% gave no answer.",
+  "distribution_note": "Danish Health and Morbidity Survey 2000, personal interviews with people aged 16 and over (16,690 interviews; percentages weighted). Another 0.5% gave no answer.",
   "unit": null,
   "source_title": "The Danish Health and Morbidity Survey 2000 - Questionnaire for personal interview with response frequencies (joint questionnaire)",
   "source_url": "https://www.sdu.dk/-/media/images/sif/projekter/projekter_dokumenter/susy/susy_2000_questionnaire_for_personal_interview_with_response_frequencies.pdf",
-  "source_page": "question 116, p. 71",
+  "source_page": "question 116, p. 72",
   "paper_id": "simonsen2021jpube",
   "paper_use": "The paper coded people who had trouble paying bills in at least some months (12%) as liquidity constrained. This group reacted strongly to the current price of prescription drugs rather than the expected end-of-year price, pointing to liquidity constraints behind the spot-price bias.",
   "caveat": "The paper translates the question slightly differently ('During the last 12 months, how often have you had trouble paying your bills'). The paper also uses the supplementary health insurance question to leave out insured people.",
@@ -143,8 +144,8 @@
   "source_url": "http://www.dst.dk/Site/Dst/SingleFiles/kvaldeklbilag.aspx?filename=6a7dc700-f941-4939-b01a-cb5bc6a26097",
   "source_page": "item M17S1a, p. 31",
   "paper_id": "frederiksen2026",
-  "paper_use": "The paper linked survey-reported weekly hours to register career histories. Long hours, and more hours than peers, raised the odds of a top management appointment within the firm, and the gender gap in hours is a major contributor to the gender gap in top management.",
-  "caveat": "Wording from the 2018 Q4 core questionnaire, the only one before 2025 that is online; earlier wording could not be checked. The English is a translation of the Danish. The paper also uses actual weekly hours.",
+  "paper_use": "The paper links survey-reported working hours to register career histories. Managers who work long hours, and more hours than their peers, are more likely to be appointed to top management within their own firm.",
+  "caveat": "The paper's main measure is actual hours worked in the survey's reference week; it builds a usual-hours measure itself by averaging actual hours across a person's repeat interviews. The question shown, on normal hours, is from the 2018 Q4 core questionnaire, after the paper's 1994–2010 sample, and has variants depending on whether meal breaks are included. Earlier questionnaires are not online. The English is a translation of the Danish.",
   "verbatim": true
  },
  {
@@ -168,8 +169,8 @@
    "eshaghnia2025",
    "rossinslater2018"
   ],
-  "paper_use": "Datta Gupta and Simonsen sum the mother's answers to these SDQ items in 2003 (child aged 7) into a 0-40 difficulties index. Preschool at age three did not worsen it relative to home care; family day care raised it, i.e. more behavioural problems.",
-  "caveat": "The Danish wording is from the 2003 mother questionnaire (question 12). The English is the standard English wording of the Strengths and Difficulties Questionnaire, printed in the same working paper."
+  "paper_use": "Datta Gupta and Simonsen sum the mother's answers to these SDQ items in 2003 (child aged 7) into a 0–40 difficulties index. Preschool at age three did not change it relative to home care; family day care worsened it (more problems) for boys whose mothers had less education, and longer hours in non-parental care also worsened outcomes.",
+  "caveat": "The Danish wording is from the 2003 mother questionnaire (question 12). The English introduction is the working paper's translation of it; item B and the three answer options are the standard English wording of the Strengths and Difficulties Questionnaire. The Danish answer labels are not printed."
  },
  {
   "key": "dnes",
@@ -190,7 +191,7 @@
    9,
    2
   ],
-  "distribution_note": "Danish Election Study 1998, 2,001 respondents. Another 3% answered 'don't know'.",
+  "distribution_note": "Danish Election Study 1998, codebook marginals (unweighted, 2,001 respondents). Another 3% answered 'don't know'.",
   "unit": null,
   "source_title": "Valgundersøgelsen 1998, DDA-4189: codebook with full question wording and frequencies",
   "source_url": "https://digidata.rigsarkivet.dk/aflevering/36680/kodebog.pdf",
@@ -205,9 +206,9 @@
   "verbatim": true,
   "question_en": "When you think of your own personal expenditures, how large do you estimate it normally is on the following items during one month: 'Clothing and shoes'; 'Leisure activities, hobbies etc.'; 'Other personal consumption'.",
   "question_original": null,
-  "answer_type": "number",
+  "answer_type": "none",
   "options": null,
-  "unit": "per month, for each item",
+  "unit": null,
   "distribution": null,
   "distribution_note": null,
   "source_title": "Browning & Gørtz (2006), Spending Time and Money within the Household, Oxford Economics Discussion Paper 288",
@@ -253,7 +254,7 @@
    "6 (fully satisfied)"
   ],
   "distribution": null,
-  "distribution_note": "The paper's Figure 1 shows the distribution as an unlabelled bar chart (bunching towards the high end, in the authors' words); no numbers are printed, so none are given.",
+  "distribution_note": null,
   "source_title": "Clark, Kristensen and Westergård-Nielsen, 'Job Satisfaction and Co-worker Wages: Status or Signal?', IZA DP 3073",
   "source_url": "https://docs.iza.org/dp3073.pdf",
   "source_page": "Section 3.1",
@@ -283,7 +284,7 @@
   "source_url": "https://study.sagepub.in/system/files/issp_codebook.pdf",
   "source_page": "question 3b, variable V15",
   "paper_id": "kleven2019",
-  "paper_use": "The paper used this question to compare gender attitudes across countries. Views were similarly traditional everywhere: most people, in Scandinavia too, think mothers of young children should work part-time or stay home. In Danish registers, children explain most of the remaining gender earnings gap.",
+  "paper_use": "The paper uses this question only descriptively, to compare attitudes in the US, the UK, Denmark and Sweden; it is not linked to registers. Views were traditional in all four countries, though Scandinavians lean more towards part-time work than staying at home. In Danish registers, children explain most of the remaining gender earnings gap.",
   "caveat": "English wording of the international ISSP questionnaire, as reproduced in the codebook; the Danish questionnaire was not found. The percentages are from the codebook, not from the paper.",
   "verbatim": true
  },
@@ -327,7 +328,8 @@
   "paper_id": "renkin2024",
   "other_papers": [],
   "paper_use": "Renkin and Züllig link these monthly firm-reported product prices to data on firms' bank loans. Firms whose banks were hit by the global financial crisis lost credit and raised output prices by 3 to 5 percent, less where demand is more elastic.",
-  "caveat": "This is a pre-filled electronic price form, not a questionnaire. The guide shown is the current version, not the form used in the years the paper covers."
+  "caveat": "This is a pre-filled electronic price form, not a questionnaire. Shown is the home-market version, which matches the paper's baseline of domestic prices; export and import forms ask for prices at the border. The guide is the current version, not the form used in the years the paper covers.",
+  "kicker": "firm"
  },
  {
   "key": "share",
@@ -395,7 +397,7 @@
    "dustmann2023ej",
    "jensen2025"
   ],
-  "paper_use": "Damm uses the survey-based register of immigrants' pre-immigration education to build education controls (0-9, 10-12, 13+ years, unknown) for refugees dispersed across municipalities. Larger ethnic enclaves raise refugee men's earnings without changing their employment rates.",
+  "paper_use": "Damm uses the survey-based register of immigrants' pre-immigration education to build education controls (0–9, 10–12, 13+ years, unknown) for refugees dispersed across municipalities. A one-standard-deviation increase in the size of the ethnic enclave raises refugees' annual earnings by about 18 percent, irrespective of skill level.",
   "caveat": "The form itself is not published. The answers shown are the education levels in Statistics Denmark's results, not the form's answer categories.",
   "prompt": "Guess: which level of education did immigrants most often bring with them?"
  },
@@ -450,12 +452,12 @@
    41,
    1
   ],
-  "distribution_note": "Survey of Danish unemployment insurance recipients, March 2018, 1,236 respondents (the paper's Table 10).",
+  "distribution_note": "Survey of Danish unemployment insurance recipients, 2018 (dated March 2018 by the paper), 1,236 respondents (the paper's Table 10).",
   "source_title": "Fluchtmann, Glenny, Harmon and Maibom, 'Unemployed Job Search across People and over Time', IZA DP 17048, Online Appendix B.6.1, Table 10",
   "source_url": "https://docs.iza.org/dp17048.pdf",
   "source_page": "Table 10",
   "paper_id": "fluchtmann2024jole",
-  "paper_use": "The paper studies job search using applications logged in Joblog, and uses this answer to gauge how complete the logs are: Joblog has close to full coverage for 63 percent of respondents and covers an estimated 69-80 percent of all applications.",
+  "paper_use": "The paper studies job search using applications logged in Joblog, and uses this answer to gauge how complete the logs are: Joblog has close to full coverage for 63 percent of respondents. Separate questions on the number of applications imply that it covers 69–80 percent of all applications.",
   "caveat": "The question is quoted in the paper's Table 10 and the answers are the table's row labels, which may be shortened versions of what respondents saw. The survey was in Danish.",
   "verbatim": true
  },
@@ -463,7 +465,7 @@
   "key": "kll2019",
   "question_en": "The sum of money that you have at your disposal is the sum of money that you have available for spending, saving, and reducing your debt. The SP payout increased the amount that you have at your disposal in 2009. Considering this increase, how did you allocate it?",
   "question_original": null,
-  "answer_type": "number",
+  "answer_type": "allocation",
   "options": [
    "to increase spending (for example on food, travelling, clothes, televisions, cars, home appliances, computers, restaurants, maintaining the house, or other types of spending)",
    "to increase your free savings (i.e. putting money in the bank, buying shares, bonds, or other securities)",
@@ -473,12 +475,12 @@
   "unit": "respondents distribute the payout across the four alternatives (not mutually exclusive)",
   "distribution": null,
   "distribution_note": null,
-  "source_title": "Kreiner, Lassen and Leth-Petersen, CEPR Discussion Paper 9161 (2012), an earlier version of the published paper",
-  "source_url": "https://www.vive.dk/media/pure/mxbeoexb/391417",
-  "source_page": "Section 4.1",
+  "source_title": "Online Appendix to 'Liquidity Constraint Tightness and Consumer Responses to Fiscal Stimulus Policy' (AEJ: Economic Policy 2019), Section 8 Survey instruments",
+  "source_url": "https://www.aeaweb.org/articles/materials/10252",
+  "source_page": "p. 12",
   "paper_id": "kreiner2019",
-  "paper_use": "The share allocated to spending is the paper's measure of the spending response to the 2009 payout. That response is highest for households facing high marginal interest rates, which supports targeting stimulus at the credit constrained.",
-  "caveat": "Wording from the 2012 CEPR discussion paper version of the same paper; the published wording may differ slightly. Respondents split the payout across the four uses.",
+  "paper_use": "The share allocated to spending is the paper's measure of the spending response to the 2009 payout. The spending share rises with the household's marginal interest rate, the price of extra liquidity, so households facing tighter liquidity constraints spent more of the payout.",
+  "caveat": "The question was asked in Danish by telephone; this is the authors' English version. Respondents split the payout across the four uses.",
   "verbatim": true
  },
  {
@@ -496,7 +498,7 @@
    35,
    56
   ],
-  "distribution_note": "Telephone survey, January 2011, 878 taxpayers (the paper's Table 4).",
+  "distribution_note": "Telephone survey, January 2011: 878 private-sector employees with monthly wage income above DKK 30,000 in 2008, the paper's treatment and control groups (Table 4).",
   "source_title": "Kreiner, Leth-Petersen and Skov, 'Tax Reforms and Intertemporal Shifting of Wage Income', AEJ: Economic Policy (open repository copy)",
   "source_url": "https://openrepository.aut.ac.nz/bitstreams/6ce3dad0-095a-4b1e-bee9-69ebb251f404/download",
   "source_page": "Table 4",
@@ -528,7 +530,7 @@
   "source_url": "https://www.econ.ku.dk/cebi/publikationer/working-papers/cebi-working-papers/CEBI_WP_01-17.pdf",
   "source_page": "pp. 27–28",
   "paper_id": "kreiner2020",
-  "paper_use": "Self-rated risk willingness of 1,748 respondents was linked to loan registers. One step up the 1-10 scale goes with a higher default probability (about 0.5-0.6 percentage points for children), and children's and parents' ratings are positively correlated.",
+  "paper_use": "Self-rated risk willingness of 1,748 respondents was linked to loan registers. One step up the 1–10 scale goes with a higher default probability (about 0.5–0.6 percentage points for children). Respondents also rated their parents, and their own ratings are positively correlated with those, though both come from the same respondent.",
   "caveat": "English wording as printed in the working paper; the Danish wording and the labels of the scale ends are not published. Respondents also rated their parents.",
   "verbatim": true,
   "scale_ends": null

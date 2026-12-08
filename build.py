@@ -856,7 +856,14 @@ def build_survey():
         verb = q.get("verbatim", True)
         opts = q.get("options") or []
         dist = q.get("distribution") or []
-        if opts:
+        if opts and q.get("answer_type") == "allocation":
+            rows = ""
+            for n, o in enumerate(opts):
+                pct = dist[n] if n < len(dist) and dist[n] is not None else None
+                bar = f'<span class="q-bar" style="width:{pct:g}%"></span><span class="q-pct">{pct:g}%</span>' if pct is not None else ""
+                rows += f'<div class="q-opt q-row"><span class="q-lab">{e(o)}</span>{bar}</div>'
+            answer = f'<div class="q-opts">{rows}</div><div class="q-num"><button type="button" class="q-go">{"See the averages" if dist else "See who used it"}</button></div>'
+        elif opts:
             btns = ""
             for n, o in enumerate(opts):
                 pct = dist[n] if n < len(dist) and dist[n] is not None else None
@@ -880,7 +887,7 @@ def build_survey():
         caveat = f'<p class="sv-meta"><strong>About the question shown:</strong> {e(q["caveat"])}</p>' if q.get("caveat") else ""
         prompt = f'<p class="q-prompt">{e(q["prompt"])}</p>' if q.get("prompt") else ""
         orig = f'<p class="q-orig" lang="da">{e(q["question_original"])}</p>' if q.get("question_original") else ""
-        kick = "Respondents were asked" if verb else "No wording online. What was asked"
+        kick = "Firms were asked to report" if q.get("kicker") == "firm" else "Respondents were asked" if verb else "No wording online. What was asked"
         out += f"""            <article class="survey q-card" id="{e(sv['key'])}" data-g="{GROUP_OF[sv['key']]}">
                 <p class="q-kicker">{e(sv['short'])} <span>{e(kick)}</span></p>
                 <p class="q-text">{e(q.get('question_en') or sv.get('description') or '')}</p>

@@ -805,7 +805,7 @@
     "journal": "American Economic Review",
     "group": "top5",
     "title": "Tenure, Experience, Human Capital, and Wages: A Tractable Equilibrium Search Model of Wage Dynamics",
-    "summary": "Builds and estimates an equilibrium search model with on-the-job search and human capital accumulation using Danish career histories. Human capital accumulation drives most early-career wage growth, while job-to-job mobility and employer competition explain the later part of wage profiles.",
+    "summary": "Builds and estimates an equilibrium search model with on-the-job search and human capital accumulation using Danish career histories. Job search accounts for much of wage growth in the first ten years of a career, after which workers gain mainly within jobs from outside offers; human capital explains about half of wage growth for the highly educated and a fifth to a quarter for others.",
     "themes": [
       "labor"
     ],
@@ -3108,7 +3108,7 @@
     "journal": "AEJ: Economic Policy",
     "group": "aej",
     "title": "Liquidity Constraint Tightness and Consumer Responses to Fiscal Stimulus Policy",
-    "summary": "The 2009 payout of Special Pension savings worked as a fiscal stimulus. Measuring constraint tightness by the marginal interest rate households pay, the spending response is highest for households facing high marginal rates and otherwise small, which supports targeting stimulus at the credit constrained.",
+    "summary": "The 2009 payout of Special Pension savings worked as a fiscal stimulus. Measuring constraint tightness by the marginal interest rate households pay, the spending response rises with the household's marginal interest rate.",
     "themes": [
       "household-finance",
       "taxation"
@@ -4020,7 +4020,7 @@
     "journal": "Economic Journal",
     "group": "ej",
     "title": "Imputing Consumption from Income and Wealth Information",
-    "summary": "Tests whether consumption can be imputed from register data as income minus the change in wealth, by comparing the imputation with expenditure survey responses for the same households. The imputation works well for most households but is noisy for those with housing transactions or large stock holdings.",
+    "summary": "Tests whether consumption can be imputed from register data as income minus the change in wealth, by comparing the imputation with expenditure survey responses for the same households. The results suggest the imputation is promising.",
     "themes": [
       "household-finance",
       "methods"

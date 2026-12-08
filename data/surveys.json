@@ -28,7 +28,7 @@
       }
     ],
     "access": "Firm-level microdata (FIRE/REGN registers) via Statistics Denmark researcher access (forskeradgang), linkable to IDA/employer-employee data.",
-    "notes": "Only the current (2025) reporting form is online; no questionnaire for the 1999-2003 waves used by Bagger et al. (2014) was found. The 2025 draft's question text is embedded as vector graphics (not extractable text) but was confirmed visually (e.g. p.3: Resultatopgørelse items 1-6). Reporter page with XBRL template: https://www.dst.dk/da/Indberet/oplysningssider/regnskabsstatistik. Bagger et al. describe the data in Section 4 and Appendix B (sampling scheme) of the UCL working-paper version.",
+    "notes": "Only the current (2025) reporting form is online; no questionnaire for the 1999-2003 waves used by Bagger et al. (2014) was found. The 2025 draft's question text is embedded as vector graphics (not extractable text) but was confirmed visually (e.g. p.3: Resultatopgørelse items 1-6). Reporter page with XBRL template: https://www.dst.dk/da/Indberet/oplysningssider/regnskabsstatistik. Bagger et al. describe the data in Section 3 (Data) and Appendix B (sample selection, including the sampling scheme for the value-added data) of the UCL working-paper version.",
     "papers": [
       "bagger2014"
     ],
@@ -40,7 +40,7 @@
     "short": "Children and Youth in Denmark",
     "name": "Children and Youth in Denmark (CYD) / Børn og unge i Danmark - velfærd og trivsel",
     "owner": "SFI - Danish National Centre for Social Research, now VIVE (funded by Bikubenfonden)",
-    "description": "Repeated cross-section of random samples of Danish children aged about 3, 7, 11, 15 and 19 (2009 and 2013; later rounds 2017/2018); parents of the 3- and 7-year-olds and the older children themselves answer by web with telephone follow-up (11-year-olds by personal interview), linked to Statistics Denmark registers.",
+    "description": "Panel of Danish children born August–October in 1989, 1993, 1997, 2001 and 2005, aged about 3, 7, 11, 15 and 19 in 2009 (6,267 interviewed). The same children are re-interviewed every four years (2013: 7,676 interviewed) and a new cohort of 3-year-olds joins each round. Parents answer for the 3- and 7-year-olds, the older children answer themselves; linked to Statistics Denmark registers.",
     "landing_page": "https://vive.dk/da/udgivelser/boern-og-unge-i-danmark-velfaerd-og-trivsel-2014-5272",
     "documents": [
       {
@@ -77,7 +77,7 @@
     "short": "Copenhagen Life Panel",
     "name": "Copenhagen Life Panel (CLP)",
     "owner": "Copenhagen Life Panel research team, Department of Economics / CEBI, University of Copenhagen",
-    "description": "Online panel survey of a random sample of adults drawn from the Danish population register, fielded every January since 2020 and linkable to Statistics Denmark administrative registers; the January 2021 wave carried the conditional earnings-expectations instrument of Caplin et al.",
+    "description": "Online panel survey of a random sample of people aged 20–70 drawn from the Danish population register, fielded every January since 2020 and linkable to Statistics Denmark administrative registers; the January 2021 wave carried the conditional earnings-expectations instrument of Caplin et al.",
     "landing_page": null,
     "documents": [
       {
@@ -114,7 +114,7 @@
     "short": "Consumer Expectations Survey",
     "name": "Danish Consumer Expectations Survey / Consumer Confidence Survey (Forbrugerforventningsundersøgelsen, Forbrugerforventninger; part of Statistics Denmark's Omnibus survey)",
     "owner": "Statistics Denmark (Danmarks Statistik), within the EU Joint Harmonised Programme of Business and Consumer Surveys (European Commission DG ECFIN)",
-    "description": "Monthly repeated cross-section of about 1,500 residents aged 16-74 drawn from the CPR register, interviewed by telephone/web as the first module of Statistics Denmark's Omnibus survey; questions are harmonised with the European Commission's consumer survey and include quantitative inflation perceptions and expectations.",
+    "description": "Monthly repeated cross-section of about 1,500 residents aged 16–74 drawn from the CPR register, answered mainly by web (invitation via Digital Post) with telephone follow-up of non-respondents, as the first module of Statistics Denmark's Omnibus survey; questions are harmonised with the European Commission's consumer survey and include quantitative inflation perceptions and expectations.",
     "landing_page": "https://www.dst.dk/da/Statistik/dokumentation/statistikdokumentation/forbrugerforventninger/indhold",
     "documents": [
       {
@@ -153,7 +153,7 @@
     "papers": [
       "taubinsky2026"
     ],
-    "waves_used": "as used by Taubinsky et al.",
+    "waves_used": "2008–2020 (main analysis 2012–2019)",
     "custom": false
   },
   {
@@ -199,10 +199,9 @@
     "papers": [
       "browning2003",
       "degiorgi2019",
-      "lethpetersen2010",
       "eshaghnia2025"
     ],
-    "waves_used": "1994–1996",
+    "waves_used": "1994–1996 (Browning and Leth-Petersen; De Giorgi et al.); 1995–2012 (Eshaghnia et al.)",
     "custom": false
   },
   {
@@ -210,7 +209,7 @@
     "short": "Health Interview Survey 2000",
     "name": "Danish Health and Morbidity Survey 2000 / Danish National Health Interview Survey (Sundheds- og sygelighedsundersøgelsen 2000, SUSY 2000)",
     "owner": "National Institute of Public Health (Statens Institut for Folkesundhed, SIF; now part of University of Southern Denmark)",
-    "description": "Nationally representative health survey of adults in Denmark combining a personal (face-to-face) interview by Statistics Denmark field staff and a self-administered questionnaire; run in 1987, 1994, 2000, 2005, then as self-administered surveys 2010 onward. The 2000 wave had about 22,500 sampled persons (national, follow-up and county supplementary samples).",
+    "description": "Nationally representative health survey of adults in Denmark combining a personal (face-to-face) interview and a self-administered questionnaire; run in 1987, 1991, 1994, 2000, 2005, then as self-administered surveys 2010 onward. The 2000 wave had about 22,500 sampled persons (national, follow-up and county supplementary samples).",
     "landing_page": "https://www.sdu.dk/da/sif/forskning/projekter/sundheds_og_sygelighedsundersoegelserne/sporgeskema",
     "documents": [
       {
@@ -291,7 +290,7 @@
       },
       {
         "title": "Hovedskemaet i Arbejdskraftundersøgelsen (AKU_2025K3)",
-        "url": "https://www.dst.dk/Site/Dst/SingleFiles/GetArchiveFile.aspx?fi=2232910152386&fo=0&ext=kvaldel",
+        "url": "files/surveys/aku/hovedskemaet-i-arbejdskraftunders-gelsen-aku-2025k-6ed7288b.pdf",
         "type": "questionnaire",
         "language": "Danish",
         "wave": "2025 Q3",
@@ -310,7 +309,7 @@
       },
       {
         "title": "Hovedskemaet i Arbejdskraftundersøgelsen (AKU_2025K4)",
-        "url": "https://www.dst.dk/Site/Dst/SingleFiles/GetArchiveFile.aspx?fi=6090311760559&fo=0&ext=kvaldel",
+        "url": "files/surveys/aku/hovedskemaet-i-arbejdskraftunders-gelsen-aku-2025k-a0611e42.pdf",
         "type": "questionnaire",
         "language": "Danish (with English-version text)",
         "wave": "2025 Q4",
@@ -401,7 +400,7 @@
       "almar2026",
       "frederiksen2026"
     ],
-    "waves_used": "2000–2018",
+    "waves_used": "1994–2010 (Frederiksen, Kato and Smith); 2000–2018 (Almar et al.)",
     "custom": false
   },
   {
@@ -409,7 +408,7 @@
     "short": "DALSC",
     "name": "Danish Longitudinal Survey of Children (DALSC) / Børneforløbsundersøgelsen (Forløbsundersøgelsen af børn født i 1995, 'Årgang 95')",
     "owner": "SFI - Danish National Centre for Social Research, now VIVE",
-    "description": "Panel of about 6,000 children born in autumn 1995 to mothers with Danish citizenship; mothers (and in early waves fathers) were interviewed at child ages ~0.5, 3, 7, 11, 15 and 18 (1996, 1999, 2003, 2007, 2011, 2014), and the children themselves from age 11.",
+    "description": "Panel of about 6,000 children born 15 September–31 October 1995 to mothers with Danish citizenship; mothers (and in early waves fathers) were interviewed at child ages ~0.5, 3, 7, 11, 15 and 18 (1996, 1999, 2003, 2007, 2011, 2014), and the children themselves from age 11.",
     "landing_page": "https://atlaslongitudinaldatasets.ac.uk/datasets/dalsc",
     "documents": [
       {
@@ -574,7 +573,7 @@
     "key": "dtus",
     "short": "Time Use Survey 2001",
     "name": "Danish Time Use Survey 2001 (DTUS; Danish: Tidsanvendelsesundersøgelsen 2001 / Danskernes tidsanvendelse 2001)",
-    "owner": "SFI - Danish National Institute of Social Research (now VIVE), with Rockwool Foundation Research Unit; fieldwork by SFI-Survey",
+    "owner": "SFI – Danish National Institute of Social Research (now VIVE); fieldwork by SFI-Survey, funded by Danish ministries",
     "description": "Nationally representative survey of 2,739 Danes aged 16-74 (2001; split sample spring/autumn): CAPI home interview with a questionnaire on background, normal weekly paid and household work hours, personal expenditures and well-being, plus self-completed 10-minute time diaries for one weekday and one weekend day by respondent and partner (6,624 diaries); linked to Statistics Denmark registers. Repeat of the 1987 survey; followed by the 2008/09 Danish Time Use and Consumption Survey.",
     "landing_page": "https://www.vive.dk/media/pure/yzekepzk/322388",
     "documents": [
@@ -622,7 +621,7 @@
     "short": "Work Environment Cohort Study",
     "name": "Danish Work Environment Cohort Study (DWECS) / Den Nationale Arbejdsmiljøkohorte (NAK)",
     "owner": "National Research Centre for the Working Environment (NFA; formerly Arbejdsmiljøinstituttet, AMI)",
-    "description": "Panel/split-panel survey of a representative sample of the Danish workforce (employees and self-employed, initially aged 18-59), interviewed by Statistics Denmark (phone/personal interview, later questionnaire) about every five years from 1990 to 2010; responses are linkable to registers.",
+    "description": "Panel of a random sample of Danish residents aged 18–59 in 1990, drawn from the population register, with top-up samples of young people and immigrants in later waves; interviewed by Statistics Denmark about every five years from 1990 to 2010, with work-environment questions for the employed. Responses are linkable to registers.",
     "landing_page": "https://nfa.dk/arbejdsmiljoedata/nfas-forskningsdata",
     "documents": [],
     "access": "Via NFA (contact nfa@nfa.dk) and Statistics Denmark researcher access (forskeradgang) for register-linked versions; project-specific approval.",
@@ -701,7 +700,7 @@
     "key": "trivsel",
     "short": "School well-being survey",
     "name": "National school well-being survey / Den nationale trivselsmåling (folkeskolen)",
-    "owner": "Danish Ministry of Children and Education (Børne- og Undervisningsministeriet; administered by Styrelsen for It og Læring / STUK)",
+    "owner": "Danish Ministry of Children and Education (Børne- og Undervisningsministeriet; administered by Styrelsen for It og Læring, STIL)",
     "description": "Mandatory annual online questionnaire answered in class by all public-school pupils in grades 0-9 since the 2014/15 school year (about 40 items for grades 4-9, 20 for grades 0-3), covering social and school well-being, learning environment, support, and peace and order.",
     "landing_page": "https://uvm.dk/grundskole/folkeskolen/skoleudvikling/trivselsmaaling/",
     "documents": [
@@ -834,7 +833,7 @@
     "papers": [
       "renkin2024"
     ],
-    "waves_used": "as used by Renkin and Züllig (2024)",
+    "waves_used": "2005–2010 (domestic prices in the paper's baseline)",
     "custom": false
   },
   {
@@ -911,7 +910,7 @@
     "papers": [
       "bingley2017"
     ],
-    "waves_used": "waves used by Bingley and Martinello (2017)",
+    "waves_used": "Wave 1 (2004), Denmark",
     "custom": false
   },
   {
@@ -919,7 +918,7 @@
     "short": "Foreign-education survey",
     "name": "Survey of immigrants' education brought from abroad (Spørgeskemaundersøgelse om indvandrernes medbragte uddannelse), feeding the education register (HFAUDD/UDDA source 'survey')",
     "owner": "Statistics Denmark (Danmarks Statistik)",
-    "description": "Postal Danish-language questionnaire (with instructions in 12 languages) sent in September 1999 to about 159,000 immigrants aged 18-59 who arrived 1970-1998 without a Danish qualifying education, asking about schooling, vocational/higher education and work experience abroad; repeated for later arrival cohorts (to 2004, then from 2016/2017 via language schools, e-Boks web surveys and STAR CV data), with imputation for non-respondents.",
+    "description": "Postal Danish-language questionnaire (with instructions in 12 languages) sent in September 1999 to immigrants aged 18–59 who arrived in 1970–1998 aged 16 or older without a Danish qualifying education, asking about schooling, vocational or higher education and work experience abroad. About half answered; non-respondents' education is imputed. Repeated for later arrival cohorts up to 2005–2006, followed by a 2016 survey of arrivals 2005–2016 and a 2018 survey of arrivals 2016–2017 (via language schools, e-Boks web surveys and STAR CV data).",
     "landing_page": "https://www.dst.dk/pubomtale/3232",
     "documents": [
       {
@@ -995,7 +994,7 @@
     "short": "Fairness-views survey",
     "name": "Custom online survey on social positions and fairness views (Hvidberg, Kreiner and Stantcheva)",
     "owner": "Authors (Hvidberg, Kreiner, Stantcheva), CEBI, University of Copenhagen; invitations sent via Statistics Denmark",
-    "description": "Online Qualtrics survey of Danes born 1969-1973 drawn from the population register and invited via Statistics Denmark (Feb-Mar 2019); elicits perceived income positions in several reference groups, fairness views, and includes a randomised information treatment on true positions. One-off survey, linked to register data.",
+    "description": "Online Qualtrics survey of Danish-born people born 1969–1973, randomly drawn from the population register and invited via Statistics Denmark (50,100 invited through Digital Post, 10,089 completed, February–March 2019); elicits perceived income positions in several reference groups, fairness views, and includes a randomised information treatment on true positions. One-off survey, linked to register data.",
     "landing_page": "https://www.nber.org/papers/w28099",
     "documents": [
       {
@@ -1022,7 +1021,7 @@
     "short": "Time-discounting experiment",
     "name": "Incentivised online time-discounting experiment and survey (Epper, Fehr, Fehr-Duda, Kreiner, Lassen, Leth-Petersen and Rasmussen)",
     "owner": "Authors (CEBI, University of Copenhagen / University of Zurich)",
-    "description": "Online experiment run in 2015 with a random sample of middle-aged Danes (3,620 completers) invited by letter. It elicits time, risk and social preferences with real payouts to NemKonto and is linked to administrative wealth registers. A 2015 follow-up with 2,096 respondents and a 2018 study with 4,151 Danes born 1967-1986 also asked the 1973 DLSY preferred-income-profile question.",
+    "description": "Online experiment run in February 2015 with Danes born 1973–1983 who had lived in Copenhagen municipality at age seven (27,613 invited by letter; 3,620 completed, 13%). It elicits time, risk and social preferences with real payouts to NemKonto and is linked to administrative wealth registers. A follow-up of 2,096 participants from the 2015 experiment, and a 2018 study of 4,151 Danes born 1967–1986, also asked the 1973 DLSY preferred-income-profile question.",
     "landing_page": "https://www.aeaweb.org/articles?id=10.1257/aer.20181096",
     "documents": [
       {
@@ -1058,8 +1057,8 @@
     "key": "fluchtmann_aux",
     "short": "UI recipient survey",
     "name": "Online survey of Danish UI benefit recipients, March 2018 (Altmann, Cairo, Mahlstedt and Sebald), used as auxiliary data on Joblog application coverage",
-    "owner": "Steffen Altmann, Sofie Cairo, Robert Mahlstedt, Alexander Sebald (University of Copenhagen), fielded via the Danish public employment service; data shared with Fluchtmann, Glenny, Harmon and Maibom",
-    "description": "One-off online survey (lottery incentive) of a random sample of Danish UI recipients in March 2018, alongside an RCT on information about UI rules. It covered job-search behaviour, logging of applications in the Joblog system and knowledge of benefit rules, and was linked to Joblog and register data (about 1,236 respondents to the Joblog item).",
+    "owner": "Steffen Altmann, Sofie Cairo, Robert Mahlstedt and Alexander Sebald; sent on behalf of the University of Copenhagen via the Danish public employment service; data shared with Fluchtmann, Glenny, Harmon and Maibom",
+    "description": "Online survey (lottery incentive) of Danish UI recipients, run in two waves in March and April 2018 alongside an RCT on information about UI rules. It covered job-search behaviour, logging of applications in the Joblog system and knowledge of benefit rules, and was linked to Joblog and register data. Fluchtmann et al. use 1,236 answers to a Joblog item, which they date March 2018.",
     "landing_page": "https://docs.iza.org/dp17048.pdf",
     "documents": [
       {
@@ -1096,9 +1095,19 @@
     "short": "Special Pension survey",
     "name": "Telephone survey of Special Pension (SP) account holders on use of the 2009 SP payout",
     "owner": "Authors (Kreiner, Lassen, Leth-Petersen); fielded by Epinion",
-    "description": "Telephone survey (weeks 4-7 of 2010, about 6,000 completed interviews, 40 questions, 10-12 minutes) of a random sample of SP account holders, asking how the 2009 SP payout was allocated plus financial situation and expectations; merged with register data. One-off.",
+    "description": "Telephone survey (weeks 4–7 of 2010, 40 questions, 10–12 minutes) of a random sample of SP account holders, asking how the 2009 SP payout was allocated plus financial situation and expectations; merged with register data. About 5,000–6,000 completed interviews (5,055 in the paper's 2012 version; 6,004 in NBER Working Paper 19539). One-off.",
     "landing_page": "https://www.aeaweb.org/articles?id=10.1257/pol.20140313",
     "documents": [
+      {
+        "title": "Online Appendix to 'Liquidity Constraint Tightness and Consumer Responses to Fiscal Stimulus Policy' (AEJ: Economic Policy 2019), Section 8 Survey instruments",
+        "url": "https://www.aeaweb.org/articles/materials/10252",
+        "type": "appendix with questions",
+        "language": "English",
+        "wave": "January–February 2010",
+        "pages": null,
+        "location": "Section 8, pp. 12–13",
+        "licence": null
+      },
       {
         "title": "Liquidity Constraint Tightness and Consumer Responses to Fiscal Stimulus Policy (working-paper version v61): Section 4.1 quoting the SP allocation question",
         "url": "https://web2.econ.ku.dk/ctk/Papers/SP_v61.pdf",
@@ -1121,11 +1130,11 @@
       }
     ],
     "access": "Survey responses merged with register data at Statistics Denmark; access only via a Statistics Denmark research project.",
-    "notes": "The full 40-question Epinion questionnaire is not published; only the payout-allocation question (KLL 2019) and the income question (NBER w19539) are quoted verbatim. The AEA online appendix (https://www.aeaweb.org/articles/materials/10252) has tables only, no questions.",
+    "notes": "The full 40-question Epinion questionnaire is not published, but the AEA online appendix (Section 8, pp. 12–13) lists the 10 survey questions used in the paper, including the payout-allocation question with all four options.",
     "papers": [
       "kreiner2019"
     ],
-    "waves_used": "January 2010",
+    "waves_used": "January–February 2010 (weeks 4–7)",
     "custom": true
   },
   {
@@ -1148,7 +1157,7 @@
       }
     ],
     "access": "Survey linked to SKAT eIncome register at Statistics Denmark; access only via a Statistics Denmark research project.",
-    "notes": "No standalone questionnaire exists online; the AEA online appendix (https://www.aeaweb.org/articles/materials/5892) only shows results for survey respondents (Fig. A2/A3) and does not reproduce the questions. The survey consisted of only the two questions quoted in the paper (embedded in an Epinion omnibus).",
+    "notes": "No standalone questionnaire exists online; the AEA online appendix (https://www.aeaweb.org/articles/materials/5892) only shows results for survey respondents (Fig. A2/A3) and does not reproduce the questions. The authors added two questions to a Capacent Epinion telephone survey; the wording is quoted in the paper.",
     "papers": [
       "kreiner2016"
     ],
