@@ -519,7 +519,7 @@
   "The record ends.": "记录终止。",
   "Life-course chart: 22 life events by age, and the 15 registers that record them. The table below gives the same information.": "生命历程图：按年龄排列的 22 个人生事件，以及记录这些事件的 15 个登记库。下方表格给出相同信息。",
   "Life-course chart: {0} life events by age, and the {1} registers that record them. The table below gives the same information.": "生命历程图：按年龄排列的 {0} 个人生事件，以及记录这些事件的 {1} 个登记库。下方表格给出相同信息。",
-  "Registers": "登记库",
+  "Registers": "登记数据",
   "Who you are and where you live": "你是谁、住在哪里",
   "Population (BEF)": "人口（BEF）",
   "Migration and addresses": "迁移与住址",
@@ -1801,7 +1801,8 @@
   "Danish Ministry of Children and Education (Børne- og Undervisningsministeriet; administered by Styrelsen for It og Læring, STIL) &middot; <a href=\"https://uvm.dk/grundskole/folkeskolen/skoleudvikling/trivselsmaaling/\" target=\"_blank\" rel=\"noopener\">Survey home page</a>": "丹麦儿童与教育部（Børne- og Undervisningsministeriet；由信息技术与学习管理局 STIL 负责实施） &middot; <a href=\"https://uvm.dk/grundskole/folkeskolen/skoleudvikling/trivselsmaaling/\" target=\"_blank\" rel=\"noopener\">调查主页</a>",
   "Steffen Altmann, Sofie Cairo, Robert Mahlstedt and Alexander Sebald; sent on behalf of the University of Copenhagen via the Danish public employment service; data shared with Fluchtmann, Glenny, Harmon and Maibom &middot; <a href=\"https://docs.iza.org/dp17048.pdf\" target=\"_blank\" rel=\"noopener\">Survey home page</a>": "Steffen Altmann、Sofie Cairo、Robert Mahlstedt 和 Alexander Sebald；以哥本哈根大学名义经丹麦公共就业服务机构发出；数据与 Fluchtmann、Glenny、Harmon 和 Maibom 共享 &middot; <a href=\"https://docs.iza.org/dp17048.pdf\" target=\"_blank\" rel=\"noopener\">调查主页</a>",
   ", question 116, p. 72.": "，第 116 题，第 72 页。",
-  "English &middot; January–February 2010 &middot; Section 8, pp. 12–13": "英语 &middot; 2010 年 1–2 月 &middot; 第 8 节，第 12–13 页"
+  "English &middot; January–February 2010 &middot; Section 8, pp. 12–13": "英语 &middot; 2010 年 1–2 月 &middot; 第 8 节，第 12–13 页",
+  "Economists": "经济学家"
  },
  "js": {
   "Age": "年龄",

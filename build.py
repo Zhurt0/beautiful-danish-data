@@ -118,8 +118,12 @@ def head(title, description, canonical):
 """
 
 
-NAV_MAIN = [("index.html", "Summary"), ("papers.html", "Papers"), ("lifecycle.html", "Life course"), ("network.html", "Author network"), ("schools.html", "Places and fields")]
-NAV_MORE = [("publication.html", "Publication analysis"), ("survey.html", "Survey"), ("samples.html", "Data & samples"), ("variables.html", "Variables"), ("ideas.html", "Ideas to work on")]
+NAV_MAIN = [("index.html", "Summary")]
+# Two themes: the people in the data (what the registers record) and the people who work on the data (the economists)
+NAV_GROUPS = [
+    ("Registers", [("lifecycle.html", "Life course"), ("survey.html", "Survey"), ("variables.html", "Variables"), ("samples.html", "Data & samples")]),
+    ("Economists", [("papers.html", "Papers"), ("network.html", "Author network"), ("schools.html", "Places and fields"), ("publication.html", "Publication analysis"), ("ideas.html", "Ideas to work on")]),
+]
 
 
 NAV_SCRIPT = """    <script>document.addEventListener('click', function (ev) { document.querySelectorAll('nav details[open]').forEach(function (d) { if (!d.contains(ev.target)) d.removeAttribute('open'); }); });</script>
@@ -129,9 +133,10 @@ NAV_SCRIPT = """    <script>document.addEventListener('click', function (ev) { d
 def nav(active):
     link = lambda href, label: f'<li><a href="{href}"' + (' class="active"' if href == active else "") + f'>{label}</a></li>'
     lis = "".join(link(h, l) for h, l in NAV_MAIN)
-    in_more = any(h == active for h, _ in NAV_MORE)
-    lis += ('<li class="more"><details><summary' + (' class="active"' if in_more else "") + '>More</summary><ul>'
-            + "".join(link(h, l) for h, l in NAV_MORE) + "</ul></details></li>")
+    for title, items in NAV_GROUPS:
+        here = any(h == active for h, _ in items)
+        lis += ('<li class="more"><details><summary' + (' class="active"' if here else "") + f'>{title}</summary><ul>'
+                + "".join(link(h, l) for h, l in items) + "</ul></details></li>")
     return f"""    <header>
         <div class="container head-row">
             <div class="brand">
