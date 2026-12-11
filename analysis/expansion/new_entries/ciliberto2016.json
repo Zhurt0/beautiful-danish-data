@@ -1,0 +1,159 @@
+{
+ "paper": {
+  "id": "ciliberto2016",
+  "authors": "Federico Ciliberto, Amalia R. Miller, Helena Skyt Nielsen and Marianne Simonsen",
+  "year": 2016,
+  "journal": "International Economic Review",
+  "group": "general",
+  "title": "Playing the Fertility Game at Work: An Equilibrium Model of Peer Effects",
+  "summary": "Models the fertility decisions of female coworkers as a simultaneous game that allows for multiple equilibria, using Danish register data on women aged 20–40 working in establishments with 10–50 employees in November 2002 and their births over the next three years. Once common workplace shocks are allowed for, average peer effects are negative, but they differ by type: effects across age or education groups are positive, while those within age groups and among less-educated women are negative.",
+  "themes": [
+   "family",
+   "gender",
+   "labor"
+  ],
+  "data": [
+   "Merged employer–employee data from administrative registers maintained by Statistics Denmark (entire population aged 15–70, 1980–2005, with person, establishment and family identifiers)",
+   "National fertility register (exact birth dates)"
+  ],
+  "level": "individual",
+  "variables": [
+   "Outcome: woman has a child between December 2002 and November 2005",
+   "Key variable: number of female coworkers aged 20–40 at the same establishment who have a child in the period (by age or education type in the extended models)",
+   "Instrument: sister fertility (any sister gave birth in 2000–2002)",
+   "Controls: age over 30, college education, labour market experience and number of children born before 2003",
+   "Controls: firm- and establishment-level random effects for common workplace shocks; establishment medians of the controls as contextual effects"
+  ],
+  "period": "2002–2005",
+  "sample_size": "151,494 women in 31,725 establishments",
+  "sample": "Women aged 20–40 who worked in November 2002 at a Danish establishment with 10–50 employees; peer groups are the fertile-aged women at the same establishment.",
+  "sample_source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5010872/",
+  "sample_confidence": "paper",
+  "definitions": [
+   {
+    "concept": "Sample definition and timing",
+    "variable": "Estimation sample",
+    "definition": "From the merged employer–employee population data, women aged 20 to 40 who worked at an establishment within a firm in November 2002, restricted to establishments with 10–50 employees (excluding small establishments, where peer effects are hard to separate from selection, and large ones, where interacting coworkers are hard to identify). Employment after November 2002 is not conditioned on. 151,494 of 647,678 employed women in the age range (roughly 25%) work in the 31,725 medium-sized establishments.",
+    "registers": [
+     "Merged employer–employee data (Statistics Denmark)"
+    ],
+    "codes": null,
+    "source_type": "published article",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5010872/",
+    "source_location": "Section 3 (Description of Administrative Data) and Table 2 notes"
+   },
+   {
+    "concept": "Family links, fertility and household",
+    "variable": "Fertility outcome",
+    "definition": "Indicator for having a child between December 2002 and November 2005; births are identified from exact birth dates in the national fertility register. About 24 percent of the sample give birth in 2003–2005 (sample mean 0.237).",
+    "registers": [
+     "National fertility register"
+    ],
+    "codes": null,
+    "source_type": "published article",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5010872/",
+    "source_location": "Section 3, Section 3.1 and Table 2"
+   },
+   {
+    "concept": "Family links, fertility and household",
+    "variable": "Peer group and peer fertility",
+    "definition": "Coworkers are individuals at the same establishment, defined by firm and location of work, as of November 2002, linked through unique person and workplace establishment identifiers. In the single-type model the peer effect is the count of other fertile-aged women at the establishment who have a child in the sample period; in the two-type models it is a vector of such counts by type (college vs. less than college, or over vs. under age 30).",
+    "registers": [
+     "Merged employer–employee data (Statistics Denmark)",
+     "National fertility register"
+    ],
+    "codes": null,
+    "source_type": "published article",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5010872/",
+    "source_location": "Sections 2.2 and 3; Section 4.2"
+   },
+   {
+    "concept": "Family links, fertility and household",
+    "variable": "Sister fertility (instrument)",
+    "definition": "Indicator for having any sister with a birth in 2000–2002, built from family identifiers; it enters only the woman's own utility (excluded from coworkers' utilities) and serves as the instrument for own fertility.",
+    "registers": [
+     "Merged employer–employee data (family identifiers)",
+     "National fertility register"
+    ],
+    "codes": null,
+    "source_type": "published article",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5010872/",
+    "source_location": "Sections 2.2, 3.1 and 4.1; Table 2"
+   },
+   {
+    "concept": "Family links, fertility and household",
+    "variable": "Prior fertility",
+    "definition": "Indicators for having no children, one child, two children or more than two children born before 2003.",
+    "registers": [
+     "Merged employer–employee data (Statistics Denmark)"
+    ],
+    "codes": null,
+    "source_type": "published article",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5010872/",
+    "source_location": "Table 2, Panel A"
+   },
+   {
+    "concept": "Education and test scores",
+    "variable": "College education and worker types",
+    "definition": "Indicator for being college educated (30 percent of the sample); in the heterogeneous models women are split into college-educated and less-than-college types, or into age over and under 30.",
+    "registers": [
+     "Merged employer–employee data (Statistics Denmark)"
+    ],
+    "codes": null,
+    "source_type": "published article",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5010872/",
+    "source_location": "Table 2; Section 4.2"
+   },
+   {
+    "concept": "Employment and labour force status",
+    "variable": "Labour market experience",
+    "definition": "Work experience measured in decades (sample mean about 6 years); in marginal-effect calculations it is incremented by one unit (10 years). Income and tenure are deliberately excluded from the model because they may be endogenous to current and anticipated fertility.",
+    "registers": [
+     "Merged employer–employee data (Statistics Denmark)"
+    ],
+    "codes": null,
+    "source_type": "published article",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5010872/",
+    "source_location": "Section 3.1, Section 4.1, Table 2, footnote 27"
+   },
+   {
+    "concept": "Firm characteristics and productivity",
+    "variable": "Establishment characteristics and common shocks",
+    "definition": "Establishment size 10–50 employees (mean 20.46); on average 4.78 women aged 20–40 per establishment, 18 percent of establishments with only one such woman; 72 percent private firms. Common shocks are modelled as firm-specific and establishment-specific normal error components (variance 1/2 each); the model is also estimated separately for public- and private-sector establishments.",
+    "registers": [
+     "Merged employer–employee data (Statistics Denmark)"
+    ],
+    "codes": null,
+    "source_type": "published article",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5010872/",
+    "source_location": "Section 2.2; Table 2, Panel B; Section 4.1 (Appendix Table A2)"
+   }
+  ]
+ },
+ "zh": {
+  "summary": "把女性同事之间的生育决策建模为一个允许多重均衡的同时博弈，使用丹麦登记数据，研究 2002 年 11 月在员工数为 10–50 人的工作场所（establishment）就业的 20–40 岁女性及其此后三年的生育。在考虑工作场所的共同冲击之后，平均同伴效应为负，但因类型而异：不同年龄组或教育组之间的效应为正，而同一年龄组内部以及低学历女性之间的效应为负。",
+  "variables": [
+   "结果变量：女性在 2002 年 12 月至 2005 年 11 月间生育子女",
+   "关键变量：同一工作场所中在该期间生育的 20–40 岁女同事人数（扩展模型中按年龄或教育类型区分）",
+   "工具变量：姐妹生育（有姐妹在 2000–2002 年间生育）",
+   "控制变量：年龄是否超过 30 岁、大学教育、劳动力市场经验以及 2003 年前已生育的子女数",
+   "控制变量：企业层面和工作场所层面的随机效应（共同冲击）；以控制变量的工作场所中位数作为情境效应"
+  ],
+  "period": "2002–2005 年",
+  "sample_size": "31,725 个工作场所中的 151,494 名女性",
+  "sample": "2002 年 11 月在员工数为 10–50 人的丹麦工作场所就业的 20–40 岁女性；同伴组为同一工作场所的育龄女性。"
+ },
+ "stages": {
+  "stops": [
+   "family",
+   "work"
+  ],
+  "why": "Workplace peer effects on women's childbearing decisions among female coworkers."
+ },
+ "ack": "We thank Steve Durlauf, Leora Friedberg, Bryan Graham, Ed Olsen, John Pepper and participants at the AEA meetings, CIREQ Applied Economics Conference on Fertility and Child Development, Economic Demography Workshop at the Population Association of America meetings, Nordic Summer Institute, Aarhus University, Mount Holyoke College, Rice University, University of Houston, and University of Oklahoma for insightful comments and suggestions. We thank Søren Brøgger and Anders Tofthøj for excellent research assistance. This research was supported by the NIH National Institute of Child Health and Human Development (1R03HD061514), the Dean of the College of Arts and Sciences and the Vice President for Research and Graduate Studies at the University of Virginia, the Villum Foundation and the Danish Research Council (275-09-0020). Part of this work was completed while Miller worked at the RAND Corporation. The contents of this paper are solely the responsibility of the authors and do not necessarily represent the views of the NIH or other sponsors.",
+ "read": [
+  "https://pmc.ncbi.nlm.nih.gov/articles/PMC5010872/ (accepted author manuscript, NIHPA; full text read as PMC XML via https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=5010872 because the PMC PDF link returned a reCAPTCHA page)",
+  "/home/user/bdd-papers/papers/ciliberto2016/accepted_munich-personal-repec-archive-ludwig-max_2016.pdf (MPRA Paper No. 45914, March 2013 working paper; original URL https://mpra.ub.uni-muenchen.de/45914/1/MPRA_paper_45914.pdf; consulted for comparison only)"
+ ],
+ "notes": "Version read is the NIH author manuscript of the IER article (accepted version), not the typeset published article; source_type is given as 'published article' because it is the peer-reviewed text. The local bdd-papers file labelled 'accepted' is actually the March 2013 MPRA working paper, whose acknowledgment differs (no Villum Foundation, fewer seminars). The paper does not name specific registers or acronyms beyond 'merged employer-employee data set' from Statistics Denmark and the 'national fertility register', and gives no register variable codes. The precise construction of the experience variable (source register, start year) is not stated. Period is the analysis window (workplace in November 2002, births December 2002–November 2005); the underlying data cover 1980–2005 and sister fertility uses births in 2000–2002."
+}

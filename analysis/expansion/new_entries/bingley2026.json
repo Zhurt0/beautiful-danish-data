@@ -1,0 +1,177 @@
+{
+ "paper": {
+  "id": "bingley2026",
+  "authors": "Paul Bingley, Lorenzo Cappellari and Marco Ovidi",
+  "year": 2026,
+  "journal": "Journal of the European Economic Association",
+  "group": "general",
+  "title": "When It Hurts the Most: Timing of Parental Job Loss and a Child's Education",
+  "summary": "Exploits plant closures in Danish administrative data to estimate how the timing of parental job loss affects children's education, matching treated to similar untreated children and differencing out selection with children whose parents lost jobs after compulsory schooling. Job loss in infancy lowers ninth-grade mathematics by 0.04 standard deviations, raises non-completion by 1 percentage point and cuts general upper-secondary enrolment by 1.4 points, driven by liquidity-constrained families.",
+  "themes": [
+   "children",
+   "education",
+   "labor"
+  ],
+  "data": [
+   "Civil registration system: unique personal identification numbers since 1968, linking children to parents",
+   "School records reported by educational institutions to the Ministry of Education: grade 9 teacher assessments and examination marks, educational spells and enrolment (2002–2018)",
+   "Matched employer–employee register data on the universe of workers, job spells and plants (1980–2017)",
+   "Earnings, unemployment and income registers, with tax-assessed asset values, sickness benefits, area of residence and marital and cohabitation status",
+   "Municipal childcare coverage over time (heterogeneity analysis)"
+  ],
+  "level": "individual",
+  "variables": [
+   "Treatment: parental job loss through a plant closure (mother or father, not both)",
+   "Key variable: child's age at closure, grouped as infancy (0–1), early (2–5), mid (6–11) and late childhood (12–16), with ages 17–22 as the reference group",
+   "Comparison: matched children of non-displaced workers with placebo closure years (same age, gender and cohort)",
+   "Outcome: grade 9 test-taking and standardised teacher assessment in mathematics",
+   "Outcome: educational disruption and enrolment at age 16 (dropout, vocational and general upper-secondary programmes)",
+   "Outcome (mechanisms): parental earnings, unemployment, family income, assets, cohabitation and sickness benefits"
+  ],
+  "period": "1980–2018 (job spells 1980–2017; plant closures 1986–2017; grade 9 records 2002–2018)",
+  "sample_size": "130,927 matched treatment–control pairs of children (133,805 treated children before matching); 261,854 children in the test-taking regressions",
+  "sample": "Children born 1986–2002 whose mother or father, aged 25–60 with at least three years of tenure, experienced one private-sector plant closure when the child was aged 0–22, matched 1:1 to children of workers not exposed to a closure.",
+  "sample_source": "/home/user/bdd-papers/papers/bingley2026/wp_latest_iris-unicatt-universit-cattolica-del-sac_2026.pdf (published open-access article, JEEA 2026 00(0):1–31; original URL https://publicatt.unicatt.it/bitstream/10807/346017/1/publication_JEEA.pdf)",
+  "sample_confidence": "paper",
+  "definitions": [
+   {
+    "concept": "Sample definition and timing",
+    "variable": "Plant closure",
+    "definition": "Following Browning and Heinesen (2012), each plant's owner (firm), industry, municipality and workforce are tracked between end-of-November census dates; a plant is closed if several of these change from one year to the next, but not if a large share of employees is re-employed at a single newly established plant. Closures require a fall of at least three employees and at least 30% of the workforce, at plants with at least five employees five years before; the closure year is the year with the largest employment decline among the plant's last three years. Only private-sector plants are used. This gives 51,002 closures between 1986 and 2017.",
+    "registers": [
+     "Matched employer–employee register data"
+    ],
+    "codes": "drop >= 3 employees and >= 30%; >= 5 employees five years before",
+    "source_type": "published article",
+    "source_url": "https://doi.org/10.1093/jeea/jvag048",
+    "source_location": "Section 3.1 (details in Online Appendix A)"
+   },
+   {
+    "concept": "Sample definition and timing",
+    "variable": "Parents and treated children",
+    "definition": "Workers aged 25–60 with at least three years of tenure at their firm, selected in the base year t* before the closure for workers exposed to exactly one closure (in any year for unexposed workers). Treated children are those whose mother or father, but not both, experiences a closure, aged 0–22 in the closure year t*+1; children must be born by the calendar year of the job loss. The working sample has 133,805 treated children.",
+    "registers": [
+     "Matched employer–employee register data",
+     "Civil registration system"
+    ],
+    "codes": "parent age 25–60; tenure >= 3 years; child age 0–22 at closure",
+    "source_type": "published article",
+    "source_url": "https://doi.org/10.1093/jeea/jvag048",
+    "source_location": "Section 3.2; Section 4"
+   },
+   {
+    "concept": "Sample definition and timing",
+    "variable": "Matched control group",
+    "definition": "Within cells defined by birth year, child gender and displaced parent's gender, and within each base year, each treated child is matched 1:1 by nearest neighbour without replacement to an untreated child, minimising differences in parental age at childbirth, three-digit industry, plant size, tenure, earnings in t*−1 and t*−2, number of siblings and birth order; controls receive placebo closure events at the same age and calendar year. 98% of treated children are matched, giving 130,927 treatment–control pairs.",
+    "registers": [
+     "Matched employer–employee register data",
+     "Earnings and income registers"
+    ],
+    "codes": null,
+    "source_type": "published article",
+    "source_url": "https://doi.org/10.1093/jeea/jvag048",
+    "source_location": "Section 4, Table 1"
+   },
+   {
+    "concept": "Sample definition and timing",
+    "variable": "Childhood stage at job loss",
+    "definition": "Child's age a(i) in the closure year is grouped into infancy (0–1), early childhood (2–5), mid-childhood (6–11) and late childhood or adolescence (12–16). Children aged 17–22 at job loss, who had already completed compulsory schooling, form the reference group used to difference out age-invariant selection in the difference-in-differences design.",
+    "registers": [
+     "Civil registration system"
+    ],
+    "codes": "0–1, 2–5, 6–11, 12–16; reference 17–22",
+    "source_type": "published article",
+    "source_url": "https://doi.org/10.1093/jeea/jvag048",
+    "source_location": "Section 3.2, Section 4, equations (1)–(2)"
+   },
+   {
+    "concept": "Education and test scores",
+    "variable": "Grade 9 test-taking and achievement",
+    "definition": "Test-taking is a binary indicator for at least one recorded grade 9 mark from continuous teacher assessment or a formal examination (absence typically indicates grade retention, dropout or a non-standard track). Conditional on a mark, teacher assessments (correlated 0.86 with exam scores) and examination scores are standardised to mean 0 and unit variance within subject-year. Educational records span 2002–2018, so children are born 1986–2002.",
+    "registers": [
+     "Ministry of Education school records"
+    ],
+    "codes": null,
+    "source_type": "published article",
+    "source_url": "https://doi.org/10.1093/jeea/jvag048",
+    "source_location": "Sections 2–3, Table 2"
+   },
+   {
+    "concept": "Education and test scores",
+    "variable": "Educational disruption and enrolment at age 16",
+    "definition": "The 'roadblock' index equals 1 if a student records multiple educational spells within the same academic year, grade retention or failure to complete an academic year by the end of compulsory school; other indicators are changing school and taking grade 10. Enrolment at age 16 is measured at the start of the academic year: dropout (not in education at 16 or failing to complete the grade started at that age), still in compulsory school, vocational programme, or general upper-secondary programme.",
+    "registers": [
+     "Ministry of Education school records"
+    ],
+    "codes": null,
+    "source_type": "published article",
+    "source_url": "https://doi.org/10.1093/jeea/jvag048",
+    "source_location": "Section 5, Table 3 and footnote 8"
+   },
+   {
+    "concept": "Earnings and income",
+    "variable": "Parental earnings, family income and unemployment",
+    "definition": "Earnings and post-tax income in 2020 DKK; family income is the sum of the parents' post-tax incomes; unemployment duration is the fraction of the calendar year an insured worker is unemployed (scaled so 1,000 = full year); employment is positive earnings in the year. Used in event studies over −6 to +10 years around the closure with child fixed effects, and in predicted individual impacts that stratify the sample.",
+    "registers": [
+     "Earnings, unemployment and income registers"
+    ],
+    "codes": null,
+    "source_type": "published article",
+    "source_url": "https://doi.org/10.1093/jeea/jvag048",
+    "source_location": "Section 3, Section 6.1–6.2, Figure 3, Table 1"
+   },
+   {
+    "concept": "Wealth, debt and consumption",
+    "variable": "Family assets and home ownership",
+    "definition": "Tax-assessed asset values summed between parents, with outliers above the 75th percentile plus three times the interquartile range winsorised; samples are split at median family assets and by home ownership status two years before job loss.",
+    "registers": [
+     "Income registers (tax-assessed assets)"
+    ],
+    "codes": null,
+    "source_type": "published article",
+    "source_url": "https://doi.org/10.1093/jeea/jvag048",
+    "source_location": "Section 6.3, Figure 5 notes"
+   },
+   {
+    "concept": "Unemployment and benefits",
+    "variable": "Sickness benefits and cohabitation",
+    "definition": "Sickness or maternity leave benefits received from the municipality (in DKK thousands; the measure includes maternity leave benefits) and parental cohabitation (parents live together) are used as mechanism outcomes.",
+    "registers": [
+     "Income registers",
+     "Civil registration system"
+    ],
+    "codes": null,
+    "source_type": "published article",
+    "source_url": "https://doi.org/10.1093/jeea/jvag048",
+    "source_location": "Section 6.1, Figure 3 notes"
+   }
+  ]
+ },
+ "zh": {
+  "summary": "利用丹麦行政数据中的工厂关闭事件，估计父母失业的时间点如何影响子女的教育：将受影响儿童与相似的未受影响儿童匹配，并以父母在子女完成义务教育后才失业的儿童来剔除选择偏差。婴儿期经历父母失业会使九年级数学成绩下降 0.04 个标准差、未完成九年级评估的概率上升 1 个百分点、进入普通高中课程的比例下降 1.4 个百分点，这些效应由流动性受约束的家庭驱动。",
+  "variables": [
+   "处理：因工厂关闭导致的父母失业（母亲或父亲之一，而非两者）",
+   "关键变量：工厂关闭时子女的年龄，分为婴儿期（0–1 岁）、幼儿期（2–5 岁）、童年中期（6–11 岁）和童年后期（12–16 岁），以 17–22 岁为参照组",
+   "比较：与之匹配、被赋予安慰剂关闭年份的未失业工人子女（年龄、性别和出生队列相同）",
+   "结果变量：九年级是否参加评估以及标准化的数学教师评分",
+   "结果变量：16 岁时的学业中断和入学状况（辍学、职业教育和普通高中课程）",
+   "结果变量（机制）：父母劳动收入、失业、家庭收入、资产、同居状况和疾病津贴"
+  ],
+  "period": "1980–2018 年（工作记录 1980–2017 年；工厂关闭 1986–2017 年；九年级记录 2002–2018 年）",
+  "sample_size": "130,927 对匹配的处理—对照儿童（匹配前有 133,805 名受处理儿童）；参加评估回归中有 261,854 名儿童",
+  "sample": "1986–2002 年出生、其母亲或父亲（25–60 岁、任职至少三年）在子女 0–22 岁时经历一次私营部门工厂关闭的儿童，并与未经历工厂关闭的工人子女按 1:1 匹配。"
+ },
+ "stages": {
+  "stops": [
+   "born",
+   "school"
+  ],
+  "why": "Parental job loss in infancy versus later childhood and children's grade 9 achievement and track choice."
+ },
+ "ack": "Our thanks to Antonio Dalla Zuanna, Elisabetta De Cao, Michele Giannola, Kurt Houlberg, Vibeke Myrup Jensen, Daniel Kreisman, Stefano Lombardi, Eva Mork, Fanny Puljic, Alexandra Roulet, Jenifer Ruiz-Valenzuela, Oskar Skans, and Renske Stans, seminar participants at CEN, JEM, IWAEE, AIEL, EALE, NetCIEx, SOLE, Bank of Italy Human Capital Workshop, LEER, Università Cattolica, VIVE, for useful discussions and comments. We acknowledge funding from Università Cattolica (D32 grant “UNEQUAL”) and from the Italian Ministry of Research (PRIN grant 2022-J53D23004660008). Any responsibility for the views expressed in the article rests solely with the authors.",
+ "read": [
+  "/home/user/bdd-papers/papers/bingley2026/wp_latest_iris-unicatt-universit-cattolica-del-sac_2026.pdf (original https://publicatt.unicatt.it/bitstream/10807/346017/1/publication_JEEA.pdf): the published open-access JEEA article (CC BY 4.0, doi 10.1093/jeea/jvag048, 2026 00(0):1–31), main text read in full (introduction, institutional setting, data, empirical strategy, results, heterogeneity, mechanisms, conclusion); the online appendix is not included in this file",
+  "/home/user/bdd-papers/papers/bingley2026/wp_earliest_repec-research-papers-in-economics_2026.pdf (IZA DP No. 16367, August 2023; original https://docs.iza.org/dp16367.pdf): data section and Appendix A (plant closure definition) checked; also /home/user/beautiful-danish-data/analysis/expansion/work/text/W4385771522.txt"
+ ],
+ "notes": "The paper does not name specific registers or register acronyms; data are described generically (civil registration, Ministry of Education school records, matched employer–employee data, earnings, unemployment and income registers), so register names here follow those descriptions. The published Online Appendix (plant closure details, Appendix tables) was not available in the local file; the 2023 IZA working paper's Appendix A gives more detail (e.g. re-employment of at least 40% of workers at a new plant is not a closure) but may differ from the final version, so it is not used in the definitions. The 1:1 matching in the published version uses nearest-neighbour matching within cells. A replication package exists on Zenodo (https://doi.org/10.5281/zenodo.20813596, 'Replication package for When It Hurts the Most...'), but it is not listed in the manifest, so replication_package is omitted. The event-study baseline is described as l = −3 (t*−2) in the text and as x = −2 in the Figure 3 note; not used here."
+}

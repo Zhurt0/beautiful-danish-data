@@ -1,0 +1,155 @@
+{
+ "paper": {
+  "id": "trapeznikova2017",
+  "authors": "Ija Trapeznikova",
+  "year": 2017,
+  "journal": "International Economic Review",
+  "group": "general",
+  "title": "Employment Adjustment and Labor Utilization",
+  "summary": "Builds a general equilibrium search model in which firms adjust both the number of workers and their hours, calibrated to Danish administrative matched employer–employee data on all private firms in 1999–2006, with hours inferred from mandatory pension contributions. Growth in hours per worker and employment are negatively correlated within firms; hiring costs about two weeks of wages, and a hiring subsidy lowers unemployment while a shorter workweek raises it, both effects being small.",
+  "themes": [
+   "labor",
+   "firms",
+   "macro"
+  ],
+  "data": [
+   "Matched employer–employee panel from administrative records: monthly employment of all individuals in paid employment, with time-consistent firm and worker identifiers",
+   "Firms' mandatory pension contribution data (quarterly), used to construct hours per worker",
+   "Earnings survey: annual paid hours per employee for private firms with more than 10 full-time employees",
+   "VAT statistics: quarterly purchases and sales of VAT-liable businesses, 2002–2006",
+   "Quarterly firm payroll costs"
+  ],
+  "level": "firm",
+  "variables": [
+   "Key variable: quarterly hours per worker (lower bound from pension contributions)",
+   "Key variable: firm employment, hires and separations (monthly)",
+   "Outcome: firm-level correlation between growth in hours per worker and employment growth",
+   "Key variable: labour productivity (value added per hour) and hourly wage (payroll costs per hour)",
+   "Calibration targets: worker and job flow rates, firm size distribution, distribution of employment growth",
+   "Counterfactual: hiring subsidy and a reduction in the official workweek"
+  ],
+  "period": "1999–2006",
+  "sample_size": "about 3 million firm-quarter observations",
+  "sample": "Private-sector Danish firms, 1999–2006; value-added and productivity moments use VAT-liable businesses with annual turnover above DKK 1 million and positive value added (2002–2006).",
+  "sample_source": "https://repository.royalholloway.ac.uk/items/97c3cdd7-e938-b462-91ab-376ddcb724ae/11/empl_adjustment_280313.pdf",
+  "sample_confidence": "paper",
+  "definitions": [
+   {
+    "concept": "Sample definition and timing",
+    "variable": "Firm panel",
+    "definition": "Danish firm data drawn from administrative records for 1999–2006 combining four sources (matched employer–employee panel, pension contributions, VAT statistics, payroll costs); the analysis is restricted to private-sector firms, giving about 3 million firm-quarter observations. Wages and output are deflated with a quarterly CPI (2001 Q1 = 100).",
+    "registers": [
+     "Matched employer–employee panel",
+     "Pension contribution data",
+     "VAT statistics",
+     "Payroll cost data"
+    ],
+    "codes": null,
+    "source_type": "working paper",
+    "source_url": "https://repository.royalholloway.ac.uk/items/97c3cdd7-e938-b462-91ab-376ddcb724ae/11/empl_adjustment_280313.pdf",
+    "source_location": "Section 2; Appendix A2 (Data sources)"
+   },
+   {
+    "concept": "Employment and labour force status",
+    "variable": "Employment, hires and separations",
+    "definition": "Monthly employment is a head count of all individuals employed in a firm; quarterly employment is the average of the three months for firms with positive employment in all three months of the quarter. Time-consistent firm and worker identifiers are used to build monthly hires and separations for each firm.",
+    "registers": [
+     "Matched employer–employee panel"
+    ],
+    "codes": null,
+    "source_type": "working paper",
+    "source_url": "https://repository.royalholloway.ac.uk/items/97c3cdd7-e938-b462-91ab-376ddcb724ae/11/empl_adjustment_280313.pdf",
+    "source_location": "Section 2; Appendix A2"
+   },
+   {
+    "concept": "Hours worked",
+    "variable": "Hours per worker (lower bound)",
+    "definition": "Firms pay mandatory pension contributions for each employee aged 16–66 by weekly hours: nothing below 9 hours, one third for 9–18, two thirds for 18–27 and the full amount above 27 hours (DKK 670.95 per quarter in 1999–2005, DKK 731.70 in 2006). A full-time-equivalent count N* is total quarterly contributions divided by the full-time norm; lower-bound weekly hours per worker are 27 × N*/N, with N the number of employees.",
+    "registers": [
+     "Pension contribution data"
+    ],
+    "codes": "H_LB = 27 N*/N",
+    "source_type": "working paper",
+    "source_url": "https://repository.royalholloway.ac.uk/items/97c3cdd7-e938-b462-91ab-376ddcb724ae/11/empl_adjustment_280313.pdf",
+    "source_location": "Section 2; Appendix A2, equation (LB)"
+   },
+   {
+    "concept": "Hours worked",
+    "variable": "Hours per worker (upper bound)",
+    "definition": "Uses the right boundary of each 9-hour interval, with the top interval capped at 36 hours, and assigns 9 hours to workers not covered by the FTE measure when the head count exceeds N*.",
+    "registers": [
+     "Pension contribution data"
+    ],
+    "codes": "H_UB = (36 N* + 9 (N − N*) 1[N > N*]) / N",
+    "source_type": "working paper",
+    "source_url": "https://repository.royalholloway.ac.uk/items/97c3cdd7-e938-b462-91ab-376ddcb724ae/11/empl_adjustment_280313.pdf",
+    "source_location": "Appendix A2, equation (UB)"
+   },
+   {
+    "concept": "Hours worked",
+    "variable": "Earnings survey hours (validation)",
+    "definition": "Annual paid (regular and overtime) hours per employee from the Earnings survey, covering private firms with more than 10 full-time employees excluding agriculture and fishery; used to compare growth in actual and lower-bound hours (2002–2006) and to check for bunching at the pension-scheme thresholds.",
+    "registers": [
+     "Earnings survey"
+    ],
+    "codes": null,
+    "source_type": "working paper",
+    "source_url": "https://repository.royalholloway.ac.uk/items/97c3cdd7-e938-b462-91ab-376ddcb724ae/11/empl_adjustment_280313.pdf",
+    "source_location": "Section 2, Figure 1; Appendix A2, Figure 6"
+   },
+   {
+    "concept": "Firm characteristics and productivity",
+    "variable": "Value added and labour productivity",
+    "definition": "Value added from quarterly VAT records of purchases and sales (2002–2006); because firms with turnover below DKK 1 million report semi-annually, moments refer to businesses with annual turnover above DKK 1 million (13.9% of firm-quarters excluded) and positive value added. Labour productivity is value added per hour, with hours from the pension-contribution measure.",
+    "registers": [
+     "VAT statistics",
+     "Pension contribution data"
+    ],
+    "codes": null,
+    "source_type": "working paper",
+    "source_url": "https://repository.royalholloway.ac.uk/items/97c3cdd7-e938-b462-91ab-376ddcb724ae/11/empl_adjustment_280313.pdf",
+    "source_location": "Section 2; Appendix A2; Table 1 notes"
+   },
+   {
+    "concept": "Earnings and income",
+    "variable": "Hourly wage",
+    "definition": "Total quarterly payroll costs divided by total work hours; with lower-bound hours this is an upper bound on actual wages, and with upper-bound hours a lower bound. Hourly wages below DKK 80 and the top 1% are removed in the wage–hours analysis.",
+    "registers": [
+     "Payroll cost data",
+     "Pension contribution data"
+    ],
+    "codes": null,
+    "source_type": "working paper",
+    "source_url": "https://repository.royalholloway.ac.uk/items/97c3cdd7-e938-b462-91ab-376ddcb724ae/11/empl_adjustment_280313.pdf",
+    "source_location": "Section 4.3 (Model fit), Figure 4 notes"
+   }
+  ]
+ },
+ "zh": {
+  "summary": "构建一个企业可同时调整雇员人数和工作时长的一般均衡搜寻模型，并用丹麦 1999–2006 年覆盖全部私营企业的行政雇主-雇员匹配数据进行校准，工时由强制性养老金缴费推算。企业内部人均工时增长与就业增长呈负相关；招聘一名工人的成本约为两周工资；招聘补贴会降低失业，而缩短法定工作周会提高失业，但两者的效应都很小。",
+  "variables": [
+   "关键变量：季度人均工时（由养老金缴费推算的下限）",
+   "关键变量：企业就业人数、招聘和离职（月度）",
+   "结果变量：企业层面人均工时增长与就业增长之间的相关性",
+   "关键变量：劳动生产率（每小时增加值）和小时工资（每小时工资成本）",
+   "校准目标：工人流动和岗位流动率、企业规模分布、就业增长分布",
+   "反事实：招聘补贴以及缩短法定工作周"
+  ],
+  "period": "1999–2006 年",
+  "sample_size": "约 300 万个企业-季度观测值",
+  "sample": "1999–2006 年丹麦私营部门企业；增加值和生产率相关的矩使用年营业额超过 100 万丹麦克朗且增加值为正的须缴纳增值税（VAT）企业（2002–2006 年）。"
+ },
+ "stages": {
+  "stops": [
+   "firm",
+   "state"
+  ],
+  "why": "How firms adjust hours versus headcount, and the effects of hiring subsidies and a shorter workweek."
+ },
+ "ack": "This paper has been written as a part of my PhD thesis. I am grateful to my PhD advisor, Dale Mortensen, for his extensive help and guidance throughout this project. I have benefited from discussions with Rasmus Lentz, Christopher Taber, Eva Nagypal, Gadi Barlevy, Eric French, Marcelo Veracierto, and Pieter Gautier. I would like to thank participants in seminars at Chicago Fed, Northwestern University, Pennsylvania State University, Purdue University, Einaudi Institute for Economics and Finance, Uppsala University, Tinbergen Institute, Aarhus University, University of Bristol, Essex University, and Oxford University and at the Conference on Structural Models of the Labor Market and Policy Analysis in Sandbjerg, RES 2012 Conference, and NBER Summer Institute for their helpful comments. This research was supported by the Labour Market Dynamics and Growth (LMDG) project at Aarhus University. Finally, I wish to express my special thanks to Henning Bunzel for sharing his expertise on the data - this project would not exist without his invaluable help.",
+ "read": [
+  "https://repository.royalholloway.ac.uk/items/97c3cdd7-e938-b462-91ab-376ddcb724ae/11/empl_adjustment_280313.pdf (working paper draft dated March 28, 2013, latest version in the Royal Holloway repository, marked 'not peer reviewed'; read in full)",
+  "https://international.vlex.com/vid/employment-adjustment-and-labor-855592957 (published IER article, vol. 58 no. 3, 2017; preview only, showing the abstract, acknowledgment, introduction and the start of Section 2 (Data); read through a summarising fetch tool with short exact quotes)"
+ ],
+ "notes": "No open copy of the published article or accepted manuscript was found; Royal Holloway Pure returned 403. The 2013 draft and the published article differ in key results: the draft reports a hiring cost of about one week of wages and a shorter workweek that reduces unemployment considerably, while the published introduction (vLex preview) says hiring costs 'about two weeks of wages' and 'a shorter workweek increases it [unemployment], although the effects are quantitatively small in both cases'. The summary follows the published version. The published data section confirms administrative data on 'all private firms in the economy for the period of 1999–2006', a monthly matched employer–employee panel, Earnings-survey hours and quarterly pension contributions; all definitions, the sample size (about 3 million firm-quarters) and the VAT-turnover restriction come from the 2013 draft and could not be checked against the published Appendix. The paper does not name registers by acronym (e.g. the pension scheme is not named) and gives no register variable codes. The published acknowledgment (not seen verbatim) adds thanks to the editor, Guido Menzio, and three anonymous referees and refers to 'my late Ph.D. advisor'; the ack above is the 2013 draft's."
+}

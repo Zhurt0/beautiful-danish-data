@@ -1,0 +1,149 @@
+{
+ "paper": {
+  "id": "chan2026",
+  "authors": "Mons Chan, Sergio Salgado and Ming Xu",
+  "year": 2026,
+  "journal": "Journal of Labor Economics",
+  "group": "jole",
+  "title": "Heterogeneous Passthrough from TFP to Wages",
+  "summary": "Estimates how firms' productivity shocks pass through to workers' hourly wages, using Danish matched employer–employee data from Statistics Denmark (IDA linked to the Firm Statistics Register), with TFP adjusted for labour quality and spousal information used to correct for job mobility. The average elasticity is 0.08; wages respond about twice as strongly to negative as to positive shocks, and ignoring mobility understates passthrough and reverses this asymmetry.",
+  "themes": [
+   "labor",
+   "firms"
+  ],
+  "data": [
+   "Integrated Database for Labor Market Research (IDA; registers IDAN and IDAPALL), Statistics Denmark",
+   "Firm Statistics Register (registers FIRE and FIRM), Statistics Denmark",
+   "Consumer price index (Statistics Denmark) and two-digit industry price and cost deflators"
+  ],
+  "level": "both",
+  "variables": [
+   "Outcome: change in log hourly wage at the primary job (stayers)",
+   "Treatment: change in firm log TFP (ability-adjusted production function estimated following Gandhi, Navarro and Rivers), split into persistent and transitory components and into positive and negative changes",
+   "Selection correction: spouse's employment, wage and employer TFP shocks and own marital-status changes (exclusion restrictions in a probit for staying with the firm)",
+   "Controls: worker ability from a two-way fixed-effects wage regression, age, experience, tenure, gender, lagged wage; firm age, lagged TFP, employment and total ability; year fixed effects",
+   "Comparison: wage changes of job switchers and their moves across the firm productivity distribution"
+  ],
+  "period": "1991–2010",
+  "sample_size": "8.98 million worker-year observations in the primary analysis sample; around 45,000 firms per year",
+  "sample": "Full-time private-sector employees aged 15 or older (30 or more hours per week, annualised earnings above DKK 30,000), not self-employed, matched to firms with at least three years of non-imputed accounting data.",
+  "sample_source": "https://www.dropbox.com/s/qg1g19fjnvnw2lw/CSX_2020_Passthrough.pdf?dl=0",
+  "sample_confidence": "paper",
+  "definitions": [
+   {
+    "concept": "Earnings and income",
+    "variable": "Hourly wage (main outcome)",
+    "definition": "Hourly wage at the primary job: the sum of regular salary, bonuses and overtime income at that job divided by total hours worked at that job in the year (IDA hourly wage timelon, which includes bonuses and overtime), deflated by the Statistics Denmark consumer price index. The outcome is the log change in the hourly wage between t − 1 and t; hourly rather than annual pay is used to separate wage responses from hours. Worker and firm characteristics are measured in November of each year.",
+    "registers": [
+     "Integrated Database for Labor Market Research (IDAN, IDAPALL)"
+    ],
+    "codes": "timelon, joblon, ansdage, jobkat, tilknyt",
+    "source_type": "working paper",
+    "source_url": "https://www.dropbox.com/s/qg1g19fjnvnw2lw/CSX_2020_Passthrough.pdf?dl=0",
+    "source_location": "Section 3; Appendix D.1; Table A.7"
+   },
+   {
+    "concept": "Sample definition and timing",
+    "variable": "Worker samples",
+    "definition": "Baseline sample for estimating worker ability and firm productivity: workers aged 15 and older, not in the public sector and not self-employed, keeping up to the three most significant job spells per year (including part-time), and dropping missing or military occupation codes, the job code 'employer' and workers not attached to a firm. Passthrough sample: each worker's primary full-time position (30 or more hours per week), annualised earnings above DKK 30,000, change in log annual full-time income between −1 and 2, employer with estimated TFP, and either full-time and full-year or more than DKK 150,000 at the primary job; 8.98 million worker-year observations.",
+    "registers": [
+     "Integrated Database for Labor Market Research (IDAN, IDAPALL)"
+    ],
+    "codes": null,
+    "source_type": "working paper",
+    "source_url": "https://www.dropbox.com/s/qg1g19fjnvnw2lw/CSX_2020_Passthrough.pdf?dl=0",
+    "source_location": "Section 3; Appendix D.1"
+   },
+   {
+    "concept": "Sample definition and timing",
+    "variable": "Firm sample",
+    "definition": "Firms in the Firm Statistics Register, which holds annual accounting and input data for the universe of the Danish private sector; firms with non-positive or imputed sales, employment or other key variables are dropped, as are firms with less than three years of data or less than three years old (TFP estimation needs three sequential observations). This leaves around 45,000 firms per year. The register begins with manufacturing in 1995 and reaches universal coverage of the economy in 2001.",
+    "registers": [
+     "Firm Statistics Register (FIRE, FIRM)"
+    ],
+    "codes": "jkod (imputation flag)",
+    "source_type": "working paper",
+    "source_url": "https://www.dropbox.com/s/qg1g19fjnvnw2lw/CSX_2020_Passthrough.pdf?dl=0",
+    "source_location": "Section 3, footnote 12; Appendix D.1"
+   },
+   {
+    "concept": "Firm characteristics and productivity",
+    "variable": "Firm TFP and productivity shocks",
+    "definition": "Revenue TFP from a non-parametric gross production function estimated following Gandhi, Navarro and Rivers (2020), extended to let labour be a dynamic input. Output is gross revenue (sales, capital gains, other operating income and inventory change); capital is built by the perpetual inventory method from end-of-year tangible fixed assets with 8% depreciation and net investment; materials sum purchases of goods, raw materials, energy, subcontracts and other external expenses; all deflated with two-digit industry deflators. Log TFP is split into a persistent component (shock η) and a transitory component (ε).",
+    "registers": [
+     "Firm Statistics Register (FIRE, FIRM)"
+    ],
+    "codes": "oms, auer, adr, dlg (revenue); maat, atit, afat (capital); kvv, krhe, kene, kloe, udhl, uasi, udvb, ulol, ekud, otde, seud, aneu, oeeu (materials); lgag, pudg, audg (labour cost)",
+    "source_type": "working paper",
+    "source_url": "https://www.dropbox.com/s/qg1g19fjnvnw2lw/CSX_2020_Passthrough.pdf?dl=0",
+    "source_location": "Section 4.1; Appendix D.1; Table A.7"
+   },
+   {
+    "concept": "Firm characteristics and productivity",
+    "variable": "Ability-adjusted labour input",
+    "definition": "A two-way fixed-effects regression of log hourly wages on a worker fixed effect, time-varying worker characteristics (experience, tenure, position within the firm, 4-digit DISCO-88 occupation, one-digit education from hfaudd, age; sex) and a firm-by-year effect gives each worker's ability units. Firm labour input is the sum over workers of exp(estimated ability) times hours, converted to an ability-per-FTE measure and multiplied by the firm's full-time equivalents from the firm register.",
+    "registers": [
+     "Integrated Database for Labor Market Research (IDAN, IDAPALL)",
+     "Firm Statistics Register (FIRM)"
+    ],
+    "codes": "pstill, still, discoalle indk (as printed), hfaudd, koen, erhver, alder, besk",
+    "source_type": "working paper",
+    "source_url": "https://www.dropbox.com/s/qg1g19fjnvnw2lw/CSX_2020_Passthrough.pdf?dl=0",
+    "source_location": "Section 4.1, equation (5); Appendix D.1; Table A.7"
+   },
+   {
+    "concept": "Family links, fertility and household",
+    "variable": "Spouse-based selection variables",
+    "definition": "Spouses are linked through the spouse identifier. The probit for staying at the firm includes indicators for being married, just married, separated or having changed partner, and whether the spouse works, interacted with the spouse's log wage, change in log wage, firm TFP and log TFP change, age, experience and whether the spouse stayed in their firm; spouse firm variables are excluded if the couple works at the same firm. The inverse Mills ratio from this probit enters the wage regressions.",
+    "registers": [
+     "Integrated Database for Labor Market Research (IDAN, IDAPALL)"
+    ],
+    "codes": "aegte nr (spouse ID, as printed)",
+    "source_type": "working paper",
+    "source_url": "https://www.dropbox.com/s/qg1g19fjnvnw2lw/CSX_2020_Passthrough.pdf?dl=0",
+    "source_location": "Section 4.2, equation (7); Appendix D.1; Table A.2"
+   },
+   {
+    "concept": "Sector and industry",
+    "variable": "Industry",
+    "definition": "Two-digit industry codes deflate materials, capital/investment and output; 16 aggregated sectors (Agriculture, Extraction, Manufacturing, Energy, Water, Construction, Wholesale/Retail Sales, Transportation, Hospitality, ICT, Finance, Real Estate, Professional/Scientific/Technical, Administrative Services, Arts/Entertainment, Services) are used as controls in the production function and passthrough regressions.",
+    "registers": [
+     "Integrated Database for Labor Market Research (IDAN, IDAPALL)",
+     "Firm Statistics Register (FIRE)"
+    ],
+    "codes": "persbrc (industry NACE code)",
+    "source_type": "working paper",
+    "source_url": "https://www.dropbox.com/s/qg1g19fjnvnw2lw/CSX_2020_Passthrough.pdf?dl=0",
+    "source_location": "Appendix D.1; Table A.7"
+   }
+  ],
+  "replication_package": "https://doi.org/10.7910/DVN/X5WRVM"
+ },
+ "zh": {
+  "summary": "利用丹麦统计局的雇主—雇员匹配数据（IDA 与 Firm Statistics Register 相链接），估计企业生产率冲击向工人小时工资的传导；TFP 经劳动力质量调整，并利用配偶信息校正工作流动带来的选择偏误。平均弹性为 0.08；工资对负向冲击的反应约为正向冲击的两倍，而忽略工作流动会低估传导，并使这种不对称的方向反转。",
+  "variables": [
+   "结果变量：主要工作小时工资对数的变化（留任者）",
+   "处理：企业对数 TFP 的变化（经能力调整、按 Gandhi、Navarro 和 Rivers 的方法估计生产函数），分为持久与暂时成分以及正向与负向变化",
+   "选择校正：配偶的就业状态、工资及其雇主的 TFP 冲击，以及本人婚姻状态的变化（留在企业的 probit 中的排除性约束）",
+   "控制变量：由双向固定效应工资回归得到的工人能力、年龄、经验、任职年限、性别、滞后工资；企业年龄、滞后 TFP、雇佣量与总能力；年份固定效应",
+   "比较：换工作者的工资变化及其在企业生产率分布中的流动"
+  ],
+  "period": "1991–2010 年",
+  "sample_size": "主要分析样本为 898 万个工人—年份观测值；每年约 45,000 家企业",
+  "sample": "15 岁及以上的私营部门全职雇员（每周工作 30 小时及以上、年化劳动收入高于 30,000 DKK），非自雇，并与拥有至少三年非插补会计数据的企业相匹配。"
+ },
+ "stages": {
+  "stops": [
+   "work",
+   "firm"
+  ],
+  "why": "Passthrough of firms' productivity shocks to their workers' hourly wages and job mobility."
+ },
+ "ack": "We thank David Berger, Kyle Herkenhoff, Bent Jesper Christensen, Huw Lloyd-Ellis, Christian Moser, Luigi Pistaferri, Frederic Warzynski, Kory Kroft, and seminar participants at the 2nd Dale T. Mortensen Centre Conference, MEA, SED, SEA, CAED, Nordic Data Meetings, 14th Nordic Institute in Labor Economics, Queen’s University, Brock University, Wilfrid Laurier University, University of Toronto, VMACS Junior Conference, and SITE for helpful comments and suggestions. We also thank Statistics Denmark and the Department of Economics and Business at Aarhus University for its support and making the data available. All results have been reviewed to avoid any disclosure of sensitive information.",
+ "read": [
+  "https://www.dropbox.com/s/qg1g19fjnvnw2lw/CSX_2020_Passthrough.pdf?dl=0: working paper dated March 18, 2023 (the authors' 'most recent version' link); read abstract, Section 1, Section 3 (Data), Section 4 (Empirical Strategy), Table I, Online Appendix Tables A.1 and A.7, Appendix D (Data and Variable Definitions) and the title footnote",
+  "https://rodneywhitecenter.wharton.upenn.edu/wp-content/uploads/2021/10/Salgado-Heterogeneous-Passthrough-from-TFP-to-Wages.pdf: working paper dated January 9, 2021; title page only, used to find the most-recent-version link",
+  "/home/user/bdd-papers/papers/chan2026/wp_earliest_repec-research-papers-in-economics_2019.pdf: SED 2019 preliminary version, February 2019 (original https://red-files-public.s3.amazonaws.com/meetpapers/2019/paper_1447.pdf); title page and abstract only"
+ ],
+ "notes": "The published JOLE article (doi 10.1086/744972) could not be opened (HTTP 403), so the entry is based on the latest working paper found (March 18, 2023); figures and sample counts may differ in the published version. The paper prints 'Sergio Salgado'; the manifest lists 'Sergio A. Salgado'. Section 3 states 8.98 million worker-year observations for the primary analysis, while the Table I regressions report 6,476 thousand observations; the entry quotes the Section 3 figure. The paper spells 'Integrated Database for Labor Market Research' (American spelling). The replication package is the Harvard Dataverse record listed in the manifest for this paper."
+}

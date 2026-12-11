@@ -1,0 +1,172 @@
+{
+ "paper": {
+  "id": "fox2011",
+  "authors": "Jeremy T. Fox and Valérie Smeets",
+  "year": 2011,
+  "journal": "International Economic Review",
+  "group": "general",
+  "title": "Does Input Quality Drive Measured Differences in Firm Productivity?",
+  "summary": "Asks whether differences in worker quality explain the large dispersion in measured firm productivity, merging register data on all Danish residents (IDA) with credit-rating agency accounts for firms in eight manufacturing and service industries. Adding detailed human capital measures and the wage bill lowers the average ratio of the 90th to 10th productivity quantiles from 3.27 to 2.68, so input quality matters but leaves most productivity dispersion unexplained.",
+  "themes": [
+   "firms",
+   "labor"
+  ],
+  "data": [
+   "Danish Integrated Database for Labor Market Research (IDA), Statistics Denmark: demographics, schooling, earnings, labour market experience and establishment and firm identifiers for all Danish citizens, 1980–2001",
+   "Accounting data from Købmanstandens Oplysningsbureau (KØB), a Danish credit-rating agency: value added, tangible fixed assets, depreciation and firm age, roughly 1992–2001"
+  ],
+  "level": "both",
+  "variables": [
+   "Outcome: firm value added (log)",
+   "Key variable: labour quality index from firm-level shares of workers by schooling, sex, firm tenure and industry tenure, plus mean experience",
+   "Key variable: firm wage bill (sum of monthly salaries) and wage-bill shares by human capital group",
+   "Key variable: worker wage fixed effects from a panel wage regression, summed at firm level",
+   "Outcome: productivity dispersion (90/10 and 75/25 TFP quantile ratios, SD of log TFP, R²)",
+   "Comparison: benchmark specification adding firm employment growth (Davis–Haltiwanger measure)"
+  ],
+  "period": "1992–2001 (worker histories from 1980)",
+  "sample_size": "113 to 710 firms (330 to 2,389 firm-years) per industry; wage fixed effects estimated on 2 million workers observed an average of 6.4 years",
+  "sample": "Danish firms in eight industries (machinery, food and beverages, furniture, publishing and printing, hotels and restaurants, accounting, computer services, advertising) with 12-month accounting data on value added and fixed assets in 1992–2001, excluding the top and bottom 1% of output-to-labour and capital-to-labour ratios.",
+  "sample_source": "http://fox.web.rice.edu/Files/Fox%20Smeets%20IER.pdf",
+  "sample_confidence": "paper",
+  "definitions": [
+   {
+    "concept": "Sample definition and timing",
+    "variable": "Firm estimation sample",
+    "definition": "Firm-level human capital measures from IDA merged with KØB accounting data on value added, physical capital and investment for 1992–2001; firms lacking rescaled 12-month value added and fixed assets are dropped, as are firms in the top and bottom 1% of output-to-labour and capital-to-labour ratios. Separate regressions for eight industries, with five-digit sub-industry and year fixed effects; Olley–Pakes estimates need investment in two consecutive years, which drops many small firms.",
+    "registers": [
+     "IDA",
+     "KØB accounting data"
+    ],
+    "codes": null,
+    "source_type": "published article",
+    "source_url": "http://fox.web.rice.edu/Files/Fox%20Smeets%20IER.pdf",
+    "source_location": "Section 3 (Data Overview); Appendix; Tables 6–8"
+   },
+   {
+    "concept": "Firm characteristics and productivity",
+    "variable": "Value added, capital and investment",
+    "definition": "Output is value added; physical capital is tangible assets net of depreciation; accounting variables, reported on each firm's own accounting period, are rescaled to a 12-month calendar-year basis. Investment is i_t = k_{t+1} − k_t + δ_{t+1}, with δ total depreciation. Labour input is the total number of workers in IDA; firm age comes from the accounting data.",
+    "registers": [
+     "KØB accounting data",
+     "IDA"
+    ],
+    "codes": "i_t = k_{t+1} − k_t + δ_{t+1}",
+    "source_type": "published article",
+    "source_url": "http://fox.web.rice.edu/Files/Fox%20Smeets%20IER.pdf",
+    "source_location": "Appendix and footnote 21"
+   },
+   {
+    "concept": "Firm characteristics and productivity",
+    "variable": "TFP and productivity dispersion",
+    "definition": "TFP is the residual e from a Cobb–Douglas or translog production function (least squares or Olley–Pakes). Dispersion is measured by R² = 1 − Var(e)/Var(log y), the standard deviation of e, and the preferred ratio q90/q10 of the 90th to 10th quantiles of exp(e), plus q75/q25.",
+    "registers": [
+     "KØB accounting data",
+     "IDA"
+    ],
+    "codes": null,
+    "source_type": "published article",
+    "source_url": "http://fox.web.rice.edu/Files/Fox%20Smeets%20IER.pdf",
+    "source_location": "Section 2.3"
+   },
+   {
+    "concept": "Education and test scores",
+    "variable": "Human capital measures (labour quality)",
+    "definition": "Firm-level fractions of workers with a given characteristic: female; college and master, community college, vocational schooling; firm tenure 1–2, 3–5, 6–9 and 10+ years; industry tenure in the same bins; experience enters as the firm mean. These enter a multiplicative (Griliches) or additive (Welch) labour quality function multiplying the number of workers, estimated by nonlinear least squares. A simpler variant splits workers into college and noncollege inputs.",
+    "registers": [
+     "IDA"
+    ],
+    "codes": null,
+    "source_type": "published article",
+    "source_url": "http://fox.web.rice.edu/Files/Fox%20Smeets%20IER.pdf",
+    "source_location": "Sections 2.2.1–2.2.2, footnote 7; Table 1; Appendix"
+   },
+   {
+    "concept": "Employment and labour force status",
+    "variable": "Firm tenure, industry tenure and experience",
+    "definition": "Firm tenure is the number of years a worker has been attached to a firm, reset to zero only if both firm and establishment identifiers change at the same time. Industry tenure uses eight broad sectors covering all Danish firms. Labour market experience is computed since 1964 by Statistics Denmark. Interval bins handle top-coding for spells starting before 1980.",
+    "registers": [
+     "IDA"
+    ],
+    "codes": null,
+    "source_type": "published article",
+    "source_url": "http://fox.web.rice.edu/Files/Fox%20Smeets%20IER.pdf",
+    "source_location": "Appendix"
+   },
+   {
+    "concept": "Earnings and income",
+    "variable": "Wage bill and wage-bill shares",
+    "definition": "The wage bill is the total of the monthly salaries paid to all workers at the firm, used in place of the number of workers. In the combined specification each human capital category is measured as its share of the firm's wage bill (e.g. fraction of the wage bill paid to women) inside the multiplicative quality function.",
+    "registers": [
+     "IDA"
+    ],
+    "codes": null,
+    "source_type": "published article",
+    "source_url": "http://fox.web.rice.edu/Files/Fox%20Smeets%20IER.pdf",
+    "source_location": "Sections 2.2.3–2.2.4"
+   },
+   {
+    "concept": "Earnings and income",
+    "variable": "Worker wage fixed effects",
+    "definition": "Worker fixed effects α_i from a within-estimated panel regression of log wages on industry tenure, firm tenure, total experience and age, using all private-sector workers in 1992–2001 (2 million workers, 6.4 years on average; public-sector years excluded). The firm-level sum of exp(α_i) over workers at the firm in year t is the labour input adjusted for unobserved worker quality.",
+    "registers": [
+     "IDA"
+    ],
+    "codes": null,
+    "source_type": "published article",
+    "source_url": "http://fox.web.rice.edu/Files/Fox%20Smeets%20IER.pdf",
+    "source_location": "Section 2.2.5, footnote 10"
+   },
+   {
+    "concept": "Sector and industry",
+    "variable": "Industry assignment",
+    "definition": "Industry is recorded at the establishment level; a multi-establishment firm's industry is the worker-weighted modal establishment industry. Five-digit sub-industry fixed effects are included in every regression.",
+    "registers": [
+     "IDA"
+    ],
+    "codes": null,
+    "source_type": "published article",
+    "source_url": "http://fox.web.rice.edu/Files/Fox%20Smeets%20IER.pdf",
+    "source_location": "Section 3; Appendix"
+   },
+   {
+    "concept": "Firm characteristics and productivity",
+    "variable": "Firm employment growth benchmark",
+    "definition": "Davis and Haltiwanger (1992) employment growth (x_t − x_{t−5}) / ((x_t + x_{t−5})/2), ranging from −2 to 2, added to the baseline production function as a benchmark for the decline in dispersion from input quality.",
+    "registers": [
+     "IDA"
+    ],
+    "codes": null,
+    "source_type": "published article",
+    "source_url": "http://fox.web.rice.edu/Files/Fox%20Smeets%20IER.pdf",
+    "source_location": "Section 2.4; notes to Tables 6–8"
+   }
+  ]
+ },
+ "zh": {
+  "summary": "研究工人质量的差异能否解释企业间测得生产率的巨大离散，将覆盖全部丹麦居民的登记数据（IDA）与信用评级机构提供的企业会计数据合并，覆盖八个制造业和服务业行业。加入详细的人力资本变量和工资总额后，第 90 与第 10 分位生产率之比的平均值从 3.27 降至 2.68：投入质量有作用，但无法解释大部分生产率离散。",
+  "variables": [
+   "结果变量：企业增加值（对数）",
+   "关键变量：由企业内按受教育程度、性别、企业任期和行业任期划分的工人占比以及平均工作经验构造的劳动质量指数",
+   "关键变量：企业工资总额（月薪之和）以及按人力资本组别划分的工资总额占比",
+   "关键变量：面板工资回归估计的工人工资固定效应，在企业层面加总",
+   "结果变量：生产率离散程度（TFP 第 90/10 和 75/25 分位比、对数 TFP 的标准差、R²）",
+   "比较：加入企业就业增长（Davis–Haltiwanger 指标）的基准设定"
+  ],
+  "period": "1992–2001 年（工人历史自 1980 年起）",
+  "sample_size": "每个行业 113 至 710 家企业（330 至 2,389 个企业-年观测值）；工资固定效应基于 200 万名平均被观测 6.4 年的工人估计",
+  "sample": "八个行业（机械、食品饮料、家具、出版印刷、酒店餐饮、会计、计算机服务、广告）中拥有 1992–2001 年 12 个月增加值和固定资产会计数据的丹麦企业，剔除产出/劳动比和资本/劳动比最高与最低 1% 的企业。"
+ },
+ "stages": {
+  "stops": [
+   "firm"
+  ],
+  "why": "Whether the quality of a firm's workers explains its measured productivity."
+ },
+ "ack": "Fox thanks the National Science Foundation, the NET Institute, the Olin Foundation, and the Stigler Center for generous funding. Smeets gratefully acknowledges financial support from the Danish Council for Independent Research in Social Sciences and the Marie Curie Program of the European Commission (MEIF-2003-501280). Thanks for helpful discussions with Daniel Ackerberg, Allan Collard-Wexler, Ulrich Doraszelski, Tor Eriksson, Jan de Loecker, Amil Petrin, Chad Syverson, Johannes Van Biesebroeck, and Frédéric Warzynski. We appreciate remarks by seminar participants at Aarhus University, CAED, the Econometric Society, IIOC, Jornadas de Economia Industrial, NYU Stern and Texas A & M. Thanks to the professional staff at the Center for Corporate Performance for hospitality and for help integrating the KØB and IDA data sets.",
+ "read": [
+  "http://fox.web.rice.edu/Files/Fox%20Smeets%20IER.pdf (published article, IER vol. 52 no. 4, November 2011, pp. 961–989, typeset PDF on the first author's website; read in full)",
+  "https://gcoe.ier.hit-u.ac.jp/CAED/papers/id023_Fox_Smeets.pdf (February 2009 working paper; title page and abstract only, superseded)"
+ ],
+ "notes": "Published version read from the author's website (not listed in the manifest); NBER (w16853) was unavailable (site outage page) and Deep Blue returned a Cloudflare check. The 2009 draft reports different numbers (six industries, 3.74 to 3.36); the entry uses the published figures. The 3.27 to 2.68 figures are the means across the eight industries of q90/q10 in Table 6 (Cobb–Douglas, least squares) for the baseline and for the human capital plus wage bill specification. The paper gives firm and firm-year counts only per industry (no overall total). The KØB accounting data are described as an unbalanced panel that 'roughly covers' 1992–2001. Level set to 'both' because worker-level IDA panels are used (fixed effects) although estimation is at firm level."
+}

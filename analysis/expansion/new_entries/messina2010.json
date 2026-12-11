@@ -1,0 +1,124 @@
+{
+ "paper": {
+  "id": "messina2010",
+  "authors": "Julián Messina, Cláudia Duarte, Mario Izquierdo, Philip Du Caju and Niels Lynggård Hansen",
+  "year": 2010,
+  "journal": "Journal of the European Economic Association",
+  "group": "general",
+  "title": "The Incidence of Nominal and Real Wage Rigidity: An Individual-Based Sectoral Approach",
+  "summary": "Estimates downward nominal and real wage rigidity for 13 sectors in Belgium, Denmark, Spain and Portugal from administrative data on job stayers' wage changes, with Danish data from the Integrated Database for Labour Market Research (IDA). Country effects dominate sector effects, Danish rigidity is relatively low (29% of workers face real and 22% nominal rigidity), and more firm-level wage agreements in a sector go with less real rigidity.",
+  "themes": [
+   "labor",
+   "macro"
+  ],
+  "data": [
+   "Integrated Database for Labour Market Research (IDA): annual individual earnings collected electronically from the administrative earnings registers at the firms (Denmark)",
+   "Belgian administrative database on labour earnings (about one third of private-sector workers, 1990–2002)",
+   "Portuguese social security records from the Instituto de Informática e Estatística da Solidariedade (10% sample, 2001–2007)",
+   "Muestra Continua de Vidas Laborales 2005 (Spain, 4% sample of individuals related to the Social Security System, 1990–2005)",
+   "Sector-level information on firm-level wage agreements, variable bonus pay and Herfindahl indices (sources not detailed)"
+  ],
+  "level": "individual",
+  "variables": [
+   "Outcome: sector-year share of workers subject to downward nominal wage rigidity (DNWR)",
+   "Outcome: sector-year share of workers subject to downward real wage rigidity (DRWR)",
+   "Key variable: share of sector workers covered by firm-level collective wage agreements",
+   "Key variable: share of variable bonus pay in earnings; product market competition (Herfindahl index)",
+   "Controls: female employment share, age composition, firm size, blue- and white-collar skill shares; country, sector and year fixed effects"
+  ],
+  "period": "1990–2007 (study time frame; available years vary by country, Danish years not stated)",
+  "sample_size": "4.1 million individual wage observations for Denmark (average wage trajectory around 3 years); 262 to 412 sector-year observations across the regression specifications",
+  "sample": "Danish job stayers aged 20–65 employed on a full-year basis in firms with at least 10 full-time employees (about 90% of private-sector employees), alongside comparable job-stayer samples for Belgium, Portugal and Spain.",
+  "sample_source": "https://www.nationalbanken.dk/en/publications/Documents/2010/08/WP_69_2010.pdf",
+  "sample_confidence": "paper",
+  "definitions": [
+   {
+    "concept": "Sample definition and timing",
+    "variable": "Danish sample",
+    "definition": "The Danish data comprise all workers employed in a firm with at least 10 full-time employees, around 90% of all private-sector employees; only job stayers employed on a full-year basis in the age group 20–65 are used, giving 4.1 million individual wage observations with an average wage trajectory of around 3 years.",
+    "registers": [
+     "Integrated Database for Labour Market Research (IDA)"
+    ],
+    "codes": null,
+    "source_type": "working paper",
+    "source_url": "https://www.nationalbanken.dk/en/publications/Documents/2010/08/WP_69_2010.pdf",
+    "source_location": "Section 3 (The data)"
+   },
+   {
+    "concept": "Earnings and income",
+    "variable": "Danish wage measure",
+    "definition": "Annual observations on individual earnings, i.e. base wages per hours worked including pension contributions, with background variables such as age, sex, education, occupational experience, work function and sector; collected electronically directly from the administrative earnings registers at the firms and part of IDA.",
+    "registers": [
+     "Integrated Database for Labour Market Research (IDA)"
+    ],
+    "codes": null,
+    "source_type": "working paper",
+    "source_url": "https://www.nationalbanken.dk/en/publications/Documents/2010/08/WP_69_2010.pdf",
+    "source_location": "Section 3 (The data)"
+   },
+   {
+    "concept": "Earnings and income",
+    "variable": "Downward nominal and real wage rigidity (DNWR, DRWR)",
+    "definition": "International Wage Flexibility Project method applied to wage changes of workers who stay with the same firm in two consecutive years. The observed wage-change distribution is first corrected for measurement error, treating a wage cut reversed by an increase the next year as error; GMM then fits a notional symmetric two-sided Weibull distribution (parameters varying by year and sector) jointly with the fraction of workers subject to DNWR (reference point zero) or DRWR (reference point expected inflation or a bargaining focal point found by grid search). The measures are the fractions of workers who would not receive a nominal or real cut when scheduled for one.",
+    "registers": [
+     "Integrated Database for Labour Market Research (IDA)"
+    ],
+    "codes": null,
+    "source_type": "working paper",
+    "source_url": "https://www.nationalbanken.dk/en/publications/Documents/2010/08/WP_69_2010.pdf",
+    "source_location": "Section 2 (Methodology); Section 4"
+   },
+   {
+    "concept": "Other",
+    "variable": "Structural sector variables",
+    "definition": "Firm-level bargaining: share of workers in the sector covered by a collective wage agreement signed at the firm level. Flexible pay: share of variable bonus payments in total earnings in the sector (about 25% of sector-years have none; the median share of bonuses on basic pay is 2.8% and the standard deviation 0.08). Competition: Herfindahl indices, constructed for Belgium, Denmark and Portugal only. Each is grouped as low (below the 25th percentile), medium (25th–75th) or high (above the 75th).",
+    "registers": [
+     "Sector-level data (sources not detailed in the paper)"
+    ],
+    "codes": null,
+    "source_type": "working paper",
+    "source_url": "https://www.nationalbanken.dk/en/publications/Documents/2010/08/WP_69_2010.pdf",
+    "source_location": "Section 6; Table 2"
+   },
+   {
+    "concept": "Firm characteristics and productivity",
+    "variable": "Worker and firm composition of sectors",
+    "definition": "Sector-level controls in fractional logit regressions: female employment share, shares aged 16–24 and 25–54, firm size and its square, and shares of high-skilled blue-collar, low-skilled blue-collar and high-skilled white-collar workers (skill shares not available for Portugal); all regressions include country, sector and year fixed effects.",
+    "registers": [
+     "Integrated Database for Labour Market Research (IDA) and the other countries' administrative data"
+    ],
+    "codes": null,
+    "source_type": "working paper",
+    "source_url": "https://www.nationalbanken.dk/en/publications/Documents/2010/08/WP_69_2010.pdf",
+    "source_location": "Section 5; Table 1"
+   }
+  ]
+ },
+ "zh": {
+  "summary": "利用留任者工资变化的行政数据，估计比利时、丹麦、西班牙和葡萄牙 13 个行业的向下名义和实际工资刚性，其中丹麦数据来自 Integrated Database for Labour Market Research（IDA）。国家效应远超行业效应；丹麦的刚性相对较低（29% 的工人受实际刚性影响，22% 受名义刚性影响）；行业中企业层面工资协议越多，实际工资刚性越低。",
+  "variables": [
+   "结果变量：行业—年份中受向下名义工资刚性（DNWR）影响的工人比例",
+   "结果变量：行业—年份中受向下实际工资刚性（DRWR）影响的工人比例",
+   "关键变量：行业中受企业层面集体工资协议覆盖的工人比例",
+   "关键变量：浮动奖金占收入的比例；产品市场竞争（Herfindahl 指数）",
+   "控制变量：女性就业比例、年龄构成、企业规模、蓝领与白领的技能比例；国家、行业和年份固定效应"
+  ],
+  "period": "1990–2007 年（研究时间范围；各国可用年份不同，未说明丹麦的具体年份）",
+  "sample_size": "丹麦 410 万个个人工资观测值（平均工资轨迹约 3 年）；各回归设定中为 262 至 412 个行业—年份观测值",
+  "sample": "在至少有 10 名全职雇员的企业中全年就业、年龄 20–65 岁的丹麦留任者（约占私营部门雇员的 90%），另有比利时、葡萄牙和西班牙的可比留任者样本。"
+ },
+ "stages": {
+  "stops": [
+   "work"
+  ],
+  "why": "Downward nominal and real rigidity in the wage changes of workers staying with their employer."
+ },
+ "ack": "We would like to thank William Dickens for his discussions and suggestions throughout this research project. We would also like to thank Juan Francisco Jimeno, Pedro Portugal and Ladislav Wintr for their comments, and Vania Stavrakeva for her patience in helping us running the IWFP protocol. Raquel Vegas, Maria Lucena Vieira, Kamilla Kristensen, and Bo William Hansen provided expert assistance in setting up the different datasets, and are therefore gratefully acknowledged. The views expressed in this paper are those of the authors, and do not necessarily coincide with those of the institutions they are affiliated with. All errors and omissions are ours.",
+ "read": [
+  "https://www.nationalbanken.dk/en/publications/Documents/2010/08/WP_69_2010.pdf: Danmarks Nationalbank Working Paper 69, August 2010 (latest working paper found); read in full (abstract, Sections 1–7, footnote 1)",
+  "/home/user/bdd-papers/papers/messina2010/wp_latest_repec-research-papers-in-economics_2010.pdf: National Bank of Belgium Working Paper 191, June 2010 (original https://www.nbb.be/doc/ts/publications/wp/wp191en.pdf); abstract, title-page acknowledgment and data section compared",
+  "/home/user/bdd-papers/papers/messina2010/wp_earliest_repec-research-papers-in-economics_2010.pdf: Banco de España Documento de Trabajo 1022, 2010 (original https://www.bde.es/f/webbde/SES/Secciones/Publicaciones/PublicacionesSeriadas/DocumentosTrabajo/10/Fic/dt1022e.pdf); searched for a data appendix",
+  "https://econpapers.repec.org/RePEc:tpr:jeurec:v:8:y:2010:i:2-3:p:487-496: journal listing used for the published title and author order"
+ ],
+ "notes": "The published JEEA article (8(2-3), 487–496) is not open, and the World Bank Open Knowledge Repository copy returned HTTP 403, so the entry is based on the latest working paper (Danmarks Nationalbank WP 69, August 2010). Author order follows the journal listing; the working papers list Messina, Du Caju, Duarte, Hansen and Izquierdo, and print 'Cláudia Filipa Duarte'. Denmark is one of four countries. The years of the Danish data are not stated; only the overall 1990–2007 time frame. The text says an appendix describes the structural variables, but none appears in the working-paper versions read, so the sources of the bargaining, bonus and Herfindahl data are unknown. The paper spells the Portuguese office 'Instituto de Informática e Estatítica da Solidariedade'. The NBB version adds that the paper is part of the Wage Dynamics Network (WDN) research programme. Level is 'individual' because rigidity is estimated from individual wage changes, although the regressions are at sector-year level."
+}

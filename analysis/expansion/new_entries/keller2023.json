@@ -1,0 +1,159 @@
+{
+ "paper": {
+  "id": "keller2023",
+  "authors": "Wolfgang Keller and Hale Utar",
+  "year": 2023,
+  "journal": "Journal of International Economics",
+  "group": "field",
+  "title": "International Trade and Job Polarization: Evidence at the Worker Level",
+  "summary": "Follows Danish textile and clothing workers after EU import quotas on Chinese goods were removed when China joined the WTO, using IDA employer-employee data linked to firms' 1999 production of quota goods, with an instrumental-variables extension to the whole private sector. Import competition pushed workers out of mid-wage occupations into both low- and high-wage ones, with college education key to moving up, and hit manual-task occupations hardest regardless of routineness.",
+  "themes": [
+   "trade",
+   "labor"
+  ],
+  "data": [
+   "Integrated Database for Labour Market Research (IDA): person, establishment and job files (IDA-personer, IDA-arbejdssteder, IDA-ansættelser)",
+   "Production database (VARES), eight-digit CN products",
+   "Business and accounting statistics (FIRE)",
+   "International trade data (UHDI)",
+   "Income registers (union and UI fund membership)",
+   "Système Intégré de Gestion de Licenses (SIGL) EU textile and clothing quota database",
+   "O*NET database (version 14) task content of occupations",
+   "COMTRADE, EUROSTAT and CEPII data for the economy-wide instruments; Goos, Manning and Salomons (2014) routine task intensity and offshorability indices"
+  ],
+  "level": "both",
+  "variables": [
+   "Treatment: 1999 employer's revenue share of domestically produced goods subject to MFA quota removal for China (binary version as robustness)",
+   "Outcome: years employed in mid-, high- and low-wage occupations, unemployed or outside the labour force",
+   "Heterogeneity: education (college, vocational, at most high school) and O*NET task content of the 1999 occupation",
+   "Treatment (economy-wide): 1999–2009 change in Chinese import penetration in the worker's six-digit industry, instrumented with Chinese imports in eight other high-income countries",
+   "Controls: worker and period fixed effects; economy-wide: worker, firm and industry characteristics with two-digit industry and occupation fixed effects"
+  ],
+  "period": "1999–2009 (1990–1999 for placebo tests)",
+  "sample_size": "10,487 textile and clothing workers; 900,329 private-sector workers in the economy-wide analysis",
+  "sample": "All employees of the Danish textile and clothing sector in 1999 aged 17–57, and, for the economy-wide analysis, all private-sector workers aged 18–50 in 1999.",
+  "sample_source": "https://docs.iza.org/dp16381.pdf (read from local copies /home/user/bdd-papers/papers/keller2023/wp_latest_repec-research-papers-in-economics_2023.pdf and /home/user/beautiful-danish-data/analysis/expansion/work/text/W2213841331.txt; IZA Discussion Paper 16381, August 2023)",
+  "sample_confidence": "paper",
+  "definitions": [
+   {
+    "concept": "Trade and offshoring",
+    "variable": "Exposure to MFA quota removal (Exposure99)",
+    "definition": "Quota categories imposed on China (SIGL, all active MFA quotas including the 2005 phase) are matched to eight-digit CN goods (match from Utar 2014). Using VARES product-level domestic production, exposure is the 1999 revenue share of the worker's 1999 firm in quota goods; workers at firms with a zero share are controls. Import Competition = Exposure99 x Post, where Post covers 2002-2009. A binary version (firm produced any quota good) gives similar results.",
+    "registers": [
+     "VARES",
+     "SIGL",
+     "IDA"
+    ],
+    "codes": "CN 8-digit",
+    "source_type": "working paper",
+    "source_url": "https://docs.iza.org/dp16381.pdf",
+    "source_location": "Section 2, footnotes 6-7; Section 4, equations (1)-(2); Appendix B.1 and E.1"
+   },
+   {
+    "concept": "Occupation and job hierarchy",
+    "variable": "High-, mid- and low-wage occupation groups",
+    "definition": "One-digit ISCO occupations ranked by the 1999 median hourly wage in full-time jobs (among full-time workers continuously employed with at least one year of tenure). High-wage: managers, professionals, technicians (ISCO 1-3); mid-wage: craft workers, plant and machine operators, clerks (ISCO 7, 8, 4); low-wage: elementary occupations and service/shop sales workers (ISCO 9, 5), excluding ISCO 92 and military, agriculture and fishery occupations. IDA occupation codes are DISCO (four-digit ISCO-88 in 1999-2002, six-digit from 2003); workers with unknown occupation (code 9999, 7% in 1999) are removed.",
+    "registers": [
+     "IDA"
+    ],
+    "codes": "ISCO-88: high 1-3; mid 4, 7, 8; low 5, 9 (excl. 92); DISCO; unknown = 9999",
+    "source_type": "working paper",
+    "source_url": "https://docs.iza.org/dp16381.pdf",
+    "source_location": "Section 3.1, Table 1; Appendix A.1, footnote 18"
+   },
+   {
+    "concept": "Employment and labour force status",
+    "variable": "Years in mid-, high-, low-wage employment, unemployment and out of the labour force",
+    "definition": "Number of years in a period in which the worker's primary labour market position (set by Statistics Denmark as of November) is a job in a mid-, high- or low-wage occupation, unemployment or outside the labour market; annual data are aggregated into pre- and post-shock periods. In the economy-wide analysis MID, HIGH and LOW sum years from 2000 to 2009 (0 to 10). Alternatives use full-time years, hours and earnings.",
+    "registers": [
+     "IDA"
+    ],
+    "codes": null,
+    "source_type": "working paper",
+    "source_url": "https://docs.iza.org/dp16381.pdf",
+    "source_location": "Section 3.2, footnote 9; Section 4, footnote 10; Appendix C, footnote 22"
+   },
+   {
+    "concept": "Sample definition and timing",
+    "variable": "1999 textile and clothing worker cohort",
+    "definition": "All employees of the textile and clothing sector in 1999 aged 17-57 as of 1999 (N = 10,487; 5,015 exposed, 5,472 control), followed through 2009 with worker and time fixed effects; standard errors clustered by the 1999 firm (645 clusters). Placebo tests use 1990-94 versus 1995-99.",
+    "registers": [
+     "IDA"
+    ],
+    "codes": null,
+    "source_type": "working paper",
+    "source_url": "https://docs.iza.org/dp16381.pdf",
+    "source_location": "Section 3.2, Table 2; Section 4 (Identification); Table 3 notes; Table B-1"
+   },
+   {
+    "concept": "Sample definition and timing",
+    "variable": "Economy-wide sample and import penetration instrument",
+    "definition": "All workers aged 18-50 employed in the Danish private sector in 1999 (N = 900,329). Exposure is the 1999-2009 change in imports from China over 1999 absorption (production plus imports minus exports) in the worker's 1999 six-digit NACE industry, instrumented with the 1999-2009 change in Chinese imports into eight high-income countries (Australia, Finland, Germany, Japan, the Netherlands, New Zealand, Switzerland, the United States) over Danish 1996 absorption, plus distance-weighted import openness and the 1996 share of retail firms among importers.",
+    "registers": [
+     "IDA",
+     "UHDI",
+     "FIRE",
+     "COMTRADE",
+     "EUROSTAT",
+     "CEPII"
+    ],
+    "codes": "Six-digit Danish industry codes (DB93, DB03, DB07; first four digits = NACE)",
+    "source_type": "working paper",
+    "source_url": "https://docs.iza.org/dp16381.pdf",
+    "source_location": "Appendix C and C.1, equations (C-1), (C-3), (C-4), footnote 23; Appendix E.2; Table E-2"
+   },
+   {
+    "concept": "Education and test scores",
+    "variable": "Education level",
+    "definition": "Highest completed education (Erhvervskompetencegivende uddannelse) from the IDA person files, grouped into college (any education including college level, as classified by Statistics Denmark), vocational education and at most high school. Vocational titles (about 3,000) are further classified as service- or manufacturing-oriented.",
+    "registers": [
+     "IDA-personer"
+    ],
+    "codes": null,
+    "source_type": "working paper",
+    "source_url": "https://docs.iza.org/dp16381.pdf",
+    "source_location": "Section 5.3; Appendix E.3"
+   },
+   {
+    "concept": "Occupation and job hierarchy",
+    "variable": "Task content of occupations",
+    "definition": "O*NET (June 2009) task measures, standardised, are mapped from SOC 2000 to four-digit ISCO-88 via the National Crosswalk Center and matched to the worker's 1999 occupation. Routine manual: repetitive motions, pace set by equipment, manual and finger dexterity; routine cognitive: evaluating compliance with standards, repeating same tasks; non-routine manual: multilimb and gross body coordination, response orientation; non-routine cognitive: mathematical and inductive reasoning, developing objectives and strategies.",
+    "registers": [
+     "O*NET",
+     "IDA"
+    ],
+    "codes": "O*NET 4.C.2.d.1.i, 4.C.3.d.3, 1.A.2.a.2, 1.A.2.a.3 (routine manual); 4.A.2.a.3, 4.C.3.b.7 (routine cognitive); 1.A.2.b.2, 1.A.3.c.3, 1.A.2.b.3 (non-routine manual); 1.A.1.c.1, 1.A.1.b.5, 4.A.2.b.4 (non-routine cognitive)",
+    "source_type": "working paper",
+    "source_url": "https://docs.iza.org/dp16381.pdf",
+    "source_location": "Section 7, Tables 6-7; Appendix E.4, Table E-1"
+   }
+  ]
+ },
+ "zh": {
+  "summary": "追踪中国加入 WTO、欧盟取消对中国商品进口配额之后的丹麦纺织和服装业工人，利用与企业 1999 年配额产品生产相链接的 IDA 雇主—雇员数据，并以工具变量方法推广到整个私营部门。进口竞争把工人从中等工资职业推向低工资和高工资职业，大学教育是向上流动的关键；受冲击最重的是体力任务密集型职业，无论这些任务是否属于常规任务。",
+  "variables": [
+   "处理：1999 年雇主国内生产的、对华取消 MFA 配额的产品占其收入的比例（稳健性检验中使用二元版本）",
+   "结果变量：在中等、高、低工资职业中就业的年数，以及失业或不在劳动力市场的年数",
+   "异质性：教育程度（大学、职业教育、至多高中）以及 1999 年职业的 O*NET 任务内容",
+   "处理（全经济范围）：工人所在六位数行业 1999–2009 年中国进口渗透率的变化，以其他八个高收入国家自中国的进口作为工具变量",
+   "控制变量：工人和时期固定效应；全经济范围分析中控制工人、企业和行业特征以及两位数行业和职业固定效应"
+  ],
+  "period": "1999–2009 年（1990–1999 年用于安慰剂检验）",
+  "sample_size": "10,487 名纺织和服装业工人；全经济范围分析中 900,329 名私营部门工人",
+  "sample": "1999 年丹麦纺织和服装业全部 17–57 岁雇员；全经济范围分析中为 1999 年全部 18–50 岁私营部门工人。"
+ },
+ "stages": {
+  "stops": [
+   "work"
+  ],
+  "why": "Workers' moves up or down the occupational wage ladder after an import shock at their employer."
+ },
+ "ack": "This study was sponsored by the Labor Market Dynamics and Growth Center at the University of Aarhus. Support of the Department of Economics and Business, Aarhus University and Statistics Denmark is acknowledged with appreciation. We thank Henning Bunzel for facilitating access to the confidential database of Statistics Denmark and for his support, Anna Salomons for sending us data, our scheduled discussants David Autor, Esther Ann Bøler, and Gabriel Ulyssea for their comments, and Susanto Basu, Nick Bloom, René Böheim, Dave Donaldson, Ben Faber, Kyle Handley, Jagadeesh Sivadasan, Casper Thorning as well as audiences at the AEA (San Francisco), UIBE Beijing, CEPR ERWIT, Cologne, Hong Kong University, JKU Linz, LSE, ZEW Mannheim, University of Michigan, CESifo Munich, Nankai, NBER SI CRIW, NBER Trade, EIIT Purdue, Singapore Management University, TIGN Montevideo, and DARES and ILO conference on Polarisation(s) in Labour Markets in Paris for helpful comments and suggestions. Kyle Butts,William Ridley, and Adam Solar provided valuable research assistance. The data source used for all figures and tables is Statistics Denmark.",
+ "read": [
+  "/home/user/bdd-papers/papers/keller2023/wp_latest_repec-research-papers-in-economics_2023.pdf (IZA Discussion Paper 16381, August 2023; original https://docs.iza.org/dp16381.pdf; full text incl. appendices via pdftotext -layout)",
+  "/home/user/beautiful-danish-data/analysis/expansion/work/text/W2213841331.txt (same IZA DP 16381 text)",
+  "/home/user/bdd-papers/papers/keller2023/wp_earliest_repec-research-papers-in-economics_2023.pdf (CESifo WP 5978, June 2016; first page only, to identify the version)",
+  "https://ideas.repec.org/a/eee/inecon/v145y2023ics002219962300096x.html (published-article abstract only, Journal of International Economics 145, 103810; identical to the IZA abstract)"
+ ],
+ "notes": "Read the August 2023 IZA version, the latest working paper; its abstract is word for word the published one. Two different age ranges are stated: 17-57 for the textile sample (Section 3.2) and 18-50 for the economy-wide sample (Appendix C); the Figure 1 note uses 15-54 for a descriptive figure. The exact years of the pre-shock period in the two-period design are not spelled out in the sections read (post-shock = 2002-2009). Authors as printed on the IZA version ('Hale Utar'; the 2016 CESifo version and the task file have 'Hâle'). The paper says data were accessed through servers of the Labor Market Development and Growth (LDMG) project at Aarhus University."
+}

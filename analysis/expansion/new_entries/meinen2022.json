@@ -1,0 +1,163 @@
+{
+ "paper": {
+  "id": "meinen2022",
+  "authors": "Philipp Meinen, Pierpaolo Parrotta, Davide Sala and Erdal Yalcin",
+  "year": 2022,
+  "journal": "Journal of International Economics",
+  "group": "field",
+  "title": "Managers as Knowledge Carriers – Explaining Firms' Internationalization Success with Manager Mobility",
+  "summary": "Asks whether hiring managers with export experience helps firms enter foreign markets, using Danish employer-employee, firm and customs registers for manufacturing firms across eight destination-market groups in 2000–2012. Correcting for self-selected job-to-job mobility with a correction term derived from an on-the-job search model, it finds that poaching managers from firms already exporting to a market raises the hiring firm's probability of exporting there.",
+  "themes": [
+   "trade",
+   "firms",
+   "labor"
+  ],
+  "data": [
+   "Integrated Database for Labour Market Research (IDA)",
+   "General firm statistics (GENERAL FIRMASTATISTIK)",
+   "Foreign Trade Statistics Register (UDENRIGSHANDELSSTATISTIKKEN): Extrastat and Intrastat customs data by product and destination",
+   "Manufactured products data at the four-digit product level (VARS)",
+   "Broda and Weinstein (2006) elasticities of substitution (US data)"
+  ],
+  "level": "both",
+  "variables": [
+   "Outcome: firm export status to a destination-market group (and export sales there)",
+   "Treatment: hiring at least one former manager (DISCO 1–2) from a firm that exported to the market in the previous year",
+   "Key variable: correction term for the firm's market-specific pull factor, estimated from hires across wage quantiles (Burdett–Mortensen model)",
+   "Heterogeneity: differentiated vs homogeneous products; managers without export experience, with general export experience or of foreign origin",
+   "Controls: firm-market, market-year and firm-year fixed effects"
+  ],
+  "period": "2000–2012 (data from 1999)",
+  "sample_size": "349,264 firm-market-year observations on 6,490 manufacturing firms",
+  "sample": "Danish manufacturing firms (NACE rev. 2 sectors 10–33, excluding 19) with at least 10 employees, observed for eight destination-market groups.",
+  "sample_source": "https://www.cesifo.org/DocDL/cesifo1_wp7126.pdf (read from local copies /home/user/bdd-papers/papers/meinen2022/wp_earliest_repec-research-papers-in-economics_2022.pdf and /home/user/beautiful-danish-data/analysis/expansion/work/text/W3167776426.txt; CESifo Working Paper 7126, June 2018)",
+  "sample_confidence": "paper",
+  "definitions": [
+   {
+    "concept": "Sample definition and timing",
+    "variable": "Firm-market-year estimation sample",
+    "definition": "GENERAL FIRMASTATISTIK is merged with IDA, keeping individuals working in private-sector firms (NACE rev. 2 sectors 84 and above dropped) with a positive wage, and export data are merged for these firms. The outcome equation is estimated only for manufacturing firms (NACE rev. 2 10-33, excluding 19) with at least 10 employees and non-missing key variables; firms with zero or negative turnover, fixed or total assets or employees are dropped and the top and bottom 1% of labour productivity are trimmed. Result: 6,490 firms, 8 markets, 2000-2012, 349,264 observations.",
+    "registers": [
+     "GENERAL FIRMASTATISTIK",
+     "IDA",
+     "Foreign Trade Statistics Register"
+    ],
+    "codes": "NACE rev. 2 10-33 (excluding 19); NACE rev. 2 84+ dropped; at least 10 employees",
+    "source_type": "working paper",
+    "source_url": "https://www.cesifo.org/DocDL/cesifo1_wp7126.pdf",
+    "source_location": "Section 3, footnotes 22, 24 and 25; Table 1 note"
+   },
+   {
+    "concept": "Trade and offshoring",
+    "variable": "Export status and export sales by market group",
+    "definition": "Customs transactions by product and destination (Extrastat for non-EU trade; Intrastat for intra-EU trade, covering about 97% of Danish exports to the EU) give the firm's export status and foreign sales by market and year. Destinations are grouped into eight mutually exclusive markets: Germany; Sweden; EFTA (Switzerland, Norway, Iceland, Liechtenstein); EU-15 (excluding Germany and Sweden); EU-27 (members not in EU-15); NAFTA; Asia (China, Japan, Hong Kong, Korea, Singapore, Taiwan); Rest of the World.",
+    "registers": [
+     "Foreign Trade Statistics Register (UDENRIGSHANDELSSTATISTIKKEN)"
+    ],
+    "codes": null,
+    "source_type": "working paper",
+    "source_url": "https://www.cesifo.org/DocDL/cesifo1_wp7126.pdf",
+    "source_location": "Section 3, footnotes 20-21"
+   },
+   {
+    "concept": "Occupation and job hierarchy",
+    "variable": "Hires with market expertise (treatment M)",
+    "definition": "M equals one if the firm hires at least one new employee poached from a firm that exported to market m in the previous year, who was a manager in the previous job (DISCO 1 or 2) and is paid more than the hiring firm's median wage. Experience at any firm counts, whatever its industry; the treatment is first available in 2000. Robustness widens the definition to DISCO 1-3 and contrasts non-managerial hires (DISCO 4-9).",
+    "registers": [
+     "IDA"
+    ],
+    "codes": "DISCO 1-2 (managers); DISCO 1-3 (broad managers); DISCO 4-9 (non-managerial)",
+    "source_type": "working paper",
+    "source_url": "https://www.cesifo.org/DocDL/cesifo1_wp7126.pdf",
+    "source_location": "Section 3, footnote 23; Section 4.1, Table 3"
+   },
+   {
+    "concept": "Earnings and income",
+    "variable": "Correction term (proxy for the firm's pull factor)",
+    "definition": "All workers (not only managers) are partitioned into 20 yearly wage quantiles by 8 markets of expertise (160 cells). A linear probability model of whether the firm hires at least one worker from each cell, with firm-market-year and wage-year fixed effects, is estimated year by year; the estimated firm-market-year effects are added to the outcome equation. A second version uses only hires of separated workers. Robustness uses 24 socio-demographic cells (age 16-25, 26-35, 36-50, 51-65; gender; university, secondary or vocational education).",
+    "registers": [
+     "IDA"
+    ],
+    "codes": null,
+    "source_type": "working paper",
+    "source_url": "https://www.cesifo.org/DocDL/cesifo1_wp7126.pdf",
+    "source_location": "Section 2.2, footnotes 14-17; Section 4.1"
+   },
+   {
+    "concept": "Unemployment and benefits",
+    "variable": "Degree of annual unemployment (separated workers)",
+    "definition": "The variable arledgr ranges continuously from 0 (always employed) to 1 (unemployed all year) and ignores the number or length of spells. Separated workers, used for the second correction term, are hires whose degree of unemployment is positive during the job-to-job move.",
+    "registers": [
+     "IDA"
+    ],
+    "codes": "arledgr",
+    "source_type": "working paper",
+    "source_url": "https://www.cesifo.org/DocDL/cesifo1_wp7126.pdf",
+    "source_location": "Section 3, footnote 19; Section 4, footnote 27"
+   },
+   {
+    "concept": "Firm characteristics and productivity",
+    "variable": "Product differentiation",
+    "definition": "Manufactured products at the four-digit level come from VARS (firms covering 90% of manufacturing turnover). Broda-Weinstein elasticities of substitution are aggregated from 10-digit HTS to four-digit HS by the median; a firm's elasticity is the sales-weighted average over its products, and the firm makes differentiated products if this is above the median. An industry indicator averages elasticities within four-digit NACE rev. 2 industries, weighted by firms' revenue shares.",
+    "registers": [
+     "VARS"
+    ],
+    "codes": "HS 4-digit; NACE rev. 2 4-digit",
+    "source_type": "working paper",
+    "source_url": "https://www.cesifo.org/DocDL/cesifo1_wp7126.pdf",
+    "source_location": "Section 5.1, footnotes 34-35"
+   },
+   {
+    "concept": "Firm characteristics and productivity",
+    "variable": "Firm controls (without firm-year fixed effects)",
+    "definition": "When firm-year fixed effects cannot be used, lagged labour productivity (sales over employees), firm size (total assets) and the share of white-collar workers are included.",
+    "registers": [
+     "GENERAL FIRMASTATISTIK",
+     "IDA"
+    ],
+    "codes": null,
+    "source_type": "working paper",
+    "source_url": "https://www.cesifo.org/DocDL/cesifo1_wp7126.pdf",
+    "source_location": "Section 5.1, footnote 33; Table 1"
+   },
+   {
+    "concept": "Immigration and origin",
+    "variable": "Hires of foreign managers",
+    "definition": "Hires (foreign) flags whether the poached manager originally comes from a country belonging to market group m; such hires are rare (unconditional probability below 0.1% in Table 1).",
+    "registers": [
+     "IDA"
+    ],
+    "codes": null,
+    "source_type": "working paper",
+    "source_url": "https://www.cesifo.org/DocDL/cesifo1_wp7126.pdf",
+    "source_location": "Section 5.3; Table 1"
+   }
+  ]
+ },
+ "zh": {
+  "summary": "研究雇用具有出口经验的经理是否有助于企业进入外国市场，使用丹麦雇主—雇员、企业和海关登记数据，覆盖 2000–2012 年制造业企业在八个目的地市场组上的出口。在用基于在职搜寻模型推导的修正项校正自选择的跳槽流动后，研究发现，从已向某一市场出口的企业挖来经理会提高雇用企业向该市场出口的概率。",
+  "variables": [
+   "结果变量：企业对某一目的地市场组的出口状态（以及对该市场的出口销售额）",
+   "处理：雇用至少一名上一年向该市场出口的企业中担任经理（DISCO 1–2）的人员",
+   "关键变量：企业在特定市场上吸引力（pull factor）的修正项，根据不同工资分位上的雇用情况估计（Burdett–Mortensen 模型）",
+   "异质性：差异化产品与同质产品；无出口经验、具一般出口经验或外国出身的经理",
+   "控制变量：企业—市场、市场—年份和企业—年份固定效应"
+  ],
+  "period": "2000–2012 年（数据始于 1999 年）",
+  "sample_size": "6,490 家制造业企业的 349,264 个企业—市场—年份观测值",
+  "sample": "雇员至少 10 人的丹麦制造业企业（NACE rev. 2 第 10–33 部门，不含第 19 部门），在八个目的地市场组上观测。"
+ },
+ "stages": {
+  "stops": [
+   "firm"
+  ],
+  "why": "Firms poaching managers with export experience to break into foreign markets."
+ },
+ "ack": "We are grateful to the Tuborg Research Centre for Globalisation and Firms and its director, Philipp Schröder, for granting us access to the data used in this paper. We are also indebted to Davide Suverato for his valuable guidance on the theoretical part and for his comments on a preliminary draft. We also benefited substantially from comments received at seminars or conferences held at the Ifo Institute, the European University Institute, the University of Mainz, the Beta Seminar, the University of Passau, University of Göttingen, and the Aarhus-Kiel Workshop. All remaining mistakes are ours.",
+ "read": [
+  "/home/user/bdd-papers/papers/meinen2022/wp_earliest_repec-research-papers-in-economics_2022.pdf (CESifo Working Paper 7126, June 2018; original https://www.cesifo.org/DocDL/cesifo1_wp7126.pdf; full text via pdftotext -layout)",
+  "/home/user/beautiful-danish-data/analysis/expansion/work/text/W3167776426.txt (same CESifo 7126 working paper)",
+  "https://ideas.repec.org/a/eee/inecon/v138y2022ics0022199622000654.html (published-article abstract only, Journal of International Economics 138, 103633)"
+ ],
+ "notes": "Only the June 2018 CESifo working paper could be read; it predates the 2022 article by four years. The published article is paywalled, and the HAL record returned a bot check (LillOA failed to load). The published abstract describes the same identification (a control function based on on-the-job search theory) and the finding that managers' market-specific experience matters, but adds that it matters 'especially when it derives from longer tenures at the former jobs', which is not in the 2018 paper. So the period, sample, markets and other results may have changed. Working-paper-only findings are left out of the summary: the largest effects for managers with differentiated-product experience; no effect of managers without export experience; foreign origin not significant. Magnitudes are left out because the working paper's wording is ambiguous ('a 1 percentage point increase of our treatment increases the export probability by 0.010 percentage points, or about 3%'; elsewhere '3-8%'). Authors as printed on the 2018 paper ('Erdal Yalcin'; the task file has 'Yalçin', and Crossref lists 'Yalcin'). The working paper calls the correction term a 'proxy'; the published abstract calls it a 'control function'. The data are said to come from Statistics Denmark ('Denmark Statistics') and to be accessed through the Tuborg Research Centre."
+}

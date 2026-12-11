@@ -1,0 +1,140 @@
+{
+ "paper": {
+  "id": "ciliberto2021",
+  "authors": "Federico Ciliberto and Ina C. Jäkel",
+  "year": 2021,
+  "journal": "Journal of International Economics",
+  "group": "field",
+  "title": "Superstar Exporters: An Empirical Investigation of Strategic Interactions in Danish Export Markets",
+  "summary": "Models the export decisions of Denmark's 'superstar' exporters as a simultaneous entry game in which each firm's presence in an industry-destination market affects its Danish rivals, using the universe of Danish trade transactions by firm, product and destination in 2007 and MAcMap-HS6 tariffs. Competitive effects are strongly negative, so ignoring strategic interaction overstates the probability that firms start exporting after tariffs are removed or stop when tariffs are imposed.",
+  "themes": [
+   "trade",
+   "firms"
+  ],
+  "data": [
+   "Register database of the universe of Danish trade transactions by firm, product (eight-digit CN) and destination (Statistics Denmark)",
+   "Firm-level balance sheet information including revenue, linked by firm identifier",
+   "MAcMap-HS6 database (third version): applied preferential tariffs, 2007",
+   "World Development Indicators (WDI): destination GDP",
+   "CEPII GeoDist: geographical distance",
+   "CEPII BACI: trade by product, exporter and importer (import-market concentration)"
+  ],
+  "level": "firm",
+  "variables": [
+   "Outcome: export status of each superstar variety (firm-industry) in each industry-destination market, 2007",
+   "Key variable: competitive effect of other Danish superstars' presence in the market (complete-information entry game)",
+   "Key variable: applied preferential tariffs (MAcMap-HS6); positive-tariff indicator in the equilibrium model and counterfactuals",
+   "Controls: number of industries the firm exports in, variety rank and number of other destinations (competitor-specific)",
+   "Controls: destination GDP and distance, industry size and import-market HHI (market-specific)"
+  ],
+  "period": "2007 (cross-section; 2003–2007 exports used to select markets)",
+  "sample_size": "798 superstar varieties of 595 superstar firms in 8,938 industry-destination markets (37,198 variety-market observations)",
+  "sample": "Danish manufacturing exporters with at least a 5 percent share of four-digit industry exports ('superstars'), in markets among the top 100 destinations with positive sample exports in at least two years of 2003–2007 (98 destinations, 206 industries).",
+  "sample_source": "https://repec.econ.au.dk/repec/afn/wp/17/wp17_09.pdf (read from local copies /home/user/bdd-papers/papers/ciliberto2021/wp_latest_repec-research-papers-in-economics_2017.pdf and /home/user/beautiful-danish-data/analysis/expansion/work/text/W2910702064.txt; Aarhus University Economics Working Paper 2017-9, September 2017)",
+  "sample_confidence": "paper",
+  "definitions": [
+   {
+    "concept": "Sample definition and timing",
+    "variable": "Superstar exporters and varieties",
+    "definition": "A variety is a firm-industry combination. Superstar varieties have a share in industry-level exports of at least 5 percent; superstar firms are superstars in at least one industry. Industry membership comes from the export data, not the balance sheet, so firms can be active in several industries. Remaining firms form a competitive fringe assumed not to affect the market outcome. Only manufacturing firms are kept; wholesalers, retailers and other intermediaries are excluded.",
+    "registers": [
+     "Danish trade transaction register (Statistics Denmark)",
+     "Firm balance sheet data"
+    ],
+    "codes": "Superstar threshold: 5 percent of industry-level exports",
+    "source_type": "working paper",
+    "source_url": "https://repec.econ.au.dk/repec/afn/wp/17/wp17_09.pdf",
+    "source_location": "Section 3.1, footnote 7; Table 1 notes"
+   },
+   {
+    "concept": "Sample definition and timing",
+    "variable": "Export markets",
+    "definition": "A market is an industry (four-digit NACE) by destination country. Product-level exports (eight-digit CN) are aggregated to industries with a CN-NACE correspondence table. Only the top 100 destinations by number of entrants and markets with positive sample exports in at least two years over 2003-2007 are kept; after dropping destinations lacking GDP or distance, 98 destinations, 206 industries and 8,938 markets remain, covering 72 percent of Danish manufacturing exports. Potential entrants in a market are superstars exporting in that industry to at least one of the 98 destinations.",
+    "registers": [
+     "Danish trade transaction register (Statistics Denmark)"
+    ],
+    "codes": "CN 8-digit aggregated to NACE 4-digit",
+    "source_type": "working paper",
+    "source_url": "https://repec.econ.au.dk/repec/afn/wp/17/wp17_09.pdf",
+    "source_location": "Sections 2, 3.1 and 3.3; Table 2"
+   },
+   {
+    "concept": "Trade and offshoring",
+    "variable": "Export status (market structure)",
+    "definition": "y_im equals one if variety i records positive exports in market m in 2007; the market outcome is the vector of export decisions of all potential Danish superstar entrants (up to seven), estimated as a complete-information, simultaneous, static entry game with the moment-inequality method of Ciliberto and Tamer (2009).",
+    "registers": [
+     "Danish trade transaction register (Statistics Denmark)"
+    ],
+    "codes": null,
+    "source_type": "working paper",
+    "source_url": "https://repec.econ.au.dk/repec/afn/wp/17/wp17_09.pdf",
+    "source_location": "Sections 2 and 3.3"
+   },
+   {
+    "concept": "Trade and offshoring",
+    "variable": "Tariffs",
+    "definition": "Applied, preferential tariff protection in 2007 from the third version of MAcMap-HS6, aggregated from products to industries weighting products by their importance in overall Danish exports (average 4 percent; most markets duty-free). Because of the long tail, the equilibrium model and the counterfactuals use an indicator for positive tariffs (Tariff_m > 0).",
+    "registers": [
+     "MAcMap-HS6"
+    ],
+    "codes": null,
+    "source_type": "working paper",
+    "source_url": "https://repec.econ.au.dk/repec/afn/wp/17/wp17_09.pdf",
+    "source_location": "Section 3.4 (Tariffs); Section 7"
+   },
+   {
+    "concept": "Firm characteristics and productivity",
+    "variable": "Competitor-specific variables",
+    "definition": "Firm Industries = number of industries in which the firm exports; Variety Rank = rank of the firm's varieties by total export sales; Variety Destinations = number of other destinations to which the variety is exported. All non-indicator variables are standardised, entered in logs (except HHI) and discretised for the equilibrium model.",
+    "registers": [
+     "Danish trade transaction register (Statistics Denmark)"
+    ],
+    "codes": null,
+    "source_type": "working paper",
+    "source_url": "https://repec.econ.au.dk/repec/afn/wp/17/wp17_09.pdf",
+    "source_location": "Section 3.4 (Competitor-Specific Variables); Table 3"
+   },
+   {
+    "concept": "Other",
+    "variable": "Market-specific variables",
+    "definition": "GDP_c from WDI (market size); Distance_c from CEPII GeoDist (transport costs); Industry Size_I = total revenue of manufacturing firms with positive exports in the industry (proxy for the competitive fringe); HHI_m = sum of squared import shares across all import origins in the destination's industry imports, from CEPII BACI aggregated to the industry-country level.",
+    "registers": [
+     "WDI",
+     "CEPII GeoDist",
+     "CEPII BACI",
+     "Firm balance sheet data"
+    ],
+    "codes": null,
+    "source_type": "working paper",
+    "source_url": "https://repec.econ.au.dk/repec/afn/wp/17/wp17_09.pdf",
+    "source_location": "Section 3.4 (Market-Specific Variables), footnote 14"
+   }
+  ]
+ },
+ "zh": {
+  "summary": "将丹麦“superstar”出口商的出口决策建模为一个同时进入博弈，其中每家企业在某一行业—目的地市场的存在都会影响其丹麦竞争对手，使用 2007 年丹麦按企业、产品和目的地划分的全部贸易交易数据以及 MAcMap-HS6 关税数据。竞争效应显著为负，因此忽略策略互动会高估取消关税后企业开始出口、或征收关税后企业停止出口的概率。",
+  "variables": [
+   "结果变量：每个 superstar 品种（企业—行业）在每个行业—目的地市场的出口状态，2007 年",
+   "关键变量：其他丹麦 superstar 企业进入该市场的竞争效应（完全信息进入博弈）",
+   "关键变量：实际适用的优惠关税（MAcMap-HS6）；均衡模型和反事实中使用正关税指示变量",
+   "控制变量：企业出口所涉行业数、品种排名和其他目的地数（竞争者特定变量）",
+   "控制变量：目的地 GDP 和距离、行业规模以及进口市场 HHI（市场特定变量）"
+  ],
+  "period": "2007 年（横截面；2003–2007 年出口用于筛选市场）",
+  "sample_size": "595 家 superstar 企业的 798 个 superstar 品种，覆盖 8,938 个行业—目的地市场（37,198 个品种—市场观测值）",
+  "sample": "在四位数行业出口中份额至少 5% 的丹麦制造业出口商（“superstar”），市场限于前 100 个目的地中样本企业在 2003–2007 年至少两年有正出口的市场（98 个目的地、206 个行业）。"
+ },
+ "stages": {
+  "stops": [
+   "firm"
+  ],
+  "why": "Large exporters' strategic choices of which foreign markets to serve, and how tariffs change them."
+ },
+ "ack": "We thank conference and seminar participants at the Danish International Economics Workshop (Aarhus Unversity), the 8th International ADI Conference (Copenhagen University), the Aarhus-Kiel Christmas Workshop, and the University of Bochum for their constructive feedback. Ina C. Jäkel gratefully acknowledges financial support from Danmarks Frie Forskningsfond (DFF) and the Tuborg Foundation.",
+ "read": [
+  "/home/user/bdd-papers/papers/ciliberto2021/wp_latest_repec-research-papers-in-economics_2017.pdf (Aarhus University Economics Working Paper 2017-9, 15 September 2017; original https://repec.econ.au.dk/repec/afn/wp/17/wp17_09.pdf; full text via pdftotext -layout)",
+  "/home/user/beautiful-danish-data/analysis/expansion/work/text/W2910702064.txt (same 2017 working paper, full text)",
+  "https://ideas.repec.org/a/eee/inecon/v129y2021ics0022199620301203.html (published-article abstract only, Journal of International Economics 129, 103405)"
+ ],
+ "notes": "Only the September 2017 working paper could be read. The August 2020 CEPR DP15236 version (closer to publication) returned 403/Cloudflare, and the Aarhus University Pure copy of the published article is behind a bot check. Headline numbers differ across versions: the 2017 paper reports that without competitive effects firms would be 54.3 (abstract, introduction) or 53.4 (Section 6.2) percentage points more likely to export, and that ignoring strategic interaction overstates entry after tariff elimination by 8 and exit after tariff imposition by 7.5 percentage points. The published abstract reports 53.2 percentage points and overstatement 'by a factor of two' and 'by a factor of more than five'. The summary therefore gives no numbers. Sample sizes, period and variable definitions are from the 2017 paper and may differ in the published version. The paper names the trade data only as 'a register database provided by Denmark Statistics' and the firm data as 'firm-level balance sheet information'; no register acronyms are given. 'Unversity' in the ack is as printed."
+}

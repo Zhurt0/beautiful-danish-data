@@ -1,0 +1,196 @@
+{
+ "paper": {
+  "id": "ahammer2026",
+  "authors": "Alexander Ahammer, Ulrich Glogowsky, Martin Halla and Timo Hener",
+  "year": 2026,
+  "journal": "Journal of the European Economic Association",
+  "group": "general",
+  "title": "The Parenthood Penalty in Mental Health",
+  "summary": "Uses Austrian and Danish administrative data in event studies around the first birth to compare how parenthood affects mothers' and fathers' antidepressant prescriptions. Mothers' relative increase exceeds fathers' by 97.6 percentage points in Austria and 41.1 in Denmark; analyses on Danish data alone show penalties for adoptive mothers and persistence up to 25 years after birth, while the leave-extension evidence rests mainly on an Austrian reform.",
+  "themes": [
+   "health",
+   "gender",
+   "family"
+  ],
+  "data": [
+   "Danish registers from Statistics Denmark, 1986–2022: population register with exact birthdates, personal identifier and links to legal mother and father (BEF), with residence, earnings (IND), labour market attachment, civil status and education (UDDA)",
+   "Danish registers of contacts with the health system (GP and specialist visits; SYSI/SSSY) and diagnoses from general and psychiatric hospitals (LPR, PSYK)",
+   "ATC-coded prescription drug data from the Danish Health Data Authority (LMDB)",
+   "Danish adoption register (ADOP)",
+   "Austrian Social Security Database (ASSD), 1972–2021: employment and childbirth for all Austrian women (Austria)",
+   "Administrative data of the Austrian Health Insurance Fund (ÖGK) for the Upper Austrian population, 1998–2016: prescriptions (ATC), physician visits and hospital stays (Austria)",
+   "Eurobarometer survey microdata on self-reported mental health and help-seeking (Special Eurobarometer 246 in the 2024 working paper)"
+  ],
+  "level": "individual",
+  "variables": [
+   "Treatment: birth of the first child (event time relative to the birth year, reference t = −2)",
+   "Outcome: any antidepressant prescription in the year (ATC N06A)",
+   "Comparison: fathers, so that the parenthood penalty is mothers' minus fathers' effect; childless people with placebo births in a difference-in-differences check",
+   "Outcome: GP, psychiatrist or neurologist and other specialist visits, and other nervous system drugs (help-seeking and placebo checks)",
+   "Key variable: adoptive versus biological first child (Danish data only)",
+   "Instrument: birthdate cutoffs of parental leave reforms (Austria 2000 in the main analysis; Denmark 2002 in the appendix) in regression discontinuity designs"
+  ],
+  "period": "1998–2016 (balanced event-study panels in both countries, first births 2002–2007); Danish long-run panel 1995–2019",
+  "sample": "Danish sample: all mothers and fathers aged 18–55 at a first birth in 2002–2007, followed in a balanced panel from four years before to nine years after the birth (all fathers linkable), aligned to an Austrian sample of parents insured with the Upper Austrian health insurance fund over the whole window (fathers only where they can be linked).",
+  "sample_source": "https://research.wu.ac.at/ws/portalfiles/portal/61210081/WP359.pdf (WU Vienna Department of Economics Working Paper No. 359, version of 13 February 2024)",
+  "sample_confidence": "paper",
+  "replication_package": "https://doi.org/10.5281/zenodo.22079007",
+  "definitions": [
+   {
+    "concept": "Sample definition and timing",
+    "variable": "Danish event-study sample",
+    "definition": "Aligned to the Austrian sample in years of observation, birth years and age at first birth: birthdates are merged to mothers and fathers aged 18 to 55 at the birth, first births from 2002 to 2007 are kept, and a balanced panel from four years before to nine years after the first birth is built, spanning 1998–2016. In Denmark children can be matched to all fathers. A long-run unbalanced Danish panel runs from 1995 to 2019 and covers up to 25 post-birth years.",
+    "registers": [
+     "Population register (BEF)"
+    ],
+    "codes": "age at first birth 18–55; first births 2002–2007; event time −4 to 9",
+    "source_type": "working paper",
+    "source_url": "https://research.wu.ac.at/ws/portalfiles/portal/61210081/WP359.pdf",
+    "source_location": "Section 3.2; Section 4.2 and Figure 2"
+   },
+   {
+    "concept": "Sample definition and timing",
+    "variable": "Austrian event-study sample",
+    "definition": "All parents with first-born children in 2002–2007 (ASSD), merged with Upper Austrian health insurance data covering 1998–2016; following Kleven et al. (2019a) a fully balanced panel is built, so only parents insured with the ÖGK over the entire 14-year window are kept; parents younger than 18 or older than 55 at first birth are dropped. Fathers are observed only if the child was born in wedlock or they can be identified otherwise (e.g. tax deductions, co-insured children), so results are also shown for married parents.",
+    "registers": [
+     "Austrian Social Security Database (ASSD)",
+     "ÖGK health insurance data (Upper Austria)"
+    ],
+    "codes": null,
+    "source_type": "working paper",
+    "source_url": "https://research.wu.ac.at/ws/portalfiles/portal/61210081/WP359.pdf",
+    "source_location": "Sections 3.1–3.2, footnote 15"
+   },
+   {
+    "concept": "Health care use",
+    "variable": "Antidepressant prescription (main outcome)",
+    "definition": "Dummy for whether an individual received an antidepressant prescription in a given year, comparable across the two countries. Neither country has automatic refills, and prescriptions specify package sizes rather than duration. Danish data record all prescribed medicines; in Austria medicines cheaper than the prescription fee are not recorded except for fee-exempt low-income patients.",
+    "registers": [
+     "Prescription drug data, Danish Health Data Authority (LMDB)",
+     "ÖGK health insurance data (Upper Austria)"
+    ],
+    "codes": "ATC N06A",
+    "source_type": "working paper",
+    "source_url": "https://research.wu.ac.at/ws/portalfiles/portal/61210081/WP359.pdf",
+    "source_location": "Section 3.1, footnote 16"
+   },
+   {
+    "concept": "Family links, fertility and household",
+    "variable": "Event time and parenthood penalty",
+    "definition": "Event time is measured relative to the year of the first child's birth (identified through the population register's links to legal parents in Denmark). Separate regressions for mothers and fathers include event dummies (reference t = −2, because of a pre-birth drop linked to pregnancy), year dummies and age dummies. The level penalty is the mothers' minus the fathers' event coefficient; the percentage penalty divides it by fathers' predicted counterfactual without children. Longer-run penalties include effects of later children.",
+    "registers": [
+     "Population register (BEF)"
+    ],
+    "codes": "P_t = (α_m − α_f) / E[counterfactual_f]",
+    "source_type": "working paper",
+    "source_url": "https://research.wu.ac.at/ws/portalfiles/portal/61210081/WP359.pdf",
+    "source_location": "Section 4.1, equations (1)–(2), footnote 20"
+   },
+   {
+    "concept": "Family links, fertility and household",
+    "variable": "Adoptive parents (Danish data only)",
+    "definition": "A parent's first child is adopted if the child–parent pair appears in the adoption register. Adoptive parents are reweighted to match biological parents within cells of highest ISCED level and age at first birth (weights computed separately for mothers and fathers), and an interacted event-study model is estimated on the pooled sample. Austrian adoptions are too rare and not fully identifiable, so this analysis uses Denmark only.",
+    "registers": [
+     "Adoption register (ADOP)"
+    ],
+    "codes": null,
+    "source_type": "working paper",
+    "source_url": "https://research.wu.ac.at/ws/portalfiles/portal/61210081/WP359.pdf",
+    "source_location": "Section 4.5; Appendix C.1, equation (9)"
+   },
+   {
+    "concept": "Health care use",
+    "variable": "Doctor visits (help-seeking and placebo checks)",
+    "definition": "Annual probabilities of a GP visit, a visit to a psychiatrist or neurologist (mental health specialist), a gynaecologist visit and other specialist visits. Outpatient urologists cannot be identified in the Danish data, and Danish GPs perform routine gynaecological examinations that specialists perform in Austria.",
+    "registers": [
+     "Danish health contact registers (SYSI/SSSY)",
+     "ÖGK health insurance data (Upper Austria)"
+    ],
+    "codes": null,
+    "source_type": "working paper",
+    "source_url": "https://research.wu.ac.at/ws/portalfiles/portal/61210081/WP359.pdf",
+    "source_location": "Section 4.4, Table 2, Figures 4–5, footnotes 17 and 30"
+   },
+   {
+    "concept": "Health outcomes, diagnoses and mortality",
+    "variable": "Psychoactive substance use, postpartum depression and first prescriptions",
+    "definition": "Psychoactive substance use indicates an inpatient diagnosis of mental or behavioural disorders due to psychoactive substances or drugs used in addictive disorders. Robustness checks drop mothers diagnosed with postpartum depression and use the first-ever antidepressant prescription as outcome; the first-prescription analysis is possible only for Denmark because Austrian health data start in 1998.",
+    "registers": [
+     "Danish general and psychiatric hospital diagnoses (LPR, PSYK)",
+     "Prescription drug data (LMDB)"
+    ],
+    "codes": "ICD-10 F1; ATC N07B",
+    "source_type": "working paper",
+    "source_url": "https://research.wu.ac.at/ws/portalfiles/portal/61210081/WP359.pdf",
+    "source_location": "Sections 4.4–4.5, footnote 36"
+   },
+   {
+    "concept": "Education and test scores",
+    "variable": "Parental education (heterogeneity)",
+    "definition": "Parents are split into low educational attainment (ISCED levels 1–4) and high educational attainment (ISCED levels 5 or 6); the post-birth increase in prescriptions is much larger for low-educated mothers (about 3.0 percentage points in Denmark in year nine, against 0.9 for highly educated Danish mothers).",
+    "registers": [
+     "Danish education register (UDDA)"
+    ],
+    "codes": "ISCED 1–4 vs 5–6",
+    "source_type": "working paper",
+    "source_url": "https://research.wu.ac.at/ws/portalfiles/portal/61210081/WP359.pdf",
+    "source_location": "Section 4.6; Appendix Figure A.13 notes"
+   },
+   {
+    "concept": "Other",
+    "variable": "Danish 2002 parental leave reform (regression discontinuity)",
+    "definition": "Before 2002 mothers could take 24 weeks of leave with full benefit compensation plus up to 52 weeks at 60%; the 2002 reform abolished the partially compensated period and extended full compensation to 46 weeks. Mothers giving birth between 1 January and 26 March 2002 could choose either regime; later births were under the new regime. Reduced-form RD estimates with a 30-day bandwidth (10,128 mothers, 9,683 fathers) on the fraction and number of post-birth years with antidepressant prescriptions show no significant effects; the reform raised leave by only about one month.",
+    "registers": [
+     "Population register (BEF)",
+     "Prescription drug data (LMDB)"
+    ],
+    "codes": "bandwidth 30 days",
+    "source_type": "working paper",
+    "source_url": "https://research.wu.ac.at/ws/portalfiles/portal/61210081/WP359.pdf",
+    "source_location": "Section 6.4; Appendix B.1.2, B.2, B.3, Tables B.4–B.5"
+   },
+   {
+    "concept": "Sample definition and timing",
+    "variable": "Decomposition of the overall gender gap",
+    "definition": "Computed on an unbalanced sample of all parents with firstborns before 2007. In Denmark 4.45% of mothers and 2.44% of fathers receive antidepressants (overall gap 82.4%); predicted shares without children are 3.06% and 1.89%, so the parenthood-related gap is 20.9% and the residual gap 61.5%.",
+    "registers": [
+     "Population register (BEF)",
+     "Prescription drug data (LMDB)"
+    ],
+    "codes": null,
+    "source_type": "working paper",
+    "source_url": "https://research.wu.ac.at/ws/portalfiles/portal/61210081/WP359.pdf",
+    "source_location": "Section 5.2, Table 4 and footnote 40"
+   }
+  ]
+ },
+ "zh": {
+  "summary": "利用奥地利和丹麦的行政数据，围绕第一个孩子的出生进行事件研究，比较为人父母对母亲和父亲抗抑郁药处方的影响。由为人父母导致的母亲处方相对增幅比父亲高出 97.6 个百分点（奥地利）和 41.1 个百分点（丹麦）；仅基于丹麦数据的分析显示养母同样承受惩罚，且惩罚在生育后长达 25 年内持续存在，而关于延长育儿假的证据主要来自奥地利的一项改革。",
+  "variables": [
+   "处理：第一个孩子出生（相对于出生年份的事件时间，参照期 t = −2）",
+   "结果变量：当年是否有抗抑郁药处方（ATC N06A）",
+   "比较：父亲，为人父母惩罚为母亲与父亲效应之差；在双重差分检验中使用被赋予安慰剂生育事件的无子女者",
+   "结果变量：全科医生、精神科或神经科医生及其他专科医生就诊，以及其他神经系统药物（求助行为与安慰剂检验）",
+   "关键变量：第一个孩子为收养还是亲生（仅丹麦数据）",
+   "工具变量：育儿假改革的出生日期截点（主分析为奥地利 2000 年改革；附录为丹麦 2002 年改革），用于断点回归设计"
+  ],
+  "period": "1998–2016 年（两国平衡的事件研究面板，首胎出生于 2002–2007 年）；丹麦长期面板 1995–2019 年",
+  "sample": "丹麦样本：2002–2007 年首次生育、生育时 18–55 岁的全部母亲和父亲，在出生前四年至出生后九年的平衡面板中跟踪（所有父亲均可链接），并与奥地利样本对齐；奥地利样本为整个时间窗口内都在上奥地利州医疗保险基金参保的父母（父亲仅限可以识别者）。"
+ },
+ "stages": {
+  "stops": [
+   "family",
+   "health"
+  ],
+  "why": "Mothers' and fathers' mental health after the first birth: a parenthood penalty in antidepressant use."
+ },
+ "ack": "For helpful discussions and comments, we thank Jérôme Adda, Janet Currie, Gordon Dahl, Matthias Doepke, Emanuel Hansen, Alice Kügler, Bentley MacLeod, Arieda Muço, David Neumark, Analisa Packham, Erik Plug, seminar participants at CEU (Vienna), IÉSEG School of Management (Paris), University of Zurich, WU (Vienna), LMU (Munich), University of Erlangen-Nuremberg. We are also thankful for comments and suggestions received from conference participants at SEHO 2023 (Copenhagen), ESPE 2023 (Belgrade), Matax (Mannheim), SEA (New Orleans), and the CESifo Area Conference on Labor Economics. All authors declare that they have no conflict of interest.",
+ "read": [
+  "https://research.wu.ac.at/ws/portalfiles/portal/61210081/WP359.pdf (WU Vienna Department of Economics Working Paper No. 359, 'This version: February 13, 2024', first version September 18, 2023): full text read (introduction, data, samples, event-study results, mechanisms, decomposition, parental leave sections, Appendices B and C)",
+  "https://www.econstor.eu/bitstream/10419/289845/1/1885453515.pdf (JKU Linz Working Paper No. 2312, same February 13, 2024 version): checked version date",
+  "https://docs.iza.org/dp16459.pdf (IZA DP No. 16459, September 2023): downloaded, earlier version, not used",
+  "Crossref and OpenAlex metadata and published abstract for 10.1093/jeea/jvag076 (api.crossref.org, api.openalex.org)",
+  "Replication package https://doi.org/10.5281/zenodo.22079007 (June/August 2026): README.pdf, README_DK.pdf (Danish registers BEF, IND, LMDB, LPR, PSYK, UDDA, ADOP, SYSI, SSSY; panel 1995–2019; event-study sample first births 2002–2007, t in [−4, 9]; long-run sample t in [−4, 25]; RD sample first births 2000–2002, ±30 days), README_AT.pdf (ASSD, Upper Austrian Health Insurance Fund claims 1998–2018, Statistics Austria vital statistics) and README_Survey.pdf"
+ ],
+ "notes": "The published JEEA article (advance access, doi 10.1093/jeea/jvag076) is not open and OUP pages are behind a bot check; the entry rests on the February 2024 working paper plus the published abstract and the published version's replication package. The published version differs materially from the working paper: its abstract reports the penalty as the gap in relative (percentage) increases, 97.6 percentage points (Austria) and 41.1 percentage points (Denmark), whereas the 2024 working paper reports 2.9 and 1.9 percentage points in year nine, i.e. 93.2% and 64.8%; the summary uses the published figures. The published abstract also adds analyses (relationship breakdown, non-employment, employed cohabiting mothers) that are not in the working paper and were not read. Which results rest on Danish data: the Danish event study and penalty (Denmark-specific figures above); the adoption analysis (Denmark only, also ADOP appears only in the Danish replication README); the long-run (up to 25 years) analysis; the first-prescription analysis; the Danish 2002 leave reform RD (no significant effects). The main parental-leave result (longer leave worsens mothers' mental health) rests on the Austrian 2000 reform (and the Austrian 1990 reform). Register acronyms other than ADOP (BEF, IND, LMDB, LPR, PSYK, UDDA, SYSI/SSSY) come from the replication README_DK, not from the working-paper text. The published version's survey data are Eurobarometer 58.2 and ISSP (README_Survey) rather than Special Eurobarometer 246 used in the working paper. Austrian health data years: 1998–2016 in the working paper, 1998–2018 in README_AT. The working paper does not state the size of the event-study samples, so sample_size is omitted. The task title carries a trailing comma ('The Parenthood Penalty in Mental Health,'), which appears to be a Crossref artefact; it is dropped here. The acknowledgment is from the working paper; the published version's acknowledgment was not seen. The replication README spells one author 'Martina Halla'; the paper prints Martin Halla."
+}

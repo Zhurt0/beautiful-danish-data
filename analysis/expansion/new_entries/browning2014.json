@@ -1,0 +1,117 @@
+{
+ "paper": {
+  "id": "browning2014",
+  "authors": "Martin Browning and Jesus M. Carro",
+  "year": 2014,
+  "journal": "Journal of Econometrics",
+  "group": "field",
+  "title": "Dynamic Binary Outcome Models with Maximal Heterogeneity",
+  "summary": "Studies identification and estimation of a first-order Markov binary outcome model that leaves the joint distribution of initial conditions and transition probabilities unrestricted, showing how identification depends on panel length. Among 2,571 Danish men aged 25 in 1980 with high school education who stayed married to the same wife until 2003, yearly unemployment dynamics are very heterogeneous, and the response to the business cycle differs widely across workers.",
+  "themes": [
+   "labor",
+   "methods"
+  ],
+  "data": [
+   "Danish administrative panel following the whole population of about five million from 1980 onwards (specific registers not named in the paper)",
+   "Aggregate unemployment rate (business-cycle covariate)"
+  ],
+  "level": "individual",
+  "variables": [
+   "Outcome: indicator for any unemployment in the year",
+   "Estimated: type-specific initial unemployment probability and transition probabilities Pr(U|E) and Pr(U|U), from a discrete mixture with S points of support",
+   "Key variable: previous year's unemployment status (state dependence; marginal dynamic effect H − G)",
+   "Covariates: age and the aggregate unemployment rate, with type-specific coefficients"
+  ],
+  "period": "1980–2003",
+  "sample_size": "2,571 men followed for 24 years (T = 23); a small-T exercise uses the same men at ages 35–40 (six waves)",
+  "sample": "Danish male workers with high school education who were aged 25 at the beginning of 1980 and continuously married to the same wife for all 24 years (the whole population of men meeting these criteria).",
+  "sample_source": "https://economia.uc3m.es/jcarro/papers/JoE2014.pdf",
+  "sample_confidence": "paper",
+  "definitions": [
+   {
+    "concept": "Sample definition and timing",
+    "variable": "Homogeneous cohort sample",
+    "definition": "Incidence of unemployment for workers in Denmark from 1980 to 2003 (T = 23): male workers with high school education who were aged 25 at the beginning of 1980 and continuously married to the same wife for all 24 years they are followed, chosen to be very homogeneous in observables so that heterogeneity cannot be attributed to insufficient control for observables. Denmark has an administrative panel following the whole population of about five million from 1980 onwards, and the sample is in fact the population of men who fulfilled the selection criteria: 2,571 workers.",
+    "registers": [
+     "Danish administrative population panel (not named further)"
+    ],
+    "codes": null,
+    "source_type": "published article",
+    "source_url": "https://economia.uc3m.es/jcarro/papers/JoE2014.pdf",
+    "source_location": "Section 6.1 (Sample selection), footnote 15"
+   },
+   {
+    "concept": "Unemployment and benefits",
+    "variable": "Yearly unemployment indicator",
+    "definition": "y_it equals one if worker i had any unemployment (a spell of unemployment) in year t and zero otherwise. Over the period 36.4% of the workers have no unemployment, 66.5% at most 5 years with unemployment, 85.1% at most 10 years, and 0.6% (16 men) unemployment in all years.",
+    "registers": [
+     "Danish administrative population panel (not named further)"
+    ],
+    "codes": null,
+    "source_type": "published article",
+    "source_url": "https://economia.uc3m.es/jcarro/papers/JoE2014.pdf",
+    "source_location": "Sections 6.1–6.2; Table 6.1"
+   },
+   {
+    "concept": "Other",
+    "variable": "Latent types (points of support)",
+    "definition": "Each type s has an initial probability P = Pr(y0 = U), transition probabilities G = Pr(U|E) and H = Pr(U|U) and marginal dynamic effect M = H − G; mixing probabilities are restricted to be at least 0.01 and P, G, H to lie between 0.01 and 0.99. The model without covariates uses S = 5: all groups show positive state dependence, and the weighted correlation between G and H is −0.35 (SE 0.19), whereas the conventional one-fixed-effect model imposes a positive correlation.",
+    "registers": [
+     "Danish administrative population panel (not named further)"
+    ],
+    "codes": null,
+    "source_type": "published article",
+    "source_url": "https://economia.uc3m.es/jcarro/papers/JoE2014.pdf",
+    "source_location": "Section 6.2; Tables 6.2–6.3; Fig. 6.1"
+   },
+   {
+    "concept": "Unemployment and benefits",
+    "variable": "Age and aggregate unemployment rate covariates",
+    "definition": "Age and the aggregate unemployment rate enter the type-specific transition probabilities through the semiparametric specification (5.14), with S = 5; they are individually and jointly highly significant against the 5-type model without covariates (χ2 of 766 for age only, 163 for the cycle only and 808 for both). The authors note the aggregate rate is endogenous by definition, but the group is less than 0.0001% of the working population.",
+    "registers": [
+     "Aggregate unemployment rate (source not stated)"
+    ],
+    "codes": null,
+    "source_type": "published article",
+    "source_url": "https://economia.uc3m.es/jcarro/papers/JoE2014.pdf",
+    "source_location": "Section 6.3; Table 6.4; footnote 18"
+   },
+   {
+    "concept": "Sample definition and timing",
+    "variable": "Small-T subsample",
+    "definition": "The same N = 2,571 workers observed only at ages 35–40, giving six waves (T = 5); age and the aggregate unemployment rate are included as covariates and a model with S = 4 types is used (initial probabilities 0.01, 0.02, 0.57 and 0.99; group proportions 0.03, 0.77, 0.11 and 0.08).",
+    "registers": [
+     "Danish administrative population panel (not named further)"
+    ],
+    "codes": null,
+    "source_type": "published article",
+    "source_url": "https://economia.uc3m.es/jcarro/papers/JoE2014.pdf",
+    "source_location": "Section 6.4; Table 6.5; Fig. 6.3"
+   }
+  ]
+ },
+ "zh": {
+  "summary": "研究一阶马尔可夫二元结果模型的识别与估计：该模型对初始状态与转移概率的联合分布不加限制，文章说明识别如何取决于面板长度。在 1980 年时 25 岁、具有高中教育且直到 2003 年一直与同一妻子保持婚姻的 2,571 名丹麦男性中，逐年失业动态高度异质，对经济周期的反应也因人而异、差别很大。",
+  "variables": [
+   "结果变量：当年是否有过失业",
+   "估计对象：各类型的初始失业概率以及转移概率 Pr(U|E) 和 Pr(U|U)（具有 S 个支撑点的离散混合分布）",
+   "关键变量：上一年的失业状态（状态依赖，边际动态效应 H − G）",
+   "协变量：年龄和总体失业率，其系数因类型而异"
+  ],
+  "period": "1980–2003 年",
+  "sample_size": "2,571 名男性，跟踪 24 年（T = 23）；小 T 分析使用同一批男性 35–40 岁的数据（六期）",
+  "sample": "1980 年初时 25 岁、具有高中教育、在被跟踪的 24 年中始终与同一妻子保持婚姻的丹麦男性工人（即符合这些条件的男性全体）。"
+ },
+ "stages": {
+  "stops": [
+   "work"
+  ],
+  "why": "Year-to-year unemployment dynamics of one cohort of married men followed from age 25."
+ },
+ "ack": "For comments and useful suggestions, we thank three referees, Enrique Sentana, Whitney Newey, Ivan Fernandez-Val, Sara Ayo, and participants at seminars at Boston University; MIT/Harvard; Yale University; Nuffield (Oxford); IFS (London); CEMFI; Manchester; Columbia, CAM (Copenhagen) and a conference at the Tinbergen Institute. The second author gratefully acknowledges that this research was supported by a Marie Curie International Outgoing Fellowship within the 7th European Community Framework Programme, by grants ECO2012-31358, ECO2009-11165 and SEJ2006-05710 from the Spanish Minister of Education, MCINN (Consolider-Ingenio2010), Consejería de Educación de la Comunidad de Madrid (Excelecon project); he also thanks the Department of Economics at the MIT at which he conducted part of this research as visiting scholar.",
+ "read": [
+  "https://economia.uc3m.es/jcarro/papers/JoE2014.pdf: published article, Journal of Econometrics 178 (2014) 805–823, linked from Jesus Carro's web page (https://economia.uc3m.es/jcarro/); read abstract, Section 1, Section 5 (covariates), Section 6 (empirical illustration), Section 7 and the title footnote",
+  "/home/user/bdd-papers/papers/browning2013b/wp_earliest_oxford-university-research-archive-ora-u_2013.pdf: Oxford Department of Economics Discussion Paper 426, April 2009 (original https://ora.ox.ac.uk/objects/uuid:2a239a26-537c-4271-8c49-55563433dde9/files/mc9828722944221bba6905f76ddb72d4b); searched for register names and data details"
+ ],
+ "notes": "The e-Archivo accepted manuscript (hdl.handle.net/10016/20689) returned HTTP 403, so it was not used; the published article was read instead from the co-author's own page. The paper does not name the registers or Statistics Denmark; it only says Denmark 'has an administrative panel that follows all of the population of about five million from 1980 onwards'. The source of the aggregate unemployment rate is not stated. 'High school education' is the paper's wording; the Danish education category is not specified. Author printed as 'Jesus M. Carro' (manifest: Jesús M. Carro). The article was available online in November 2013 (library id browning2013b); year 2014 as in the task."
+}
