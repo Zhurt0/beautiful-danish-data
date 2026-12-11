@@ -10,6 +10,7 @@
 Run once; it refuses to add a paper id that is already in papers.json.
 """
 import glob, json, os, re, sys, unicodedata, urllib.parse
+from collections import Counter
 sys.path.insert(0, os.path.dirname(__file__))
 from fetch_universe import get
 
@@ -18,6 +19,19 @@ NEW = os.path.join(os.path.dirname(__file__), "new_entries")
 NETWORKS = re.compile(r"National Bureau of Economic Research|Centre for Economic Policy Research|CEPR|IZA|Institute of Labor Economics|"
                       r"CESifo|Ifo Institute|Institute for the Study of Labor|Center for Economic Studies", re.I)
 DK_UNI = re.compile(r"University|Universitet|Business School|Copenhagen Business School|Aarhus|Technical University of Denmark|IT University", re.I)
+
+
+AFF = json.load(open(os.path.join(os.path.dirname(__file__), "work", "affiliations.json")))
+NEW_NODES, NEW_AFF = set(), {}
+DK_UNIS = {"University of Copenhagen", "Aarhus University", "Aarhus School of Business", "Copenhagen Business School",
+           "University of Southern Denmark", "Aalborg University", "Roskilde University", "Technical University of Denmark",
+           "IT University of Copenhagen"}
+DK_OTHER = {"Danmarks Nationalbank", "Rockwool Foundation", "VIVE - The Danish Center for Social Science Research",
+            "Danish Institute of Governmental Research", "Statistics Denmark", "The Danish National Centre for Social Research"}
+
+
+def group_of(inst):
+    return "Danish universities" if inst in DK_UNIS else "Other Danish institutions" if inst in DK_OTHER else "Institutions abroad"
 
 
 def key(name):
@@ -100,21 +114,19 @@ def main():
         for name in names:
             a = oa.get(key(name))
             aid = (a or {}).get("author", {}).get("id") or ""
-            insts = [i["display_name"] for i in (a or {}).get("institutions", []) if not NETWORKS.search(i["display_name"])]
-            countries = {i["display_name"]: i.get("country_code") for i in (a or {}).get("institutions", [])}
+            if p["id"] in AFF:   # affiliations as printed on the paper (work/affiliations.json), preferred over OpenAlex
+                insts = AFF[p["id"]]["authors"].get(name, [])
+            else:
+                insts = [i["display_name"] for i in (a or {}).get("institutions", []) if not NETWORKS.search(i["display_name"])]
             node = by_id.get(aid)
             if node is not None and key(node["name"]) != key(name):
                 print(f"  {p['id']}: OpenAlex id of {name} belongs to node '{node['name']}' - not merged")
                 node, aid = None, ""
             node = node or by_key.get(key(name))
             if node is None:
-                grp = "Institutions abroad"
-                if insts:
-                    i0 = insts[0]
-                    grp = inst_group.get(i0) or ("Danish universities" if countries.get(i0) == "DK" and DK_UNI.search(i0)
-                                                 else "Other Danish institutions" if countries.get(i0) == "DK" else "Institutions abroad")
-                node = {"id": aid or f"name:{name}", "name": name, "papers": [], "primary": insts[:1], "group": grp,
+                node = {"id": aid or f"name:{name}", "name": name, "papers": [], "primary": [], "group": "",
                         "institutions": [], "openalex": aid}
+                NEW_NODES.add(node["id"])
                 net["nodes"].append(node)
                 by_id[node["id"]] = node
                 by_key[key(name)] = node
@@ -122,8 +134,8 @@ def main():
             for i in insts:
                 if i not in node["institutions"]:
                     node["institutions"].append(i)
-            if not node["primary"] and insts:
-                node["primary"] = insts[:1]
+            if node["id"] in NEW_NODES:
+                NEW_AFF.setdefault(node["id"], []).extend(insts)
             ids.append(node["id"])
             if a is None:
                 print(f"  {p['id']}: no OpenAlex authorship matched for {name}")
@@ -140,6 +152,13 @@ def main():
                 l["weight"] += 1
                 l["papers"].append(p["id"])
         added.append(p["id"])
+    # new authors: main affiliation = most frequent on their new papers; colour group from that institution
+    for n in net["nodes"]:
+        if n["id"] in NEW_NODES:
+            c = Counter(NEW_AFF.get(n["id"], []))
+            top = max(c.values()) if c else 0
+            n["primary"] = [i for i in dict.fromkeys(NEW_AFF.get(n["id"], [])) if c[i] == top] if c else []
+            n["group"] = group_of(n["primary"][0]) if n["primary"] else "Institutions abroad"
     # same formatting as the files already have (no trailing newline)
     open(f"{ROOT}/data/papers.json", "w").write(json.dumps(papers, ensure_ascii=False, indent=2))
     open(f"{ROOT}/data/papers_zh.json", "w").write(json.dumps(zh, ensure_ascii=False, indent=1))
