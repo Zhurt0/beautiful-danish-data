@@ -82,15 +82,15 @@
   }
  },
  "ra": {
-  "n_ra": 77,
-  "n_thanks": 78,
-  "n_papers": 36,
-  "n_pdf": 169,
+  "n_ra": 85,
+  "n_thanks": 86,
+  "n_papers": 40,
+  "n_pdf": 200,
   "n_phd": 45,
   "cats": [
    [
     "academic faculty",
-    16
+    18
    ],
    [
     "postdoc",
@@ -102,11 +102,11 @@
    ],
    [
     "PhD completed, later position not found",
-    2
+    3
    ],
    [
     "central bank / government / intl org",
-    4
+    5
    ],
    [
     "research institute / think tank",
@@ -122,7 +122,7 @@
    ],
    [
     "unknown",
-    29
+    33
    ]
   ],
   "by_group": [
