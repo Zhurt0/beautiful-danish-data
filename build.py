@@ -35,8 +35,10 @@ GROUPS = [
     ("aej", "American Economic Journals", "American Economic Journal: Applied Economics, Economic Policy and Macroeconomics."),
     ("restat", "Review of Economics and Statistics", ""),
     ("ej", "Economic Journal", ""),
+    ("general", "Other general-interest journals", "Journal of the European Economic Association, International Economic Review, Quantitative Economics and RAND Journal of Economics, from 2006."),
     ("jole", "Journal of Labor Economics", "The leading field journal in labour economics."),
     ("jpube", "Journal of Public Economics", "The leading field journal in public economics."),
+    ("field", "Other field journals", "Journal of International Economics and Journal of Econometrics, from 2006."),
 ]
 
 THEMES = [
@@ -251,8 +253,8 @@ def paper_card(p, show_themes=True):
 
 
 # ---------- selection note on the Summary page ----------
-HOME_INTRO = "Denmark links every resident, firm, hospital visit, tax return and job to a single identifier, and lets researchers work with the whole population from the 1980s onwards. This page is a reading list of the economics that has come out of that infrastructure in the top general-interest journals and in the two leading field journals for labour and public economics: what question each paper asks, what it finds, and which registers it is built from. It tells two stories: <a href=\"lifecycle.html\">the people in the data</a>, the Danes whose lives the registers record, and <a href=\"network.html\">the people who work on the data</a>, the economists who turn those records into research."
-SELECTION_AS_OF = "November 2026"
+HOME_INTRO = "Denmark links every resident, firm, hospital visit, tax return and job to a single identifier, and lets researchers work with the whole population from the 1980s onwards. This page is a reading list of the economics that has come out of that infrastructure in 31 leading journals in economics and econometrics: what question each paper asks, what it finds, and which registers it is built from. It tells two stories: <a href=\"lifecycle.html\">the people in the data</a>, the Danes whose lives the registers record, and <a href=\"network.html\">the people who work on the data</a>, the economists who turn those records into research."
+SELECTION_AS_OF = "December 2026"
 SELECTION_EXTRA = ("The list was then checked twice. The <em>Review of Economic Studies</em> for 2005&ndash;2018 was screened article by article "
                    "(titles and abstracts of all 710 articles in volumes 72&ndash;85), which added one paper, "
                    "Groes, Kircher and Manovskii (2015). In November 2026 every article listed for these journals on RePEc for "
@@ -260,7 +262,14 @@ SELECTION_EXTRA = ("The list was then checked twice. The <em>Review of Economic 
                    "This second check added 18 papers, two of which use Danish registers next to another country&rsquo;s data or an experiment. "
                    "About 4,000 articles have no abstract online and could only be screened by title and author: mostly the "
                    "<em>American Economic Review</em> before 2011, the <em>Journal of Public Economics</em> before 2010, the "
-                   "<em>Economic Journal</em> for 2010&ndash;2017 and older volumes of the <em>Journal of Political Economy</em> and <em>Econometrica</em>.")
+                   "<em>Economic Journal</em> for 2010&ndash;2017 and older volumes of the <em>Journal of Political Economy</em> and <em>Econometrica</em>. "
+                   "In December 2026 the list was widened to 31 journals. Every article the 31 journals published from 2006 onwards "
+                   "(about 54,500, from OpenAlex and Crossref and the journals&rsquo; lists of accepted papers) was screened in four ways: "
+                   "Denmark or Danish in the title or abstract, the same words in the full text, an author with a Danish affiliation or "
+                   "already on this site, and citations of papers on this site. The 5,600 articles this caught were checked in their own "
+                   "full text where an open copy exists, otherwise through OpenAlex&rsquo;s full-text index or the abstract, and every "
+                   "unclear case against the paper itself. This added 32 papers. About 1,400 of the articles caught had no full text "
+                   "online and were judged by title and abstract.")
 # Papers in which Denmark is one of several countries. They were left out until November 2026.
 MULTI_COUNTRY = ["roemer2003", "bratsberg2007", "moscarini2012", "cosar2015", "eika2019", "bertheau2023", "butikofer2024", "kleven2025atlas"]
 
@@ -279,7 +288,15 @@ JOURNAL_ORDER = [
     "Review of Economic Studies", "AER: Insights", "AEJ: Applied Economics", "AEJ: Economic Policy",
     "AEJ: Macroeconomics", "Review of Economics and Statistics", "Economic Journal", "Journal of Labor Economics",
     "Journal of Public Economics",
+    # added in December 2026, screened from 2006
+    "AEJ: Microeconomics", "Journal of the European Economic Association", "International Economic Review",
+    "Quantitative Economics", "RAND Journal of Economics", "Journal of Economic Literature", "Journal of Economic Perspectives",
+    "Journal of International Economics", "Journal of Monetary Economics", "Journal of Econometrics",
+    "Journal of Business and Economic Statistics", "Econometric Theory", "Journal of Economic Theory", "Theoretical Economics",
+    "Journal of the American Statistical Association", "Journal of the Royal Statistical Society: Series B",
+    "Annals of Statistics", "Biometrika",
 ]
+N_ADDED_JOURNALS = 18
 
 
 def selection_journals():
@@ -311,7 +328,7 @@ def build_index():
     counts = {g: sum(1 for p in PAPERS if p["group"] == g) for g, _, _ in GROUPS}
     out = head(
         "Beautiful Danish Data | Papers using Danish administrative data",
-        "Summaries of Top 5, AEJ, Review of Economics and Statistics and Economic Journal papers that use Danish administrative register data, organised by journal, by theme and by variable.",
+        "Summaries of economics papers in leading journals that use Danish administrative register data, organised by journal, by theme and by variable.",
         "",
     )
     out += nav("index.html")
@@ -376,11 +393,11 @@ def build_papers():
                 <h3>How the papers were selected</h3>
                 <dl>
                     <div><dt>Journals</dt><dd>{selection_journals()}</dd></div>
-                    <div><dt>Period</dt><dd>Articles published from {min(p["year"] for p in PAPERS)} to {max(p["year"] for p in PAPERS)}, including articles accepted and forthcoming as of {SELECTION_AS_OF}. The earliest paper found is from {min(p["year"] for p in PAPERS)}. {selection_by_period()}</dd></div>
+                    <div><dt>Period</dt><dd>Articles published from {min(p["year"] for p in PAPERS)} to {max(p["year"] for p in PAPERS)}, including articles accepted and forthcoming as of {SELECTION_AS_OF}. The earliest paper found is from {min(p["year"] for p in PAPERS)}. The {N_ADDED_JOURNALS} journals added in December 2026 were screened from 2006. {selection_by_period()}</dd></div>
                     <div><dt>Search</dt><dd>A Crossref search of every article in these journals whose title or abstract mentions Denmark or Danish data, plus the publication lists of the main Danish research groups and authors, with each paper then checked by hand. {SELECTION_EXTRA}</dd></div>
                     <div><dt>Included</dt><dd>Papers that analyse Danish administrative register data, whether Denmark is the only country studied or one of several.</dd></div>
                     <div><dt>Several countries</dt><dd>{selection_multi()}</dd></div>
-                    <div><dt>Excluded</dt><dd><em>AEA Papers and Proceedings</em>, finance journals, and papers whose only Danish input is aggregate statistics, a survey that is not linked to the registers, or a commercial database.</dd></div>
+                    <div><dt>Excluded</dt><dd><em>AEA Papers and Proceedings</em>, finance journals, and papers whose only Danish input is aggregate statistics, a survey that is not linked to the registers, a commercial database or historical records. In the statistics journals, only economics papers count.</dd></div>
                 </dl>
             </div>
             <p>The list covers {len(PAPERS)} papers. It will still miss papers whose title and abstract do not name the country, especially older ones whose abstracts are not in Crossref, so additions are welcome. Each paper lists its datasets, key variables, data period and sample size, and the <a href="samples.html">Data &amp; samples</a> page puts these in one sortable table. The <a href="lifecycle.html">Themes</a> page regroups the same papers by topic, and the <a href="variables.html">Variable map</a> lists the registers and variables they rely on, at the individual and the firm level. If a paper is missing or a summary is wrong, open an issue or a pull request on GitHub.</p>
