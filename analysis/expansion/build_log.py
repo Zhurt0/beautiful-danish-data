@@ -17,17 +17,19 @@ AUTO_REASON = {
     "excluded_ft_no_mention": "OpenAlex full-text index: no Denmark/Danish/Copenhagen/Aarhus/Odense/Danes",
     "excluded_ft_passing": "OpenAlex full-text index: Denmark mentioned, but none of the Danish-data phrases",
 }
-# Manual decisions after reading the sources (id -> (decision, reason)); filled in after the source check.
+# Manual decisions after reading the sources (id -> (decision, reason)). The four borderline cases were decided by
+# the maintainer on 11 December 2026: historical records, review essays and the GRID overview are out; a paper that
+# analyses register data for its motivating facts is in.
 MANUAL = {
     "fc:8cfda4073e": ("exclude", "Pseudo-event method validated on US panel data (PSID); Danish evidence only cited (NBER w30176)"),
     "W2949000660": ("exclude", "Weekly HPV vaccination counts by birth cohort (Statens Serum Institut): aggregate series, not register microdata"),
     "W1544710532": ("unsure", "Published abstract: model matched to 'detailed Danish household data' (wages, time use, sorting); source not named; read the article"),
     "W4402077745": ("exclude", "Field experiment; CPR used only to draw the sample and correct for attrition (same rule as other experiments on the site)"),
-    "W4308473136": ("borderline", "JEP review essay on Danish flexicurity; one figure from monthly payroll records, otherwise aggregates"),
-    "W4411023422": ("borderline", "Historical Sound Toll records 1668-1857 (Danish customs), aggregated to city-level trade flows"),
+    "W4308473136": ("exclude", "JEP review essay on Danish flexicurity; one figure from monthly payroll records, otherwise aggregates"),
+    "W4411023422": ("exclude", "Historical Sound Toll records 1668-1857 (Danish customs), aggregated to city-level trade flows"),
     "W7160115874": ("exclude", "Danish data are annual country-level dividend-withholding tax revenue; firm data from Compustat (aggregate + commercial)"),
-    "W4312358542": ("borderline", "GRID overview: analyses harmonised statistics produced by country teams from their registers; the Danish register analysis is the separate QE paper (included)"),
-    "W1511648356": ("borderline", "Danish ownership register and property sales (Statistics Denmark) used for the motivating facts; the rest is a model"),
+    "W4312358542": ("exclude", "GRID overview: analyses harmonised statistics produced by country teams from their registers; the Danish register analysis is the separate QE paper (included)"),
+    "W1511648356": ("include", "Danish ownership register and property sales (Statistics Denmark) used for the motivating facts; the rest is a model"),
 }
 
 
