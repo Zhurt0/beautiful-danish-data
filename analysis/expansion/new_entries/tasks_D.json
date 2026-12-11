@@ -1,0 +1,57 @@
+[
+ {
+  "id": "maibom2023",
+  "library_id": "maibom2023",
+  "journal": "International Economic Review",
+  "group": "general",
+  "year": 2023,
+  "title": "THE WELFARE EFFECTS OF MANDATORY REEMPLOYMENT PROGRAMS: COMBINING A STRUCTURAL MODEL AND EXPERIMENTAL DATA",
+  "authors": "Jonas Maibom",
+  "doi": "10.1111/iere.12621",
+  "openalex": "W4313475611"
+ },
+ {
+  "id": "backman2024",
+  "library_id": "bckman2024",
+  "journal": "International Economic Review",
+  "group": "general",
+  "year": 2024,
+  "title": "INTEREST‐ONLY MORTGAGES AND CONSUMPTION GROWTH: EVIDENCE FROM A MORTGAGE MARKET REFORM",
+  "authors": "Claes Bäckman; Natalia Khorunzhina",
+  "doi": "10.1111/iere.12682",
+  "openalex": "W3003758946"
+ },
+ {
+  "id": "lethpetersen2022",
+  "library_id": "lethpetersen2022",
+  "journal": "Quantitative Economics",
+  "group": "general",
+  "year": 2022,
+  "title": "Inequality and dynamics of earnings and disposable income in Denmark 1987–2016",
+  "authors": "Søren Leth‐Petersen; Johan Sæverud",
+  "doi": "10.3982/qe1843",
+  "openalex": "W4312472738"
+ },
+ {
+  "id": "blundell2026",
+  "library_id": "blundell2026",
+  "journal": "Quantitative Economics",
+  "group": "general",
+  "year": 2026,
+  "title": "Durables and lemons: Private information and the market for cars",
+  "authors": "Richard W. Blundell; Ran Gu; Søren Leth‐Petersen; Hamish W. Low; Costas Meghir",
+  "doi": "10.3982/qe1822",
+  "openalex": "W2972672987"
+ },
+ {
+  "id": "caplin2026mac",
+  "library_id": "caplin2027",
+  "journal": "AEJ: Macroeconomics (forthcoming)",
+  "group": "aej",
+  "year": 2026,
+  "title": "How Worker Productivity and Wages Grow with Tenure and Experience: The Firm Perspective",
+  "authors": "Andrew Caplin; Minjoon Lee; Søren Leth-Petersen; Johan Sæverud; Matthew D. Shapiro",
+  "doi": "10.1257/mac.20240025",
+  "openalex": ""
+ }
+]

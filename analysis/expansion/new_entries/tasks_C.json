@@ -1,0 +1,57 @@
+[
+ {
+  "id": "fox2011",
+  "library_id": "fox2011",
+  "journal": "International Economic Review",
+  "group": "general",
+  "year": 2011,
+  "title": "DOES INPUT QUALITY DRIVE MEASURED DIFFERENCES IN FIRM PRODUCTIVITY?*",
+  "authors": "Jeremy T. Fox; Valérie Smeets",
+  "doi": "10.1111/j.1468-2354.2011.00656.x",
+  "openalex": "W2166897722"
+ },
+ {
+  "id": "ciliberto2016",
+  "library_id": "ciliberto2016",
+  "journal": "International Economic Review",
+  "group": "general",
+  "year": 2016,
+  "title": "PLAYING THE FERTILITY GAME AT WORK: AN EQUILIBRIUM MODEL OF PEER EFFECTS",
+  "authors": "Federico Ciliberto; Amalia Rebecca Miller; Helena Skyt Nielsen; Marianne Simonsen",
+  "doi": "10.1111/iere.12177",
+  "openalex": "W2610405201"
+ },
+ {
+  "id": "trapeznikova2017",
+  "library_id": "trapeznikova2017",
+  "journal": "International Economic Review",
+  "group": "general",
+  "year": 2017,
+  "title": "EMPLOYMENT ADJUSTMENT AND LABOR UTILIZATION",
+  "authors": "Ija Trapeznikova",
+  "doi": "10.1111/iere.12239",
+  "openalex": "W2753106928"
+ },
+ {
+  "id": "daly2022",
+  "library_id": "daly2021",
+  "journal": "International Economic Review",
+  "group": "general",
+  "year": 2022,
+  "title": "IMPROVING THE MEASUREMENT OF EARNINGS DYNAMICS",
+  "authors": "Moira Daly; Dmytro Hryshko; Iourii Manovskii",
+  "doi": "10.1111/iere.12534",
+  "openalex": "W3122803116"
+ },
+ {
+  "id": "bruze2015ier",
+  "library_id": "bruze2015b",
+  "journal": "International Economic Review",
+  "group": "general",
+  "year": 2015,
+  "title": "MALE AND FEMALE MARRIAGE RETURNS TO SCHOOLING",
+  "authors": "Gustaf Bruze",
+  "doi": "10.1111/iere.12100",
+  "openalex": "W1544710532"
+ }
+]

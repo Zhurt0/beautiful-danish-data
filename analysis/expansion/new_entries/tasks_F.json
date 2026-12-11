@@ -1,0 +1,57 @@
+[
+ {
+  "id": "clark2009jeea",
+  "library_id": "clark2009b",
+  "journal": "Journal of the European Economic Association",
+  "group": "general",
+  "year": 2009,
+  "title": "Economic Satisfaction and Income Rank in Small Neighbourhoods",
+  "authors": "Andrew Eric Clark; Nicolai Kjældgaard Kristensen; Niels Westergaard‐Nielsen",
+  "doi": "10.1162/jeea.2009.7.2-3.519",
+  "openalex": "W2130803721"
+ },
+ {
+  "id": "janssen<YEAR>",
+  "library_id": "janen2017",
+  "journal": "Journal of the European Economic Association",
+  "group": "general",
+  "year": "take the publication year of the journal issue (print), and use it in the id",
+  "title": "The Decentralization of Wage Bargaining and Income Losses after Worker Displacement",
+  "authors": "Simon Janßen",
+  "doi": "10.1093/jeea/jvx004",
+  "openalex": "W2592024171"
+ },
+ {
+  "id": "andersen2020jeea",
+  "library_id": "andersen2018",
+  "journal": "Journal of the European Economic Association",
+  "group": "general",
+  "year": 2020,
+  "title": "The Effect of Teacher's Aides in the Classroom: Evidence from a Randomized Trial",
+  "authors": "Simon Calmar Andersen; Louise Voldby Beuchert; Helena Skyt Nielsen; Mette Kjærgaard Thomsen",
+  "doi": "10.1093/jeea/jvy048",
+  "openalex": "W3123345379"
+ },
+ {
+  "id": "moen<YEAR>",
+  "library_id": "moen2019",
+  "journal": "Journal of the European Economic Association",
+  "group": "general",
+  "year": "take the publication year of the journal issue (print), and use it in the id",
+  "title": "Buying First or Selling First in Housing Markets",
+  "authors": "Espen Rasmus Moen; Plamen T. Nenov; Florian Sniekers",
+  "doi": "10.1093/jeea/jvz069",
+  "openalex": "W1511648356"
+ },
+ {
+  "id": "bennett<YEAR>",
+  "library_id": "bennett2019",
+  "journal": "Journal of the European Economic Association",
+  "group": "general",
+  "year": "take the publication year of the journal issue (print), and use it in the id",
+  "title": "Job Displacement, Unemployment, and Crime: Evidence from Danish Microdata and Reforms",
+  "authors": "Patrick Bennett; Amine Charles-Louis Ouazad",
+  "doi": "10.1093/jeea/jvz054",
+  "openalex": "W2921836311"
+ }
+]

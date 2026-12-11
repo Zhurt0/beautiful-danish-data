@@ -1,0 +1,57 @@
+[
+ {
+  "id": "gu2024",
+  "library_id": "gu2024",
+  "journal": "Journal of International Economics",
+  "group": "field",
+  "year": 2024,
+  "title": "Worker reallocation, firm innovation, and Chinese import competition",
+  "authors": "Grace Weishi Gu; Samreen Malik; Dario Pozzoli; Vera Catarina Rocha",
+  "doi": "10.1016/j.jinteco.2024.103951",
+  "openalex": "W3150066078"
+ },
+ {
+  "id": "arnarson2026",
+  "library_id": "arnarson2026",
+  "journal": "Journal of International Economics",
+  "group": "field",
+  "year": 2026,
+  "title": "Globalization and the gender gap in mental well-being",
+  "authors": "Björn Thor Arnarson; Asker Nygaard David; Beata Smarzynska Javorcik; Jakob Roland Munch",
+  "doi": "10.1016/j.jinteco.2026.104253",
+  "openalex": "W7147058446"
+ },
+ {
+  "id": "parrotta2012",
+  "library_id": "parrotta2012",
+  "journal": "RAND Journal of Economics",
+  "group": "general",
+  "year": 2012,
+  "title": "The effect of learning by hiring on productivity",
+  "authors": "Pierpaolo Parrotta; Dario Pozzoli",
+  "doi": "10.1111/j.1756-2171.2012.00161.x",
+  "openalex": "W1509265059"
+ },
+ {
+  "id": "fan2026",
+  "library_id": "fan2027",
+  "journal": "Review of Economic Studies (forthcoming)",
+  "group": "top5",
+  "year": 2026,
+  "title": "High-Skill Immigration, Offshore R&D, and Firm Dynamics",
+  "authors": "Jingting Fan; Eunhee Lee; Valerie Smeets",
+  "doi": "",
+  "openalex": ""
+ },
+ {
+  "id": "acemoglu2026",
+  "library_id": "acemoglu2027",
+  "journal": "American Economic Review (forthcoming)",
+  "group": "top5",
+  "year": 2026,
+  "title": "Eclipse of Rent-Sharing: The Effects of Managers’ Business Education on Wages and the Labor Share in the US and Denmark",
+  "authors": "Daron Acemoglu; Alex Xi He; Daniel le Maire",
+  "doi": "10.1257/aer.20231640",
+  "openalex": ""
+ }
+]

@@ -1,0 +1,46 @@
+[
+ {
+  "id": "andersen2021jeea",
+  "library_id": "andersen2020b",
+  "journal": "Journal of the European Economic Association",
+  "group": "general",
+  "year": 2021,
+  "title": "Housing Wealth or Collateral: How Home Value Shocks Drive Home Equity Extraction and Spending",
+  "authors": "Henrik Andersen; Søren Leth‐Petersen",
+  "doi": "10.1093/jeea/jvz083",
+  "openalex": "W3004389394"
+ },
+ {
+  "id": "gallen2024",
+  "library_id": "gallen2023",
+  "journal": "Journal of the European Economic Association",
+  "group": "general",
+  "year": 2024,
+  "title": "Motherhood and the Gender Productivity Gap",
+  "authors": "Yana Gallen",
+  "doi": "10.1093/jeea/jvad064",
+  "openalex": "W3124920828"
+ },
+ {
+  "id": "ahammer2026",
+  "library_id": "ahammer2026",
+  "journal": "Journal of the European Economic Association",
+  "group": "general",
+  "year": 2026,
+  "title": "The Parenthood Penalty in Mental Health,",
+  "authors": "Alexander Ahammer; Ulrich Glogowsky; Martin Halla; Timo Hener",
+  "doi": "10.1093/jeea/jvag076",
+  "openalex": ""
+ },
+ {
+  "id": "bingley2026",
+  "library_id": "bingley2026",
+  "journal": "Journal of the European Economic Association",
+  "group": "general",
+  "year": 2026,
+  "title": "When It Hurts the Most: Timing of Parental Job Loss and a Child’s Education",
+  "authors": "Paul Bingley; Lorenzo Cappellari; Marco Ovidi",
+  "doi": "10.1093/jeea/jvag048",
+  "openalex": "W4385771522"
+ }
+]

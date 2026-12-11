@@ -1,0 +1,57 @@
+[
+ {
+  "id": "munch2008",
+  "library_id": "munch2008",
+  "journal": "Journal of International Economics",
+  "group": "field",
+  "year": 2008,
+  "title": "Human capital and wages in exporting firms",
+  "authors": "Jakob Roland Munch; Jan Rose Skaksen",
+  "doi": "10.1016/j.jinteco.2008.02.006",
+  "openalex": "W2128131850"
+ },
+ {
+  "id": "meinen2018",
+  "library_id": "meinen2018",
+  "journal": "Journal of International Economics",
+  "group": "field",
+  "year": 2018,
+  "title": "International trade and retail market performance and structure: Theory and empirical evidence",
+  "authors": "Philipp Meinen; Horst Raff",
+  "doi": "10.1016/j.jinteco.2018.08.010",
+  "openalex": "W3124469853"
+ },
+ {
+  "id": "ciliberto2021",
+  "library_id": "ciliberto2021",
+  "journal": "Journal of International Economics",
+  "group": "field",
+  "year": 2021,
+  "title": "Superstar exporters: An empirical investigation of strategic interactions in Danish export markets",
+  "authors": "Federico Ciliberto; Ina C. Jäkel",
+  "doi": "10.1016/j.jinteco.2020.103405",
+  "openalex": "W2910702064"
+ },
+ {
+  "id": "meinen2022",
+  "library_id": "meinen2022",
+  "journal": "Journal of International Economics",
+  "group": "field",
+  "year": 2022,
+  "title": "Managers as knowledge carriers – Explaining firms’ internationalization success with manager mobility",
+  "authors": "Philipp Meinen; Pierpaolo Parrotta; Davide Sala; Erdal Yalçin",
+  "doi": "10.1016/j.jinteco.2022.103633",
+  "openalex": "W3167776426"
+ },
+ {
+  "id": "keller2023",
+  "library_id": "keller2023",
+  "journal": "Journal of International Economics",
+  "group": "field",
+  "year": 2023,
+  "title": "International trade and job polarization: Evidence at the worker level",
+  "authors": "Wolfgang Keller; Hâle Utar",
+  "doi": "10.1016/j.jinteco.2023.103810",
+  "openalex": "W2213841331"
+ }
+]

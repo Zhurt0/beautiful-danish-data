@@ -1,0 +1,57 @@
+[
+ {
+  "id": "frederiksen2007",
+  "library_id": "frederiksen2007",
+  "journal": "Journal of Econometrics",
+  "group": "field",
+  "year": 2007,
+  "title": "Discrete time duration models with group-level heterogeneity",
+  "authors": "Anders Frederiksen; Bo E. Honoré; Luojia Hu",
+  "doi": "10.1016/j.jeconom.2006.12.003",
+  "openalex": "W1993444540"
+ },
+ {
+  "id": "shaikh2009",
+  "library_id": "shaikh2009",
+  "journal": "Journal of Econometrics",
+  "group": "field",
+  "year": 2009,
+  "title": "A specification test for the propensity score using its distribution conditional on participation",
+  "authors": "Azeem M. Shaikh; Marianne Simonsen; Edward Vytlacil; Neşe Yıldız",
+  "doi": "10.1016/j.jeconom.2009.01.014",
+  "openalex": "W1973832531"
+ },
+ {
+  "id": "browning2014",
+  "library_id": "browning2013b",
+  "journal": "Journal of Econometrics",
+  "group": "field",
+  "year": 2014,
+  "title": "Dynamic binary outcome models with maximal heterogeneity",
+  "authors": "Martin Browning; Jesús M. Carro",
+  "doi": "10.1016/j.jeconom.2013.11.005",
+  "openalex": "W2106596164"
+ },
+ {
+  "id": "chan2026",
+  "library_id": "chan2026",
+  "journal": "Journal of Labor Economics",
+  "group": "jole",
+  "year": 2026,
+  "title": "Heterogeneous Passthrough from TFP to Wages",
+  "authors": "Mons Chan; Sergio A. Salgado; Ming Xu",
+  "doi": "10.1086/744972",
+  "openalex": "W2972415397"
+ },
+ {
+  "id": "messina2010",
+  "library_id": "messina2010",
+  "journal": "Journal of the European Economic Association",
+  "group": "general",
+  "year": 2010,
+  "title": "THE INCIDENCE OF NOMINAL AND REAL WAGE RIGIDITY: AN INDIVIDUAL-BASED SECTORAL APPROACH",
+  "authors": "Julián Messina; Cláudia Duarte; Mario Izquierdo; Philip Du Caju; Niels Lynggård Hansen",
+  "doi": "10.1111/j.1542-4774.2010.tb00519.x",
+  "openalex": "W3021410747"
+ }
+]
