@@ -6,27 +6,27 @@
   "journal": "Journal of International Economics",
   "group": "field",
   "title": "Human Capital and Wages in Exporting Firms",
-  "summary": "Asks whether the higher wages paid by exporting firms reflect their use of skilled labour, using the Danish matched worker-firm FIDA data for manufacturing firms with more than 50 employees in 1999–2002 and firms' exports outside the EU and Norway. With worker fixed effects, the export wage premium works through a positive interaction between export intensity and the share of workers with further education, so it accrues to workers in skill-intensive firms.",
+  "summary": "Asks whether the higher wages paid by exporting firms reflect their use of skilled labour, using Danish matched worker-firm data (FIDA) for manufacturing firms in 1999–2002. The export wage premium works through a positive interaction between export intensity and the share of workers with further education, so it accrues to workers in skill-intensive firms.",
   "themes": [
    "trade",
    "labor",
    "firms"
   ],
   "data": [
-   "FIDA matched worker-firm dataset based on administrative registers (Statistics Denmark)",
+   "Matched worker-firm data (FIDA)",
    "Integrated Database for Labour Market Research (IDA)",
    "Income registers (Statistics Denmark)",
-   "Danish External Trade Statistics (Intrastat and Extrastat), by firm, month, destination and CN product",
-   "Firm-level total sales and capital (land, buildings, machines, equipment and inventory); source register not named"
+   "Danish External Trade Statistics (Intrastat and Extrastat)",
+   "Firm-level sales and capital data (source register not named)"
   ],
   "level": "both",
   "variables": [
    "Outcome: log hourly wage (total labour income divided by hours worked)",
-   "Key variable: firm export intensity (exports outside the EU-15 and Norway over sales) and export dummy",
+   "Key variable: export intensity outside the EU-15 and Norway, and export dummy",
    "Key variable: firm skill intensity (share of workers with further education)",
    "Key variable: interaction of export intensity and skill intensity",
-   "Instruments: firm age, industry export ratio, 10-year lagged export ratio and industry average skill intensity",
-   "Controls: worker fixed effects, individual characteristics, capital per worker, firm size and workforce composition"
+   "Instruments: firm age, industry export ratio, lagged export ratio, industry skill intensity",
+   "Controls: worker fixed effects, individual and firm characteristics"
   ],
   "period": "1999–2002",
   "sample_size": "958,884 person-years for 302,309 persons",
@@ -121,14 +121,14 @@
   ]
  },
  "zh": {
-  "summary": "研究出口企业支付较高工资是否源于其对高技能劳动力的使用，使用丹麦工人—企业匹配的 FIDA 数据（1999–2002 年雇员超过 50 人的制造业企业）以及企业对欧盟和挪威以外地区的出口数据。在控制工人固定效应后，出口工资溢价通过出口强度与受过继续教育（further education）员工占比之间的正向交互作用体现，因此由技能密集型企业的工人获得。",
+  "summary": "研究出口企业支付较高工资是否源于其对高技能劳动力的使用，使用丹麦 1999–2002 年制造业企业的工人—企业匹配数据（FIDA）。出口工资溢价通过出口强度与受过继续教育（further education）员工占比之间的正向交互作用体现，因此由技能密集型企业的工人获得。",
   "variables": [
    "结果变量：小时工资对数（劳动总收入除以工作小时数）",
-   "关键变量：企业出口强度（对 EU-15 和挪威以外地区的出口占销售额的比例）及出口虚拟变量",
+   "关键变量：对 EU-15 和挪威以外地区的出口强度，以及出口虚拟变量",
    "关键变量：企业技能密集度（受过继续教育（further education）的员工占比）",
    "关键变量：出口强度与技能密集度的交互项",
-   "工具变量：企业年龄、行业出口比率、滞后 10 年的出口比率以及行业平均技能密集度",
-   "控制变量：工人固定效应、个人特征、人均资本、企业规模和员工构成"
+   "工具变量：企业年龄、行业出口比率、滞后出口比率、行业技能密集度",
+   "控制变量：工人固定效应、个人和企业特征"
   ],
   "period": "1999–2002 年",
   "sample_size": "302,309 人，共 958,884 个人—年观测值",

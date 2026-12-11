@@ -6,23 +6,23 @@
   "journal": "Journal of Labor Economics",
   "group": "jole",
   "title": "Heterogeneous Passthrough from TFP to Wages",
-  "summary": "Estimates how firms' productivity shocks pass through to workers' hourly wages, using Danish matched employer–employee data from Statistics Denmark (IDA linked to the Firm Statistics Register), with TFP adjusted for labour quality and spousal information used to correct for job mobility. The average elasticity is 0.08; wages respond about twice as strongly to negative as to positive shocks, and ignoring mobility understates passthrough and reverses this asymmetry.",
+  "summary": "Estimates how firms' productivity shocks pass through to workers' wages, using Danish matched employer–employee data (IDA and the Firm Statistics Register) and spousal information to correct for job mobility. The average elasticity is 0.08; wages respond about twice as strongly to negative as to positive shocks, and ignoring mobility understates passthrough and reverses this asymmetry.",
   "themes": [
    "labor",
    "firms"
   ],
   "data": [
-   "Integrated Database for Labor Market Research (IDA; registers IDAN and IDAPALL), Statistics Denmark",
-   "Firm Statistics Register (registers FIRE and FIRM), Statistics Denmark",
-   "Consumer price index (Statistics Denmark) and two-digit industry price and cost deflators"
+   "Integrated Database for Labour Market Research (IDA; IDAN, IDAPALL)",
+   "Firm Statistics Register (FIRE, FIRM)",
+   "Consumer price index and industry price and cost deflators"
   ],
   "level": "both",
   "variables": [
    "Outcome: change in log hourly wage at the primary job (stayers)",
-   "Treatment: change in firm log TFP (ability-adjusted production function estimated following Gandhi, Navarro and Rivers), split into persistent and transitory components and into positive and negative changes",
-   "Selection correction: spouse's employment, wage and employer TFP shocks and own marital-status changes (exclusion restrictions in a probit for staying with the firm)",
-   "Controls: worker ability from a two-way fixed-effects wage regression, age, experience, tenure, gender, lagged wage; firm age, lagged TFP, employment and total ability; year fixed effects",
-   "Comparison: wage changes of job switchers and their moves across the firm productivity distribution"
+   "Treatment: change in ability-adjusted firm log TFP, split by persistence and sign",
+   "Selection correction: spouse's employment, wages and employer TFP shocks; marital changes",
+   "Controls: worker ability and characteristics; firm characteristics; year fixed effects",
+   "Comparison: job switchers' wage changes and moves across the firm productivity distribution"
   ],
   "period": "1991–2010",
   "sample_size": "8.98 million worker-year observations in the primary analysis sample; around 45,000 firms per year",
@@ -120,12 +120,12 @@
   "replication_package": "https://doi.org/10.7910/DVN/X5WRVM"
  },
  "zh": {
-  "summary": "利用丹麦统计局的雇主—雇员匹配数据（IDA 与 Firm Statistics Register 相链接），估计企业生产率冲击向工人小时工资的传导；TFP 经劳动力质量调整，并利用配偶信息校正工作流动带来的选择偏误。平均弹性为 0.08；工资对负向冲击的反应约为正向冲击的两倍，而忽略工作流动会低估传导，并使这种不对称的方向反转。",
+  "summary": "利用丹麦雇主—雇员匹配数据（IDA 和 Firm Statistics Register），并借助配偶信息校正工作流动，估计企业生产率冲击向工人工资的传导。平均弹性为 0.08；工资对负向冲击的反应约为正向冲击的两倍，而忽略工作流动会低估传导，并使这种不对称的方向反转。",
   "variables": [
    "结果变量：主要工作小时工资对数的变化（留任者）",
-   "处理：企业对数 TFP 的变化（经能力调整、按 Gandhi、Navarro 和 Rivers 的方法估计生产函数），分为持久与暂时成分以及正向与负向变化",
-   "选择校正：配偶的就业状态、工资及其雇主的 TFP 冲击，以及本人婚姻状态的变化（留在企业的 probit 中的排除性约束）",
-   "控制变量：由双向固定效应工资回归得到的工人能力、年龄、经验、任职年限、性别、滞后工资；企业年龄、滞后 TFP、雇佣量与总能力；年份固定效应",
+   "处理：经能力调整的企业对数 TFP 的变化，按持久性和正负方向区分",
+   "选择校正：配偶的就业状态、工资及其雇主的 TFP 冲击；婚姻状况变化",
+   "控制变量：工人能力和个人特征；企业特征；年份固定效应",
    "比较：换工作者的工资变化及其在企业生产率分布中的流动"
   ],
   "period": "1991–2010 年",

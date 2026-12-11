@@ -6,26 +6,26 @@
   "journal": "Journal of International Economics",
   "group": "field",
   "title": "Superstar Exporters: An Empirical Investigation of Strategic Interactions in Danish Export Markets",
-  "summary": "Models the export decisions of Denmark's 'superstar' exporters as a simultaneous entry game in which each firm's presence in an industry-destination market affects its Danish rivals, using the universe of Danish trade transactions by firm, product and destination in 2007 and MAcMap-HS6 tariffs. Competitive effects are strongly negative, so ignoring strategic interaction overstates the probability that firms start exporting after tariffs are removed or stop when tariffs are imposed.",
+  "summary": "Models the export decisions of Denmark's 'superstar' exporters as a simultaneous entry game among Danish rivals, using the universe of Danish trade transactions in 2007 and MAcMap-HS6 tariffs. Competitive effects are strongly negative, so ignoring strategic interaction overstates the probability that firms start exporting after tariffs are removed or stop when tariffs are imposed.",
   "themes": [
    "trade",
    "firms"
   ],
   "data": [
-   "Register database of the universe of Danish trade transactions by firm, product (eight-digit CN) and destination (Statistics Denmark)",
-   "Firm-level balance sheet information including revenue, linked by firm identifier",
-   "MAcMap-HS6 database (third version): applied preferential tariffs, 2007",
-   "World Development Indicators (WDI): destination GDP",
-   "CEPII GeoDist: geographical distance",
-   "CEPII BACI: trade by product, exporter and importer (import-market concentration)"
+   "Universe of Danish trade transactions by firm, product and destination (Statistics Denmark)",
+   "Firm-level balance sheet data",
+   "MAcMap-HS6 database (third version)",
+   "World Development Indicators (WDI)",
+   "CEPII GeoDist",
+   "CEPII BACI"
   ],
   "level": "firm",
   "variables": [
-   "Outcome: export status of each superstar variety (firm-industry) in each industry-destination market, 2007",
-   "Key variable: competitive effect of other Danish superstars' presence in the market (complete-information entry game)",
-   "Key variable: applied preferential tariffs (MAcMap-HS6); positive-tariff indicator in the equilibrium model and counterfactuals",
-   "Controls: number of industries the firm exports in, variety rank and number of other destinations (competitor-specific)",
-   "Controls: destination GDP and distance, industry size and import-market HHI (market-specific)"
+   "Outcome: export status of each superstar variety in each industry-destination market",
+   "Key variable: competitive effect of other Danish superstars' presence in the market",
+   "Key variable: applied preferential tariffs (MAcMap-HS6) and a positive-tariff indicator",
+   "Controls: export industries, variety rank and other destinations (competitor-specific)",
+   "Controls: destination GDP, distance, industry size and import-market HHI (market-specific)"
   ],
   "period": "2007 (cross-section; 2003–2007 exports used to select markets)",
   "sample_size": "798 superstar varieties of 595 superstar firms in 8,938 industry-destination markets (37,198 variety-market observations)",
@@ -112,13 +112,13 @@
   ]
  },
  "zh": {
-  "summary": "将丹麦“superstar”出口商的出口决策建模为一个同时进入博弈，其中每家企业在某一行业—目的地市场的存在都会影响其丹麦竞争对手，使用 2007 年丹麦按企业、产品和目的地划分的全部贸易交易数据以及 MAcMap-HS6 关税数据。竞争效应显著为负，因此忽略策略互动会高估取消关税后企业开始出口、或征收关税后企业停止出口的概率。",
+  "summary": "将丹麦“superstar”出口商的出口决策建模为丹麦竞争对手之间的同时进入博弈，使用 2007 年丹麦全部贸易交易数据以及 MAcMap-HS6 关税数据。竞争效应显著为负，因此忽略策略互动会高估取消关税后企业开始出口、或征收关税后企业停止出口的概率。",
   "variables": [
-   "结果变量：每个 superstar 品种（企业—行业）在每个行业—目的地市场的出口状态，2007 年",
-   "关键变量：其他丹麦 superstar 企业进入该市场的竞争效应（完全信息进入博弈）",
-   "关键变量：实际适用的优惠关税（MAcMap-HS6）；均衡模型和反事实中使用正关税指示变量",
-   "控制变量：企业出口所涉行业数、品种排名和其他目的地数（竞争者特定变量）",
-   "控制变量：目的地 GDP 和距离、行业规模以及进口市场 HHI（市场特定变量）"
+   "结果变量：每个 superstar 品种在每个行业—目的地市场的出口状态",
+   "关键变量：其他丹麦 superstar 企业进入该市场的竞争效应",
+   "关键变量：实际适用的优惠关税（MAcMap-HS6）及正关税指示变量",
+   "控制变量：出口所涉行业、品种排名和其他目的地（竞争者特定变量）",
+   "控制变量：目的地 GDP、距离、行业规模和进口市场 HHI（市场特定变量）"
   ],
   "period": "2007 年（横截面；2003–2007 年出口用于筛选市场）",
   "sample_size": "595 家 superstar 企业的 798 个 superstar 品种，覆盖 8,938 个行业—目的地市场（37,198 个品种—市场观测值）",

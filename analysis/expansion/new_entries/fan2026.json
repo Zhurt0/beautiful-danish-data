@@ -1,159 +1,159 @@
 {
-  "paper": {
-    "id": "fan2026",
-    "authors": "Jingting Fan, Eunhee Lee and Valerie Smeets",
-    "year": 2026,
-    "journal": "Review of Economic Studies (forthcoming)",
-    "group": "top5",
-    "title": "High-Skill Immigration, Offshore R&D, and Firm Dynamics",
-    "summary": "Links Danish matched employer–employee data to firm accounts and the R&D Survey for 2001–2015 to study firms' use of immigrant researchers and R&D services bought from abroad, and estimates a dynamic model of firm R&D. Firms with immigrant researchers are more likely to start offshore R&D, both foreign inputs raise productivity, and without them about two-thirds of R&D-active firms would stop R&D and aggregate productivity would be about 5% lower.",
-    "themes": [
-      "innovation",
-      "migration",
-      "firms"
-    ],
-    "data": [
-      "Integrated Database for Labor Market Research (IDA)",
-      "National registers (BEF), for immigrant status and country of origin",
-      "Accounting statistics, Regnskabsstatistik (FIRE)",
-      "R&D Survey, the Danish equivalent of the European Community Innovation Survey (FUI)",
-      "Firm-level trade data (import and export status)",
-      "Offshoring Survey (2011), used for validation",
-      "OFATS data on Danish firms with foreign affiliates (robustness)",
-      "PATSTAT patents linked to firms with Orbis (patent citation evidence)"
-    ],
-    "level": "both",
-    "variables": [
-      "Key variable: firm employs immigrant researchers (first-generation immigrants in R&D-related occupations)",
-      "Key variable: offshore R&D (positive R&D expenditure sourced from abroad in the R&D Survey)",
-      "Outcome: labour productivity (log real value added per worker) and transitions between five R&D modes",
-      "Instrument: shift-share supply of immigrant researchers by origin region (firm-by-destination analysis)",
-      "Policy variation: R&D expense rebate for loss-making firms from 2012, used in a difference-in-differences moment",
-      "Counterfactual: R&D participation, aggregate productivity and R&D subsidy effects without foreign R&D inputs"
-    ],
-    "period": "2001–2015",
-    "sample_size": "2,949 firms in 2011; about 33,000 firm-year observations in the productivity regressions",
-    "sample": "For-profit private-sector firms with at least 10 employees that appear in both the accounting statistics (FIRE) and the R&D Survey, matched to their workers in IDA.",
-    "sample_source": "https://drive.google.com/file/d/1AJk6FocsiMp7w9lkdwyzpa8FD_PGft2z/view?usp=sharing",
-    "sample_confidence": "paper",
-    "definitions": [
-      {
-        "concept": "Occupation and job hierarchy",
-        "variable": "Researchers (R&D-related occupations)",
-        "definition": "Following Bernard et al. (2020), an occupation is R&D-related if the job likely involves testing, creating or designing, or requires technical knowledge of a STEM subject (e.g. software developers, mechanical engineers, technicians in chemical sciences). Occupations are classified under both DISCO88 and DISCO08 (codes changed in 2008); workers' primary November job in IDA is used. Supporting staff in R&D units are excluded because the measure is occupation-based.",
-        "registers": [
-          "IDA"
-        ],
-        "codes": "DISCO88 and DISCO08 occupation codes (mapping in Supplementary Table SA.A.1)",
-        "source_type": "working paper",
-        "source_url": "https://drive.google.com/file/d/1AJk6FocsiMp7w9lkdwyzpa8FD_PGft2z/view?usp=sharing",
-        "source_location": "Section 2.1, footnote 6; Appendix A.1.1"
-      },
-      {
-        "concept": "Immigration and origin",
-        "variable": "Immigrant researchers",
-        "definition": "Immigrants follow Statistics Denmark's immigration-status variable: first-generation immigrants, essentially those born outside Denmark to non-Danish parents, with country of origin from the same source. A firm uses immigrant researchers if it employs an immigrant in an R&D-related occupation. Robustness checks restrict to immigrants who arrived at age 18 or 22 or older, arrived after completing education, or are not from Sweden and Norway.",
-        "registers": [
-          "BEF",
-          "IDA"
-        ],
-        "codes": "IE_TYPE = 2",
-        "source_type": "working paper",
-        "source_url": "https://drive.google.com/file/d/1AJk6FocsiMp7w9lkdwyzpa8FD_PGft2z/view?usp=sharing",
-        "source_location": "Section 2.1; Appendix A.1.1 (BEF); Appendix A.3"
-      },
-      {
-        "concept": "Trade and offshoring",
-        "variable": "Offshore R&D",
-        "definition": "R&D expenditure abroad reported in the R&D Survey that benefits the reporting entity in Denmark, covering both R&D by foreign related parties used internally ('FoU udført af andre dele af koncernen i udlandet og anvendt internt i virksomheden') and R&D outsourced at arm's length; R&D by foreign affiliates for their own use is excluded. The indicator equals one if the firm reports positive offshore R&D expenses. The 2011 Offshoring Survey gives a broader alternative measure.",
-        "registers": [
-          "R&D Survey (FUI)",
-          "Offshoring Survey"
-        ],
-        "codes": null,
-        "source_type": "working paper",
-        "source_url": "https://drive.google.com/file/d/1AJk6FocsiMp7w9lkdwyzpa8FD_PGft2z/view?usp=sharing",
-        "source_location": "Section 2.1, footnotes 8 and 10; Appendix A.1.1"
-      },
-      {
-        "concept": "Firm characteristics and productivity",
-        "variable": "R&D modes",
-        "definition": "Five modes: R&D inactive (0); natives only (N), firms with positive domestic R&D spending in the R&D Survey; N plus immigrant researchers in IDA (NI); N plus positive offshore R&D expenses (NF); and all three (NIF). Year-to-year transition probabilities across modes are averaged over 2001–2015.",
-        "registers": [
-          "R&D Survey (FUI)",
-          "IDA"
-        ],
-        "codes": null,
-        "source_type": "working paper",
-        "source_url": "https://drive.google.com/file/d/1AJk6FocsiMp7w9lkdwyzpa8FD_PGft2z/view?usp=sharing",
-        "source_location": "Section 2.3, Table 2; Appendix Table A.1"
-      },
-      {
-        "concept": "Firm characteristics and productivity",
-        "variable": "Labour productivity",
-        "definition": "Log of real value added per worker from FIRE. Capital stock is built from fixed investment with the perpetual inventory method; the wage bill is deflated with the consumer price index and other variables with industry-level deflators.",
-        "registers": [
-          "FIRE"
-        ],
-        "codes": null,
-        "source_type": "working paper",
-        "source_url": "https://drive.google.com/file/d/1AJk6FocsiMp7w9lkdwyzpa8FD_PGft2z/view?usp=sharing",
-        "source_location": "Section 2.3, Table 3 notes; Appendix A.1.1"
-      },
-      {
-        "concept": "Sample definition and timing",
-        "variable": "Baseline firm sample",
-        "definition": "For-profit private-sector firms with more than 10 employees (table notes: at least 10) that appear in both FIRE and the R&D Survey, matched to IDA, 2001–2015; universities and research institutions are excluded. The R&D Survey covers about 4,000 firms per year: all firms with over 250 employees, revenue above 1 billion DKK, R&D spending of at least 5 million DKK or in NACE Rev.2 industry 72, plus a stratified sample of the rest. FIRE reporting is mandatory for corporations with turnover above 500,000 DKK. The 2011 cross-section has 2,949 firms.",
-        "registers": [
-          "FIRE",
-          "R&D Survey (FUI)",
-          "IDA"
-        ],
-        "codes": "NACE Rev.2 industry 72",
-        "source_type": "working paper",
-        "source_url": "https://drive.google.com/file/d/1AJk6FocsiMp7w9lkdwyzpa8FD_PGft2z/view?usp=sharing",
-        "source_location": "Section 2.1–2.2, Table 1, footnote 7; Appendix A.1.1"
-      },
-      {
-        "concept": "Taxes and tax rates",
-        "variable": "R&D subsidy for loss-making firms",
-        "definition": "A Danish policy from 2012 rebates a share of R&D expenses (initially 25%, lowered gradually to 22%) for firms incurring a loss. A difference-in-differences design compares the elasticity of R&D exit with respect to R&D spending among eligible loss-making firms with profitable firms; the estimated elasticity of about −0.1 is a target moment in the structural estimation.",
-        "registers": [
-          "R&D Survey (FUI)",
-          "FIRE"
-        ],
-        "codes": null,
-        "source_type": "working paper",
-        "source_url": "https://drive.google.com/file/d/1AJk6FocsiMp7w9lkdwyzpa8FD_PGft2z/view?usp=sharing",
-        "source_location": "Section 4.2; Appendix C.1"
-      }
-    ],
-    "replication_package": "https://doi.org/10.5281/zenodo.23451259"
-  },
-  "zh": {
-    "summary": "将丹麦雇主—雇员匹配数据与 2001–2015 年企业会计数据和 R&D Survey 相连接，研究企业对移民研究人员和从国外购买的 R&D 服务的使用，并估计一个企业 R&D 动态模型。雇用移民研究人员的企业更可能开始离岸 R&D，两种外国投入都能提高生产率；若没有这些投入，约三分之二从事 R&D 的企业会停止 R&D，总量生产率约低 5%。",
-    "variables": [
-      "关键变量：企业是否雇用移民研究人员（从事 R&D 相关职业的第一代移民）",
-      "关键变量：离岸 R&D（R&D Survey 中来自国外的 R&D 支出为正）",
-      "结果变量：劳动生产率（每名工人实际增加值的对数）以及五种 R&D 模式之间的转换",
-      "工具变量：按来源地区划分的移民研究人员供给的 shift-share 工具（企业×目的地分析）",
-      "政策变动：2012 年起对亏损企业的 R&D 支出返还，用作双重差分矩条件",
-      "反事实：没有外国 R&D 投入时的 R&D 参与率、总量生产率和 R&D 补贴效果"
-    ],
-    "period": "2001–2015 年",
-    "sample_size": "2011 年 2,949 家企业；生产率回归中约 33,000 个企业—年份观测值",
-    "sample": "同时出现在会计统计（FIRE）和 R&D Survey 中、雇员至少 10 人的营利性私营企业，并与其在 IDA 中的员工相匹配。"
-  },
-  "stages": {
-    "stops": [
-      "firm"
-    ],
-    "why": "Firms' use of immigrant researchers and imported R&D services, and how these raise productivity."
-  },
-  "ack": "We thank Treb Allen, Costas Arkolakis, Lorenzo Caliendo, Davin Chor, Swati Dhingra, Teresa Fort, Xintong Han, Toshiaki Komatsu, Fernando Leibovici, Kevin Lim, Nicolas Morales, Andreas Moxnes, Nina Pavcnik, Natalia Ramondo, Mark Roberts, Ana Maria Santacreu, Peter Schott, Chong Xiang, Daniel Xu, and participants at CAED 2019, DIEW 2019, SAET 2021, SED 2021, IIOC 2021, EIIT 2021, SEA 2021, NOITS 2021, Econometric Society NAWM 2022, Federal Reserve SCIEA 2022, Princeton University, Dartmouth College, the University of Virginia, Ohio State University, North Carolina State University, Johns Hopkins SAIS, Federal Reserve Board, World Bank, Fudan, Shanghai University of Finance and Economics, the University of Auckland, Hanyang University, UC Davis, Seoul National University, Copenhagen Business School, Copenhagen University, the London School of Economics, Mannheim University, Keio University, Sungkyunkwan University, the virtual ITM seminar series, and the KAEA Virtual Seminar Series for helpful comments. Frank Zhang provided excellent research assistance. Kai-jie Wu kindly shared data on occupation R&D intensity with us. Access to the Danish register data used in this study has been provided by ECONAU, Aarhus University. Any error is our own.",
-  "read": [
-    "https://drive.google.com/file/d/1AJk6FocsiMp7w9lkdwyzpa8FD_PGft2z/view?usp=sharing (latest draft with online appendix, 'This Draft: May 2026', linked from Eunhee Lee's research page https://www.eunhee-lee.com/research as accepted at the Review of Economic Studies; full text: Sections 1–2, 4.2, Appendix A)",
-    "https://doi.org/10.5281/zenodo.23451259 (replication package README, used only to confirm the register list and that the package belongs to this paper)"
+ "paper": {
+  "id": "fan2026",
+  "authors": "Jingting Fan, Eunhee Lee and Valerie Smeets",
+  "year": 2026,
+  "journal": "Review of Economic Studies (forthcoming)",
+  "group": "top5",
+  "title": "High-Skill Immigration, Offshore R&D, and Firm Dynamics",
+  "summary": "Links Danish matched employer–employee data to firm accounts and the R&D Survey for 2001–2015 to study firms' use of immigrant researchers and offshore R&D, and estimates a dynamic R&D model. Both foreign inputs raise productivity; without them about two-thirds of R&D-active firms would stop R&D and aggregate productivity would be about 5% lower.",
+  "themes": [
+   "innovation",
+   "migration",
+   "firms"
   ],
-  "notes": "No published or journal-hosted accepted version was available; the CEPR DP16870 PDF returned 403 and the SMU seminar copy (December 2023 draft) could not be reached, so the May 2026 author draft was used. The paper says the baseline sample has 'more than 10 employees' in Section 2.2 but 'at least 10 employees' in table notes. The structural GMM step uses manufacturing firms (9,320 observations); counterfactual numbers (R&D participation falling from 42% to 14.7% without foreign inputs) come from the model. The replication README lists further registers (IDA's IDAN/IDAS/IDAPALL, UDDA, UHDI, FATI, ORGOUT) that the paper text does not name, so they are not listed under data. No DOI or OpenAlex id was available."
+  "data": [
+   "Integrated Database for Labour Market Research (IDA)",
+   "National registers (BEF)",
+   "Accounting statistics, Regnskabsstatistik (FIRE)",
+   "R&D Survey (FUI)",
+   "Firm-level trade data",
+   "Offshoring Survey (2011)",
+   "OFATS data on Danish firms with foreign affiliates",
+   "PATSTAT patents linked to firms with Orbis"
+  ],
+  "level": "both",
+  "variables": [
+   "Key variable: firm employs immigrant researchers (first-generation, R&D-related occupations)",
+   "Key variable: offshore R&D (positive R&D expenditure sourced from abroad)",
+   "Outcome: labour productivity and transitions between five R&D modes",
+   "Instrument: shift-share supply of immigrant researchers by origin region",
+   "Policy variation: R&D expense rebate for loss-making firms from 2012",
+   "Counterfactual: R&D participation and aggregate productivity without foreign R&D inputs"
+  ],
+  "period": "2001–2015",
+  "sample_size": "2,949 firms in 2011; about 33,000 firm-year observations in the productivity regressions",
+  "sample": "For-profit private-sector firms with at least 10 employees that appear in both the accounting statistics (FIRE) and the R&D Survey, matched to their workers in IDA.",
+  "sample_source": "https://drive.google.com/file/d/1AJk6FocsiMp7w9lkdwyzpa8FD_PGft2z/view?usp=sharing",
+  "sample_confidence": "paper",
+  "definitions": [
+   {
+    "concept": "Occupation and job hierarchy",
+    "variable": "Researchers (R&D-related occupations)",
+    "definition": "Following Bernard et al. (2020), an occupation is R&D-related if the job likely involves testing, creating or designing, or requires technical knowledge of a STEM subject (e.g. software developers, mechanical engineers, technicians in chemical sciences). Occupations are classified under both DISCO88 and DISCO08 (codes changed in 2008); workers' primary November job in IDA is used. Supporting staff in R&D units are excluded because the measure is occupation-based.",
+    "registers": [
+     "IDA"
+    ],
+    "codes": "DISCO88 and DISCO08 occupation codes (mapping in Supplementary Table SA.A.1)",
+    "source_type": "working paper",
+    "source_url": "https://drive.google.com/file/d/1AJk6FocsiMp7w9lkdwyzpa8FD_PGft2z/view?usp=sharing",
+    "source_location": "Section 2.1, footnote 6; Appendix A.1.1"
+   },
+   {
+    "concept": "Immigration and origin",
+    "variable": "Immigrant researchers",
+    "definition": "Immigrants follow Statistics Denmark's immigration-status variable: first-generation immigrants, essentially those born outside Denmark to non-Danish parents, with country of origin from the same source. A firm uses immigrant researchers if it employs an immigrant in an R&D-related occupation. Robustness checks restrict to immigrants who arrived at age 18 or 22 or older, arrived after completing education, or are not from Sweden and Norway.",
+    "registers": [
+     "BEF",
+     "IDA"
+    ],
+    "codes": "IE_TYPE = 2",
+    "source_type": "working paper",
+    "source_url": "https://drive.google.com/file/d/1AJk6FocsiMp7w9lkdwyzpa8FD_PGft2z/view?usp=sharing",
+    "source_location": "Section 2.1; Appendix A.1.1 (BEF); Appendix A.3"
+   },
+   {
+    "concept": "Trade and offshoring",
+    "variable": "Offshore R&D",
+    "definition": "R&D expenditure abroad reported in the R&D Survey that benefits the reporting entity in Denmark, covering both R&D by foreign related parties used internally ('FoU udført af andre dele af koncernen i udlandet og anvendt internt i virksomheden') and R&D outsourced at arm's length; R&D by foreign affiliates for their own use is excluded. The indicator equals one if the firm reports positive offshore R&D expenses. The 2011 Offshoring Survey gives a broader alternative measure.",
+    "registers": [
+     "R&D Survey (FUI)",
+     "Offshoring Survey"
+    ],
+    "codes": null,
+    "source_type": "working paper",
+    "source_url": "https://drive.google.com/file/d/1AJk6FocsiMp7w9lkdwyzpa8FD_PGft2z/view?usp=sharing",
+    "source_location": "Section 2.1, footnotes 8 and 10; Appendix A.1.1"
+   },
+   {
+    "concept": "Firm characteristics and productivity",
+    "variable": "R&D modes",
+    "definition": "Five modes: R&D inactive (0); natives only (N), firms with positive domestic R&D spending in the R&D Survey; N plus immigrant researchers in IDA (NI); N plus positive offshore R&D expenses (NF); and all three (NIF). Year-to-year transition probabilities across modes are averaged over 2001–2015.",
+    "registers": [
+     "R&D Survey (FUI)",
+     "IDA"
+    ],
+    "codes": null,
+    "source_type": "working paper",
+    "source_url": "https://drive.google.com/file/d/1AJk6FocsiMp7w9lkdwyzpa8FD_PGft2z/view?usp=sharing",
+    "source_location": "Section 2.3, Table 2; Appendix Table A.1"
+   },
+   {
+    "concept": "Firm characteristics and productivity",
+    "variable": "Labour productivity",
+    "definition": "Log of real value added per worker from FIRE. Capital stock is built from fixed investment with the perpetual inventory method; the wage bill is deflated with the consumer price index and other variables with industry-level deflators.",
+    "registers": [
+     "FIRE"
+    ],
+    "codes": null,
+    "source_type": "working paper",
+    "source_url": "https://drive.google.com/file/d/1AJk6FocsiMp7w9lkdwyzpa8FD_PGft2z/view?usp=sharing",
+    "source_location": "Section 2.3, Table 3 notes; Appendix A.1.1"
+   },
+   {
+    "concept": "Sample definition and timing",
+    "variable": "Baseline firm sample",
+    "definition": "For-profit private-sector firms with more than 10 employees (table notes: at least 10) that appear in both FIRE and the R&D Survey, matched to IDA, 2001–2015; universities and research institutions are excluded. The R&D Survey covers about 4,000 firms per year: all firms with over 250 employees, revenue above 1 billion DKK, R&D spending of at least 5 million DKK or in NACE Rev.2 industry 72, plus a stratified sample of the rest. FIRE reporting is mandatory for corporations with turnover above 500,000 DKK. The 2011 cross-section has 2,949 firms.",
+    "registers": [
+     "FIRE",
+     "R&D Survey (FUI)",
+     "IDA"
+    ],
+    "codes": "NACE Rev.2 industry 72",
+    "source_type": "working paper",
+    "source_url": "https://drive.google.com/file/d/1AJk6FocsiMp7w9lkdwyzpa8FD_PGft2z/view?usp=sharing",
+    "source_location": "Section 2.1–2.2, Table 1, footnote 7; Appendix A.1.1"
+   },
+   {
+    "concept": "Taxes and tax rates",
+    "variable": "R&D subsidy for loss-making firms",
+    "definition": "A Danish policy from 2012 rebates a share of R&D expenses (initially 25%, lowered gradually to 22%) for firms incurring a loss. A difference-in-differences design compares the elasticity of R&D exit with respect to R&D spending among eligible loss-making firms with profitable firms; the estimated elasticity of about −0.1 is a target moment in the structural estimation.",
+    "registers": [
+     "R&D Survey (FUI)",
+     "FIRE"
+    ],
+    "codes": null,
+    "source_type": "working paper",
+    "source_url": "https://drive.google.com/file/d/1AJk6FocsiMp7w9lkdwyzpa8FD_PGft2z/view?usp=sharing",
+    "source_location": "Section 4.2; Appendix C.1"
+   }
+  ],
+  "replication_package": "https://doi.org/10.5281/zenodo.23451259"
+ },
+ "zh": {
+  "summary": "将丹麦雇主—雇员匹配数据与 2001–2015 年企业会计数据和 R&D Survey 相连接，研究企业对移民研究人员和离岸 R&D 的使用，并估计一个 R&D 动态模型。两种外国投入都能提高生产率；若没有这些投入，约三分之二从事 R&D 的企业会停止 R&D，总量生产率约低 5%。",
+  "variables": [
+   "关键变量：企业是否雇用移民研究人员（从事 R&D 相关职业的第一代移民）",
+   "关键变量：离岸 R&D（来自国外的 R&D 支出为正）",
+   "结果变量：劳动生产率以及五种 R&D 模式之间的转换",
+   "工具变量：按来源地区划分的移民研究人员供给的 shift-share 工具",
+   "政策变动：2012 年起对亏损企业的 R&D 支出返还",
+   "反事实：没有外国 R&D 投入时的 R&D 参与率和总量生产率"
+  ],
+  "period": "2001–2015 年",
+  "sample_size": "2011 年 2,949 家企业；生产率回归中约 33,000 个企业—年份观测值",
+  "sample": "同时出现在会计统计（FIRE）和 R&D Survey 中、雇员至少 10 人的营利性私营企业，并与其在 IDA 中的员工相匹配。"
+ },
+ "stages": {
+  "stops": [
+   "firm"
+  ],
+  "why": "Firms' use of immigrant researchers and imported R&D services, and how these raise productivity."
+ },
+ "ack": "We thank Treb Allen, Costas Arkolakis, Lorenzo Caliendo, Davin Chor, Swati Dhingra, Teresa Fort, Xintong Han, Toshiaki Komatsu, Fernando Leibovici, Kevin Lim, Nicolas Morales, Andreas Moxnes, Nina Pavcnik, Natalia Ramondo, Mark Roberts, Ana Maria Santacreu, Peter Schott, Chong Xiang, Daniel Xu, and participants at CAED 2019, DIEW 2019, SAET 2021, SED 2021, IIOC 2021, EIIT 2021, SEA 2021, NOITS 2021, Econometric Society NAWM 2022, Federal Reserve SCIEA 2022, Princeton University, Dartmouth College, the University of Virginia, Ohio State University, North Carolina State University, Johns Hopkins SAIS, Federal Reserve Board, World Bank, Fudan, Shanghai University of Finance and Economics, the University of Auckland, Hanyang University, UC Davis, Seoul National University, Copenhagen Business School, Copenhagen University, the London School of Economics, Mannheim University, Keio University, Sungkyunkwan University, the virtual ITM seminar series, and the KAEA Virtual Seminar Series for helpful comments. Frank Zhang provided excellent research assistance. Kai-jie Wu kindly shared data on occupation R&D intensity with us. Access to the Danish register data used in this study has been provided by ECONAU, Aarhus University. Any error is our own.",
+ "read": [
+  "https://drive.google.com/file/d/1AJk6FocsiMp7w9lkdwyzpa8FD_PGft2z/view?usp=sharing (latest draft with online appendix, 'This Draft: May 2026', linked from Eunhee Lee's research page https://www.eunhee-lee.com/research as accepted at the Review of Economic Studies; full text: Sections 1–2, 4.2, Appendix A)",
+  "https://doi.org/10.5281/zenodo.23451259 (replication package README, used only to confirm the register list and that the package belongs to this paper)"
+ ],
+ "notes": "No published or journal-hosted accepted version was available; the CEPR DP16870 PDF returned 403 and the SMU seminar copy (December 2023 draft) could not be reached, so the May 2026 author draft was used. The paper says the baseline sample has 'more than 10 employees' in Section 2.2 but 'at least 10 employees' in table notes. The structural GMM step uses manufacturing firms (9,320 observations); counterfactual numbers (R&D participation falling from 42% to 14.7% without foreign inputs) come from the model. The replication README lists further registers (IDA's IDAN/IDAS/IDAPALL, UDDA, UHDI, FATI, ORGOUT) that the paper text does not name, so they are not listed under data. No DOI or OpenAlex id was available."
 }

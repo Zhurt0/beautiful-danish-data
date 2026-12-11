@@ -6,22 +6,22 @@
   "journal": "International Economic Review",
   "group": "general",
   "title": "The Welfare Effects of Mandatory Reemployment Programs: Combining a Structural Model and Experimental Data",
-  "summary": "Estimates a structural job search model on data from a 2008 Danish randomised experiment that raised newly unemployed insured workers' threat of mandatory caseworker meetings or activation, linked to administrative transfer and earnings registers. Participants would give up about 1.5–1.7 weeks of unemployment benefits on average to avoid the programme even though it speeds up job finding, and welfare costs are largest for workers with weaker employment prospects.",
+  "summary": "Estimates a structural job search model on a 2008 Danish randomised experiment that raised newly unemployed insured workers' threat of mandatory caseworker meetings or activation, linked to administrative registers. Participants would give up about 1.5–1.7 weeks of unemployment benefits on average to avoid the programme, even though it speeds up job finding.",
   "themes": [
    "labor"
   ],
   "data": [
-   "Event history data set from administrative registers on payments of public income transfers, participation in mandatory reemployment programmes and employment, merged by the National Labor Market Authority",
-   "Randomised experiment in Danish regions in 2008 (treatment and control assignment by date of birth)",
-   "Employment Statistics for Employees (BFL): monthly earnings and paid hours",
-   "Integrated Database for Labor Market Research (IDA): education level"
+   "Administrative event history data (National Labour Market Authority)",
+   "2008 randomised experiment in Danish regions",
+   "Employment Statistics for Employees (BFL)",
+   "Integrated Database for Labour Market Research (IDA)"
   ],
   "level": "individual",
   "variables": [
-   "Treatment: random assignment (by birth date) to intensified caseworker meetings or early activation, with a threat stage before participation",
+   "Treatment: random assignment to intensified caseworker meetings or early activation",
    "Outcome: weekly labour market status (on public income support vs employed) over 100 weeks",
    "Outcome: hourly wages after re-employment (monthly earnings divided by registered hours)",
-   "Key variable: compensating variation, the welfare cost of treatment in euros and weeks of UI benefits",
+   "Key variable: compensating variation (welfare cost of treatment in euros and weeks of UI)",
    "Heterogeneity: education group (low, medium, high), region, and patient vs impatient types"
   ],
   "period": "2008 (unemployment inflow February–July 2008, each followed for 100 weeks)",
@@ -103,9 +103,9 @@
   ]
  },
  "zh": {
-  "summary": "利用 2008 年丹麦一项随机实验的数据估计结构性求职模型：该实验提高了新失业、具备失业保险（UI）资格的工人参加强制性个案工作者会面或激活项目的威胁，并与行政转移支付和收入登记数据相链接。尽管该项目加快了找到工作的速度，参与者平均愿意放弃约 1.5–1.7 周的失业救济金以避免参加；对就业前景较弱的工人而言，福利成本最大。",
+  "summary": "利用 2008 年丹麦一项随机实验的数据估计结构性求职模型：该实验提高了新失业、具备失业保险（UI）资格的工人参加强制性个案工作者会面或激活项目的威胁，并与行政登记数据相链接。尽管该项目加快了找到工作的速度，参与者平均愿意放弃约 1.5–1.7 周的失业救济金以避免参加。",
   "variables": [
-   "处理：按出生日期随机分配到加密的个案工作者会面或提前激活项目，参加之前存在一个“威胁阶段”",
+   "处理：随机分配到加密的个案工作者会面或提前激活项目",
    "结果变量：100 周内每周的劳动力市场状态（领取公共收入支持 vs 就业）",
    "结果变量：再就业后的小时工资（月收入除以登记工时）",
    "关键变量：补偿变动（compensating variation），即处理带来的福利成本，以欧元和 UI 救济周数衡量",

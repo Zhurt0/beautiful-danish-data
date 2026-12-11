@@ -6,29 +6,29 @@
   "journal": "Journal of the European Economic Association",
   "group": "general",
   "title": "The Parenthood Penalty in Mental Health",
-  "summary": "Uses Austrian and Danish administrative data in event studies around the first birth to compare how parenthood affects mothers' and fathers' antidepressant prescriptions. Mothers' relative increase exceeds fathers' by 97.6 percentage points in Austria and 41.1 in Denmark; analyses on Danish data alone show penalties for adoptive mothers and persistence up to 25 years after birth; evidence mainly from an Austrian reform shows that longer parental leave raises mothers' prescriptions rather than reducing them.",
+  "summary": "Uses Austrian and Danish administrative data in event studies around the first birth to compare how parenthood affects mothers' and fathers' antidepressant prescriptions. Mothers' relative increase exceeds fathers' by 97.6 percentage points in Austria and 41.1 in Denmark; Danish data also show penalties for adoptive mothers and persistence up to 25 years after birth.",
   "themes": [
    "health",
    "gender",
    "family"
   ],
   "data": [
-   "Danish registers from Statistics Denmark, 1986–2022: population register with exact birthdates, personal identifier and links to legal mother and father (BEF), with residence, earnings (IND), labour market attachment, civil status and education (UDDA)",
-   "Danish registers of contacts with the health system (GP and specialist visits; SYSI/SSSY) and diagnoses from general and psychiatric hospitals (LPR, PSYK)",
-   "ATC-coded prescription drug data from the Danish Health Data Authority (LMDB)",
+   "Statistics Denmark population, income and education registers (BEF, IND, UDDA)",
+   "Health-contact registers (SYSI/SSSY) and hospital diagnosis registers (LPR, PSYK)",
+   "Prescription drug data, Danish Health Data Authority (LMDB)",
    "Danish adoption register (ADOP)",
-   "Austrian Social Security Database (ASSD), 1972–2021: employment and childbirth for all Austrian women (Austria)",
-   "Administrative data of the Austrian Health Insurance Fund (ÖGK) for the Upper Austrian population, 1998–2016: prescriptions (ATC), physician visits and hospital stays (Austria)",
-   "Eurobarometer survey microdata on self-reported mental health and help-seeking (Special Eurobarometer 246 in the 2024 working paper)"
+   "Austrian Social Security Database (ASSD)",
+   "Austrian Health Insurance Fund (ÖGK) data for Upper Austria",
+   "Eurobarometer survey microdata on mental health and help-seeking"
   ],
   "level": "individual",
   "variables": [
-   "Treatment: birth of the first child (event time relative to the birth year, reference t = −2)",
+   "Treatment: birth of the first child (event time relative to birth year, reference t = −2)",
    "Outcome: any antidepressant prescription in the year (ATC N06A)",
-   "Comparison: fathers, so that the parenthood penalty is mothers' minus fathers' effect; childless people with placebo births in a difference-in-differences check",
-   "Outcome: GP, psychiatrist or neurologist and other specialist visits, and other nervous system drugs (help-seeking and placebo checks)",
+   "Comparison: fathers (penalty = mothers' minus fathers' effect); childless placebo group",
+   "Outcome: GP and specialist visits; other nervous system drugs (help-seeking, placebo checks)",
    "Key variable: adoptive versus biological first child (Danish data only)",
-   "Instrument: birthdate cutoffs of parental leave reforms (Austria 2000 in the main analysis; Denmark 2002 in the appendix) in regression discontinuity designs"
+   "Instrument: birthdate cutoffs of parental leave reforms in Austria (2000) and Denmark (2002)"
   ],
   "period": "1998–2016 (Danish long-run panel 1995–2019)",
   "sample": "Danish sample: all mothers and fathers aged 18–55 at a first birth in 2002–2007, followed in a balanced panel from four years before to nine years after the birth (all fathers linkable), aligned to an Austrian sample of parents insured with the Upper Austrian health insurance fund over the whole window (fathers only where they can be linked).",
@@ -165,14 +165,14 @@
   ]
  },
  "zh": {
-  "summary": "利用奥地利和丹麦的行政数据，围绕第一个孩子的出生进行事件研究，比较为人父母对母亲和父亲抗抑郁药处方的影响。由为人父母导致的母亲处方相对增幅比父亲高出 97.6 个百分点（奥地利）和 41.1 个百分点（丹麦）；仅基于丹麦数据的分析显示养母同样承受惩罚，且惩罚在生育后长达 25 年内持续存在；主要来自奥地利一项改革的证据表明，延长育儿假会增加而不是减少母亲的处方。",
+  "summary": "利用奥地利和丹麦的行政数据，围绕第一个孩子的出生进行事件研究，比较为人父母对母亲和父亲抗抑郁药处方的影响。由为人父母导致的母亲处方相对增幅比父亲高出 97.6 个百分点（奥地利）和 41.1 个百分点（丹麦）；丹麦数据还显示养母同样承受惩罚，且惩罚在生育后长达 25 年内持续存在。",
   "variables": [
    "处理：第一个孩子出生（相对于出生年份的事件时间，参照期 t = −2）",
    "结果变量：当年是否有抗抑郁药处方（ATC N06A）",
-   "比较：父亲，为人父母惩罚为母亲与父亲效应之差；在双重差分检验中使用被赋予安慰剂生育事件的无子女者",
-   "结果变量：全科医生、精神科或神经科医生及其他专科医生就诊，以及其他神经系统药物（求助行为与安慰剂检验）",
+   "比较：父亲（惩罚为母亲与父亲效应之差）；无子女的安慰剂组",
+   "结果变量：全科医生和专科医生就诊；其他神经系统药物（求助行为与安慰剂检验）",
    "关键变量：第一个孩子为收养还是亲生（仅丹麦数据）",
-   "工具变量：育儿假改革的出生日期截点（主分析为奥地利 2000 年改革；附录为丹麦 2002 年改革），用于断点回归设计"
+   "工具变量：奥地利（2000 年）和丹麦（2002 年）育儿假改革的出生日期截点"
   ],
   "period": "1998–2016 年（丹麦长期面板 1995–2019 年）",
   "sample": "丹麦样本：2002–2007 年首次生育、生育时 18–55 岁的全部母亲和父亲，在出生前四年至出生后九年的平衡面板中跟踪（所有父亲均可链接），并与奥地利样本对齐；奥地利样本为整个时间窗口内都在上奥地利州医疗保险基金参保的父母（父亲仅限可以识别者）。"

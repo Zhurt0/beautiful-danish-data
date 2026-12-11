@@ -6,24 +6,24 @@
   "journal": "Quantitative Economics",
   "group": "general",
   "title": "Durables and Lemons: Private Information and the Market for Cars",
-  "summary": "Estimates an equilibrium life-cycle model of car ownership with private information about car quality, using the Danish Central Register of Motor Vehicles linked to income tax and wealth records and dealer car prices for 1992–2009. The lemons penalty is 12% of the purchase price after one year of ownership and falls sharply thereafter; it reduces car turnover and cars' self-insurance value, but income shocks that force sales of good cars keep the market from collapsing.",
+  "summary": "Estimates an equilibrium life-cycle model of car ownership with private information on quality, using the Danish Central Register of Motor Vehicles linked to income and wealth records. The lemons penalty is 12% of the purchase price after one year of ownership and falls sharply thereafter; income shocks forcing sales of good cars prevent market collapse.",
   "themes": [
    "household-finance"
   ],
   "data": [
    "Central Register of Motor Vehicles (CRMV)",
-   "Association of Danish Car Dealers (DAF) prices of new and used cars by brand, model, variant and vintage",
+   "Association of Danish Car Dealers (DAF) new and used car prices",
    "Longitudinal income tax records with income and wealth of car owners",
-   "Other administrative registers on labour market status, education and family composition (10% extract of the population register)",
+   "Labour market, education and family registers (10% extract of the population register)",
    "Yield on 2-year Danish government bonds"
   ],
   "level": "individual",
   "variables": [
-   "Outcome: car ownership, new-car purchases, ownership duration and sales of cars by ownership duration",
-   "Key variable: dealer sale prices of new and used cars by brand, model, variant and vintage (DAF)",
+   "Outcome: car ownership, new-car purchases, ownership duration and sales by duration",
+   "Key variable: dealer sale prices of new and used cars by model and vintage (DAF)",
    "Key variable: household disposable income and financial assets",
    "Outcome: car downgrading around job loss (event study used for model validation)",
-   "Key variable (model): lemons penalty, the gap between the dealer purchase price and the expected value of cars in the population by ownership duration"
+   "Key variable (model): lemons penalty (dealer purchase price minus expected car value)"
   ],
   "period": "1992–2009",
   "sample_size": "1,451,829 observations on 214,612 households aged 30–40 and 2,558,502 observations on 267,630 households aged 41–60",
@@ -109,13 +109,13 @@
   "replication_package": "https://doi.org/10.5281/zenodo.17067942"
  },
  "zh": {
-  "summary": "利用与所得税和财富记录及经销商汽车价格相链接的丹麦 Central Register of Motor Vehicles（1992–2009 年），估计一个汽车质量存在私人信息的汽车持有均衡生命周期模型。持有一年后，柠檬惩罚为购买价格的 12%，此后迅速下降；它降低了汽车周转率和汽车作为自我保险的价值，但迫使人们出售好车的收入冲击使市场不至于崩溃。",
+  "summary": "利用与收入和财富记录相链接的丹麦 Central Register of Motor Vehicles，估计一个汽车质量存在私人信息的汽车持有均衡生命周期模型。持有一年后，柠檬惩罚为购买价格的 12%，此后迅速下降；迫使人们出售好车的收入冲击使市场不至于崩溃。",
   "variables": [
    "结果变量：汽车持有、新车购买、持有时长以及按持有时长划分的汽车出售",
-   "关键变量：按品牌、型号、款式和年份划分的新车和二手车经销商售价（DAF）",
+   "关键变量：按型号和年份划分的新车和二手车经销商售价（DAF）",
    "关键变量：家庭可支配收入和金融资产",
    "结果变量：失业前后的汽车降级（用于模型验证的事件研究）",
-   "关键变量（模型）：柠檬惩罚，即按持有时长划分的经销商收购价格与总体中汽车期望价值之差"
+   "关键变量（模型）：柠檬惩罚（经销商收购价格减去汽车期望价值）"
   ],
   "period": "1992–2009 年",
   "sample_size": "30–40 岁组 214,612 户的 1,451,829 个观测值，41–60 岁组 267,630 户的 2,558,502 个观测值",

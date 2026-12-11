@@ -6,25 +6,25 @@
   "journal": "Journal of the European Economic Association",
   "group": "general",
   "title": "The Incidence of Nominal and Real Wage Rigidity: An Individual-Based Sectoral Approach",
-  "summary": "Estimates downward nominal and real wage rigidity for 13 sectors in Belgium, Denmark, Spain and Portugal from administrative data on job stayers' wage changes, with Danish data from the Integrated Database for Labour Market Research (IDA). Country effects dominate sector effects, Danish rigidity is relatively low (29% of workers face real and 22% nominal rigidity), and more firm-level wage agreements in a sector go with less real rigidity.",
+  "summary": "Estimates downward nominal and real wage rigidity for 13 sectors in Belgium, Denmark, Spain and Portugal from job stayers' wage changes (IDA for Denmark). Country effects dominate sector effects, Danish rigidity is relatively low (29% of workers face real and 22% nominal rigidity), and more firm-level agreements go with less real rigidity.",
   "themes": [
    "labor",
    "macro"
   ],
   "data": [
-   "Integrated Database for Labour Market Research (IDA): annual individual earnings collected electronically from the administrative earnings registers at the firms (Denmark)",
-   "Belgian administrative database on labour earnings (about one third of private-sector workers, 1990–2002)",
-   "Portuguese social security records from the Instituto de Informática e Estatística da Solidariedade (10% sample, 2001–2007)",
-   "Muestra Continua de Vidas Laborales 2005 (Spain, 4% sample of individuals related to the Social Security System, 1990–2005)",
-   "Sector-level information on firm-level wage agreements, variable bonus pay and Herfindahl indices (sources not detailed)"
+   "Integrated Database for Labour Market Research (IDA)",
+   "Belgian administrative database on labour earnings",
+   "Portuguese social security records (Instituto de Informática e Estatística da Solidariedade)",
+   "Muestra Continua de Vidas Laborales 2005 (Spain)",
+   "Sector-level data on wage agreements, bonus pay and Herfindahl indices (sources not detailed)"
   ],
   "level": "individual",
   "variables": [
    "Outcome: sector-year share of workers subject to downward nominal wage rigidity (DNWR)",
    "Outcome: sector-year share of workers subject to downward real wage rigidity (DRWR)",
    "Key variable: share of sector workers covered by firm-level collective wage agreements",
-   "Key variable: share of variable bonus pay in earnings; product market competition (Herfindahl index)",
-   "Controls: female employment share, age composition, firm size, blue- and white-collar skill shares; country, sector and year fixed effects"
+   "Key variable: bonus pay share of earnings; product market competition (Herfindahl index)",
+   "Controls: workforce composition, firm size; country, sector and year fixed effects"
   ],
   "period": "1990–2007 (study period for all four countries)",
   "sample_size": "4.1 million individual wage observations for Denmark",
@@ -95,13 +95,13 @@
   ]
  },
  "zh": {
-  "summary": "利用留任者工资变化的行政数据，估计比利时、丹麦、西班牙和葡萄牙 13 个行业的向下名义和实际工资刚性，其中丹麦数据来自 Integrated Database for Labour Market Research（IDA）。国家效应远超行业效应；丹麦的刚性相对较低（29% 的工人受实际刚性影响，22% 受名义刚性影响）；行业中企业层面工资协议越多，实际工资刚性越低。",
+  "summary": "利用留任者的工资变化（丹麦数据来自 IDA），估计比利时、丹麦、西班牙和葡萄牙 13 个行业的向下名义和实际工资刚性。国家效应远超行业效应；丹麦的刚性相对较低（29% 的工人受实际刚性影响，22% 受名义刚性影响）；企业层面协议越多，实际工资刚性越低。",
   "variables": [
    "结果变量：行业—年份中受向下名义工资刚性（DNWR）影响的工人比例",
    "结果变量：行业—年份中受向下实际工资刚性（DRWR）影响的工人比例",
    "关键变量：行业中受企业层面集体工资协议覆盖的工人比例",
-   "关键变量：浮动奖金占收入的比例；产品市场竞争（Herfindahl 指数）",
-   "控制变量：女性就业比例、年龄构成、企业规模、蓝领与白领的技能比例；国家、行业和年份固定效应"
+   "关键变量：奖金占收入的比例；产品市场竞争（Herfindahl 指数）",
+   "控制变量：劳动力构成、企业规模；国家、行业和年份固定效应"
   ],
   "period": "1990–2007 年（四国整体研究期间）",
   "sample_size": "丹麦 410 万个个人工资观测值",

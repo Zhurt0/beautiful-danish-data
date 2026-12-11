@@ -6,26 +6,26 @@
   "journal": "Journal of the European Economic Association",
   "group": "general",
   "title": "Housing Wealth or Collateral: How Home Value Shocks Drive Home Equity Extraction and Spending",
-  "summary": "Links a Danish panel survey of home owners' subjective expectations about their home's value to tax-return and mortgage-bank records to test whether unanticipated home value changes drive equity extraction and spending. Unanticipated gains raise mortgage debt and spending by about 3–5% of the gain, while losses have no effect; the response comes from young, high loan-to-value owners taking out new mortgages and is amplified for fixed-rate borrowers with an incentive to refinance.",
+  "summary": "Links a Danish panel survey of home owners' subjective expectations about their home's value to tax-return and mortgage-bank records to test whether unanticipated home value changes drive equity extraction and spending. Unanticipated gains raise mortgage debt and spending by about 3–5% of the gain, while losses have no effect.",
   "themes": [
    "household-finance",
    "housing"
   ],
   "data": [
-   "Longitudinal telephone survey with probabilistic questions on expected home values and incomes, conducted by Epinion A/S in weeks 4–9 of 2011–2015",
-   "Merged administrative registers from Statistics Denmark: demographics (age, sex, education, household composition, address and moving date) and income and wealth from income-tax returns (Danish Tax Agency, SKAT)",
-   "Mortgage loan data from the five largest mortgage banks, collected by Finance Denmark (principal, outstanding debt, coupon rate, interest rate terms, issue and closing dates, LTV)",
-   "Tax authority records of deductions for home maintenance and improvement and for cleaning and housing services",
-   "Municipal-level house price index published by Finance Denmark (instrument in a robustness check)"
+   "Longitudinal telephone survey on expected home values and incomes (Epinion A/S)",
+   "Statistics Denmark demographic registers; income and wealth from tax returns (SKAT)",
+   "Mortgage loan data from the five largest mortgage banks (Finance Denmark)",
+   "Tax authority records of home improvement and housing-service deductions",
+   "Municipal house price index (Finance Denmark)"
   ],
   "level": "individual",
   "variables": [
-   "Key variable: unanticipated home value change (realised change minus subjectively expected change elicited with probabilistic survey questions)",
+   "Key variable: unanticipated home value change (realised minus subjectively expected change)",
    "Outcome: mortgage debt growth from mortgage-bank records",
    "Outcome: growth in imputed total spending and in tax-deductible home improvement spending",
    "Outcome: changes in net bank assets and in financial assets",
-   "Controls: anticipated home value change, anticipated and unanticipated income changes, subjective variances, economic sentiment, year and municipality fixed effects",
-   "Key variable: incentive to refinance a fixed-rate mortgage (rule of thumb on loan size, time to maturity and rate gap)"
+   "Controls: anticipated home value change, income changes, subjective variances, fixed effects",
+   "Key variable: incentive to refinance a fixed-rate mortgage"
   ],
   "period": "2008–2014 (register data; mortgage data 2009–2014; survey waves 2011–2015)",
   "sample_size": "12,949 observations for 5,353 individuals",
@@ -145,14 +145,14 @@
   ]
  },
  "zh": {
-  "summary": "将丹麦一项询问房主对自家房屋价值主观预期的面板调查与纳税申报和抵押贷款银行记录相链接，检验未预期的房价变化是否会推动房屋净值提取和消费支出。未预期的房价上涨使抵押贷款债务和支出增加约为涨幅的 3–5%，房价下跌则没有影响；这一反应来自年轻、贷款价值比（LTV）高并新办抵押贷款的房主，在有再融资动机的固定利率抵押贷款借款人中更为明显。",
+  "summary": "将丹麦一项询问房主对自家房屋价值主观预期的面板调查与纳税申报和抵押贷款银行记录相链接，检验未预期的房价变化是否会推动房屋净值提取和消费支出。未预期的房价上涨使抵押贷款债务和支出增加约为涨幅的 3–5%，房价下跌则没有影响。",
   "variables": [
-   "关键变量：未预期的房价变化（实际变化减去通过概率式调查问题得到的主观预期变化）",
+   "关键变量：未预期的房价变化（实际变化减去主观预期变化）",
    "结果变量：根据抵押贷款银行记录计算的抵押贷款债务增长",
    "结果变量：推算的总支出增长以及可抵税的住房修缮支出增长",
    "结果变量：银行净资产和金融资产的变化",
-   "控制变量：预期的房价变化、预期与未预期的收入变化、主观方差、经济信心，以及年份和市镇固定效应",
-   "关键变量：固定利率抵押贷款的再融资动机（基于贷款规模、剩余期限和利差的经验法则）"
+   "控制变量：预期的房价变化、收入变化、主观方差、固定效应",
+   "关键变量：固定利率抵押贷款的再融资动机"
   ],
   "period": "2008–2014 年（登记数据；抵押贷款数据 2009–2014 年；调查轮次 2011–2015 年）",
   "sample_size": "5,353 人的 12,949 个观测值",

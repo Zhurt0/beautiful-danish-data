@@ -6,26 +6,26 @@
   "journal": "Journal of the European Economic Association",
   "group": "general",
   "title": "Motherhood and the Gender Productivity Gap",
-  "summary": "Links Danish matched employer–employee registers to firm accounts and estimates production functions to compare women's relative productivity with their relative pay. Women are about 8 percent less productive than comparable men, which explains almost two thirds of the residual gender pay gap; the gap is driven by mothers, whose lower pay is fully matched by lower productivity, while women without children are as productive as men but paid less.",
+  "summary": "Links Danish matched employer–employee registers to firm accounts to compare women's relative productivity and pay. Women are about 8 percent less productive than comparable men, explaining almost two thirds of the residual gender pay gap; mothers' lower pay is fully matched by lower productivity, while childless women are paid less despite equal productivity.",
   "themes": [
    "gender",
    "labor",
    "firms"
   ],
   "data": [
-   "eIncome register: monthly employer-reported pay, occupation and hours for all employees in Denmark (from 2008)",
-   "Integrated Database for Labour Market Research (IDA): annual employment with bracketed hours, plus demographics, children's birthdates, year of marriage, education and labour market experience",
-   "Firm accounts statistics (Regnskabsstatistikken, FIRE): revenue, intermediate inputs, capital and investment",
-   "US American Community Survey sample of Goldin (2014) (pay-gap comparison) and O*NET occupational flexibility measures from Goldin (2014)"
+   "eIncome register",
+   "Integrated Database for Labour Market Research (IDA)",
+   "Firm accounts statistics, Regnskabsstatistikken (FIRE)",
+   "American Community Survey and O*NET flexibility measures from Goldin (2014)"
   ],
   "level": "both",
   "variables": [
-   "Outcome: firm value added (revenue minus intermediate inputs) in a translog production function",
-   "Key variable: relative productivity of female labour (β), estimated from female and male efficiency units within the firm",
+   "Outcome: firm value added in a translog production function",
+   "Key variable: relative productivity of female labour (β) within the firm",
    "Comparison: residual gender pay gap conditional on the same observables",
    "Key variable: parenthood status (mothers, women without children, fathers) by age group",
-   "Controls: age, experience, education, hours, 3-digit ISCO occupation and year in efficiency units; 2-digit industry fixed effects",
-   "Controls: Olley–Pakes control function in investment and capital for sorting of women into less productive firms"
+   "Controls: age, experience, education, hours, ISCO occupation, year; industry fixed effects",
+   "Controls: Olley–Pakes control function for sorting of women into less productive firms"
   ],
   "period": "2000–2011 (eIncome-based estimates from 2008)",
   "sample_size": "852,729 observations in the baseline production-function estimates (258,978 in the 2008+ eIncome sample); 15,613,056 observations in the conditional pay-gap regressions",
@@ -137,14 +137,14 @@
   ]
  },
  "zh": {
-  "summary": "将丹麦雇主—雇员匹配登记数据与企业财务账目相链接，通过估计生产函数比较女性的相对生产率与相对工资。女性的生产率比可比男性低约 8%，可解释剩余性别工资差距的近三分之二；这一差距由母亲驱动，她们较低的工资完全对应于较低的生产率，而没有孩子的女性生产率与男性相当，工资却更低。",
+  "summary": "将丹麦雇主—雇员匹配登记数据与企业财务账目相链接，比较女性的相对生产率与相对工资。女性的生产率比可比男性低约 8%，可解释剩余性别工资差距的近三分之二；母亲较低的工资完全对应于较低的生产率，而没有孩子的女性生产率与男性相当，工资却更低。",
   "variables": [
-   "结果变量：超越对数（translog）生产函数中的企业增加值（收入减去中间投入）",
-   "关键变量：女性劳动的相对生产率（β），根据企业内女性和男性的效率单位估计",
+   "结果变量：超越对数（translog）生产函数中的企业增加值",
+   "关键变量：企业内女性劳动的相对生产率（β）",
    "比较：以相同可观测变量为条件的剩余性别工资差距",
    "关键变量：按年龄组划分的为人父母状态（母亲、无子女女性、父亲）",
-   "控制变量：效率单位中的年龄、经验、教育、工时、3 位数 ISCO 职业和年份；2 位数行业固定效应",
-   "控制变量：基于投资和资本的 Olley–Pakes 控制函数，用于处理女性向低生产率企业的分选"
+   "控制变量：年龄、经验、教育、工时、ISCO 职业、年份；行业固定效应",
+   "控制变量：Olley–Pakes 控制函数，用于处理女性向低生产率企业的分选"
   ],
   "period": "2000–2011 年（基于 eIncome 的估计始于 2008 年）",
   "sample_size": "基准生产函数估计有 852,729 个观测值（2008 年及以后的 eIncome 样本为 258,978 个）；条件工资差距回归有 15,613,056 个观测值",

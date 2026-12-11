@@ -6,25 +6,25 @@
   "journal": "AEJ: Macroeconomics (forthcoming)",
   "group": "aej",
   "title": "How Worker Productivity and Wages Grow with Tenure and Experience: The Firm Perspective",
-  "summary": "Fields a survey of managers and owners at a representative sample of Danish firms in 2020, linked to employer-employee registers, asking how long a new hire in the firm's most common occupation needs to reach maximal productivity given prior relevant experience. Productivity initially grows faster than wages, prior experience shortens the tenure needed but less than one for one, and productivity returns to tenure are two to three times wage returns.",
+  "summary": "Surveys managers and owners at a representative sample of Danish firms in 2020, linked to employer-employee registers, on how long a new hire in the firm's most common occupation needs to reach maximal productivity. Productivity initially grows faster than wages, and productivity returns to tenure are two to three times wage returns.",
   "themes": [
    "labor",
    "firms"
   ],
   "data": [
-   "Danish Firm Survey (2020), designed by the authors and fielded by the survey agency Epinion",
-   "Experian KOB database (firm age, size, ownership type, industry)",
+   "Danish Firm Survey (2020), fielded by Epinion",
+   "Experian KOB database",
    "Population demographics register (BEF)",
-   "Detailed wage-earner data from the e-Income register (BFL)",
+   "e-Income register (BFL)",
    "IDA jobs (IDAN)"
   ],
   "level": "both",
   "variables": [
-   "Outcome: tenure a new hire in the firm's most common occupation needs to reach maximal productivity, by years of prior relevant experience (survey)",
-   "Outcome: wages offered to new hires by prior experience relative to wages at maximal productivity (survey)",
-   "Key variable: estimated productivity and wage returns to tenure and to sector-specific experience",
-   "Comparison: survey answers validated against registry data on each firm's most common occupation and new hires' relative wages",
-   "Key variable: separation rates by occupation group and tenure from registry data (used for calibration)"
+   "Outcome: tenure a new hire needs to reach maximal productivity, by prior experience (survey)",
+   "Outcome: new hires' wage offers by experience, relative to wages at maximal productivity",
+   "Key variable: productivity and wage returns to tenure and sector-specific experience",
+   "Comparison: survey answers validated against registry data",
+   "Key variable: registry separation rates by occupation group and tenure (calibration)"
   ],
   "period": "Survey fielded November 2020 (reminders to February 2021); registry data 2008–2018",
   "sample_size": "2,747 complete firm responses (18.3% response rate among 15,000 invited firms)",
@@ -109,13 +109,13 @@
   ]
  },
  "zh": {
-  "summary": "2020 年向具有代表性的丹麦企业样本的经理和所有者发放调查，并与雇主-雇员登记数据相链接，询问企业最常见职业中的新雇员在具备不同相关既往经验时需要多久才能达到最高生产率。生产率最初比工资增长更快；既往经验能缩短所需任期，但并非一比一；生产率的任期回报是工资任期回报的二到三倍。",
+  "summary": "2020 年向具有代表性的丹麦企业样本的经理和所有者发放调查，并与雇主-雇员登记数据相链接，询问企业最常见职业中的新雇员需要多久才能达到最高生产率。生产率最初比工资增长更快；生产率的任期回报是工资任期回报的二到三倍。",
   "variables": [
-   "结果变量：企业最常见职业的新雇员按相关既往经验年数划分、达到最高生产率所需的任期（调查）",
-   "结果变量：按既往经验向新雇员提供的工资相对于达到最高生产率时工资的比例（调查）",
-   "关键变量：估计的任期和行业特定经验的生产率回报与工资回报",
-   "比较：用登记数据中各企业最常见职业和新雇员相对工资验证调查回答",
-   "关键变量：利用登记数据按职业组和任期估计的离职率（用于校准）"
+   "结果变量：新雇员达到最高生产率所需的任期，按既往经验划分（调查）",
+   "结果变量：按经验向新雇员提供的工资，相对于达到最高生产率时的工资",
+   "关键变量：任期和行业特定经验的生产率回报与工资回报",
+   "比较：用登记数据验证调查回答",
+   "关键变量：登记数据中按职业组和任期计算的离职率（用于校准）"
   ],
   "period": "调查于 2020 年 11 月发放（提醒持续至 2021 年 2 月）；登记数据为 2008–2018 年",
   "sample_size": "2,747 份完整企业回复（15,000 家受邀企业，回复率 18.3%）",

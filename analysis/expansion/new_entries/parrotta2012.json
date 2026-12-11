@@ -1,51 +1,51 @@
 {
-  "paper": {
-    "id": "parrotta2012",
-    "authors": "Pierpaolo Parrotta and Dario Pozzoli",
-    "year": 2012,
-    "journal": "RAND Journal of Economics",
-    "group": "general",
-    "title": "The Effect of Learning by Hiring on Productivity",
-    "summary": "Studies interfirm labour mobility as a channel of knowledge transfer, using the Danish employer–employee register for 1995–2005 to follow technicians and highly educated workers recruited from other firms. Structural estimation of the hiring firms' production functions shows that recruiting such knowledge carriers raises the hiring firm's value added by 1–2%, a result confirmed by several robustness checks.",
-    "themes": [
-      "firms",
-      "labor"
-    ],
-    "data": [
-      "Danish employer–employee register (specific registers not stated in the abstract)"
-    ],
-    "level": "firm",
-    "variables": [
-      "Treatment: recruitment of knowledge carriers, i.e. technicians and highly educated workers hired from a donor firm",
-      "Outcome: value added (productivity) of the hiring firm",
-      "Method: structural estimation of the hiring firms' production functions, with several robustness checks"
-    ],
-    "period": "1995–2005",
-    "sample": "Danish firms in the employer–employee register, focusing on hiring firms that recruit technicians and highly educated workers from other firms.",
-    "sample_source": "https://doi.org/10.1111/j.1756-2171.2012.00161.x",
-    "sample_confidence": "abstract"
-  },
-  "zh": {
-    "summary": "把企业间的劳动力流动视为知识转移的渠道，利用 1995–2005 年丹麦雇主—雇员登记数据，追踪从其他企业招聘来的技术人员和高学历工人。对招聘企业生产函数的结构估计表明，招聘这类知识携带者会使招聘企业的增加值提高 1–2%，多项稳健性检验证实了这一结果。",
-    "variables": [
-      "处理：招聘知识携带者，即从来源企业聘用的技术人员和高学历工人",
-      "结果变量：招聘企业的增加值（生产率）",
-      "方法：对招聘企业生产函数的结构估计，并进行多项稳健性检验"
-    ],
-    "period": "1995–2005 年",
-    "sample": "丹麦雇主—雇员登记数据中的企业，重点是从其他企业招聘技术人员和高学历工人的招聘企业。"
-  },
-  "stages": {
-    "stops": [
-      "firm",
-      "work"
-    ],
-    "why": "Hiring technicians and highly educated workers from other firms as a channel of knowledge transfer and firm productivity."
-  },
-  "ack": "",
-  "read": [
-    "https://api.crossref.org/works/10.1111/j.1756-2171.2012.00161.x (abstract of the published RAND Journal of Economics article, 43(1), 167–185)",
-    "https://econpapers.repec.org/paper/hhsaareco/2009_5f011.htm and https://ideas.repec.org/a/bla/randje/v43y2012i1p167-185.html (abstract of the 2009 Aarhus School of Business working paper 09-11)"
+ "paper": {
+  "id": "parrotta2012",
+  "authors": "Pierpaolo Parrotta and Dario Pozzoli",
+  "year": 2012,
+  "journal": "RAND Journal of Economics",
+  "group": "general",
+  "title": "The Effect of Learning by Hiring on Productivity",
+  "summary": "Studies interfirm labour mobility as a channel of knowledge transfer, using the Danish employer–employee register for 1995–2005 to follow technicians and highly educated workers recruited from other firms. Structural estimation of production functions shows that recruiting such knowledge carriers raises the hiring firm's value added by 1–2%.",
+  "themes": [
+   "firms",
+   "labor"
   ],
-  "notes": "No full text could be opened. The published article (Wiley) is paywalled and the Siena repository copy is restricted; the HAL post-print (hal-01514786) returned 503/504 errors to direct downloads and an Anubis bot check to a second fetch, so further attempts were stopped; the Aarhus Pure working-paper page, CORE and EconStor returned bot checks; the original working-paper link (hha.dk) no longer resolves. The entry is therefore based on the published abstract only (sample_confidence 'abstract'): registers, sample size, sample restrictions, variable definitions and the acknowledgment could not be checked, and no codebook definitions are given. The 2009 working-paper abstract adds that it estimates Cobb-Douglas and semi-parametric (Olley-Pakes, Levinsohn-Petrin) production functions and a continuous-treatment matching analysis (generalised propensity score, Hirano and Imbens 2004); this may not match the published version. Level 'firm' is a judgement from the abstract (firm production functions, with recruits identified from employer–employee data). Worth revisiting from the HAL post-print when it can be opened."
+  "data": [
+   "Danish employer–employee register (specific registers not stated in the abstract)"
+  ],
+  "level": "firm",
+  "variables": [
+   "Treatment: hiring knowledge carriers (technicians, highly educated workers) from donor firms",
+   "Outcome: value added (productivity) of the hiring firm",
+   "Method: structural estimation of the hiring firms' production functions"
+  ],
+  "period": "1995–2005",
+  "sample": "Danish firms in the employer–employee register, focusing on hiring firms that recruit technicians and highly educated workers from other firms.",
+  "sample_source": "https://doi.org/10.1111/j.1756-2171.2012.00161.x",
+  "sample_confidence": "abstract"
+ },
+ "zh": {
+  "summary": "把企业间的劳动力流动视为知识转移的渠道，利用 1995–2005 年丹麦雇主—雇员登记数据，追踪从其他企业招聘来的技术人员和高学历工人。对生产函数的结构估计表明，招聘这类知识携带者会使招聘企业的增加值提高 1–2%。",
+  "variables": [
+   "处理：从来源企业招聘知识携带者（技术人员、高学历工人）",
+   "结果变量：招聘企业的增加值（生产率）",
+   "方法：对招聘企业生产函数的结构估计"
+  ],
+  "period": "1995–2005 年",
+  "sample": "丹麦雇主—雇员登记数据中的企业，重点是从其他企业招聘技术人员和高学历工人的招聘企业。"
+ },
+ "stages": {
+  "stops": [
+   "firm",
+   "work"
+  ],
+  "why": "Hiring technicians and highly educated workers from other firms as a channel of knowledge transfer and firm productivity."
+ },
+ "ack": "",
+ "read": [
+  "https://api.crossref.org/works/10.1111/j.1756-2171.2012.00161.x (abstract of the published RAND Journal of Economics article, 43(1), 167–185)",
+  "https://econpapers.repec.org/paper/hhsaareco/2009_5f011.htm and https://ideas.repec.org/a/bla/randje/v43y2012i1p167-185.html (abstract of the 2009 Aarhus School of Business working paper 09-11)"
+ ],
+ "notes": "No full text could be opened. The published article (Wiley) is paywalled and the Siena repository copy is restricted; the HAL post-print (hal-01514786) returned 503/504 errors to direct downloads and an Anubis bot check to a second fetch, so further attempts were stopped; the Aarhus Pure working-paper page, CORE and EconStor returned bot checks; the original working-paper link (hha.dk) no longer resolves. The entry is therefore based on the published abstract only (sample_confidence 'abstract'): registers, sample size, sample restrictions, variable definitions and the acknowledgment could not be checked, and no codebook definitions are given. The 2009 working-paper abstract adds that it estimates Cobb-Douglas and semi-parametric (Olley-Pakes, Levinsohn-Petrin) production functions and a continuous-treatment matching analysis (generalised propensity score, Hirano and Imbens 2004); this may not match the published version. Level 'firm' is a judgement from the abstract (firm production functions, with recruits identified from employer–employee data). Worth revisiting from the HAL post-print when it can be opened."
 }

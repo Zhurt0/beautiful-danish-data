@@ -6,23 +6,23 @@
   "journal": "International Economic Review",
   "group": "general",
   "title": "Does Input Quality Drive Measured Differences in Firm Productivity?",
-  "summary": "Asks whether differences in worker quality explain the large dispersion in measured firm productivity, merging register data on all Danish residents (IDA) with credit-rating agency accounts for firms in eight manufacturing and service industries. Adding detailed human capital measures and the wage bill lowers the average ratio of the 90th to 10th productivity quantiles from 3.27 to 2.68, so input quality matters but leaves most productivity dispersion unexplained.",
+  "summary": "Asks whether worker quality explains the dispersion in measured firm productivity, merging register data on all Danish residents (IDA) with credit-rating agency accounts for firms in eight industries. Adding human capital measures and the wage bill lowers the average 90/10 productivity ratio from 3.27 to 2.68: input quality matters but leaves most dispersion unexplained.",
   "themes": [
    "firms",
    "labor"
   ],
   "data": [
-   "Danish Integrated Database for Labor Market Research (IDA), Statistics Denmark: demographics, schooling, earnings, labour market experience and establishment and firm identifiers for all Danish citizens, 1980–2001",
-   "Accounting data from Købmanstandens Oplysningsbureau (KØB), a Danish credit-rating agency: value added, tangible fixed assets, depreciation and firm age, roughly 1992–2001"
+   "Integrated Database for Labour Market Research (IDA)",
+   "Accounting data from the credit-rating agency Købmanstandens Oplysningsbureau (KØB)"
   ],
   "level": "both",
   "variables": [
    "Outcome: firm value added (log)",
-   "Key variable: labour quality index from firm-level shares of workers by schooling, sex, firm tenure and industry tenure, plus mean experience",
-   "Key variable: firm wage bill (sum of monthly salaries) and wage-bill shares by human capital group",
-   "Key variable: worker wage fixed effects from a panel wage regression, summed at firm level",
-   "Outcome: productivity dispersion (90/10 and 75/25 TFP quantile ratios, SD of log TFP, R²)",
-   "Comparison: benchmark specification adding firm employment growth (Davis–Haltiwanger measure)"
+   "Key variable: labour quality index from worker shares by schooling, sex and tenure",
+   "Key variable: firm wage bill and wage-bill shares by human capital group",
+   "Key variable: worker wage fixed effects, summed at firm level",
+   "Outcome: productivity dispersion (90/10 and 75/25 TFP ratios, SD of log TFP, R²)",
+   "Comparison: benchmark adding firm employment growth (Davis–Haltiwanger)"
   ],
   "period": "1992–2001 (worker histories from 1980)",
   "sample_size": "113 to 710 firms (330 to 2,389 firm-years) per industry; wage fixed effects estimated on 2 million workers observed an average of 6.4 years",
@@ -144,14 +144,14 @@
   ]
  },
  "zh": {
-  "summary": "研究工人质量的差异能否解释企业间测得生产率的巨大离散，将覆盖全部丹麦居民的登记数据（IDA）与信用评级机构提供的企业会计数据合并，覆盖八个制造业和服务业行业。加入详细的人力资本变量和工资总额后，第 90 与第 10 分位生产率之比的平均值从 3.27 降至 2.68：投入质量有作用，但无法解释大部分生产率离散。",
+  "summary": "研究工人质量能否解释企业间测得生产率的离散，将覆盖全部丹麦居民的登记数据（IDA）与信用评级机构提供的八个行业的企业会计数据合并。加入人力资本变量和工资总额后，平均 90/10 生产率之比从 3.27 降至 2.68：投入质量有作用，但无法解释大部分离散。",
   "variables": [
    "结果变量：企业增加值（对数）",
-   "关键变量：由企业内按受教育程度、性别、企业任期和行业任期划分的工人占比以及平均工作经验构造的劳动质量指数",
-   "关键变量：企业工资总额（月薪之和）以及按人力资本组别划分的工资总额占比",
-   "关键变量：面板工资回归估计的工人工资固定效应，在企业层面加总",
-   "结果变量：生产率离散程度（TFP 第 90/10 和 75/25 分位比、对数 TFP 的标准差、R²）",
-   "比较：加入企业就业增长（Davis–Haltiwanger 指标）的基准设定"
+   "关键变量：由按受教育程度、性别和任期划分的工人占比构造的劳动质量指数",
+   "关键变量：企业工资总额以及按人力资本组别划分的工资总额占比",
+   "关键变量：工人工资固定效应，在企业层面加总",
+   "结果变量：生产率离散程度（TFP 90/10 和 75/25 分位比、对数 TFP 的标准差、R²）",
+   "比较：加入企业就业增长（Davis–Haltiwanger）的基准设定"
   ],
   "period": "1992–2001 年（工人历史自 1980 年起）",
   "sample_size": "每个行业 113 至 710 家企业（330 至 2,389 个企业-年观测值）；工资固定效应基于 200 万名平均被观测 6.4 年的工人估计",

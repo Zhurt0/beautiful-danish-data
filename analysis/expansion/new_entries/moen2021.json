@@ -6,26 +6,26 @@
   "journal": "Journal of the European Economic Association",
   "group": "general",
   "title": "Buying First or Selling First in Housing Markets",
-  "summary": "Uses Danish ownership and property-sales registers to show that the share of Copenhagen homeowners who buy their new home before selling the old one moves with the housing cycle, rising in the 2004–2006 boom and falling sharply in the bust. The rest of the paper is a search model, calibrated to Copenhagen, in which buying first congests the buyer side, producing multiple equilibria and large fluctuations.",
+  "summary": "Uses Danish ownership and property-sales registers to show that the share of Copenhagen homeowners who buy before selling rose in the 2004–2006 boom and fell sharply in the bust. The rest of the paper is a calibrated search model in which buying first congests the buyer side, producing multiple equilibria and large fluctuations.",
   "themes": [
    "housing",
    "macro"
   ],
   "data": [
-   "Danish ownership register (EJER): owners of all properties at the end of each year, with owner and property identifiers",
-   "Property sales register (EJSA): all property sales with sale price, agreement and closing dates",
-   "Repeat-sales house price index for single-family houses in Copenhagen (Statistics Denmark)",
+   "Danish ownership register (EJER)",
+   "Property sales register (EJSA)",
+   "Copenhagen repeat-sales house price index (Statistics Denmark)",
    "Transaction volume (Statistics Denmark)",
    "Seller time-on-market and for-sale inventory (Danish Mortgage Banks' Federation)",
-   "Mobility within and between municipalities (Statistics Denmark) and 2012 American Community Survey (ACS) mobility by tenure, for calibration"
+   "Mobility data (Statistics Denmark) and 2012 American Community Survey (ACS)"
   ],
   "level": "individual",
   "variables": [
-   "Outcome: share of moving owners who buy first (by agreement or closing dates), yearly 1993–2008 and quarterly",
+   "Outcome: share of moving owners who buy first, yearly 1993–2008 and quarterly",
    "Key variable: days between the sale of the old property and the purchase of the new one",
-   "Key variable: time-to-sell and time-to-buy proxies (average gap between the two transactions for buy-first and sell-first owners)",
-   "Comparison: Copenhagen house prices, seller time-on-market, for-sale inventory and transaction volume",
-   "Calibration: entry/exit rate (0.0371) and mismatch rate (0.0322) from Danish and US mobility data"
+   "Key variable: time-to-sell and time-to-buy proxies from the gap between the two transactions",
+   "Comparison: Copenhagen house prices, time-on-market, inventory and transaction volume",
+   "Calibration: entry/exit (0.0371) and mismatch (0.0322) rates from Danish and US mobility data"
   ],
   "period": "1993–2008 (ownership and sales registers 1991–2009)",
   "sample_size": "3,312,520 property-year observations on 199,812 properties and 345,943 individual owners; 62 quarters in the time-to-sell and time-to-buy regressions",
@@ -101,12 +101,12 @@
   ]
  },
  "zh": {
-  "summary": "利用丹麦房产所有权登记和房产交易登记表明，哥本哈根房主中先买新房、后卖旧房者所占比例随住房周期变动：在 2004–2006 年的繁荣期上升，在随后的萧条期急剧下降。论文其余部分是一个以哥本哈根为校准对象的搜寻模型：先买后卖使买方一侧拥挤，从而产生多重均衡和大幅波动。",
+  "summary": "利用丹麦房产所有权登记和房产交易登记表明，哥本哈根房主中先买后卖者所占比例在 2004–2006 年的繁荣期上升，在随后的萧条期急剧下降。论文其余部分是一个经过校准的搜寻模型：先买后卖使买方一侧拥挤，从而产生多重均衡和大幅波动。",
   "variables": [
-   "结果变量：先买后卖的换房业主所占比例（按签约日期或交割日期），1993–2008 年的年度及季度数据",
+   "结果变量：先买后卖的换房业主所占比例，1993–2008 年的年度及季度数据",
    "关键变量：出售旧房与购买新房之间相隔的天数",
-   "关键变量：出售耗时和购买耗时的代理变量（先买者和先卖者两笔交易之间的平均间隔）",
-   "比较：哥本哈根房价、卖方挂牌时长、待售存量和成交量",
+   "关键变量：根据两笔交易之间的间隔得出的出售耗时和购买耗时代理变量",
+   "比较：哥本哈根房价、挂牌时长、待售存量和成交量",
    "校准：由丹麦和美国迁移数据得出的进入/退出率（0.0371）和错配率（0.0322）"
   ],
   "period": "1993–2008 年（所有权和交易登记数据为 1991–2009 年）",

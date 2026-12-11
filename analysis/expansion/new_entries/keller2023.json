@@ -6,28 +6,28 @@
   "journal": "Journal of International Economics",
   "group": "field",
   "title": "International Trade and Job Polarization: Evidence at the Worker Level",
-  "summary": "Follows Danish textile and clothing workers after EU import quotas on Chinese goods were removed when China joined the WTO, using IDA employer-employee data linked to firms' 1999 production of quota goods, with an instrumental-variables extension to the whole private sector. Import competition pushed workers out of mid-wage occupations into both low- and high-wage ones, with college education key to moving up, and hit manual-task occupations hardest regardless of routineness.",
+  "summary": "Follows Danish textile and clothing workers after EU quotas on Chinese goods were removed when China joined the WTO, using IDA employer-employee data linked to firms' 1999 production of quota goods. Import competition pushed workers from mid-wage into low- and high-wage occupations, with college education key to moving up, and hit manual-task occupations hardest.",
   "themes": [
    "trade",
    "labor"
   ],
   "data": [
-   "Integrated Database for Labour Market Research (IDA): person, establishment and job files (IDA-personer, IDA-arbejdssteder, IDA-ansættelser)",
-   "Production database (VARES), eight-digit CN products",
+   "Integrated Database for Labour Market Research (IDA)",
+   "Production database (VARES)",
    "Business and accounting statistics (FIRE)",
    "International trade data (UHDI)",
-   "Income registers (union and UI fund membership)",
-   "Système Intégré de Gestion de Licenses (SIGL) EU textile and clothing quota database",
-   "O*NET database (version 14) task content of occupations",
-   "COMTRADE, EUROSTAT and CEPII data for the economy-wide instruments; Goos, Manning and Salomons (2014) routine task intensity and offshorability indices"
+   "Income registers",
+   "EU textile and clothing quota database (SIGL)",
+   "O*NET database",
+   "COMTRADE, EUROSTAT and CEPII data; Goos, Manning and Salomons (2014) task indices"
   ],
   "level": "both",
   "variables": [
-   "Treatment: 1999 employer's revenue share of domestically produced goods subject to MFA quota removal for China (binary version as robustness)",
-   "Outcome: years employed in mid-, high- and low-wage occupations, unemployed or outside the labour force",
-   "Heterogeneity: education (college, vocational, at most high school) and O*NET task content of the 1999 occupation",
-   "Treatment (economy-wide): 1999–2009 change in Chinese import penetration in the worker's six-digit industry, instrumented with Chinese imports in eight other high-income countries",
-   "Controls: worker and period fixed effects; economy-wide: worker, firm and industry characteristics with two-digit industry and occupation fixed effects"
+   "Treatment: 1999 employer's revenue share of goods subject to MFA quota removal for China",
+   "Outcome: years in mid-, high- and low-wage occupations, unemployed or inactive",
+   "Heterogeneity: education and O*NET task content of the 1999 occupation",
+   "Treatment (economy-wide): change in Chinese import penetration in the worker's industry",
+   "Controls: worker and period fixed effects; worker, firm and industry characteristics"
   ],
   "period": "1999–2009 (1990–1999 for placebo tests)",
   "sample_size": "10,487 textile and clothing workers; 900,329 private-sector workers in the economy-wide analysis",
@@ -130,13 +130,13 @@
   ]
  },
  "zh": {
-  "summary": "追踪中国加入 WTO、欧盟取消对中国商品进口配额之后的丹麦纺织和服装业工人，利用与企业 1999 年配额产品生产相链接的 IDA 雇主—雇员数据，并以工具变量方法推广到整个私营部门。进口竞争把工人从中等工资职业推向低工资和高工资职业，大学教育是向上流动的关键；受冲击最重的是体力任务密集型职业，无论这些任务是否属于常规任务。",
+  "summary": "追踪中国加入 WTO、欧盟取消对中国商品配额之后的丹麦纺织和服装业工人，利用与企业 1999 年配额产品生产相链接的 IDA 雇主—雇员数据。进口竞争把工人从中等工资职业推向低工资和高工资职业，大学教育是向上流动的关键；受冲击最重的是体力任务密集型职业。",
   "variables": [
-   "处理：1999 年雇主国内生产的、对华取消 MFA 配额的产品占其收入的比例（稳健性检验中使用二元版本）",
-   "结果变量：在中等、高、低工资职业中就业的年数，以及失业或不在劳动力市场的年数",
-   "异质性：教育程度（大学、职业教育、至多高中）以及 1999 年职业的 O*NET 任务内容",
-   "处理（全经济范围）：工人所在六位数行业 1999–2009 年中国进口渗透率的变化，以其他八个高收入国家自中国的进口作为工具变量",
-   "控制变量：工人和时期固定效应；全经济范围分析中控制工人、企业和行业特征以及两位数行业和职业固定效应"
+   "处理：1999 年雇主收入中对华取消 MFA 配额的产品所占比例",
+   "结果变量：在中等、高、低工资职业中的年数，以及失业或不活跃的年数",
+   "异质性：教育程度以及 1999 年职业的 O*NET 任务内容",
+   "处理（全经济范围）：工人所在行业中国进口渗透率的变化",
+   "控制变量：工人和时期固定效应；工人、企业和行业特征"
   ],
   "period": "1999–2009 年（1990–1999 年用于安慰剂检验）",
   "sample_size": "10,487 名纺织和服装业工人；全经济范围分析中 900,329 名私营部门工人",

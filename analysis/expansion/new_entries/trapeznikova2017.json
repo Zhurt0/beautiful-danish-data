@@ -6,17 +6,17 @@
   "journal": "International Economic Review",
   "group": "general",
   "title": "Employment Adjustment and Labor Utilization",
-  "summary": "Builds a general equilibrium search model in which firms adjust both the number of workers and their hours, calibrated to Danish administrative matched employer–employee data on all private firms in 1999–2006, with hours inferred from mandatory pension contributions. Growth in hours per worker and employment are negatively correlated within firms; hiring costs about two weeks of wages, and a hiring subsidy lowers unemployment while a shorter workweek raises it, both effects being small.",
+  "summary": "Builds a search model in which firms adjust workers and hours, calibrated to Danish employer–employee data on all private firms in 1999–2006. Within firms, hours-per-worker growth and employment growth correlate negatively; hiring costs about two weeks of wages, and a hiring subsidy lowers unemployment while a shorter workweek raises it, both effects being small.",
   "themes": [
    "labor",
    "firms",
    "macro"
   ],
   "data": [
-   "Matched employer–employee panel from administrative records: monthly employment of all individuals in paid employment, with time-consistent firm and worker identifiers",
-   "Firms' mandatory pension contribution data (quarterly), used to construct hours per worker",
-   "Earnings survey: annual paid hours per employee for private firms with more than 10 full-time employees",
-   "VAT statistics: quarterly purchases and sales of VAT-liable businesses, 2002–2006",
+   "Monthly matched employer–employee panel from administrative records",
+   "Firms' mandatory pension contribution data",
+   "Earnings survey",
+   "VAT statistics",
    "Quarterly firm payroll costs"
   ],
   "level": "firm",
@@ -24,8 +24,8 @@
    "Key variable: quarterly hours per worker (lower bound from pension contributions)",
    "Key variable: firm employment, hires and separations (monthly)",
    "Outcome: firm-level correlation between growth in hours per worker and employment growth",
-   "Key variable: labour productivity (value added per hour) and hourly wage (payroll costs per hour)",
-   "Calibration targets: worker and job flow rates, firm size distribution, distribution of employment growth",
+   "Key variable: labour productivity (value added per hour) and hourly wage",
+   "Calibration targets: worker and job flows, firm size and employment growth distributions",
    "Counterfactual: hiring subsidy and a reduction in the official workweek"
   ],
   "period": "1999–2006",
@@ -126,13 +126,13 @@
   ]
  },
  "zh": {
-  "summary": "构建一个企业可同时调整雇员人数和工作时长的一般均衡搜寻模型，并用丹麦 1999–2006 年覆盖全部私营企业的行政雇主-雇员匹配数据进行校准，工时由强制性养老金缴费推算。企业内部人均工时增长与就业增长呈负相关；招聘一名工人的成本约为两周工资；招聘补贴会降低失业，而缩短法定工作周会提高失业，但两者的效应都很小。",
+  "summary": "构建一个企业可调整雇员人数和工作时长的搜寻模型，并用丹麦 1999–2006 年覆盖全部私营企业的雇主—雇员数据进行校准。企业内部人均工时增长与就业增长呈负相关；招聘成本约为两周工资；招聘补贴会降低失业，而缩短法定工作周会提高失业，但两者的效应都很小。",
   "variables": [
    "关键变量：季度人均工时（由养老金缴费推算的下限）",
    "关键变量：企业就业人数、招聘和离职（月度）",
    "结果变量：企业层面人均工时增长与就业增长之间的相关性",
-   "关键变量：劳动生产率（每小时增加值）和小时工资（每小时工资成本）",
-   "校准目标：工人流动和岗位流动率、企业规模分布、就业增长分布",
+   "关键变量：劳动生产率（每小时增加值）和小时工资",
+   "校准目标：工人流动和岗位流动、企业规模分布和就业增长分布",
    "反事实：招聘补贴以及缩短法定工作周"
   ],
   "period": "1999–2006 年",

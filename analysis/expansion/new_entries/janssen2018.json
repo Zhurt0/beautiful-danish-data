@@ -6,16 +6,16 @@
   "journal": "Journal of the European Economic Association",
   "group": "general",
   "title": "The Decentralization of Wage Bargaining and Income Losses after Worker Displacement",
-  "summary": "Uses Danish administrative data and a major reform in manufacturing that moved wage setting from highly centralised national bargaining to a decentralised system centred on firm-level bargaining to study the costs of job displacement. Displaced workers' income losses were small under centralised bargaining but rose substantially after decentralisation, mainly through worse wage growth, and did not rise in sectors without a comparable bargaining change.",
+  "summary": "Uses Danish administrative data and a manufacturing reform that moved wage setting from centralised national bargaining to firm-level bargaining to study the costs of job displacement. Displaced workers' income losses were small under centralised bargaining but rose substantially after decentralisation, mainly through worse wage growth, and did not rise in sectors without a comparable change.",
   "themes": [
    "labor"
   ],
   "data": [
-   "Danish administrative data on displaced workers; specific registers not stated in the abstract"
+   "Danish administrative data on displaced workers (registers not stated in the abstract)"
   ],
   "level": "individual",
   "variables": [
-   "Treatment: reform decentralising wage bargaining in the Danish manufacturing sector (from national-level to firm-level bargaining)",
+   "Treatment: manufacturing reform moving wage bargaining from national to firm level",
    "Outcome: income losses of displaced workers",
    "Outcome: wage growth of displaced workers",
    "Comparison: sectors not affected by a comparable change in the wage bargaining system",
@@ -26,9 +26,9 @@
   "sample_confidence": "abstract"
  },
  "zh": {
-  "summary": "利用丹麦行政数据以及制造业的一项重大改革（工资决定从全国层面高度集中的谈判转向以企业层面谈判为主的分散体制），研究被裁员（job displacement）的代价。在集中谈判体制下，被裁员工人的收入损失很小；分散化之后这一损失大幅增加，主要原因是其工资增长变差；而在未发生类似谈判制度变化的行业中，损失并未增加。",
+  "summary": "利用丹麦行政数据以及制造业的一项改革（工资决定从全国层面的集中谈判转向企业层面谈判），研究被裁员（job displacement）的代价。在集中谈判体制下，被裁员工人的收入损失很小；分散化之后这一损失大幅增加，主要原因是其工资增长变差；而在未发生类似变化的行业中，损失并未增加。",
   "variables": [
-   "处理：丹麦制造业工资谈判分散化改革（从全国层面谈判转向企业层面谈判）",
+   "处理：制造业工资谈判从全国层面转向企业层面的改革",
    "结果变量：被裁员工人的收入损失",
    "结果变量：被裁员工人的工资增长",
    "比较：未受类似工资谈判制度变化影响的行业",

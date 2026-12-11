@@ -6,27 +6,27 @@
   "journal": "Journal of the European Economic Association",
   "group": "general",
   "title": "When It Hurts the Most: Timing of Parental Job Loss and a Child's Education",
-  "summary": "Exploits plant closures in Danish administrative data to estimate how the timing of parental job loss affects children's education, matching treated to similar untreated children and differencing out selection with children whose parents lost jobs after compulsory schooling. Job loss in infancy lowers ninth-grade mathematics by 0.04 standard deviations, raises non-completion by 1 percentage point and cuts general upper-secondary enrolment by 1.4 points, driven by liquidity-constrained families.",
+  "summary": "Exploits plant closures in Danish administrative data to estimate how the timing of parental job loss affects children's education. Job loss in infancy lowers ninth-grade mathematics by 0.04 standard deviations, raises non-completion by 1 percentage point and cuts general upper-secondary enrolment by 1.4 points, driven by liquidity-constrained families.",
   "themes": [
    "children",
    "education",
    "labor"
   ],
   "data": [
-   "Civil registration system: unique personal identification numbers since 1968, linking children to parents",
-   "School records reported by educational institutions to the Ministry of Education: grade 9 teacher assessments and examination marks, educational spells and enrolment (2002–2018)",
-   "Matched employer–employee register data on the universe of workers, job spells and plants (1980–2017)",
-   "Earnings, unemployment and income registers, with tax-assessed asset values, sickness benefits, area of residence and marital and cohabitation status",
-   "Municipal childcare coverage over time (heterogeneity analysis)"
+   "Civil registration system, linking children to parents",
+   "School records reported to the Ministry of Education",
+   "Matched employer–employee register data",
+   "Earnings, unemployment and income registers",
+   "Municipal childcare coverage"
   ],
   "level": "individual",
   "variables": [
    "Treatment: parental job loss through a plant closure (mother or father, not both)",
-   "Key variable: child's age at closure, grouped as infancy (0–1), early (2–5), mid (6–11) and late childhood (12–16), with ages 17–22 as the reference group",
-   "Comparison: matched children of non-displaced workers with placebo closure years (same age, gender and cohort)",
+   "Key variable: child's age at closure (0–1, 2–5, 6–11, 12–16; reference 17–22)",
+   "Comparison: matched children of non-displaced workers with placebo closure years",
    "Outcome: grade 9 test-taking and standardised teacher assessment in mathematics",
-   "Outcome: educational disruption and enrolment at age 16 (dropout, vocational and general upper-secondary programmes)",
-   "Outcome (mechanisms): parental earnings, unemployment, family income, assets, cohabitation and sickness benefits"
+   "Outcome: dropout and vocational or general upper-secondary enrolment at age 16",
+   "Outcome (mechanisms): parental earnings, unemployment, family income and assets"
   ],
   "period": "1980–2018 (job spells 1980–2017; plant closures 1986–2017; grade 9 records 2002–2018)",
   "sample_size": "130,927 matched treatment–control pairs of children (133,805 treated children before matching); 261,854 children in the test-taking regressions",
@@ -148,14 +148,14 @@
   ]
  },
  "zh": {
-  "summary": "利用丹麦行政数据中的工厂关闭事件，估计父母失业的时间点如何影响子女的教育：将受影响儿童与相似的未受影响儿童匹配，并以父母在子女完成义务教育后才失业的儿童来剔除选择偏差。婴儿期经历父母失业会使九年级数学成绩下降 0.04 个标准差、未完成九年级评估的概率上升 1 个百分点、进入普通高中课程的比例下降 1.4 个百分点，这些效应由流动性受约束的家庭驱动。",
+  "summary": "利用丹麦行政数据中的工厂关闭事件，估计父母失业的时间点如何影响子女的教育。婴儿期经历父母失业会使九年级数学成绩下降 0.04 个标准差、未完成九年级评估的概率上升 1 个百分点、进入普通高中课程的比例下降 1.4 个百分点，这些效应由流动性受约束的家庭驱动。",
   "variables": [
    "处理：因工厂关闭导致的父母失业（母亲或父亲之一，而非两者）",
-   "关键变量：工厂关闭时子女的年龄，分为婴儿期（0–1 岁）、幼儿期（2–5 岁）、童年中期（6–11 岁）和童年后期（12–16 岁），以 17–22 岁为参照组",
-   "比较：与之匹配、被赋予安慰剂关闭年份的未失业工人子女（年龄、性别和出生队列相同）",
+   "关键变量：工厂关闭时子女的年龄（0–1、2–5、6–11、12–16 岁；参照组 17–22 岁）",
+   "比较：与之匹配、被赋予安慰剂关闭年份的未失业工人子女",
    "结果变量：九年级是否参加评估以及标准化的数学教师评分",
-   "结果变量：16 岁时的学业中断和入学状况（辍学、职业教育和普通高中课程）",
-   "结果变量（机制）：父母劳动收入、失业、家庭收入、资产、同居状况和疾病津贴"
+   "结果变量：16 岁时的辍学以及职业教育或普通高中课程入学状况",
+   "结果变量（机制）：父母劳动收入、失业、家庭收入和资产"
   ],
   "period": "1980–2018 年（工作记录 1980–2017 年；工厂关闭 1986–2017 年；九年级记录 2002–2018 年）",
   "sample_size": "130,927 对匹配的处理—对照儿童（匹配前有 133,805 名受处理儿童）；参加评估回归中有 261,854 名儿童",

@@ -6,23 +6,23 @@
   "journal": "Quantitative Economics",
   "group": "general",
   "title": "Inequality and Dynamics of Earnings and Disposable Income in Denmark 1987–2016",
-  "summary": "Documents the distribution and dynamics of earnings and disposable income in Denmark from 1987 to 2016 with administrative tax records covering the whole population aged 25–55. Earnings inequality rose, with dispersion concentrated in the bottom half, and earnings growth shows business-cycle-dependent skewness and strong excess kurtosis, whereas disposable income growth is much less dispersed, barely skewed and far less kurtotic, pointing to taxes and transfers as a powerful buffer.",
+  "summary": "Documents the distribution and dynamics of Danish earnings and disposable income in 1987–2016 using tax records on everyone aged 25–55. Earnings inequality rose and earnings growth shows cyclical skewness and strong excess kurtosis, whereas disposable income growth is much less dispersed, skewed and kurtotic, pointing to taxes and transfers as a powerful buffer.",
   "themes": [
    "inequality",
    "labor"
   ],
   "data": [
-   "Earnings records compiled by the Danish Tax Agency from employer reports for all employees",
-   "Annual income tax returns (total income including transfers, and tax payments; mostly third-party reported)",
-   "Population register (links individuals to partners)",
+   "Employer-reported earnings records (Danish Tax Agency)",
+   "Annual income tax returns",
+   "Population register",
    "Consumer price index and annual GDP growth"
   ],
   "level": "individual",
   "variables": [
    "Outcome: individual pre-tax earnings (third-party reported by employers)",
-   "Outcome: individual disposable income (all personal income minus taxes, interest payments and alimony)",
-   "Key variable: 1-year and 5-year growth of residualised log income (net of age dummies by year and gender)",
-   "Key variable: moments of the growth distribution: p90–p10 dispersion, Kelley's skewness, excess Crow–Siddiqui kurtosis",
+   "Outcome: individual disposable income (income minus taxes, interest and alimony)",
+   "Key variable: 1-year and 5-year growth of residualised log income",
+   "Key variable: growth moments (p90–p10, Kelley's skewness, excess Crow–Siddiqui kurtosis)",
    "Comparison: men vs women, permanent income and age groups, individuals vs households",
    "Key variable: log GDP growth (business cycle)"
   ],
@@ -118,12 +118,12 @@
   ]
  },
  "zh": {
-  "summary": "利用覆盖 25–55 岁丹麦全体人口的行政税务记录，记录 1987–2016 年丹麦劳动收入和可支配收入的分布及动态。劳动收入不平等上升，离散度集中在分布的下半部分，劳动收入增长呈现随经济周期变化的偏度和很强的超额峰度；而可支配收入增长的离散度小得多、几乎没有偏度、峰度也低得多，表明税收和转移支付起到了强有力的缓冲作用。",
+  "summary": "利用覆盖 25–55 岁全体人口的税务记录，记录 1987–2016 年丹麦劳动收入和可支配收入的分布及动态。劳动收入不平等上升，劳动收入增长呈现随经济周期变化的偏度和很强的超额峰度；而可支配收入增长的离散度、偏度和峰度都小得多，表明税收和转移支付起到了强有力的缓冲作用。",
   "variables": [
    "结果变量：个人税前劳动收入（由雇主第三方申报）",
-   "结果变量：个人可支配收入（全部个人收入减去税收、利息支付和赡养费）",
-   "关键变量：残差化对数收入的 1 年和 5 年增长（按年份和性别剔除年龄虚拟变量后）",
-   "关键变量：增长分布的矩：p90–p10 离散度、Kelley 偏度、超额 Crow–Siddiqui 峰度",
+   "结果变量：个人可支配收入（收入减去税收、利息和赡养费）",
+   "关键变量：残差化对数收入的 1 年和 5 年增长",
+   "关键变量：增长分布的矩（p90–p10、Kelley 偏度、超额 Crow–Siddiqui 峰度）",
    "比较：男性与女性、持久收入和年龄组、个人与家庭",
    "关键变量：对数 GDP 增长（经济周期）"
   ],

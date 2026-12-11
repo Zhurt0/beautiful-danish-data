@@ -6,20 +6,20 @@
   "journal": "Journal of Econometrics",
   "group": "field",
   "title": "Dynamic Binary Outcome Models with Maximal Heterogeneity",
-  "summary": "Studies identification and estimation of a first-order Markov binary outcome model that leaves the joint distribution of initial conditions and transition probabilities unrestricted, showing how identification depends on panel length. Among 2,571 Danish men aged 25 in 1980 with high school education who stayed married to the same wife until 2003, yearly unemployment dynamics are very heterogeneous, and the response to the business cycle differs widely across workers.",
+  "summary": "Studies identification and estimation of a first-order Markov binary outcome model that leaves the joint distribution of initial conditions and transition probabilities unrestricted. Among 2,571 Danish men aged 25 in 1980 who stayed married to the same wife until 2003, yearly unemployment dynamics and responses to the business cycle are very heterogeneous.",
   "themes": [
    "labor",
    "methods"
   ],
   "data": [
-   "Danish administrative panel following the whole population of about five million from 1980 onwards (specific registers not named in the paper)",
-   "Aggregate unemployment rate (business-cycle covariate)"
+   "Danish administrative population panel (registers not named in the paper)",
+   "Aggregate unemployment rate"
   ],
   "level": "individual",
   "variables": [
    "Outcome: indicator for any unemployment in the year",
-   "Estimated: type-specific initial unemployment probability and transition probabilities Pr(U|E) and Pr(U|U), from a discrete mixture with S points of support",
-   "Key variable: previous year's unemployment status (state dependence; marginal dynamic effect H − G)",
+   "Estimated: type-specific initial unemployment and transition probabilities Pr(U|E), Pr(U|U)",
+   "Key variable: previous year's unemployment status (state dependence)",
    "Covariates: age and the aggregate unemployment rate, with type-specific coefficients"
   ],
   "period": "1980–2003",
@@ -91,11 +91,11 @@
   ]
  },
  "zh": {
-  "summary": "研究一阶马尔可夫二元结果模型的识别与估计：该模型对初始状态与转移概率的联合分布不加限制，文章说明识别如何取决于面板长度。在 1980 年时 25 岁、具有高中教育且直到 2003 年一直与同一妻子保持婚姻的 2,571 名丹麦男性中，逐年失业动态高度异质，对经济周期的反应也因人而异、差别很大。",
+  "summary": "研究一阶马尔可夫二元结果模型的识别与估计：该模型对初始状态与转移概率的联合分布不加限制。在 1980 年时 25 岁、直到 2003 年一直与同一妻子保持婚姻的 2,571 名丹麦男性中，逐年失业动态及其对经济周期的反应高度异质。",
   "variables": [
    "结果变量：当年是否有过失业",
-   "估计对象：各类型的初始失业概率以及转移概率 Pr(U|E) 和 Pr(U|U)（具有 S 个支撑点的离散混合分布）",
-   "关键变量：上一年的失业状态（状态依赖，边际动态效应 H − G）",
+   "估计对象：各类型的初始失业概率以及转移概率 Pr(U|E) 和 Pr(U|U)",
+   "关键变量：上一年的失业状态（状态依赖）",
    "协变量：年龄和总体失业率，其系数因类型而异"
   ],
   "period": "1980–2003 年",

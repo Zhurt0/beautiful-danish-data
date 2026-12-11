@@ -6,7 +6,7 @@
   "journal": "American Economic Review (forthcoming)",
   "group": "top5",
   "title": "Eclipse of Rent-Sharing: The Effects of Managers' Business Education on Wages and the Labor Share in the US and Denmark",
-  "summary": "Studies CEOs with business degrees using US Census data on publicly listed firms and Danish employer–employee registers for private firms in 1995–2011. Five years after a business manager replaces a non-business one, wages are about 3% lower and the labour share 3 percentage points lower in Denmark (6% and 5 points in the US), with no gain in output or investment, and business managers do not share export-driven profits with workers.",
+  "summary": "Studies CEOs with business degrees using Danish employer–employee registers for private firms in 1995–2011 and US Census data on listed firms. Five years after a business manager replaces a non-business one, wages in Denmark are about 3% lower and the labour share 3 percentage points lower, with no gain in output or investment.",
   "themes": [
    "labor",
    "firms",
@@ -14,12 +14,12 @@
   ],
   "data": [
    "Firm Statistics Register (FirmStat)",
-   "Integrated Database for Labor Market Research (IDA)",
+   "Integrated Database for Labour Market Research (IDA)",
    "Education register (UDDA)",
-   "Firm-Integrated Database for Labor Market Research (FIDA)",
+   "Firm-Integrated Database for Labour Market Research (FIDA)",
    "Danish firm registers with balance-sheet and income-statement data",
-   "Firm-specific export demand shocks by destination and six-digit product (data shared by Jakob Munch)",
-   "BoardEx biographical data on US CEOs and board directors",
+   "Firm-specific export demand shocks (data shared by Jakob Munch)",
+   "BoardEx data on US CEOs and board directors",
    "Compustat",
    "US Census Longitudinal Business Database (LBD) and Business Register (SSEL)",
    "Longitudinal Employer Household Dynamics (LEHD)",
@@ -28,10 +28,10 @@
   "level": "both",
   "variables": [
    "Treatment: switch from a non-business to a business-degree manager (CEO)",
-   "Outcome: annual earnings and hourly wages of staying workers; labour share (wage bill over value added)",
+   "Outcome: earnings and hourly wages of stayers; labour share (wage bill over value added)",
    "Outcome: value added, sales, employment, investment and return on assets",
-   "Comparison: transitions after the retirement (age 62 or older) or death of a non-business manager",
-   "Instrument: share of external board directors with business degrees at CEO retirement (US); diffusion of business managers within industry-region-size cells (US and Denmark)",
+   "Comparison: transitions after a non-business manager's retirement (62+) or death",
+   "Instrument: external directors' business degrees (US); diffusion of business managers",
    "Shock: firm-specific export demand shocks, to measure rent-sharing by manager type"
   ],
   "period": "1995–2011 (Denmark)",
@@ -118,13 +118,13 @@
   "replication_package": "https://doi.org/10.5281/zenodo.19204673"
  },
  "zh": {
-  "summary": "利用美国人口普查局关于上市公司的数据以及 1995–2011 年丹麦私营企业的雇主—雇员登记数据，研究拥有商科学位的 CEO。由商科背景经理取代非商科经理五年后，丹麦的工资约低 3%、劳动份额低 3 个百分点（美国为 6% 和 5 个百分点），产出和投资没有提高；而且商科背景经理不会与工人分享出口带来的利润。",
+  "summary": "利用 1995–2011 年丹麦私营企业的雇主—雇员登记数据和美国人口普查局关于上市公司的数据，研究拥有商科学位的 CEO。由商科背景经理取代非商科经理五年后，丹麦的工资约低 3%、劳动份额低 3 个百分点，产出和投资没有提高。",
   "variables": [
    "处理：由非商科学位经理（CEO）更换为商科学位经理",
-   "结果变量：留任工人的年劳动收入和小时工资；劳动份额（工资总额除以增加值）",
+   "结果变量：留任工人的劳动收入和小时工资；劳动份额（工资总额除以增加值）",
    "结果变量：增加值、销售额、就业、投资和资产回报率",
    "比较：非商科经理退休（62 岁及以上）或死亡后的更替",
-   "工具变量：CEO 退休时拥有商科学位的外部董事比例（美国）；商科经理在行业—地区—规模单元内的扩散（美国和丹麦）",
+   "工具变量：外部董事的商科学位（美国）；商科经理的扩散",
    "冲击：企业层面的出口需求冲击，用于衡量不同类型经理的租金分享"
   ],
   "period": "1995–2011 年（丹麦）",

@@ -6,23 +6,23 @@
   "journal": "International Economic Review",
   "group": "general",
   "title": "Playing the Fertility Game at Work: An Equilibrium Model of Peer Effects",
-  "summary": "Models female coworkers' fertility decisions as a simultaneous game with multiple equilibria, using Danish register data on women aged 20–40 working in establishments with 10–50 employees in November 2002 and their births over the next three years. Once common workplace shocks are allowed for, average peer effects are negative, but they differ by type: effects across age or education groups are positive, while those within age groups and among less-educated women are negative.",
+  "summary": "Models female coworkers' fertility decisions as a simultaneous game with multiple equilibria, using Danish register data on women aged 20–40 in establishments with 10–50 employees in 2002 and their births over the next three years. Allowing for common workplace shocks, average peer effects are negative, but effects across age or education groups are positive.",
   "themes": [
    "family",
    "gender",
    "labor"
   ],
   "data": [
-   "Merged employer–employee data from administrative registers maintained by Statistics Denmark (entire population aged 15–70, 1980–2005, with person, establishment and family identifiers)",
-   "National fertility register (exact birth dates)"
+   "Statistics Denmark merged employer–employee register data",
+   "National fertility register"
   ],
   "level": "individual",
   "variables": [
    "Outcome: woman has a child between December 2002 and November 2005",
-   "Key variable: number of female coworkers aged 20–40 at the same establishment who have a child in the period (by age or education type in the extended models)",
+   "Key variable: number of female coworkers aged 20–40 at the establishment who have a child",
    "Instrument: sister fertility (any sister gave birth in 2000–2002)",
-   "Controls: age over 30, college education, labour market experience and number of children born before 2003",
-   "Controls: firm- and establishment-level random effects for common workplace shocks; establishment medians of the controls as contextual effects"
+   "Controls: age over 30, college education, experience and children born before 2003",
+   "Controls: firm and establishment random effects; establishment medians (contextual effects)"
   ],
   "period": "2002–2005",
   "sample_size": "151,494 women in 31,725 establishments",
@@ -131,13 +131,13 @@
   ]
  },
  "zh": {
-  "summary": "把女性同事之间的生育决策建模为一个允许多重均衡的同时博弈，使用丹麦登记数据，研究 2002 年 11 月在员工数为 10–50 人的工作场所（establishment）就业的 20–40 岁女性及其此后三年的生育。在考虑工作场所的共同冲击之后，平均同伴效应为负，但因类型而异：不同年龄组或教育组之间的效应为正，而同一年龄组内部以及低学历女性之间的效应为负。",
+  "summary": "把女性同事之间的生育决策建模为一个允许多重均衡的同时博弈，使用丹麦登记数据，研究 2002 年在员工数为 10–50 人的工作场所（establishment）就业的 20–40 岁女性及其此后三年的生育。在考虑工作场所的共同冲击之后，平均同伴效应为负，但不同年龄组或教育组之间的效应为正。",
   "variables": [
    "结果变量：女性在 2002 年 12 月至 2005 年 11 月间生育子女",
-   "关键变量：同一工作场所中在该期间生育的 20–40 岁女同事人数（扩展模型中按年龄或教育类型区分）",
+   "关键变量：同一工作场所中生育的 20–40 岁女同事人数",
    "工具变量：姐妹生育（有姐妹在 2000–2002 年间生育）",
-   "控制变量：年龄是否超过 30 岁、大学教育、劳动力市场经验以及 2003 年前已生育的子女数",
-   "控制变量：企业层面和工作场所层面的随机效应（共同冲击）；以控制变量的工作场所中位数作为情境效应"
+   "控制变量：年龄是否超过 30 岁、大学教育、经验以及 2003 年前已生育的子女数",
+   "控制变量：企业和工作场所随机效应；工作场所中位数（情境效应）"
   ],
   "period": "2002–2005 年",
   "sample_size": "31,725 个工作场所中的 151,494 名女性",

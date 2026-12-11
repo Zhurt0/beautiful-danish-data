@@ -6,26 +6,26 @@
   "journal": "International Economic Review",
   "group": "general",
   "title": "Improving the Measurement of Earnings Dynamics",
-  "summary": "Shows, with Danish register earnings histories for men born 1951–1955 (1981–2006) alongside German social security data, that earnings at the start and end of earnings spells are lower and more volatile than other observations, mainly because people work less than the full year. Ignoring this inflates the permanent-shock variance estimated from growth rates and the transitory-shock variance estimated from levels; modelling these observations reconciles the two approaches.",
+  "summary": "Uses Danish register earnings of men born 1951–1955 and German social security data to show that earnings at the start and end of earnings spells are lower and more volatile, mainly reflecting part-year work. Ignoring this inflates the permanent-shock variance from growth rates and the transitory-shock variance from levels; modelling these observations reconciles the two.",
   "themes": [
    "labor",
    "methods",
    "macro"
   ],
   "data": [
-   "Danish Integrated Database for Labor Market Research (IDA), with earnings from the tax register, 1980–2006",
+   "Integrated Database for Labour Market Research (IDA), with tax-register earnings",
    "Population register (FAIN) and education register",
-   "Death register and labour market status (pstill) from the register-based workforce statistics (RAS)",
-   "German Sample of Integrated Labour Market Biographies (SIAB): 2 percent random sample of social security records, 1974–2008",
-   "Panel Study of Income Dynamics (PSID), 1979–1992 (online appendix)"
+   "Death register; register-based workforce statistics (RAS)",
+   "German Sample of Integrated Labour Market Biographies (SIAB)",
+   "Panel Study of Income Dynamics (PSID)"
   ],
   "level": "individual",
   "variables": [
-   "Outcome: residual log annual earnings (net of education, age polynomial and their interactions)",
-   "Key variable: earnings observations adjacent to missing years (start and end of earnings spells)",
-   "Key variable: estimated persistence and variances of permanent and transitory shocks, from moments in levels vs. growth rates",
-   "Comparison: balanced vs. unbalanced samples (nine or more consecutive, 20 or more not necessarily consecutive years)",
-   "Key variable: reasons for missing earnings records (self-employment, pension, study, death, emigration, unemployment and others)"
+   "Outcome: residual log annual earnings (net of education and age effects)",
+   "Key variable: earnings observations next to missing years (spell starts and ends)",
+   "Key variable: permanent/transitory shock variances and persistence, levels vs. growth rates",
+   "Comparison: balanced vs. unbalanced samples",
+   "Key variable: reasons for missing earnings records (e.g. self-employment, study, emigration)"
   ],
   "period": "1981–2006 (Danish data; German data 1984–2008)",
   "sample_size": "102,825 men with 2,367,552 observations (nine or more consecutive years), 90,668 with 2,298,429 (20 or more years) and 67,008 with 1,742,208 (balanced)",
@@ -139,13 +139,13 @@
   ]
  },
  "zh": {
-  "summary": "利用 1951–1955 年出生的丹麦男性的登记收入历史（1981–2006 年）以及德国社会保障数据，表明收入时段开始和结束时的收入观测值低于其他观测值且波动更大，主要原因是当年并未工作满一整年。忽视这一点会高估基于增长率估计的永久性冲击方差，以及基于水平值估计的暂时性冲击方差；对这些观测值单独建模可以使两种方法的结果趋于一致。",
+  "summary": "利用 1951–1955 年出生的丹麦男性的登记收入数据以及德国社会保障数据，表明收入时段开始和结束时的收入观测值更低且波动更大，主要反映了不满一整年的工作。忽视这一点会高估基于增长率估计的永久性冲击方差，以及基于水平值估计的暂时性冲击方差；对这些观测值进行建模可以调和两种方法。",
   "variables": [
-   "结果变量：对数年收入残差（剔除教育、年龄多项式及其交互项）",
+   "结果变量：对数年收入残差（剔除教育和年龄效应）",
    "关键变量：与缺失年份相邻的收入观测值（收入时段的开始和结束）",
-   "关键变量：基于水平值与增长率矩估计的永久性和暂时性冲击的持续性与方差",
-   "比较：平衡样本与非平衡样本（至少连续 9 年、至少 20 年不必连续）",
-   "关键变量：收入记录缺失的原因（自雇、领取养老金、上学、死亡、移居国外、失业等）"
+   "关键变量：永久性和暂时性冲击的方差及持续性（基于水平值与增长率）",
+   "比较：平衡样本与非平衡样本",
+   "关键变量：收入记录缺失的原因（如自雇、上学、移居国外）"
   ],
   "period": "1981–2006 年（丹麦数据；德国数据为 1984–2008 年）",
   "sample_size": "102,825 名男性、2,367,552 个观测值（至少连续 9 年），90,668 名、2,298,429 个观测值（至少 20 年），67,008 名、1,742,208 个观测值（平衡样本）",

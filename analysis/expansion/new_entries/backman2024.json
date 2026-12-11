@@ -6,26 +6,26 @@
   "journal": "International Economic Review",
   "group": "general",
   "title": "Interest-Only Mortgages and Consumption Growth: Evidence from a Mortgage Market Reform",
-  "summary": "Uses Danish household register data on income and wealth, with imputed consumption, to study how the 2003 introduction of interest-only mortgages affected spending, comparing homeowners by their pre-reform house-value-to-income ratio. More exposed households raised consumption after the reform, financed by borrowing when refinancing; the direct effect accounts for about 11.5 percent of homeowners' consumption growth over 2003–2010, and indirect effects through higher house prices for about 33 percent.",
+  "summary": "Uses Danish household register data on income and wealth, with imputed consumption, to study how the 2003 introduction of interest-only mortgages affected spending, comparing homeowners by pre-reform house-value-to-income ratio. More exposed households raised consumption, financed by borrowing when refinancing, and the direct effect accounts for about 11.5 percent of homeowners' consumption growth over 2003–2010.",
   "themes": [
    "household-finance",
    "housing"
   ],
   "data": [
-   "Statistics Denmark administrative data on housing and financial wealth, income and demographic characteristics for the entire population (third-party reported), collapsed to households with a family identifier",
+   "Statistics Denmark administrative data on wealth, income and demographics",
    "Property ownership, tax-assessed property values and housing-market transactions",
-   "Finance Denmark mortgage-level data from the five largest mortgage banks (annual, from 2009)",
+   "Finance Denmark mortgage-level data from the five largest mortgage banks",
    "Nationalbanken aggregate mortgage debt and interest-only mortgage statistics",
-   "Copenhagen Stock Exchange OMX C20 index (to adjust stock holdings for capital gains)"
+   "Copenhagen Stock Exchange OMX C20 index"
   ],
   "level": "individual",
   "variables": [
-   "Treatment: exposure to the 2003 interest-only mortgage reform, measured by the standardised 2002 house-value-to-income ratio",
+   "Treatment: exposure to the 2003 interest-only reform (2002 house-value-to-income ratio)",
    "Outcome: imputed consumption expenditure relative to its 2000 level",
    "Outcome: mortgage and non-mortgage debt",
-   "Heterogeneity: liquidity constraint (liquid assets below 1.5 months of income) and loan-to-value ratio",
-   "Controls: 2002 demographics, pre-reform mortgage-debt-to-income and interest-payments-to-income, income growth, interest rate gap, house-price growth, municipality-by-year fixed effects",
-   "Key variable: timing of refinancing into an interest-only mortgage (borrower-level event study)"
+   "Heterogeneity: liquidity constraints and loan-to-value ratio",
+   "Controls: 2002 demographics, pre-reform debt ratios, income and house-price growth",
+   "Key variable: timing of refinancing into an interest-only mortgage"
   ],
   "period": "1998–2010",
   "sample_size": "3,710,897 household-year observations in the main consumption regressions",
@@ -109,14 +109,14 @@
   ]
  },
  "zh": {
-  "summary": "利用丹麦家庭层面的收入和财富登记数据及推算消费，研究 2003 年引入只付息（interest-only）抵押贷款如何影响支出，并按改革前的房价收入比比较不同房主。受影响程度较高的家庭在改革后增加了消费，资金来自再融资时的借贷；直接效应约占 2003–2010 年房主消费增长的 11.5%，通过房价上涨产生的间接效应约占 33%。",
+  "summary": "利用丹麦家庭层面的收入和财富登记数据及推算消费，研究 2003 年引入只付息（interest-only）抵押贷款如何影响支出，并按改革前的房价收入比比较不同房主。受影响程度较高的家庭增加了消费，资金来自再融资时的借贷；直接效应约占 2003–2010 年房主消费增长的 11.5%。",
   "variables": [
-   "处理：对 2003 年只付息抵押贷款改革的暴露程度，以标准化的 2002 年房价收入比衡量",
+   "处理：对 2003 年只付息抵押贷款改革的暴露程度（2002 年房价收入比）",
    "结果变量：推算的消费支出，相对于其 2000 年水平",
    "结果变量：抵押贷款债务和非抵押贷款债务",
-   "异质性：流动性约束（流动资产低于 1.5 个月收入）和贷款价值比（LTV）",
-   "控制变量：2002 年人口特征、改革前抵押债务收入比和利息支付收入比、收入增长、利率差、房价增长、市镇×年份固定效应",
-   "关键变量：再融资为只付息抵押贷款的时点（借款人层面的事件研究）"
+   "异质性：流动性约束和贷款价值比（LTV）",
+   "控制变量：2002 年人口特征、改革前债务比率、收入和房价增长",
+   "关键变量：再融资为只付息抵押贷款的时点"
   ],
   "period": "1998–2010 年",
   "sample_size": "主要消费回归中 3,710,897 个家庭-年份观测值",

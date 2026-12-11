@@ -6,19 +6,19 @@
   "journal": "Journal of International Economics",
   "group": "field",
   "title": "International Trade and Retail Market Performance and Structure: Theory and Empirical Evidence",
-  "summary": "Studies how rising consumer goods imports affected Danish retailers and local retail market structure, using Statistics Denmark firm, foreign trade and shop-level data for 1999–2008 and a model in which only big retailers and chains can afford direct imports. Propensity score matching shows that import starters have 8% greater sales, 6% greater profits and 2% greater markups, and rising imports are associated with more exit of small retailers and higher local market concentration.",
+  "summary": "Studies how rising consumer goods imports affected Danish retailers and local market structure, using Statistics Denmark firm, trade and shop-level data for 1999–2008. Retailers that start importing have 8% greater sales, 6% greater profits and 2% greater markups, and rising imports go with more exit of small retailers and higher local market concentration.",
   "themes": [
    "trade",
    "firms"
   ],
   "data": [
-   "General firm statistics (FIRM, \"Generel Firmastatistik\")",
-   "Foreign trade statistics by firm, product and partner country, Intrastat and Extrastat (UHDI, \"Udenrigshandel diskretioneret\")",
-   "Workplace/branch data (IDAS, \"IDA arbejdsstede\"): shop location, industry and employees"
+   "General firm statistics (FIRM)",
+   "Foreign trade statistics, Intrastat and Extrastat (UHDI)",
+   "Workplace/branch data (IDAS)"
   ],
   "level": "firm",
   "variables": [
-   "Treatment: firm starts importing consumer goods directly from outside the EU15 (propensity-score-matched import starters)",
+   "Treatment: firm starts importing consumer goods directly from outside the EU15",
    "Outcome: log domestic sales, profits and markups (De Loecker–Warzynski method)",
    "Outcome: probability of becoming a chain and of opening a new shop",
    "Outcome: firm exit, related to industry-level non-EU15 consumer goods imports by retailers",
@@ -134,9 +134,9 @@
   ]
  },
  "zh": {
-  "summary": "研究消费品进口增长如何影响丹麦零售商及地方零售市场结构，使用 Statistics Denmark 1999–2008 年的企业、对外贸易和门店层面数据，以及一个只有大型零售商和连锁店才能负担直接进口的模型。倾向得分匹配显示，开始进口的零售商销售额高 8%、利润高 6%、加成高 2%；进口增长还伴随着小型零售商退出增加和地方市场集中度上升。",
+  "summary": "研究消费品进口增长如何影响丹麦零售商及地方市场结构，使用 Statistics Denmark 1999–2008 年的企业、贸易和门店层面数据。开始进口的零售商销售额高 8%、利润高 6%、加成高 2%；进口增长还伴随着小型零售商退出增加和地方市场集中度上升。",
   "variables": [
-   "处理：企业开始从 EU15 以外地区直接进口消费品（经倾向得分匹配的进口起始企业）",
+   "处理：企业开始从 EU15 以外地区直接进口消费品",
    "结果变量：国内销售额、利润和加成的对数（De Loecker–Warzynski 方法）",
    "结果变量：成为连锁企业和开设新门店的概率",
    "结果变量：企业退出，与零售商在行业层面自 EU15 以外地区的消费品进口相关联",

@@ -1,160 +1,160 @@
 {
-  "paper": {
-    "id": "gu2024",
-    "authors": "Grace Gu, Samreen Malik, Dario Pozzoli and Vera Rocha",
-    "year": 2024,
-    "journal": "Journal of International Economics",
-    "group": "field",
-    "title": "Worker Reallocation, Firm Innovation, and Chinese Import Competition",
-    "summary": "Uses Danish linked employer–employee data for 1995–2012, merged with customs records and patent applications, to study how firms respond to Chinese import competition. Import competition raises firms' share of R&D workers, mostly through hiring from other firms rather than reassigning existing staff, and innovation improves mainly where this between-firm reallocation is large; in Portugal's more rigid labour market, reallocation stays within firms and innovation does not rise.",
-    "themes": [
-      "trade",
-      "innovation",
-      "labor"
-    ],
-    "data": [
-      "Integrated Database for Labor Market Research (IDA)",
-      "Firm Statistics Register / Accounting Statistics Registers (FirmStat)",
-      "Foreign Trade Statistics Register (Udenrigshandelsstatistikken)",
-      "PATSTAT patent applications by Danish firms to the European and Danish Patent Office",
-      "Danish R&D and Innovation Survey (FUIS), used to validate the patent and R&D-worker measures",
-      "UN COMTRADE product-level trade data (import competition measure and instrument)",
-      "Quadros de Pessoal (QP) matched employer–employee data and Statistics Portugal customs data (Portuguese comparison)"
-    ],
-    "level": "both",
-    "variables": [
-      "Treatment: Chinese import competition in the firm's 4-digit industry (log of 1995 export-share-weighted imports from China by the EU-15 and USA), lagged one year",
-      "Instrument: imports from China by Australia, Canada, Japan and New Zealand, weighted by 1993 Danish export shares",
-      "Outcome: number of patent applications (innovation)",
-      "Outcome: firm share of R&D workers, split into within-firm switchers and between-firm hires",
-      "Outcome (worker level): probability of switching to an R&D job within the same firm, being hired as an R&D worker by another firm, or moving to a high-productivity or tech firm",
-      "Controls: firm productivity, labour turnover, offshoring, robot adoption, imports and exports; firm, 2-digit sector, municipality and year fixed effects"
-    ],
-    "period": "1995–2012",
-    "sample_size": "229,844 firm-year observations (on average 12,973 firms); 3,732,144 stayer and 939,386 mover observations in the worker-level analysis",
-    "sample": "Private Danish firms present in IDA and FirmStat in 1995–2012 that were ever part of manufacturing, and their full-time employees.",
-    "sample_source": "https://research-api.cbs.dk/ws/portalfiles/portal/65912562/dario_pozzoli_et_al_worker_reallocation_firm_innovation_and_chinese_import_competition_workingpaper_09_2021.pdf",
-    "sample_confidence": "paper",
-    "definitions": [
-      {
-        "concept": "Sample definition and timing",
-        "variable": "Firm and worker samples",
-        "definition": "Private firms included in both IDA and FirmStat over 1995–2012 that were ever part of the manufacturing industry; firms that switched to services (e.g. factoryless goods producers) are kept and assigned the import competition of their former manufacturing industry. From IDA only individuals employed full time are retained. The firm-level sample has 229,844 observations, on average 12,973 firms; 1993 is used only as a pre-sample year for the instrument.",
-        "registers": [
-          "IDA",
-          "FirmStat",
-          "Foreign Trade Statistics Register"
-        ],
-        "codes": null,
-        "source_type": "working paper",
-        "source_url": "https://research-api.cbs.dk/ws/portalfiles/portal/65912562/dario_pozzoli_et_al_worker_reallocation_firm_innovation_and_chinese_import_competition_workingpaper_09_2021.pdf",
-        "source_location": "Section 3, footnotes 11 and 13, Table 1"
-      },
-      {
-        "concept": "Trade and offshoring",
-        "variable": "Chinese import competition",
-        "definition": "Log of the sum over HS products of Danish industry j's 1995 export share of product p times total purchases of product p from China by the EU-15 countries (including Denmark) and the USA in t−1, measured at the 4-digit industry level. Export shares are time-invariant and industry-specific, so an industry faces competition only in products it also exports. Product-level trade is mapped to industries by merging trade transactions with FirmStat; an alternative measure uses imports from the new EU member states.",
-        "registers": [
-          "Foreign Trade Statistics Register",
-          "FirmStat",
-          "UN COMTRADE"
-        ],
-        "codes": "8-digit Combined Nomenclature aggregated to 4-digit HS; 4-digit industry (Danish Industrial Activities classification)",
-        "source_type": "working paper",
-        "source_url": "https://research-api.cbs.dk/ws/portalfiles/portal/65912562/dario_pozzoli_et_al_worker_reallocation_firm_innovation_and_chinese_import_competition_workingpaper_09_2021.pdf",
-        "source_location": "Section 4.1, equation (4), footnotes 15, 16 and 22"
-      },
-      {
-        "concept": "Trade and offshoring",
-        "variable": "Instrument for import competition",
-        "definition": "Log of the sum over products of Danish industry j's 1993 export share of product p times total purchases of product p from China by four high-income countries (Australia, Canada, Japan and New Zealand) in t−1. Pre-trend tests regress 1995–1998 changes in the instrument on 1993–1995 industry outcome changes.",
-        "registers": [
-          "Foreign Trade Statistics Register",
-          "UN COMTRADE"
-        ],
-        "codes": null,
-        "source_type": "working paper",
-        "source_url": "https://research-api.cbs.dk/ws/portalfiles/portal/65912562/dario_pozzoli_et_al_worker_reallocation_firm_innovation_and_chinese_import_competition_workingpaper_09_2021.pdf",
-        "source_location": "Section 4.1, equation (5), Table 3"
-      },
-      {
-        "concept": "Firm characteristics and productivity",
-        "variable": "Innovation (patent applications) and tech firms",
-        "definition": "Number of patent applications by Danish firms to the European and Danish Patent Office (PATSTAT 2015), counting every patent owned by Danish firms, matched to firms by name and address of the headquarters (perfect, alphanumeric, Jaro-Winkler and Levenshtein matching). Firms applying for at least one patent over the sample period (about 2 percent) are classified as tech firms. Patent grants are used in a refinement.",
-        "registers": [
-          "PATSTAT",
-          "FirmStat"
-        ],
-        "codes": null,
-        "source_type": "working paper",
-        "source_url": "https://research-api.cbs.dk/ws/portalfiles/portal/65912562/dario_pozzoli_et_al_worker_reallocation_firm_innovation_and_chinese_import_competition_workingpaper_09_2021.pdf",
-        "source_location": "Section 3 and 3.1, footnotes 17–18"
-      },
-      {
-        "concept": "Occupation and job hierarchy",
-        "variable": "R&D workers",
-        "definition": "Workers in the knowledge-intensive occupations of Bernard et al. (2017), excluding technicians (e.g. medical jobs, natural and social sciences, programming, highest-skill professional jobs). The average firm share of R&D workers is about 3 percent (sd about 0.08); industry-year totals are validated against the R&D and Innovation Survey. A robustness check includes technicians.",
-        "registers": [
-          "IDA",
-          "FUIS (R&D and Innovation Survey)"
-        ],
-        "codes": null,
-        "source_type": "working paper",
-        "source_url": "https://research-api.cbs.dk/ws/portalfiles/portal/65912562/dario_pozzoli_et_al_worker_reallocation_firm_innovation_and_chinese_import_competition_workingpaper_09_2021.pdf",
-        "source_location": "Section 3.1, footnote 20"
-      },
-      {
-        "concept": "Employment and labour force status",
-        "variable": "Within-firm switches and between-firm moves to R&D jobs",
-        "definition": "Firm level: the share of R&D workers is recomputed with only the stock of stayers who switched to R&D jobs within the firm (within-firm) or only the stock of R&D workers hired from other firms (between-firm) in the numerator. Worker level: a stayer switch is a worker employed by the same manufacturing firm between t−2 and t who switches from a non-R&D to an R&D job at t; mover definition 1 is a worker who moves to another firm and is employed in an R&D job at t; definition 2 is a move from a non-tech or non-high-productivity firm to a tech or high-productivity firm.",
-        "registers": [
-          "IDA"
-        ],
-        "codes": null,
-        "source_type": "working paper",
-        "source_url": "https://research-api.cbs.dk/ws/portalfiles/portal/65912562/dario_pozzoli_et_al_worker_reallocation_firm_innovation_and_chinese_import_competition_workingpaper_09_2021.pdf",
-        "source_location": "Section 4.2, Section 5.1.2, Table 2"
-      },
-      {
-        "concept": "Firm characteristics and productivity",
-        "variable": "Productivity and high-performance firms",
-        "definition": "Firm productivity is log turnover per employee, with monetary values deflated by the World Bank GDP deflator (base year 2005). High-performance firms have productivity above the 75th percentile of their industry distribution and/or apply for at least one patent over the sample period.",
-        "registers": [
-          "FirmStat"
-        ],
-        "codes": null,
-        "source_type": "working paper",
-        "source_url": "https://research-api.cbs.dk/ws/portalfiles/portal/65912562/dario_pozzoli_et_al_worker_reallocation_firm_innovation_and_chinese_import_competition_workingpaper_09_2021.pdf",
-        "source_location": "Section 3, footnote 12; Section 5.1.1"
-      }
-    ]
-  },
-  "zh": {
-    "summary": "利用 1995–2012 年丹麦雇主—雇员匹配数据，结合海关记录和专利申请，研究企业如何应对来自中国的进口竞争。进口竞争提高了企业中 R&D 工人的比例，这主要来自从其他企业招聘，而不是调动现有员工；创新的改善主要出现在这种企业间再配置幅度较大的企业。在劳动力市场更僵化的葡萄牙，再配置只发生在企业内部，创新也没有提高。",
-    "variables": [
-      "处理：企业所在 4 位数行业面临的中国进口竞争（以 1995 年出口份额加权的 EU-15 和美国自中国进口额的对数），滞后一年",
-      "工具变量：Australia、Canada、Japan 和 New Zealand 自中国的进口额，以 1993 年丹麦出口份额加权",
-      "结果变量：专利申请数量（创新）",
-      "结果变量：企业中 R&D 工人的比例，分为企业内部转岗者和从其他企业招聘者",
-      "结果变量（工人层面）：在同一企业内转入 R&D 岗位、被其他企业聘为 R&D 工人或流向高生产率／技术型企业的概率",
-      "控制变量：企业生产率、劳动力周转率、离岸外包、机器人采用、进口和出口；企业、2 位数部门、市镇和年份固定效应"
-    ],
-    "period": "1995–2012 年",
-    "sample_size": "229,844 个企业—年份观测值（平均 12,973 家企业）；工人层面分析中 3,732,144 个留任者观测值和 939,386 个流动者观测值",
-    "sample": "1995–2012 年间出现在 IDA 和 FirmStat 中、曾属于制造业的丹麦私营企业及其全职员工。"
-  },
-  "stages": {
-    "stops": [
-      "firm",
-      "work"
-    ],
-    "why": "Chinese import competition and how firms move workers into R&D jobs, mainly by hiring from other firms."
-  },
-  "ack": "We are extremely thankful to Andrew Bernard, Maggie Chen, Katja Mann, Laura Puzzello, Yingyan Zhao and the seminar participants at George Washington University, University of California Santa Cruz, Copenhagen Business School and the FREIT Conference for the helpful comments and suggestions. We are grateful to the data managers at Copenhagen Business School for granting access to the Danish registry data. Funding provided by the Danish Council for Independent Research in Social Sciences, Grant no. DFF–8019-00019B, is gratefully acknowledged. The usual disclaimer applies.",
-  "read": [
-    "https://research-api.cbs.dk/ws/portalfiles/portal/65912562/dario_pozzoli_et_al_worker_reallocation_firm_innovation_and_chinese_import_competition_workingpaper_09_2021.pdf (CBS Department of Economics Working Paper 09-2021, March 26, 2021; full text: data section, empirical strategy, results, Portugal extension, Tables 1–2)",
-    "https://ideas.repec.org/a/eee/inecon/v151y2024ics0022199624000783.html (abstract of the published JIE 2024 article)",
-    "https://api.crossref.org/works/10.1016/j.jinteco.2024.103951 (publisher metadata: title, author names, volume 151)"
+ "paper": {
+  "id": "gu2024",
+  "authors": "Grace Gu, Samreen Malik, Dario Pozzoli and Vera Rocha",
+  "year": 2024,
+  "journal": "Journal of International Economics",
+  "group": "field",
+  "title": "Worker Reallocation, Firm Innovation, and Chinese Import Competition",
+  "summary": "Links Danish employer–employee data for 1995–2012 to customs and patent records to study firms' responses to Chinese import competition. It raises firms' R&D-worker share, mostly through hiring from other firms, and innovation improves mainly where this reallocation is large; in Portugal's more rigid labour market, reallocation stays within firms and innovation does not rise.",
+  "themes": [
+   "trade",
+   "innovation",
+   "labor"
   ],
-  "notes": "The published article (ScienceDirect) and the open copy on the CBS research portal both returned bot checks (403 / Cloudflare), so all data facts come from the March 2021 working paper. The published abstract frames the results differently (innovation improves only among firms with a large rise in the R&D-worker share, especially via between-firm reallocation), so the summary follows the published abstract; the working paper's headline numbers (7 percent more patent applications and 4.2 percent more R&D workers per 100 percent rise in import competition; 14 percent within-firm vs 80 percent between-firm) may have changed in the published version and are left out of the summary. Sample sizes, register names and the acknowledgment are from the working paper and may differ in the published version. Author names follow the working paper and Crossref (Grace Gu, Vera Rocha); the task list gives Grace Weishi Gu and Vera Catarina Rocha. The working paper describes the full-time worker restriction as 'employed full time every year in the period from 1995 to 2012'; the exact meaning is not further explained."
+  "data": [
+   "Integrated Database for Labour Market Research (IDA)",
+   "Firm Statistics Register / Accounting Statistics Registers (FirmStat)",
+   "Foreign Trade Statistics Register (Udenrigshandelsstatistikken)",
+   "Patent applications to the European and Danish Patent Office (PATSTAT)",
+   "Danish R&D and Innovation Survey (FUIS)",
+   "UN COMTRADE product-level trade data",
+   "Quadros de Pessoal (QP) and Statistics Portugal customs data (Portugal)"
+  ],
+  "level": "both",
+  "variables": [
+   "Treatment: Chinese import competition in the firm's 4-digit industry, lagged one year",
+   "Instrument: imports from China by Australia, Canada, Japan and New Zealand",
+   "Outcome: number of patent applications (innovation)",
+   "Outcome: share of R&D workers, split into within-firm switchers and between-firm hires",
+   "Outcome (worker level): moving into R&D work within or across firms",
+   "Controls: productivity, labour turnover, offshoring, robot adoption, trade; fixed effects"
+  ],
+  "period": "1995–2012",
+  "sample_size": "229,844 firm-year observations (on average 12,973 firms); 3,732,144 stayer and 939,386 mover observations in the worker-level analysis",
+  "sample": "Private Danish firms present in IDA and FirmStat in 1995–2012 that were ever part of manufacturing, and their full-time employees.",
+  "sample_source": "https://research-api.cbs.dk/ws/portalfiles/portal/65912562/dario_pozzoli_et_al_worker_reallocation_firm_innovation_and_chinese_import_competition_workingpaper_09_2021.pdf",
+  "sample_confidence": "paper",
+  "definitions": [
+   {
+    "concept": "Sample definition and timing",
+    "variable": "Firm and worker samples",
+    "definition": "Private firms included in both IDA and FirmStat over 1995–2012 that were ever part of the manufacturing industry; firms that switched to services (e.g. factoryless goods producers) are kept and assigned the import competition of their former manufacturing industry. From IDA only individuals employed full time are retained. The firm-level sample has 229,844 observations, on average 12,973 firms; 1993 is used only as a pre-sample year for the instrument.",
+    "registers": [
+     "IDA",
+     "FirmStat",
+     "Foreign Trade Statistics Register"
+    ],
+    "codes": null,
+    "source_type": "working paper",
+    "source_url": "https://research-api.cbs.dk/ws/portalfiles/portal/65912562/dario_pozzoli_et_al_worker_reallocation_firm_innovation_and_chinese_import_competition_workingpaper_09_2021.pdf",
+    "source_location": "Section 3, footnotes 11 and 13, Table 1"
+   },
+   {
+    "concept": "Trade and offshoring",
+    "variable": "Chinese import competition",
+    "definition": "Log of the sum over HS products of Danish industry j's 1995 export share of product p times total purchases of product p from China by the EU-15 countries (including Denmark) and the USA in t−1, measured at the 4-digit industry level. Export shares are time-invariant and industry-specific, so an industry faces competition only in products it also exports. Product-level trade is mapped to industries by merging trade transactions with FirmStat; an alternative measure uses imports from the new EU member states.",
+    "registers": [
+     "Foreign Trade Statistics Register",
+     "FirmStat",
+     "UN COMTRADE"
+    ],
+    "codes": "8-digit Combined Nomenclature aggregated to 4-digit HS; 4-digit industry (Danish Industrial Activities classification)",
+    "source_type": "working paper",
+    "source_url": "https://research-api.cbs.dk/ws/portalfiles/portal/65912562/dario_pozzoli_et_al_worker_reallocation_firm_innovation_and_chinese_import_competition_workingpaper_09_2021.pdf",
+    "source_location": "Section 4.1, equation (4), footnotes 15, 16 and 22"
+   },
+   {
+    "concept": "Trade and offshoring",
+    "variable": "Instrument for import competition",
+    "definition": "Log of the sum over products of Danish industry j's 1993 export share of product p times total purchases of product p from China by four high-income countries (Australia, Canada, Japan and New Zealand) in t−1. Pre-trend tests regress 1995–1998 changes in the instrument on 1993–1995 industry outcome changes.",
+    "registers": [
+     "Foreign Trade Statistics Register",
+     "UN COMTRADE"
+    ],
+    "codes": null,
+    "source_type": "working paper",
+    "source_url": "https://research-api.cbs.dk/ws/portalfiles/portal/65912562/dario_pozzoli_et_al_worker_reallocation_firm_innovation_and_chinese_import_competition_workingpaper_09_2021.pdf",
+    "source_location": "Section 4.1, equation (5), Table 3"
+   },
+   {
+    "concept": "Firm characteristics and productivity",
+    "variable": "Innovation (patent applications) and tech firms",
+    "definition": "Number of patent applications by Danish firms to the European and Danish Patent Office (PATSTAT 2015), counting every patent owned by Danish firms, matched to firms by name and address of the headquarters (perfect, alphanumeric, Jaro-Winkler and Levenshtein matching). Firms applying for at least one patent over the sample period (about 2 percent) are classified as tech firms. Patent grants are used in a refinement.",
+    "registers": [
+     "PATSTAT",
+     "FirmStat"
+    ],
+    "codes": null,
+    "source_type": "working paper",
+    "source_url": "https://research-api.cbs.dk/ws/portalfiles/portal/65912562/dario_pozzoli_et_al_worker_reallocation_firm_innovation_and_chinese_import_competition_workingpaper_09_2021.pdf",
+    "source_location": "Section 3 and 3.1, footnotes 17–18"
+   },
+   {
+    "concept": "Occupation and job hierarchy",
+    "variable": "R&D workers",
+    "definition": "Workers in the knowledge-intensive occupations of Bernard et al. (2017), excluding technicians (e.g. medical jobs, natural and social sciences, programming, highest-skill professional jobs). The average firm share of R&D workers is about 3 percent (sd about 0.08); industry-year totals are validated against the R&D and Innovation Survey. A robustness check includes technicians.",
+    "registers": [
+     "IDA",
+     "FUIS (R&D and Innovation Survey)"
+    ],
+    "codes": null,
+    "source_type": "working paper",
+    "source_url": "https://research-api.cbs.dk/ws/portalfiles/portal/65912562/dario_pozzoli_et_al_worker_reallocation_firm_innovation_and_chinese_import_competition_workingpaper_09_2021.pdf",
+    "source_location": "Section 3.1, footnote 20"
+   },
+   {
+    "concept": "Employment and labour force status",
+    "variable": "Within-firm switches and between-firm moves to R&D jobs",
+    "definition": "Firm level: the share of R&D workers is recomputed with only the stock of stayers who switched to R&D jobs within the firm (within-firm) or only the stock of R&D workers hired from other firms (between-firm) in the numerator. Worker level: a stayer switch is a worker employed by the same manufacturing firm between t−2 and t who switches from a non-R&D to an R&D job at t; mover definition 1 is a worker who moves to another firm and is employed in an R&D job at t; definition 2 is a move from a non-tech or non-high-productivity firm to a tech or high-productivity firm.",
+    "registers": [
+     "IDA"
+    ],
+    "codes": null,
+    "source_type": "working paper",
+    "source_url": "https://research-api.cbs.dk/ws/portalfiles/portal/65912562/dario_pozzoli_et_al_worker_reallocation_firm_innovation_and_chinese_import_competition_workingpaper_09_2021.pdf",
+    "source_location": "Section 4.2, Section 5.1.2, Table 2"
+   },
+   {
+    "concept": "Firm characteristics and productivity",
+    "variable": "Productivity and high-performance firms",
+    "definition": "Firm productivity is log turnover per employee, with monetary values deflated by the World Bank GDP deflator (base year 2005). High-performance firms have productivity above the 75th percentile of their industry distribution and/or apply for at least one patent over the sample period.",
+    "registers": [
+     "FirmStat"
+    ],
+    "codes": null,
+    "source_type": "working paper",
+    "source_url": "https://research-api.cbs.dk/ws/portalfiles/portal/65912562/dario_pozzoli_et_al_worker_reallocation_firm_innovation_and_chinese_import_competition_workingpaper_09_2021.pdf",
+    "source_location": "Section 3, footnote 12; Section 5.1.1"
+   }
+  ]
+ },
+ "zh": {
+  "summary": "将 1995–2012 年丹麦雇主—雇员数据与海关和专利记录相链接，研究企业如何应对来自中国的进口竞争。进口竞争提高了企业中 R&D 工人的比例，主要通过从其他企业招聘实现，创新的改善主要出现在这种再配置幅度较大的企业；在劳动力市场更僵化的葡萄牙，再配置只发生在企业内部，创新也没有提高。",
+  "variables": [
+   "处理：企业所在 4 位数行业面临的中国进口竞争，滞后一年",
+   "工具变量：Australia、Canada、Japan 和 New Zealand 自中国的进口额",
+   "结果变量：专利申请数量（创新）",
+   "结果变量：R&D 工人的比例，分为企业内部转岗者和从其他企业招聘者",
+   "结果变量（工人层面）：在企业内部或跨企业转入 R&D 工作",
+   "控制变量：生产率、劳动力周转率、离岸外包、机器人采用、贸易；固定效应"
+  ],
+  "period": "1995–2012 年",
+  "sample_size": "229,844 个企业—年份观测值（平均 12,973 家企业）；工人层面分析中 3,732,144 个留任者观测值和 939,386 个流动者观测值",
+  "sample": "1995–2012 年间出现在 IDA 和 FirmStat 中、曾属于制造业的丹麦私营企业及其全职员工。"
+ },
+ "stages": {
+  "stops": [
+   "firm",
+   "work"
+  ],
+  "why": "Chinese import competition and how firms move workers into R&D jobs, mainly by hiring from other firms."
+ },
+ "ack": "We are extremely thankful to Andrew Bernard, Maggie Chen, Katja Mann, Laura Puzzello, Yingyan Zhao and the seminar participants at George Washington University, University of California Santa Cruz, Copenhagen Business School and the FREIT Conference for the helpful comments and suggestions. We are grateful to the data managers at Copenhagen Business School for granting access to the Danish registry data. Funding provided by the Danish Council for Independent Research in Social Sciences, Grant no. DFF–8019-00019B, is gratefully acknowledged. The usual disclaimer applies.",
+ "read": [
+  "https://research-api.cbs.dk/ws/portalfiles/portal/65912562/dario_pozzoli_et_al_worker_reallocation_firm_innovation_and_chinese_import_competition_workingpaper_09_2021.pdf (CBS Department of Economics Working Paper 09-2021, March 26, 2021; full text: data section, empirical strategy, results, Portugal extension, Tables 1–2)",
+  "https://ideas.repec.org/a/eee/inecon/v151y2024ics0022199624000783.html (abstract of the published JIE 2024 article)",
+  "https://api.crossref.org/works/10.1016/j.jinteco.2024.103951 (publisher metadata: title, author names, volume 151)"
+ ],
+ "notes": "The published article (ScienceDirect) and the open copy on the CBS research portal both returned bot checks (403 / Cloudflare), so all data facts come from the March 2021 working paper. The published abstract frames the results differently (innovation improves only among firms with a large rise in the R&D-worker share, especially via between-firm reallocation), so the summary follows the published abstract; the working paper's headline numbers (7 percent more patent applications and 4.2 percent more R&D workers per 100 percent rise in import competition; 14 percent within-firm vs 80 percent between-firm) may have changed in the published version and are left out of the summary. Sample sizes, register names and the acknowledgment are from the working paper and may differ in the published version. Author names follow the working paper and Crossref (Grace Gu, Vera Rocha); the task list gives Grace Weishi Gu and Vera Catarina Rocha. The working paper describes the full-time worker restriction as 'employed full time every year in the period from 1995 to 2012'; the exact meaning is not further explained."
 }

@@ -6,26 +6,26 @@
   "journal": "Journal of the European Economic Association",
   "group": "general",
   "title": "The Effect of Teacher's Aides in the Classroom: Evidence from a Randomized Trial",
-  "summary": "Evaluates a trial that randomly assigned 105 Danish public schools to give sixth-grade classes a co-teacher with a teaching degree, a teaching assistant without one, or neither in 2012–13, measuring achievement with register-based national tests. Both aides raise reading scores, by 8.6 and 13.1 percent of a standard deviation, with no significant effect on maths, and reading gains for children whose parents lack a college degree appear to persist after 30 months.",
+  "summary": "Evaluates a 2012–13 trial that randomly assigned 105 Danish public schools to give sixth-grade classes a co-teacher with a teaching degree, a teaching assistant without one, or neither. Both aides raise reading scores on register-based national tests, by 8.6 and 13.1 percent of a standard deviation, with no significant effect on maths.",
   "themes": [
    "education",
    "children"
   ],
   "data": [
-   "Randomised teacher's aide experiment initiated by the Ministry of Education (105 schools, school year 2012–13)",
-   "National tests in reading and mathematics (IT-based adaptive tests) from register data at Statistics Denmark",
-   "Register data from Statistics Denmark on students and their parents (background characteristics), linked by student ID and school identifiers",
-   "School register data (number of students, classes, special education and diagnosed students in the sixth-grade cohort)",
+   "Randomised teacher's aide experiment (Ministry of Education)",
+   "National tests in reading and mathematics (Statistics Denmark registers)",
+   "Statistics Denmark register data on students and parents",
+   "School register data",
    "Surveys of students, teachers, teacher's aides and school principals"
   ],
   "level": "individual",
   "variables": [
-   "Treatment: school randomly assigned a co-teacher with a teaching degree (at least 10.5 lessons per week per class)",
-   "Treatment: school randomly assigned a teaching assistant without a teaching degree (at least 14.5 lessons per week per class)",
-   "Outcome: standardised national test scores in reading and maths after 8 months (primary), with 1- and 30-month follow-ups",
-   "Controls: pre-test score (reading in grade 4, maths in grade 3) and randomisation-strata fixed effects",
+   "Treatment: school randomly assigned a co-teacher with a teaching degree",
+   "Treatment: school randomly assigned a teaching assistant without a teaching degree",
+   "Outcome: national reading and maths test scores after 8 months; 1- and 30-month follow-ups",
+   "Controls: pre-test scores and randomisation-strata fixed effects",
    "Heterogeneity: parental education (no parent vs at least one parent with a college degree)",
-   "Mechanisms: aides' lessons, tasks and qualifications from surveys of principals, teachers and aides"
+   "Mechanisms: aides' lessons, tasks and qualifications (staff surveys)"
   ],
   "period": "2010–2015 (pre-tests 2010–2011; intervention October 2012–June 2013; 30-month follow-up 2015)",
   "sample_size": "5,213 students in 249 classes at 105 schools (5,018 students in the reading and 4,996 in the maths estimation samples)",
@@ -108,14 +108,14 @@
   ]
  },
  "zh": {
-  "summary": "评估了一项随机试验：2012–13 学年，丹麦 105 所公立学校被随机分配为六年级班级配备一名持有教师学位的协同教师、一名没有教师学位的教学助理，或不配备助手；学业成绩以登记数据中的全国统一测试衡量。两类助手都提高了阅读成绩，幅度分别为 8.6% 和 13.1% 个标准差，对数学成绩没有显著影响；对父母均无大学学位的学生而言，阅读成绩的提升在 30 个月后似乎仍然存在。",
+  "summary": "评估了一项 2012–13 学年的随机试验：丹麦 105 所公立学校被随机分配为六年级班级配备一名持有教师学位的协同教师、一名没有教师学位的教学助理，或不配备助手。两类助手都提高了以登记数据中全国统一测试衡量的阅读成绩，幅度分别为 8.6% 和 13.1% 个标准差，对数学成绩没有显著影响。",
   "variables": [
-   "处理：学校被随机分配一名持有教师学位的协同教师（每班每周至少 10.5 节课）",
-   "处理：学校被随机分配一名没有教师学位的教学助理（每班每周至少 14.5 节课）",
-   "结果变量：8 个月后阅读和数学全国测试的标准化成绩（主要结果），另有 1 个月和 30 个月的跟踪测试",
-   "控制变量：前测成绩（四年级阅读、三年级数学）和随机化分层固定效应",
+   "处理：学校被随机分配一名持有教师学位的协同教师",
+   "处理：学校被随机分配一名没有教师学位的教学助理",
+   "结果变量：8 个月后阅读和数学全国测试成绩；另有 1 个月和 30 个月的跟踪测试",
+   "控制变量：前测成绩和随机化分层固定效应",
    "异质性：父母教育程度（父母均无大学学位 vs 至少一方有大学学位）",
-   "机制：来自校长、教师和助手调查的助手课时、任务和资质"
+   "机制：助手的课时、任务和资质（教职人员调查）"
   ],
   "period": "2010–2015 年（前测 2010–2011 年；干预期 2012 年 10 月至 2013 年 6 月；30 个月跟踪测试 2015 年）",
   "sample_size": "105 所学校 249 个班级的 5,213 名学生（阅读估计样本 5,018 人，数学估计样本 4,996 人）",

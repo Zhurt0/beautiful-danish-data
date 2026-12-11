@@ -6,26 +6,26 @@
   "journal": "Journal of the European Economic Association",
   "group": "general",
   "title": "Job Displacement, Unemployment, and Crime: Evidence from Danish Microdata and Reforms",
-  "summary": "Links employer-employee, unemployment benefit, tax and police records for all Danish residents to follow high-tenure men displaced in mass layoffs in 1990–1994. Displacement raises the probability of committing a crime by 0.57 percentage points, or 32 percent, in the year of job loss, mostly property crime; crime is lower during active than passive benefits and spikes when benefits end, while benefit levels do not significantly offset lost earnings.",
+  "summary": "Links employer-employee, unemployment benefit, tax and police records for all Danish residents to follow high-tenure men displaced in mass layoffs in 1990–1994. Displacement raises the probability of committing a crime by 0.57 percentage points, or 32 percent, in the year of job loss, mostly property crime, and crime spikes when benefits end.",
   "themes": [
    "crime",
    "labor"
   ],
   "data": [
-   "Central Police Register: charges with offence dates, convictions and incarceration spells",
+   "Central Police Register",
    "Integrated Database for Labour Market Research (IDA)",
-   "Central Register of Labour Market Statistics (CRAM): weekly unemployment insurance and social assistance receipt",
+   "Central Register of Labour Market Statistics (CRAM)",
    "Income Register (compiled by the tax authority SKAT)",
-   "Population Register (demographics; all sources linked by Central Person Register (CPR) number)",
+   "Population Register",
    "Education records reported to the Ministry of Education",
-   "United Nations Comtrade import data by industry (matched via WITS crosswalks)"
+   "United Nations Comtrade import data by industry"
   ],
   "level": "both",
   "variables": [
-   "Treatment: displacement in a firm mass layoff (employment down 30% from its five-year peak or from a firm-specific trend, firms with 30+ workers), 1990–1994",
-   "Outcome: offence leading to a conviction (any, property, violent, driving under the influence), by year relative to displacement",
-   "Treatment: passive vs active benefit periods and transitions set by the 1993 Act on an Active Labor Market and the 1996 reform",
-   "Instrument: predicted unemployment benefits from the 90 percent replacement formula with legally set maximums",
+   "Treatment: displacement in a mass layoff at a firm with 30+ workers, 1990–1994",
+   "Outcome: convicted offence (any, property, violent, driving under the influence)",
+   "Treatment: passive vs active benefit periods set by the 1993 and 1996 reforms",
+   "Instrument: predicted benefits from the 90 percent replacement formula with legal maximums",
    "Key regressor: log labour earnings and log non-labour income",
    "Controls: individual, municipality and relative-year fixed effects; age and age squared"
   ],
@@ -140,12 +140,12 @@
   ]
  },
  "zh": {
-  "summary": "将丹麦全体居民的雇主—雇员、失业救济、税收和警方记录相链接，追踪 1990–1994 年间在大规模裁员中被裁的高任期男性工人。被裁员使其在失业当年的犯罪概率提高 0.57 个百分点（即 32%），以财产犯罪为主；领取积极型救济期间的犯罪低于消极型救济期间，救济资格结束时犯罪激增；而救济水平的变化并不能显著抵消劳动收入损失的影响。",
+  "summary": "将丹麦全体居民的雇主—雇员、失业救济、税收和警方记录相链接，追踪 1990–1994 年间在大规模裁员中被裁的高任期男性工人。被裁员使其在失业当年的犯罪概率提高 0.57 个百分点（即 32%），以财产犯罪为主；救济资格结束时犯罪激增。",
   "variables": [
-   "处理：在企业大规模裁员中被裁（企业就业较前五年峰值或较企业自身趋势下降 30%，限 30 人及以上企业），1990–1994 年",
-   "结果变量：最终被定罪的犯罪行为（全部、财产、暴力、酒后驾驶（DUI）），按相对于被裁员的年份",
-   "处理：由 1993 年 Act on an Active Labor Market 和 1996 年改革设定的消极型与积极型救济期及其间的过渡",
-   "工具变量：依据 90% 替代率公式和法定上限预测的失业救济",
+   "处理：在 30 人及以上企业的大规模裁员中被裁，1990–1994 年",
+   "结果变量：最终被定罪的犯罪行为（全部、财产、暴力、酒后驾驶）",
+   "处理：由 1993 年和 1996 年改革设定的消极型与积极型救济期",
+   "工具变量：依据 90% 替代率公式和法定上限预测的救济",
    "核心解释变量：劳动收入对数和非劳动收入对数",
    "控制变量：个人、市镇和相对年份固定效应；年龄及其平方"
   ],

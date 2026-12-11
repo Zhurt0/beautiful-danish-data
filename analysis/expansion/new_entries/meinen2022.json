@@ -6,7 +6,7 @@
   "journal": "Journal of International Economics",
   "group": "field",
   "title": "Managers as Knowledge Carriers – Explaining Firms' Internationalization Success with Manager Mobility",
-  "summary": "Asks whether hiring managers with export experience helps firms enter foreign markets, using Danish employer-employee, firm and customs registers for manufacturing firms across eight destination-market groups in 2000–2012. Correcting for self-selected job-to-job mobility with a correction term derived from an on-the-job search model, it finds that poaching managers from firms already exporting to a market raises the hiring firm's probability of exporting there.",
+  "summary": "Asks whether hiring managers with export experience helps firms enter foreign markets, using Danish employer-employee, firm and customs registers for manufacturing firms in 2000–2012. Correcting for self-selected job-to-job mobility, it finds that poaching managers from firms already exporting to a market raises the hiring firm's probability of exporting there.",
   "themes": [
    "trade",
    "firms",
@@ -15,16 +15,16 @@
   "data": [
    "Integrated Database for Labour Market Research (IDA)",
    "General firm statistics (GENERAL FIRMASTATISTIK)",
-   "Foreign Trade Statistics Register (UDENRIGSHANDELSSTATISTIKKEN): Extrastat and Intrastat customs data by product and destination",
-   "Manufactured products data at the four-digit product level (VARS)",
+   "Foreign Trade Statistics Register (UDENRIGSHANDELSSTATISTIKKEN)",
+   "Manufactured products data (VARS)",
    "Broda and Weinstein (2006) elasticities of substitution (US data)"
   ],
   "level": "both",
   "variables": [
    "Outcome: firm export status to a destination-market group (and export sales there)",
-   "Treatment: hiring at least one former manager (DISCO 1–2) from a firm that exported to the market in the previous year",
-   "Key variable: correction term for the firm's market-specific pull factor, estimated from hires across wage quantiles (Burdett–Mortensen model)",
-   "Heterogeneity: differentiated vs homogeneous products; managers without export experience, with general export experience or of foreign origin",
+   "Treatment: hiring a former manager (DISCO 1–2) from a firm that exported to the market",
+   "Key variable: correction term for the firm's market-specific pull factor",
+   "Heterogeneity: product differentiation; managers' export experience and origin",
    "Controls: firm-market, market-year and firm-year fixed effects"
   ],
   "period": "2000–2012 (data from 1999)",
@@ -135,12 +135,12 @@
   ]
  },
  "zh": {
-  "summary": "研究雇用具有出口经验的经理是否有助于企业进入外国市场，使用丹麦雇主—雇员、企业和海关登记数据，覆盖 2000–2012 年制造业企业在八个目的地市场组上的出口。在用基于在职搜寻模型推导的修正项校正自选择的跳槽流动后，研究发现，从已向某一市场出口的企业挖来经理会提高雇用企业向该市场出口的概率。",
+  "summary": "研究雇用具有出口经验的经理是否有助于企业进入外国市场，使用丹麦 2000–2012 年制造业企业的雇主—雇员、企业和海关登记数据。在校正自选择的跳槽流动后，研究发现，从已向某一市场出口的企业挖来经理会提高雇用企业向该市场出口的概率。",
   "variables": [
    "结果变量：企业对某一目的地市场组的出口状态（以及对该市场的出口销售额）",
-   "处理：雇用至少一名上一年向该市场出口的企业中担任经理（DISCO 1–2）的人员",
-   "关键变量：企业在特定市场上吸引力（pull factor）的修正项，根据不同工资分位上的雇用情况估计（Burdett–Mortensen 模型）",
-   "异质性：差异化产品与同质产品；无出口经验、具一般出口经验或外国出身的经理",
+   "处理：雇用曾在向该市场出口的企业中担任经理（DISCO 1–2）的人员",
+   "关键变量：企业在特定市场上吸引力（pull factor）的修正项",
+   "异质性：产品差异化程度；经理的出口经验与出身",
    "控制变量：企业—市场、市场—年份和企业—年份固定效应"
   ],
   "period": "2000–2012 年（数据始于 1999 年）",

@@ -6,13 +6,13 @@
   "journal": "Journal of Econometrics",
   "group": "field",
   "title": "Discrete Time Duration Models with Group-Level Heterogeneity",
-  "summary": "Proposes estimators for discrete time duration models, with duration in the current state as a covariate, that leave group-specific effects such as firm effects unrestricted. In an application to job separations in a 5% flow sample of private-sector workers from the Integrated Database for Labour Market Research (IDA), Hausman-type tests firmly reject equal coefficients with and without unobserved workplace effects, and negative duration dependence in tenure is weaker once these effects are allowed for.",
+  "summary": "Proposes estimators for discrete time duration models that leave group-specific effects such as firm effects unrestricted. Applied to job separations in a 5% flow sample of private-sector workers from IDA, Hausman-type tests reject equal coefficients with and without unobserved workplace effects, and negative duration dependence in tenure weakens once these are allowed for.",
   "themes": [
    "labor",
    "methods"
   ],
   "data": [
-   "Integrated Database for Labour Market Research (IDA): all employees of all private-sector establishments in Denmark, 1980–2000, with unique worker and firm identifiers matched once a year"
+   "Integrated Database for Labour Market Research (IDA)"
   ],
   "level": "both",
   "variables": [
@@ -20,7 +20,7 @@
    "Key variable: tenure dummies (duration dependence in the current job)",
    "Controls: age, education, children, married/cohabiting, year dummies",
    "Controls: lagged workplace size, payroll per worker and its standard deviation, sector",
-   "Comparison: conventional logit without workplace effects vs. estimators allowing unrestricted workplace fixed effects (feedback lag τ = 0, 1, 5, 10, max)"
+   "Comparison: conventional logit vs. estimators with unrestricted workplace fixed effects"
   ],
   "period": "1980–2000",
   "sample_size": "5% flow sample of 638,515 observations (392,199 for men, 246,316 for women), drawn from 29,069,419 yearly full-time private-sector employer–employee matches for 3,253,312 individuals in 477,619 workplaces",
@@ -103,13 +103,13 @@
   ]
  },
  "zh": {
-  "summary": "提出离散时间久期模型的估计方法：以当前状态的持续时间作为协变量，并对企业等组别特定效应不加任何限制。在利用 IDA 中 5% 私营部门工人流量样本研究离职的应用中，Hausman 类检验明确拒绝了有无工作场所未观测效应时系数相同的假设；控制这些效应后，任职年限上的负久期依赖变弱。",
+  "summary": "提出离散时间久期模型的估计方法，对企业等组别特定效应不加任何限制。在利用 IDA 中 5% 私营部门工人流量样本研究离职的应用中，Hausman 类检验拒绝了有无工作场所未观测效应时系数相同的假设；控制这些效应后，任职年限上的负久期依赖变弱。",
   "variables": [
    "结果变量：离职（工人在某一年离开所在工作场所）",
    "关键变量：任职年限虚拟变量（当前工作中的久期依赖）",
    "控制变量：年龄、教育、是否有子女、已婚／同居、年份虚拟变量",
    "控制变量：滞后一期的工作场所规模、人均工资总额及其标准差、所属部门",
-   "比较：不含工作场所效应的常规 logit 与允许不受限制的工作场所固定效应的估计量（反馈滞后 τ 取 0、1、5、10 和最大值）"
+   "比较：常规 logit 与允许不受限制的工作场所固定效应的估计量"
   ],
   "period": "1980–2000 年",
   "sample_size": "5% 流量样本共 638,515 个观测值（男性 392,199 个，女性 246,316 个），抽自 29,069,419 个全职私营部门雇主—雇员年度匹配，涉及 3,253,312 人和 477,619 个工作场所",
