@@ -1,0 +1,148 @@
+{
+ "paper": {
+  "id": "acemoglu2026",
+  "authors": "Daron Acemoglu, Alex Xi He and Daniel le Maire",
+  "year": 2026,
+  "journal": "American Economic Review (forthcoming)",
+  "group": "top5",
+  "title": "Eclipse of Rent-Sharing: The Effects of Managers' Business Education on Wages and the Labor Share in the US and Denmark",
+  "summary": "Studies CEOs with business degrees using US Census data on publicly listed firms and Danish employer–employee registers for private firms in 1995–2011. Five years after a business manager replaces a non-business one, wages are about 3% lower and the labour share 3 percentage points lower in Denmark (6% and 5 points in the US), with no gain in output or investment, and business managers do not share export-driven profits with workers.",
+  "themes": [
+   "labor",
+   "firms",
+   "inequality"
+  ],
+  "data": [
+   "Firm Statistics Register (FirmStat)",
+   "Integrated Database for Labor Market Research (IDA)",
+   "Education register (UDDA)",
+   "Firm-Integrated Database for Labor Market Research (FIDA)",
+   "Danish firm registers with balance-sheet and income-statement data",
+   "Firm-specific export demand shocks by destination and six-digit product (data shared by Jakob Munch)",
+   "BoardEx biographical data on US CEOs and board directors",
+   "Compustat",
+   "US Census Longitudinal Business Database (LBD) and Business Register (SSEL)",
+   "Longitudinal Employer Household Dynamics (LEHD)",
+   "Text of company 10-K filings (MD&A sections)"
+  ],
+  "level": "both",
+  "variables": [
+   "Treatment: switch from a non-business to a business-degree manager (CEO)",
+   "Outcome: annual earnings and hourly wages of staying workers; labour share (wage bill over value added)",
+   "Outcome: value added, sales, employment, investment and return on assets",
+   "Comparison: transitions after the retirement (age 62 or older) or death of a non-business manager",
+   "Instrument: share of external board directors with business degrees at CEO retirement (US); diffusion of business managers within industry-region-size cells (US and Denmark)",
+   "Shock: firm-specific export demand shocks, to measure rent-sharing by manager type"
+  ],
+  "period": "1995–2011 (Denmark)",
+  "sample_size": "237,660 firm-year observations in the Danish event-study sample (2,366 treated and 26,964 control firms)",
+  "sample": "Danish private-sector firms with more than 5 employees (excluding merger and acquisition targets) and their workers, plus US publicly listed firms matched to Census data.",
+  "sample_source": "https://economics.mit.edu/sites/default/files/2025-10/Eclipse%20of%20Rent-Sharing%20-%20the%20Effects%20of%20Managers%20Business%20Education%20on%20wages%20and%20the%20Labor%20Share%20in%20the%20US%20and%20Denmark.pdf",
+  "sample_confidence": "paper",
+  "definitions": [
+   {
+    "concept": "Occupation and job hierarchy",
+    "variable": "Firm manager (CEO) in Denmark",
+    "definition": "An employee with occupation code 1210 ('Directors and Chief Executives') and the highest job hierarchy category; if none, workers with code 1210; if none, workers with other managerial codes (1221–1339) and the highest hierarchy code; otherwise the highest hierarchy code. With several candidates the highest earner is the manager, giving one manager per firm-year. A manager observed in t and t+2 but missing in t+1 is assumed to be manager in t+1.",
+    "registers": [
+     "IDA"
+    ],
+    "codes": "ISCO 1210; ISCO 1221–1339; job hierarchy (PSTILL)",
+    "source_type": "working paper",
+    "source_url": "https://economics.mit.edu/sites/default/files/2025-10/Eclipse%20of%20Rent-Sharing%20-%20the%20Effects%20of%20Managers%20Business%20Education%20on%20wages%20and%20the%20Labor%20Share%20in%20the%20US%20and%20Denmark.pdf",
+    "source_location": "Section 2.3, footnote 7"
+   },
+   {
+    "concept": "Education and test scores",
+    "variable": "Business manager",
+    "definition": "Denmark: a manager whose education history includes a business major at any level (short education, professional BA, BA, MA or PhD). US: a CEO in BoardEx with any degree (bachelor, master or executive programme) from a business school, identified by school names containing 'Business School', 'School of Business', 'College of Business' or 'School of Management', with exceptions such as Wharton and INSEAD.",
+    "registers": [
+     "UDDA",
+     "BoardEx"
+    ],
+    "codes": null,
+    "source_type": "working paper",
+    "source_url": "https://economics.mit.edu/sites/default/files/2025-10/Eclipse%20of%20Rent-Sharing%20-%20the%20Effects%20of%20Managers%20Business%20Education%20on%20wages%20and%20the%20Labor%20Share%20in%20the%20US%20and%20Denmark.pdf",
+    "source_location": "Section 2.1, footnote 3; Section 2.3, footnote 8"
+   },
+   {
+    "concept": "Earnings and income",
+    "variable": "Hourly wage and stayers (Denmark)",
+    "definition": "Hourly wage = annual labour earnings plus mandatory pension fund payments, divided by annual hours. A stayer in year t is a worker with positive earnings at the firm in both t−1 and t+1; worker effects are estimated from earnings of stayers in treated firms versus matched control firms (same industry, region and employment quintile, closest propensity score).",
+    "registers": [
+     "IDA"
+    ],
+    "codes": null,
+    "source_type": "working paper",
+    "source_url": "https://economics.mit.edu/sites/default/files/2025-10/Eclipse%20of%20Rent-Sharing%20-%20the%20Effects%20of%20Managers%20Business%20Education%20on%20wages%20and%20the%20Labor%20Share%20in%20the%20US%20and%20Denmark.pdf",
+    "source_location": "Section 2.3; Section 3, footnote 10"
+   },
+   {
+    "concept": "Firm characteristics and productivity",
+    "variable": "Labour share",
+    "definition": "Firm wage bill divided by value added (mean 0.76 in the Danish event-study sample).",
+    "registers": [
+     "FirmStat",
+     "IDA"
+    ],
+    "codes": null,
+    "source_type": "working paper",
+    "source_url": "https://economics.mit.edu/sites/default/files/2025-10/Eclipse%20of%20Rent-Sharing%20-%20the%20Effects%20of%20Managers%20Business%20Education%20on%20wages%20and%20the%20Labor%20Share%20in%20the%20US%20and%20Denmark.pdf",
+    "source_location": "Appendix Table A3"
+   },
+   {
+    "concept": "Sample definition and timing",
+    "variable": "Danish firm sample and events",
+    "definition": "Universe of private-sector firms in FirmStat, 1995–2011, excluding firms with 5 employees or less and targets of mergers and acquisitions; workers linked through FIDA in the last week of November. Treated firms never had a business manager and hire one for the first time during the period; controls have non-business managers throughout. Retirement is the end of employment of a manager aged 62 or older; there are 276 retirement and 14 death transitions.",
+    "registers": [
+     "FirmStat",
+     "FIDA",
+     "IDA"
+    ],
+    "codes": null,
+    "source_type": "working paper",
+    "source_url": "https://economics.mit.edu/sites/default/files/2025-10/Eclipse%20of%20Rent-Sharing%20-%20the%20Effects%20of%20Managers%20Business%20Education%20on%20wages%20and%20the%20Labor%20Share%20in%20the%20US%20and%20Denmark.pdf",
+    "source_location": "Section 2.3; Section 3; Section 4.5, footnote 18; Appendix Table A3"
+   },
+   {
+    "concept": "Trade and offshoring",
+    "variable": "Export demand shock",
+    "definition": "Following Hummels et al. (2014), predicted firm exports = sum over destination c and six-digit product k of the firm's pre-sample export share in (c, k) times country c's total imports of product k from countries other than Denmark. Positive and negative shocks are cumulated separately. The exporter sample keeps firms with positive exports and imports and more than 50 employees.",
+    "registers": [],
+    "codes": "six-digit products",
+    "source_type": "working paper",
+    "source_url": "https://economics.mit.edu/sites/default/files/2025-10/Eclipse%20of%20Rent-Sharing%20-%20the%20Effects%20of%20Managers%20Business%20Education%20on%20wages%20and%20the%20Labor%20Share%20in%20the%20US%20and%20Denmark.pdf",
+    "source_location": "Section 3, equation (4); Section 5.1, footnote 26"
+   }
+  ],
+  "replication_package": "https://doi.org/10.5281/zenodo.19204673"
+ },
+ "zh": {
+  "summary": "利用美国人口普查局关于上市公司的数据以及 1995–2011 年丹麦私营企业的雇主—雇员登记数据，研究拥有商科学位的 CEO。由商科背景经理取代非商科经理五年后，丹麦的工资约低 3%、劳动份额低 3 个百分点（美国为 6% 和 5 个百分点），产出和投资没有提高；而且商科背景经理不会与工人分享出口带来的利润。",
+  "variables": [
+   "处理：由非商科学位经理（CEO）更换为商科学位经理",
+   "结果变量：留任工人的年劳动收入和小时工资；劳动份额（工资总额除以增加值）",
+   "结果变量：增加值、销售额、就业、投资和资产回报率",
+   "比较：非商科经理退休（62 岁及以上）或死亡后的更替",
+   "工具变量：CEO 退休时拥有商科学位的外部董事比例（美国）；商科经理在行业—地区—规模单元内的扩散（美国和丹麦）",
+   "冲击：企业层面的出口需求冲击，用于衡量不同类型经理的租金分享"
+  ],
+  "period": "1995–2011 年（丹麦）",
+  "sample_size": "丹麦事件研究样本：237,660 个企业—年份观测值（2,366 家处理企业和 26,964 家对照企业）",
+  "sample": "雇员超过 5 人的丹麦私营企业（不含并购目标企业）及其工人，以及与人口普查数据匹配的美国上市公司。"
+ },
+ "stages": {
+  "stops": [
+   "work",
+   "firm"
+  ],
+  "why": "Business-educated CEOs and the wages and labour share at the firms they take over."
+ },
+ "ack": "We thank David Autor, Mike Faulkender, Simon Jäger, Pat Kline, Max Maksimovic, Richard Marens, Suresh Naidu, Harris Sondak, Anna Stansbury, Geoff Tate, David Thesmar, Liu Yang, Luigi Zingales, and seminar and conference participants for helpful discussions and comments. We are grateful to Jakob Munch for sharing the data on trade shocks, to Marco Tabellini and Guglielmo Zappalà for help with the BoardEx data and to Ahmed Tahoun for sharing the data and their code on the MD&A section of company 10-Ks. Xiangyu Chen and Brendan Wu provided excellent research assistance. Any views expressed are those of the authors and not those of the U.S. Census Bureau. The Census Bureau's Disclosure Review Board and Disclosure Avoidance Officers have reviewed this information product for unauthorized disclosure of confidential information and have approved the disclosure avoidance practices applied to this release (DRB Approval Numbers CBDRB-FY22-P1680-R9236, CBDRB-FY22-P1680-R9435, CBDRB-FY23-P1680-R10521, CBDRB-FY24-0011, and CBDRB-FY25-0290). This research was performed at a Federal Statistical Research Data Center under Project Number 1680. We thank the Smith Richardson Foundation and the Hewlett Foundation for financial support.",
+ "read": [
+  "https://economics.mit.edu/sites/default/files/2025-10/Eclipse%20of%20Rent-Sharing%20-%20the%20Effects%20of%20Managers%20Business%20Education%20on%20wages%20and%20the%20Labor%20Share%20in%20the%20US%20and%20Denmark.pdf (authors' version dated June 2025, posted by MIT; abstract matches the AER forthcoming abstract; full text: Sections 1–5, Appendix Tables A3 and A19)",
+  "https://www.aeaweb.org/articles?id=10.1257/aer.20231640 (AER forthcoming page: abstract only; the article preview is for AEA members)",
+  "/home/user/bdd-papers/papers/acemoglu2027/wp_earliest_repec-research-papers-in-economics_2022.pdf (CES Working Paper 22-58, December 2022, original URL https://www2.census.gov/ces/wp/2022/CES-WP-22-58.pdf; checked abstract and data naming only)"
+ ],
+ "notes": "The published AER article was not open, so the June 2025 author version was used; its abstract matches the AER forthcoming abstract (board-composition IV), unlike the 2022 working papers (diffusion IV and a role-model IV for business enrolment). The 2022 abstract says Danish firms 'with at least five employees', while the 2025 text says firms 'with 5 employees or less' are excluded; the entry follows the 2025 text. The paper does not name the Danish trade register behind the export shocks (the data were shared by Jakob Munch) or the firm registers used for balance-sheet data, so these are described rather than named. The Danish IV on board composition is reported as qualitatively similar but noisy and not shown. The Danish labour share decline is 3.4 percentage points and the annual earnings decline 2.7% five years after the switch (Section 4.2); the summary uses the rounded abstract figures."
+}

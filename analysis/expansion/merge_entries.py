@@ -21,10 +21,13 @@ DK_UNI = re.compile(r"University|Universitet|Business School|Copenhagen Business
 
 
 def key(name):
+    """Full first name plus surname, accents and hyphen variants folded: 'Søren Leth‐Petersen' -> 'soren lethpetersen'.
+    (First initial plus surname is too loose: it merged Simon Calmar Andersen with Steffen Andersen.)"""
     n = unicodedata.normalize("NFKD", name.replace("ø", "o").replace("Ø", "O").replace("æ", "ae").replace("å", "aa"))
     n = "".join(c for c in n if not unicodedata.combining(c)).lower()
-    parts = [p for p in re.split(r"[\s.\-]+", n) if p]
-    return parts[0][0] + " " + parts[-1] if len(parts) >= 2 else n
+    n = re.sub(r"[\u2010-\u2015-]", "", n)
+    parts = [p for p in re.split(r"[\s.]+", n) if p]
+    return parts[0] + " " + parts[-1] if len(parts) >= 2 else n
 
 
 def cite(p):
@@ -41,7 +44,10 @@ def authorships(p):
     recs = []
     doi = p.get("doi", "")
     if doi:
-        r = get("https://api.openalex.org/works/doi:" + doi + "?select=id,display_name,authorships")
+        try:
+            r = get("https://api.openalex.org/works/doi:" + doi + "?select=id,display_name,authorships")
+        except RuntimeError:  # DOI not in OpenAlex yet (accepted papers): fall back to the title search below
+            r = None
         if r:
             recs.append(r)
     q = urllib.parse.quote(re.sub(r"[^\w\s]", " ", p["title"])[:200])
@@ -96,7 +102,11 @@ def main():
             aid = (a or {}).get("author", {}).get("id") or ""
             insts = [i["display_name"] for i in (a or {}).get("institutions", []) if not NETWORKS.search(i["display_name"])]
             countries = {i["display_name"]: i.get("country_code") for i in (a or {}).get("institutions", [])}
-            node = by_id.get(aid) or by_key.get(key(name))
+            node = by_id.get(aid)
+            if node is not None and key(node["name"]) != key(name):
+                print(f"  {p['id']}: OpenAlex id of {name} belongs to node '{node['name']}' - not merged")
+                node, aid = None, ""
+            node = node or by_key.get(key(name))
             if node is None:
                 grp = "Institutions abroad"
                 if insts:

@@ -263,13 +263,10 @@ SELECTION_EXTRA = ("The list was then checked twice. The <em>Review of Economic 
                    "About 4,000 articles have no abstract online and could only be screened by title and author: mostly the "
                    "<em>American Economic Review</em> before 2011, the <em>Journal of Public Economics</em> before 2010, the "
                    "<em>Economic Journal</em> for 2010&ndash;2017 and older volumes of the <em>Journal of Political Economy</em> and <em>Econometrica</em>. "
-                   "In December 2026 the list was widened to 31 journals. Every article the 31 journals published from 2006 onwards "
-                   "(about 54,500, from OpenAlex and Crossref and the journals&rsquo; lists of accepted papers) was screened in four ways: "
-                   "Denmark or Danish in the title or abstract, the same words in the full text, an author with a Danish affiliation or "
-                   "already on this site, and citations of papers on this site. The 5,600 articles this caught were checked in their own "
-                   "full text where an open copy exists, otherwise through OpenAlex&rsquo;s full-text index or the abstract, and every "
-                   "unclear case against the paper itself. This added 32 papers. About 1,400 of the articles caught had no full text "
-                   "online and were judged by title and abstract.")
+                   "In December 2026 the list was widened to 31 journals, screened from 2006. All of their articles (about 54,500) were searched "
+                   "for Denmark in the title, abstract and full text, for Danish-affiliated authors and for citations of papers on this site; "
+                   "the 5,600 articles this caught were checked in their full text (an open copy or OpenAlex&rsquo;s full-text index), or by "
+                   "title and abstract for about 1,400 with no full text online. This added 33 papers.")
 # Papers in which Denmark is one of several countries. They were left out until November 2026.
 MULTI_COUNTRY = ["roemer2003", "bratsberg2007", "moscarini2012", "cosar2015", "eika2019", "bertheau2023", "butikofer2024", "kleven2025atlas"]
 

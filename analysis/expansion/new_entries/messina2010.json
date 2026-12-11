@@ -26,8 +26,8 @@
    "Key variable: share of variable bonus pay in earnings; product market competition (Herfindahl index)",
    "Controls: female employment share, age composition, firm size, blue- and white-collar skill shares; country, sector and year fixed effects"
   ],
-  "period": "1990–2007 (study time frame; available years vary by country, Danish years not stated)",
-  "sample_size": "4.1 million individual wage observations for Denmark (average wage trajectory around 3 years); 262 to 412 sector-year observations across the regression specifications",
+  "period": "1990–2007 (study period for all four countries)",
+  "sample_size": "4.1 million individual wage observations for Denmark",
   "sample": "Danish job stayers aged 20–65 employed on a full-year basis in firms with at least 10 full-time employees (about 90% of private-sector employees), alongside comparable job-stayer samples for Belgium, Portugal and Spain.",
   "sample_source": "https://www.nationalbanken.dk/en/publications/Documents/2010/08/WP_69_2010.pdf",
   "sample_confidence": "paper",
@@ -103,8 +103,8 @@
    "关键变量：浮动奖金占收入的比例；产品市场竞争（Herfindahl 指数）",
    "控制变量：女性就业比例、年龄构成、企业规模、蓝领与白领的技能比例；国家、行业和年份固定效应"
   ],
-  "period": "1990–2007 年（研究时间范围；各国可用年份不同，未说明丹麦的具体年份）",
-  "sample_size": "丹麦 410 万个个人工资观测值（平均工资轨迹约 3 年）；各回归设定中为 262 至 412 个行业—年份观测值",
+  "period": "1990–2007 年（四国整体研究期间）",
+  "sample_size": "丹麦 410 万个个人工资观测值",
   "sample": "在至少有 10 名全职雇员的企业中全年就业、年龄 20–65 岁的丹麦留任者（约占私营部门雇员的 90%），另有比利时、葡萄牙和西班牙的可比留任者样本。"
  },
  "stages": {

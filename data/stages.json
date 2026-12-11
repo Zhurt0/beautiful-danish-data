@@ -1165,5 +1165,216 @@
    "legacy"
   ],
   "why": "Whether tax-transfer systems equalise income opportunities across parental-education backgrounds."
+ },
+ "acemoglu2026": {
+  "stops": [
+   "work",
+   "firm"
+  ],
+  "why": "Business-educated CEOs and the wages and labour share at the firms they take over."
+ },
+ "ahammer2026": {
+  "stops": [
+   "family",
+   "health"
+  ],
+  "why": "Mothers' and fathers' mental health after the first birth: a parenthood penalty in antidepressant use."
+ },
+ "andersen2020jeea": {
+  "stops": [
+   "school"
+  ],
+  "why": "Teacher's aides in sixth-grade classrooms and pupils' reading and maths test scores."
+ },
+ "andersen2021jeea": {
+  "stops": [
+   "money"
+  ],
+  "why": "Home owners' mortgage equity extraction and spending after unanticipated home value gains."
+ },
+ "arnarson2026": {
+  "stops": [
+   "health",
+   "work"
+  ],
+  "why": "Working across time zones with foreign trade partners and antidepressant use among women relative to men."
+ },
+ "backman2024": {
+  "stops": [
+   "money"
+  ],
+  "why": "Homeowners' spending and borrowing after interest-only mortgages became available."
+ },
+ "bennett2020": {
+  "stops": [
+   "work",
+   "state"
+  ],
+  "why": "Workers displaced in mass layoffs and how unemployment-benefit rules shape their crime afterwards."
+ },
+ "bingley2026": {
+  "stops": [
+   "born",
+   "school"
+  ],
+  "why": "Parental job loss in infancy versus later childhood and children's grade 9 achievement and track choice."
+ },
+ "blundell2026": {
+  "stops": [
+   "money"
+  ],
+  "why": "Buying and selling cars as a household asset and buffer against income shocks."
+ },
+ "browning2014": {
+  "stops": [
+   "work"
+  ],
+  "why": "Year-to-year unemployment dynamics of one cohort of married men followed from age 25."
+ },
+ "caplin2026mac": {
+  "stops": [
+   "work"
+  ],
+  "why": "How new hires' productivity and wages grow with tenure and prior experience, as reported by employers."
+ },
+ "chan2026": {
+  "stops": [
+   "work",
+   "firm"
+  ],
+  "why": "Passthrough of firms' productivity shocks to their workers' hourly wages and job mobility."
+ },
+ "ciliberto2016": {
+  "stops": [
+   "family",
+   "work"
+  ],
+  "why": "Workplace peer effects on women's childbearing decisions among female coworkers."
+ },
+ "ciliberto2021": {
+  "stops": [
+   "firm"
+  ],
+  "why": "Large exporters' strategic choices of which foreign markets to serve, and how tariffs change them."
+ },
+ "clark2009jeea": {
+  "stops": [
+   "legacy"
+  ],
+  "why": "Adults' satisfaction with their economic situation relative to their neighbours' incomes; not tied to one life stage."
+ },
+ "daly2022": {
+  "stops": [
+   "work"
+  ],
+  "why": "Measuring permanent and transitory earnings risk over men's working careers."
+ },
+ "fan2026": {
+  "stops": [
+   "firm"
+  ],
+  "why": "Firms' use of immigrant researchers and imported R&D services, and how these raise productivity."
+ },
+ "fox2011": {
+  "stops": [
+   "firm"
+  ],
+  "why": "Whether the quality of a firm's workers explains its measured productivity."
+ },
+ "frederiksen2007": {
+  "stops": [
+   "work"
+  ],
+  "why": "Job separations and tenure dependence of private-sector workers, allowing for workplace effects."
+ },
+ "gallen2024": {
+  "stops": [
+   "work",
+   "family"
+  ],
+  "why": "Gender gaps in pay versus productivity at the firm and the role of motherhood."
+ },
+ "gu2024": {
+  "stops": [
+   "firm",
+   "work"
+  ],
+  "why": "Chinese import competition and how firms move workers into R&D jobs, mainly by hiring from other firms."
+ },
+ "janssen2018": {
+  "stops": [
+   "work"
+  ],
+  "why": "Income and wage losses of displaced workers under centralised versus firm-level wage bargaining."
+ },
+ "keller2023": {
+  "stops": [
+   "work"
+  ],
+  "why": "Workers' moves up or down the occupational wage ladder after an import shock at their employer."
+ },
+ "lethpetersen2022": {
+  "stops": [
+   "legacy",
+   "state"
+  ],
+  "why": "Earnings and disposable-income inequality and income risk over three decades, and how taxes and transfers dampen them."
+ },
+ "maibom2023": {
+  "stops": [
+   "work"
+  ],
+  "why": "Welfare cost of mandatory meetings and activation for newly unemployed workers."
+ },
+ "meinen2018": {
+  "stops": [
+   "firm"
+  ],
+  "why": "Retail firms that start importing consumer goods, and the exit and concentration that follow in local retail markets."
+ },
+ "meinen2022": {
+  "stops": [
+   "firm"
+  ],
+  "why": "Firms poaching managers with export experience to break into foreign markets."
+ },
+ "messina2010": {
+  "stops": [
+   "work"
+  ],
+  "why": "Downward nominal and real rigidity in the wage changes of workers staying with their employer."
+ },
+ "moen2021": {
+  "stops": [
+   "money"
+  ],
+  "why": "Moving homeowners' choice between buying the new home first or selling the old one first."
+ },
+ "munch2008": {
+  "stops": [
+   "work",
+   "firm"
+  ],
+  "why": "Wage premia for workers in exporting firms and how they depend on the firm's skill intensity."
+ },
+ "parrotta2012": {
+  "stops": [
+   "firm",
+   "work"
+  ],
+  "why": "Hiring technicians and highly educated workers from other firms as a channel of knowledge transfer and firm productivity."
+ },
+ "shaikh2009": {
+  "stops": [
+   "family"
+  ],
+  "why": "Econometric specification test illustrated on the propensity to be a mother among employed women aged 20-40."
+ },
+ "trapeznikova2017": {
+  "stops": [
+   "firm",
+   "state"
+  ],
+  "why": "How firms adjust hours versus headcount, and the effects of hiring subsidies and a shorter workweek."
  }
 }

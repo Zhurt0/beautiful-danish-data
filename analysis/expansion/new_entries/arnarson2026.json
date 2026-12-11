@@ -1,0 +1,160 @@
+{
+  "paper": {
+    "id": "arnarson2026",
+    "authors": "Björn Thor Arnarson, Asker Nygaard David, Beata S. Javorcik and Jakob R. Munch",
+    "year": 2026,
+    "journal": "Journal of International Economics",
+    "group": "field",
+    "title": "Globalization and the Gender Gap in Mental Well-Being",
+    "summary": "Asks whether working across time zones with foreign trading partners harms mental well-being, using Danish matched employer–employee data for 2008–2017 merged with prescription drug purchases and firms' customs records, and comparing women and men within the same job spell and firm-year. A fall in business-hour overlap with trading partners raises antidepressant use among women relative to men, with the largest effects for college-educated workers under 45 and for single mothers.",
+    "themes": [
+      "trade",
+      "gender",
+      "health"
+    ],
+    "data": [
+      "Population register (BEF)",
+      "Integrated Database for Labour Market Research (IDA)",
+      "Family and household register (FAM)",
+      "Education register (UDDA)",
+      "Prescription drugs register (LMDB)",
+      "Firm statistics register (FIRM)",
+      "Account statistics register (FIRE)",
+      "Foreign trade statistics register (UH)",
+      "Outward foreign affiliate statistics (FATO), 2010–2017",
+      "Worker–firm links (FIDA)",
+      "Danish Trade Council records of caseworker calls to firms",
+      "World Economic Forum Gender Gap Index (2007)",
+      "O*NET occupational characteristics"
+    ],
+    "level": "both",
+    "variables": [
+      "Outcome: indicator for purchasing prescription antidepressants (ATC N06A) in the year",
+      "Treatment: log business-hour overlap between the firm and its trading partners (weighted by exported and imported products per country), interacted with a female indicator",
+      "Shock: Danish Trade Council caseworker call from a country with lower business-hour overlap than the firm's export portfolio",
+      "Heterogeneity: college education, age under 45, single parenthood and O*NET job characteristics",
+      "Controls: job-spell, firm-year and female-year fixed effects; experience, children, education and occupation"
+    ],
+    "period": "2008–2017",
+    "sample_size": "just under 2 million worker-year observations from approximately 3,400 unique firms",
+    "sample": "Workers aged 20–60 in Danish manufacturing firms with more than 10 employees that both import and export.",
+    "sample_source": "https://askernc.github.io/assets/pdf/Globalisation_and_mental_well_being.pdf",
+    "sample_confidence": "paper",
+    "definitions": [
+      {
+        "concept": "Health outcomes, diagnoses and mortality",
+        "variable": "Antidepressant use",
+        "definition": "Indicator equal to one if the individual purchased prescription antidepressants in a given year, taken from the prescription drugs register, which records all purchases of prescription drugs for all individuals by drug type.",
+        "registers": [
+          "LMDB (prescription drugs register)"
+        ],
+        "codes": "ATC N06A",
+        "source_type": "working paper",
+        "source_url": "https://askernc.github.io/assets/pdf/Globalisation_and_mental_well_being.pdf",
+        "source_location": "Section 2.2, footnote 7"
+      },
+      {
+        "concept": "Trade and offshoring",
+        "variable": "Business hour overlap with trading partners",
+        "definition": "For partner country d, the number of 9:00–17:00 working hours that overlap with Denmark: max{8 − |UTC offset difference|, 0}. The firm measure averages this over the countries the firm trades with in year t, weighting each country by its share of the firm's exported plus imported 6-digit HS products. The variable enters in logs, which drops 0.02% of observations.",
+        "registers": [
+          "UH (foreign trade statistics register)"
+        ],
+        "codes": "6-digit HS products",
+        "source_type": "working paper",
+        "source_url": "https://askernc.github.io/assets/pdf/Globalisation_and_mental_well_being.pdf",
+        "source_location": "Section 2.3, equations (1)–(2)"
+      },
+      {
+        "concept": "Trade and offshoring",
+        "variable": "Business hour overlap with foreign affiliates",
+        "definition": "Average business hour overlap of the firm's foreign affiliates, weighted by the number of affiliates in each host country; available only for 2010–2017.",
+        "registers": [
+          "FATO (outward foreign affiliate statistics)"
+        ],
+        "codes": null,
+        "source_type": "working paper",
+        "source_url": "https://askernc.github.io/assets/pdf/Globalisation_and_mental_well_being.pdf",
+        "source_location": "Section 2.2 and 2.3, equation (3)"
+      },
+      {
+        "concept": "Trade and offshoring",
+        "variable": "Trade Council caseworker call",
+        "definition": "From Trade Council data on caseworker calls (firm ID, caseworker host country and year): Call = 1 if the firm was approached by any Trade Council caseworker in year t; the key interaction adds an indicator that the caller country's business hour overlap is below the firm's lagged export business hour overlap (weighted by product variety), following Buus et al. (2025).",
+        "registers": [
+          "Danish Trade Council caseworker call records"
+        ],
+        "codes": null,
+        "source_type": "working paper",
+        "source_url": "https://askernc.github.io/assets/pdf/Globalisation_and_mental_well_being.pdf",
+        "source_location": "Section 5.1, equation (5)"
+      },
+      {
+        "concept": "Family links, fertility and household",
+        "variable": "Single parent",
+        "definition": "An adult living with their own child under age 18 but not living with a non-related adult with less than a 15-year age difference from themselves. Single mothers are 7.85% of college-educated and 9.27% of non-college women in the sample.",
+        "registers": [],
+        "codes": null,
+        "source_type": "working paper",
+        "source_url": "https://askernc.github.io/assets/pdf/Globalisation_and_mental_well_being.pdf",
+        "source_location": "Section 4.3"
+      },
+      {
+        "concept": "Occupation and job hierarchy",
+        "variable": "O*NET temporal-flexibility characteristics",
+        "definition": "Following Goldin (2014), O*NET data are linked to ISCO occupation codes and five characteristics are used: time pressure, contact with others, establishing and maintaining interpersonal relationships, structured versus unstructured work, and freedom to make decisions.",
+        "registers": [
+          "IDA",
+          "O*NET"
+        ],
+        "codes": "4-digit ISCO occupation codes",
+        "source_type": "working paper",
+        "source_url": "https://askernc.github.io/assets/pdf/Globalisation_and_mental_well_being.pdf",
+        "source_location": "Section 2.2 and 2.5, Appendix B"
+      },
+      {
+        "concept": "Sample definition and timing",
+        "variable": "Regression sample",
+        "definition": "Matched worker–firm data for 2008–2017 restricted to workers aged 20–60 in Danish manufacturing firms with more than 10 employees that both import and export; a firm with fewer than 10 employees in one year but more than 10 in the years before and after is kept for that year. Just under 2 million worker-year observations from about 3,400 firms, covering 81% of Danish manufacturing employment and 98% of manufacturing exports.",
+        "registers": [
+          "BEF",
+          "IDA",
+          "FIRM",
+          "UH",
+          "FIDA"
+        ],
+        "codes": null,
+        "source_type": "working paper",
+        "source_url": "https://askernc.github.io/assets/pdf/Globalisation_and_mental_well_being.pdf",
+        "source_location": "Section 2.2, footnote 8, Table A1"
+      }
+    ]
+  },
+  "zh": {
+    "summary": "研究与跨时区的外国贸易伙伴合作是否损害心理健康，利用 2008–2017 年丹麦雇主—雇员匹配数据，结合处方药购买记录和企业海关记录，在同一工作时段和同一企业—年份内比较女性与男性。企业与贸易伙伴的营业时间重叠减少会使女性相对男性的抗抑郁药使用增加，在 45 岁以下受过大学教育的工人和单身母亲中效应最大。",
+    "variables": [
+      "结果变量：当年是否购买处方抗抑郁药（ATC N06A）的指示变量",
+      "处理：企业与其贸易伙伴营业时间重叠的对数（按各国出口和进口产品数加权），与女性指示变量交互",
+      "冲击：来自营业时间重叠低于企业出口组合水平的国家的 Danish Trade Council 联络员来电",
+      "异质性：大学教育、45 岁以下、单亲身份以及 O*NET 工作特征",
+      "控制变量：工作时段、企业—年份和女性—年份固定效应；工作经验、子女、教育和职业"
+    ],
+    "period": "2008–2017 年",
+    "sample_size": "将近 200 万个工人—年份观测值，来自约 3,400 家企业",
+    "sample": "既进口又出口、雇员超过 10 人的丹麦制造业企业中 20–60 岁的工人。"
+  },
+  "stages": {
+    "stops": [
+      "health",
+      "work"
+    ],
+    "why": "Working across time zones with foreign trade partners and antidepressant use among women relative to men."
+  },
+  "ack": "We thank seminar participants at the University of Copenhagen, the EBRD, the ROCKWOOL Foundation Research Unit, the CEPR-Paris Dauphine Globalisation and Workforce Composition workshop 2024, the DGPE workshop 2022, the Gender Gaps Conference 2023 hosted by GRAPE, the Economics of Working Environment conference (Copenhagen), the CESifo Area Conference on Global Economy (Munich), Mette Gørtz, Laura Alfaro and two anonymous reviewers for helpful comments and suggestions. We gratefully acknowledge funding from the Rockwool Foundation Research Unit.",
+  "read": [
+    "https://askernc.github.io/assets/pdf/Globalisation_and_mental_well_being.pdf (authors' version 'Globalisation and the Gender Gap in Mental Well-Being', dated March 14, 2026; full text: data and setting, empirical approach, results, robustness)",
+    "https://users.ox.ac.uk/~econ0247/Wellbeing.pdf (working paper 'Globalisation and Mental Well-being', October 30, 2024; checked title page only)",
+    "https://api.crossref.org/works/10.1016/j.jinteco.2026.104253 (publisher metadata: title, author names, volume 161, CC BY licence)"
+  ],
+  "notes": "The published open-access article could not be opened: ScienceDirect and the University of Copenhagen repository returned bot checks (403 / Cloudflare), and the Elsevier text API did not serve it without a key. All facts come from the authors' March 14, 2026 version, which mentions two anonymous reviewers and is presumably the accepted manuscript, but small differences from the published article are possible. The 2024 working paper lists the second author as Asker Nygaard Christensen; the 2026 version and Crossref give Asker Nygaard David. The paper does not say which register the single-parent definition comes from (FAM is described as linking individuals through family ties), so no register is listed for it. The headline magnitude (1.7 percentage points for college-educated workers under 45 when overlap falls from 8 to 3 hours) is left out of the summary."
+}
