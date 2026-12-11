@@ -1,0 +1,53 @@
+{
+ "paper": {
+  "id": "janssen2018",
+  "authors": "Simon Janssen",
+  "year": 2018,
+  "journal": "Journal of the European Economic Association",
+  "group": "general",
+  "title": "The Decentralization of Wage Bargaining and Income Losses after Worker Displacement",
+  "summary": "Uses Danish administrative data and a major reform in manufacturing that moved wage setting from highly centralised national bargaining to a decentralised system centred on firm-level bargaining to study the costs of job displacement. Displaced workers' income losses were small under centralised bargaining but rose substantially after decentralisation, mainly through worse wage growth, and did not rise in sectors without a comparable bargaining change.",
+  "themes": [
+   "labor"
+  ],
+  "data": [
+   "Danish administrative data on displaced workers; specific registers not stated in the abstract"
+  ],
+  "level": "individual",
+  "variables": [
+   "Treatment: reform decentralising wage bargaining in the Danish manufacturing sector (from national-level to firm-level bargaining)",
+   "Outcome: income losses of displaced workers",
+   "Outcome: wage growth of displaced workers",
+   "Comparison: sectors not affected by a comparable change in the wage bargaining system",
+   "Controls: macroeconomic indicators"
+  ],
+  "sample": "Displaced workers in Danish manufacturing, compared with displaced workers in sectors without a comparable bargaining reform.",
+  "sample_source": "https://ideas.repec.org/a/oup/jeurec/v16y2018i1p77-122..html",
+  "sample_confidence": "abstract"
+ },
+ "zh": {
+  "summary": "利用丹麦行政数据以及制造业的一项重大改革（工资决定从全国层面高度集中的谈判转向以企业层面谈判为主的分散体制），研究被裁员（job displacement）的代价。在集中谈判体制下，被裁员工人的收入损失很小；分散化之后这一损失大幅增加，主要原因是其工资增长变差；而在未发生类似谈判制度变化的行业中，损失并未增加。",
+  "variables": [
+   "处理：丹麦制造业工资谈判分散化改革（从全国层面谈判转向企业层面谈判）",
+   "结果变量：被裁员工人的收入损失",
+   "结果变量：被裁员工人的工资增长",
+   "比较：未受类似工资谈判制度变化影响的行业",
+   "控制变量：宏观经济指标"
+  ],
+  "sample": "丹麦制造业中的被裁员工人，并与未发生类似谈判改革的行业中的被裁员工人相比较。"
+ },
+ "stages": {
+  "stops": [
+   "work"
+  ],
+  "why": "Income and wage losses of displaced workers under centralised versus firm-level wage bargaining."
+ },
+ "ack": "",
+ "read": [
+  "https://ideas.repec.org/a/oup/jeurec/v16y2018i1p77-122..html (RePEc/IDEAS record with the published abstract)",
+  "https://iab.de/publication/?id=6997298 (IAB publication record: abstract and citation only)",
+  "https://api.crossref.org/works/10.1093/jeea/jvx004 (metadata: online 9 March 2017; print issue JEEA 16(1), February 2018, pp. 77–122)",
+  "https://sites.google.com/site/simonjansseniab/publications (author homepage; links only to the paywalled journal page)"
+ ],
+ "notes": "Only the abstract was available. The published article is closed access (academic.oup.com shows a bot check; OpenAlex, Semantic Scholar and Unpaywall list no open copy), the RePEc author page and the author's homepage list no working-paper version, and the University of Zurich repository (ZORA) shows a bot check, so it was not used. Registers, data years, sample size and variable definitions could not be confirmed and are left out (no definitions block); the sample sentence is inferred from the abstract's comparison of manufacturing with sectors not affected by a comparable reform. Year 2018 is the print issue (vol. 16, no. 1, February 2018); the article was first published online in March 2017. Author name is given as in the publisher metadata (Simon Janssen); the task listed 'Simon Janßen'. ack left empty because the article text could not be read."
+}

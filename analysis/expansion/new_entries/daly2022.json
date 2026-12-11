@@ -1,0 +1,165 @@
+{
+ "paper": {
+  "id": "daly2022",
+  "authors": "Moira Daly, Dmytro Hryshko and Iourii Manovskii",
+  "year": 2022,
+  "journal": "International Economic Review",
+  "group": "general",
+  "title": "Improving the Measurement of Earnings Dynamics",
+  "summary": "Shows, with Danish register earnings histories for men born 1951–1955 (1981–2006) alongside German social security data, that earnings at the start and end of earnings spells are lower and more volatile than other observations, mainly because people work less than the full year. Ignoring this inflates the permanent-shock variance estimated from growth rates and the transitory-shock variance estimated from levels; modelling these observations reconciles the two approaches.",
+  "themes": [
+   "labor",
+   "methods",
+   "macro"
+  ],
+  "data": [
+   "Danish Integrated Database for Labor Market Research (IDA), with earnings from the tax register, 1980–2006",
+   "Population register (FAIN) and education register",
+   "Death register and labour market status (pstill) from the register-based workforce statistics (RAS)",
+   "German Sample of Integrated Labour Market Biographies (SIAB): 2 percent random sample of social security records, 1974–2008",
+   "Panel Study of Income Dynamics (PSID), 1979–1992 (online appendix)"
+  ],
+  "level": "individual",
+  "variables": [
+   "Outcome: residual log annual earnings (net of education, age polynomial and their interactions)",
+   "Key variable: earnings observations adjacent to missing years (start and end of earnings spells)",
+   "Key variable: estimated persistence and variances of permanent and transitory shocks, from moments in levels vs. growth rates",
+   "Comparison: balanced vs. unbalanced samples (nine or more consecutive, 20 or more not necessarily consecutive years)",
+   "Key variable: reasons for missing earnings records (self-employment, pension, study, death, emigration, unemployment and others)"
+  ],
+  "period": "1981–2006 (Danish data; German data 1984–2008)",
+  "sample_size": "102,825 men with 2,367,552 observations (nine or more consecutive years), 90,668 with 2,298,429 (20 or more years) and 67,008 with 1,742,208 (balanced)",
+  "sample": "Danish men born 1951–1955, excluding anyone ever self-employed and years with non-positive earnings or less than 10 percent of the year worked full time, in samples with nine or more consecutive, 20 or more, or all 26 years of earnings.",
+  "sample_source": "https://par.nsf.gov/servlets/purl/10644372",
+  "sample_confidence": "paper",
+  "definitions": [
+   {
+    "concept": "Sample definition and timing",
+    "variable": "Danish estimation samples",
+    "definition": "Danish males born 1951–1955 observed 1981–2006. Three samples: maximum consecutive spell of at least nine years (periods outside the longest spell discarded; 102,825 individuals), at least 20 not necessarily consecutive years (90,668), and a balanced sample covering all 26 years (67,008). Individuals whose educational status changes during the spells considered are dropped.",
+    "registers": [
+     "IDA",
+     "Population register",
+     "Education register"
+    ],
+    "codes": null,
+    "source_type": "published article",
+    "source_url": "https://par.nsf.gov/servlets/purl/10644372",
+    "source_location": "Section 3.1.1 (Danish data); Table 1"
+   },
+   {
+    "concept": "Earnings and income",
+    "variable": "Annual earnings",
+    "definition": "All earned labour income for the calendar year from tax records (in IDA), considered 'high quality' by Statistics Denmark; expressed in 1981 Danish kroner. Records with non-positive labour market earnings are dropped.",
+    "registers": [
+     "IDA (tax register earnings)"
+    ],
+    "codes": null,
+    "source_type": "published article",
+    "source_url": "https://par.nsf.gov/servlets/purl/10644372",
+    "source_location": "Section 3.1.1"
+   },
+   {
+    "concept": "Employment and labour force status",
+    "variable": "Labour market attachment restrictions",
+    "definition": "All individuals who were ever self-employed are removed, and records are dropped for years in which an individual worked less than 10 percent of the year as a full-time employee.",
+    "registers": [
+     "IDA"
+    ],
+    "codes": null,
+    "source_type": "published article",
+    "source_url": "https://par.nsf.gov/servlets/purl/10644372",
+    "source_location": "Section 3.1.1"
+   },
+   {
+    "concept": "Earnings and income",
+    "variable": "Earnings growth outliers",
+    "definition": "An earnings outlier is an increase of more than 500 percent or a fall of more than 80 percent between adjacent years within the longest spell; individuals with outliers within their longest spell are dropped, and the 20-or-more sample likewise drops individuals with earnings growth outliers.",
+    "registers": [
+     "IDA (tax register earnings)"
+    ],
+    "codes": null,
+    "source_type": "published article",
+    "source_url": "https://par.nsf.gov/servlets/purl/10644372",
+    "source_location": "Section 3.1.1"
+   },
+   {
+    "concept": "Earnings and income",
+    "variable": "Residual (idiosyncratic) earnings",
+    "definition": "Residuals from cross-sectional regressions of log earnings on educational dummies, a cubic polynomial in age and interactions of the age polynomial with the educational dummies; the permanent–transitory process is fitted to all autocovariances of these residuals in levels or first differences by optimally weighted minimum distance, with shocks assumed to start accumulating at age 25.",
+    "registers": [
+     "IDA",
+     "Education register"
+    ],
+    "codes": null,
+    "source_type": "published article",
+    "source_url": "https://par.nsf.gov/servlets/purl/10644372",
+    "source_location": "Section 3.2 (Estimation Details); footnote 5"
+   },
+   {
+    "concept": "Education and test scores",
+    "variable": "Education groups",
+    "definition": "Six categories: less than high school, high school degree, vocational training, two-year university degree, bachelor's degree, master's or PhD; used as dummies in the earnings residual regressions. Education is the only covariate with missing values in the Danish data.",
+    "registers": [
+     "Education register"
+    ],
+    "codes": null,
+    "source_type": "published article",
+    "source_url": "https://par.nsf.gov/servlets/purl/10644372",
+    "source_location": "Table 1; Online Appendix B"
+   },
+   {
+    "concept": "Employment and labour force status",
+    "variable": "Reasons for missing earnings records",
+    "definition": "Danish men born 1941–1986 who appear on the population register at least once in 1980–2006, tabulated in the 2006 cross-section (ages 20–65) by why they would lack an earnings record: self-employed, pension, student, early retirement (unable to work), not in registers, dead, central government employee, working less than 10% of the year, outside workforce, unemployed, earnings outlier, welfare, in training, sick or rehabilitation, missing education. Reasons come mainly from the death register and the variable pstill, the main labour market status at the end of November from the register-based workforce statistics (RAS).",
+    "registers": [
+     "Population register",
+     "Death register",
+     "RAS",
+     "IDA"
+    ],
+    "codes": "pstill",
+    "source_type": "published article",
+    "source_url": "https://par.nsf.gov/servlets/purl/10644372",
+    "source_location": "Online Appendix B, Table A-1 and footnote 42"
+   },
+   {
+    "concept": "Sample definition and timing",
+    "variable": "Register merge timing",
+    "definition": "IDA uses an individual's status on 31 December to determine inclusion in the current year, while FAIN uses it for inclusion in the next year, so a person out of the country at year end is missing in that year and the following one; a person is not in IDA in the year of death. Total annual earnings cannot be split between public and private sector.",
+    "registers": [
+     "IDA",
+     "FAIN"
+    ],
+    "codes": null,
+    "source_type": "published article",
+    "source_url": "https://par.nsf.gov/servlets/purl/10644372",
+    "source_location": "Online Appendix B.2"
+   }
+  ]
+ },
+ "zh": {
+  "summary": "利用 1951–1955 年出生的丹麦男性的登记收入历史（1981–2006 年）以及德国社会保障数据，表明收入时段开始和结束时的收入观测值低于其他观测值且波动更大，主要原因是当年并未工作满一整年。忽视这一点会高估基于增长率估计的永久性冲击方差，以及基于水平值估计的暂时性冲击方差；对这些观测值单独建模可以使两种方法的结果趋于一致。",
+  "variables": [
+   "结果变量：对数年收入残差（剔除教育、年龄多项式及其交互项）",
+   "关键变量：与缺失年份相邻的收入观测值（收入时段的开始和结束）",
+   "关键变量：基于水平值与增长率矩估计的永久性和暂时性冲击的持续性与方差",
+   "比较：平衡样本与非平衡样本（至少连续 9 年、至少 20 年不必连续）",
+   "关键变量：收入记录缺失的原因（自雇、领取养老金、上学、死亡、移居国外、失业等）"
+  ],
+  "period": "1981–2006 年（丹麦数据；德国数据为 1984–2008 年）",
+  "sample_size": "102,825 名男性、2,367,552 个观测值（至少连续 9 年），90,668 名、2,298,429 个观测值（至少 20 年），67,008 名、1,742,208 个观测值（平衡样本）",
+  "sample": "1951–1955 年出生的丹麦男性，剔除曾经自雇者，以及收入非正或全职工作不足全年 10% 的年份；样本分为至少连续 9 年、至少 20 年和全部 26 年都有收入三类。"
+ },
+ "stages": {
+  "stops": [
+   "work"
+  ],
+  "why": "Measuring permanent and transitory earnings risk over men's working careers."
+ },
+ "ack": "We benefited from comments of the editor, Jesús Fernández-Villaverde, four anonymous referees, and participants at numerous conferences and seminars. Support from the National Science Foundation Grants No. SES–0922406, 1357903, 1824520, the Danish Social Science Research Council (FSE) grant No. 300279, and SSHRC IG grant 435-2018-1275 is gratefully acknowledged.",
+ "read": [
+  "https://par.nsf.gov/servlets/purl/10644372 (accepted manuscript of the IER article, NSF Public Access Repository, including the online appendix; read in full for data, samples, results and Appendix B)"
+ ],
+ "notes": "Version read is the accepted manuscript (it thanks the editor and four referees), not the typeset article; source_type given as 'published article'. NBER (w22938) was unavailable (site outage page) and the CBS repository returned a Cloudflare check. The text says Danish earnings are in 1981 kroner, but the Table 1 note says earnings are expressed in 2005 euros. The 'less than 10 percent of the year as a full-time employee' measure is not tied to a named register variable in the paper. The paper names FAIN as the population register only in Online Appendix B.2; the education register is not named. Most numerical results quoted in the paper are for German data; the summary gives no Danish numbers."
+}

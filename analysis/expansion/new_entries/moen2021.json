@@ -1,0 +1,130 @@
+{
+ "paper": {
+  "id": "moen2021",
+  "authors": "Espen R. Moen, Plamen T. Nenov and Florian Sniekers",
+  "year": 2021,
+  "journal": "Journal of the European Economic Association",
+  "group": "general",
+  "title": "Buying First or Selling First in Housing Markets",
+  "summary": "Uses Danish ownership and property-sales registers to show that the share of Copenhagen homeowners who buy their new home before selling the old one moves with the housing cycle, rising in the 2004–2006 boom and falling sharply in the bust. The rest of the paper is a search model, calibrated to Copenhagen, in which buying first congests the buyer side, producing multiple equilibria and large fluctuations.",
+  "themes": [
+   "housing",
+   "macro"
+  ],
+  "data": [
+   "Danish ownership register (EJER): owners of all properties at the end of each year, with owner and property identifiers",
+   "Property sales register (EJSA): all property sales with sale price, agreement and closing dates",
+   "Repeat-sales house price index for single-family houses in Copenhagen (Statistics Denmark)",
+   "Transaction volume (Statistics Denmark)",
+   "Seller time-on-market and for-sale inventory (Danish Mortgage Banks' Federation)",
+   "Mobility within and between municipalities (Statistics Denmark) and 2012 American Community Survey (ACS) mobility by tenure, for calibration"
+  ],
+  "level": "individual",
+  "variables": [
+   "Outcome: share of moving owners who buy first (by agreement or closing dates), yearly 1993–2008 and quarterly",
+   "Key variable: days between the sale of the old property and the purchase of the new one",
+   "Key variable: time-to-sell and time-to-buy proxies (average gap between the two transactions for buy-first and sell-first owners)",
+   "Comparison: Copenhagen house prices, seller time-on-market, for-sale inventory and transaction volume",
+   "Calibration: entry/exit rate (0.0371) and mismatch rate (0.0322) from Danish and US mobility data"
+  ],
+  "period": "1993–2008 (ownership and sales registers 1991–2009)",
+  "sample_size": "3,312,520 property-year observations on 199,812 properties and 345,943 individual owners; 62 quarters in the time-to-sell and time-to-buy regressions",
+  "sample": "Private primary owners of properties in the Copenhagen urban area (17 municipalities), among whom owners who buy and sell within the same or two consecutive years are classified as buying first or selling first.",
+  "sample_source": "https://hdl.handle.net/11250/2727780",
+  "sample_confidence": "paper",
+  "definitions": [
+   {
+    "concept": "Sample definition and timing",
+    "variable": "Matched property-owner data set",
+    "definition": "EJER (owners as of the end of each calendar year, available 1986–2010) is linked to EJSA (all property sales, 1992–2010) through property identifiers, so data effectively run from 1991 to 2009. The sample covers the Copenhagen urban area (Hovedstadsområdet), keeps private owners and the primary owner of each property, and transactions where the new owner is a private individual with a non-missing agreement date; properties recorded as transacting more than once in a year and property-years with no recorded owner are dropped, leaving 3,312,520 property-year observations on 199,812 properties and 345,943 individual owners.",
+    "registers": [
+     "EJER (ownership register)",
+     "EJSA (property sales)"
+    ],
+    "codes": "Copenhagen urban area municipalities 101, 147, 151, 153, 157, 159, 161, 163, 165, 167, 173, 175, 183, 185, 187, 253, 269 (municipality 190 omitted because of the 2007 reform)",
+    "source_type": "published article",
+    "source_url": "https://hdl.handle.net/11250/2727780",
+    "source_location": "Online Appendix C.1 and footnote 23"
+   },
+   {
+    "concept": "Sample definition and timing",
+    "variable": "Buyer-and-seller (moving owner)",
+    "definition": "Ownership records in consecutive years identify the counterparties of each transaction; an individual is a buyer-and-seller if recorded buying a new property and selling an old one within the same year or over two consecutive years, where an old property is one owned for at least 2 consecutive years. Individuals holding two properties for two or more consecutive years are treated as investors and not counted, and the procedure is applied to individuals owning at most 2 properties at the end of any year.",
+    "registers": [
+     "EJER (ownership register)",
+     "EJSA (property sales)"
+    ],
+    "codes": null,
+    "source_type": "published article",
+    "source_url": "https://hdl.handle.net/11250/2727780",
+    "source_location": "Online Appendix C.1 and footnote 24"
+   },
+   {
+    "concept": "Wealth, debt and consumption",
+    "variable": "Buy first / sell first",
+    "definition": "For each buyer-and-seller, the number of days between the agreement date for the sale of the old property and the agreement date for the purchase of the new property; positive (sale after purchase) is classified as buying first and negative as selling first. The same classification is made with closing dates (correlation between the two gaps 0.9313). This gives a consistent count of buy-first and sell-first owners for 1993–2008.",
+    "registers": [
+     "EJSA (property sales)",
+     "EJER (ownership register)"
+    ],
+    "codes": null,
+    "source_type": "published article",
+    "source_url": "https://hdl.handle.net/11250/2727780",
+    "source_location": "Section 2 (Motivating Facts), Figures 1–2; Online Appendix C.1"
+   },
+   {
+    "concept": "Other",
+    "variable": "Time-to-sell and time-to-buy proxies",
+    "definition": "Time-to-sell is the average time between the buy and sell transactions for buy-first owners who complete their second transaction in a given quarter; time-to-buy is the same average for sell-first owners. Their logs are regressed on the quarterly fraction of buy-first owners with a linear trend and Newey-West standard errors, Copenhagen Q3 1993–Q4 2008 (62 observations).",
+    "registers": [
+     "EJER (ownership register)",
+     "EJSA (property sales)"
+    ],
+    "codes": null,
+    "source_type": "published article",
+    "source_url": "https://hdl.handle.net/11250/2727780",
+    "source_location": "Section 2, Table 1 and footnote 7"
+   },
+   {
+    "concept": "Other",
+    "variable": "Calibrated mobility rates (g and γ)",
+    "definition": "Because Danish data give only total moves within and between municipalities, the authors take one-year owner and renter mobility rates within and across counties from the 2012 ACS, assume the same renter-to-owner mobility ratios hold for Danish municipalities, and combine them with the Danish home ownership rate and 2012 total mobility to impute owner and renter mobility; this yields an entry/exit rate g = 0.0371 and a mismatch rate γ = 0.0322.",
+    "registers": [
+     "Statistics Denmark mobility data (2012)",
+     "American Community Survey 2012"
+    ],
+    "codes": null,
+    "source_type": "published article",
+    "source_url": "https://hdl.handle.net/11250/2727780",
+    "source_location": "Section 4.3 and Table 2; Online Appendix C.2 and Table C.1"
+   }
+  ]
+ },
+ "zh": {
+  "summary": "利用丹麦房产所有权登记和房产交易登记表明，哥本哈根房主中先买新房、后卖旧房者所占比例随住房周期变动：在 2004–2006 年的繁荣期上升，在随后的萧条期急剧下降。论文其余部分是一个以哥本哈根为校准对象的搜寻模型：先买后卖使买方一侧拥挤，从而产生多重均衡和大幅波动。",
+  "variables": [
+   "结果变量：先买后卖的换房业主所占比例（按签约日期或交割日期），1993–2008 年的年度及季度数据",
+   "关键变量：出售旧房与购买新房之间相隔的天数",
+   "关键变量：出售耗时和购买耗时的代理变量（先买者和先卖者两笔交易之间的平均间隔）",
+   "比较：哥本哈根房价、卖方挂牌时长、待售存量和成交量",
+   "校准：由丹麦和美国迁移数据得出的进入/退出率（0.0371）和错配率（0.0322）"
+  ],
+  "period": "1993–2008 年（所有权和交易登记数据为 1991–2009 年）",
+  "sample_size": "3,312,520 个房产—年份观测值，涉及 199,812 处房产和 345,943 名个人业主；出售耗时和购买耗时回归使用 62 个季度",
+  "sample": "哥本哈根城区（17 个市镇）房产的私人主要业主；其中在同一年或相邻两年内既买又卖的业主被归类为先买或先卖。"
+ },
+ "stages": {
+  "stops": [
+   "money"
+  ],
+  "why": "Moving homeowners' choice between buying the new home first or selling the old one first."
+ },
+ "ack": "This paper subsumes much of the analysis contained in a previous paper titled “Buying First or Selling First? Buyer-Seller Decisions and Housing Market Volatility” (first draft: January 13, 2014). We would like to thank Editor Juuso Valimaki and three anynomous referees, as well as Elliot Anenberg, Jan Eeckhout, Nikola Kamburov, Yong Suk Lee, and seminar participants at the Sveriges Riksbank, BI Norwegian Business School, Norsk Regnesentral, University of Oslo, Norges Bank, Vrije Universiteit Amsterdam, NTNU Trondheim, Tinbergen Institute, De Nederlandsche Bank, Carlos III de Madrid, Einaudi, Tilburg University, Lund University, University of Gothenburg, Utrecht University, Aix-Marseille School of Economics, University of Essex, University of Bristol, Stockholm University, Humboldt University, University of Wisconsin, University of Leicester, University of Amsterdam, University of Groningen, the 2014 SaM Conference, Louvain Workshop on Labor Mobility, the Housing Market and Labor Market Outcomes, SED, EEA and UEA conferences, the Essex Search and Matching Workshop, St. Louis HULM 2015, the 2015 NLDE Workshop, Conference in Honor of Christopher Pissarides, Aarhus Search and Matching Conference and Girona SAEe for valuable comments and suggestions. We thank Henning Bunzel and Rune Vejlin for providing us with access to the Danish property ownership and sales registers. Florian Sniekers gratefully acknowledges financial support by the Netherlands Organization for Scientific Research (NWO).",
+ "read": [
+  "https://hdl.handle.net/11250/2727780 (BI Open Archive via NVA, file buying_selling_JEEA.pdf: accepted and peer-reviewed manuscript including the Online Appendix; main source)",
+  "https://repository.tilburguniversity.edu/bitstreams/4fa271c1-befc-494f-a455-fc0e4b935c0c/download (Tilburg University repository copy of the same manuscript without the Online Appendix; main text and acknowledgment footnote identical)",
+  "https://pure.uva.nl/ws/files/8930971/03.pdf (Sniekers 2017 PhD thesis chapter based on Moen et al. 2015; earlier version, checked only for consistency of the data appendix)",
+  "https://api.crossref.org/works/10.1093/jeea/jvz069 (metadata: online 3 December 2019; print issue JEEA 19(1), February 2021, pp. 38–81)"
+ ],
+ "notes": "Included by maintainer decision: register data are used only for the motivating facts (Section 2) and, with US data, for calibrating mobility rates; the rest of the paper is theory and a calibrated numerical example, which the summary states. Read the accepted manuscript with its Online Appendix from BI Open Archive (the manifest lists this handle as a submitted version, but the file is labelled 'accepted and peer reviewed manuscript'); definitions are marked 'published article' on that basis, though the repository notes minor differences from the journal PDF are possible. The published journal version could not be opened (academic.oup.com bot check). The sample size refers to all property-year observations in the Copenhagen sample before buyer-and-sellers are identified; the number of buyer-and-sellers is not stated. 'Danish Mortgage Banks' Federation' data are cited only for Figure 3 (Q1 2004–Q4 2008). Year 2021 is the print issue (vol. 19, no. 1); the article appeared online in December 2019. The acknowledgment is copied verbatim, including the original spellings 'Valimaki' and 'anynomous'."
+}

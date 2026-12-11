@@ -1,0 +1,11 @@
+{
+ "exclude": true,
+ "reason": "data source not confirmed",
+ "read": [
+  "https://ideas.repec.org/a/wly/iecrev/v56y2015i1p207-234.html (published IER 2015 article, abstract only: model matched with 'detailed Danish household data'; no data source named)",
+  "https://api.openalex.org/works/W1544710532 (OpenAlex record: same published abstract; lists only the paywalled article, Aarhus Pure records and the 2010 working paper as locations)",
+  "https://ideas.repec.org/p/hhs/aareco/2010_017.html (2010 Aarhus School of Business working paper 10-17, abstract only: matched to US data, about 30 percent of returns to schooling realised through marriage)",
+  "https://ideas.repec.org/f/pbr426.html (author's RePEc listing: no later working paper version of this article)"
+ ],
+ "notes": "Could not read the published article or any later version that names the data. The 2015 abstract says only 'detailed Danish household data' on wages and schooling, the division of time and goods within the household, and sorting in marriage; it does not say whether these are register data, a survey (e.g. time use) or both. The 2010 working paper used US data. Access attempts: Wiley full text was not accessed (request denied in this session); the 2010 working paper host www.hha.dk does not resolve; Aarhus Pure returned 403; no accepted manuscript, later working paper or author-hosted copy was found by web search. Bruze's other Danish papers (e.g. Bruze, Svarer and Weiss, JOLE 2015) use Statistics Denmark registers, but that does not establish the data in this article. Recommend revisiting if the IER article's data section can be read."
+}

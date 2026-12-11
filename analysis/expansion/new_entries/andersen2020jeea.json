@@ -1,0 +1,137 @@
+{
+ "paper": {
+  "id": "andersen2020jeea",
+  "authors": "Simon Calmar Andersen, Louise Beuchert, Helena Skyt Nielsen and Mette Kjærgaard Thomsen",
+  "year": 2020,
+  "journal": "Journal of the European Economic Association",
+  "group": "general",
+  "title": "The Effect of Teacher's Aides in the Classroom: Evidence from a Randomized Trial",
+  "summary": "Evaluates a trial that randomly assigned 105 Danish public schools to give sixth-grade classes a co-teacher with a teaching degree, a teaching assistant without one, or neither in 2012–13, measuring achievement with register-based national tests. Both aides raise reading scores, by 8.6 and 13.1 percent of a standard deviation, with no significant effect on maths, and reading gains for children whose parents lack a college degree appear to persist after 30 months.",
+  "themes": [
+   "education",
+   "children"
+  ],
+  "data": [
+   "Randomised teacher's aide experiment initiated by the Ministry of Education (105 schools, school year 2012–13)",
+   "National tests in reading and mathematics (IT-based adaptive tests) from register data at Statistics Denmark",
+   "Register data from Statistics Denmark on students and their parents (background characteristics), linked by student ID and school identifiers",
+   "School register data (number of students, classes, special education and diagnosed students in the sixth-grade cohort)",
+   "Surveys of students, teachers, teacher's aides and school principals"
+  ],
+  "level": "individual",
+  "variables": [
+   "Treatment: school randomly assigned a co-teacher with a teaching degree (at least 10.5 lessons per week per class)",
+   "Treatment: school randomly assigned a teaching assistant without a teaching degree (at least 14.5 lessons per week per class)",
+   "Outcome: standardised national test scores in reading and maths after 8 months (primary), with 1- and 30-month follow-ups",
+   "Controls: pre-test score (reading in grade 4, maths in grade 3) and randomisation-strata fixed effects",
+   "Heterogeneity: parental education (no parent vs at least one parent with a college degree)",
+   "Mechanisms: aides' lessons, tasks and qualifications from surveys of principals, teachers and aides"
+  ],
+  "period": "2010–2015 (pre-tests 2010–2011; intervention October 2012–June 2013; 30-month follow-up 2015)",
+  "sample_size": "5,213 students in 249 classes at 105 schools (5,018 students in the reading and 4,996 in the maths estimation samples)",
+  "sample": "Sixth-grade students at public schools in 12 Danish municipalities selected for the Ministry of Education's 2012–13 teacher's aide experiment.",
+  "sample_source": "/home/user/beautiful-danish-data/analysis/expansion/work/text/W3123345379.txt and /home/user/bdd-papers/papers/andersen2018/published_unknown_2018.pdf (local copies of the accepted manuscript, original URL: https://pure.au.dk/ws/files/143394451/Effect_of_teachers_aides_in_the_classroom_JEAA_accepted_version.pdf)",
+  "sample_confidence": "paper",
+  "definitions": [
+   {
+    "concept": "Sample definition and timing",
+    "variable": "Experimental sample and randomisation",
+    "definition": "All 98 municipalities were invited, 68 applied and 12 were selected (not at random) to reflect variation in municipality and school size and geography. Within each municipality, schools were stratified on their predicted average achievement for the sixth-grade cohort (predicted from register data on school and student characteristics) and randomly allocated within strata: 35 schools (1,814 students) to a co-teacher, 35 (1,610) to a teaching assistant and 35 (1,789) to control. All sixth-grade classes at a treated school are treated; treatment indicators use the initial allocation of August 2012 (intention to treat).",
+    "registers": [
+     "Register data from Statistics Denmark"
+    ],
+    "codes": null,
+    "source_type": "published article",
+    "source_url": "https://pure.au.dk/ws/files/143394451/Effect_of_teachers_aides_in_the_classroom_JEAA_accepted_version.pdf",
+    "source_location": "Section 2.3 and footnote 9; Section 4"
+   },
+   {
+    "concept": "Education and test scores",
+    "variable": "Reading and maths test scores",
+    "definition": "National IT-based, self-scoring adaptive tests (Rasch model) give ability measures on a continuous logit scale from –7 to 7 in three cognitive areas per subject. Each area is standardised in the population within year, subject and area (mean 0, SD 1), averaged across the three areas, and the average is standardised again in the population. Primary outcomes are the mandatory sixth-grade tests in spring 2013, about 8 months after the start of the intervention.",
+    "registers": [
+     "National tests (register data from Statistics Denmark)"
+    ],
+    "codes": null,
+    "source_type": "published article",
+    "source_url": "https://pure.au.dk/ws/files/143394451/Effect_of_teachers_aides_in_the_classroom_JEAA_accepted_version.pdf",
+    "source_location": "Section 3.1 and footnotes 12–14"
+   },
+   {
+    "concept": "Education and test scores",
+    "variable": "Pre-test scores",
+    "definition": "Reading score in fourth grade (spring 2011) and maths score in third grade (spring 2010), taken before the study was planned; standardised within year, grade and subject. Missing pre-tests are imputed with zero and a missing indicator is added.",
+    "registers": [
+     "National tests (register data from Statistics Denmark)"
+    ],
+    "codes": null,
+    "source_type": "published article",
+    "source_url": "https://pure.au.dk/ws/files/143394451/Effect_of_teachers_aides_in_the_classroom_JEAA_accepted_version.pdf",
+    "source_location": "Section 3.1; Table 2 and Table 4 notes"
+   },
+   {
+    "concept": "Sample definition and timing",
+    "variable": "Follow-up tests",
+    "definition": "1-month tests (October–November 2012) are supplementary tests in the voluntary autumn period, with lower response rates that are correlated with treatment; 8-month tests (January–June 2013) are the mandatory sixth-grade tests; 30-month tests (February–April 2015) are the mandatory eighth-grade tests in reading and natural sciences (average of geography, biology and physics/chemistry). Only students in the baseline sample are followed, with initial treatment assignment fixed.",
+    "registers": [
+     "National tests (register data from Statistics Denmark)"
+    ],
+    "codes": null,
+    "source_type": "published article",
+    "source_url": "https://pure.au.dk/ws/files/143394451/Effect_of_teachers_aides_in_the_classroom_JEAA_accepted_version.pdf",
+    "source_location": "Section 3.1 footnote 14; Section 3.3 and Table 3; Section 5.3"
+   },
+   {
+    "concept": "Other",
+    "variable": "Teacher's aide treatments",
+    "definition": "From 1 October 2012 to 20 June 2013 every sixth-grade class at a treated school received either a co-teacher with a teaching degree (minimum 10.5 lessons per week per class) or a teaching assistant without a teaching degree (minimum 14.5 lessons per week per class); both cost the same ($25,000 per class). Actual time use, tasks and qualifications of aides come from principal, teacher and aide surveys.",
+    "registers": [
+     "Surveys of principals, teachers and teacher's aides"
+    ],
+    "codes": null,
+    "source_type": "published article",
+    "source_url": "https://pure.au.dk/ws/files/143394451/Effect_of_teachers_aides_in_the_classroom_JEAA_accepted_version.pdf",
+    "source_location": "Section 2.2 and Table 1"
+   },
+   {
+    "concept": "Education and test scores",
+    "variable": "Parental education (heterogeneity)",
+    "definition": "Students are split into those where none of the parents holds a college degree and those where at least one parent holds a college degree; parental characteristics come from register data collected before the intervention.",
+    "registers": [
+     "Register data from Statistics Denmark (parental characteristics)"
+    ],
+    "codes": null,
+    "source_type": "published article",
+    "source_url": "https://pure.au.dk/ws/files/143394451/Effect_of_teachers_aides_in_the_classroom_JEAA_accepted_version.pdf",
+    "source_location": "Section 5.1, Table 5; Table 2"
+   }
+  ]
+ },
+ "zh": {
+  "summary": "评估了一项随机试验：2012–13 学年，丹麦 105 所公立学校被随机分配为六年级班级配备一名持有教师学位的协同教师、一名没有教师学位的教学助理，或不配备助手；学业成绩以登记数据中的全国统一测试衡量。两类助手都提高了阅读成绩，幅度分别为 8.6% 和 13.1% 个标准差，对数学成绩没有显著影响；对父母均无大学学位的学生而言，阅读成绩的提升在 30 个月后似乎仍然存在。",
+  "variables": [
+   "处理：学校被随机分配一名持有教师学位的协同教师（每班每周至少 10.5 节课）",
+   "处理：学校被随机分配一名没有教师学位的教学助理（每班每周至少 14.5 节课）",
+   "结果变量：8 个月后阅读和数学全国测试的标准化成绩（主要结果），另有 1 个月和 30 个月的跟踪测试",
+   "控制变量：前测成绩（四年级阅读、三年级数学）和随机化分层固定效应",
+   "异质性：父母教育程度（父母均无大学学位 vs 至少一方有大学学位）",
+   "机制：来自校长、教师和助手调查的助手课时、任务和资质"
+  ],
+  "period": "2010–2015 年（前测 2010–2011 年；干预期 2012 年 10 月至 2013 年 6 月；30 个月跟踪测试 2015 年）",
+  "sample_size": "105 所学校 249 个班级的 5,213 名学生（阅读估计样本 5,018 人，数学估计样本 4,996 人）",
+  "sample": "丹麦教育部 2012–13 学年教师助手试验所选 12 个市镇中公立学校的六年级学生。"
+ },
+ "stages": {
+  "stops": [
+   "school"
+  ],
+  "why": "Teacher's aides in sixth-grade classrooms and pupils' reading and maths test scores."
+ },
+ "ack": "Acknowledgements: We appreciate comments from the editor and three anonymous referees as well as Peter Blatchford, Paul Devereux, Maria Humlum, Anne Nandrup, and participants at the Family and Education Workshop Hawaii 2015; IWAEE Catanzaro 2015; Workshop on Economics of Education Mainz 2015; CNESCO Beijing 2014; and seminar participants at the Paris School of Economics, Edinburgh University, Lund University, University of Uppsala, and Aarhus University. Financial support from the Danish Council for Independent Research (Sapere Aude Starting Grant, 10-079597) and from the Ministry of Education is gratefully acknowledged. The Ministry of Education has defined the objective of the intervention, but they are not responsible for the evaluation or conclusions. The usual disclaimers apply.",
+ "read": [
+  "/home/user/beautiful-danish-data/analysis/expansion/work/text/W3123345379.txt (full text of the accepted manuscript, AU Library coversheet: 'Contentwise ... identical to the final published version')",
+  "/home/user/bdd-papers/papers/andersen2018/published_unknown_2018.pdf (same accepted manuscript; original URL https://pure.au.dk/ws/files/143394451/Effect_of_teachers_aides_in_the_classroom_JEAA_accepted_version.pdf)",
+  "https://api.crossref.org/works/10.1093/jeea/jvy048 (metadata: online 6 December 2018; print issue JEEA 18(1), February 2020, pp. 469–505)"
+ ],
+ "notes": "Read the accepted manuscript from Aarhus University's repository; its coversheet states it is content-identical to the published version, so definitions are marked 'published article' although page layout and numbering differ from print. The paper does not name individual registers beyond 'register data from Statistics Denmark' (test scores, student ID, school identifiers, student and parent background) and 'school register data'. The 30-month follow-up for parental-education subgroups is described by the authors as lasting for both aides, but only borderline significant for teaching assistants (p = 0.15). Louise Beuchert's name is given as printed on the paper (the AU coversheet cites her as Beuchert-Pedersen)."
+}
