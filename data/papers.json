@@ -23131,7 +23131,7 @@
     "journal": "American Economic Review (forthcoming)",
     "group": "top5",
     "title": "Eclipse of Rent-Sharing: The Effects of Managers' Business Education on Wages and the Labor Share in the US and Denmark",
-    "summary": "Studies CEOs with business degrees using US Census data on publicly listed firms and Danish employer–employee registers for private firms in 1995–2011. Five years after a business manager replaces a non-business one, wages are about 3% lower and the labour share 3 percentage points lower in Denmark (6% and 5 points in the US), with no gain in output or investment, and business managers do not share export-driven profits with workers.",
+    "summary": "Studies CEOs with business degrees using Danish employer–employee registers for private firms in 1995–2011 and US Census data on listed firms. Five years after a business manager replaces a non-business one, wages in Denmark are about 3% lower and the labour share 3 percentage points lower, with no gain in output or investment.",
     "themes": [
       "labor",
       "firms",
@@ -23139,12 +23139,12 @@
     ],
     "data": [
       "Firm Statistics Register (FirmStat)",
-      "Integrated Database for Labor Market Research (IDA)",
+      "Integrated Database for Labour Market Research (IDA)",
       "Education register (UDDA)",
-      "Firm-Integrated Database for Labor Market Research (FIDA)",
+      "Firm-Integrated Database for Labour Market Research (FIDA)",
       "Danish firm registers with balance-sheet and income-statement data",
-      "Firm-specific export demand shocks by destination and six-digit product (data shared by Jakob Munch)",
-      "BoardEx biographical data on US CEOs and board directors",
+      "Firm-specific export demand shocks (data shared by Jakob Munch)",
+      "BoardEx data on US CEOs and board directors",
       "Compustat",
       "US Census Longitudinal Business Database (LBD) and Business Register (SSEL)",
       "Longitudinal Employer Household Dynamics (LEHD)",
@@ -23153,10 +23153,10 @@
     "level": "both",
     "variables": [
       "Treatment: switch from a non-business to a business-degree manager (CEO)",
-      "Outcome: annual earnings and hourly wages of staying workers; labour share (wage bill over value added)",
+      "Outcome: earnings and hourly wages of stayers; labour share (wage bill over value added)",
       "Outcome: value added, sales, employment, investment and return on assets",
-      "Comparison: transitions after the retirement (age 62 or older) or death of a non-business manager",
-      "Instrument: share of external board directors with business degrees at CEO retirement (US); diffusion of business managers within industry-region-size cells (US and Denmark)",
+      "Comparison: transitions after a non-business manager's retirement (62+) or death",
+      "Instrument: external directors' business degrees (US); diffusion of business managers",
       "Shock: firm-specific export demand shocks, to measure rent-sharing by manager type"
     ],
     "period": "1995–2011 (Denmark)",
@@ -23249,29 +23249,29 @@
     "journal": "Journal of the European Economic Association",
     "group": "general",
     "title": "The Parenthood Penalty in Mental Health",
-    "summary": "Uses Austrian and Danish administrative data in event studies around the first birth to compare how parenthood affects mothers' and fathers' antidepressant prescriptions. Mothers' relative increase exceeds fathers' by 97.6 percentage points in Austria and 41.1 in Denmark; analyses on Danish data alone show penalties for adoptive mothers and persistence up to 25 years after birth; evidence mainly from an Austrian reform shows that longer parental leave raises mothers' prescriptions rather than reducing them.",
+    "summary": "Uses Austrian and Danish administrative data on antidepressant prescriptions in event studies around the first birth. Mothers' relative increase exceeds fathers' by 97.6 percentage points in Austria and 41.1 in Denmark; the Danish data show penalties for adoptive mothers, and longer parental leave, studied mainly through an Austrian reform, raises mothers' prescriptions rather than reducing them.",
     "themes": [
       "health",
       "gender",
       "family"
     ],
     "data": [
-      "Danish registers from Statistics Denmark, 1986–2022: population register with exact birthdates, personal identifier and links to legal mother and father (BEF), with residence, earnings (IND), labour market attachment, civil status and education (UDDA)",
-      "Danish registers of contacts with the health system (GP and specialist visits; SYSI/SSSY) and diagnoses from general and psychiatric hospitals (LPR, PSYK)",
-      "ATC-coded prescription drug data from the Danish Health Data Authority (LMDB)",
+      "Statistics Denmark population, income and education registers (BEF, IND, UDDA)",
+      "Health-contact registers (SYSI/SSSY) and hospital diagnosis registers (LPR, PSYK)",
+      "Prescription drug data, Danish Health Data Authority (LMDB)",
       "Danish adoption register (ADOP)",
-      "Austrian Social Security Database (ASSD), 1972–2021: employment and childbirth for all Austrian women (Austria)",
-      "Administrative data of the Austrian Health Insurance Fund (ÖGK) for the Upper Austrian population, 1998–2016: prescriptions (ATC), physician visits and hospital stays (Austria)",
-      "Eurobarometer survey microdata on self-reported mental health and help-seeking (Special Eurobarometer 246 in the 2024 working paper)"
+      "Austrian Social Security Database (ASSD)",
+      "Austrian Health Insurance Fund (ÖGK) data for Upper Austria",
+      "Eurobarometer survey microdata on mental health and help-seeking"
     ],
     "level": "individual",
     "variables": [
-      "Treatment: birth of the first child (event time relative to the birth year, reference t = −2)",
+      "Treatment: birth of the first child (event time relative to birth year, reference t = −2)",
       "Outcome: any antidepressant prescription in the year (ATC N06A)",
-      "Comparison: fathers, so that the parenthood penalty is mothers' minus fathers' effect; childless people with placebo births in a difference-in-differences check",
-      "Outcome: GP, psychiatrist or neurologist and other specialist visits, and other nervous system drugs (help-seeking and placebo checks)",
+      "Comparison: fathers (penalty = mothers' minus fathers' effect); childless placebo group",
+      "Outcome: GP and specialist visits; other nervous system drugs (help-seeking, placebo checks)",
       "Key variable: adoptive versus biological first child (Danish data only)",
-      "Instrument: birthdate cutoffs of parental leave reforms (Austria 2000 in the main analysis; Denmark 2002 in the appendix) in regression discontinuity designs"
+      "Instrument: birthdate cutoffs of parental leave reforms in Austria (2000) and Denmark (2002)"
     ],
     "period": "1998–2016 (Danish long-run panel 1995–2019)",
     "sample": "Danish sample: all mothers and fathers aged 18–55 at a first birth in 2002–2007, followed in a balanced panel from four years before to nine years after the birth (all fathers linkable), aligned to an Austrian sample of parents insured with the Upper Austrian health insurance fund over the whole window (fathers only where they can be linked).",
@@ -23414,26 +23414,26 @@
     "journal": "Journal of the European Economic Association",
     "group": "general",
     "title": "The Effect of Teacher's Aides in the Classroom: Evidence from a Randomized Trial",
-    "summary": "Evaluates a trial that randomly assigned 105 Danish public schools to give sixth-grade classes a co-teacher with a teaching degree, a teaching assistant without one, or neither in 2012–13, measuring achievement with register-based national tests. Both aides raise reading scores, by 8.6 and 13.1 percent of a standard deviation, with no significant effect on maths, and reading gains for children whose parents lack a college degree appear to persist after 30 months.",
+    "summary": "Evaluates a 2012–13 trial that randomly assigned 105 Danish public schools to give sixth-grade classes a co-teacher with a teaching degree, a teaching assistant without one, or neither. Both aides raise reading scores on register-based national tests, by 8.6 and 13.1 percent of a standard deviation, with no significant effect on maths.",
     "themes": [
       "education",
       "children"
     ],
     "data": [
-      "Randomised teacher's aide experiment initiated by the Ministry of Education (105 schools, school year 2012–13)",
-      "National tests in reading and mathematics (IT-based adaptive tests) from register data at Statistics Denmark",
-      "Register data from Statistics Denmark on students and their parents (background characteristics), linked by student ID and school identifiers",
-      "School register data (number of students, classes, special education and diagnosed students in the sixth-grade cohort)",
+      "Randomised teacher's aide experiment (Ministry of Education)",
+      "National tests in reading and mathematics (Statistics Denmark registers)",
+      "Statistics Denmark register data on students and parents",
+      "School register data",
       "Surveys of students, teachers, teacher's aides and school principals"
     ],
     "level": "individual",
     "variables": [
-      "Treatment: school randomly assigned a co-teacher with a teaching degree (at least 10.5 lessons per week per class)",
-      "Treatment: school randomly assigned a teaching assistant without a teaching degree (at least 14.5 lessons per week per class)",
-      "Outcome: standardised national test scores in reading and maths after 8 months (primary), with 1- and 30-month follow-ups",
-      "Controls: pre-test score (reading in grade 4, maths in grade 3) and randomisation-strata fixed effects",
+      "Treatment: school randomly assigned a co-teacher with a teaching degree",
+      "Treatment: school randomly assigned a teaching assistant without a teaching degree",
+      "Outcome: national reading and maths test scores after 8 months; 1- and 30-month follow-ups",
+      "Controls: pre-test scores and randomisation-strata fixed effects",
       "Heterogeneity: parental education (no parent vs at least one parent with a college degree)",
-      "Mechanisms: aides' lessons, tasks and qualifications from surveys of principals, teachers and aides"
+      "Mechanisms: aides' lessons, tasks and qualifications (staff surveys)"
     ],
     "period": "2010–2015 (pre-tests 2010–2011; intervention October 2012–June 2013; 30-month follow-up 2015)",
     "sample_size": "5,213 students in 249 classes at 105 schools (5,018 students in the reading and 4,996 in the maths estimation samples)",
@@ -23522,26 +23522,26 @@
     "journal": "Journal of the European Economic Association",
     "group": "general",
     "title": "Housing Wealth or Collateral: How Home Value Shocks Drive Home Equity Extraction and Spending",
-    "summary": "Links a Danish panel survey of home owners' subjective expectations about their home's value to tax-return and mortgage-bank records to test whether unanticipated home value changes drive equity extraction and spending. Unanticipated gains raise mortgage debt and spending by about 3–5% of the gain, while losses have no effect; the response comes from young, high loan-to-value owners taking out new mortgages and is amplified for fixed-rate borrowers with an incentive to refinance.",
+    "summary": "Links a Danish panel survey of home owners' subjective expectations about their home's value to tax-return and mortgage-bank records to test whether unanticipated home value changes drive equity extraction and spending. Unanticipated gains raise mortgage debt and spending by about 3–5% of the gain, while losses have no effect.",
     "themes": [
       "household-finance",
       "housing"
     ],
     "data": [
-      "Longitudinal telephone survey with probabilistic questions on expected home values and incomes, conducted by Epinion A/S in weeks 4–9 of 2011–2015",
-      "Merged administrative registers from Statistics Denmark: demographics (age, sex, education, household composition, address and moving date) and income and wealth from income-tax returns (Danish Tax Agency, SKAT)",
-      "Mortgage loan data from the five largest mortgage banks, collected by Finance Denmark (principal, outstanding debt, coupon rate, interest rate terms, issue and closing dates, LTV)",
-      "Tax authority records of deductions for home maintenance and improvement and for cleaning and housing services",
-      "Municipal-level house price index published by Finance Denmark (instrument in a robustness check)"
+      "Longitudinal telephone survey on expected home values and incomes (Epinion A/S)",
+      "Statistics Denmark demographic registers; income and wealth from tax returns (SKAT)",
+      "Mortgage loan data from the five largest mortgage banks (Finance Denmark)",
+      "Tax authority records of home improvement and housing-service deductions",
+      "Municipal house price index (Finance Denmark)"
     ],
     "level": "individual",
     "variables": [
-      "Key variable: unanticipated home value change (realised change minus subjectively expected change elicited with probabilistic survey questions)",
+      "Key variable: unanticipated home value change (realised minus subjectively expected change)",
       "Outcome: mortgage debt growth from mortgage-bank records",
       "Outcome: growth in imputed total spending and in tax-deductible home improvement spending",
       "Outcome: changes in net bank assets and in financial assets",
-      "Controls: anticipated home value change, anticipated and unanticipated income changes, subjective variances, economic sentiment, year and municipality fixed effects",
-      "Key variable: incentive to refinance a fixed-rate mortgage (rule of thumb on loan size, time to maturity and rate gap)"
+      "Controls: anticipated home value change, income changes, subjective variances, fixed effects",
+      "Key variable: incentive to refinance a fixed-rate mortgage"
     ],
     "period": "2008–2014 (register data; mortgage data 2009–2014; survey waves 2011–2015)",
     "sample_size": "12,949 observations for 5,353 individuals",
@@ -23667,7 +23667,7 @@
     "journal": "Journal of International Economics",
     "group": "field",
     "title": "Globalization and the Gender Gap in Mental Well-Being",
-    "summary": "Asks whether working across time zones with foreign trading partners harms mental well-being, using Danish matched employer–employee data for 2008–2017 merged with prescription drug purchases and firms' customs records, and comparing women and men within the same job spell and firm-year. A fall in business-hour overlap with trading partners raises antidepressant use among women relative to men, with the largest effects for college-educated workers under 45 and for single mothers.",
+    "summary": "Asks whether working across time zones with foreign trading partners harms mental well-being, using Danish matched employer–employee data for 2008–2017 merged with prescription drug purchases and firms' customs records. A fall in business-hour overlap with trading partners raises antidepressant use among women relative to men, especially college-educated workers under 45 and single mothers.",
     "themes": [
       "trade",
       "gender",
@@ -23682,7 +23682,7 @@
       "Firm statistics register (FIRM)",
       "Account statistics register (FIRE)",
       "Foreign trade statistics register (UH)",
-      "Outward foreign affiliate statistics (FATO), 2010–2017",
+      "Outward foreign affiliate statistics (FATO)",
       "Worker–firm links (FIDA)",
       "Danish Trade Council records of caseworker calls to firms",
       "World Economic Forum Gender Gap Index (2007)",
@@ -23691,10 +23691,10 @@
     "level": "both",
     "variables": [
       "Outcome: indicator for purchasing prescription antidepressants (ATC N06A) in the year",
-      "Treatment: log business-hour overlap between the firm and its trading partners (weighted by exported and imported products per country), interacted with a female indicator",
-      "Shock: Danish Trade Council caseworker call from a country with lower business-hour overlap than the firm's export portfolio",
-      "Heterogeneity: college education, age under 45, single parenthood and O*NET job characteristics",
-      "Controls: job-spell, firm-year and female-year fixed effects; experience, children, education and occupation"
+      "Treatment: log business-hour overlap with trading partners, interacted with a female dummy",
+      "Shock: Danish Trade Council caseworker calls from lower-overlap countries",
+      "Heterogeneity: college education, age under 45, single parenthood, O*NET job characteristics",
+      "Controls: job-spell, firm-year and female-year fixed effects; worker characteristics"
     ],
     "period": "2008–2017",
     "sample_size": "just under 2 million worker-year observations from approximately 3,400 unique firms",
@@ -23798,26 +23798,26 @@
     "journal": "International Economic Review",
     "group": "general",
     "title": "Interest-Only Mortgages and Consumption Growth: Evidence from a Mortgage Market Reform",
-    "summary": "Uses Danish household register data on income and wealth, with imputed consumption, to study how the 2003 introduction of interest-only mortgages affected spending, comparing homeowners by their pre-reform house-value-to-income ratio. More exposed households raised consumption after the reform, financed by borrowing when refinancing; the direct effect accounts for about 11.5 percent of homeowners' consumption growth over 2003–2010, and indirect effects through higher house prices for about 33 percent.",
+    "summary": "Uses Danish household register data on income and wealth, with imputed consumption, to study how the 2003 introduction of interest-only mortgages affected spending, comparing homeowners by pre-reform house-value-to-income ratio. More exposed households raised consumption, financed by borrowing when refinancing, and the direct effect accounts for about 11.5 percent of homeowners' consumption growth over 2003–2010.",
     "themes": [
       "household-finance",
       "housing"
     ],
     "data": [
-      "Statistics Denmark administrative data on housing and financial wealth, income and demographic characteristics for the entire population (third-party reported), collapsed to households with a family identifier",
+      "Statistics Denmark administrative data on wealth, income and demographics",
       "Property ownership, tax-assessed property values and housing-market transactions",
-      "Finance Denmark mortgage-level data from the five largest mortgage banks (annual, from 2009)",
+      "Finance Denmark mortgage-level data from the five largest mortgage banks",
       "Nationalbanken aggregate mortgage debt and interest-only mortgage statistics",
-      "Copenhagen Stock Exchange OMX C20 index (to adjust stock holdings for capital gains)"
+      "Copenhagen Stock Exchange OMX C20 index"
     ],
     "level": "individual",
     "variables": [
-      "Treatment: exposure to the 2003 interest-only mortgage reform, measured by the standardised 2002 house-value-to-income ratio",
+      "Treatment: exposure to the 2003 interest-only reform (2002 house-value-to-income ratio)",
       "Outcome: imputed consumption expenditure relative to its 2000 level",
       "Outcome: mortgage and non-mortgage debt",
-      "Heterogeneity: liquidity constraint (liquid assets below 1.5 months of income) and loan-to-value ratio",
-      "Controls: 2002 demographics, pre-reform mortgage-debt-to-income and interest-payments-to-income, income growth, interest rate gap, house-price growth, municipality-by-year fixed effects",
-      "Key variable: timing of refinancing into an interest-only mortgage (borrower-level event study)"
+      "Heterogeneity: liquidity constraints and loan-to-value ratio",
+      "Controls: 2002 demographics, pre-reform debt ratios, income and house-price growth",
+      "Key variable: timing of refinancing into an interest-only mortgage"
     ],
     "period": "1998–2010",
     "sample_size": "3,710,897 household-year observations in the main consumption regressions",
@@ -23907,26 +23907,26 @@
     "journal": "Journal of the European Economic Association",
     "group": "general",
     "title": "Job Displacement, Unemployment, and Crime: Evidence from Danish Microdata and Reforms",
-    "summary": "Links employer-employee, unemployment benefit, tax and police records for all Danish residents to follow high-tenure men displaced in mass layoffs in 1990–1994. Displacement raises the probability of committing a crime by 0.57 percentage points, or 32 percent, in the year of job loss, mostly property crime; crime is lower during active than passive benefits and spikes when benefits end, while benefit levels do not significantly offset lost earnings.",
+    "summary": "Links employer-employee, unemployment benefit, tax and police records for all Danish residents to follow high-tenure men displaced in mass layoffs in 1990–1994. Displacement raises the probability of committing a crime by 0.57 percentage points, or 32 percent, in the year of job loss, mostly property crime, and crime spikes when benefits end.",
     "themes": [
       "crime",
       "labor"
     ],
     "data": [
-      "Central Police Register: charges with offence dates, convictions and incarceration spells",
+      "Central Police Register",
       "Integrated Database for Labour Market Research (IDA)",
-      "Central Register of Labour Market Statistics (CRAM): weekly unemployment insurance and social assistance receipt",
+      "Central Register of Labour Market Statistics (CRAM)",
       "Income Register (compiled by the tax authority SKAT)",
-      "Population Register (demographics; all sources linked by Central Person Register (CPR) number)",
+      "Population Register",
       "Education records reported to the Ministry of Education",
-      "United Nations Comtrade import data by industry (matched via WITS crosswalks)"
+      "United Nations Comtrade import data by industry"
     ],
     "level": "both",
     "variables": [
-      "Treatment: displacement in a firm mass layoff (employment down 30% from its five-year peak or from a firm-specific trend, firms with 30+ workers), 1990–1994",
-      "Outcome: offence leading to a conviction (any, property, violent, driving under the influence), by year relative to displacement",
-      "Treatment: passive vs active benefit periods and transitions set by the 1993 Act on an Active Labor Market and the 1996 reform",
-      "Instrument: predicted unemployment benefits from the 90 percent replacement formula with legally set maximums",
+      "Treatment: displacement in a mass layoff at a firm with 30+ workers, 1990–1994",
+      "Outcome: convicted offence (any, property, violent, driving under the influence)",
+      "Treatment: passive vs active benefit periods set by the 1993 and 1996 reforms",
+      "Instrument: predicted benefits from the 90 percent replacement formula with legal maximums",
       "Key regressor: log labour earnings and log non-labour income",
       "Controls: individual, municipality and relative-year fixed effects; age and age squared"
     ],
@@ -24047,27 +24047,27 @@
     "journal": "Journal of the European Economic Association",
     "group": "general",
     "title": "When It Hurts the Most: Timing of Parental Job Loss and a Child's Education",
-    "summary": "Exploits plant closures in Danish administrative data to estimate how the timing of parental job loss affects children's education, matching treated to similar untreated children and differencing out selection with children whose parents lost jobs after compulsory schooling. Job loss in infancy lowers ninth-grade mathematics by 0.04 standard deviations, raises non-completion by 1 percentage point and cuts general upper-secondary enrolment by 1.4 points, driven by liquidity-constrained families.",
+    "summary": "Exploits plant closures in Danish administrative data to estimate how the timing of parental job loss affects children's education. Job loss in infancy lowers ninth-grade mathematics by 0.04 standard deviations, raises non-completion by 1 percentage point and cuts general upper-secondary enrolment by 1.4 points, driven by liquidity-constrained families.",
     "themes": [
       "children",
       "education",
       "labor"
     ],
     "data": [
-      "Civil registration system: unique personal identification numbers since 1968, linking children to parents",
-      "School records reported by educational institutions to the Ministry of Education: grade 9 teacher assessments and examination marks, educational spells and enrolment (2002–2018)",
-      "Matched employer–employee register data on the universe of workers, job spells and plants (1980–2017)",
-      "Earnings, unemployment and income registers, with tax-assessed asset values, sickness benefits, area of residence and marital and cohabitation status",
-      "Municipal childcare coverage over time (heterogeneity analysis)"
+      "Civil registration system, linking children to parents",
+      "School records reported to the Ministry of Education",
+      "Matched employer–employee register data",
+      "Earnings, unemployment and income registers",
+      "Municipal childcare coverage"
     ],
     "level": "individual",
     "variables": [
       "Treatment: parental job loss through a plant closure (mother or father, not both)",
-      "Key variable: child's age at closure, grouped as infancy (0–1), early (2–5), mid (6–11) and late childhood (12–16), with ages 17–22 as the reference group",
-      "Comparison: matched children of non-displaced workers with placebo closure years (same age, gender and cohort)",
+      "Key variable: child's age at closure (0–1, 2–5, 6–11, 12–16; reference 17–22)",
+      "Comparison: matched children of non-displaced workers with placebo closure years",
       "Outcome: grade 9 test-taking and standardised teacher assessment in mathematics",
-      "Outcome: educational disruption and enrolment at age 16 (dropout, vocational and general upper-secondary programmes)",
-      "Outcome (mechanisms): parental earnings, unemployment, family income, assets, cohabitation and sickness benefits"
+      "Outcome: dropout and vocational or general upper-secondary enrolment at age 16",
+      "Outcome (mechanisms): parental earnings, unemployment, family income and assets"
     ],
     "period": "1980–2018 (job spells 1980–2017; plant closures 1986–2017; grade 9 records 2002–2018)",
     "sample_size": "130,927 matched treatment–control pairs of children (133,805 treated children before matching); 261,854 children in the test-taking regressions",
@@ -24195,24 +24195,24 @@
     "journal": "Quantitative Economics",
     "group": "general",
     "title": "Durables and Lemons: Private Information and the Market for Cars",
-    "summary": "Estimates an equilibrium life-cycle model of car ownership with private information about car quality, using the Danish Central Register of Motor Vehicles linked to income tax and wealth records and dealer car prices for 1992–2009. The lemons penalty is 12% of the purchase price after one year of ownership and falls sharply thereafter; it reduces car turnover and cars' self-insurance value, but income shocks that force sales of good cars keep the market from collapsing.",
+    "summary": "Estimates an equilibrium life-cycle model of car ownership with private information on quality, using the Danish Central Register of Motor Vehicles linked to income and wealth records. The lemons penalty is 12% of the purchase price after one year of ownership and falls sharply thereafter; income shocks forcing sales of good cars prevent market collapse.",
     "themes": [
       "household-finance"
     ],
     "data": [
       "Central Register of Motor Vehicles (CRMV)",
-      "Association of Danish Car Dealers (DAF) prices of new and used cars by brand, model, variant and vintage",
+      "Association of Danish Car Dealers (DAF) new and used car prices",
       "Longitudinal income tax records with income and wealth of car owners",
-      "Other administrative registers on labour market status, education and family composition (10% extract of the population register)",
+      "Labour market, education and family registers (10% extract of the population register)",
       "Yield on 2-year Danish government bonds"
     ],
     "level": "individual",
     "variables": [
-      "Outcome: car ownership, new-car purchases, ownership duration and sales of cars by ownership duration",
-      "Key variable: dealer sale prices of new and used cars by brand, model, variant and vintage (DAF)",
+      "Outcome: car ownership, new-car purchases, ownership duration and sales by duration",
+      "Key variable: dealer sale prices of new and used cars by model and vintage (DAF)",
       "Key variable: household disposable income and financial assets",
       "Outcome: car downgrading around job loss (event study used for model validation)",
-      "Key variable (model): lemons penalty, the gap between the dealer purchase price and the expected value of cars in the population by ownership duration"
+      "Key variable (model): lemons penalty (dealer purchase price minus expected car value)"
     ],
     "period": "1992–2009",
     "sample_size": "1,451,829 observations on 214,612 households aged 30–40 and 2,558,502 observations on 267,630 households aged 41–60",
@@ -24304,20 +24304,20 @@
     "journal": "Journal of Econometrics",
     "group": "field",
     "title": "Dynamic Binary Outcome Models with Maximal Heterogeneity",
-    "summary": "Studies identification and estimation of a first-order Markov binary outcome model that leaves the joint distribution of initial conditions and transition probabilities unrestricted, showing how identification depends on panel length. Among 2,571 Danish men aged 25 in 1980 with high school education who stayed married to the same wife until 2003, yearly unemployment dynamics are very heterogeneous, and the response to the business cycle differs widely across workers.",
+    "summary": "Studies identification and estimation of a first-order Markov binary outcome model that leaves the joint distribution of initial conditions and transition probabilities unrestricted. Among 2,571 Danish men aged 25 in 1980 who stayed married to the same wife until 2003, yearly unemployment dynamics and responses to the business cycle are very heterogeneous.",
     "themes": [
       "labor",
       "methods"
     ],
     "data": [
-      "Danish administrative panel following the whole population of about five million from 1980 onwards (specific registers not named in the paper)",
-      "Aggregate unemployment rate (business-cycle covariate)"
+      "Danish administrative population panel (registers not named in the paper)",
+      "Aggregate unemployment rate"
     ],
     "level": "individual",
     "variables": [
       "Outcome: indicator for any unemployment in the year",
-      "Estimated: type-specific initial unemployment probability and transition probabilities Pr(U|E) and Pr(U|U), from a discrete mixture with S points of support",
-      "Key variable: previous year's unemployment status (state dependence; marginal dynamic effect H − G)",
+      "Estimated: type-specific initial unemployment and transition probabilities Pr(U|E), Pr(U|U)",
+      "Key variable: previous year's unemployment status (state dependence)",
       "Covariates: age and the aggregate unemployment rate, with type-specific coefficients"
     ],
     "period": "1980–2003",
@@ -24395,25 +24395,25 @@
     "journal": "AEJ: Macroeconomics (forthcoming)",
     "group": "aej",
     "title": "How Worker Productivity and Wages Grow with Tenure and Experience: The Firm Perspective",
-    "summary": "Fields a survey of managers and owners at a representative sample of Danish firms in 2020, linked to employer-employee registers, asking how long a new hire in the firm's most common occupation needs to reach maximal productivity given prior relevant experience. Productivity initially grows faster than wages, prior experience shortens the tenure needed but less than one for one, and productivity returns to tenure are two to three times wage returns.",
+    "summary": "Surveys managers and owners at a representative sample of Danish firms in 2020, linked to employer-employee registers, on how long a new hire in the firm's most common occupation needs to reach maximal productivity. Productivity initially grows faster than wages, and productivity returns to tenure are two to three times wage returns.",
     "themes": [
       "labor",
       "firms"
     ],
     "data": [
-      "Danish Firm Survey (2020), designed by the authors and fielded by the survey agency Epinion",
-      "Experian KOB database (firm age, size, ownership type, industry)",
+      "Danish Firm Survey (2020), fielded by Epinion",
+      "Experian KOB database",
       "Population demographics register (BEF)",
-      "Detailed wage-earner data from the e-Income register (BFL)",
+      "e-Income register (BFL)",
       "IDA jobs (IDAN)"
     ],
     "level": "both",
     "variables": [
-      "Outcome: tenure a new hire in the firm's most common occupation needs to reach maximal productivity, by years of prior relevant experience (survey)",
-      "Outcome: wages offered to new hires by prior experience relative to wages at maximal productivity (survey)",
-      "Key variable: estimated productivity and wage returns to tenure and to sector-specific experience",
-      "Comparison: survey answers validated against registry data on each firm's most common occupation and new hires' relative wages",
-      "Key variable: separation rates by occupation group and tenure from registry data (used for calibration)"
+      "Outcome: tenure a new hire needs to reach maximal productivity, by prior experience (survey)",
+      "Outcome: new hires' wage offers by experience, relative to wages at maximal productivity",
+      "Key variable: productivity and wage returns to tenure and sector-specific experience",
+      "Comparison: survey answers validated against registry data",
+      "Key variable: registry separation rates by occupation group and tenure (calibration)"
     ],
     "period": "Survey fielded November 2020 (reminders to February 2021); registry data 2008–2018",
     "sample_size": "2,747 complete firm responses (18.3% response rate among 15,000 invited firms)",
@@ -24504,23 +24504,23 @@
     "journal": "Journal of Labor Economics",
     "group": "jole",
     "title": "Heterogeneous Passthrough from TFP to Wages",
-    "summary": "Estimates how firms' productivity shocks pass through to workers' hourly wages, using Danish matched employer–employee data from Statistics Denmark (IDA linked to the Firm Statistics Register), with TFP adjusted for labour quality and spousal information used to correct for job mobility. The average elasticity is 0.08; wages respond about twice as strongly to negative as to positive shocks, and ignoring mobility understates passthrough and reverses this asymmetry.",
+    "summary": "Estimates how firms' productivity shocks pass through to workers' wages, using Danish matched employer–employee data (IDA and the Firm Statistics Register) and spousal information to correct for job mobility. The average elasticity is 0.08; wages respond about twice as strongly to negative as to positive shocks, and ignoring mobility understates passthrough and reverses this asymmetry.",
     "themes": [
       "labor",
       "firms"
     ],
     "data": [
-      "Integrated Database for Labor Market Research (IDA; registers IDAN and IDAPALL), Statistics Denmark",
-      "Firm Statistics Register (registers FIRE and FIRM), Statistics Denmark",
-      "Consumer price index (Statistics Denmark) and two-digit industry price and cost deflators"
+      "Integrated Database for Labour Market Research (IDA; IDAN, IDAPALL)",
+      "Firm Statistics Register (FIRE, FIRM)",
+      "Consumer price index and industry price and cost deflators"
     ],
     "level": "both",
     "variables": [
       "Outcome: change in log hourly wage at the primary job (stayers)",
-      "Treatment: change in firm log TFP (ability-adjusted production function estimated following Gandhi, Navarro and Rivers), split into persistent and transitory components and into positive and negative changes",
-      "Selection correction: spouse's employment, wage and employer TFP shocks and own marital-status changes (exclusion restrictions in a probit for staying with the firm)",
-      "Controls: worker ability from a two-way fixed-effects wage regression, age, experience, tenure, gender, lagged wage; firm age, lagged TFP, employment and total ability; year fixed effects",
-      "Comparison: wage changes of job switchers and their moves across the firm productivity distribution"
+      "Treatment: change in ability-adjusted firm log TFP, split by persistence and sign",
+      "Selection correction: spouse's employment, wages and employer TFP shocks; marital changes",
+      "Controls: worker ability and characteristics; firm characteristics; year fixed effects",
+      "Comparison: job switchers' wage changes and moves across the firm productivity distribution"
     ],
     "period": "1991–2010",
     "sample_size": "8.98 million worker-year observations in the primary analysis sample; around 45,000 firms per year",
@@ -24624,23 +24624,23 @@
     "journal": "International Economic Review",
     "group": "general",
     "title": "Playing the Fertility Game at Work: An Equilibrium Model of Peer Effects",
-    "summary": "Models female coworkers' fertility decisions as a simultaneous game with multiple equilibria, using Danish register data on women aged 20–40 working in establishments with 10–50 employees in November 2002 and their births over the next three years. Once common workplace shocks are allowed for, average peer effects are negative, but they differ by type: effects across age or education groups are positive, while those within age groups and among less-educated women are negative.",
+    "summary": "Models female coworkers' fertility decisions as a simultaneous game with multiple equilibria, using Danish register data on women aged 20–40 in establishments with 10–50 employees in 2002 and their births over the next three years. Allowing for common workplace shocks, average peer effects are negative, but effects across age or education groups are positive.",
     "themes": [
       "family",
       "gender",
       "labor"
     ],
     "data": [
-      "Merged employer–employee data from administrative registers maintained by Statistics Denmark (entire population aged 15–70, 1980–2005, with person, establishment and family identifiers)",
-      "National fertility register (exact birth dates)"
+      "Statistics Denmark merged employer–employee register data",
+      "National fertility register"
     ],
     "level": "individual",
     "variables": [
       "Outcome: woman has a child between December 2002 and November 2005",
-      "Key variable: number of female coworkers aged 20–40 at the same establishment who have a child in the period (by age or education type in the extended models)",
+      "Key variable: number of female coworkers aged 20–40 at the establishment who have a child",
       "Instrument: sister fertility (any sister gave birth in 2000–2002)",
-      "Controls: age over 30, college education, labour market experience and number of children born before 2003",
-      "Controls: firm- and establishment-level random effects for common workplace shocks; establishment medians of the controls as contextual effects"
+      "Controls: age over 30, college education, experience and children born before 2003",
+      "Controls: firm and establishment random effects; establishment medians (contextual effects)"
     ],
     "period": "2002–2005",
     "sample_size": "151,494 women in 31,725 establishments",
@@ -24755,26 +24755,26 @@
     "journal": "Journal of International Economics",
     "group": "field",
     "title": "Superstar Exporters: An Empirical Investigation of Strategic Interactions in Danish Export Markets",
-    "summary": "Models the export decisions of Denmark's 'superstar' exporters as a simultaneous entry game in which each firm's presence in an industry-destination market affects its Danish rivals, using the universe of Danish trade transactions by firm, product and destination in 2007 and MAcMap-HS6 tariffs. Competitive effects are strongly negative, so ignoring strategic interaction overstates the probability that firms start exporting after tariffs are removed or stop when tariffs are imposed.",
+    "summary": "Models the export decisions of Denmark's 'superstar' exporters as a simultaneous entry game among Danish rivals, using the universe of Danish trade transactions in 2007 and MAcMap-HS6 tariffs. Competitive effects are strongly negative, so ignoring strategic interaction overstates the probability that firms start exporting after tariffs are removed or stop when tariffs are imposed.",
     "themes": [
       "trade",
       "firms"
     ],
     "data": [
-      "Register database of the universe of Danish trade transactions by firm, product (eight-digit CN) and destination (Statistics Denmark)",
-      "Firm-level balance sheet information including revenue, linked by firm identifier",
-      "MAcMap-HS6 database (third version): applied preferential tariffs, 2007",
-      "World Development Indicators (WDI): destination GDP",
-      "CEPII GeoDist: geographical distance",
-      "CEPII BACI: trade by product, exporter and importer (import-market concentration)"
+      "Universe of Danish trade transactions by firm, product and destination (Statistics Denmark)",
+      "Firm-level balance sheet data",
+      "MAcMap-HS6 database (third version)",
+      "World Development Indicators (WDI)",
+      "CEPII GeoDist",
+      "CEPII BACI"
     ],
     "level": "firm",
     "variables": [
-      "Outcome: export status of each superstar variety (firm-industry) in each industry-destination market, 2007",
-      "Key variable: competitive effect of other Danish superstars' presence in the market (complete-information entry game)",
-      "Key variable: applied preferential tariffs (MAcMap-HS6); positive-tariff indicator in the equilibrium model and counterfactuals",
-      "Controls: number of industries the firm exports in, variety rank and number of other destinations (competitor-specific)",
-      "Controls: destination GDP and distance, industry size and import-market HHI (market-specific)"
+      "Outcome: export status of each superstar variety in each industry-destination market",
+      "Key variable: competitive effect of other Danish superstars' presence in the market",
+      "Key variable: applied preferential tariffs (MAcMap-HS6) and a positive-tariff indicator",
+      "Controls: export industries, variety rank and other destinations (competitor-specific)",
+      "Controls: destination GDP, distance, industry size and import-market HHI (market-specific)"
     ],
     "period": "2007 (cross-section; 2003–2007 exports used to select markets)",
     "sample_size": "798 superstar varieties of 595 superstar firms in 8,938 industry-destination markets (37,198 variety-market observations)",
@@ -24867,23 +24867,23 @@
     "journal": "Journal of the European Economic Association",
     "group": "general",
     "title": "Economic Satisfaction and Income Rank in Small Neighbourhoods",
-    "summary": "Matches eight waves (1994–2001) of the Danish European Community Household Panel to administrative incomes of everyone living in about 9,400 small neighbourhoods of at least 150 households. In within-person regressions, respondents are more satisfied with their economic situation when their neighbours are richer, but, holding incomes fixed, a ten percentage point rise in neighbourhood income rank is associated with satisfaction 0.11 points higher on a one-to-six scale.",
+    "summary": "Matches the Danish European Community Household Panel (1994–2001) to administrative incomes of everyone in about 9,400 small neighbourhoods. Respondents are more satisfied with their economic situation when neighbours are richer, but, holding incomes fixed, a ten percentage point rise in neighbourhood income rank is associated with satisfaction 0.11 points higher on a one-to-six scale.",
     "themes": [
       "inequality"
     ],
     "data": [
-      "European Community Household Panel (ECHP), Danish sample, 1994–2001",
-      "Central Personal Register (CPR): ECHP sampling frame and link to administrative data",
-      "Administrative income data for every person in each neighbourhood",
-      "Geo-coded neighbourhood data (Damm and Schultz-Nielsen 2008): hectare grid cells clustered into small and large neighbourhoods"
+      "European Community Household Panel (ECHP), Danish sample",
+      "Central Personal Register (CPR)",
+      "Administrative income data",
+      "Geo-coded neighbourhood data (Damm and Schultz-Nielsen 2008)"
     ],
     "level": "individual",
     "variables": [
       "Outcome: satisfaction with economic conditions (ECHP, scale 1–6)",
       "Key variable: log median household income in the small neighbourhood",
-      "Key variable: normalised income rank in the small neighbourhood (rank divided by number of households)",
+      "Key variable: normalised income rank in the small neighbourhood",
       "Key variable: log own income from administrative data",
-      "Controls: age, education, socio-economic group, number and ages of children, years in neighbourhood, region and year dummies, individual fixed effects; log median municipality household income in one specification"
+      "Controls: individual characteristics, region and year dummies, individual fixed effects"
     ],
     "period": "1994–2001 (neighbourhood data available 1980–2004)",
     "sample_size": "33,870 observations on around 6,800 individuals in 4,095 small neighbourhoods",
@@ -24962,26 +24962,26 @@
     "journal": "International Economic Review",
     "group": "general",
     "title": "Improving the Measurement of Earnings Dynamics",
-    "summary": "Shows, with Danish register earnings histories for men born 1951–1955 (1981–2006) alongside German social security data, that earnings at the start and end of earnings spells are lower and more volatile than other observations, mainly because people work less than the full year. Ignoring this inflates the permanent-shock variance estimated from growth rates and the transitory-shock variance estimated from levels; modelling these observations reconciles the two approaches.",
+    "summary": "Uses Danish register earnings of men born 1951–1955 and German social security data to show that earnings at the start and end of earnings spells are lower and more volatile, mainly reflecting part-year work. Ignoring this inflates the permanent-shock variance from growth rates and the transitory-shock variance from levels; modelling these observations reconciles the two.",
     "themes": [
       "labor",
       "methods",
       "macro"
     ],
     "data": [
-      "Danish Integrated Database for Labor Market Research (IDA), with earnings from the tax register, 1980–2006",
+      "Integrated Database for Labour Market Research (IDA), with tax-register earnings",
       "Population register (FAIN) and education register",
-      "Death register and labour market status (pstill) from the register-based workforce statistics (RAS)",
-      "German Sample of Integrated Labour Market Biographies (SIAB): 2 percent random sample of social security records, 1974–2008",
-      "Panel Study of Income Dynamics (PSID), 1979–1992 (online appendix)"
+      "Death register; register-based workforce statistics (RAS)",
+      "German Sample of Integrated Labour Market Biographies (SIAB)",
+      "Panel Study of Income Dynamics (PSID)"
     ],
     "level": "individual",
     "variables": [
-      "Outcome: residual log annual earnings (net of education, age polynomial and their interactions)",
-      "Key variable: earnings observations adjacent to missing years (start and end of earnings spells)",
-      "Key variable: estimated persistence and variances of permanent and transitory shocks, from moments in levels vs. growth rates",
-      "Comparison: balanced vs. unbalanced samples (nine or more consecutive, 20 or more not necessarily consecutive years)",
-      "Key variable: reasons for missing earnings records (self-employment, pension, study, death, emigration, unemployment and others)"
+      "Outcome: residual log annual earnings (net of education and age effects)",
+      "Key variable: earnings observations next to missing years (spell starts and ends)",
+      "Key variable: permanent/transitory shock variances and persistence, levels vs. growth rates",
+      "Comparison: balanced vs. unbalanced samples",
+      "Key variable: reasons for missing earnings records (e.g. self-employment, study, emigration)"
     ],
     "period": "1981–2006 (Danish data; German data 1984–2008)",
     "sample_size": "102,825 men with 2,367,552 observations (nine or more consecutive years), 90,668 with 2,298,429 (20 or more years) and 67,008 with 1,742,208 (balanced)",
@@ -25101,30 +25101,30 @@
     "journal": "Review of Economic Studies (forthcoming)",
     "group": "top5",
     "title": "High-Skill Immigration, Offshore R&D, and Firm Dynamics",
-    "summary": "Links Danish matched employer–employee data to firm accounts and the R&D Survey for 2001–2015 to study firms' use of immigrant researchers and R&D services bought from abroad, and estimates a dynamic model of firm R&D. Firms with immigrant researchers are more likely to start offshore R&D, both foreign inputs raise productivity, and without them about two-thirds of R&D-active firms would stop R&D and aggregate productivity would be about 5% lower.",
+    "summary": "Links Danish matched employer–employee data to firm accounts and the R&D Survey for 2001–2015 to study firms' use of immigrant researchers and offshore R&D, and estimates a dynamic R&D model. Both foreign inputs raise productivity; without them about two-thirds of R&D-active firms would stop R&D and aggregate productivity would be about 5% lower.",
     "themes": [
       "innovation",
       "migration",
       "firms"
     ],
     "data": [
-      "Integrated Database for Labor Market Research (IDA)",
-      "National registers (BEF), for immigrant status and country of origin",
+      "Integrated Database for Labour Market Research (IDA)",
+      "National registers (BEF)",
       "Accounting statistics, Regnskabsstatistik (FIRE)",
-      "R&D Survey, the Danish equivalent of the European Community Innovation Survey (FUI)",
-      "Firm-level trade data (import and export status)",
-      "Offshoring Survey (2011), used for validation",
-      "OFATS data on Danish firms with foreign affiliates (robustness)",
-      "PATSTAT patents linked to firms with Orbis (patent citation evidence)"
+      "R&D Survey (FUI)",
+      "Firm-level trade data",
+      "Offshoring Survey (2011)",
+      "OFATS data on Danish firms with foreign affiliates",
+      "PATSTAT patents linked to firms with Orbis"
     ],
     "level": "both",
     "variables": [
-      "Key variable: firm employs immigrant researchers (first-generation immigrants in R&D-related occupations)",
-      "Key variable: offshore R&D (positive R&D expenditure sourced from abroad in the R&D Survey)",
-      "Outcome: labour productivity (log real value added per worker) and transitions between five R&D modes",
-      "Instrument: shift-share supply of immigrant researchers by origin region (firm-by-destination analysis)",
-      "Policy variation: R&D expense rebate for loss-making firms from 2012, used in a difference-in-differences moment",
-      "Counterfactual: R&D participation, aggregate productivity and R&D subsidy effects without foreign R&D inputs"
+      "Key variable: firm employs immigrant researchers (first-generation, R&D-related occupations)",
+      "Key variable: offshore R&D (positive R&D expenditure sourced from abroad)",
+      "Outcome: labour productivity and transitions between five R&D modes",
+      "Instrument: shift-share supply of immigrant researchers by origin region",
+      "Policy variation: R&D expense rebate for loss-making firms from 2012",
+      "Counterfactual: R&D participation and aggregate productivity without foreign R&D inputs"
     ],
     "period": "2001–2015",
     "sample_size": "2,949 firms in 2011; about 33,000 firm-year observations in the productivity regressions",
@@ -25232,23 +25232,23 @@
     "journal": "International Economic Review",
     "group": "general",
     "title": "Does Input Quality Drive Measured Differences in Firm Productivity?",
-    "summary": "Asks whether differences in worker quality explain the large dispersion in measured firm productivity, merging register data on all Danish residents (IDA) with credit-rating agency accounts for firms in eight manufacturing and service industries. Adding detailed human capital measures and the wage bill lowers the average ratio of the 90th to 10th productivity quantiles from 3.27 to 2.68, so input quality matters but leaves most productivity dispersion unexplained.",
+    "summary": "Asks whether worker quality explains the dispersion in measured firm productivity, merging register data on all Danish residents (IDA) with credit-rating agency accounts for firms in eight industries. Adding human capital measures and the wage bill lowers the average 90/10 productivity ratio from 3.27 to 2.68: input quality matters but leaves most dispersion unexplained.",
     "themes": [
       "firms",
       "labor"
     ],
     "data": [
-      "Danish Integrated Database for Labor Market Research (IDA), Statistics Denmark: demographics, schooling, earnings, labour market experience and establishment and firm identifiers for all Danish citizens, 1980–2001",
-      "Accounting data from Købmanstandens Oplysningsbureau (KØB), a Danish credit-rating agency: value added, tangible fixed assets, depreciation and firm age, roughly 1992–2001"
+      "Integrated Database for Labour Market Research (IDA)",
+      "Accounting data from the credit-rating agency Købmanstandens Oplysningsbureau (KØB)"
     ],
     "level": "both",
     "variables": [
       "Outcome: firm value added (log)",
-      "Key variable: labour quality index from firm-level shares of workers by schooling, sex, firm tenure and industry tenure, plus mean experience",
-      "Key variable: firm wage bill (sum of monthly salaries) and wage-bill shares by human capital group",
-      "Key variable: worker wage fixed effects from a panel wage regression, summed at firm level",
-      "Outcome: productivity dispersion (90/10 and 75/25 TFP quantile ratios, SD of log TFP, R²)",
-      "Comparison: benchmark specification adding firm employment growth (Davis–Haltiwanger measure)"
+      "Key variable: labour quality index from worker shares by schooling, sex and tenure",
+      "Key variable: firm wage bill and wage-bill shares by human capital group",
+      "Key variable: worker wage fixed effects, summed at firm level",
+      "Outcome: productivity dispersion (90/10 and 75/25 TFP ratios, SD of log TFP, R²)",
+      "Comparison: benchmark adding firm employment growth (Davis–Haltiwanger)"
     ],
     "period": "1992–2001 (worker histories from 1980)",
     "sample_size": "113 to 710 firms (330 to 2,389 firm-years) per industry; wage fixed effects estimated on 2 million workers observed an average of 6.4 years",
@@ -25376,13 +25376,13 @@
     "journal": "Journal of Econometrics",
     "group": "field",
     "title": "Discrete Time Duration Models with Group-Level Heterogeneity",
-    "summary": "Proposes estimators for discrete time duration models, with duration in the current state as a covariate, that leave group-specific effects such as firm effects unrestricted. In an application to job separations in a 5% flow sample of private-sector workers from the Integrated Database for Labour Market Research (IDA), Hausman-type tests firmly reject equal coefficients with and without unobserved workplace effects, and negative duration dependence in tenure is weaker once these effects are allowed for.",
+    "summary": "Proposes estimators for discrete time duration models that leave group-specific effects such as firm effects unrestricted. Applied to job separations in a 5% flow sample of private-sector workers from IDA, Hausman-type tests reject equal coefficients with and without unobserved workplace effects, and negative duration dependence in tenure weakens once these are allowed for.",
     "themes": [
       "labor",
       "methods"
     ],
     "data": [
-      "Integrated Database for Labour Market Research (IDA): all employees of all private-sector establishments in Denmark, 1980–2000, with unique worker and firm identifiers matched once a year"
+      "Integrated Database for Labour Market Research (IDA)"
     ],
     "level": "both",
     "variables": [
@@ -25390,7 +25390,7 @@
       "Key variable: tenure dummies (duration dependence in the current job)",
       "Controls: age, education, children, married/cohabiting, year dummies",
       "Controls: lagged workplace size, payroll per worker and its standard deviation, sector",
-      "Comparison: conventional logit without workplace effects vs. estimators allowing unrestricted workplace fixed effects (feedback lag τ = 0, 1, 5, 10, max)"
+      "Comparison: conventional logit vs. estimators with unrestricted workplace fixed effects"
     ],
     "period": "1980–2000",
     "sample_size": "5% flow sample of 638,515 observations (392,199 for men, 246,316 for women), drawn from 29,069,419 yearly full-time private-sector employer–employee matches for 3,253,312 individuals in 477,619 workplaces",
@@ -25479,26 +25479,26 @@
     "journal": "Journal of the European Economic Association",
     "group": "general",
     "title": "Motherhood and the Gender Productivity Gap",
-    "summary": "Links Danish matched employer–employee registers to firm accounts and estimates production functions to compare women's relative productivity with their relative pay. Women are about 8 percent less productive than comparable men, which explains almost two thirds of the residual gender pay gap; the gap is driven by mothers, whose lower pay is fully matched by lower productivity, while women without children are as productive as men but paid less.",
+    "summary": "Links Danish matched employer–employee registers to firm accounts to compare women's relative productivity and pay. Women are about 8 percent less productive than comparable men, explaining almost two thirds of the residual gender pay gap; mothers' lower pay is fully matched by lower productivity, while childless women are paid less despite equal productivity.",
     "themes": [
       "gender",
       "labor",
       "firms"
     ],
     "data": [
-      "eIncome register: monthly employer-reported pay, occupation and hours for all employees in Denmark (from 2008)",
-      "Integrated Database for Labour Market Research (IDA): annual employment with bracketed hours, plus demographics, children's birthdates, year of marriage, education and labour market experience",
-      "Firm accounts statistics (Regnskabsstatistikken, FIRE): revenue, intermediate inputs, capital and investment",
-      "US American Community Survey sample of Goldin (2014) (pay-gap comparison) and O*NET occupational flexibility measures from Goldin (2014)"
+      "eIncome register",
+      "Integrated Database for Labour Market Research (IDA)",
+      "Firm accounts statistics, Regnskabsstatistikken (FIRE)",
+      "American Community Survey and O*NET flexibility measures from Goldin (2014)"
     ],
     "level": "both",
     "variables": [
-      "Outcome: firm value added (revenue minus intermediate inputs) in a translog production function",
-      "Key variable: relative productivity of female labour (β), estimated from female and male efficiency units within the firm",
+      "Outcome: firm value added in a translog production function",
+      "Key variable: relative productivity of female labour (β) within the firm",
       "Comparison: residual gender pay gap conditional on the same observables",
       "Key variable: parenthood status (mothers, women without children, fathers) by age group",
-      "Controls: age, experience, education, hours, 3-digit ISCO occupation and year in efficiency units; 2-digit industry fixed effects",
-      "Controls: Olley–Pakes control function in investment and capital for sorting of women into less productive firms"
+      "Controls: age, experience, education, hours, ISCO occupation, year; industry fixed effects",
+      "Controls: Olley–Pakes control function for sorting of women into less productive firms"
     ],
     "period": "2000–2011 (eIncome-based estimates from 2008)",
     "sample_size": "852,729 observations in the baseline production-function estimates (258,978 in the 2008+ eIncome sample); 15,613,056 observations in the conditional pay-gap regressions",
@@ -25616,29 +25616,29 @@
     "journal": "Journal of International Economics",
     "group": "field",
     "title": "Worker Reallocation, Firm Innovation, and Chinese Import Competition",
-    "summary": "Uses Danish linked employer–employee data for 1995–2012, merged with customs records and patent applications, to study how firms respond to Chinese import competition. Import competition raises firms' share of R&D workers, mostly through hiring from other firms rather than reassigning existing staff, and innovation improves mainly where this between-firm reallocation is large; in Portugal's more rigid labour market, reallocation stays within firms and innovation does not rise.",
+    "summary": "Links Danish employer–employee data for 1995–2012 to customs and patent records to study firms' responses to Chinese import competition. It raises firms' R&D-worker share, mostly through hiring from other firms, and innovation improves mainly where this reallocation is large; in Portugal's more rigid labour market, reallocation stays within firms and innovation does not rise.",
     "themes": [
       "trade",
       "innovation",
       "labor"
     ],
     "data": [
-      "Integrated Database for Labor Market Research (IDA)",
+      "Integrated Database for Labour Market Research (IDA)",
       "Firm Statistics Register / Accounting Statistics Registers (FirmStat)",
       "Foreign Trade Statistics Register (Udenrigshandelsstatistikken)",
-      "PATSTAT patent applications by Danish firms to the European and Danish Patent Office",
-      "Danish R&D and Innovation Survey (FUIS), used to validate the patent and R&D-worker measures",
-      "UN COMTRADE product-level trade data (import competition measure and instrument)",
-      "Quadros de Pessoal (QP) matched employer–employee data and Statistics Portugal customs data (Portuguese comparison)"
+      "Patent applications to the European and Danish Patent Office (PATSTAT)",
+      "Danish R&D and Innovation Survey (FUIS)",
+      "UN COMTRADE product-level trade data",
+      "Quadros de Pessoal (QP) and Statistics Portugal customs data (Portugal)"
     ],
     "level": "both",
     "variables": [
-      "Treatment: Chinese import competition in the firm's 4-digit industry (log of 1995 export-share-weighted imports from China by the EU-15 and USA), lagged one year",
-      "Instrument: imports from China by Australia, Canada, Japan and New Zealand, weighted by 1993 Danish export shares",
+      "Treatment: Chinese import competition in the firm's 4-digit industry, lagged one year",
+      "Instrument: imports from China by Australia, Canada, Japan and New Zealand",
       "Outcome: number of patent applications (innovation)",
-      "Outcome: firm share of R&D workers, split into within-firm switchers and between-firm hires",
-      "Outcome (worker level): probability of switching to an R&D job within the same firm, being hired as an R&D worker by another firm, or moving to a high-productivity or tech firm",
-      "Controls: firm productivity, labour turnover, offshoring, robot adoption, imports and exports; firm, 2-digit sector, municipality and year fixed effects"
+      "Outcome: share of R&D workers, split into within-firm switchers and between-firm hires",
+      "Outcome (worker level): moving into R&D work within or across firms",
+      "Controls: productivity, labour turnover, offshoring, robot adoption, trade; fixed effects"
     ],
     "period": "1995–2012",
     "sample_size": "229,844 firm-year observations (on average 12,973 firms); 3,732,144 stayer and 939,386 mover observations in the worker-level analysis",
@@ -25746,16 +25746,16 @@
     "journal": "Journal of the European Economic Association",
     "group": "general",
     "title": "The Decentralization of Wage Bargaining and Income Losses after Worker Displacement",
-    "summary": "Uses Danish administrative data and a major reform in manufacturing that moved wage setting from highly centralised national bargaining to a decentralised system centred on firm-level bargaining to study the costs of job displacement. Displaced workers' income losses were small under centralised bargaining but rose substantially after decentralisation, mainly through worse wage growth, and did not rise in sectors without a comparable bargaining change.",
+    "summary": "Uses Danish administrative data and a manufacturing reform that moved wage setting from centralised national bargaining to firm-level bargaining to study the costs of job displacement. Displaced workers' income losses were small under centralised bargaining but rose substantially after decentralisation, mainly through worse wage growth, and did not rise in sectors without a comparable change.",
     "themes": [
       "labor"
     ],
     "data": [
-      "Danish administrative data on displaced workers; specific registers not stated in the abstract"
+      "Danish administrative data on displaced workers (registers not stated in the abstract)"
     ],
     "level": "individual",
     "variables": [
-      "Treatment: reform decentralising wage bargaining in the Danish manufacturing sector (from national-level to firm-level bargaining)",
+      "Treatment: manufacturing reform moving wage bargaining from national to firm level",
       "Outcome: income losses of displaced workers",
       "Outcome: wage growth of displaced workers",
       "Comparison: sectors not affected by a comparable change in the wage bargaining system",
@@ -25772,28 +25772,28 @@
     "journal": "Journal of International Economics",
     "group": "field",
     "title": "International Trade and Job Polarization: Evidence at the Worker Level",
-    "summary": "Follows Danish textile and clothing workers after EU import quotas on Chinese goods were removed when China joined the WTO, using IDA employer-employee data linked to firms' 1999 production of quota goods, with an instrumental-variables extension to the whole private sector. Import competition pushed workers out of mid-wage occupations into both low- and high-wage ones, with college education key to moving up, and hit manual-task occupations hardest regardless of routineness.",
+    "summary": "Follows Danish textile and clothing workers after EU quotas on Chinese goods were removed when China joined the WTO, using IDA employer-employee data linked to firms' 1999 production of quota goods. Import competition pushed workers from mid-wage into low- and high-wage occupations, with college education key to moving up, and hit manual-task occupations hardest.",
     "themes": [
       "trade",
       "labor"
     ],
     "data": [
-      "Integrated Database for Labour Market Research (IDA): person, establishment and job files (IDA-personer, IDA-arbejdssteder, IDA-ansættelser)",
-      "Production database (VARES), eight-digit CN products",
+      "Integrated Database for Labour Market Research (IDA)",
+      "Production database (VARES)",
       "Business and accounting statistics (FIRE)",
       "International trade data (UHDI)",
-      "Income registers (union and UI fund membership)",
-      "Système Intégré de Gestion de Licenses (SIGL) EU textile and clothing quota database",
-      "O*NET database (version 14) task content of occupations",
-      "COMTRADE, EUROSTAT and CEPII data for the economy-wide instruments; Goos, Manning and Salomons (2014) routine task intensity and offshorability indices"
+      "Income registers",
+      "EU textile and clothing quota database (SIGL)",
+      "O*NET database",
+      "COMTRADE, EUROSTAT and CEPII data; Goos, Manning and Salomons (2014) task indices"
     ],
     "level": "both",
     "variables": [
-      "Treatment: 1999 employer's revenue share of domestically produced goods subject to MFA quota removal for China (binary version as robustness)",
-      "Outcome: years employed in mid-, high- and low-wage occupations, unemployed or outside the labour force",
-      "Heterogeneity: education (college, vocational, at most high school) and O*NET task content of the 1999 occupation",
-      "Treatment (economy-wide): 1999–2009 change in Chinese import penetration in the worker's six-digit industry, instrumented with Chinese imports in eight other high-income countries",
-      "Controls: worker and period fixed effects; economy-wide: worker, firm and industry characteristics with two-digit industry and occupation fixed effects"
+      "Treatment: 1999 employer's revenue share of goods subject to MFA quota removal for China",
+      "Outcome: years in mid-, high- and low-wage occupations, unemployed or inactive",
+      "Heterogeneity: education and O*NET task content of the 1999 occupation",
+      "Treatment (economy-wide): change in Chinese import penetration in the worker's industry",
+      "Controls: worker and period fixed effects; worker, firm and industry characteristics"
     ],
     "period": "1999–2009 (1990–1999 for placebo tests)",
     "sample_size": "10,487 textile and clothing workers; 900,329 private-sector workers in the economy-wide analysis",
@@ -25902,23 +25902,23 @@
     "journal": "Quantitative Economics",
     "group": "general",
     "title": "Inequality and Dynamics of Earnings and Disposable Income in Denmark 1987–2016",
-    "summary": "Documents the distribution and dynamics of earnings and disposable income in Denmark from 1987 to 2016 with administrative tax records covering the whole population aged 25–55. Earnings inequality rose, with dispersion concentrated in the bottom half, and earnings growth shows business-cycle-dependent skewness and strong excess kurtosis, whereas disposable income growth is much less dispersed, barely skewed and far less kurtotic, pointing to taxes and transfers as a powerful buffer.",
+    "summary": "Documents the distribution and dynamics of Danish earnings and disposable income in 1987–2016 using tax records on everyone aged 25–55. Earnings inequality rose and earnings growth shows cyclical skewness and strong excess kurtosis, whereas disposable income growth is much less dispersed, skewed and kurtotic, pointing to taxes and transfers as a powerful buffer.",
     "themes": [
       "inequality",
       "labor"
     ],
     "data": [
-      "Earnings records compiled by the Danish Tax Agency from employer reports for all employees",
-      "Annual income tax returns (total income including transfers, and tax payments; mostly third-party reported)",
-      "Population register (links individuals to partners)",
+      "Employer-reported earnings records (Danish Tax Agency)",
+      "Annual income tax returns",
+      "Population register",
       "Consumer price index and annual GDP growth"
     ],
     "level": "individual",
     "variables": [
       "Outcome: individual pre-tax earnings (third-party reported by employers)",
-      "Outcome: individual disposable income (all personal income minus taxes, interest payments and alimony)",
-      "Key variable: 1-year and 5-year growth of residualised log income (net of age dummies by year and gender)",
-      "Key variable: moments of the growth distribution: p90–p10 dispersion, Kelley's skewness, excess Crow–Siddiqui kurtosis",
+      "Outcome: individual disposable income (income minus taxes, interest and alimony)",
+      "Key variable: 1-year and 5-year growth of residualised log income",
+      "Key variable: growth moments (p90–p10, Kelley's skewness, excess Crow–Siddiqui kurtosis)",
       "Comparison: men vs women, permanent income and age groups, individuals vs households",
       "Key variable: log GDP growth (business cycle)"
     ],
@@ -26020,22 +26020,22 @@
     "journal": "International Economic Review",
     "group": "general",
     "title": "The Welfare Effects of Mandatory Reemployment Programs: Combining a Structural Model and Experimental Data",
-    "summary": "Estimates a structural job search model on data from a 2008 Danish randomised experiment that raised newly unemployed insured workers' threat of mandatory caseworker meetings or activation, linked to administrative transfer and earnings registers. Participants would give up about 1.5–1.7 weeks of unemployment benefits on average to avoid the programme even though it speeds up job finding, and welfare costs are largest for workers with weaker employment prospects.",
+    "summary": "Estimates a structural job search model on a 2008 Danish randomised experiment that raised newly unemployed insured workers' threat of mandatory caseworker meetings or activation, linked to administrative registers. Participants would give up about 1.5–1.7 weeks of unemployment benefits on average to avoid the programme, even though it speeds up job finding.",
     "themes": [
       "labor"
     ],
     "data": [
-      "Event history data set from administrative registers on payments of public income transfers, participation in mandatory reemployment programmes and employment, merged by the National Labor Market Authority",
-      "Randomised experiment in Danish regions in 2008 (treatment and control assignment by date of birth)",
-      "Employment Statistics for Employees (BFL): monthly earnings and paid hours",
-      "Integrated Database for Labor Market Research (IDA): education level"
+      "Administrative event history data (National Labour Market Authority)",
+      "2008 randomised experiment in Danish regions",
+      "Employment Statistics for Employees (BFL)",
+      "Integrated Database for Labour Market Research (IDA)"
     ],
     "level": "individual",
     "variables": [
-      "Treatment: random assignment (by birth date) to intensified caseworker meetings or early activation, with a threat stage before participation",
+      "Treatment: random assignment to intensified caseworker meetings or early activation",
       "Outcome: weekly labour market status (on public income support vs employed) over 100 weeks",
       "Outcome: hourly wages after re-employment (monthly earnings divided by registered hours)",
-      "Key variable: compensating variation, the welfare cost of treatment in euros and weeks of UI benefits",
+      "Key variable: compensating variation (welfare cost of treatment in euros and weeks of UI)",
       "Heterogeneity: education group (low, medium, high), region, and patient vs impatient types"
     ],
     "period": "2008 (unemployment inflow February–July 2008, each followed for 100 weeks)",
@@ -26123,19 +26123,19 @@
     "journal": "Journal of International Economics",
     "group": "field",
     "title": "International Trade and Retail Market Performance and Structure: Theory and Empirical Evidence",
-    "summary": "Studies how rising consumer goods imports affected Danish retailers and local retail market structure, using Statistics Denmark firm, foreign trade and shop-level data for 1999–2008 and a model in which only big retailers and chains can afford direct imports. Propensity score matching shows that import starters have 8% greater sales, 6% greater profits and 2% greater markups, and rising imports are associated with more exit of small retailers and higher local market concentration.",
+    "summary": "Studies how rising consumer goods imports affected Danish retailers and local market structure, using Statistics Denmark firm, trade and shop-level data for 1999–2008. Retailers that start importing have 8% greater sales, 6% greater profits and 2% greater markups, and rising imports go with more exit of small retailers and higher local market concentration.",
     "themes": [
       "trade",
       "firms"
     ],
     "data": [
-      "General firm statistics (FIRM, \"Generel Firmastatistik\")",
-      "Foreign trade statistics by firm, product and partner country, Intrastat and Extrastat (UHDI, \"Udenrigshandel diskretioneret\")",
-      "Workplace/branch data (IDAS, \"IDA arbejdsstede\"): shop location, industry and employees"
+      "General firm statistics (FIRM)",
+      "Foreign trade statistics, Intrastat and Extrastat (UHDI)",
+      "Workplace/branch data (IDAS)"
     ],
     "level": "firm",
     "variables": [
-      "Treatment: firm starts importing consumer goods directly from outside the EU15 (propensity-score-matched import starters)",
+      "Treatment: firm starts importing consumer goods directly from outside the EU15",
       "Outcome: log domestic sales, profits and markups (De Loecker–Warzynski method)",
       "Outcome: probability of becoming a chain and of opening a new shop",
       "Outcome: firm exit, related to industry-level non-EU15 consumer goods imports by retailers",
@@ -26257,7 +26257,7 @@
     "journal": "Journal of International Economics",
     "group": "field",
     "title": "Managers as Knowledge Carriers – Explaining Firms' Internationalization Success with Manager Mobility",
-    "summary": "Asks whether hiring managers with export experience helps firms enter foreign markets, using Danish employer-employee, firm and customs registers for manufacturing firms across eight destination-market groups in 2000–2012. Correcting for self-selected job-to-job mobility with a correction term derived from an on-the-job search model, it finds that poaching managers from firms already exporting to a market raises the hiring firm's probability of exporting there.",
+    "summary": "Asks whether hiring managers with export experience helps firms enter foreign markets, using Danish employer-employee, firm and customs registers for manufacturing firms in 2000–2012. Correcting for self-selected job-to-job mobility, it finds that poaching managers from firms already exporting to a market raises the hiring firm's probability of exporting there.",
     "themes": [
       "trade",
       "firms",
@@ -26266,16 +26266,16 @@
     "data": [
       "Integrated Database for Labour Market Research (IDA)",
       "General firm statistics (GENERAL FIRMASTATISTIK)",
-      "Foreign Trade Statistics Register (UDENRIGSHANDELSSTATISTIKKEN): Extrastat and Intrastat customs data by product and destination",
-      "Manufactured products data at the four-digit product level (VARS)",
+      "Foreign Trade Statistics Register (UDENRIGSHANDELSSTATISTIKKEN)",
+      "Manufactured products data (VARS)",
       "Broda and Weinstein (2006) elasticities of substitution (US data)"
     ],
     "level": "both",
     "variables": [
       "Outcome: firm export status to a destination-market group (and export sales there)",
-      "Treatment: hiring at least one former manager (DISCO 1–2) from a firm that exported to the market in the previous year",
-      "Key variable: correction term for the firm's market-specific pull factor, estimated from hires across wage quantiles (Burdett–Mortensen model)",
-      "Heterogeneity: differentiated vs homogeneous products; managers without export experience, with general export experience or of foreign origin",
+      "Treatment: hiring a former manager (DISCO 1–2) from a firm that exported to the market",
+      "Key variable: correction term for the firm's market-specific pull factor",
+      "Heterogeneity: product differentiation; managers' export experience and origin",
       "Controls: firm-market, market-year and firm-year fixed effects"
     ],
     "period": "2000–2012 (data from 1999)",
@@ -26392,25 +26392,25 @@
     "journal": "Journal of the European Economic Association",
     "group": "general",
     "title": "The Incidence of Nominal and Real Wage Rigidity: An Individual-Based Sectoral Approach",
-    "summary": "Estimates downward nominal and real wage rigidity for 13 sectors in Belgium, Denmark, Spain and Portugal from administrative data on job stayers' wage changes, with Danish data from the Integrated Database for Labour Market Research (IDA). Country effects dominate sector effects, Danish rigidity is relatively low (29% of workers face real and 22% nominal rigidity), and more firm-level wage agreements in a sector go with less real rigidity.",
+    "summary": "Estimates downward nominal and real wage rigidity for 13 sectors in Belgium, Denmark, Spain and Portugal from job stayers' wage changes (IDA for Denmark). Country effects dominate sector effects, Danish rigidity is relatively low (29% of workers face real and 22% nominal rigidity), and more firm-level agreements go with less real rigidity.",
     "themes": [
       "labor",
       "macro"
     ],
     "data": [
-      "Integrated Database for Labour Market Research (IDA): annual individual earnings collected electronically from the administrative earnings registers at the firms (Denmark)",
-      "Belgian administrative database on labour earnings (about one third of private-sector workers, 1990–2002)",
-      "Portuguese social security records from the Instituto de Informática e Estatística da Solidariedade (10% sample, 2001–2007)",
-      "Muestra Continua de Vidas Laborales 2005 (Spain, 4% sample of individuals related to the Social Security System, 1990–2005)",
-      "Sector-level information on firm-level wage agreements, variable bonus pay and Herfindahl indices (sources not detailed)"
+      "Integrated Database for Labour Market Research (IDA)",
+      "Belgian administrative database on labour earnings",
+      "Portuguese social security records (Instituto de Informática e Estatística da Solidariedade)",
+      "Muestra Continua de Vidas Laborales 2005 (Spain)",
+      "Sector-level data on wage agreements, bonus pay and Herfindahl indices (sources not detailed)"
     ],
     "level": "individual",
     "variables": [
       "Outcome: sector-year share of workers subject to downward nominal wage rigidity (DNWR)",
       "Outcome: sector-year share of workers subject to downward real wage rigidity (DRWR)",
       "Key variable: share of sector workers covered by firm-level collective wage agreements",
-      "Key variable: share of variable bonus pay in earnings; product market competition (Herfindahl index)",
-      "Controls: female employment share, age composition, firm size, blue- and white-collar skill shares; country, sector and year fixed effects"
+      "Key variable: bonus pay share of earnings; product market competition (Herfindahl index)",
+      "Controls: workforce composition, firm size; country, sector and year fixed effects"
     ],
     "period": "1990–2007 (study period for all four countries)",
     "sample_size": "4.1 million individual wage observations for Denmark",
@@ -26487,26 +26487,26 @@
     "journal": "Journal of the European Economic Association",
     "group": "general",
     "title": "Buying First or Selling First in Housing Markets",
-    "summary": "Uses Danish ownership and property-sales registers to show that the share of Copenhagen homeowners who buy their new home before selling the old one moves with the housing cycle, rising in the 2004–2006 boom and falling sharply in the bust. The rest of the paper is a search model, calibrated to Copenhagen, in which buying first congests the buyer side, producing multiple equilibria and large fluctuations.",
+    "summary": "Uses Danish ownership and property-sales registers to show that the share of Copenhagen homeowners who buy before selling rose in the 2004–2006 boom and fell sharply in the bust. The rest of the paper is a calibrated search model in which buying first congests the buyer side, producing multiple equilibria and large fluctuations.",
     "themes": [
       "housing",
       "macro"
     ],
     "data": [
-      "Danish ownership register (EJER): owners of all properties at the end of each year, with owner and property identifiers",
-      "Property sales register (EJSA): all property sales with sale price, agreement and closing dates",
-      "Repeat-sales house price index for single-family houses in Copenhagen (Statistics Denmark)",
+      "Danish ownership register (EJER)",
+      "Property sales register (EJSA)",
+      "Copenhagen repeat-sales house price index (Statistics Denmark)",
       "Transaction volume (Statistics Denmark)",
       "Seller time-on-market and for-sale inventory (Danish Mortgage Banks' Federation)",
-      "Mobility within and between municipalities (Statistics Denmark) and 2012 American Community Survey (ACS) mobility by tenure, for calibration"
+      "Mobility data (Statistics Denmark) and 2012 American Community Survey (ACS)"
     ],
     "level": "individual",
     "variables": [
-      "Outcome: share of moving owners who buy first (by agreement or closing dates), yearly 1993–2008 and quarterly",
+      "Outcome: share of moving owners who buy first, yearly 1993–2008 and quarterly",
       "Key variable: days between the sale of the old property and the purchase of the new one",
-      "Key variable: time-to-sell and time-to-buy proxies (average gap between the two transactions for buy-first and sell-first owners)",
-      "Comparison: Copenhagen house prices, seller time-on-market, for-sale inventory and transaction volume",
-      "Calibration: entry/exit rate (0.0371) and mismatch rate (0.0322) from Danish and US mobility data"
+      "Key variable: time-to-sell and time-to-buy proxies from the gap between the two transactions",
+      "Comparison: Copenhagen house prices, time-on-market, inventory and transaction volume",
+      "Calibration: entry/exit (0.0371) and mismatch (0.0322) rates from Danish and US mobility data"
     ],
     "period": "1993–2008 (ownership and sales registers 1991–2009)",
     "sample_size": "3,312,520 property-year observations on 199,812 properties and 345,943 individual owners; 62 quarters in the time-to-sell and time-to-buy regressions",
@@ -26588,27 +26588,27 @@
     "journal": "Journal of International Economics",
     "group": "field",
     "title": "Human Capital and Wages in Exporting Firms",
-    "summary": "Asks whether the higher wages paid by exporting firms reflect their use of skilled labour, using the Danish matched worker-firm FIDA data for manufacturing firms with more than 50 employees in 1999–2002 and firms' exports outside the EU and Norway. With worker fixed effects, the export wage premium works through a positive interaction between export intensity and the share of workers with further education, so it accrues to workers in skill-intensive firms.",
+    "summary": "Asks whether the higher wages paid by exporting firms reflect their use of skilled labour, using Danish matched worker-firm data (FIDA) for manufacturing firms in 1999–2002. The export wage premium works through a positive interaction between export intensity and the share of workers with further education, so it accrues to workers in skill-intensive firms.",
     "themes": [
       "trade",
       "labor",
       "firms"
     ],
     "data": [
-      "FIDA matched worker-firm dataset based on administrative registers (Statistics Denmark)",
+      "Matched worker-firm data (FIDA)",
       "Integrated Database for Labour Market Research (IDA)",
       "Income registers (Statistics Denmark)",
-      "Danish External Trade Statistics (Intrastat and Extrastat), by firm, month, destination and CN product",
-      "Firm-level total sales and capital (land, buildings, machines, equipment and inventory); source register not named"
+      "Danish External Trade Statistics (Intrastat and Extrastat)",
+      "Firm-level sales and capital data (source register not named)"
     ],
     "level": "both",
     "variables": [
       "Outcome: log hourly wage (total labour income divided by hours worked)",
-      "Key variable: firm export intensity (exports outside the EU-15 and Norway over sales) and export dummy",
+      "Key variable: export intensity outside the EU-15 and Norway, and export dummy",
       "Key variable: firm skill intensity (share of workers with further education)",
       "Key variable: interaction of export intensity and skill intensity",
-      "Instruments: firm age, industry export ratio, 10-year lagged export ratio and industry average skill intensity",
-      "Controls: worker fixed effects, individual characteristics, capital per worker, firm size and workforce composition"
+      "Instruments: firm age, industry export ratio, lagged export ratio, industry skill intensity",
+      "Controls: worker fixed effects, individual and firm characteristics"
     ],
     "period": "1999–2002",
     "sample_size": "958,884 person-years for 302,309 persons",
@@ -26709,7 +26709,7 @@
     "journal": "RAND Journal of Economics",
     "group": "general",
     "title": "The Effect of Learning by Hiring on Productivity",
-    "summary": "Studies interfirm labour mobility as a channel of knowledge transfer, using the Danish employer–employee register for 1995–2005 to follow technicians and highly educated workers recruited from other firms. Structural estimation of the hiring firms' production functions shows that recruiting such knowledge carriers raises the hiring firm's value added by 1–2%, a result confirmed by several robustness checks.",
+    "summary": "Studies interfirm labour mobility as a channel of knowledge transfer, using the Danish employer–employee register for 1995–2005 to follow technicians and highly educated workers recruited from other firms. Structural estimation of production functions shows that recruiting such knowledge carriers raises the hiring firm's value added by 1–2%.",
     "themes": [
       "firms",
       "labor"
@@ -26719,9 +26719,9 @@
     ],
     "level": "firm",
     "variables": [
-      "Treatment: recruitment of knowledge carriers, i.e. technicians and highly educated workers hired from a donor firm",
+      "Treatment: hiring knowledge carriers (technicians, highly educated workers) from donor firms",
       "Outcome: value added (productivity) of the hiring firm",
-      "Method: structural estimation of the hiring firms' production functions, with several robustness checks"
+      "Method: structural estimation of the hiring firms' production functions"
     ],
     "period": "1995–2005",
     "sample": "Danish firms in the employer–employee register, focusing on hiring firms that recruit technicians and highly educated workers from other firms.",
@@ -26735,19 +26735,19 @@
     "journal": "Journal of Econometrics",
     "group": "field",
     "title": "A Specification Test for the Propensity Score Using Its Distribution Conditional on Participation",
-    "summary": "Derives a restriction linking the densities of the propensity score among participants and non-participants, which researchers routinely estimate, and turns it into a formal specification test that in simulations has far greater power than competing tests against many alternatives. Illustrated on about 29,000 employed Danish women aged 20–40 drawn from a 5% register sample in 1997, the test does not reject a probit for motherhood with age–education interactions but clearly rejects one without them.",
+    "summary": "Derives a specification test, with far greater power than competing tests in simulations, from a restriction linking the propensity score densities of participants and non-participants. Applied to about 29,000 Danish women aged 20–40 from a 5% register sample in 1997, it does not reject a motherhood probit with age–education interactions but rejects one without.",
     "themes": [
       "methods",
       "family"
     ],
     "data": [
-      "Representative 5% sample of all Danish individuals aged 15–74, with yearly socio-economic information from several registers maintained by Statistics Denmark"
+      "Representative 5% sample of Danish individuals aged 15–74 (Statistics Denmark registers)"
     ],
     "level": "individual",
     "variables": [
       "Treatment: motherhood (the woman has given birth to a child)",
-      "Covariates in the probit propensity score: age dummies, type of education, length of education given type, nine regional dummies",
-      "Comparison: Specification 1 with age × type-of-education interactions vs. Specification 2 without them",
+      "Covariates in the probit propensity score: age, education type and length, region",
+      "Comparison: probit with age × education-type interactions vs. without them",
       "Outcome: specification test statistic and p-value at bandwidths c = 0.05, 0.10 and 0.15"
     ],
     "period": "1997 (cross-section)",
@@ -26825,17 +26825,17 @@
     "journal": "International Economic Review",
     "group": "general",
     "title": "Employment Adjustment and Labor Utilization",
-    "summary": "Builds a general equilibrium search model in which firms adjust both the number of workers and their hours, calibrated to Danish administrative matched employer–employee data on all private firms in 1999–2006, with hours inferred from mandatory pension contributions. Growth in hours per worker and employment are negatively correlated within firms; hiring costs about two weeks of wages, and a hiring subsidy lowers unemployment while a shorter workweek raises it, both effects being small.",
+    "summary": "Builds a search model in which firms adjust workers and hours, calibrated to Danish employer–employee data on all private firms in 1999–2006. Within firms, hours-per-worker growth and employment growth correlate negatively; hiring costs about two weeks of wages, and a hiring subsidy lowers unemployment while a shorter workweek raises it, both effects being small.",
     "themes": [
       "labor",
       "firms",
       "macro"
     ],
     "data": [
-      "Matched employer–employee panel from administrative records: monthly employment of all individuals in paid employment, with time-consistent firm and worker identifiers",
-      "Firms' mandatory pension contribution data (quarterly), used to construct hours per worker",
-      "Earnings survey: annual paid hours per employee for private firms with more than 10 full-time employees",
-      "VAT statistics: quarterly purchases and sales of VAT-liable businesses, 2002–2006",
+      "Monthly matched employer–employee panel from administrative records",
+      "Firms' mandatory pension contribution data",
+      "Earnings survey",
+      "VAT statistics",
       "Quarterly firm payroll costs"
     ],
     "level": "firm",
@@ -26843,8 +26843,8 @@
       "Key variable: quarterly hours per worker (lower bound from pension contributions)",
       "Key variable: firm employment, hires and separations (monthly)",
       "Outcome: firm-level correlation between growth in hours per worker and employment growth",
-      "Key variable: labour productivity (value added per hour) and hourly wage (payroll costs per hour)",
-      "Calibration targets: worker and job flow rates, firm size distribution, distribution of employment growth",
+      "Key variable: labour productivity (value added per hour) and hourly wage",
+      "Calibration targets: worker and job flows, firm size and employment growth distributions",
       "Counterfactual: hiring subsidy and a reduction in the official workweek"
     ],
     "period": "1999–2006",

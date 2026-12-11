@@ -20,7 +20,7 @@ Nine pages, each also in Chinese under `zh/`. The header shows five and puts the
 
 All content lives in JSON files under `data/`. The HTML pages are generated from them.
 
-- `data/papers.json`: one object per paper with `authors`, `year`, `journal`, `group` (`top5`, `aeri`, `aej`, `restat`, `ej`, `jole`, `jpube`), `title`, `summary`, `themes`, `data` (datasets used), `level` (`individual`, `firm`, `both`), and where known `variables` (key variables and their role), `period`, `sample_size`, `sample` (who is in the sample), `sample_source` (where these facts were read) and `sample_confidence` (`paper` if read from the paper or its working-paper version, `abstract` if only from an abstract).
+- `data/papers.json`: one object per paper with `authors`, `year`, `journal`, `group` (`top5`, `aeri`, `aej`, `restat`, `ej`, `general`, `jole`, `jpube`, `field`), `title`, `summary`, `themes`, `data` (datasets used), `level` (`individual`, `firm`, `both`), and where known `variables` (key variables and their role), `period`, `sample_size`, `sample` (who is in the sample), `sample_source` (where these facts were read) and `sample_confidence` (`paper` if read from the paper or its working-paper version, `abstract` if only from an abstract).
 - Sample facts were extracted from each paper's data section, usually the open working-paper version, so published figures can differ slightly. Missing figures are left blank, never estimated.
 - `definitions` in `data/papers.json` hold the Codebook entries (`concept`, `variable`, `definition`, `registers`, `codes` and where each was found).
 - `data/surveys.json`: one object per survey with its owner, documents (and a `mirror` record for copies on this site) and the papers that use it.

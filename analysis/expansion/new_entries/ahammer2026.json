@@ -6,7 +6,7 @@
   "journal": "Journal of the European Economic Association",
   "group": "general",
   "title": "The Parenthood Penalty in Mental Health",
-  "summary": "Uses Austrian and Danish administrative data in event studies around the first birth to compare how parenthood affects mothers' and fathers' antidepressant prescriptions. Mothers' relative increase exceeds fathers' by 97.6 percentage points in Austria and 41.1 in Denmark; Danish data also show penalties for adoptive mothers and persistence up to 25 years after birth.",
+  "summary": "Uses Austrian and Danish administrative data on antidepressant prescriptions in event studies around the first birth. Mothers' relative increase exceeds fathers' by 97.6 percentage points in Austria and 41.1 in Denmark; the Danish data show penalties for adoptive mothers, and longer parental leave, studied mainly through an Austrian reform, raises mothers' prescriptions rather than reducing them.",
   "themes": [
    "health",
    "gender",
@@ -165,7 +165,7 @@
   ]
  },
  "zh": {
-  "summary": "利用奥地利和丹麦的行政数据，围绕第一个孩子的出生进行事件研究，比较为人父母对母亲和父亲抗抑郁药处方的影响。由为人父母导致的母亲处方相对增幅比父亲高出 97.6 个百分点（奥地利）和 41.1 个百分点（丹麦）；丹麦数据还显示养母同样承受惩罚，且惩罚在生育后长达 25 年内持续存在。",
+  "summary": "利用奥地利和丹麦关于抗抑郁药处方的行政数据，围绕第一个孩子的出生进行事件研究。由为人父母导致的母亲处方相对增幅比父亲高出 97.6 个百分点（奥地利）和 41.1 个百分点（丹麦）；丹麦数据显示养母同样承受惩罚，而主要基于奥地利一项改革的研究表明，延长育儿假会增加而不是减少母亲的处方。",
   "variables": [
    "处理：第一个孩子出生（相对于出生年份的事件时间，参照期 t = −2）",
    "结果变量：当年是否有抗抑郁药处方（ATC N06A）",
