@@ -1,0 +1,123 @@
+{
+ "paper": {
+  "id": "clark2009jeea",
+  "authors": "Andrew E. Clark, Nicolai Kristensen and Niels Westergård-Nielsen",
+  "year": 2009,
+  "journal": "Journal of the European Economic Association",
+  "group": "general",
+  "title": "Economic Satisfaction and Income Rank in Small Neighbourhoods",
+  "summary": "Matches eight waves (1994–2001) of the Danish European Community Household Panel to administrative incomes of everyone living in about 9,400 small neighbourhoods of at least 150 households. In within-person regressions, respondents are more satisfied with their economic situation when their neighbours are richer, but, holding incomes fixed, a ten percentage point rise in neighbourhood income rank is associated with satisfaction 0.11 points higher on a one-to-six scale.",
+  "themes": [
+   "inequality"
+  ],
+  "data": [
+   "European Community Household Panel (ECHP), Danish sample, 1994–2001",
+   "Central Personal Register (CPR): ECHP sampling frame and link to administrative data",
+   "Administrative income data for every person in each neighbourhood",
+   "Geo-coded neighbourhood data (Damm and Schultz-Nielsen 2008): hectare grid cells clustered into small and large neighbourhoods"
+  ],
+  "level": "individual",
+  "variables": [
+   "Outcome: satisfaction with economic conditions (ECHP, scale 1–6)",
+   "Key variable: log median household income in the small neighbourhood",
+   "Key variable: normalised income rank in the small neighbourhood (rank divided by number of households)",
+   "Key variable: log own income from administrative data",
+   "Controls: age, education, socio-economic group, number and ages of children, years in neighbourhood, region and year dummies, individual fixed effects; log median municipality household income in one specification"
+  ],
+  "period": "1994–2001 (neighbourhood data available 1980–2004)",
+  "sample_size": "33,870 observations on around 6,800 individuals in 4,095 small neighbourhoods",
+  "sample": "Respondents to the Danish ECHP in 1994–2001 (about 7,000 individuals in the first waves, about 5,000 by 2001), matched by CPR number to the small neighbourhood they live in.",
+  "sample_source": "/home/user/beautiful-danish-data/analysis/expansion/work/text/W2130803721.txt and /home/user/bdd-papers/papers/clark2009b/wp_earliest_repec-research-papers-in-economics_2009.pdf (local copies of IZA DP 3813, original URL: https://docs.iza.org/dp3813.pdf)",
+  "sample_confidence": "paper",
+  "definitions": [
+   {
+    "concept": "Sample definition and timing",
+    "variable": "ECHP–neighbourhood panel",
+    "definition": "Eight waves (1994–2001) of the Danish sample of the European Community Household Panel, which was sampled randomly from the Central Personal Register (CPR); about 7,000 individuals in the first years, falling to about 5,000 by 2001 through attrition. Respondents are merged to their small neighbourhood via their CPR number; the linear fixed-effect (within) regressions use 33,870 observations on around 6,800 individuals in 4,095 small neighbourhoods.",
+    "registers": [
+     "European Community Household Panel (ECHP), Danish sample",
+     "Central Personal Register (CPR)"
+    ],
+    "codes": null,
+    "source_type": "working paper",
+    "source_url": "https://docs.iza.org/dp3813.pdf",
+    "source_location": "Section 2; Section 3; Table 1 and notes"
+   },
+   {
+    "concept": "Geography and neighbourhood",
+    "variable": "Small (and large) neighbourhood",
+    "definition": "Constructed by Damm and Schultz-Nielsen (2008) from a 100 by 100 metre (hectare) grid covering the whole country: neighbouring hectare cells are clustered so that each cluster contains at least 150 households (at least 600 for large neighbourhoods). Clusters do not change over time, consist of contiguous cells, are compact, are marked out by physical barriers (no major road or waterway inside a cluster) and are relatively homogeneous in housing type and ownership. The 431,233 inhabited hectare cells become 9,404 small and 2,296 large neighbourhoods.",
+    "registers": [
+     "Geo-coded neighbourhood data (Damm and Schultz-Nielsen 2008)"
+    ],
+    "codes": null,
+    "source_type": "working paper",
+    "source_url": "https://docs.iza.org/dp3813.pdf",
+    "source_location": "Section 2 (Matched Geo-coded Data)"
+   },
+   {
+    "concept": "Earnings and income",
+    "variable": "Own and neighbourhood income",
+    "definition": "Income is taken from administrative data for both the respondent and the neighbourhood (ECHP self-reported income is not used): household equivalent income converted with the OECD scale, in real 1980 Danish kroner. Regressions use the log of own household annual income and the log of the median household annual income in the small neighbourhood (median chosen as less sensitive to outliers); one specification adds the log of median municipality household income to test a local-taxes channel.",
+    "registers": [
+     "Administrative income data"
+    ],
+    "codes": null,
+    "source_type": "working paper",
+    "source_url": "https://docs.iza.org/dp3813.pdf",
+    "source_location": "Section 2; Section 3; Table 1"
+   },
+   {
+    "concept": "Earnings and income",
+    "variable": "Normalised income rank in the neighbourhood",
+    "definition": "The household's rank in the local income distribution divided by the number of households in the neighbourhood; just above zero for the poorest household and one for the richest. Entered linearly alongside own and neighbourhood median income.",
+    "registers": [
+     "Administrative income data",
+     "Geo-coded neighbourhood data (Damm and Schultz-Nielsen 2008)"
+    ],
+    "codes": null,
+    "source_type": "working paper",
+    "source_url": "https://docs.iza.org/dp3813.pdf",
+    "source_location": "Section 3; Table 1 column 3"
+   },
+   {
+    "concept": "Other",
+    "variable": "Satisfaction with economic conditions",
+    "definition": "Answer to \"How satisfied are you with your economic conditions?\" on a scale from 1 (not satisfied at all) to 6 (fully satisfied), used as a proxy for utility; the answer is assumed to refer to how well the whole household is doing.",
+    "registers": [
+     "European Community Household Panel (ECHP), Danish sample"
+    ],
+    "codes": null,
+    "source_type": "working paper",
+    "source_url": "https://docs.iza.org/dp3813.pdf",
+    "source_location": "Section 2; Figure 1"
+   }
+  ]
+ },
+ "zh": {
+  "summary": "将丹麦 European Community Household Panel（ECHP）1994–2001 年的八轮调查，与约 9,400 个至少包含 150 户家庭的小型邻里中全体居民的行政收入数据相匹配。个体内回归显示，邻居越富裕，受访者对自身经济状况越满意；但在收入给定的情况下，邻里收入排名每提高 10 个百分点，满意度在 1–6 分量表上高出 0.11 分。",
+  "variables": [
+   "结果变量：对经济状况的满意度（ECHP，1–6 分）",
+   "关键变量：小型邻里家庭收入中位数的对数",
+   "关键变量：在小型邻里中的标准化收入排名（排名除以邻里家庭数）",
+   "关键变量：来自行政数据的本人收入对数",
+   "控制变量：年龄、教育、社会经济群体、子女数量与年龄、在该邻里居住年数、地区和年份虚拟变量、个人固定效应；其中一个设定加入市镇家庭收入中位数的对数"
+  ],
+  "period": "1994–2001 年（邻里数据覆盖 1980–2004 年）",
+  "sample_size": "33,870 个观测值，涉及约 6,800 人、4,095 个小型邻里",
+  "sample": "1994–2001 年丹麦 ECHP 的受访者（最初几轮约 7,000 人，到 2001 年约 5,000 人），通过 CPR 号码与其所居住的小型邻里相匹配。"
+ },
+ "stages": {
+  "stops": [
+   "legacy"
+  ],
+  "why": "Adults' satisfaction with their economic situation relative to their neighbours' incomes; not tied to one life stage."
+ },
+ "ack": "We thank the Rockwool Research Unit, Anna Piil Damm and Marie Louise Schultz-Nielsen for letting us use their work on the geo-coded data, and Anna Piil Damm, Andrew Oswald, Dan Wilson and seminar participants at the EEA conference (Milan) and an anonymous referee for very useful comments.",
+ "read": [
+  "/home/user/beautiful-danish-data/analysis/expansion/work/text/W2130803721.txt (full text of IZA Discussion Paper No. 3813, November 2008; https://docs.iza.org/dp3813.pdf)",
+  "/home/user/bdd-papers/papers/clark2009b/wp_earliest_repec-research-papers-in-economics_2009.pdf (same IZA DP 3813, read for Figure 1 and Table 1)",
+  "https://api.crossref.org/works/10.1162/jeea.2009.7.2-3.519 (metadata only: JEEA 7(2-3), April 2009, pp. 519–527)"
+ ],
+ "notes": "Read the IZA working paper (November 2008), which already thanks an anonymous referee; the published JEEA version (Papers and Proceedings issue) could not be opened (academic.oup.com and pure.au.dk show a bot check; the HAL copy timed out), so wording or numbers in print may differ slightly. Table 1 labels the own-income regressor 'Ln(individual earnings)', while the text describes it as log own household annual income (household equivalent income, OECD scale); the entry follows the text. The text rounds the sample to 'around 34,000 observations on 6,800 individuals in 4,000 small neighbourhoods'; Table 1 gives 33,870 observations and 4,095 neighbourhoods. The paper does not name the specific income register (only 'administrative data'). Authors are given as printed on the paper (Andrew E. Clark, Nicolai Kristensen, Niels Westergård-Nielsen)."
+}
