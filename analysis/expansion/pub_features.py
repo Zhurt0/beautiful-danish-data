@@ -54,8 +54,24 @@ def period_years(s):
 
 
 def first_year(aid):
-    d = get(f"https://api.openalex.org/works?filter=author.id:{aid.split('/')[-1]}&sort=publication_year:asc&per_page=1&select=publication_year")
-    return d["results"][0]["publication_year"] if d and d["results"] else None
+    """Year of the author's first economics publication in OpenAlex: works whose main topic is in Economics,
+    Econometrics and Finance (field 20), and the first year from which the author has at least two such works within
+    four years, so that a stray old work wrongly attached to the profile does not count."""
+    d = get(f"https://api.openalex.org/works?filter=author.id:{aid.split('/')[-1]},primary_topic.field.id:20"
+            "&sort=publication_year:asc&per_page=30&select=publication_year")
+    ys = sorted(r["publication_year"] for r in (d or {}).get("results", []) if r.get("publication_year"))
+    for i, y in enumerate(ys):
+        if sum(1 for z in ys[i:] if z <= y + 3) >= 2:
+            return y
+    return ys[0] if ys else None
+
+
+def author_id(name):
+    """OpenAlex author id for a network node without one, matched like the thanked people (same first and last name,
+    works mainly in economics)."""
+    from thanked_hindex import lookup
+    r = lookup(name)
+    return r["id"] if r else None
 
 
 def cites(p, doi):
@@ -106,10 +122,11 @@ def main():
         n_dk = sum(1 for f in known if f in DK)
         sen = []
         for n in nodes.get(pid, []):
-            if n.get("openalex"):
-                if n["openalex"] not in start_cache:
-                    start_cache[n["openalex"]] = first_year(n["openalex"])
-                y0 = start_cache[n["openalex"]]
+            aid = n.get("openalex") or author_id(n["name"])
+            if aid:
+                if aid not in start_cache:
+                    start_cache[aid] = first_year(aid)
+                y0 = start_cache[aid]
                 if y0:
                     sen.append(max(0, p["year"] - y0))
         n_obs = sample_n(p.get("sample_size", ""))

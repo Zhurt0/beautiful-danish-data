@@ -2093,8 +2093,8 @@ def build_publication():
     out += nav("publication.html")
     out += f"""    <section class="section intro">
         <div class="container">
-            <h2 class="section-title">{TIER[0]} and {TIER[1]}</h2>
-            <p>How the {nT} papers in the Top 5 journals compare with the {nO} in the other journals on this site ({TIER[1]}).</p>
+            <h2 class="section-title">{TIER[0]} and other journals</h2>
+            <p>How the {nT} papers in the Top 5 journals compare with the {nO} in the other journals on this site.</p>
             <h3 class="cf-title">Share of papers</h3>
 {PB_KEY}{paired_bars(rows)}            <h3 class="cf-title">Averages</h3>
             <div class="table-wrap">
@@ -2167,11 +2167,11 @@ def author_location_block():
 """
 
 
-TIER = ("Top 5", "Top 6–10")   # the Top 5 journals, and the other journals on this site
+TIER = ("Top 5", "Other journals")   # the Top 5 journals, and the other journals on this site
 
 
 def paired_bars(rows, unit="%"):
-    """Two horizontal bars per row: Top 5 above, Top 6-10 below. rows = (label, top5 value, other value)."""
+    """Two horizontal bars per row: Top 5 above, other journals below. rows = (label, top5 value, other value)."""
     top = max(max(a, o) for _, a, o in rows) or 1
     fmt = (lambda v: f"{v:.0f}%") if unit == "%" else (lambda v: f"{v:.1f}")
     out = '            <div class="pb">\n'
@@ -2219,9 +2219,9 @@ def build_assistants():
     out += f"""    <section class="section intro">
         <div class="container">
             <h2 class="section-title">Research assistants</h2>
-            <p>Share of papers whose acknowledgments thank someone for research assistance, in the Top 5 journals and in the other journals on this site ({TIER[1]}).</p>
+            <p>Share of papers whose acknowledgments thank someone for research assistance, in the Top 5 journals and in the other journals on this site.</p>
             <h3 class="cf-title">Papers that thank research assistants</h3>
-{PB_KEY}{paired_bars(rows)}            <p class="note">Based on the {n[1]} {TIER[0]} and {n[0]} {TIER[1]} papers whose full text could be read. Most texts are working-paper versions, whose acknowledgments can differ from the published ones.</p>
+{PB_KEY}{paired_bars(rows)}            <p class="note">Based on the {n[1]} papers in the Top 5 journals and the {n[0]} in other journals whose full text could be read. Most texts are working-paper versions, whose acknowledgments can differ from the published ones.</p>
             <h3 class="cf-title">Where the {R["n_ra"]} people thanked are now</h3>
             <div class="hb">
 {bars}            </div>
@@ -2256,7 +2256,7 @@ def build_acknowledgments():
     out += f"""    <section class="section intro">
         <div class="container">
             <h2 class="section-title">Funding and thanks</h2>
-            <p>What the acknowledgments say, for the {nT} papers in the Top 5 journals and the {nO} in the other journals on this site ({TIER[1]}).</p>
+            <p>What the acknowledgments say, for the {nT} papers in the Top 5 journals and the {nO} in the other journals on this site.</p>
             <h3 class="cf-title">Share of papers naming each funder</h3>
 {PB_KEY}{paired_bars(any_rows + f_rows)}            <p class="note">A paper can name several funders. Research centres are counted under the body that funds them.</p>
             <h3 class="cf-title">Who is thanked</h3>
