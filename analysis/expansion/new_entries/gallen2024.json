@@ -1,0 +1,166 @@
+{
+ "paper": {
+  "id": "gallen2024",
+  "authors": "Yana Gallen",
+  "year": 2024,
+  "journal": "Journal of the European Economic Association",
+  "group": "general",
+  "title": "Motherhood and the Gender Productivity Gap",
+  "summary": "Links Danish matched employer–employee registers to firm accounts and estimates production functions to compare women's relative productivity with their relative pay. Women are about 8 percent less productive than comparable men, which explains almost two thirds of the residual gender pay gap; the gap is driven by mothers, whose lower pay is fully matched by lower productivity, while women without children are as productive as men but paid less.",
+  "themes": [
+   "gender",
+   "labor",
+   "firms"
+  ],
+  "data": [
+   "eIncome register: monthly employer-reported pay, occupation and hours for all employees in Denmark (from 2008)",
+   "Integrated Database for Labour Market Research (IDA): annual employment with bracketed hours, plus demographics, children's birthdates, year of marriage, education and labour market experience",
+   "Firm accounts statistics (Regnskabsstatistikken, FIRE): revenue, intermediate inputs, capital and investment",
+   "US American Community Survey sample of Goldin (2014) (pay-gap comparison) and O*NET occupational flexibility measures from Goldin (2014)"
+  ],
+  "level": "both",
+  "variables": [
+   "Outcome: firm value added (revenue minus intermediate inputs) in a translog production function",
+   "Key variable: relative productivity of female labour (β), estimated from female and male efficiency units within the firm",
+   "Comparison: residual gender pay gap conditional on the same observables",
+   "Key variable: parenthood status (mothers, women without children, fathers) by age group",
+   "Controls: age, experience, education, hours, 3-digit ISCO occupation and year in efficiency units; 2-digit industry fixed effects",
+   "Controls: Olley–Pakes control function in investment and capital for sorting of women into less productive firms"
+  ],
+  "period": "2000–2011 (eIncome-based estimates from 2008)",
+  "sample_size": "852,729 observations in the baseline production-function estimates (258,978 in the 2008+ eIncome sample); 15,613,056 observations in the conditional pay-gap regressions",
+  "sample": "Workers in private-sector firms with non-imputed accounts in the six two-digit industries with the most firm-year observations in FIRE (accommodation and food, construction, manufacturing, wholesale and retail trade, other services, real estate and business activities); the public sector is excluded.",
+  "sample_source": "/home/user/bdd-papers/papers/gallen2023/wp_earliest_repec-research-papers-in-economics_2023.pdf (HCEO Working Paper 2018-091, version of 12 September 2018; original URL https://humcap.uchicago.edu/RePEc/hka/wpaper/Gallen_2018_motherhood-productivity-gap.pdf)",
+  "sample_confidence": "paper",
+  "definitions": [
+   {
+    "concept": "Sample definition and timing",
+    "variable": "Firm and industry sample",
+    "definition": "Firms in FIRE whose information is not completely imputed (tax-record data combined with survey results); firms are surveyed by size (above 50 employees annually, 20–49 every other year, 10–19 every fifth year, 5–9 every tenth year), about 9,000 a year. The analysis covers the six two-digit industries with the most firm-year observations (accommodation and food services; construction; manufacturing; wholesale and retail trade; other community, social and personal services; real estate, renting and business activities), which make up more than half of the Danish economy (2010 gross value added) and 98% of non-imputed firm-year observations. Public-sector employers have no accounts and are omitted.",
+    "registers": [
+     "FIRE (Regnskabsstatistikken)",
+     "eIncome",
+     "IDA"
+    ],
+    "codes": null,
+    "source_type": "working paper",
+    "source_url": "https://humcap.uchicago.edu/RePEc/hka/wpaper/Gallen_2018_motherhood-productivity-gap.pdf",
+    "source_location": "Section 2 and 2.1, footnotes 7–8, Table 3"
+   },
+   {
+    "concept": "Firm characteristics and productivity",
+    "variable": "Value added, capital and production function",
+    "definition": "Value added is revenue less the cost of intermediate inputs (intermediate costs are imputed from industry averages, weighted by employment and revenue, for many firms, so the error sits on the left-hand side); value added and capital stock follow national-accounting methodology described in the data appendix. Log value added is modelled as a translog in labour and capital with industry-specific coefficients and 2-digit NACE industry fixed effects.",
+    "registers": [
+     "FIRE (Regnskabsstatistikken)"
+    ],
+    "codes": "translog; 2-digit NACE fixed effects",
+    "source_type": "working paper",
+    "source_url": "https://humcap.uchicago.edu/RePEc/hka/wpaper/Gallen_2018_motherhood-productivity-gap.pdf",
+    "source_location": "Section 2 and Section 3.2, equation (4)"
+   },
+   {
+    "concept": "Firm characteristics and productivity",
+    "variable": "Efficiency units of labour and relative female productivity (β)",
+    "definition": "Male log earnings are regressed on age and its square, experience and its square, education (high school or less, some college or trade school, further education), hours bins interacted with the fraction of the year worked, 3-digit ISCO occupation and year dummies; predicted male-return efficiency units are summed separately for male and female workers in each firm, and total labour is L = β·L_F + L_M, so β below 1 means a unit of female labour is less productive. Alternatives use the wage bill, AKM worker fixed effects or Griliches-type labour quality categories.",
+    "registers": [
+     "IDA",
+     "eIncome"
+    ],
+    "codes": "3-digit ISCO occupation fixed effects",
+    "source_type": "working paper",
+    "source_url": "https://humcap.uchicago.edu/RePEc/hka/wpaper/Gallen_2018_motherhood-productivity-gap.pdf",
+    "source_location": "Section 3 and 3.1, equations (1)–(3), Tables 4–5 and 12"
+   },
+   {
+    "concept": "Hours worked",
+    "variable": "Hours worked (eIncome vs IDA)",
+    "definition": "IDA hours are based on employee retirement contributions and recorded in four brackets of weekly hours (0–8, 9–17, 18–27, 27+) or monthly hours (0–38, 39–77, 78–116, 117+), together with the fraction of the year worked and a November employment status. eIncome reports total hours worked per month by every employee from 2008 (about 15% of hours imputed; salaried workers recorded at 37 hours a week unless overtime is clocked). The better eIncome hours shrink the wage gap from 16% to 10%.",
+    "registers": [
+     "IDA",
+     "eIncome"
+    ],
+    "codes": "IDA weekly brackets 0-8, 9-17, 18-27, 27+; monthly 0-38, 39-77, 78-116, 117+",
+    "source_type": "working paper",
+    "source_url": "https://humcap.uchicago.edu/RePEc/hka/wpaper/Gallen_2018_motherhood-productivity-gap.pdf",
+    "source_location": "Section 2; data appendix Table 11"
+   },
+   {
+    "concept": "Earnings and income",
+    "variable": "Earnings definitions",
+    "definition": "eIncome gives monthly earnings both as a narrow 'take-home' measure and as a broad measure including retirement contributions and non-wage benefits (value of free residence, summer residence, pleasure boat, TV licence, phone and PC, anniversary and severance pay, bonus income and other employee benefits reported by the firm); the broad definition is used as a robustness check in constructing efficiency units.",
+    "registers": [
+     "eIncome"
+    ],
+    "codes": null,
+    "source_type": "working paper",
+    "source_url": "https://humcap.uchicago.edu/RePEc/hka/wpaper/Gallen_2018_motherhood-productivity-gap.pdf",
+    "source_location": "Section 3.1, footnote 10; Table 4"
+   },
+   {
+    "concept": "Employment and labour force status",
+    "variable": "Labour market experience",
+    "definition": "Experience is constructed as the sum of hours worked in the labour market according to IDA and enters wage and efficiency-units regressions as a quadratic.",
+    "registers": [
+     "IDA"
+    ],
+    "codes": null,
+    "source_type": "working paper",
+    "source_url": "https://humcap.uchicago.edu/RePEc/hka/wpaper/Gallen_2018_motherhood-productivity-gap.pdf",
+    "source_location": "Section 2"
+   },
+   {
+    "concept": "Family links, fertility and household",
+    "variable": "Parenthood and marital status",
+    "definition": "Birthdates of all children from IDA classify workers as mothers, women without children, fathers and men without children; pay and productivity gaps are estimated relative to men without children in three-year age bins. 'Children soon' marks people without children who have a first child within the next three years; marriage or cohabitation status is used as an alternative signal of upcoming childbearing.",
+    "registers": [
+     "IDA"
+    ],
+    "codes": null,
+    "source_type": "working paper",
+    "source_url": "https://humcap.uchicago.edu/RePEc/hka/wpaper/Gallen_2018_motherhood-productivity-gap.pdf",
+    "source_location": "Section 4.2, Figures 2–3, Tables 7–8"
+   },
+   {
+    "concept": "Occupation and job hierarchy",
+    "variable": "Occupation groups and job flexibility",
+    "definition": "Occupation (available only for a person's main job) enters efficiency units at the 3-digit ISCO level; productivity gaps by parenthood are also estimated across occupation groups (top management, jobs requiring highest-level knowledge, medium-level knowledge, office, sales/service/care, craftsman, blue collar, military, agriculture, other and unknown). For flexibility, 4-digit ISCO codes are mapped to Goldin's (2014) O*NET classification of 92 ACS professions and split into above- and below-median flexibility (46 occupations each).",
+    "registers": [
+     "eIncome",
+     "IDA"
+    ],
+    "codes": "ISCO 3-digit and 4-digit",
+    "source_type": "working paper",
+    "source_url": "https://humcap.uchicago.edu/RePEc/hka/wpaper/Gallen_2018_motherhood-productivity-gap.pdf",
+    "source_location": "Sections 4.2–4.3, footnote 17, Tables 10, 14 and 15"
+   }
+  ]
+ },
+ "zh": {
+  "summary": "将丹麦雇主—雇员匹配登记数据与企业财务账目相链接，通过估计生产函数比较女性的相对生产率与相对工资。女性的生产率比可比男性低约 8%，可解释剩余性别工资差距的近三分之二；这一差距由母亲驱动，她们较低的工资完全对应于较低的生产率，而没有孩子的女性生产率与男性相当，工资却更低。",
+  "variables": [
+   "结果变量：超越对数（translog）生产函数中的企业增加值（收入减去中间投入）",
+   "关键变量：女性劳动的相对生产率（β），根据企业内女性和男性的效率单位估计",
+   "比较：以相同可观测变量为条件的剩余性别工资差距",
+   "关键变量：按年龄组划分的为人父母状态（母亲、无子女女性、父亲）",
+   "控制变量：效率单位中的年龄、经验、教育、工时、3 位数 ISCO 职业和年份；2 位数行业固定效应",
+   "控制变量：基于投资和资本的 Olley–Pakes 控制函数，用于处理女性向低生产率企业的分选"
+  ],
+  "period": "2000–2011 年（基于 eIncome 的估计始于 2008 年）",
+  "sample_size": "基准生产函数估计有 852,729 个观测值（2008 年及以后的 eIncome 样本为 258,978 个）；条件工资差距回归有 15,613,056 个观测值",
+  "sample": "在 FIRE 中企业-年观测值最多的六个 2 位数行业（住宿餐饮、建筑、制造、批发零售、其他服务、房地产及商业活动）中、财务数据非插补的私营企业的员工；不含公共部门。"
+ },
+ "stages": {
+  "stops": [
+   "work",
+   "family"
+  ],
+  "why": "Gender gaps in pay versus productivity at the firm and the role of motherhood."
+ },
+ "ack": "Thank you to my advisor, Matthew Notowidigdo, and my committee members Lori Beaman and Jon Guryan for their very helpful advice and comments. I also thank David Berger, Stéphane Bonhomme, Matthias Doepke, Steven Durlauf, Martin Eichenbaum, Trevor Gallen, Brent Hickman, Jeff Grogger, Rune Vammen Lesner, John List, Lee Lockwood, Casey Mulligan, Seema Jayachandran, Rune Vejlin and participants at the Northwestern Applied Micro Reading Group and Applied Micro Seminar, ASU, the Chicago Federal Reserve, Conference on Labour Market Models and their Implications, Cornell, CeMENT, Harris School, H2D2 conference, DePaul, Duke, Nordic Data Workshop in Oslo, Purdue University, UIC, and UIUC LER for helpful comments and discussions. Thank you to Henning Bunzel and LMDG, Department of Economics and Business, Aarhus University for access to the data. LMDG is a Dale T. Mortensen Visiting Niels Bohr professorship project sponsored by the Danish National Research Foundation. All mistakes are my own.",
+ "read": [
+  "/home/user/bdd-papers/papers/gallen2023/wp_earliest_repec-research-papers-in-economics_2023.pdf (HCEO Working Paper 2018-091, 12 September 2018; original https://humcap.uchicago.edu/RePEc/hka/wpaper/Gallen_2018_motherhood-productivity-gap.pdf): full text read (introduction, data, model, results, tables and appendices); same text as /home/user/beautiful-danish-data/analysis/expansion/work/text/W3124920828.txt",
+  "Crossref metadata and published abstract for 10.1093/jeea/jvad064 (api.crossref.org): volume 22(3), pages 1055–1096"
+ ],
+ "notes": "Only the September 2018 working paper could be read: the published article (doi 10.1093/jeea/jvad064) is behind a bot check/paywall, the Aarhus University Pure record returned 403, and no later working paper or accepted manuscript was found. The published abstract matches the working-paper abstract (8% productivity gap, almost two thirds of the residual pay gap, puzzle for mothers vs non-mothers), but data years, sample counts and definitions may have changed in the 2024 version. Period: the working paper states 2000–2011 for the conditional pay-gap regressions and 2008 onward for eIncome; the efficiency-units equation sums year dummies over 2000–2010, and the exact years of the production-function sample are not stated explicitly. The unit of the 852,729 observations (Table 4) is not labelled in the paper. The paper cites the value-added and capital methodology to an earlier Danish study whose author names are spelled inconsistently in the working paper, so it is not named here. No replication package is listed in the manifest."
+}

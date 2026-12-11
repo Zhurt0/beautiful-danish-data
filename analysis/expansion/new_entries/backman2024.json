@@ -1,0 +1,138 @@
+{
+ "paper": {
+  "id": "backman2024",
+  "authors": "Claes Bäckman and Natalia Khorunzhina",
+  "year": 2024,
+  "journal": "International Economic Review",
+  "group": "general",
+  "title": "Interest-Only Mortgages and Consumption Growth: Evidence from a Mortgage Market Reform",
+  "summary": "Uses Danish household register data on income and wealth, with imputed consumption, to study how the 2003 introduction of interest-only mortgages affected spending, comparing homeowners by their pre-reform house-value-to-income ratio. More exposed households raised consumption after the reform, financed by borrowing when refinancing; the direct effect accounts for about 11.5 percent of homeowners' consumption growth over 2003–2010, and indirect effects through higher house prices for about 33 percent.",
+  "themes": [
+   "household-finance",
+   "housing"
+  ],
+  "data": [
+   "Statistics Denmark administrative data on housing and financial wealth, income and demographic characteristics for the entire population (third-party reported), collapsed to households with a family identifier",
+   "Property ownership, tax-assessed property values and housing-market transactions",
+   "Finance Denmark mortgage-level data from the five largest mortgage banks (annual, from 2009)",
+   "Nationalbanken aggregate mortgage debt and interest-only mortgage statistics",
+   "Copenhagen Stock Exchange OMX C20 index (to adjust stock holdings for capital gains)"
+  ],
+  "level": "individual",
+  "variables": [
+   "Treatment: exposure to the 2003 interest-only mortgage reform, measured by the standardised 2002 house-value-to-income ratio",
+   "Outcome: imputed consumption expenditure relative to its 2000 level",
+   "Outcome: mortgage and non-mortgage debt",
+   "Heterogeneity: liquidity constraint (liquid assets below 1.5 months of income) and loan-to-value ratio",
+   "Controls: 2002 demographics, pre-reform mortgage-debt-to-income and interest-payments-to-income, income growth, interest rate gap, house-price growth, municipality-by-year fixed effects",
+   "Key variable: timing of refinancing into an interest-only mortgage (borrower-level event study)"
+  ],
+  "period": "1998–2010",
+  "sample_size": "3,710,897 household-year observations in the main consumption regressions",
+  "sample": "Balanced panel of Danish homeowner households present in every year 1998–2010 that did not trade their home, excluding entrepreneurs and households that changed marital status.",
+  "sample_source": "https://claesbackman.github.io/Papers/ConsIoLoans.pdf",
+  "sample_confidence": "paper",
+  "definitions": [
+   {
+    "concept": "Sample definition and timing",
+    "variable": "Household homeowner panel",
+    "definition": "Starting from the universe of individuals, data are collapsed to households with a unique family identifier and restricted to homeowners; households that trade their residential housing and entrepreneurs are excluded; the study period is 1998-2010 (after variable-rate mortgages were introduced in 1997) and only households present in all years are kept (balanced panel). A household that splits is assigned new identifiers, so households changing marital status drop out. Monetary values are deflated to 2006 with the consumer price index.",
+    "registers": [
+     "Statistics Denmark administrative data"
+    ],
+    "codes": null,
+    "source_type": "working paper",
+    "source_url": "https://claesbackman.github.io/Papers/ConsIoLoans.pdf",
+    "source_location": "Section 4, footnote 17"
+   },
+   {
+    "concept": "Wealth, debt and consumption",
+    "variable": "Imputed consumption expenditure",
+    "definition": "Consumption = disposable income minus the change in net wealth, winsorised at the 1st and 99th percentiles. Housing wealth changes are excluded because only non-moving homeowners are kept; capital gains on stocks are approximated by multiplying beginning-of-year holdings by the year's growth in the OMX C20 index. In the regressions consumption is scaled by its 2000 value.",
+    "registers": [
+     "Statistics Denmark administrative data (third-party reported income and wealth)"
+    ],
+    "codes": null,
+    "source_type": "working paper",
+    "source_url": "https://claesbackman.github.io/Papers/ConsIoLoans.pdf",
+    "source_location": "Sections 4 and 6"
+   },
+   {
+    "concept": "Wealth, debt and consumption",
+    "variable": "Exposure: house-value-to-income ratio",
+    "definition": "Tax-assessed house value multiplied by a year-municipality scaling factor (average ratio of actual sales price to tax-assessed value across all transactions), divided by disposable income. Exposure is the ratio measured in 2002, normalised to mean zero and unit variance; the pre-reform period is 1998-2002 and the post-reform period 2003-2010.",
+    "registers": [
+     "Statistics Denmark administrative data (housing information and transactions)"
+    ],
+    "codes": null,
+    "source_type": "working paper",
+    "source_url": "https://claesbackman.github.io/Papers/ConsIoLoans.pdf",
+    "source_location": "Section 4, Section 6, equation (6)"
+   },
+   {
+    "concept": "Wealth, debt and consumption",
+    "variable": "Liquidity and borrowing constraints; equity extraction",
+    "definition": "Liquidity constrained: liquid assets (stocks, bonds and cash deposits) below 1.5 months of disposable income (quartiles of liquid-assets-to-income also used). Borrowing constrained: loan-to-value (mortgage debt over housing wealth) above 0.5 (LTV quartiles also used). Equity extraction: nominal mortgage debt rises by more than 10 percent year over year.",
+    "registers": [
+     "Statistics Denmark administrative data"
+    ],
+    "codes": null,
+    "source_type": "working paper",
+    "source_url": "https://claesbackman.github.io/Papers/ConsIoLoans.pdf",
+    "source_location": "Section 4, Table 1 notes"
+   },
+   {
+    "concept": "Wealth, debt and consumption",
+    "variable": "Interest-only mortgage status and refinancing date",
+    "definition": "Register data give mortgage interest payments and mortgage debt (interest is tax-deductible). Finance Denmark data from 2009 (five largest mortgage banks, over 90 percent market share) give loan size, bond value, IO and fixed-rate indicators, maturity and origination date; mortgage type before 2009 is assigned from the origination date, so IO status before the latest refinancing cannot be fully classified. The refinancing date for the event study is computed backward from the origination date observed in 2009.",
+    "registers": [
+     "Finance Denmark mortgage data",
+     "Statistics Denmark administrative data"
+    ],
+    "codes": null,
+    "source_type": "working paper",
+    "source_url": "https://claesbackman.github.io/Papers/ConsIoLoans.pdf",
+    "source_location": "Section 4, Section 7"
+   },
+   {
+    "concept": "Earnings and income",
+    "variable": "Permanent income (refinancing event study)",
+    "definition": "Following Druedahl and Martinello (2020), permanent income at t = 0.45 x disposable income(t) + 0.25 x (t-1) + 0.15 x (t-2) + 0.10 x (t-3) + 0.05 x (t-4); consumption is normalised by permanent income in the event study.",
+    "registers": [
+     "Statistics Denmark administrative data"
+    ],
+    "codes": null,
+    "source_type": "working paper",
+    "source_url": "https://claesbackman.github.io/Papers/ConsIoLoans.pdf",
+    "source_location": "Section 7, footnote 22"
+   }
+  ]
+ },
+ "zh": {
+  "summary": "利用丹麦家庭层面的收入和财富登记数据及推算消费，研究 2003 年引入只付息（interest-only）抵押贷款如何影响支出，并按改革前的房价收入比比较不同房主。受影响程度较高的家庭在改革后增加了消费，资金来自再融资时的借贷；直接效应约占 2003–2010 年房主消费增长的 11.5%，通过房价上涨产生的间接效应约占 33%。",
+  "variables": [
+   "处理：对 2003 年只付息抵押贷款改革的暴露程度，以标准化的 2002 年房价收入比衡量",
+   "结果变量：推算的消费支出，相对于其 2000 年水平",
+   "结果变量：抵押贷款债务和非抵押贷款债务",
+   "异质性：流动性约束（流动资产低于 1.5 个月收入）和贷款价值比（LTV）",
+   "控制变量：2002 年人口特征、改革前抵押债务收入比和利息支付收入比、收入增长、利率差、房价增长、市镇×年份固定效应",
+   "关键变量：再融资为只付息抵押贷款的时点（借款人层面的事件研究）"
+  ],
+  "period": "1998–2010 年",
+  "sample_size": "主要消费回归中 3,710,897 个家庭-年份观测值",
+  "sample": "1998–2010 年每年均在样本中、未买卖住房的丹麦有房家庭构成的平衡面板，不包括创业者以及婚姻状况发生变化的家庭。"
+ },
+ "stages": {
+  "stops": [
+   "money"
+  ],
+  "why": "Homeowners' spending and borrowing after interest-only mortgages became available."
+ },
+ "ack": "We thank Marcus Asplund, João Cocco, Fane Groes, Søren Leth-Petersen, Sumit Agarwal, Irina Dyshko, and seminar participants at Riksbanken and Aarhus University for helpful comments. Claes Bäckman gratefully acknowledges support from the Danish Finance Institute.",
+ "read": [
+  "https://claesbackman.github.io/Papers/ConsIoLoans.pdf (accepted manuscript in IER format: 'Manuscript received March 2021; revised August 2023', PDF created November 2023)",
+  "/home/user/beautiful-danish-data/analysis/expansion/work/text/W3003758946.txt (MPRA working paper 98524, February 2020; checked abstract and acknowledgments only)",
+  "https://api.crossref.org/works/10.1111/iere.12682 (published abstract and bibliographic data only)"
+ ],
+ "notes": "The published IER article is not open access and the CBS Research Portal copies returned a Cloudflare bot check, so the authors' accepted manuscript was read (source_type set to 'working paper' because the brief allows only two values). Its abstract matches the published abstract on Crossref. The paper does not name individual registers; data are described as Statistics Denmark ('Denmark Statistics') income, wealth, housing and demographic data. The source of the municipality average square-metre house prices used in Section 6.2 is not stated. Table 1 reports 148,080 households in each of the low and high house-value-to-income groups in 2002, but the paper does not state a total household count, so sample_size uses the regression observation count. Minor inconsistency in the text: equity extraction shares quoted as 59/56 percent while Table 1 shows 0.55/0.56."
+}

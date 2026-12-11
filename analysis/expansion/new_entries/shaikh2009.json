@@ -1,0 +1,115 @@
+{
+ "paper": {
+  "id": "shaikh2009",
+  "authors": "Azeem M. Shaikh, Marianne Simonsen, Edward J. Vytlacil and Nese Yildiz",
+  "year": 2009,
+  "journal": "Journal of Econometrics",
+  "group": "field",
+  "title": "A Specification Test for the Propensity Score Using Its Distribution Conditional on Participation",
+  "summary": "Derives a restriction linking the densities of the propensity score among participants and non-participants, which researchers routinely estimate, and turns it into a formal specification test that in simulations has far greater power than competing tests against many alternatives. Illustrated on about 29,000 employed Danish women aged 20–40 drawn from a 5% register sample in 1997, the test does not reject a probit for motherhood with age–education interactions but clearly rejects one without them.",
+  "themes": [
+   "methods",
+   "family"
+  ],
+  "data": [
+   "Representative 5% sample of all Danish individuals aged 15–74, with yearly socio-economic information from several registers maintained by Statistics Denmark"
+  ],
+  "level": "individual",
+  "variables": [
+   "Treatment: motherhood (the woman has given birth to a child)",
+   "Covariates in the probit propensity score: age dummies, type of education, length of education given type, nine regional dummies",
+   "Comparison: Specification 1 with age × type-of-education interactions vs. Specification 2 without them",
+   "Outcome: specification test statistic and p-value at bandwidths c = 0.05, 0.10 and 0.15"
+  ],
+  "period": "1997 (cross-section)",
+  "sample_size": "29,006 women (15,958 mothers and 13,048 non-mothers)",
+  "sample": "Women aged 20–40 in a 1997 cross-section of a 5% register sample of Danes who are employed more than 200 hours per year, not self-employed and not undertaking education.",
+  "sample_source": "https://home.uchicago.edu/~amshaikh/webfiles/matching.pdf",
+  "sample_confidence": "paper",
+  "definitions": [
+   {
+    "concept": "Sample definition and timing",
+    "variable": "Register sample and estimation sample",
+    "definition": "The data set is a representative sample of 5% of all Danish individuals aged 15–74, with information from several registers maintained by Statistics Denmark describing socio-economic status on a yearly basis. The analysis uses a 1997 cross-sectional subsample of about 29,000 women aged 20–40 who are employed more than 200 hours per year, are not self-employed and are not undertaking education (29,006 observations).",
+    "registers": [
+     "Several registers maintained by Statistics Denmark (5% sample of individuals aged 15–74)"
+    ],
+    "codes": null,
+    "source_type": "published article",
+    "source_url": "https://home.uchicago.edu/~amshaikh/webfiles/matching.pdf",
+    "source_location": "Section 6 (Empirical illustration); Table 9"
+   },
+   {
+    "concept": "Family links, fertility and household",
+    "variable": "Mother (participation indicator)",
+    "definition": "Women are classified as mothers if they have given birth to a child; 54.8% of the women in the sample were mothers in 1996 (15,958 mothers and 13,048 non-mothers). Mothers are on average seven years older, more often have education directed towards the health care sector or the schooling system, and are more often settled outside Greater Copenhagen.",
+    "registers": [
+     "Several registers maintained by Statistics Denmark"
+    ],
+    "codes": null,
+    "source_type": "published article",
+    "source_url": "https://home.uchicago.edu/~amshaikh/webfiles/matching.pdf",
+    "source_location": "Section 6; Table 9"
+   },
+   {
+    "concept": "Other",
+    "variable": "Propensity score specifications",
+    "definition": "Standard probit for motherhood. Specification 1 (the one used in Simonsen and Skipper, 2006): age dummies (20 or below, 20–22, 22–24, 24–26, 26–28, 28–30, 30–32, 32–34, 34–36, 36–38, above 38), type of education, length of education given type, nine regional dummies for place of habitation, and interactions between age and type of education. Specification 2 drops the age × education interactions. Both predict 80% of cases correctly (pseudo-R2 0.36 and 0.35). At the 5% level Specification 1 is not rejected (p = 0.08, 0.11, 0.21 for c = 0.05, 0.10, 0.15), while Specification 2 is rejected (p = 0.00).",
+    "registers": [
+     "Several registers maintained by Statistics Denmark"
+    ],
+    "codes": null,
+    "source_type": "published article",
+    "source_url": "https://home.uchicago.edu/~amshaikh/webfiles/matching.pdf",
+    "source_location": "Section 6; Table 10"
+   },
+   {
+    "concept": "Education and test scores",
+    "variable": "Education covariates",
+    "definition": "Length of completed education in years (mean 12.23) and type of highest completed education in 17 categories: general, business, industry, construction, graphical, services, food and beverages, agricultural, transportation, health, pedagogic, humanistic, musical, social, technical, public security and unknown.",
+    "registers": [
+     "Several registers maintained by Statistics Denmark"
+    ],
+    "codes": null,
+    "source_type": "published article",
+    "source_url": "https://home.uchicago.edu/~amshaikh/webfiles/matching.pdf",
+    "source_location": "Section 6; Table 9"
+   },
+   {
+    "concept": "Geography and neighbourhood",
+    "variable": "Place of habitation",
+    "definition": "Nine regional dummies indicating place of habitation enter the propensity score. The descriptive table reports a 'Province' indicator (0.63 for all women, 0.68 for mothers, 0.57 for non-mothers), and the text notes that mothers are more often settled outside Greater Copenhagen.",
+    "registers": [
+     "Several registers maintained by Statistics Denmark"
+    ],
+    "codes": null,
+    "source_type": "published article",
+    "source_url": "https://home.uchicago.edu/~amshaikh/webfiles/matching.pdf",
+    "source_location": "Section 6; Table 9"
+   }
+  ]
+ },
+ "zh": {
+  "summary": "推导出参与者与非参与者之间倾向得分密度应满足的一个约束（研究者通常会估计这些密度），并据此构建正式的设定检验；模拟显示，对许多备择设定，该检验的功效远高于其他检验。以 1997 年丹麦 5% 登记样本中约 29,000 名 20–40 岁在业女性为例，该检验不拒绝包含年龄与教育类型交互项的成为母亲的 probit 模型，但明确拒绝不含交互项的模型。",
+  "variables": [
+   "处理：成为母亲（女性曾生育子女）",
+   "倾向得分 probit 的协变量：年龄虚拟变量、教育类型、给定类型下的受教育年限、九个居住地区虚拟变量",
+   "比较：含年龄 × 教育类型交互项的设定 1 与不含交互项的设定 2",
+   "结果变量：带宽 c = 0.05、0.10 和 0.15 下的设定检验统计量和 p 值"
+  ],
+  "period": "1997 年（横截面）",
+  "sample_size": "29,006 名女性（15,958 名母亲和 13,048 名非母亲）",
+  "sample": "丹麦 5% 登记样本 1997 年横截面中 20–40 岁的女性，每年工作超过 200 小时、非自雇且未在接受教育。"
+ },
+ "stages": {
+  "stops": [
+   "family"
+  ],
+  "why": "Econometric specification test illustrated on the propensity to be a mother among employed women aged 20-40."
+ },
+ "ack": "This research was supported by NSF SES-0832845.",
+ "read": [
+  "https://home.uchicago.edu/~amshaikh/webfiles/matching.pdf: published article, Journal of Econometrics 151 (2009) 33–46, linked from Azeem Shaikh's research page (https://home.uchicago.edu/~amshaikh/research.html); read abstract, Sections 1–2, Section 5 summary, Section 6 (Empirical illustration), Section 7, title footnote"
+ ],
+ "notes": "No local copy existed; the manifest lists no open version. The paper is mainly econometric theory and simulations; Danish register data are used only in the Section 6 empirical illustration. The registers are not named beyond 'several registers maintained by Statistics Denmark'. The text calls the estimation sample a 1997 cross-section but reports the share of mothers 'in 1996'; both are given as stated. Log wages appear only in the descriptive table: the motherhood wage analysis is in Simonsen and Skipper (2006), not in this paper. Author name printed as 'Nese Yildiz' on the article (manifest: Neşe Yıldız). Themes 'family' reflects the motherhood illustration only."
+}

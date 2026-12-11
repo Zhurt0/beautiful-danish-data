@@ -1,0 +1,136 @@
+{
+ "paper": {
+  "id": "blundell2026",
+  "authors": "Richard Blundell, Ran Gu, Søren Leth-Petersen, Hamish Low and Costas Meghir",
+  "year": 2026,
+  "journal": "Quantitative Economics",
+  "group": "general",
+  "title": "Durables and Lemons: Private Information and the Market for Cars",
+  "summary": "Estimates an equilibrium life-cycle model of car ownership with private information about car quality, using the Danish Central Register of Motor Vehicles linked to income tax and wealth records and dealer car prices for 1992–2009. The lemons penalty is 12% of the purchase price after one year of ownership and falls sharply thereafter; it reduces car turnover and cars' self-insurance value, but income shocks that force sales of good cars keep the market from collapsing.",
+  "themes": [
+   "household-finance"
+  ],
+  "data": [
+   "Central Register of Motor Vehicles (CRMV)",
+   "Association of Danish Car Dealers (DAF) prices of new and used cars by brand, model, variant and vintage",
+   "Longitudinal income tax records with income and wealth of car owners",
+   "Other administrative registers on labour market status, education and family composition (10% extract of the population register)",
+   "Yield on 2-year Danish government bonds"
+  ],
+  "level": "individual",
+  "variables": [
+   "Outcome: car ownership, new-car purchases, ownership duration and sales of cars by ownership duration",
+   "Key variable: dealer sale prices of new and used cars by brand, model, variant and vintage (DAF)",
+   "Key variable: household disposable income and financial assets",
+   "Outcome: car downgrading around job loss (event study used for model validation)",
+   "Key variable (model): lemons penalty, the gap between the dealer purchase price and the expected value of cars in the population by ownership duration"
+  ],
+  "period": "1992–2009",
+  "sample_size": "1,451,829 observations on 214,612 households aged 30–40 and 2,558,502 observations on 267,630 households aged 41–60",
+  "sample": "Households from a 10% extract of the Danish population register whose oldest member is aged 30–60, with the partner added and information summarised at the household level.",
+  "sample_source": "/home/user/bdd-papers/papers/blundell2026/wp_latest_city-research-online-city-university-lon_2026.pdf and /home/user/beautiful-danish-data/analysis/expansion/work/text/W2972672987.txt (original: https://openaccess.city.ac.uk/id/eprint/35963/8/Quantitative%20Economics%20-%202026%20-%20Blundell%20-%20Durables%20and%20lemons%20%20Private%20information%20and%20the%20market%20for%20cars.pdf)",
+  "sample_confidence": "paper",
+  "definitions": [
+   {
+    "concept": "Sample definition and timing",
+    "variable": "Household sample",
+    "definition": "10% extract of the population register, keeping an observation only if the oldest household member is aged 30-60; the partner is added and information summarised at household level. Economic variables are CPI-deflated to 2000 and censored at the 1st and 99th percentiles year by year; debt variables are only available 1997-2009. Model moments use households with head aged 30-60 in 1992-2009.",
+    "registers": [
+     "Population register",
+     "Income tax records"
+    ],
+    "codes": null,
+    "source_type": "published article",
+    "source_url": "https://openaccess.city.ac.uk/id/eprint/35963/8/Quantitative%20Economics%20-%202026%20-%20Blundell%20-%20Durables%20and%20lemons%20%20Private%20information%20and%20the%20market%20for%20cars.pdf",
+    "source_location": "Section 3.1, Table 1 notes, Section 4.2"
+   },
+   {
+    "concept": "Wealth, debt and consumption",
+    "variable": "Car ownership and ownership duration",
+    "definition": "The CRMV covers every car registered with Danish number plates, with serial number, exact registration and deregistration dates, brand, model, variant and the owner's identity at any point in time, used to link cars to owners' administrative records. A regular car is a car less than 15 years old; bangers are old cars of minimal quality.",
+    "registers": [
+     "Central Register of Motor Vehicles (CRMV)"
+    ],
+    "codes": null,
+    "source_type": "published article",
+    "source_url": "https://openaccess.city.ac.uk/id/eprint/35963/8/Quantitative%20Economics%20-%202026%20-%20Blundell%20-%20Durables%20and%20lemons%20%20Private%20information%20and%20the%20market%20for%20cars.pdf",
+    "source_location": "Section 3, Table 1 notes, Section 2.1"
+   },
+   {
+    "concept": "Wealth, debt and consumption",
+    "variable": "Car prices",
+    "definition": "Dealer sale prices collected by the Association of Danish Car Dealers (DAF) from market analyses and member reports, for cars in 'normal condition', followed from new until 8 years old. The median new-car book price is DKK 181,000; the price of a fixed second-hand car is set from the median depreciation of 1-year-old cars (12.1%) at about DKK 159,000; banger quality 0.2 comes from the median price of a 13-year-old car (DKK 29,000); deterministic depreciation is 11% a year.",
+    "registers": [
+     "DAF car price data"
+    ],
+    "codes": null,
+    "source_type": "published article",
+    "source_url": "https://openaccess.city.ac.uk/id/eprint/35963/8/Quantitative%20Economics%20-%202026%20-%20Blundell%20-%20Durables%20and%20lemons%20%20Private%20information%20and%20the%20market%20for%20cars.pdf",
+    "source_location": "Section 3, Section 4.1, Table 3, footnote 20"
+   },
+   {
+    "concept": "Wealth, debt and consumption",
+    "variable": "Financial assets and housing equity",
+    "definition": "Financial assets include cash in banks, bonds and stocks, expressed relative to disposable income; households holding less than one month of disposable income in financial assets are distinguished. Housing equity ratios (ETV, ETI) are based on tax-assessed house values.",
+    "registers": [
+     "Income tax records (wealth data)"
+    ],
+    "codes": null,
+    "source_type": "published article",
+    "source_url": "https://openaccess.city.ac.uk/id/eprint/35963/8/Quantitative%20Economics%20-%202026%20-%20Blundell%20-%20Durables%20and%20lemons%20%20Private%20information%20and%20the%20market%20for%20cars.pdf",
+    "source_location": "Section 3, Table 1 notes"
+   },
+   {
+    "concept": "Earnings and income",
+    "variable": "Household disposable income process",
+    "definition": "Total household disposable income including taxes and transfers, for ages 23-60, from income tax records 1992-2009; log income is regressed on age, age squared, calendar-year dummies and household-structure dummies, and the residual is decomposed into permanent shocks, job-separation shocks and measurement error, estimated separately for households whose head has some college vs no college (completed education in 2009).",
+    "registers": [
+     "Income tax records"
+    ],
+    "codes": null,
+    "source_type": "published article",
+    "source_url": "https://openaccess.city.ac.uk/id/eprint/35963/8/Quantitative%20Economics%20-%202026%20-%20Blundell%20-%20Durables%20and%20lemons%20%20Private%20information%20and%20the%20market%20for%20cars.pdf",
+    "source_location": "Section 4.1, footnote 21, Appendix C"
+   },
+   {
+    "concept": "Unemployment and benefits",
+    "variable": "Job loss event and car downgrading",
+    "definition": "Job loss is the first observed in 1999-2009: for singles, out of a job for at least 60 days in the year; for couples, total unemployment of both partners of at least 120 days. Downgrading occurs when a car is sold in year t and the value of the car stock in t is at most 40% of its value in t-1.",
+    "registers": [
+     "Administrative registers (labour market status)",
+     "CRMV"
+    ],
+    "codes": null,
+    "source_type": "published article",
+    "source_url": "https://openaccess.city.ac.uk/id/eprint/35963/8/Quantitative%20Economics%20-%202026%20-%20Blundell%20-%20Durables%20and%20lemons%20%20Private%20information%20and%20the%20market%20for%20cars.pdf",
+    "source_location": "Section 7, footnote 29, Figure 8 note"
+   }
+  ],
+  "replication_package": "https://doi.org/10.5281/zenodo.17067942"
+ },
+ "zh": {
+  "summary": "利用与所得税和财富记录及经销商汽车价格相链接的丹麦 Central Register of Motor Vehicles（1992–2009 年），估计一个汽车质量存在私人信息的汽车持有均衡生命周期模型。持有一年后，柠檬惩罚为购买价格的 12%，此后迅速下降；它降低了汽车周转率和汽车作为自我保险的价值，但迫使人们出售好车的收入冲击使市场不至于崩溃。",
+  "variables": [
+   "结果变量：汽车持有、新车购买、持有时长以及按持有时长划分的汽车出售",
+   "关键变量：按品牌、型号、款式和年份划分的新车和二手车经销商售价（DAF）",
+   "关键变量：家庭可支配收入和金融资产",
+   "结果变量：失业前后的汽车降级（用于模型验证的事件研究）",
+   "关键变量（模型）：柠檬惩罚，即按持有时长划分的经销商收购价格与总体中汽车期望价值之差"
+  ],
+  "period": "1992–2009 年",
+  "sample_size": "30–40 岁组 214,612 户的 1,451,829 个观测值，41–60 岁组 267,630 户的 2,558,502 个观测值",
+  "sample": "来自丹麦人口登记 10% 抽样、家中最年长成员为 30–60 岁的家庭，加入其伴侣并在家庭层面汇总信息。"
+ },
+ "stages": {
+  "stops": [
+   "money"
+  ],
+  "why": "Buying and selling cars as a household asset and buffer against income shocks."
+ },
+ "ack": "We are grateful to seminar participants at the NBER Summer Institute, Northwestern Nemmers Conference 2023, Essex, Royal Holloway, the University of Venice, Oxford, IFS, Copenhagen, and Cambridge University for helpful comments. Blundell and Gu acknowledge support from the ESRC Centre for the Microeconomic Analysis of Public Policy (CPP) at IFS (Grant ES/T014334/1). Gu acknowledges that part of this research was conducted while at the University of Essex. Leth-Petersen acknowledges financial support from the Economic Policy Research Network, the Independent Research Fund Denmark, and from the Center for Economic Behavior and Inequality (CEBI), a center of excellence at the University of Copenhagen, financed by Grant DNRF134 from the Danish National Research Foundation. Meghir acknowledges support from the Cowles Foundation and ISPS at Yale. The views expressed do not necessarily reflect the views of the Federal Reserve Bank of Chicago or the Federal Reserve System. All errors are our own.",
+ "read": [
+  "/home/user/bdd-papers/papers/blundell2026/wp_latest_city-research-online-city-university-lon_2026.pdf (published article, Quantitative Economics 17 (2026), 38–91, City Research Online copy; original https://openaccess.city.ac.uk/id/eprint/35963/8/Quantitative%20Economics%20-%202026%20-%20Blundell%20-%20Durables%20and%20lemons%20%20Private%20information%20and%20the%20market%20for%20cars.pdf)",
+  "/home/user/beautiful-danish-data/analysis/expansion/work/text/W2972672987.txt (full text of the same published version)"
+ ],
+ "notes": "Published version read. The journal prints the title in sentence case ('Durables and lemons: Private information and the market for cars'); it is given here in title case as the brief asks. Replication package DOI is stated in the paper and listed in the manifest. The paper names the CRMV and DAF data but does not give acronyms for the income tax and other registers. Table 1 reports observations by age group only (no combined total)."
+}

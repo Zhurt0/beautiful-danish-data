@@ -1,0 +1,131 @@
+{
+ "paper": {
+  "id": "maibom2023",
+  "authors": "Jonas Maibom",
+  "year": 2023,
+  "journal": "International Economic Review",
+  "group": "general",
+  "title": "The Welfare Effects of Mandatory Reemployment Programs: Combining a Structural Model and Experimental Data",
+  "summary": "Estimates a structural job search model on data from a 2008 Danish randomised experiment that raised newly unemployed insured workers' threat of mandatory caseworker meetings or activation, linked to administrative transfer and earnings registers. Participants would give up about 1.5–1.7 weeks of unemployment benefits on average to avoid the programme even though it speeds up job finding, and welfare costs are largest for workers with weaker employment prospects.",
+  "themes": [
+   "labor"
+  ],
+  "data": [
+   "Event history data set from administrative registers on payments of public income transfers, participation in mandatory reemployment programmes and employment, merged by the National Labor Market Authority",
+   "Randomised experiment in Danish regions in 2008 (treatment and control assignment by date of birth)",
+   "Employment Statistics for Employees (BFL): monthly earnings and paid hours",
+   "Integrated Database for Labor Market Research (IDA): education level"
+  ],
+  "level": "individual",
+  "variables": [
+   "Treatment: random assignment (by birth date) to intensified caseworker meetings or early activation, with a threat stage before participation",
+   "Outcome: weekly labour market status (on public income support vs employed) over 100 weeks",
+   "Outcome: hourly wages after re-employment (monthly earnings divided by registered hours)",
+   "Key variable: compensating variation, the welfare cost of treatment in euros and weeks of UI benefits",
+   "Heterogeneity: education group (low, medium, high), region, and patient vs impatient types"
+  ],
+  "period": "2008 (unemployment inflow February–July 2008, each followed for 100 weeks)",
+  "sample_size": "3,099 individuals followed for 100 weeks",
+  "sample": "UI-eligible, non-immigrant workers aged 22–58 who became unemployed between February and July 2008 in the experiment's meetings region (Region Zealand and the Capital Region) or activation region (Central Jutland).",
+  "sample_source": "/home/user/beautiful-danish-data/analysis/expansion/work/text/W4313475611.txt and /home/user/bdd-papers/papers/maibom2023/wp_earliest_repec-research-papers-in-economics_2023.pdf (original: https://docs.iza.org/dp14866.pdf)",
+  "sample_confidence": "paper",
+  "definitions": [
+   {
+    "concept": "Sample definition and timing",
+    "variable": "Experimental sample",
+    "definition": "Target population: UI-eligible individuals who became unemployed between February and July 2008 in the experiment regions, immigrants excluded. Individuals born on the 1st-15th of the month were assigned to control, those born on the 16th-31st to treatment. The raw sample of 3,385 is restricted to ages 22-58, leaving 3,099 individuals followed for 100 weeks (752 treated and 724 controls in the meetings region; 796 treated and 827 controls in the activation region).",
+    "registers": [
+     "Event history data set (National Labor Market Authority)"
+    ],
+    "codes": null,
+    "source_type": "working paper",
+    "source_url": "https://docs.iza.org/dp14866.pdf",
+    "source_location": "Sections 2.2-2.3, Table 2, Appendix B.1"
+   },
+   {
+    "concept": "Unemployment and benefits",
+    "variable": "Mandatory reemployment programme (treatment content)",
+    "definition": "Meetings region (Region Zealand and Capital Region): individual caseworker meetings every other week during the first 13 weeks. Activation region (Central Jutland): activation programmes of at least 25 hours per week from week 14 to week 26. An information letter marks the start of treatment; the threat stage lasts 1-2 weeks in the meetings region and 13 weeks in the activation region.",
+    "registers": [
+     "Event history data set (records participation in MEP)"
+    ],
+    "codes": null,
+    "source_type": "working paper",
+    "source_url": "https://docs.iza.org/dp14866.pdf",
+    "source_location": "Section 2.2, Table 1, footnote 7"
+   },
+   {
+    "concept": "Employment and labour force status",
+    "variable": "Weekly labour market status (unemployed vs employed)",
+    "definition": "Weekly status over a 100-week window is computed from the register of payments of public income transfers. Anyone in a public support scheme (including publicly subsidised education) counts as unemployed; individuals with neither wages nor public support in a week ('self-sufficient') are treated as employed, with wages imputed as the average within region, education and treatment cells. Spells after the initial one must last at least two weeks to count.",
+    "registers": [
+     "Event history data set (National Labor Market Authority)"
+    ],
+    "codes": null,
+    "source_type": "working paper",
+    "source_url": "https://docs.iza.org/dp14866.pdf",
+    "source_location": "Section 2.3 footnote 9, Appendix B.1 and footnote 30"
+   },
+   {
+    "concept": "Earnings and income",
+    "variable": "Hourly wage",
+    "definition": "Monthly hourly wage = monthly earnings divided by registered monthly hours; the wage distribution is trimmed at the 10th and 90th percentiles within education and treatment groups. Wages and UI are used after imputed taxes at a 37.5% rate for all workers.",
+    "registers": [
+     "BFL (Employment Statistics for Employees)"
+    ],
+    "codes": null,
+    "source_type": "working paper",
+    "source_url": "https://docs.iza.org/dp14866.pdf",
+    "source_location": "Appendix B.1, Section 2.3 footnote 9"
+   },
+   {
+    "concept": "Education and test scores",
+    "variable": "Education group",
+    "definition": "Low: only primary education and less than 12 years of education; medium: vocational education and 12-14 years; high: further education and more than 14 years.",
+    "registers": [
+     "IDA"
+    ],
+    "codes": null,
+    "source_type": "working paper",
+    "source_url": "https://docs.iza.org/dp14866.pdf",
+    "source_location": "Section 3, Appendix B.1"
+   },
+   {
+    "concept": "Other",
+    "variable": "Compensating variation (welfare cost)",
+    "definition": "Monetary compensation, paid in each period of the threat and treatment stages, that makes an individual indifferent between treatment and control, solved from the estimated model for each initial state and weighted by the initial distribution across states; reported in euros and in weeks of UI. Average CV: 554 euros (1.72 weeks of UI) in the meetings region and 494 euros (1.52 weeks) in the activation region.",
+    "registers": [],
+    "codes": null,
+    "source_type": "working paper",
+    "source_url": "https://docs.iza.org/dp14866.pdf",
+    "source_location": "Section 7.1, Table 5"
+   }
+  ]
+ },
+ "zh": {
+  "summary": "利用 2008 年丹麦一项随机实验的数据估计结构性求职模型：该实验提高了新失业、具备失业保险（UI）资格的工人参加强制性个案工作者会面或激活项目的威胁，并与行政转移支付和收入登记数据相链接。尽管该项目加快了找到工作的速度，参与者平均愿意放弃约 1.5–1.7 周的失业救济金以避免参加；对就业前景较弱的工人而言，福利成本最大。",
+  "variables": [
+   "处理：按出生日期随机分配到加密的个案工作者会面或提前激活项目，参加之前存在一个“威胁阶段”",
+   "结果变量：100 周内每周的劳动力市场状态（领取公共收入支持 vs 就业）",
+   "结果变量：再就业后的小时工资（月收入除以登记工时）",
+   "关键变量：补偿变动（compensating variation），即处理带来的福利成本，以欧元和 UI 救济周数衡量",
+   "异质性：教育组别（低、中、高）、地区以及耐心与不耐心类型"
+  ],
+  "period": "2008 年（2008 年 2 月至 7 月流入失业，每人追踪 100 周）",
+  "sample_size": "3,099 名个体，每人追踪 100 周",
+  "sample": "2008 年 2 月至 7 月在实验的会面地区（Region Zealand 和 Capital Region）或激活地区（Central Jutland）失业、具备 UI 资格的 22–58 岁非移民工人。"
+ },
+ "stages": {
+  "stops": [
+   "work"
+  ],
+  "why": "Welfare cost of mandatory meetings and activation for newly unemployed workers."
+ },
+ "ack": "I thank the Carlsberg Foundation (CF15-0647) for providing financial support for this research. I thank the Danish Agency for Labor Market and Recruitment and the ECONAU project database (Department of Economics and Business Economics, Aarhus University) for making the data available. This paper has benefited from numerous comments and discussions at seminars and conferences. I also gratefully acknowledge comments and suggestions from J. Smith, J. Kennan, E. Moen, R. Lentz, M. Svarer, J. Lise, T.M. Andersen, J. Bagger, G. Bruze and R. Vejlin. This paper was previously circulated under titles: “The Welfare Effects of Workfare: Combining a Structural Model and Experimental Data” and “The Welfare Effects of ALMPs: Combining a Structural Model and Experimental Data”.",
+ "read": [
+  "/home/user/beautiful-danish-data/analysis/expansion/work/text/W4313475611.txt (IZA DP No. 14866, November 2021, working paper incl. appendices; original https://docs.iza.org/dp14866.pdf)",
+  "/home/user/bdd-papers/papers/maibom2023/wp_earliest_repec-research-papers-in-economics_2023.pdf (same IZA DP 14866, converted with pdftotext -layout)",
+  "https://api.crossref.org/works/10.1111/iere.12621 (published abstract and bibliographic data only)"
+ ],
+ "notes": "The published IER article is open access (CC BY-NC-ND) but both onlinelibrary.wiley.com and the Aarhus University Pure page returned a Cloudflare bot check, so the IZA working paper (November 2021) was read instead. The published abstract (via Crossref) confirms the headline 1.5–1.7 weeks of UI; sample counts, the 554/494 euro CVs and other details come from the working paper and could differ slightly in the published version. The paper does not state calendar end dates for the 100-week follow-up, so the period is given as the 2008 inflow window. Pre-experiment characteristics (Table 2) use 2005–2007 data."
+}

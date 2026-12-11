@@ -1,0 +1,137 @@
+{
+ "paper": {
+  "id": "caplin2026mac",
+  "authors": "Andrew Caplin, Minjoon Lee, Søren Leth-Petersen, Johan Sæverud and Matthew D. Shapiro",
+  "year": 2026,
+  "journal": "AEJ: Macroeconomics (forthcoming)",
+  "group": "aej",
+  "title": "How Worker Productivity and Wages Grow with Tenure and Experience: The Firm Perspective",
+  "summary": "Fields a survey of managers and owners at a representative sample of Danish firms in 2020, linked to employer-employee registers, asking how long a new hire in the firm's most common occupation needs to reach maximal productivity given prior relevant experience. Productivity initially grows faster than wages, prior experience shortens the tenure needed but less than one for one, and productivity returns to tenure are two to three times wage returns.",
+  "themes": [
+   "labor",
+   "firms"
+  ],
+  "data": [
+   "Danish Firm Survey (2020), designed by the authors and fielded by the survey agency Epinion",
+   "Experian KOB database (firm age, size, ownership type, industry)",
+   "Population demographics register (BEF)",
+   "Detailed wage-earner data from the e-Income register (BFL)",
+   "IDA jobs (IDAN)"
+  ],
+  "level": "both",
+  "variables": [
+   "Outcome: tenure a new hire in the firm's most common occupation needs to reach maximal productivity, by years of prior relevant experience (survey)",
+   "Outcome: wages offered to new hires by prior experience relative to wages at maximal productivity (survey)",
+   "Key variable: estimated productivity and wage returns to tenure and to sector-specific experience",
+   "Comparison: survey answers validated against registry data on each firm's most common occupation and new hires' relative wages",
+   "Key variable: separation rates by occupation group and tenure from registry data (used for calibration)"
+  ],
+  "period": "Survey fielded November 2020 (reminders to February 2021); registry data 2008–2018",
+  "sample_size": "2,747 complete firm responses (18.3% response rate among 15,000 invited firms)",
+  "sample": "Managers or owners of privately owned Danish firms with at least 5 employees, sampled from a universe of 44,000 such firms stratified by 10 industries and 4 size classes.",
+  "sample_source": "https://public.websites.umich.edu/~shapiro/papers/TenureExperience.pdf",
+  "sample_confidence": "paper",
+  "definitions": [
+   {
+    "concept": "Sample definition and timing",
+    "variable": "Firm survey sample",
+    "definition": "Epinion sampled from the universe of 44,000 privately owned firms with at least 5 employees, stratified into 10 industries and 4 size strata (5-9, 10-49, 50-199, 200+ employees) with over-sampling of cells with few firms (large firms and industries with few firms), and invited the person responsible for personnel at 15,000 firms through e-boks. Fielded in November 2020 with reminders in December 2020 and February 2021 plus telephone follow-up; 2,747 complete responses (18.3%). Sampling weights correct for over-sampling and response rates.",
+    "registers": [
+     "Danish Firm Survey (2020)"
+    ],
+    "codes": null,
+    "source_type": "working paper",
+    "source_url": "https://public.websites.umich.edu/~shapiro/papers/TenureExperience.pdf",
+    "source_location": "Section I.B, Appendix A (Tables A1-A4)"
+   },
+   {
+    "concept": "Occupation and job hierarchy",
+    "variable": "Most common occupation",
+    "definition": "Respondents name the most common occupation among employees aged 35 or older, choosing one of ten first-digit Danish ISCO categories (optionally the second digit); the analysis uses the first digit. Survey answers are compared with the most common occupation of the firm's employees in registry data.",
+    "registers": [
+     "Danish Firm Survey (2020)",
+     "Danish registry data"
+    ],
+    "codes": "Danish ISCO, first-digit level",
+    "source_type": "working paper",
+    "source_url": "https://public.websites.umich.edu/~shapiro/papers/TenureExperience.pdf",
+    "source_location": "Section I.C.1, Table 1; Section III.A, Table 8"
+   },
+   {
+    "concept": "Other",
+    "variable": "Tenure needed to reach maximal productivity",
+    "definition": "For a hypothetical new hire aged 35 or older in the most common occupation, the years of tenure after which further tenure no longer meaningfully raises productivity, asked for 0, 1-2, 3-4, 5-9 and 10+ years of prior relevant industry/occupation experience; jobs are grouped by the answer for zero experience (1, 2, 3-4, 5+ years).",
+    "registers": [
+     "Danish Firm Survey (2020)"
+    ],
+    "codes": null,
+    "source_type": "working paper",
+    "source_url": "https://public.websites.umich.edu/~shapiro/papers/TenureExperience.pdf",
+    "source_location": "Section I.C.1, Table 4, Appendix B"
+   },
+   {
+    "concept": "Earnings and income",
+    "variable": "Registry normalised wage of new employees",
+    "definition": "Using 2018 registry data, employees in the same first-digit occupation as the survey's most common occupation, aged 25-55, with less than 2 years of prior experience in that occupation, averaging up to 12 monthly observations per firm-employee pair; within each firm, the average wage of new employees (tenure under 2 years) divided by that of employees with more than 4 years of tenure. Only firms with at least five low-tenure and five high-tenure employees meeting the conditions are used (494 of 2,747 firms).",
+    "registers": [
+     "Danish registry data (Statistics Denmark administrative registers)"
+    ],
+    "codes": null,
+    "source_type": "working paper",
+    "source_url": "https://public.websites.umich.edu/~shapiro/papers/TenureExperience.pdf",
+    "source_location": "Section III.B, Figure 7, footnotes 23-24, Appendix C"
+   },
+   {
+    "concept": "Employment and labour force status",
+    "variable": "Separation rates by occupation and tenure",
+    "definition": "Separation rates by first-digit occupation group and tenure (1 to 10+ years) estimated from registry data for employees aged 35-54, used to calibrate the accounting framework that links wage and productivity paths.",
+    "registers": [
+     "Danish registry data"
+    ],
+    "codes": null,
+    "source_type": "working paper",
+    "source_url": "https://public.websites.umich.edu/~shapiro/papers/TenureExperience.pdf",
+    "source_location": "Section II.C, footnote 17, Appendix D (Table D1)"
+   },
+   {
+    "concept": "Firm characteristics and productivity",
+    "variable": "Firm characteristics and selection into response",
+    "definition": "Experian KOB data give annual firm age, firm size, ownership type and industry for respondents and non-respondents; together with registry data on the firms' employees they are used to compare firms that completed the survey with invited firms that did not.",
+    "registers": [
+     "Experian KOB database",
+     "Danish registry data"
+    ],
+    "codes": null,
+    "source_type": "working paper",
+    "source_url": "https://public.websites.umich.edu/~shapiro/papers/TenureExperience.pdf",
+    "source_location": "Section I.B, Appendix Table A5"
+   }
+  ]
+ },
+ "zh": {
+  "summary": "2020 年向具有代表性的丹麦企业样本的经理和所有者发放调查，并与雇主-雇员登记数据相链接，询问企业最常见职业中的新雇员在具备不同相关既往经验时需要多久才能达到最高生产率。生产率最初比工资增长更快；既往经验能缩短所需任期，但并非一比一；生产率的任期回报是工资任期回报的二到三倍。",
+  "variables": [
+   "结果变量：企业最常见职业的新雇员按相关既往经验年数划分、达到最高生产率所需的任期（调查）",
+   "结果变量：按既往经验向新雇员提供的工资相对于达到最高生产率时工资的比例（调查）",
+   "关键变量：估计的任期和行业特定经验的生产率回报与工资回报",
+   "比较：用登记数据中各企业最常见职业和新雇员相对工资验证调查回答",
+   "关键变量：利用登记数据按职业组和任期估计的离职率（用于校准）"
+  ],
+  "period": "调查于 2020 年 11 月发放（提醒持续至 2021 年 2 月）；登记数据为 2008–2018 年",
+  "sample_size": "2,747 份完整企业回复（15,000 家受邀企业，回复率 18.3%）",
+  "sample": "雇员至少 5 人的丹麦私营企业的经理或所有者，抽样自约 44,000 家此类企业的总体，按 10 个行业和 4 个规模组分层。"
+ },
+ "stages": {
+  "stops": [
+   "work"
+  ],
+  "why": "How new hires' productivity and wages grow with tenure and prior experience, as reported by employers."
+ },
+ "ack": "The research presented in this paper is supported by Center for Economic Behavior and Inequality (CEBI), a center of excellence at the University of Copenhagen financed by grant DNRF134 from the Danish National Research Foundation, and by funding from the Danish Council for Independent Research, grant number DFF–6109-00041. Caplin thanks the NOMIS and Sloan Foundations for their support for the broader research program on the cognitive foundations of economic behavior and acknowledges support for this research from Sloan Foundation Grant 2015-14209. Shapiro acknowledges financial support from the MacCaLM project (UK Economic and Social Research Council (ESRC), ES/L009633/1). We are grateful to Philippe Aghion, Joseph Altonji, Charles C. Brown, John Bound, Philipp Kircher, Lance Lochner, and participants at presentations at Western University, the University of Edinburgh MacCaLM Conference, the NBER Labor Studies program meeting, and INSEAD for many helpful comments. This paper is a chapter of Sæverud’s Ph.D. thesis. We thank Sæverud’s Ph.D. committee, Paul Bingley, Adeline Delavande, and Torben Heien Nielsen, for their comments.",
+ "read": [
+  "https://public.websites.umich.edu/~shapiro/papers/TenureExperience.pdf (authors' version dated February 14, 2026, 59 pages incl. online appendix; abstract matches the AEJ: Macroeconomics forthcoming page)",
+  "https://www.aeaweb.org/articles/materials/25681 (AEJ: Macroeconomics supplemental appendix dated February 1, 2026; checked that it matches the appendix of the version above)",
+  "https://www.aeaweb.org/articles?id=10.1257/mac.20240025 (article page: abstract only; the article PDF is for AEA members only)"
+ ],
+ "notes": "The forthcoming AEJ article PDF is members-only, so the latest author version (February 2026, from Matthew Shapiro's website) was read; its abstract matches the AEA page and its appendix matches the AEA-posted supplemental appendix, but it is not confirmed to be the final accepted manuscript. The registry years 2008–2018 come from the reference list entries for BEF, BFL and IDAN; the paper does not map each variable (earnings, hours, tenure, experience, occupation) to a specific register. The paper is internally inconsistent on the share of jobs needing at least three years of tenure (about 40% in the introduction vs more than 30% in Section I.C), so that number is left out. No replication package is listed in the manifest."
+}

@@ -1,0 +1,174 @@
+{
+ "paper": {
+  "id": "andersen2021jeea",
+  "authors": "Henrik Yde Andersen and Søren Leth-Petersen",
+  "year": 2021,
+  "journal": "Journal of the European Economic Association",
+  "group": "general",
+  "title": "Housing Wealth or Collateral: How Home Value Shocks Drive Home Equity Extraction and Spending",
+  "summary": "Links a Danish panel survey of home owners' subjective expectations about their home's value to tax-return and mortgage-bank records to test whether unanticipated home value changes drive equity extraction and spending. Unanticipated gains raise mortgage debt and spending by about 3–5% of the gain, while losses have no effect; the response comes from young, high loan-to-value owners taking out new mortgages and is amplified for fixed-rate borrowers with an incentive to refinance.",
+  "themes": [
+   "household-finance",
+   "housing"
+  ],
+  "data": [
+   "Longitudinal telephone survey with probabilistic questions on expected home values and incomes, conducted by Epinion A/S in weeks 4–9 of 2011–2015",
+   "Merged administrative registers from Statistics Denmark: demographics (age, sex, education, household composition, address and moving date) and income and wealth from income-tax returns (Danish Tax Agency, SKAT)",
+   "Mortgage loan data from the five largest mortgage banks, collected by Finance Denmark (principal, outstanding debt, coupon rate, interest rate terms, issue and closing dates, LTV)",
+   "Tax authority records of deductions for home maintenance and improvement and for cleaning and housing services",
+   "Municipal-level house price index published by Finance Denmark (instrument in a robustness check)"
+  ],
+  "level": "individual",
+  "variables": [
+   "Key variable: unanticipated home value change (realised change minus subjectively expected change elicited with probabilistic survey questions)",
+   "Outcome: mortgage debt growth from mortgage-bank records",
+   "Outcome: growth in imputed total spending and in tax-deductible home improvement spending",
+   "Outcome: changes in net bank assets and in financial assets",
+   "Controls: anticipated home value change, anticipated and unanticipated income changes, subjective variances, economic sentiment, year and municipality fixed effects",
+   "Key variable: incentive to refinance a fixed-rate mortgage (rule of thumb on loan size, time to maturity and rate gap)"
+  ],
+  "period": "2008–2014 (register data; mortgage data 2009–2014; survey waves 2011–2015)",
+  "sample_size": "12,949 observations for 5,353 individuals",
+  "sample": "Home owners aged 21–73 from a random sample of Danes active in the labour market who answered at least two consecutive survey waves, excluding the self-employed and people who moved.",
+  "sample_source": "/home/user/bdd-papers/papers/andersen2020b/wp_earliest_repec-research-papers-in-economics_2020.pdf (CEBI Working Paper 06/19, version of 2 December 2019; original URL https://www.econ.ku.dk/cebi/publikationer/working-papers/CEBI-WP_06-19.New_version.pdf)",
+  "sample_confidence": "paper",
+  "definitions": [
+   {
+    "concept": "Sample definition and timing",
+    "variable": "Analysis sample",
+    "definition": "Survey respondents for whom the right-hand-side terms can be built (answers in at least two consecutive survey waves), restricted to home owners (only they report home values), excluding the self-employed (wealth data do not separate business and private wealth) and individuals who moved during the sample period; 12,949 observations for 5,353 individuals aged 21 to 73. Outcomes and regressors are normalised by the individual's average income over 2008–2010 in the administrative data, and non-categorical variables are censored at the 2nd and 98th percentiles year by year.",
+    "registers": [
+     "Epinion A/S survey",
+     "Statistics Denmark administrative registers"
+    ],
+    "codes": null,
+    "source_type": "working paper",
+    "source_url": "https://www.econ.ku.dk/cebi/publikationer/working-papers/CEBI-WP_06-19.New_version.pdf",
+    "source_location": "Section 4.3 and Table 1"
+   },
+   {
+    "concept": "Wealth, debt and consumption",
+    "variable": "Anticipated and unanticipated home value change",
+    "definition": "Respondents state the maximum and minimum price they could get for their home one year ahead and the chance it will be worth less than the midpoint; these are treated as points of a normal CDF (at 0.01, the stated probability and 0.99) and the mean is found by least squares, giving the expected price. With the self-reported current value, the expected change is E[p] minus current value; the realised change uses the value reported in the next year's wave, and the unanticipated change is the realised minus the expected change. Survey timing (weeks 4–9) is chosen to match end-of-year register measurement.",
+    "registers": [
+     "Epinion A/S survey"
+    ],
+    "codes": null,
+    "source_type": "working paper",
+    "source_url": "https://www.econ.ku.dk/cebi/publikationer/working-papers/CEBI-WP_06-19.New_version.pdf",
+    "source_location": "Sections 3.2, 4.1 and 4.3, footnote 7"
+   },
+   {
+    "concept": "Earnings and income",
+    "variable": "Anticipated and unanticipated income change",
+    "definition": "Built from corresponding survey questions about the respondent's annual income, in the same way as the home value terms; positive and negative anticipated and unanticipated changes enter the regressions separately as controls for common (demand) factors.",
+    "registers": [
+     "Epinion A/S survey"
+    ],
+    "codes": null,
+    "source_type": "working paper",
+    "source_url": "https://www.econ.ku.dk/cebi/publikationer/working-papers/CEBI-WP_06-19.New_version.pdf",
+    "source_location": "Sections 3.2, 4.1 and 5.2"
+   },
+   {
+    "concept": "Wealth, debt and consumption",
+    "variable": "Mortgage debt",
+    "definition": "Loan-level mortgage data for 2009–2014 from the five largest mortgage banks (94.2% market share), collected by Finance Denmark: principal, outstanding debt, coupon rate, interest rate adjustment terms, issue and closing dates, and the LTV ratio used by the banks; the main outcome is mortgage debt growth.",
+    "registers": [
+     "Mortgage bank data (Finance Denmark)"
+    ],
+    "codes": null,
+    "source_type": "working paper",
+    "source_url": "https://www.econ.ku.dk/cebi/publikationer/working-papers/CEBI-WP_06-19.New_version.pdf",
+    "source_location": "Section 4.2"
+   },
+   {
+    "concept": "Wealth, debt and consumption",
+    "variable": "Net bank assets and financial assets",
+    "definition": "From income-tax return data (2008–2014): net bank assets are bank deposits less bank loans and any other loan not secured on real estate; financial assets are the market value of stocks and bonds. Wealth components are measured at market value on the last day of the year; pension wealth is not observed, but pension contributions are.",
+    "registers": [
+     "Income-tax return data (Statistics Denmark)"
+    ],
+    "codes": null,
+    "source_type": "working paper",
+    "source_url": "https://www.econ.ku.dk/cebi/publikationer/working-papers/CEBI-WP_06-19.New_version.pdf",
+    "source_location": "Section 4.2"
+   },
+   {
+    "concept": "Wealth, debt and consumption",
+    "variable": "Imputed total spending",
+    "definition": "Spending = disposable income minus pension contributions minus the change in net wealth from t−1 to t (Browning and Leth-Petersen 2003 imputation). Capital gains on stocks and bonds are counted as saving; a robustness check shows this is not important here.",
+    "registers": [
+     "Income-tax return data (Statistics Denmark)"
+    ],
+    "codes": "c = y − S − ΔW",
+    "source_type": "working paper",
+    "source_url": "https://www.econ.ku.dk/cebi/publikationer/working-papers/CEBI-WP_06-19.New_version.pdf",
+    "source_location": "Section 4.2, footnote 10"
+   },
+   {
+    "concept": "Wealth, debt and consumption",
+    "variable": "Home improvement spending (tax deductions)",
+    "definition": "Audited tax-authority records of deductions, available since 2011, for the labour cost (not materials) of home maintenance and improvement and of cleaning and housing services, up to DKK 15,000 per year, claimed by uploading receipts identifying the provider; used as one tangible component of spending.",
+    "registers": [
+     "Tax authority deduction records"
+    ],
+    "codes": "deduction cap DKK 15,000 per year",
+    "source_type": "working paper",
+    "source_url": "https://www.econ.ku.dk/cebi/publikationer/working-papers/CEBI-WP_06-19.New_version.pdf",
+    "source_location": "Section 4.2"
+   },
+   {
+    "concept": "Wealth, debt and consumption",
+    "variable": "Active mortgage transaction and FRM refinancing incentive",
+    "definition": "An active mortgage transaction is recorded when a new mortgage loan is taken out (1,497 observations). A borrower starting the period with a fixed-rate mortgage has an incentive to refinance if the loan volume is at least DKK 500,000, time to maturity is at least 10 years and the market rate is at least 1 percentage point below the coupon rate (4,729 FRM cases, 710 with an incentive).",
+    "registers": [
+     "Mortgage bank data (Finance Denmark)"
+    ],
+    "codes": "volume >= DKK 500,000; maturity >= 10 years; coupon − market rate >= 1 pp",
+    "source_type": "working paper",
+    "source_url": "https://www.econ.ku.dk/cebi/publikationer/working-papers/CEBI-WP_06-19.New_version.pdf",
+    "source_location": "Section 5.2.3"
+   },
+   {
+    "concept": "Geography and neighbourhood",
+    "variable": "Municipal house price growth (instrument)",
+    "definition": "In a two-stage least squares robustness check the unanticipated price gain is instrumented with aggregate municipal-level growth in prices of traded houses from Finance Denmark's municipal house price index, to rule out endogenous reporting of home values.",
+    "registers": [
+     "Finance Denmark municipal house price index"
+    ],
+    "codes": null,
+    "source_type": "working paper",
+    "source_url": "https://www.econ.ku.dk/cebi/publikationer/working-papers/CEBI-WP_06-19.New_version.pdf",
+    "source_location": "Section 5.2.1, Table 3 row (e), footnote 20"
+   }
+  ]
+ },
+ "zh": {
+  "summary": "将丹麦一项询问房主对自家房屋价值主观预期的面板调查与纳税申报和抵押贷款银行记录相链接，检验未预期的房价变化是否会推动房屋净值提取和消费支出。未预期的房价上涨使抵押贷款债务和支出增加约为涨幅的 3–5%，房价下跌则没有影响；这一反应来自年轻、贷款价值比（LTV）高并新办抵押贷款的房主，在有再融资动机的固定利率抵押贷款借款人中更为明显。",
+  "variables": [
+   "关键变量：未预期的房价变化（实际变化减去通过概率式调查问题得到的主观预期变化）",
+   "结果变量：根据抵押贷款银行记录计算的抵押贷款债务增长",
+   "结果变量：推算的总支出增长以及可抵税的住房修缮支出增长",
+   "结果变量：银行净资产和金融资产的变化",
+   "控制变量：预期的房价变化、预期与未预期的收入变化、主观方差、经济信心，以及年份和市镇固定效应",
+   "关键变量：固定利率抵押贷款的再融资动机（基于贷款规模、剩余期限和利差的经验法则）"
+  ],
+  "period": "2008–2014 年（登记数据；抵押贷款数据 2009–2014 年；调查轮次 2011–2015 年）",
+  "sample_size": "5,353 人的 12,949 个观测值",
+  "sample": "从活跃于劳动力市场的丹麦人随机样本中选取、至少连续回答两轮调查的 21–73 岁房主，剔除自雇者和搬家者。"
+ },
+ "stages": {
+  "stops": [
+   "money"
+  ],
+  "why": "Home owners' mortgage equity extraction and spending after unanticipated home value gains."
+ },
+ "ack": "We thank John Muellbauer, Hamish Low, Thomas Crossley, Martin Browning, Thomas Epper, Guglielmo Weber, Costas Meghir, Roine Westman, Peter Fredriksson as well as many other participants at seminars and conferences at BI Norwegian Business School, University of Copenhagen, London School of Economics, University of Oxford, University of St Gallen, and Stockholm University for constructive comments and discussions. Søren Leth-Petersen is grateful for financial support from the Economic Policy Research Network, the Independent Research Fund Denmark and CEBI. Center for Economic Behavior and Inequality (CEBI) is a center of excellence at the University of Copenhagen, founded in September 2017, financed by a grant from the Danish National Research Foundation. The viewpoints and conclusions stated in this paper do not necessarily reflect the views of Danmarks Nationalbank. The online Appendix to this paper can be accessed at www.econ.ku.dk/leth.",
+ "read": [
+  "/home/user/bdd-papers/papers/andersen2020b/wp_earliest_repec-research-papers-in-economics_2020.pdf (CEBI Working Paper 06/19, 2 December 2019; original https://www.econ.ku.dk/cebi/publikationer/working-papers/CEBI-WP_06-19.New_version.pdf): full text read (introduction, empirical model, data, results, robustness, collateral and refinancing sections)",
+  "/home/user/bdd-papers/papers/andersen2020b/published_research-at-the-university-of-copenhagen_2020.pdf (original https://curis.ku.dk/ws/files/287696366/CEBI_WP_06_19.New_version.pdf): checked; the same CEBI working paper with a CURIS cover page labelled 'Early version, also known as pre-print'",
+  "Crossref metadata and published abstract for 10.1093/jeea/jvz083 (api.crossref.org): title, authors, volume 19(1), pages 403–440"
+ ],
+ "notes": "The published JEEA article (doi 10.1093/jeea/jvz083) is behind a bot check/paywall and was not read; the entry rests on the CEBI working paper of 2 December 2019, whose title differs ('How Spending and Home Equity Extraction Respond to Unanticipated Housing Wealth Gains'). The published abstract (Crossref) matches the working-paper abstract, including the 3%–5% figure. The authors' names are given as printed on the paper (Henrik Yde Andersen), not as in the task list (Henrik Andersen). Period combines the register years used (2008–2014), the mortgage data years (2009–2014) and the survey waves (2011–2015) as stated in Section 4. The published version's sample counts could differ slightly from the working paper (Table 2 regressions use 12,946 observations). No replication package is listed in the manifest."
+}

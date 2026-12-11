@@ -1,0 +1,151 @@
+{
+ "paper": {
+  "id": "munch2008",
+  "authors": "Jakob Roland Munch and Jan Rose Skaksen",
+  "year": 2008,
+  "journal": "Journal of International Economics",
+  "group": "field",
+  "title": "Human Capital and Wages in Exporting Firms",
+  "summary": "Asks whether the higher wages paid by exporting firms reflect their use of skilled labour, using the Danish matched worker-firm FIDA data for manufacturing firms with more than 50 employees in 1999–2002 and firms' exports outside the EU and Norway. With worker fixed effects, the export wage premium works through a positive interaction between export intensity and the share of workers with further education, so it accrues to workers in skill-intensive firms.",
+  "themes": [
+   "trade",
+   "labor",
+   "firms"
+  ],
+  "data": [
+   "FIDA matched worker-firm dataset based on administrative registers (Statistics Denmark)",
+   "Integrated Database for Labour Market Research (IDA)",
+   "Income registers (Statistics Denmark)",
+   "Danish External Trade Statistics (Intrastat and Extrastat), by firm, month, destination and CN product",
+   "Firm-level total sales and capital (land, buildings, machines, equipment and inventory); source register not named"
+  ],
+  "level": "both",
+  "variables": [
+   "Outcome: log hourly wage (total labour income divided by hours worked)",
+   "Key variable: firm export intensity (exports outside the EU-15 and Norway over sales) and export dummy",
+   "Key variable: firm skill intensity (share of workers with further education)",
+   "Key variable: interaction of export intensity and skill intensity",
+   "Instruments: firm age, industry export ratio, 10-year lagged export ratio and industry average skill intensity",
+   "Controls: worker fixed effects, individual characteristics, capital per worker, firm size and workforce composition"
+  ],
+  "period": "1999–2002",
+  "sample_size": "958,884 person-years for 302,309 persons",
+  "sample": "Full-time manufacturing workers aged 18–65 employed in Danish manufacturing firms with more than 50 employees.",
+  "sample_source": "https://curis.ku.dk/ws/files/23040035/wp-06-10.pdf (read from local copies /home/user/beautiful-danish-data/analysis/expansion/work/text/W2128131850.txt and /home/user/bdd-papers/papers/munch2008/wp_earliest_research-at-the-university-of-copenhagen_2006.pdf; EPRU Working Paper 2006-10, October 2006)",
+  "sample_confidence": "paper",
+  "definitions": [
+   {
+    "concept": "Sample definition and timing",
+    "variable": "Wage regression sample",
+    "definition": "FIDA matched worker-firm panel covering the total Danish population 1999-2002, with every employed person linked to a firm identifier at the end of each year. Only firms (and their workers) with more than 50 employees are analysed, because small firms export less, their worker links are sometimes incorrect or missing, and their skill-intensity measure is noisy; these firms employ almost 3/4 of manufacturing workers. The sample is restricted to full-time manufacturing workers aged 18-65: 302,309 persons and 958,884 person-years.",
+    "registers": [
+     "FIDA",
+     "IDA",
+     "Income registers"
+    ],
+    "codes": "Firms with more than 50 employees; workers aged 18-65, full-time, manufacturing",
+    "source_type": "working paper",
+    "source_url": "https://curis.ku.dk/ws/files/23040035/wp-06-10.pdf",
+    "source_location": "Section 3 (Data)"
+   },
+   {
+    "concept": "Earnings and income",
+    "variable": "Hourly wage rate",
+    "definition": "Hourly wage rate calculated as total labour income divided by the total number of hours worked in the year; the dependent variable is its log.",
+    "registers": [
+     "IDA",
+     "Income registers"
+    ],
+    "codes": null,
+    "source_type": "working paper",
+    "source_url": "https://curis.ku.dk/ws/files/23040035/wp-06-10.pdf",
+    "source_location": "Section 3 (Data)"
+   },
+   {
+    "concept": "Trade and offshoring",
+    "variable": "Export intensity and export dummy",
+    "definition": "Trade records give the fob value of each firm-month-destination-product transaction. Export intensity is the firm's exports to countries outside the EU-15 and Norway divided by its total sales; a firm is an exporter if it exports outside the EU-15 and Norway. Intra-EU trade is excluded because Intrastat records only firms above an annual reporting threshold (DKK 2.5 million, about EUR 335,000, in all four years) and because the EU increasingly acts as Danish firms' domestic market.",
+    "registers": [
+     "Danish External Trade Statistics (Intrastat, Extrastat)"
+    ],
+    "codes": "Combined Nomenclature (CN) product codes; EU-15 and Norway excluded",
+    "source_type": "working paper",
+    "source_url": "https://curis.ku.dk/ws/files/23040035/wp-06-10.pdf",
+    "source_location": "Section 3, footnotes 3-5, Table 1 notes"
+   },
+   {
+    "concept": "Education and test scores",
+    "variable": "Firm skill intensity and worker education groups",
+    "definition": "Skill intensity is the proportion of the firm's matched workers with further education. Workers are also split into three education groups (unskilled, vocational education, further education) for subgroup estimates, and individual education dummies enter the wage equation.",
+    "registers": [
+     "FIDA",
+     "IDA"
+    ],
+    "codes": null,
+    "source_type": "working paper",
+    "source_url": "https://curis.ku.dk/ws/files/23040035/wp-06-10.pdf",
+    "source_location": "Section 3; Section 4.1, Table 5"
+   },
+   {
+    "concept": "Firm characteristics and productivity",
+    "variable": "Firm-level controls",
+    "definition": "Capital-labour ratio = value of land, buildings, machines, equipment and inventory divided by the number of full-time workers; log firm size (workforce); shares of women, union members, part-time workers and workers above age 40 in the firm's workforce.",
+    "registers": [],
+    "codes": null,
+    "source_type": "working paper",
+    "source_url": "https://curis.ku.dk/ws/files/23040035/wp-06-10.pdf",
+    "source_location": "Section 3; Section 4.1; Table 4 notes"
+   },
+   {
+    "concept": "Occupation and job hierarchy",
+    "variable": "Occupation and industry dummies",
+    "definition": "Occupation dummies use the nine main categories of the Danish version of ISCO-88; industry dummies use the three-digit NACE level (36 manufacturing industries). Other individual controls: gender, children, two adults in household, immigrant status, city size, education, experience and its square, tenure, UI fund and trade union membership.",
+    "registers": [
+     "IDA"
+    ],
+    "codes": "ISCO-88 (Danish version), 9 main categories; NACE 3-digit",
+    "source_type": "working paper",
+    "source_url": "https://curis.ku.dk/ws/files/23040035/wp-06-10.pdf",
+    "source_location": "Section 3; Table 3"
+   },
+   {
+    "concept": "Other",
+    "variable": "Instruments for export and skill intensity",
+    "definition": "Export intensity is instrumented with firm age, the export ratio of the firm's industry (industry exports over industry output, using a National Accounts code with 55 manufacturing industries) and the 10-year lagged export ratio; skill intensity with the industry average skill intensity (the local labour market skill intensity, by commuting area, failed the C-test and was dropped); the interaction with interacted instruments.",
+    "registers": [],
+    "codes": null,
+    "source_type": "working paper",
+    "source_url": "https://curis.ku.dk/ws/files/23040035/wp-06-10.pdf",
+    "source_location": "Section 4.2, footnotes 8-9, Table 6"
+   }
+  ]
+ },
+ "zh": {
+  "summary": "研究出口企业支付较高工资是否源于其对高技能劳动力的使用，使用丹麦工人—企业匹配的 FIDA 数据（1999–2002 年雇员超过 50 人的制造业企业）以及企业对欧盟和挪威以外地区的出口数据。在控制工人固定效应后，出口工资溢价通过出口强度与受过继续教育（further education）员工占比之间的正向交互作用体现，因此由技能密集型企业的工人获得。",
+  "variables": [
+   "结果变量：小时工资对数（劳动总收入除以工作小时数）",
+   "关键变量：企业出口强度（对 EU-15 和挪威以外地区的出口占销售额的比例）及出口虚拟变量",
+   "关键变量：企业技能密集度（受过继续教育（further education）的员工占比）",
+   "关键变量：出口强度与技能密集度的交互项",
+   "工具变量：企业年龄、行业出口比率、滞后 10 年的出口比率以及行业平均技能密集度",
+   "控制变量：工人固定效应、个人特征、人均资本、企业规模和员工构成"
+  ],
+  "period": "1999–2002 年",
+  "sample_size": "302,309 人，共 958,884 个人—年观测值",
+  "sample": "受雇于雇员超过 50 人的丹麦制造业企业、年龄 18–65 岁的全职制造业工人。"
+ },
+ "stages": {
+  "stops": [
+   "work",
+   "firm"
+  ],
+  "why": "Wage premia for workers in exporting firms and how they depend on the firm's skill intensity."
+ },
+ "ack": "Financial support from the Danish Social Science Research Council is gratefully acknowledged. The paper has benefittet from comments from participants at The Second Danish International Economics Workshop, Aarhus School of Business and Economic Policy Research Unit (EPRU), University of Copenhagen.",
+ "read": [
+  "/home/user/beautiful-danish-data/analysis/expansion/work/text/W2128131850.txt (EPRU Working Paper 2006-10, October 2006, University of Copenhagen repository copy; full text)",
+  "/home/user/bdd-papers/papers/munch2008/wp_earliest_research-at-the-university-of-copenhagen_2006.pdf (same EPRU 2006-10 working paper, original https://curis.ku.dk/ws/files/23040035/wp-06-10.pdf; converted with pdftotext -layout to check tables and footnotes)",
+  "https://ideas.repec.org/a/eee/inecon/v75y2008i2p363-372.html (published-article abstract only, Journal of International Economics 75(2), 363-372)"
+ ],
+ "notes": "Only the October 2006 working paper (EPRU 2006-10; the IZA DP 2409 and CBS versions are from the same month) could be read; the published article is paywalled, and the CBS OpenArchive, EconStor and IZA copies returned bot checks or 403. The published abstract differs from the working paper: it reports 'a weak negative direct effect of exporting on wages' and an export premium 'only in firms where the skill intensity is sufficiently high', whereas the working paper reports a positive export-intensity effect that the interaction term absorbs. The summary is worded to fit both; sample, period and variable definitions may differ in the published version. The working paper text says a ten-point rise in export intensity means 3.3 percent higher wages, which does not match the coefficient of 0.0327 in Table 4, so no number is used. The source of firm sales and capital is not named in the paper. The EPRU series cover note ('The activities of EPRU are financed by a grant from The National Research Foundation') is series boilerplate and is not in the ack. Authors are listed as printed on the paper (task file uses the same names). Registers are left empty in the firm-controls and instruments definitions because the paper does not name the source of firm capital, sales, age or industry output."
+}

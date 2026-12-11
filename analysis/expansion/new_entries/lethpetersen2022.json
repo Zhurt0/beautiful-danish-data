@@ -1,0 +1,147 @@
+{
+ "paper": {
+  "id": "lethpetersen2022",
+  "authors": "Søren Leth-Petersen and Johan Sæverud",
+  "year": 2022,
+  "journal": "Quantitative Economics",
+  "group": "general",
+  "title": "Inequality and Dynamics of Earnings and Disposable Income in Denmark 1987–2016",
+  "summary": "Documents the distribution and dynamics of earnings and disposable income in Denmark from 1987 to 2016 with administrative tax records covering the whole population aged 25–55. Earnings inequality rose, with dispersion concentrated in the bottom half, and earnings growth shows business-cycle-dependent skewness and strong excess kurtosis, whereas disposable income growth is much less dispersed, barely skewed and far less kurtotic, pointing to taxes and transfers as a powerful buffer.",
+  "themes": [
+   "inequality",
+   "labor"
+  ],
+  "data": [
+   "Earnings records compiled by the Danish Tax Agency from employer reports for all employees",
+   "Annual income tax returns (total income including transfers, and tax payments; mostly third-party reported)",
+   "Population register (links individuals to partners)",
+   "Consumer price index and annual GDP growth"
+  ],
+  "level": "individual",
+  "variables": [
+   "Outcome: individual pre-tax earnings (third-party reported by employers)",
+   "Outcome: individual disposable income (all personal income minus taxes, interest payments and alimony)",
+   "Key variable: 1-year and 5-year growth of residualised log income (net of age dummies by year and gender)",
+   "Key variable: moments of the growth distribution: p90–p10 dispersion, Kelley's skewness, excess Crow–Siddiqui kurtosis",
+   "Comparison: men vs women, permanent income and age groups, individuals vs households",
+   "Key variable: log GDP growth (business cycle)"
+  ],
+  "period": "1987–2016",
+  "sample_size": "1.8 to 1.9 million observations per year",
+  "sample": "Individuals aged 25–55 with positive earnings and with both earnings and disposable income of at least DKK 28,500 a year (2018 prices).",
+  "sample_source": "https://www.econometricsociety.org/publications/quantitative-economics/2022/11/01/Inequality-and-dynamics-of-earnings-and-disposable-income-in-Denmark-19872016/file/quan200246.pdf",
+  "sample_confidence": "paper",
+  "definitions": [
+   {
+    "concept": "Sample definition and timing",
+    "variable": "Analysis samples (CS, LS, H)",
+    "definition": "Individuals aged 25-55 with positive earnings and with both earnings and disposable income of at least DKK 28,500 a year in 2018 prices (roughly a part-time job held for one quarter); all values deflated by the CPI to 2018. Cross-sectional (CS) sample: all observations; longitudinal (LS): observed in t+1 and t+5; heterogeneity (H): also observed in t, t-1 and t-2.",
+    "registers": [
+     "Merged administrative registers (Statistics Denmark)"
+    ],
+    "codes": null,
+    "source_type": "published article",
+    "source_url": "https://www.econometricsociety.org/publications/quantitative-economics/2022/11/01/Inequality-and-dynamics-of-earnings-and-disposable-income-in-Denmark-19872016/file/quan200246.pdf",
+    "source_location": "Section 2, footnote 1"
+   },
+   {
+    "concept": "Earnings and income",
+    "variable": "Earnings",
+    "definition": "Earnings for all employees reported directly by employers to the Danish Tax Agency, including fringe benefits, severance payments and the value of stock options but excluding contributions to employer pension accounts; measured before taxes and not top coded.",
+    "registers": [
+     "Danish Tax Agency earnings data"
+    ],
+    "codes": null,
+    "source_type": "published article",
+    "source_url": "https://www.econometricsociety.org/publications/quantitative-economics/2022/11/01/Inequality-and-dynamics-of-earnings-and-disposable-income-in-Denmark-19872016/file/quan200246.pdf",
+    "source_location": "Section 2"
+   },
+   {
+    "concept": "Earnings and income",
+    "variable": "Disposable income",
+    "definition": "All personal income minus taxes minus interest payments minus alimony, where personal income includes earnings (including self-employment income), transfers, capital income and pensions. Measured individually using actual tax payments recorded at the individual level after transfers of unused allowances between spouses.",
+    "registers": [
+     "Income tax returns (Danish Tax Agency)"
+    ],
+    "codes": null,
+    "source_type": "published article",
+    "source_url": "https://www.econometricsociety.org/publications/quantitative-economics/2022/11/01/Inequality-and-dynamics-of-earnings-and-disposable-income-in-Denmark-19872016/file/quan200246.pdf",
+    "source_location": "Section 4, footnote 7"
+   },
+   {
+    "concept": "Earnings and income",
+    "variable": "Residual log income growth",
+    "definition": "Residual from an OLS regression of log earnings (or log disposable income) on age dummies, run separately by year and gender; the 1-year growth rate is the forward-looking difference of residuals between t+1 and t; 5-year growth rates are also used.",
+    "registers": [
+     "Danish Tax Agency earnings data",
+     "Income tax returns"
+    ],
+    "codes": null,
+    "source_type": "published article",
+    "source_url": "https://www.econometricsociety.org/publications/quantitative-economics/2022/11/01/Inequality-and-dynamics-of-earnings-and-disposable-income-in-Denmark-19872016/file/quan200246.pdf",
+    "source_location": "Section 2, footnote 2; Section 3.1; Section 4.4"
+   },
+   {
+    "concept": "Earnings and income",
+    "variable": "Permanent income and mobility",
+    "definition": "Permanent income is average earnings over t-2, t-1 and t; it groups individuals for heterogeneity analysis and underlies 10-year rank-rank mobility measures for 25-34 and 35-44 year olds.",
+    "registers": [
+     "Danish Tax Agency earnings data"
+    ],
+    "codes": null,
+    "source_type": "published article",
+    "source_url": "https://www.econometricsociety.org/publications/quantitative-economics/2022/11/01/Inequality-and-dynamics-of-earnings-and-disposable-income-in-Denmark-19872016/file/quan200246.pdf",
+    "source_location": "Sections 3.2 and 3.4"
+   },
+   {
+    "concept": "Other",
+    "variable": "Dispersion, skewness and kurtosis measures",
+    "definition": "Dispersion: p90-p10 (also p90-p50 and p50-p10); Kelley's skewness = ((p90-p50)-(p50-p10))/(p90-p10); excess Crow-Siddiqui kurtosis = (p97.5-p2.5)/(p75-p25) - 2.91. For data protection, every quantile is computed as the mean of five observations around it.",
+    "registers": [],
+    "codes": null,
+    "source_type": "published article",
+    "source_url": "https://www.econometricsociety.org/publications/quantitative-economics/2022/11/01/Inequality-and-dynamics-of-earnings-and-disposable-income-in-Denmark-19872016/file/quan200246.pdf",
+    "source_location": "Section 3, Section 3.1, footnote 4"
+   },
+   {
+    "concept": "Family links, fertility and household",
+    "variable": "Household income",
+    "definition": "Individuals are linked to partners through the population register via the personal ID number; household earnings and disposable income are split evenly among household members (per capita) and analysed at the individual level.",
+    "registers": [
+     "Population register"
+    ],
+    "codes": null,
+    "source_type": "published article",
+    "source_url": "https://www.econometricsociety.org/publications/quantitative-economics/2022/11/01/Inequality-and-dynamics-of-earnings-and-disposable-income-in-Denmark-19872016/file/quan200246.pdf",
+    "source_location": "Sections 2 and 4.4; Online Appendix OA-5 and OA-6"
+   }
+  ]
+ },
+ "zh": {
+  "summary": "利用覆盖 25–55 岁丹麦全体人口的行政税务记录，记录 1987–2016 年丹麦劳动收入和可支配收入的分布及动态。劳动收入不平等上升，离散度集中在分布的下半部分，劳动收入增长呈现随经济周期变化的偏度和很强的超额峰度；而可支配收入增长的离散度小得多、几乎没有偏度、峰度也低得多，表明税收和转移支付起到了强有力的缓冲作用。",
+  "variables": [
+   "结果变量：个人税前劳动收入（由雇主第三方申报）",
+   "结果变量：个人可支配收入（全部个人收入减去税收、利息支付和赡养费）",
+   "关键变量：残差化对数收入的 1 年和 5 年增长（按年份和性别剔除年龄虚拟变量后）",
+   "关键变量：增长分布的矩：p90–p10 离散度、Kelley 偏度、超额 Crow–Siddiqui 峰度",
+   "比较：男性与女性、持久收入和年龄组、个人与家庭",
+   "关键变量：对数 GDP 增长（经济周期）"
+  ],
+  "period": "1987–2016 年",
+  "sample_size": "每年 180 万至 190 万个观测值",
+  "sample": "年龄 25–55 岁、劳动收入为正，且劳动收入和可支配收入每年均不低于 28,500 丹麦克朗（2018 年价格）的个人。"
+ },
+ "stages": {
+  "stops": [
+   "legacy",
+   "state"
+  ],
+  "why": "Earnings and disposable-income inequality and income risk over three decades, and how taxes and transfers dampen them."
+ },
+ "ack": "The authors are grateful for support from CEBI. The activities of CEBI are financed by the Danish National Research Foundation, grant DNRF134.",
+ "read": [
+  "https://www.econometricsociety.org/publications/quantitative-economics/2022/11/01/Inequality-and-dynamics-of-earnings-and-disposable-income-in-Denmark-19872016/file/quan200246.pdf (published article, Quantitative Economics 13 (2022), 1493–1526)",
+  "https://www.econometricsociety.org/publications/quantitative-economics/2022/11/01/Inequality-and-dynamics-of-earnings-and-disposable-income-in-Denmark-19872016/supp/quan200246-sup-0001-onlineappendix.pdf (published online appendix, skimmed)"
+ ],
+ "notes": "Published open-access version read in full. The paper does not give register acronyms, so data are named descriptively. The paper is internally inconsistent about how much smaller disposable income growth dispersion is than earnings growth dispersion (about half in the introduction, around 0.4 vs 0.5–0.7 in Section 4.1, about two-thirds in Sections 4.5 and 5), so no ratio is quoted. The GDP series' source is not stated. No replication package is listed in the manifest."
+}

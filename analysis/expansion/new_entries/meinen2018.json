@@ -1,0 +1,163 @@
+{
+ "paper": {
+  "id": "meinen2018",
+  "authors": "Philipp Meinen and Horst Raff",
+  "year": 2018,
+  "journal": "Journal of International Economics",
+  "group": "field",
+  "title": "International Trade and Retail Market Performance and Structure: Theory and Empirical Evidence",
+  "summary": "Studies how rising consumer goods imports affected Danish retailers and local retail market structure, using Statistics Denmark firm, foreign trade and shop-level data for 1999–2008 and a model in which only big retailers and chains can afford direct imports. Propensity score matching shows that import starters have 8% greater sales, 6% greater profits and 2% greater markups, and rising imports are associated with more exit of small retailers and higher local market concentration.",
+  "themes": [
+   "trade",
+   "firms"
+  ],
+  "data": [
+   "General firm statistics (FIRM, \"Generel Firmastatistik\")",
+   "Foreign trade statistics by firm, product and partner country, Intrastat and Extrastat (UHDI, \"Udenrigshandel diskretioneret\")",
+   "Workplace/branch data (IDAS, \"IDA arbejdsstede\"): shop location, industry and employees"
+  ],
+  "level": "firm",
+  "variables": [
+   "Treatment: firm starts importing consumer goods directly from outside the EU15 (propensity-score-matched import starters)",
+   "Outcome: log domestic sales, profits and markups (De Loecker–Warzynski method)",
+   "Outcome: probability of becoming a chain and of opening a new shop",
+   "Outcome: firm exit, related to industry-level non-EU15 consumer goods imports by retailers",
+   "Outcome: local retail market productivity, markups, number of retailers and Herfindahl index",
+   "Comparison: proxy for indirect imports by wholesalers and other non-retail firms"
+  ],
+  "period": "1999–2008 (1997–1998 used for lags)",
+  "sample_size": "92,021 observations in the firm-level performance regressions, 119,058 in the exit regressions and 13,697 in the local-market regressions",
+  "sample": "Danish firms whose main activity is retailing in 24 retail industries (NACE rev. 1), excluding specialised food, second-hand, non-store, repair and pharmaceutical/cosmetics retail.",
+  "sample_source": "https://www.bundesbank.de/resource/blob/743370/969688b0dfa791e9f8c02aae1279c078/mL/2018-06-15-dkp-19-data.pdf (read from local copy /home/user/bdd-papers/papers/meinen2018/wp_latest_unknown_2018.pdf; Deutsche Bundesbank Discussion Paper 19/2018)",
+  "sample_confidence": "paper",
+  "definitions": [
+   {
+    "concept": "Sample definition and timing",
+    "variable": "Retail firm sample",
+    "definition": "All firms reporting retailing as their main activity in FIRM (six-digit industry code whose first four digits are NACE). Retail industries are NACE four-digit, except a finer definition for 'other retail sale in specialized stores' (5248). Excluded: NACE rev. 1 three-digit 522 (food, beverages and tobacco in specialized stores), 525 (second-hand goods), 526 (retail not in stores), 527 (repair) and 523 (pharmaceutical, medical, cosmetic goods), leaving 24 retail industries. Observations with implausible values, labour-productivity outliers (more than five standard deviations from the median) and outlying growth rates of dependent variables are dropped; firm-level regressions require at least one employee.",
+    "registers": [
+     "FIRM"
+    ],
+    "codes": "NACE rev. 1; excluded 522, 523, 525, 526, 527; 24 industries listed in Table A.3",
+    "source_type": "working paper",
+    "source_url": "https://www.bundesbank.de/resource/blob/743370/969688b0dfa791e9f8c02aae1279c078/mL/2018-06-15-dkp-19-data.pdf",
+    "source_location": "Section 3.2, footnotes 18-21 and 30; Table A.3"
+   },
+   {
+    "concept": "Trade and offshoring",
+    "variable": "Direct importer dummy (DIMP)",
+    "definition": "Equals one if the firm imports consumer goods from at least one non-EU15 market in year t, zero otherwise (the comparison group includes firms sourcing domestically or only from EU15). Consumer goods are defined by BEC codes merged to HS six-digit products. Non-EU15 imports are used to avoid Intrastat reporting thresholds (in 2002, DKK 2.5 million for exports and DKK 1.5 million for imports) and intra-firm trade of multinational retailers.",
+    "registers": [
+     "UHDI"
+    ],
+    "codes": "BEC 112, 122, 522, 61, 62, 63 (consumer goods); HS6",
+    "source_type": "working paper",
+    "source_url": "https://www.bundesbank.de/resource/blob/743370/969688b0dfa791e9f8c02aae1279c078/mL/2018-06-15-dkp-19-data.pdf",
+    "source_location": "Section 4 and 4.1; footnotes 3, 17 and 29"
+   },
+   {
+    "concept": "Trade and offshoring",
+    "variable": "Import starter (START) and matching",
+    "definition": "START equals one for firms that import in t but did not in t-1 and t-2, and zero for firms that did not import in any of the three years; only the first import event is used. A probit on lagged value added per employee (and its square), employees, total assets, lagged sales growth, the wage share in sales, and NACE four-digit and year dummies gives the propensity score; radius matching with caliper 0.001, common support and exact matching by year; ATTs from weighted regressions with firm-clustered errors.",
+    "registers": [
+     "FIRM",
+     "UHDI"
+    ],
+    "codes": "caliper 0.001",
+    "source_type": "working paper",
+    "source_url": "https://www.bundesbank.de/resource/blob/743370/969688b0dfa791e9f8c02aae1279c078/mL/2018-06-15-dkp-19-data.pdf",
+    "source_location": "Section 4.1, footnotes 36-37"
+   },
+   {
+    "concept": "Firm characteristics and productivity",
+    "variable": "Firm-level markup",
+    "definition": "Markups follow De Loecker and Warzynski (2012), using the output elasticity of labour from a translog value-added production function estimated separately by aggregated retail sector with an Ackerberg-Caves-Frazer control function (materials as proxy). Value added, labour, capital, materials and the wage bill come from FIRM; value added, materials and capital are deflated with the CPI, a material goods price deflator and a capital goods price deflator; first and last percentiles of the components are trimmed. Domestic sales, value added and wages are deflated with the CPI (base 2000).",
+    "registers": [
+     "FIRM"
+    ],
+    "codes": null,
+    "source_type": "working paper",
+    "source_url": "https://www.bundesbank.de/resource/blob/743370/969688b0dfa791e9f8c02aae1279c078/mL/2018-06-15-dkp-19-data.pdf",
+    "source_location": "Appendix A.9, footnotes 16 and 56"
+   },
+   {
+    "concept": "Firm characteristics and productivity",
+    "variable": "Retail chain and new shop",
+    "definition": "Shops belonging to each firm are identified from the branch-level IDAS data; a chain is a firm with more than one shop, and the new-shop dummy marks firms that increase their number of shops. For chain status, the matching sample is restricted to firms that were single-shop in t-1.",
+    "registers": [
+     "IDAS",
+     "FIRM"
+    ],
+    "codes": null,
+    "source_type": "working paper",
+    "source_url": "https://www.bundesbank.de/resource/blob/743370/969688b0dfa791e9f8c02aae1279c078/mL/2018-06-15-dkp-19-data.pdf",
+    "source_location": "Section 1; Section 4.2; Table 2 notes"
+   },
+   {
+    "concept": "Firm characteristics and productivity",
+    "variable": "Firm exit and small-firm indicator",
+    "definition": "Exit equals one if a firm active in t-1 resigns from the market in year t (from a resignation-date variable); the comparison group is firms active in both years. Small firms are those in the lowest 25th percentile of the total-assets distribution. Exit is related to the log value of non-EU15 consumer goods imports by retailers in the firm's sector (24 sectors), with sector-clustered and wild-bootstrap inference.",
+    "registers": [
+     "FIRM",
+     "UHDI"
+    ],
+    "codes": null,
+    "source_type": "working paper",
+    "source_url": "https://www.bundesbank.de/resource/blob/743370/969688b0dfa791e9f8c02aae1279c078/mL/2018-06-15-dkp-19-data.pdf",
+    "source_location": "Section 4.3, Table 10"
+   },
+   {
+    "concept": "Geography and neighbourhood",
+    "variable": "Local retail market and Herfindahl index",
+    "definition": "A local retail market is a region-sector pair. Regions are municipalities concorded across the 2007 reform (more than 270 to 98 municipalities) into 85 regions. Multi-shop firms' sales and assets are split across shops by each shop's employment share; shops of the same firm in a region and industry count as one. Industries 5211 and 5212 are excluded in 1999-2001 because their firms cannot be merged to IDAS; merged firms cover around 95% of retail sales in the other industries.",
+    "registers": [
+     "IDAS",
+     "FIRM"
+    ],
+    "codes": "85 regions; NACE 5211 and 5212 excluded 1999-2001",
+    "source_type": "working paper",
+    "source_url": "https://www.bundesbank.de/resource/blob/743370/969688b0dfa791e9f8c02aae1279c078/mL/2018-06-15-dkp-19-data.pdf",
+    "source_location": "Section 3.2; Sections 4.4-4.5, footnote 49"
+   },
+   {
+    "concept": "Trade and offshoring",
+    "variable": "Proxy for indirect imports",
+    "definition": "For each retail industry, the share of each directly imported variety (country by HS six-digit product) in the industry's direct imports, multiplied by imports of that variety by non-retail firms and summed over varieties. HS codes are concorded over time following Van Beveren et al. (2012).",
+    "registers": [
+     "UHDI"
+    ],
+    "codes": "HS6",
+    "source_type": "working paper",
+    "source_url": "https://www.bundesbank.de/resource/blob/743370/969688b0dfa791e9f8c02aae1279c078/mL/2018-06-15-dkp-19-data.pdf",
+    "source_location": "Section 4.6, footnote 51"
+   }
+  ]
+ },
+ "zh": {
+  "summary": "研究消费品进口增长如何影响丹麦零售商及地方零售市场结构，使用 Statistics Denmark 1999–2008 年的企业、对外贸易和门店层面数据，以及一个只有大型零售商和连锁店才能负担直接进口的模型。倾向得分匹配显示，开始进口的零售商销售额高 8%、利润高 6%、加成高 2%；进口增长还伴随着小型零售商退出增加和地方市场集中度上升。",
+  "variables": [
+   "处理：企业开始从 EU15 以外地区直接进口消费品（经倾向得分匹配的进口起始企业）",
+   "结果变量：国内销售额、利润和加成的对数（De Loecker–Warzynski 方法）",
+   "结果变量：成为连锁企业和开设新门店的概率",
+   "结果变量：企业退出，与零售商在行业层面自 EU15 以外地区的消费品进口相关联",
+   "结果变量：地方零售市场的生产率、加成、零售商数量和 Herfindahl 指数",
+   "比较：批发商和其他非零售企业间接进口的代理变量"
+  ],
+  "period": "1999–2008 年（1997–1998 年用于滞后项）",
+  "sample_size": "企业层面绩效回归 92,021 个观测值，退出回归 119,058 个，地方市场回归 13,697 个",
+  "sample": "以零售为主营业务、属于 24 个零售行业（NACE rev. 1）的丹麦企业，不包括食品专卖、二手商品、非店铺零售、维修以及药品和化妆品零售。"
+ },
+ "stages": {
+  "stops": [
+   "firm"
+  ],
+  "why": "Retail firms that start importing consumer goods, and the exit and concentration that follow in local retail markets."
+ },
+ "ack": "We are grateful to the Tuborg Research Centre for Globalisation and Firms (TGF) and its director, Philipp Schröder, for granting us access to the data used in this paper. The data builds on anonymized micro data sets owned by Statistics Denmark. We would like to thank Emek Basker, Matilde Bombardini, Peter Egger, Carsten Eckel, Stefan Goldbach, Jan Marcus, Arne Nagengast and audiences at the CESifo Global Economics Conference, the European Economic Association Conference, the ETSG Conference, the Aarhus-Kiel Workshop, the Göttingen International Economics Workshop and various seminars for very helpful comments and suggestions. The views expressed in this paper are those of the authors and do not necessarily coincide with the views of the Deutsche Bundesbank or the Eurosystem.",
+ "read": [
+  "/home/user/bdd-papers/papers/meinen2018/wp_latest_unknown_2018.pdf (Deutsche Bundesbank Discussion Paper 19/2018, June 2018; original https://www.bundesbank.de/resource/blob/743370/969688b0dfa791e9f8c02aae1279c078/mL/2018-06-15-dkp-19-data.pdf; full text incl. tables and appendix, via pdftotext -layout)",
+  "/home/user/bdd-papers/papers/meinen2018/wp_earliest_repec-research-papers-in-economics_2018.pdf (CESifo Working Paper 7099, June 2018; first pages only, to identify the version)",
+  "https://ideas.repec.org/a/eee/inecon/v115y2018icp99-114.html (published-article abstract only, Journal of International Economics 115, 99-114)"
+ ],
+ "notes": "Read the June 2018 Bundesbank discussion paper (latest open working-paper version); the published article is paywalled and the Aarhus University Pure copy is behind a bot check. The headline numbers in the summary (8%, 6%, 2%; exit of small retailers; local concentration) match the published abstract. Sample sizes are regression observation counts (Tables 4, 10, 11-12, A.1-A.2); the paper does not give a total number of firms. The registers are described as 'data sets available from Statistics Denmark', accessed through the Tuborg Research Centre for Globalisation and Firms. Table and section numbers may differ in the published version."
+}
