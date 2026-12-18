@@ -17,7 +17,7 @@
     <meta property="og:url" content="https://zhurt0.github.io/beautiful-danish-data/">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="css/styles.css?v=398a3fcb">
+    <link rel="stylesheet" href="css/styles.css?v=967b874b">
     <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 </head>
 <body>
@@ -91,7 +91,13 @@
     <section class="section intro">
         <div class="container">
             <h2 class="section-title">Suggestions and future directions</h2>
-            <p>We welcome suggestions and ideas for where this site should go next: a paper or register that is missing, a correction, or a new direction. Open an <a href="https://github.com/Zhurt0/beautiful-danish-data/issues" target="_blank" rel="noopener">issue on GitHub</a> or write to <a href="https://zhurt0.github.io/rentianzhu/">Rentian Zhu</a>.</p>
+            <p>We welcome suggestions and ideas for where this site should go next: a paper or register that is missing, a correction, or a new direction.</p>
+            <form class="suggest" action="https://github.com/Zhurt0/beautiful-danish-data/issues/new" method="get" target="_blank">
+                <input type="hidden" name="title" value="Suggestion">
+                <textarea name="body" rows="4" maxlength="4000" required placeholder="Write your suggestion here" aria-label="Your suggestion"></textarea>
+                <button type="submit" class="suggest-btn">Send suggestion</button>
+            </form>
+            <p class="note">Sending opens a GitHub issue with your text, ready to submit; you need a GitHub account. You can also write to <a href="https://zhurt0.github.io/rentianzhu/">Rentian Zhu</a>.</p>
         </div>
     </section>
     <script>/* old links pointed at papers on this page */ if (location.hash.length > 1 && !document.getElementById(location.hash.slice(1))) location.replace('papers.html' + location.hash);</script>

@@ -168,7 +168,8 @@ FOOTER = f"""    <footer>
 
 
 # front page only: the invitation above the footer, and the funding line in it
-SUGGEST = f'We welcome suggestions and ideas for where this site should go next: a paper or register that is missing, a correction, or a new direction. Open an <a href="https://github.com/Zhurt0/beautiful-danish-data/issues" target="_blank" rel="noopener">issue on GitHub</a> or write to <a href="{HOME}">Rentian Zhu</a>.'
+SUGGEST = "We welcome suggestions and ideas for where this site should go next: a paper or register that is missing, a correction, or a new direction."
+SUGGEST_NOTE = f'Sending opens a GitHub issue with your text, ready to submit; you need a GitHub account. You can also write to <a href="{HOME}">Rentian Zhu</a>.'
 TOKENS = "The AI tokens used to build this site were funded by Anders Humlum."
 
 NOT_FOUND = "Not stated in the sources checked"
@@ -346,6 +347,12 @@ def build_index():
         <div class="container">
             <h2 class="section-title">Suggestions and future directions</h2>
             <p>{SUGGEST}</p>
+            <form class="suggest" action="https://github.com/Zhurt0/beautiful-danish-data/issues/new" method="get" target="_blank">
+                <input type="hidden" name="title" value="Suggestion">
+                <textarea name="body" rows="4" maxlength="4000" required placeholder="Write your suggestion here" aria-label="Your suggestion"></textarea>
+                <button type="submit" class="suggest-btn">Send suggestion</button>
+            </form>
+            <p class="note">{SUGGEST_NOTE}</p>
         </div>
     </section>
     <script>/* old links pointed at papers on this page */ if (location.hash.length > 1 && !document.getElementById(location.hash.slice(1))) location.replace('papers.html' + location.hash);</script>
