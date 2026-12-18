@@ -168,8 +168,8 @@ FOOTER = f"""    <footer>
 
 
 # front page only: the invitation above the footer, and the funding line in it
-SUGGEST = "We welcome suggestions and ideas for where this site should go next: a paper or register that is missing, a correction, or a new direction."
-SUGGEST_NOTE = f'Sending opens a GitHub issue with your text, ready to submit; you need a GitHub account. You can also write to <a href="{HOME}">Rentian Zhu</a>.'
+SUGGEST = "Suggestions, corrections and ideas for new directions are welcome."
+SUGGEST_NOTE = "Opens a public GitHub issue; a GitHub account is needed."
 TOKENS = "The AI tokens used to build this site were funded by Anders Humlum."
 
 NOT_FOUND = "Not stated in the sources checked"
@@ -349,10 +349,21 @@ def build_index():
             <p>{SUGGEST}</p>
             <form class="suggest" action="https://github.com/Zhurt0/beautiful-danish-data/issues/new" method="get" target="_blank">
                 <input type="hidden" name="title" value="Suggestion">
-                <textarea name="body" rows="4" maxlength="4000" required placeholder="Write your suggestion here" aria-label="Your suggestion"></textarea>
-                <button type="submit" class="suggest-btn">Send suggestion</button>
+                <input type="text" id="sg-name" maxlength="100" required autocomplete="name" placeholder="Name" aria-label="Name">
+                <input type="email" id="sg-email" maxlength="200" required autocomplete="email" placeholder="Email" aria-label="Email">
+                <textarea name="body" rows="2" maxlength="4000" required placeholder="Your suggestion" aria-label="Your suggestion"></textarea>
+                <div class="suggest-foot"><button type="submit" class="suggest-btn">Send</button><p class="suggest-note">{SUGGEST_NOTE}</p></div>
             </form>
-            <p class="note">{SUGGEST_NOTE}</p>
+            <script>
+            /* the form opens a new GitHub issue with the text, name and email filled in; without scripts only the text is passed */
+            document.querySelector('.suggest').addEventListener('submit', function (ev) {{
+                ev.preventDefault();
+                var f = this, name = document.getElementById('sg-name').value.trim(), mail = document.getElementById('sg-email').value.trim();
+                var url = f.action + '?title=' + encodeURIComponent('Suggestion from ' + name) + '&body=' + encodeURIComponent(f.body.value.trim() + '\\n\\nName: ' + name + '\\nEmail: ' + mail);
+                var w = window.open(url, '_blank');
+                if (w) w.opener = null; else location.href = url;
+            }});
+            </script>
         </div>
     </section>
     <script>/* old links pointed at papers on this page */ if (location.hash.length > 1 && !document.getElementById(location.hash.slice(1))) location.replace('papers.html' + location.hash);</script>

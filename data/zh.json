@@ -1819,11 +1819,12 @@
   "Top {0} and other journals": "Top {0} 与其他期刊",
   "Suggestions and future directions": "建议与未来方向",
   "The AI tokens used to build this site were funded by Anders Humlum.": "本站制作所用的 AI token 由 Anders Humlum 资助。",
-  "We welcome suggestions and ideas for where this site should go next: a paper or register that is missing, a correction, or a new direction.": "欢迎提出建议，也欢迎告诉我们本站下一步该往哪里走：遗漏的论文或登记数据、需要更正的地方，或是新的方向。",
-  "Sending opens a GitHub issue with your text, ready to submit; you need a GitHub account. You can also write to <a href=\"https://zhurt0.github.io/rentianzhu/\">Rentian Zhu</a>.": "点击发送会打开一个已填好内容的 GitHub issue，确认后提交即可（需要 GitHub 账号）。也可以直接联系 <a href=\"https://zhurt0.github.io/rentianzhu/\">Rentian Zhu（朱任天）</a>。",
-  "Write your suggestion here": "在这里写下你的建议",
   "Your suggestion": "你的建议",
-  "Send suggestion": "发送建议"
+  "Suggestions, corrections and ideas for new directions are welcome.": "欢迎提出建议、更正，以及对新方向的想法。",
+  "Opens a public GitHub issue; a GitHub account is needed.": "将打开一个公开的 GitHub issue，需要 GitHub 账号。",
+  "Name": "姓名",
+  "Email": "邮箱",
+  "Send": "发送"
  },
  "js": {
   "Age": "年龄",

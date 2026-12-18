@@ -16,7 +16,7 @@
     <meta property="og:title" content="Beautiful Danish Data | 使用丹麦行政数据的论文">
     <meta property="og:description" content="基于丹麦行政登记数据、发表于主要期刊的经济学论文摘要，按期刊、主题和变量整理。">
     <meta property="og:url" content="https://zhurt0.github.io/beautiful-danish-data/zh/">
-    <link rel="stylesheet" href="../css/styles.css?v=967b874b">
+    <link rel="stylesheet" href="../css/styles.css?v=13605160">
 </head>
 <body>
     <header>
@@ -89,13 +89,24 @@
     <section class="section intro">
         <div class="container">
             <h2 class="section-title">建议与未来方向</h2>
-            <p>欢迎提出建议，也欢迎告诉我们本站下一步该往哪里走：遗漏的论文或登记数据、需要更正的地方，或是新的方向。</p>
+            <p>欢迎提出建议、更正，以及对新方向的想法。</p>
             <form class="suggest" action="https://github.com/Zhurt0/beautiful-danish-data/issues/new" method="get" target="_blank">
                 <input type="hidden" name="title" value="Suggestion">
-                <textarea name="body" rows="4" maxlength="4000" required placeholder="在这里写下你的建议" aria-label="你的建议"></textarea>
-                <button type="submit" class="suggest-btn">发送建议</button>
+                <input type="text" id="sg-name" maxlength="100" required autocomplete="name" placeholder="姓名" aria-label="姓名">
+                <input type="email" id="sg-email" maxlength="200" required autocomplete="email" placeholder="邮箱" aria-label="邮箱">
+                <textarea name="body" rows="2" maxlength="4000" required placeholder="你的建议" aria-label="你的建议"></textarea>
+                <div class="suggest-foot"><button type="submit" class="suggest-btn">发送</button><p class="suggest-note">将打开一个公开的 GitHub issue，需要 GitHub 账号。</p></div>
             </form>
-            <p class="note">点击发送会打开一个已填好内容的 GitHub issue，确认后提交即可（需要 GitHub 账号）。也可以直接联系 <a href="https://zhurt0.github.io/rentianzhu/">Rentian Zhu（朱任天）</a>。</p>
+            <script>
+            /* the form opens a new GitHub issue with the text, name and email filled in; without scripts only the text is passed */
+            document.querySelector('.suggest').addEventListener('submit', function (ev) {
+                ev.preventDefault();
+                var f = this, name = document.getElementById('sg-name').value.trim(), mail = document.getElementById('sg-email').value.trim();
+                var url = f.action + '?title=' + encodeURIComponent('Suggestion from ' + name) + '&body=' + encodeURIComponent(f.body.value.trim() + '\n\nName: ' + name + '\nEmail: ' + mail);
+                var w = window.open(url, '_blank');
+                if (w) w.opener = null; else location.href = url;
+            });
+            </script>
         </div>
     </section>
     <script>/* old links pointed at papers on this page */ if (location.hash.length > 1 && !document.getElementById(location.hash.slice(1))) location.replace('papers.html' + location.hash);</script>
