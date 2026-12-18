@@ -1,0 +1,5551 @@
+{
+ "packages": 83,
+ "with_register": 58,
+ "registers": {
+  "BEF": {
+   "title": "Befolkningen",
+   "papers": [
+    "agersnap2020",
+    "andersen2020",
+    "andersen2022",
+    "andersen2023",
+    "andersen2024",
+    "andersen2024restat",
+    "andersen2026app",
+    "anker2021",
+    "arendt2025",
+    "bargain2024",
+    "crawley2023",
+    "dustmann2024",
+    "dustmann2024app",
+    "epper2020",
+    "eshaghnia2025",
+    "faccini2026",
+    "fadlon2019",
+    "fadlon2021",
+    "fadlon2026",
+    "foged2024",
+    "humlum2025",
+    "jakobsen2020",
+    "jakobsen2026",
+    "jensen2025",
+    "jensen2026aer",
+    "johannesen2026",
+    "kleven2019",
+    "kleven2025",
+    "kreiner2020restat",
+    "serena2025",
+    "taubinsky2026"
+   ],
+   "variables": {
+    "PNR": 31,
+    "KOEN": 27,
+    "ALDER": 25,
+    "KOM": 24,
+    "CIVST": 22,
+    "FAR_ID": 21,
+    "MOR_ID": 21,
+    "FAMILIE_ID": 19,
+    "FOED_DAG": 18,
+    "IE_TYPE": 16,
+    "AEGTE_ID": 12,
+    "OPR_LAND": 9,
+    "BOP_VFRA": 8,
+    "CIV_VFRA": 8,
+    "FAMILIE_TYPE": 8,
+    "PLADS": 7,
+    "STATSB": 6,
+    "E_FAELLE_ID": 6,
+    "ADRESSE_ID": 4,
+    "FOEDREG_KODE": 4,
+    "CPRTJEK": 4,
+    "CPRTYPE": 4,
+    "VAN_VTIL": 3,
+    "ANTBOERNH": 3,
+    "FM_MARK": 3,
+    "ANTBOERNF": 3,
+    "HUSTYPE": 2,
+    "SENESTE_INDVANDRING": 1,
+    "ANTPERSH": 1,
+    "BETALINGSKOM": 1,
+    "REFERENCETID": 1,
+    "FOERSTE_INDVANDRING": 1
+   }
+  },
+  "IND": {
+   "title": "Indkomst",
+   "papers": [
+    "agersnap2020",
+    "andersen2018restat",
+    "andersen2020",
+    "andersen2022",
+    "andersen2023",
+    "andersen2024restat",
+    "andersen2026app",
+    "arendt2025",
+    "bertheau2023",
+    "bruze2024",
+    "crawley2023",
+    "dahl2024",
+    "dustmann2024",
+    "dustmann2024app",
+    "eshaghnia2025",
+    "faccini2026",
+    "he2025",
+    "humlum2025",
+    "jakobsen2026",
+    "jensen2014restat",
+    "jensen2025",
+    "jensen2026aer",
+    "johannesen2026",
+    "kleven2019",
+    "kleven2025",
+    "serena2025",
+    "taubinsky2026"
+   ],
+   "variables": {
+    "PNR": 27,
+    "QAKTIVF_NY05": 15,
+    "QPASSIVN": 15,
+    "LOENMV_13": 14,
+    "ERHVERVSINDK_13": 12,
+    "BRUTTO": 11,
+    "KURSAKT": 11,
+    "OBLAKT": 11,
+    "PERINDKIALT_13": 11,
+    "BANKGAELD": 11,
+    "PANTGAELD": 11,
+    "BANKAKT": 10,
+    "FORMREST_NY05": 10,
+    "OBLGAELD": 10,
+    "PANTAKT": 10,
+    "KOEJD": 9,
+    "LOENMV": 9,
+    "DISPON_13": 6,
+    "EJENDOMSVURDERING": 6,
+    "NETOVSKUD_13": 6,
+    "QAKTIVF": 6,
+    "QPASSIV": 6,
+    "PERINDKIALT": 6,
+    "ERHVERVSINDK_GL": 6,
+    "OFF_OVERFORSEL_13": 5,
+    "LEJEV_EGEN_BOLIG": 5,
+    "OVERFORSINDK": 5,
+    "SKATMVIALT_13": 5,
+    "QANDPENS": 5,
+    "RENTUPRI": 5,
+    "FRADRAG": 5,
+    "KONTANTHJ_13": 4,
+    "FORMUEINDK_BRUTTO": 4,
+    "FORMUEINDK_NY": 4,
+    "RENTUDGPR": 4,
+    "AKTIEINDK": 4,
+    "ARBLHUMV": 4,
+    "INDESTPI": 4,
+    "QTILPENS": 4,
+    "QTJPENS": 4,
+    "RNTUDIOV": 4,
+    "DISPON_NY": 4,
+    "ERHVERVSINDK": 4,
+    "NETOVSKUD_GL": 4,
+    "ARBLHU": 4,
+    "DAGPENGE_KONTANT_13": 3,
+    "STIP": 3,
+    "QSPLINDK": 3,
+    "SKATFRIYD": 3,
+    "PENBPA": 3,
+    "PENBPB": 3,
+    "PENSBLB2": 3,
+    "PENSBLB7": 3,
+    "QRENTIND": 3,
+    "RENTUDIO": 3,
+    "RENTVIRK": 3,
+    "RESUINK_13": 3,
+    "RNTIOVIR": 3,
+    "RNTUDSTU": 3,
+    "RUDGBANK": 3,
+    "UDLAKT": 3,
+    "UDPRIGAEL": 3,
+    "KONT_GL": 3,
+    "NETOVSKUD": 3,
+    "ANDOVERFORSEL": 3,
+    "KONTHJ": 3,
+    "QPENSIALT": 3,
+    "RENTEINDK": 3,
+    "CPRTJEK": 3,
+    "CPRTYPE": 3,
+    "KORSTOETT": 3,
+    "QRENTUD2": 3,
+    "SLUSKAT": 2,
+    "KORYDIAL": 2,
+    "TILBTOT": 2,
+    "KONTSKFRI": 2,
+    "QPENSNY": 2,
+    "PERINDKP": 2,
+    "OFFPENS": 2,
+    "PERSONINDK": 2,
+    "ANDBISTANDYD": 2,
+    "SAMLINK_NY": 2,
+    "ADAGP": 2,
+    "QAKTSKA": 2,
+    "BESKST": 2,
+    "BESKST13": 2,
+    "OMFANG": 2,
+    "OVRIG_KONTANTHJALP_13": 1,
+    "QBISTYD2": 1,
+    "OFFPENS_EFTERLON_13": 1,
+    "OVRIG_OVERFORSEL_13": 1,
+    "SKATTOT_13": 1,
+    "SKATTOT_NY": 1,
+    "UNDERHOL": 1,
+    "KURSGEVINSTER": 1,
+    "ANDAKAS": 1,
+    "EFTLOEN": 1,
+    "OVERG": 1,
+    "OVSKEJD02_NY": 1,
+    "OVSKEJD07": 1,
+    "RESUINK_GL": 1,
+    "SKATMVIALT_NY": 1,
+    "VARMEHJALP": 1,
+    "FAGFKDB": 1,
+    "ARBFORS": 1,
+    "PRIVAT_PENSION_13": 1,
+    "QPENSPRI": 1,
+    "SYG_BARSEL_13": 1,
+    "ADAGPAGN": 1,
+    "KHFLYGT": 1,
+    "LEDIGHEDSYDELSE": 1,
+    "QEFTLON": 1,
+    "REVAL": 1,
+    "AFHFORM": 1,
+    "AMTSSK": 1,
+    "ATPABES": 1,
+    "BDAGP": 1,
+    "BUNSKA": 1,
+    "CORFRYNS": 1,
+    "FOSFUFRD": 1,
+    "FRADRAGBES": 1,
+    "HONNY": 1,
+    "INDSKIB": 1,
+    "KAPINDKP": 1,
+    "KAPITIALT": 1,
+    "KAPITVIRK": 1,
+    "KAPPENS": 1,
+    "KMSKAT": 1,
+    "LIGNFRDP": 1,
+    "MLLSKA": 1,
+    "NYSTGR": 1,
+    "OVSKEJD": 1,
+    "PFRDKM": 1,
+    "PFRDST": 1,
+    "SAMSKAT": 1,
+    "SKPLDGAN": 1,
+    "SLUTBID": 1,
+    "ST12PCT": 1,
+    "ST22PCT": 1,
+    "ST6PCT": 1,
+    "STSKAT": 1,
+    "SUNDHEDSBIDRAG": 1,
+    "TOPSKA": 1,
+    "UDLFAKF": 1,
+    "UDLOEN": 1,
+    "UDLSKAT": 1,
+    "VIRKKOD": 1
+   }
+  },
+  "FAIN": {
+   "title": "Husstande og familier",
+   "papers": [
+    "agersnap2020",
+    "andersen2026app",
+    "dustmann2021",
+    "dustmann2024",
+    "dustmann2024app",
+    "eshaghnia2025",
+    "fadlon2019",
+    "fadlon2021",
+    "gruber2021",
+    "jakobsen2020",
+    "jakobsen2026",
+    "jensen2025",
+    "jensen2026aer",
+    "kleven2014aej",
+    "kleven2019",
+    "kleven2025",
+    "kreiner2016"
+   ],
+   "variables": {
+    "PNR": 17,
+    "ALDER": 15,
+    "KOM": 15,
+    "CIVST": 14,
+    "KOEN": 13,
+    "FAR_ID": 12,
+    "MOR_ID": 12,
+    "BOPIKOM": 10,
+    "C_FAELLE_ID": 7,
+    "C_FAMILIE_ID": 6,
+    "AEGTEFAELLE_ID": 5,
+    "ADRDATO": 4,
+    "C_STATUS": 4,
+    "CIVDATO": 3,
+    "STATSB": 2,
+    "D_FAMILIE_ID": 2,
+    "D_TYPE": 2,
+    "C_TYPE": 2,
+    "FMMARK": 1
+   }
+  },
+  "UDDA": {
+   "title": "Uddannelser (BUE)",
+   "papers": [
+    "andersen2020",
+    "andersen2022",
+    "andersen2024restat",
+    "andersen2026app",
+    "anker2021",
+    "arendt2025",
+    "bargain2024",
+    "crawley2023",
+    "daysal2022",
+    "dustmann2024app",
+    "faccini2026",
+    "fadlon2021",
+    "humlum2025",
+    "jensen2025",
+    "jensen2026aer",
+    "kleven2019",
+    "taubinsky2026"
+   ],
+   "variables": {
+    "HFAUDD": 17,
+    "PNR": 17,
+    "HF_VFRA": 8,
+    "UDD": 8,
+    "HF_KILDE": 5,
+    "IG_VFRA": 3,
+    "ALMAUDD": 2,
+    "ALM_VFRA": 2,
+    "ERHAUDD": 2,
+    "ERH_VFRA": 2,
+    "IGINSTNR": 2,
+    "HFINSTNR": 1,
+    "ERHINSTNR": 1,
+    "CPRTJEK": 1,
+    "CPRTYPE": 1
+   }
+  },
+  "IDAP": {
+   "title": "IDA persondata",
+   "papers": [
+    "andersen2023",
+    "andersen2024restat",
+    "arendt2025",
+    "bertheau2023",
+    "crawley2023",
+    "epper2020",
+    "faccini2026",
+    "fadlon2021",
+    "foged2024",
+    "humlum2025",
+    "hummels2014",
+    "jensen2026aer",
+    "kleven2019",
+    "kleven2021"
+   ],
+   "variables": {
+    "PNR": 14,
+    "PSTILL": 7,
+    "ARLEDGR": 6,
+    "ERHVER": 5,
+    "ERHVER79": 5,
+    "LEDIGHED_BRUTTO": 4,
+    "KON": 4,
+    "LONIND": 4,
+    "PSOC_STATUS_KODE": 4,
+    "ATPXX": 4,
+    "ARLEDGR_BRUTTO": 2,
+    "SAMLET_SMALT_LOEN_BELOEB": 2,
+    "CPRTJEK": 1,
+    "CPRTYPE": 1,
+    "SATP79": 1,
+    "PENSALD": 1,
+    "SSTILL": 1,
+    "ALDERNOV": 1,
+    "LEDDEL": 1,
+    "LEDFULD": 1,
+    "LEDIGHED_NETTO": 1,
+    "SAMLET_BREDT_LOEN_BELOEB": 1,
+    "SLON": 1,
+    "ARLEDGR_NETTO": 1,
+    "ATPAR": 1
+   }
+  },
+  "RAS": {
+   "title": "Registerbaserede arbejdsstyrkestatistik",
+   "papers": [
+    "anker2021",
+    "arendt2025",
+    "bargain2024",
+    "dustmann2021",
+    "dustmann2024",
+    "dustmann2024app",
+    "fadlon2016",
+    "kleven2019",
+    "kleven2021",
+    "kleven2025"
+   ],
+   "variables": {
+    "PNR": 10,
+    "KOEN": 8,
+    "NOVPRIO": 7,
+    "IE_TYPE": 6,
+    "SOCSTIL_KODE": 6,
+    "SOC_STATUS_KODE": 5,
+    "OPR_LAND": 5,
+    "ARBGNR": 4,
+    "PRIMAER_STATUS_KODE": 4,
+    "ARB_HOVED_BRA_DB07": 3,
+    "BRANCHE_KODE": 3,
+    "CVRNR": 3,
+    "I_BEFOLKNINGEN_KODE": 3,
+    "ARBSTIL": 2,
+    "ANSFRA": 2,
+    "ANSTIL": 2,
+    "ARBNR": 2,
+    "HELTID_DELTID_KODE": 2,
+    "LOENBLB": 2,
+    "ARBRANCE": 2,
+    "CPRTJEK": 2,
+    "CPRTYPE": 2,
+    "HELARKOD": 1,
+    "SENR": 1,
+    "AKASSE_RAS": 1,
+    "BRANCHE_77": 1,
+    "FORSKAT_RAS": 1,
+    "NYARB": 1,
+    "NYSTIL": 1,
+    "AFSTAND": 1,
+    "ARB_BEL_KOM_KODE": 1,
+    "ARB_DST_ADGANGSADRESSE": 1,
+    "ARB_DST_ENHEDSADRESSE": 1,
+    "ARB_SEKTORKODE": 1,
+    "ATP_BELOEB": 1,
+    "BOPAEL_ADGANGSADRESSE": 1,
+    "BOPAEL_ENHEDSADRESSE": 1,
+    "BOPAEL_KOM_KODE": 1,
+    "BREDT_LOENBELOEB": 1,
+    "BREDT_LOENBELOEB_EBS": 1,
+    "DISCO_KODE": 1,
+    "DISCO_MATCHPRIO_KODE": 1,
+    "DISCO_RAS_KODE": 1,
+    "DSKOD": 1,
+    "FIKTIV_ARB_KODE": 1,
+    "HELTID_32_KODE": 1,
+    "LOENTIMER": 1,
+    "OK_NR": 1,
+    "SMALT_LOENBELOEB": 1,
+    "STOETTE_BESK_KODE": 1,
+    "TILSTAND_GRAD_AAR_AMR": 1,
+    "TILSTAND_KODE_AMR": 1
+   }
+  },
+  "IDAN": {
+   "title": "IDA ansættelser",
+   "papers": [
+    "andersen2026app",
+    "bertheau2023",
+    "crawley2023",
+    "dustmann2024",
+    "fadlon2019",
+    "jensen2025",
+    "jensen2026aer",
+    "kleven2025",
+    "olney2021"
+   ],
+   "variables": {
+    "PNR": 9,
+    "KOM": 8,
+    "CVRNR": 6,
+    "LBNR": 6,
+    "ARBGNR": 5,
+    "JOBLON": 5,
+    "TIMELON": 5,
+    "STILL": 5,
+    "TYPE_2008": 5,
+    "TILKNYT": 4,
+    "TLONKVAL": 4,
+    "ARB_HOVED_BRA_DB07": 4,
+    "LOENTIMER": 4,
+    "SMALT_LOEN_BELOEB": 4,
+    "ANSAAR": 3,
+    "ANSDAGE": 3,
+    "JOBKAT": 3,
+    "PERSBRC": 3,
+    "DISCO_KODE": 3,
+    "ARB_SEKTORKODE": 3,
+    "PERSBRC07": 2,
+    "ARBNR": 2,
+    "ANSDAGE_2008": 2,
+    "SOC_STATUS_KODE": 2,
+    "BRED_TIMELOEN": 2,
+    "JOBATP": 2,
+    "STOETTE_BESK_KODE": 2,
+    "CPRTJEK": 1,
+    "CPRTYPE": 1,
+    "LONMFREM": 1,
+    "LONMTILB": 1,
+    "BREDT_LOEN_BELOEB": 1,
+    "ANSXFREM": 1,
+    "ANSXTILB": 1,
+    "ARBLED": 1,
+    "ARBSTK": 1,
+    "ATP_BELOEB": 1,
+    "BRUTTO_GRADAAR": 1,
+    "BRUTTO_LEDIGHED": 1,
+    "DISCO_MATCHPRIO_KODE": 1,
+    "NETTO_GRADAAR": 1,
+    "NETTO_LEDIGHED": 1,
+    "OPGIKOM": 1,
+    "SMAL_TIMELOEN": 1
+   }
+  },
+  "AKM": {
+   "title": "Arbejdsklassifikationsmodulet",
+   "papers": [
+    "andersen2024restat",
+    "andersen2026app",
+    "bertheau2023",
+    "crawley2023",
+    "faccini2026",
+    "jensen2025",
+    "jensen2026aer",
+    "kleven2025"
+   ],
+   "variables": {
+    "PNR": 8,
+    "SOCIO13": 5,
+    "SOCIO": 3,
+    "DISCOALLE_INDK": 3,
+    "BESKST": 2,
+    "BESKST13": 2,
+    "DISCO_ALLE_INDK_13": 2,
+    "OMFANG": 2,
+    "DISCO08_LOEN_INDK": 2,
+    "DISCOLOEN_INDK": 2,
+    "NACE": 1,
+    "TYP": 1,
+    "FUNK_TIMEANT": 1,
+    "DISCO08_ALLE_INDK": 1,
+    "DISCO08_ALLE_INDK_13": 1,
+    "DISCOTYP": 1,
+    "NYSTGR": 1,
+    "SOCIO02": 1,
+    "SOCIO_GL": 1,
+    "SENR": 1,
+    "DISCO08_SEL_INDK": 1,
+    "DISCOSEL_INDK": 1
+   }
+  },
+  "KRAF": {
+   "title": "Kriminalstatistik afgørelser",
+   "papers": [
+    "andersen2026app",
+    "anker2021",
+    "dustmann2021",
+    "dustmann2024",
+    "dustmann2024app",
+    "eshaghnia2025",
+    "jensen2025"
+   ],
+   "variables": {
+    "JOURNR": 7,
+    "PNR": 7,
+    "AFG_AFGOEDTO": 5,
+    "AFG_GER7": 4,
+    "AFG_UBSTRFLG": 4,
+    "AFG_UBSTRFKO": 4,
+    "AFG_AFGTYP3": 3,
+    "AFG_ANKEDTO": 3,
+    "AFG_AFGTYPKO": 2,
+    "AFG_BSTRFLGD": 2,
+    "AFG_BSTRFKOD": 2,
+    "CPRTJEK": 2,
+    "CPRTYPE": 2,
+    "AFG_AFGRETKO": 1,
+    "AFG_DAGBOANT": 1,
+    "AFG_DAGBOBEL": 1,
+    "AFG_BOEDEBLB": 1,
+    "AFG_AFGALD": 1
+   }
+  },
+  "KRSI": {
+   "title": "Kriminalstatistik sigtelser",
+   "papers": [
+    "andersen2026app",
+    "anker2021",
+    "bargain2024",
+    "dustmann2021",
+    "dustmann2024",
+    "dustmann2024app",
+    "jensen2025"
+   ],
+   "variables": {
+    "JOURNR": 7,
+    "PNR": 7,
+    "SIG_GER1DTO": 6,
+    "SIG_SIGTDTO": 5,
+    "SIG_GER7": 4,
+    "SIG_GER2DTO": 4,
+    "CPRTJEK": 2,
+    "CPRTYPE": 2,
+    "SIG_INRMARK": 1
+   }
+  },
+  "LMDB": {
+   "title": "Lægemiddeldatabasen",
+   "papers": [
+    "daysal2022",
+    "fadlon2019",
+    "fadlon2026",
+    "hummels2025",
+    "jensen2026aer",
+    "kristiansen2025",
+    "serena2025"
+   ],
+   "variables": {
+    "ATC": 7,
+    "EKSD": 6,
+    "KOM": 5,
+    "ATC4": 3,
+    "VOLUME": 3,
+    "ATC3": 3,
+    "PTP": 3,
+    "APK": 2,
+    "ATC2": 2,
+    "EKSP": 2,
+    "SEKTOR": 2,
+    "RECU": 1,
+    "ATC1": 1,
+    "PATT": 1,
+    "VNR": 1,
+    "PACKSIZE": 1,
+    "VOLTYPECODE": 1,
+    "IBGP": 1
+   }
+  },
+  "BOL": {
+   "title": "Boligtællingen",
+   "papers": [
+    "andersen2022",
+    "andersen2024restat",
+    "crawley2023",
+    "dustmann2021",
+    "faccini2026",
+    "gruber2021"
+   ],
+   "variables": {
+    "BOPIKOM": 6,
+    "KOM": 6,
+    "EJENDOMSNUMMER": 4,
+    "EJERFORHOLD": 4,
+    "BOLIGTYPE": 3,
+    "EJERLEJLIGHED": 3,
+    "SAMLET_AREAL": 3,
+    "DUBLET": 2,
+    "BOLIGAREAL": 2,
+    "UDLEJNINGSFORHOLD": 2,
+    "AMT": 2,
+    "BYKODE": 1,
+    "KVMBEB": 1,
+    "ANTAL_VAERELSER": 1,
+    "BADEFORHOLD": 1,
+    "BEBYGGET_AREAL_BYG": 1,
+    "BOLIGAREAL_BYG": 1,
+    "BYSTOERRELSESKODE": 1,
+    "EJERLEJLIGHEDSNUMMER": 1,
+    "ENHEDSANVENDELSE": 1,
+    "KAELDERAREAL_M_125_BYG": 1,
+    "KAELDERETAGEAREAL_BYG": 1,
+    "KOEKKENFORHOLD": 1,
+    "OPFOERELSESAAR": 1,
+    "POSTNUMMER": 1,
+    "SOGNEKODE": 1,
+    "TOILETFORHOLD": 1
+   }
+  },
+  "UDFK": {
+   "title": "Grundskolekarakterer",
+   "papers": [
+    "daysal2022",
+    "daysal2026",
+    "dustmann2024app",
+    "eshaghnia2025",
+    "humlum2025",
+    "kreiner2020restat"
+   ],
+   "variables": {
+    "PNR": 6,
+    "SKOLEAAR": 6,
+    "GRUNDSKOLEFAG": 5,
+    "GRUNDSKOLEKARAKTER": 5,
+    "FAGDISCIPLIN": 4,
+    "KLTRIN": 4,
+    "INSTNR": 3,
+    "KLASSETYPE": 2,
+    "PROEVEART": 2,
+    "FAGKODE": 2,
+    "KLBETEGN": 2,
+    "OPR_KARAKTER": 2,
+    "PROEVEFORM": 2,
+    "GRUNDSKOLENIVEAU": 2,
+    "BEDOEMMELSESFORM": 1,
+    "CPRTJEK": 1,
+    "CPRTYPE": 1,
+    "KARAKTERAARSAG": 1,
+    "SKALA": 1
+   }
+  },
+  "FIRM": {
+   "title": "Generel firmastatistik",
+   "papers": [
+    "bertheau2023",
+    "buus2025",
+    "hummels2014",
+    "hummels2025",
+    "olney2021",
+    "renkin2024"
+   ],
+   "variables": {
+    "CVRNR": 6,
+    "GF_OMS": 5,
+    "GF_EGUL": 3,
+    "JKOD": 3,
+    "GF_AARSV": 3,
+    "GF_VTV": 3,
+    "GF_AINV": 2,
+    "GF_BRANCHE_93": 2,
+    "GF_AARE": 2,
+    "GF_AT": 2,
+    "GF_NACE_DB07": 2,
+    "GF_EKSP": 2,
+    "GF_AINV_1": 1,
+    "GF_EGUL_1": 1,
+    "GF_KOM_KODE_2": 1,
+    "GF_OMS_1": 1,
+    "GF_GR019_DB07": 1,
+    "GF_GR036_DB07": 1,
+    "GF_GR127_DB07": 1,
+    "GF_IMPORT": 1,
+    "GF_AARSV_1": 1,
+    "GF_FUNK_KODE_1": 1,
+    "GF_KOM_KODE_1": 1,
+    "GF_LGAGMV_1": 1,
+    "GF_VIRKFKOD_1": 1,
+    "JUR_FUNKKODE": 1,
+    "GF_ANSATTE": 1,
+    "GF_BAGATEL": 1,
+    "GF_RFEP": 1,
+    "JUR_BEL_KOM_KODE": 1,
+    "JUR_FRA_DATO": 1,
+    "JUR_VIRK_FORM": 1
+   }
+  },
+  "EJER": {
+   "title": "Ejere af ejendomme",
+   "papers": [
+    "andersen2022",
+    "andersen2023",
+    "andersen2024restat",
+    "crawley2023",
+    "druedahl2022",
+    "faccini2026"
+   ],
+   "variables": {
+    "EJERPCT": 6,
+    "PNR": 6,
+    "KOM": 5,
+    "EJENDOMSNUMMER": 4,
+    "EJERSTART_DTO_TXT": 4,
+    "SENR": 3,
+    "EJERSTART_DTO": 2,
+    "LEJEKOD": 1,
+    "EJERFORHKOD": 1
+   }
+  },
+  "PENSFORM": {
+   "title": "Pensionsformuer",
+   "papers": [
+    "andersen2018restat",
+    "andersen2024restat",
+    "crawley2023",
+    "epper2020",
+    "faccini2026",
+    "johannesen2026"
+   ],
+   "variables": {
+    "PENSDEPOTBLB": 6,
+    "PNR": 6,
+    "ANDAKKRGUBLB": 5,
+    "ANDKOLBONUSBLB": 5,
+    "ANDSAEBONUSBLB": 5,
+    "GARANYDELSBLB": 4,
+    "CPSSKATKOD": 3,
+    "SSKTYPKOD": 3
+   }
+  },
+  "REAL": {
+   "title": "Boligfinansiering",
+   "papers": [
+    "andersen2020",
+    "andersen2022",
+    "andersen2023",
+    "andersen2024restat",
+    "crawley2023",
+    "faccini2026"
+   ],
+   "variables": {
+    "AFSLUT": 6,
+    "AFSTART": 6,
+    "BIDRAG": 6,
+    "EJDKOM": 6,
+    "EJDNR": 6,
+    "EJENDOM": 6,
+    "HOVEDKNT": 6,
+    "LAANDATO": 6,
+    "LAANNR": 6,
+    "LOBETID": 6,
+    "LTIDREST": 6,
+    "LTV": 6,
+    "PNR": 6,
+    "RBTYPE": 6,
+    "RENTE": 6,
+    "RESTOBL": 6,
+    "RLOFT": 6,
+    "RNTBIND": 6,
+    "RSTSEP45": 6,
+    "TERMINER": 6,
+    "RSTJN105": 4,
+    "AFMULIG": 3,
+    "RLOFTUDL": 2,
+    "VALUTA": 2
+   }
+  },
+  "KRAN": {
+   "title": "Kriminalstatistik anmeldelser",
+   "papers": [
+    "andersen2026app",
+    "anker2021",
+    "dustmann2021",
+    "dustmann2024",
+    "dustmann2024app"
+   ],
+   "variables": {
+    "ANM_GER7": 5,
+    "JOURNR": 5,
+    "ANM_REGDATO": 4,
+    "ANM_SIGTDATO": 4,
+    "ANM_STARTDTO": 4,
+    "ANM_SLUTDATO": 3,
+    "ANM_KOMKOD": 1
+   }
+  },
+  "DAGI": {
+   "title": "Daginstitutioner",
+   "papers": [
+    "daysal2022",
+    "daysal2026",
+    "dustmann2024app",
+    "jensen2026aer"
+   ],
+   "variables": {
+    "PNR": 4,
+    "YDELSE": 4,
+    "CPRTJEK": 1,
+    "CPRTYPE": 1,
+    "DKOM": 1,
+    "INSTNRBP": 1
+   }
+  },
+  "DOD": {
+   "title": "Døde i Danmark",
+   "papers": [
+    "altindag2024",
+    "andersen2026app",
+    "hjort2017",
+    "rossinslater2020"
+   ],
+   "variables": {
+    "DODDATO": 4,
+    "PNR": 4,
+    "ALDER_HAEND": 1
+   }
+  },
+  "FORMEJER": {
+   "title": "Formue og gæld Formue ejer",
+   "papers": [
+    "andersen2018restat",
+    "andersen2024restat",
+    "crawley2023",
+    "faccini2026"
+   ],
+   "variables": {
+    "KOM": 4,
+    "MARKEDSVAERDI": 4,
+    "PNR": 4,
+    "EJENDOMSNUMMER": 3
+   }
+  },
+  "FORMAND": {
+   "title": "Formue og gæld formue andel",
+   "papers": [
+    "andersen2018restat",
+    "andersen2024restat",
+    "crawley2023",
+    "faccini2026"
+   ],
+   "variables": {
+    "MARKEDSVAERDI": 4,
+    "PNR": 4
+   }
+  },
+  "INPI": {
+   "title": "Pensionsindbetalinger",
+   "papers": [
+    "andersen2024restat",
+    "crawley2023",
+    "faccini2026",
+    "kleven2025"
+   ],
+   "variables": {
+    "ARBPEN16": 4,
+    "PNR": 4,
+    "ARBPEN10": 3,
+    "ARBPEN11": 3,
+    "ARBPEN11_2012": 3,
+    "ARBPEN12": 3,
+    "ARBPEN13": 3,
+    "ARBPEN14": 3,
+    "ARBPEN15": 3,
+    "ARBPEN18": 3,
+    "ARBPEN4445": 3,
+    "PRIPEN10": 3,
+    "PRIPEN11": 3,
+    "PRIPEN11_2012": 3,
+    "PRIPEN12": 3,
+    "PRIPEN13": 3,
+    "PRIPEN14": 3,
+    "PRIPEN15": 3,
+    "PRIPEN18": 3,
+    "PRIPEN33": 3,
+    "QARBPEN": 1,
+    "QARBPENK": 1,
+    "QARBPENL": 1,
+    "QPRIPEN": 1,
+    "QPRIPENK": 1,
+    "QPRIPENL": 1
+   }
+  },
+  "SYHB": {
+   "title": "Sygehusbenyttelse person",
+   "papers": [
+    "andersen2024restat",
+    "crawley2023",
+    "faccini2026",
+    "jensen2014restat"
+   ],
+   "variables": {
+    "KOEN": 4,
+    "PNR": 4,
+    "IANTS": 3,
+    "PDGS": 3
+   }
+  },
+  "FORMBIL": {
+   "title": "Formue og gæld Formue biler",
+   "papers": [
+    "andersen2018restat",
+    "andersen2024restat",
+    "crawley2023",
+    "faccini2026"
+   ],
+   "variables": {
+    "FAMILIE_ID": 4,
+    "VEJLEDENDE_SALGSPRIS": 4
+   }
+  },
+  "FIRE": {
+   "title": "Regnskabsstatistikken",
+   "papers": [
+    "buus2025",
+    "he2025",
+    "hummels2014",
+    "renkin2024"
+   ],
+   "variables": {
+    "CVRNR": 4,
+    "JURNR": 3,
+    "KRH": 3,
+    "KRHE": 3,
+    "KVV": 3,
+    "OMS": 3,
+    "PERIOD": 3,
+    "AADI": 2,
+    "ATAM": 2,
+    "FMAA": 2,
+    "GRBY": 2,
+    "HLUL": 2,
+    "IAAT": 2,
+    "KENE": 2,
+    "LGAG": 2,
+    "TGT": 2,
+    "UDBY": 2,
+    "EGUL": 2,
+    "JKOD": 2,
+    "KEB": 1,
+    "TDRT": 1,
+    "UDHL": 1,
+    "UFKV": 1,
+    "AARSV": 1,
+    "POSTNR": 1,
+    "VIRKFORM": 1,
+    "ARFS": 1,
+    "ATIT": 1,
+    "BRANCHE_DB03": 1,
+    "BRANCHE_DB93": 1,
+    "HKOB": 1,
+    "KLOE": 1,
+    "AKG": 1,
+    "ALG": 1,
+    "BESK": 1,
+    "ELPR": 1,
+    "ELUL": 1,
+    "HENS": 1,
+    "HLPR": 1,
+    "KGL": 1,
+    "LGL": 1,
+    "LIBE": 1,
+    "PAST": 1,
+    "RFEP": 1,
+    "RUDG": 1,
+    "UVBT": 1
+   }
+  },
+  "SSSY": {
+   "title": "Sygesikring (6-cifret)",
+   "papers": [
+    "andersen2026app",
+    "hansen2025",
+    "jensen2026aer",
+    "serena2025"
+   ],
+   "variables": {
+    "PNR": 4,
+    "SPECIALE": 4,
+    "BRUHON": 3,
+    "SPEC2": 2,
+    "YDTYP": 2,
+    "YDLANT": 2,
+    "HONUGE": 1,
+    "KONTAKT": 1,
+    "AFRPER": 1,
+    "YDERNR": 1,
+    "BARNMAK": 1
+   }
+  },
+  "BFL": {
+   "title": "Detaljeret lønmodtagerdata fra e-Indkomst",
+   "papers": [
+    "andersen2023",
+    "andersen2024",
+    "hummels2025",
+    "kleven2025"
+   ],
+   "variables": {
+    "PNR": 4,
+    "VMO_DISCO_KODE": 3,
+    "AJO_BREDT_LOENBELOEB": 2,
+    "AJO_CVR_NR_FRA_PROD_JOB": 2,
+    "AJO_INDBERETTEDE_LOENTIMER": 2,
+    "AJO_JOB_START_DATO": 2,
+    "AJO_LOENTIMER": 2,
+    "AJO_LOENTIME_KODE": 2,
+    "AJO_SMALT_LOENBELOEB": 2,
+    "SEKTORKODE": 2,
+    "AJO_ARBNR_SENR": 1,
+    "AJO_ARB_KOMKODE": 1,
+    "AJO_ATP_BELOEB": 1,
+    "AJO_ATP_BIDRAG_SATS_KODE": 1,
+    "AJO_BRANCHE07": 1,
+    "AJO_FIKTIV_ARB_KODE": 1,
+    "AJO_FULDTID_BESKAEFTIGET": 1,
+    "AJO_FUNKTIONSKODE": 1,
+    "AJO_INDKOMST_ART_KODE": 1,
+    "AJO_JOB_SLUT_DATO": 1,
+    "AJO_OK_NR": 1,
+    "AJO_PROD_NR_FRA_PROD_JOB": 1,
+    "AJO_SE_NR_FRA_PROD_JOB": 1,
+    "ARBNR": 1,
+    "VMO_DISCO_MATCHPRIO_KODE": 1,
+    "VMO_DISCO_SLUT_DATO": 1,
+    "VMO_DISCO_START_DATO": 1
+   }
+  },
+  "LON": {
+   "title": "Lønstatistikken alle sektorer",
+   "papers": [
+    "crawley2023",
+    "hummels2014",
+    "hummels2025",
+    "serena2025"
+   ],
+   "variables": {
+    "PNR": 4,
+    "TIMPRAE": 4,
+    "CVRNR": 3,
+    "TIMFRA": 3,
+    "PENSION": 3,
+    "JURNR": 2,
+    "SFTJ": 2,
+    "TIMOVER": 2,
+    "BFER": 1,
+    "BFRA": 1,
+    "GTIL": 1,
+    "PENS": 1,
+    "PGOD": 1,
+    "SEKTOR": 1,
+    "SMFTJ": 1,
+    "REF_FRADATO": 1,
+    "REF_TILDATO": 1,
+    "SENR": 1,
+    "ARBNR": 1,
+    "FUNK": 1
+   }
+  },
+  "VNDS": {
+   "title": "Historiske vandringer",
+   "papers": [
+    "dustmann2024",
+    "dustmann2024app",
+    "jensen2025",
+    "kleven2021"
+   ],
+   "variables": {
+    "PNR": 4,
+    "HAEND_DATO": 2,
+    "INDUD_KODE": 2,
+    "CPRTJEK": 2,
+    "CPRTYPE": 2,
+    "INDUD_LAND": 1
+   }
+  },
+  "FTDB": {
+   "title": "Fertilitetsdatabasen børn",
+   "papers": [
+    "bingley2019",
+    "dustmann2021",
+    "rossinslater2020"
+   ],
+   "variables": {
+    "PNRF": 3,
+    "PNRM": 3,
+    "INDDTO": 2,
+    "MDOED": 2,
+    "FODTDATO": 1,
+    "PNRB": 1,
+    "MADOPT": 1,
+    "FTDB_LBNR": 1
+   }
+  },
+  "OPHG": {
+   "title": "Opholdsgrundlag",
+   "papers": [
+    "arendt2025",
+    "dustmann2024",
+    "foged2024"
+   ],
+   "variables": {
+    "GRUNDLAG": 3,
+    "KATEGORI": 3,
+    "PNR": 3,
+    "TILLADELSESDATO": 3,
+    "FORKLAR": 2,
+    "CPRTJEK": 2,
+    "CPRTYPE": 2,
+    "IMPUTERET": 1
+   }
+  },
+  "DODSAARS": {
+   "title": "Dødsårssagsregistret",
+   "papers": [
+    "altindag2024",
+    "andersen2026app",
+    "jensen2026aer"
+   ],
+   "variables": {
+    "PNR": 3,
+    "C_DOD1": 2,
+    "D_DODSDTO": 2,
+    "C_BOPKOM": 1,
+    "C_CIVSTD": 1,
+    "C_DODSMAADE": 1,
+    "DAAR": 1,
+    "C_LISTE_49": 1,
+    "C_SEX": 1
+   }
+  },
+  "DODSAASG": {
+   "title": "Dødsårsagsregister",
+   "papers": [
+    "altindag2024",
+    "andersen2026app",
+    "jensen2026aer"
+   ],
+   "variables": {
+    "PNR": 3,
+    "C_DODTILGRUNDL_ACME": 2,
+    "C_BOPKOM": 1,
+    "C_DODSMAADE": 1,
+    "D_DODSDATO": 1,
+    "C_LISTE49": 1,
+    "C_SEX": 1,
+    "D_STATDATO": 1
+   }
+  },
+  "INHP": {
+   "title": "Afgiftspligtige hævede pensioner og udbetalinger",
+   "papers": [
+    "andersen2024restat",
+    "crawley2023",
+    "faccini2026"
+   ],
+   "variables": {
+    "ATP_ENGANG": 3,
+    "ATP_ENGANGAF": 3,
+    "HAEVPEN": 3,
+    "HAEVPENAF": 3,
+    "LD_UDBETAL": 3,
+    "LD_UDBETALAF": 3,
+    "PNR": 3,
+    "SP_PENSION": 3,
+    "SP_PENSIONAF": 3
+   }
+  },
+  "FAIK": {
+   "title": "Familieindkomster",
+   "papers": [
+    "andersen2024restat",
+    "crawley2023",
+    "faccini2026"
+   ],
+   "variables": {
+    "FAMANTALFSKATTEPLIGTIGE": 3,
+    "FAMEJENDOMSVURDERING": 3,
+    "FAMHOEJSTUDDA": 3,
+    "FAMILIE_ID": 3,
+    "FAMLEJEV_EGEN_BOLIG": 3,
+    "FAMLOENMV_13": 3,
+    "FAMSKATMVIALT_13": 3,
+    "FAMBOLIGFORM": 2,
+    "FAMBOLIGTYPE": 2,
+    "FAMFORMREST_NY05": 2
+   }
+  },
+  "DMRB": {
+   "title": "Motorkøretøjer bestand",
+   "papers": [
+    "andersen2024restat",
+    "crawley2023",
+    "faccini2026"
+   ],
+   "variables": {
+    "EJER_PNR": 3,
+    "E_GYLDIGFRA": 3,
+    "FOERSTEREGISTRERINGDATO": 3,
+    "STANDARDPRISDKK": 3,
+    "E_GYLDIGTIL": 2,
+    "R_STATUS": 1
+   }
+  },
+  "DREAM": {
+   "title": "Beskæftigelsesministeriets forløbsdatabase DREAM",
+   "papers": [
+    "dustmann2024",
+    "hansen2025",
+    "humlum2025"
+   ],
+   "variables": {
+    "PNR": 3,
+    "Y_1201": 1,
+    "Y_1553": 1,
+    "Y_2052": 1,
+    "CPRTJEK": 1,
+    "CPRTYPE": 1,
+    "INDT": 1
+   }
+  },
+  "FIDA": {
+   "title": "Fida nøgle IDA Firmastatistik",
+   "papers": [
+    "crawley2023",
+    "hummels2014",
+    "hummels2025"
+   ],
+   "variables": {
+    "CVRNR": 3,
+    "LBNR": 3,
+    "PNR": 3,
+    "JURNR": 2,
+    "PSTILL": 2,
+    "ARBGNR": 1,
+    "ARBNR": 1,
+    "DSKOD": 1,
+    "DSKODI": 1,
+    "SSTILL": 1
+   }
+  },
+  "SYSI": {
+   "title": "Sygesikring (6-cifret)",
+   "papers": [
+    "andersen2026app",
+    "fadlon2019",
+    "jensen2026aer"
+   ],
+   "variables": {
+    "PNR": 3,
+    "SPECIALE": 3,
+    "BARNMAK": 2,
+    "BRUHON": 2,
+    "YDLANT": 2,
+    "HONUGE": 1,
+    "PATTYP": 1,
+    "YDERNR": 1,
+    "YDTYP": 1
+   }
+  },
+  "LPR_ADM": {
+   "title": "Landspatientregistret - administrative oplysninger",
+   "papers": [
+    "fadlon2021",
+    "humlum2025",
+    "jensen2026aer"
+   ],
+   "variables": {
+    "PNR": 3,
+    "RECNUM": 2,
+    "C_ADIAG": 2,
+    "D_INDDTO": 2,
+    "D_UDDTO": 2,
+    "C_KONTAARS": 1,
+    "C_PATTYPE": 1,
+    "C_SPEC": 1,
+    "D_HENDTO": 1,
+    "V_BEHDAGE": 1,
+    "V_SENGDAGE": 1,
+    "C_SEX": 1
+   }
+  },
+  "ILME": {
+   "title": "Ikke lønmodtagerdata fra E-Indkomst - akkumuleres til års-register over de 4 kvartaler",
+   "papers": [
+    "andersen2023",
+    "andersen2024",
+    "johannesen2026"
+   ],
+   "variables": {
+    "PNR": 3,
+    "VMO_A_INDK_AM_BIDRAG_FRI": 3,
+    "VMO_BASIS_AAR": 3,
+    "VMO_BASIS_MAANED": 3,
+    "VMO_INDKOMST_ART_KODE": 3,
+    "VMO_A_INDK_AM_BIDRAG_BETAL": 2,
+    "VMO_A_SKAT": 2,
+    "VMO_B_INDK_AM_BIDRAG_BETAL": 2,
+    "VMO_B_INDK_AM_BIDRAG_FRI": 2,
+    "VMO_INDKOMST_TYPE_KODE": 2,
+    "VMO_INDK_ART_BELOEB": 2,
+    "VMO_INDBERETTER_SENR": 1,
+    "VMO_SLUTDATO": 1,
+    "VMO_STARTDATO": 1
+   }
+  },
+  "LPRMFRLF": {
+   "title": "Levendefødte ud fra LPR",
+   "papers": [
+    "altindag2024",
+    "daysal2026"
+   ],
+   "variables": {
+    "B_FLERFOLD": 2,
+    "D_FODTDTO": 2,
+    "V_SVLANGDE": 2,
+    "V_VAGT": 2,
+    "B_RYGER": 1,
+    "C_BOPAMT": 1,
+    "C_BOPKOM": 1,
+    "C_CIVSTD": 1,
+    "C_FODEAMT": 1,
+    "C_FODEKOM": 1,
+    "C_FODESTED": 1,
+    "C_PLAC": 1,
+    "D_SM": 1,
+    "K_BCPR": 1,
+    "V_FALDER": 1,
+    "V_FCPR": 1,
+    "V_GRAV": 1,
+    "V_LANGDE": 1,
+    "V_MALDER": 1,
+    "V_MCPR": 1,
+    "V_APGAR5": 1,
+    "V_TIDLLEV": 1
+   }
+  },
+  "MFR": {
+   "title": "Levendefødte fra det medicinske fødselsregister",
+   "papers": [
+    "altindag2024",
+    "hansen2025"
+   ],
+   "variables": {
+    "CPR_BARN": 2,
+    "CPR_FADER": 2,
+    "CPR_MODER": 2,
+    "FOEDSELSAAR": 2,
+    "FOEDSELSDATO": 2,
+    "GESTATIONSALDER_DAGE": 2,
+    "LAENGDE_BARN": 2,
+    "PARITET": 2,
+    "VAEGT_BARN": 2,
+    "ALDER_FADER": 1,
+    "ALDER_MODER": 1,
+    "FLERFOLDSGRAVIDITET": 1,
+    "LEVENDE_ELLER_DOEDFOEDT": 1,
+    "RYGERSTATUS_MODER": 1,
+    "ALDERVEDDOED_DAGE_BARN": 1,
+    "BARNSNUMMER_FLERFOLDSFOEDSEL": 1,
+    "BESOEGHOSJORDEMODER": 1,
+    "BESOEGHOSLAEGE": 1,
+    "BMI_MODER": 1,
+    "BOPAELSKOMMUNE_MODER": 1,
+    "DOEDSDATO_BARN": 1,
+    "FLERFOLDSFOEDSEL_BEREGNET": 1,
+    "HOVEDOMFANG": 1,
+    "KOEN_BARN": 1,
+    "MARKOER_GRAVIDITETSKOMPLIKATIO": 1,
+    "MARKOER_HJEMMEFOEDSEL_BEREGNET": 1,
+    "MARKOER_KEJSERSNIT": 1,
+    "SENGEDAGE_BEREGNET_BARN": 1
+   }
+  },
+  "FTBARN": {
+   "title": "Fertilitet - børn",
+   "papers": [
+    "altindag2024",
+    "kleven2021"
+   ],
+   "variables": {
+    "FOED_DAG": 2,
+    "KOEN": 2,
+    "PNR": 2,
+    "LAENGDE_BARN": 1,
+    "LEVENDE_ELLER_DOEDFOEDT": 1,
+    "MOR1": 1,
+    "VAEGT_BARN": 1,
+    "FOEDREG_KODE": 1,
+    "INDDAG": 1,
+    "MOR_FOED_ADOP": 1
+   }
+  },
+  "MOMS": {
+   "title": "Firmaernes køb og salg",
+   "papers": [
+    "hummels2014",
+    "hummels2025"
+   ],
+   "variables": {
+    "CVRNR": 2,
+    "IMPORT": 2,
+    "KOM": 2,
+    "BRANCHE_DB03": 1,
+    "BRANCHE_DB93": 1,
+    "EXPORTEU": 1,
+    "EXPORTMV": 1,
+    "IMPORTEU": 1,
+    "KOBIALT": 1,
+    "SALGIALT": 1,
+    "SENR": 1
+   }
+  },
+  "FIKS": {
+   "title": "Firmaernes køb og salg (måneder)",
+   "papers": [
+    "hummels2025",
+    "renkin2024"
+   ],
+   "variables": {
+    "CVRNR": 2,
+    "IMPORT": 2,
+    "KOB_IALT": 2,
+    "SALG_IALT": 2,
+    "PERIODE_AAR": 1,
+    "PERIODE_MD": 1,
+    "EKSPORT_IALT": 1,
+    "GRP_NR": 1,
+    "INDENLANDSK_SALG": 1,
+    "JUR_BEL_KOM_KODE": 1
+   }
+  },
+  "LONN": {
+   "title": "Lønstatistikken alle sektorer (nye begreber)",
+   "papers": [
+    "crawley2023",
+    "hummels2025"
+   ],
+   "variables": {
+    "CVRNR": 2,
+    "PNR": 2,
+    "TIMPRAE": 2,
+    "FORTJ_PRAE": 1,
+    "FRAV_PRAE": 1,
+    "GENE_PRAE": 1,
+    "PENSION_PRAE": 1,
+    "PERSGODE_PRAE": 1,
+    "SEKTOR": 1,
+    "SFG_PRAE": 1,
+    "TIMFRA": 1,
+    "TIMOVER": 1,
+    "ARBNR": 1,
+    "FUNK": 1
+   }
+  },
+  "AKU": {
+   "title": "Arbejdskraftundersøgelse",
+   "papers": [
+    "frederiksen2026",
+    "kleven2025"
+   ],
+   "variables": {
+    "EVENWK": 2,
+    "FTPT": 2,
+    "HWACTUAL": 2,
+    "HWUSUAL": 2,
+    "NIGHTWK": 2,
+    "PNR": 2,
+    "REFWEEK": 2,
+    "REFYEAR": 2,
+    "SATWK": 2,
+    "STAPRO": 2,
+    "SUNWK": 2,
+    "ISCO4D": 1,
+    "SHIFTWK": 1,
+    "HWWISH": 1,
+    "INTWAVE": 1,
+    "INTWEEK": 1,
+    "KOM": 1,
+    "LEAVREAS": 1,
+    "MODE": 1,
+    "REGION": 1,
+    "REGISTER": 1,
+    "SEEKREAS": 1,
+    "SEEKWORK": 1,
+    "SUPVISOR": 1,
+    "WISHMORE": 1,
+    "YEARBIR": 1
+   }
+  },
+  "EJVK": {
+   "title": "Ejendomsvurderinger",
+   "papers": [
+    "andersen2022",
+    "gruber2021"
+   ],
+   "variables": {
+    "EJDVBLB": 2,
+    "KOM": 2,
+    "DIFF": 1,
+    "EJENDOMSNUMMER": 1,
+    "VURDAARDTO": 1
+   }
+  },
+  "NBPF": {
+   "title": "Nøgle bopælsadresse frem i tid (gl til ny)",
+   "papers": [
+    "andersen2022",
+    "andersen2026app"
+   ],
+   "variables": {
+    "BOPIKOM": 2,
+    "BOPIKOM_NY": 2,
+    "KOM": 2,
+    "KOM_NY": 2
+   }
+  },
+  "IDAS": {
+   "title": "IDA arbejdssteder",
+   "papers": [
+    "bertheau2023",
+    "jensen2026aer"
+   ],
+   "variables": {
+    "EJERKO": 2,
+    "LBNR": 2,
+    "SMALT_LOEN_BELOEB": 2,
+    "ANTNOV": 1,
+    "ARBGNR": 1,
+    "ARB_HOVED_BRA_DB07": 1,
+    "BRANCHE03": 1,
+    "BRANCHE1": 1,
+    "CVRNR": 1,
+    "ENDNEDL": 1,
+    "KOM": 1
+   }
+  },
+  "SYIN": {
+   "title": "Sygehusbenyttelse person indlæggelse",
+   "papers": [
+    "dustmann2021"
+   ],
+   "variables": {
+    "PDOMD99": 1,
+    "PNR": 1
+   }
+  },
+  "IDFI": {
+   "title": "IDA firmaer",
+   "papers": [
+    "olney2021"
+   ],
+   "variables": {
+    "ANTALARB": 1,
+    "ARBGNR": 1,
+    "CVRNR": 1,
+    "FANSH": 1,
+    "STORDB03": 1,
+    "STORDB07": 1,
+    "STORDB93": 1
+   }
+  },
+  "IEPE": {
+   "title": "Indvandrere og Efterkommere",
+   "papers": [
+    "daysal2022"
+   ],
+   "variables": {
+    "GENERATION": 1,
+    "IE_TYPE": 1,
+    "OPR_LAND": 1,
+    "PNR": 1
+   }
+  },
+  "CONESR": {
+   "title": "Oplysningssedler (CON)",
+   "papers": [
+    "bargain2024"
+   ],
+   "variables": {
+    "ANSFRA": 1,
+    "ANSTIL": 1,
+    "ARBNR": 1,
+    "HELARKOD": 1,
+    "LONBLB": 1,
+    "PNR": 1,
+    "SENR": 1
+   }
+  },
+  "VARS": {
+   "title": "Industriens salg af varer (diskretioneret)",
+   "papers": [
+    "buus2025"
+   ],
+   "variables": {
+    "CVRNR": 1,
+    "FAG_HOVED_BRA_DB07": 1,
+    "MAENGDE": 1,
+    "MGD_TEKST": 1,
+    "PERIODE": 1,
+    "SAFLBNR": 1,
+    "VAERDI": 1,
+    "VARENR": 1
+   }
+  },
+  "UHDI": {
+   "title": "Udenrigshandel diskretioneret",
+   "papers": [
+    "buus2025"
+   ],
+   "variables": {
+    "CVRNR": 1,
+    "ENHEDSKODE": 1,
+    "ENHEDSKODETEKST": 1,
+    "LAND": 1,
+    "MGD": 1,
+    "VARE": 1,
+    "VGT": 1,
+    "VRD": 1
+   }
+  },
+  "FIGT": {
+   "title": "Gammel Firmastatistik (Mi2)",
+   "papers": [
+    "hummels2014"
+   ],
+   "variables": {
+    "DSKOM": 1,
+    "EJER": 1,
+    "FBRN": 1,
+    "JURNR": 1,
+    "LOEN": 1,
+    "OMS": 1,
+    "SENR": 1,
+    "VAERK": 1
+   }
+  },
+  "SYGL": {
+   "title": "Sygesikring",
+   "papers": [
+    "fadlon2021"
+   ],
+   "variables": {
+    "BARNMAK": 1,
+    "PNR": 1,
+    "SPEC4": 1,
+    "SUMBRU": 1,
+    "SUMYDL": 1
+   }
+  },
+  "ADOP": {
+   "title": "Adoptioner fra CPR",
+   "papers": [
+    "kleven2021"
+   ],
+   "variables": {
+    "ADOPTIONSAAR": 1,
+    "ADOPTIONSTYPE": 1,
+    "ALDER": 1,
+    "FODEGRUP": 1,
+    "FODLAND": 1,
+    "FOEDSTED": 1,
+    "HANDDTO": 1,
+    "INUDLAN": 1,
+    "INUDLGRP": 1,
+    "KOEN": 1,
+    "PNRB": 1,
+    "PNRF": 1,
+    "PNRM": 1
+   }
+  },
+  "INDSLUT": {
+   "title": "Servicebidragsregister - indeholdende ligningsmæssige fradrag mm. fra Slutligningen",
+   "papers": [
+    "andersen2022"
+   ],
+   "variables": {
+    "PNR": 1,
+    "SRVICFRDBLB": 1
+   }
+  },
+  "EJSA": {
+   "title": "Ejendomme salgsoplysninger",
+   "papers": [
+    "andersen2022"
+   ],
+   "variables": {
+    "ANT_SOLGTE_LEJL": 1,
+    "BBR_AREAL": 1,
+    "BBR_AREAL_EKSTREM": 1,
+    "DELSALG": 1,
+    "EJD_VAERDI": 1,
+    "EJENDOMSNUMMER": 1,
+    "EJERFORH_EFTER_SALG": 1,
+    "EJERFORH_FOR_SALG": 1,
+    "FRIHED_KD": 1,
+    "GRUNDVAERDI": 1,
+    "KOEBESUM": 1,
+    "KOEBESUM_EKSTREM": 1,
+    "KOEBESUM_OOH": 1,
+    "KOERSEL_DATO": 1,
+    "KOM_GRP_KD": 1,
+    "KONT_OMREGN_DATO": 1,
+    "MKOM": 1,
+    "MODER_EJD_NR": 1,
+    "OVERDRAG_KD": 1,
+    "OVERTAG_DATO": 1,
+    "POSTNR": 1,
+    "SALG_LB_NR": 1,
+    "SALG_TYPE": 1,
+    "SKAT_MODTAG_DATO": 1,
+    "SKOEDE_DATO": 1,
+    "SLUTSEDDEL_DATO": 1,
+    "UDLEJNINGSFORHOLD": 1,
+    "VURD_BENYT_KD": 1,
+    "VURD_KREDSNR_STAT": 1
+   }
+  },
+  "UHDM": {
+   "title": "Udenrigshandel diskretioneret (måneder)",
+   "papers": [
+    "renkin2024"
+   ],
+   "variables": {
+    "CVRNR": 1,
+    "LAND": 1
+   }
+  },
+  "KRIN": {
+   "title": "Kriminalstatistik indsættelser",
+   "papers": [
+    "andersen2026app"
+   ],
+   "variables": {
+    "IND_FGSLDTO": 1,
+    "IND_FGSLKOD": 1,
+    "IND_FGSLSTED": 1,
+    "IND_GER7": 1,
+    "IND_LOESLDTO": 1,
+    "JOURNR": 1,
+    "PNR": 1
+   }
+  },
+  "NBPT": {
+   "title": "Nøgle bopælsadresse tilbage i Tid (ny til gl)",
+   "papers": [
+    "andersen2026app"
+   ],
+   "variables": {
+    "BOPIKOM": 1,
+    "BOPIKOM_GL": 1,
+    "KOM": 1,
+    "KOM_GL": 1
+   }
+  },
+  "KRKO": {
+   "title": "Kriminalstatistik konfererede sager",
+   "papers": [
+    "jensen2025"
+   ],
+   "variables": {
+    "JOURNR": 1,
+    "KON_AFGTYPKO": 1,
+    "KON_KONFJOUR": 1,
+    "PNR": 1
+   }
+  },
+  "VEUV": {
+   "title": "Kursister ved voksen- og efteruddannelse",
+   "papers": [
+    "humlum2025"
+   ],
+   "variables": {
+    "AFSLUTN": 1,
+    "AKOMFANG": 1,
+    "INSTNR": 1,
+    "KURSIST_VFRA": 1,
+    "KURSIST_VTIL": 1,
+    "PNR": 1,
+    "UDD": 1
+   }
+  },
+  "UDGK": {
+   "title": "Enkeltfag fra gymnasiale uddannelser.",
+   "papers": [
+    "kleven2025"
+   ],
+   "variables": {
+    "BEVISAAR": 1,
+    "FAG_TXT": 1,
+    "KARAKTER": 1,
+    "KARAKTER_OMREGNET": 1,
+    "NIVEAU": 1,
+    "PNR": 1,
+    "SKALA": 1,
+    "UDD": 1
+   }
+  },
+  "UDG": {
+   "title": "UDG Karakterer for afsluttede uddannelser",
+   "papers": [
+    "kleven2025"
+   ],
+   "variables": {
+    "KARAKTER_UDD": 1,
+    "KARAKTER_UDD_VTIL": 1,
+    "PNR": 1,
+    "SKALA": 1
+   }
+  },
+  "PSYK_ADM": {
+   "title": "Landspatientregistret psykiatri - administrative oplysninger",
+   "papers": [
+    "jensen2026aer"
+   ],
+   "variables": {
+    "C_ADIAG": 1,
+    "C_SEX": 1,
+    "D_INDDTO": 1,
+    "D_UDDTO": 1,
+    "PNR": 1
+   }
+  },
+  "BOERNSB": {
+   "title": "Børnepasning over 5 år (Indskrevne Børn)",
+   "papers": [
+    "jensen2026aer"
+   ],
+   "variables": {
+    "KOM": 1,
+    "PNR": 1
+   }
+  }
+ },
+ "by_paper": {
+  "agersnap2020": {
+   "IND": [
+    "ERHVERVSINDK_13",
+    "ERHVERVSINDK_GL",
+    "KONTANTHJ_13",
+    "KONT_GL",
+    "PNR"
+   ],
+   "FAIN": [
+    "ALDER",
+    "BOPIKOM",
+    "C_FAELLE_ID",
+    "FAR_ID",
+    "KOM",
+    "MOR_ID",
+    "PNR"
+   ],
+   "BEF": [
+    "ALDER",
+    "FAR_ID",
+    "FOED_DAG",
+    "IE_TYPE",
+    "KOM",
+    "MOR_ID",
+    "OPR_LAND",
+    "PNR",
+    "VAN_VTIL"
+   ]
+  },
+  "almar2026": {},
+  "alstadsaeter2019": {},
+  "altindag2024": {
+   "LPRMFRLF": [
+    "B_FLERFOLD",
+    "B_RYGER",
+    "C_BOPAMT",
+    "C_BOPKOM",
+    "C_CIVSTD",
+    "C_FODEAMT",
+    "C_FODEKOM",
+    "C_FODESTED",
+    "C_PLAC",
+    "D_FODTDTO",
+    "D_SM",
+    "K_BCPR",
+    "V_FALDER",
+    "V_FCPR",
+    "V_GRAV",
+    "V_LANGDE",
+    "V_MALDER",
+    "V_MCPR",
+    "V_SVLANGDE",
+    "V_VAGT"
+   ],
+   "MFR": [
+    "ALDER_FADER",
+    "ALDER_MODER",
+    "CPR_BARN",
+    "CPR_FADER",
+    "CPR_MODER",
+    "FLERFOLDSGRAVIDITET",
+    "FOEDSELSAAR",
+    "FOEDSELSDATO",
+    "GESTATIONSALDER_DAGE",
+    "LAENGDE_BARN",
+    "LEVENDE_ELLER_DOEDFOEDT",
+    "PARITET",
+    "RYGERSTATUS_MODER",
+    "VAEGT_BARN"
+   ],
+   "FTBARN": [
+    "FOED_DAG",
+    "KOEN",
+    "LAENGDE_BARN",
+    "LEVENDE_ELLER_DOEDFOEDT",
+    "MOR1",
+    "PNR",
+    "VAEGT_BARN"
+   ],
+   "DODSAARS": [
+    "C_BOPKOM",
+    "C_CIVSTD",
+    "C_DOD1",
+    "C_DODSMAADE",
+    "D_DODSDTO",
+    "PNR"
+   ],
+   "DODSAASG": [
+    "C_BOPKOM",
+    "C_DODSMAADE",
+    "C_DODTILGRUNDL_ACME",
+    "PNR"
+   ],
+   "DOD": [
+    "DODDATO",
+    "PNR"
+   ]
+  },
+  "andersen2018restat": {
+   "IND": [
+    "BANKAKT",
+    "BANKGAELD",
+    "FORMREST_NY05",
+    "KOEJD",
+    "KURSAKT",
+    "OBLAKT",
+    "OBLGAELD",
+    "PANTAKT",
+    "PANTGAELD",
+    "PERINDKIALT",
+    "PNR",
+    "QAKTIVF_NY05",
+    "QPASSIVN"
+   ],
+   "FORMBIL": [
+    "FAMILIE_ID",
+    "VEJLEDENDE_SALGSPRIS"
+   ],
+   "FORMEJER": [
+    "KOM",
+    "MARKEDSVAERDI",
+    "PNR"
+   ],
+   "FORMAND": [
+    "MARKEDSVAERDI",
+    "PNR"
+   ],
+   "PENSFORM": [
+    "ANDAKKRGUBLB",
+    "ANDKOLBONUSBLB",
+    "ANDSAEBONUSBLB",
+    "GARANYDELSBLB",
+    "PENSDEPOTBLB",
+    "PNR"
+   ]
+  },
+  "andersen2020": {
+   "BEF": [
+    "AEGTE_ID",
+    "ALDER",
+    "CIVST",
+    "CIV_VFRA",
+    "FAMILIE_ID",
+    "FAR_ID",
+    "FOED_DAG",
+    "IE_TYPE",
+    "KOEN",
+    "KOM",
+    "MOR_ID",
+    "PLADS",
+    "PNR"
+   ],
+   "IND": [
+    "BANKAKT",
+    "BANKGAELD",
+    "ERHVERVSINDK",
+    "ERHVERVSINDK_13",
+    "FORMREST_NY05",
+    "KOEJD",
+    "KURSAKT",
+    "OBLAKT",
+    "OBLGAELD",
+    "PANTAKT",
+    "PANTGAELD",
+    "PERSONINDK",
+    "PNR",
+    "QAKTIVF_NY05",
+    "QPASSIV",
+    "QPASSIVN"
+   ],
+   "UDDA": [
+    "HFAUDD",
+    "PNR"
+   ],
+   "REAL": [
+    "AFMULIG",
+    "AFSLUT",
+    "AFSTART",
+    "BIDRAG",
+    "EJDKOM",
+    "EJDNR",
+    "EJENDOM",
+    "HOVEDKNT",
+    "LAANDATO",
+    "LAANNR",
+    "LOBETID",
+    "LTIDREST",
+    "LTV",
+    "PNR",
+    "RBTYPE",
+    "RENTE",
+    "RESTOBL",
+    "RLOFT",
+    "RLOFTUDL",
+    "RNTBIND",
+    "RSTSEP45",
+    "TERMINER",
+    "VALUTA"
+   ]
+  },
+  "andersen2022": {
+   "REAL": [
+    "AFMULIG",
+    "AFSLUT",
+    "AFSTART",
+    "BIDRAG",
+    "EJDKOM",
+    "EJDNR",
+    "EJENDOM",
+    "HOVEDKNT",
+    "LAANDATO",
+    "LAANNR",
+    "LOBETID",
+    "LTIDREST",
+    "LTV",
+    "PNR",
+    "RBTYPE",
+    "RENTE",
+    "RESTOBL",
+    "RLOFT",
+    "RLOFTUDL",
+    "RNTBIND",
+    "RSTSEP45",
+    "TERMINER",
+    "VALUTA"
+   ],
+   "EJER": [
+    "EJENDOMSNUMMER",
+    "EJERFORHKOD",
+    "EJERPCT",
+    "EJERSTART_DTO",
+    "EJERSTART_DTO_TXT",
+    "KOM",
+    "PNR",
+    "SENR"
+   ],
+   "BOL": [
+    "ANTAL_VAERELSER",
+    "BADEFORHOLD",
+    "BEBYGGET_AREAL_BYG",
+    "BOLIGAREAL",
+    "BOLIGAREAL_BYG",
+    "BOPIKOM",
+    "BYSTOERRELSESKODE",
+    "DUBLET",
+    "EJENDOMSNUMMER",
+    "EJERFORHOLD",
+    "EJERLEJLIGHEDSNUMMER",
+    "ENHEDSANVENDELSE",
+    "KAELDERAREAL_M_125_BYG",
+    "KAELDERETAGEAREAL_BYG",
+    "KOEKKENFORHOLD",
+    "KOM",
+    "OPFOERELSESAAR",
+    "POSTNUMMER",
+    "SOGNEKODE",
+    "TOILETFORHOLD",
+    "UDLEJNINGSFORHOLD"
+   ],
+   "NBPF": [
+    "BOPIKOM",
+    "BOPIKOM_NY",
+    "KOM",
+    "KOM_NY"
+   ],
+   "BEF": [
+    "ALDER",
+    "FAMILIE_ID",
+    "FAR_ID",
+    "KOEN",
+    "KOM",
+    "MOR_ID",
+    "PNR"
+   ],
+   "IND": [
+    "BANKAKT",
+    "BANKGAELD",
+    "FORMREST_NY05",
+    "FRADRAG",
+    "KURSAKT",
+    "OBLAKT",
+    "OBLGAELD",
+    "PANTAKT",
+    "PANTGAELD",
+    "PERINDKIALT_13",
+    "PNR"
+   ],
+   "INDSLUT": [
+    "PNR",
+    "SRVICFRDBLB"
+   ],
+   "UDDA": [
+    "HFAUDD",
+    "PNR"
+   ],
+   "EJVK": [
+    "DIFF",
+    "EJDVBLB",
+    "EJENDOMSNUMMER",
+    "KOM",
+    "VURDAARDTO"
+   ],
+   "EJSA": [
+    "ANT_SOLGTE_LEJL",
+    "BBR_AREAL",
+    "BBR_AREAL_EKSTREM",
+    "DELSALG",
+    "EJD_VAERDI",
+    "EJENDOMSNUMMER",
+    "EJERFORH_EFTER_SALG",
+    "EJERFORH_FOR_SALG",
+    "FRIHED_KD",
+    "GRUNDVAERDI",
+    "KOEBESUM",
+    "KOEBESUM_EKSTREM",
+    "KOEBESUM_OOH",
+    "KOERSEL_DATO",
+    "KOM_GRP_KD",
+    "KONT_OMREGN_DATO",
+    "MKOM",
+    "MODER_EJD_NR",
+    "OVERDRAG_KD",
+    "OVERTAG_DATO",
+    "POSTNR",
+    "SALG_LB_NR",
+    "SALG_TYPE",
+    "SKAT_MODTAG_DATO",
+    "SKOEDE_DATO",
+    "SLUTSEDDEL_DATO",
+    "UDLEJNINGSFORHOLD",
+    "VURD_BENYT_KD",
+    "VURD_KREDSNR_STAT"
+   ]
+  },
+  "andersen2023": {
+   "REAL": [
+    "AFMULIG",
+    "AFSLUT",
+    "AFSTART",
+    "BIDRAG",
+    "EJDKOM",
+    "EJDNR",
+    "EJENDOM",
+    "HOVEDKNT",
+    "LAANDATO",
+    "LAANNR",
+    "LOBETID",
+    "LTIDREST",
+    "LTV",
+    "PNR",
+    "RBTYPE",
+    "RENTE",
+    "RESTOBL",
+    "RLOFT",
+    "RNTBIND",
+    "RSTJN105",
+    "RSTSEP45",
+    "TERMINER"
+   ],
+   "IND": [
+    "BANKAKT",
+    "BANKGAELD",
+    "EJENDOMSVURDERING",
+    "KONTHJ",
+    "KURSAKT",
+    "LEJEV_EGEN_BOLIG",
+    "OBLAKT",
+    "OBLGAELD",
+    "PANTAKT",
+    "PANTGAELD",
+    "PERINDKIALT_13",
+    "PNR",
+    "RENTUPRI",
+    "SKATMVIALT_13"
+   ],
+   "BFL": [
+    "PNR",
+    "SEKTORKODE",
+    "VMO_DISCO_KODE"
+   ],
+   "ILME": [
+    "PNR",
+    "VMO_A_INDK_AM_BIDRAG_BETAL",
+    "VMO_A_INDK_AM_BIDRAG_FRI",
+    "VMO_A_SKAT",
+    "VMO_BASIS_AAR",
+    "VMO_BASIS_MAANED",
+    "VMO_B_INDK_AM_BIDRAG_BETAL",
+    "VMO_B_INDK_AM_BIDRAG_FRI",
+    "VMO_INDBERETTER_SENR",
+    "VMO_INDKOMST_ART_KODE",
+    "VMO_INDKOMST_TYPE_KODE",
+    "VMO_INDK_ART_BELOEB"
+   ],
+   "EJER": [
+    "EJERPCT",
+    "EJERSTART_DTO",
+    "KOM",
+    "LEJEKOD",
+    "PNR",
+    "SENR"
+   ],
+   "BEF": [
+    "ALDER",
+    "FAMILIE_ID",
+    "FAR_ID",
+    "FOED_DAG",
+    "KOEN",
+    "KOM",
+    "MOR_ID",
+    "PLADS",
+    "PNR"
+   ],
+   "IDAP": [
+    "PNR",
+    "PSTILL"
+   ]
+  },
+  "andersen2024": {
+   "BFL": [
+    "PNR",
+    "VMO_DISCO_KODE"
+   ],
+   "BEF": [
+    "ALDER",
+    "E_FAELLE_ID",
+    "FAMILIE_ID",
+    "FAR_ID",
+    "FOED_DAG",
+    "KOEN",
+    "KOM",
+    "MOR_ID",
+    "PLADS",
+    "PNR"
+   ],
+   "ILME": [
+    "PNR",
+    "VMO_A_INDK_AM_BIDRAG_BETAL",
+    "VMO_A_INDK_AM_BIDRAG_FRI",
+    "VMO_A_SKAT",
+    "VMO_BASIS_AAR",
+    "VMO_BASIS_MAANED",
+    "VMO_B_INDK_AM_BIDRAG_BETAL",
+    "VMO_B_INDK_AM_BIDRAG_FRI",
+    "VMO_INDKOMST_ART_KODE",
+    "VMO_INDKOMST_TYPE_KODE",
+    "VMO_INDK_ART_BELOEB"
+   ]
+  },
+  "andersen2024restat": {
+   "BEF": [
+    "AEGTE_ID",
+    "ALDER",
+    "ANTBOERNF",
+    "BOP_VFRA",
+    "CIVST",
+    "FAMILIE_ID",
+    "FAMILIE_TYPE",
+    "KOEN",
+    "KOM",
+    "PLADS",
+    "PNR"
+   ],
+   "BOL": [
+    "BOPIKOM",
+    "EJENDOMSNUMMER",
+    "EJERFORHOLD",
+    "KOM"
+   ],
+   "FORMEJER": [
+    "EJENDOMSNUMMER",
+    "KOM",
+    "MARKEDSVAERDI",
+    "PNR"
+   ],
+   "FORMAND": [
+    "MARKEDSVAERDI",
+    "PNR"
+   ],
+   "IND": [
+    "AKTIEINDK",
+    "ARBLHUMV",
+    "BANKAKT",
+    "BANKGAELD",
+    "BRUTTO",
+    "DISPON_13",
+    "EJENDOMSVURDERING",
+    "ERHVERVSINDK_13",
+    "FORMREST_NY05",
+    "FORMUEINDK_BRUTTO",
+    "INDESTPI",
+    "KURSAKT",
+    "KURSGEVINSTER",
+    "LEJEV_EGEN_BOLIG",
+    "LOENMV_13",
+    "NETOVSKUD_13",
+    "OBLAKT",
+    "OBLGAELD",
+    "PANTAKT",
+    "PANTGAELD",
+    "PENBPA",
+    "PENBPB",
+    "PENSBLB2",
+    "PENSBLB7",
+    "PERINDKIALT_13",
+    "PNR",
+    "QAKTIVF_NY05",
+    "QANDPENS",
+    "QPASSIVN",
+    "QRENTIND",
+    "QTILPENS",
+    "QTJPENS",
+    "RENTUDGPR",
+    "RENTUDIO",
+    "RENTUPRI",
+    "RENTVIRK",
+    "RESUINK_13",
+    "RNTIOVIR",
+    "RNTUDIOV",
+    "RNTUDSTU",
+    "RUDGBANK",
+    "SKATMVIALT_13",
+    "UDLAKT",
+    "UDPRIGAEL"
+   ],
+   "INPI": [
+    "ARBPEN10",
+    "ARBPEN11",
+    "ARBPEN11_2012",
+    "ARBPEN12",
+    "ARBPEN13",
+    "ARBPEN14",
+    "ARBPEN15",
+    "ARBPEN16",
+    "ARBPEN18",
+    "ARBPEN4445",
+    "PNR",
+    "PRIPEN10",
+    "PRIPEN11",
+    "PRIPEN11_2012",
+    "PRIPEN12",
+    "PRIPEN13",
+    "PRIPEN14",
+    "PRIPEN15",
+    "PRIPEN18",
+    "PRIPEN33"
+   ],
+   "IDAP": [
+    "ARLEDGR",
+    "LEDIGHED_BRUTTO",
+    "PNR"
+   ],
+   "UDDA": [
+    "HFAUDD",
+    "PNR"
+   ],
+   "INHP": [
+    "ATP_ENGANG",
+    "ATP_ENGANGAF",
+    "HAEVPEN",
+    "HAEVPENAF",
+    "LD_UDBETAL",
+    "LD_UDBETALAF",
+    "PNR",
+    "SP_PENSION",
+    "SP_PENSIONAF"
+   ],
+   "AKM": [
+    "PNR",
+    "SOCIO",
+    "SOCIO13"
+   ],
+   "SYHB": [
+    "IANTS",
+    "KOEN",
+    "PDGS",
+    "PNR"
+   ],
+   "FAIK": [
+    "FAMANTALFSKATTEPLIGTIGE",
+    "FAMEJENDOMSVURDERING",
+    "FAMHOEJSTUDDA",
+    "FAMILIE_ID",
+    "FAMLEJEV_EGEN_BOLIG",
+    "FAMLOENMV_13",
+    "FAMSKATMVIALT_13"
+   ],
+   "FORMBIL": [
+    "FAMILIE_ID",
+    "VEJLEDENDE_SALGSPRIS"
+   ],
+   "DMRB": [
+    "EJER_PNR",
+    "E_GYLDIGFRA",
+    "FOERSTEREGISTRERINGDATO",
+    "STANDARDPRISDKK"
+   ],
+   "PENSFORM": [
+    "ANDAKKRGUBLB",
+    "ANDKOLBONUSBLB",
+    "ANDSAEBONUSBLB",
+    "CPSSKATKOD",
+    "GARANYDELSBLB",
+    "PENSDEPOTBLB",
+    "PNR",
+    "SSKTYPKOD"
+   ],
+   "REAL": [
+    "AFSLUT",
+    "AFSTART",
+    "BIDRAG",
+    "EJDKOM",
+    "EJDNR",
+    "EJENDOM",
+    "HOVEDKNT",
+    "LAANDATO",
+    "LAANNR",
+    "LOBETID",
+    "LTIDREST",
+    "LTV",
+    "PNR",
+    "RBTYPE",
+    "RENTE",
+    "RESTOBL",
+    "RLOFT",
+    "RNTBIND",
+    "RSTJN105",
+    "RSTSEP45",
+    "TERMINER"
+   ],
+   "EJER": [
+    "EJENDOMSNUMMER",
+    "EJERPCT",
+    "EJERSTART_DTO_TXT",
+    "KOM",
+    "PNR"
+   ]
+  },
+  "andersen2026": {},
+  "andersen2026app": {
+   "BEF": [
+    "AEGTE_ID",
+    "ALDER",
+    "CIVST",
+    "FAMILIE_ID",
+    "FAR_ID",
+    "FOED_DAG",
+    "KOEN",
+    "KOM",
+    "MOR_ID",
+    "PNR"
+   ],
+   "KRAF": [
+    "AFG_BOEDEBLB",
+    "AFG_GER7",
+    "AFG_UBSTRFLG",
+    "JOURNR",
+    "PNR"
+   ],
+   "KRSI": [
+    "JOURNR",
+    "PNR",
+    "SIG_GER1DTO",
+    "SIG_GER2DTO",
+    "SIG_GER7",
+    "SIG_SIGTDTO"
+   ],
+   "KRAN": [
+    "ANM_GER7",
+    "ANM_KOMKOD",
+    "ANM_REGDATO",
+    "ANM_SIGTDATO",
+    "JOURNR"
+   ],
+   "KRIN": [
+    "IND_FGSLDTO",
+    "IND_FGSLKOD",
+    "IND_FGSLSTED",
+    "IND_GER7",
+    "IND_LOESLDTO",
+    "JOURNR",
+    "PNR"
+   ],
+   "NBPF": [
+    "BOPIKOM",
+    "BOPIKOM_NY",
+    "KOM",
+    "KOM_NY"
+   ],
+   "NBPT": [
+    "BOPIKOM",
+    "BOPIKOM_GL",
+    "KOM",
+    "KOM_GL"
+   ],
+   "FAIN": [
+    "ALDER",
+    "BOPIKOM",
+    "CIVST",
+    "C_FAMILIE_ID",
+    "FAR_ID",
+    "KOEN",
+    "KOM",
+    "MOR_ID",
+    "PNR"
+   ],
+   "IND": [
+    "ADAGP",
+    "ARBFORS",
+    "ARBLHU",
+    "BANKAKT",
+    "BANKGAELD",
+    "BRUTTO",
+    "DISPON_NY",
+    "ERHVERVSINDK",
+    "ERHVERVSINDK_13",
+    "FORMREST_NY05",
+    "KOEJD",
+    "KURSAKT",
+    "LOENMV_13",
+    "NETOVSKUD",
+    "OBLAKT",
+    "OBLGAELD",
+    "OFF_OVERFORSEL_13",
+    "OVERFORSINDK",
+    "PANTAKT",
+    "PANTGAELD",
+    "PERSONINDK",
+    "PNR",
+    "PRIVAT_PENSION_13",
+    "QAKTIVF",
+    "QAKTIVF_NY05",
+    "QAKTSKA",
+    "QANDPENS",
+    "QPASSIV",
+    "QPASSIVN",
+    "QPENSIALT",
+    "QPENSNY",
+    "QPENSPRI",
+    "QSPLINDK",
+    "QTILPENS",
+    "QTJPENS",
+    "RENTUPRI",
+    "SYG_BARSEL_13"
+   ],
+   "UDDA": [
+    "HFAUDD",
+    "PNR"
+   ],
+   "SYSI": [
+    "BARNMAK",
+    "BRUHON",
+    "PNR",
+    "SPECIALE"
+   ],
+   "SSSY": [
+    "BARNMAK",
+    "BRUHON",
+    "PNR",
+    "SPECIALE"
+   ],
+   "DODSAARS": [
+    "C_DOD1",
+    "DAAR",
+    "PNR"
+   ],
+   "DOD": [
+    "ALDER_HAEND",
+    "DODDATO",
+    "PNR"
+   ],
+   "DODSAASG": [
+    "C_DODTILGRUNDL_ACME",
+    "D_DODSDATO",
+    "PNR"
+   ],
+   "AKM": [
+    "FUNK_TIMEANT",
+    "PNR"
+   ],
+   "IDAN": [
+    "BRED_TIMELOEN",
+    "JOBATP",
+    "JOBLON",
+    "KOM",
+    "LOENTIMER",
+    "LONMFREM",
+    "LONMTILB",
+    "PNR",
+    "STOETTE_BESK_KODE",
+    "TIMELON"
+   ]
+  },
+  "anker2021": {
+   "KRAF": [
+    "AFG_AFGOEDTO",
+    "AFG_AFGTYP3",
+    "AFG_GER7",
+    "JOURNR",
+    "PNR"
+   ],
+   "BEF": [
+    "CIVST",
+    "CIV_VFRA",
+    "FAMILIE_TYPE",
+    "IE_TYPE",
+    "KOM",
+    "OPR_LAND",
+    "PNR"
+   ],
+   "KRAN": [
+    "ANM_GER7",
+    "ANM_STARTDTO",
+    "JOURNR"
+   ],
+   "KRSI": [
+    "JOURNR",
+    "PNR",
+    "SIG_GER1DTO",
+    "SIG_GER2DTO",
+    "SIG_GER7",
+    "SIG_INRMARK",
+    "SIG_SIGTDTO"
+   ],
+   "RAS": [
+    "IE_TYPE",
+    "NOVPRIO",
+    "OPR_LAND",
+    "PNR",
+    "SOCSTIL_KODE"
+   ],
+   "UDDA": [
+    "HFAUDD",
+    "HF_KILDE",
+    "PNR",
+    "UDD"
+   ]
+  },
+  "arendt2025": {
+   "BEF": [
+    "ALDER",
+    "BOP_VFRA",
+    "CIVST",
+    "CIV_VFRA",
+    "FAMILIE_ID",
+    "FAMILIE_TYPE",
+    "FAR_ID",
+    "IE_TYPE",
+    "KOEN",
+    "KOM",
+    "MOR_ID",
+    "OPR_LAND",
+    "PNR",
+    "SENESTE_INDVANDRING",
+    "STATSB",
+    "VAN_VTIL"
+   ],
+   "OPHG": [
+    "FORKLAR",
+    "GRUNDLAG",
+    "KATEGORI",
+    "PNR",
+    "TILLADELSESDATO"
+   ],
+   "RAS": [
+    "IE_TYPE",
+    "KOEN",
+    "NOVPRIO",
+    "OPR_LAND",
+    "PNR",
+    "SOCSTIL_KODE",
+    "SOC_STATUS_KODE"
+   ],
+   "IDAP": [
+    "ERHVER",
+    "ERHVER79",
+    "PNR"
+   ],
+   "IND": [
+    "BRUTTO",
+    "DAGPENGE_KONTANT_13",
+    "DISPON_13",
+    "ERHVERVSINDK_13",
+    "KONTANTHJ_13",
+    "LOENMV_13",
+    "OFF_OVERFORSEL_13",
+    "OVRIG_KONTANTHJALP_13",
+    "PNR",
+    "QBISTYD2",
+    "SLUSKAT",
+    "STIP"
+   ],
+   "UDDA": [
+    "HFAUDD",
+    "HF_KILDE",
+    "HF_VFRA",
+    "IG_VFRA",
+    "PNR",
+    "UDD"
+   ]
+  },
+  "bagger2014": {},
+  "bargain2024": {
+   "UDDA": [
+    "HFAUDD",
+    "HF_VFRA",
+    "PNR",
+    "UDD"
+   ],
+   "BEF": [
+    "ALDER",
+    "CIVST",
+    "FAMILIE_ID",
+    "FAR_ID",
+    "FM_MARK",
+    "FOED_DAG",
+    "IE_TYPE",
+    "KOEN",
+    "MOR_ID",
+    "PNR"
+   ],
+   "KRSI": [
+    "JOURNR",
+    "PNR",
+    "SIG_GER1DTO",
+    "SIG_GER7"
+   ],
+   "CONESR": [
+    "ANSFRA",
+    "ANSTIL",
+    "ARBNR",
+    "HELARKOD",
+    "LONBLB",
+    "PNR",
+    "SENR"
+   ],
+   "RAS": [
+    "ANSFRA",
+    "ANSTIL",
+    "ARBNR",
+    "HELARKOD",
+    "HELTID_DELTID_KODE",
+    "IE_TYPE",
+    "KOEN",
+    "LOENBLB",
+    "PNR",
+    "SENR"
+   ]
+  },
+  "bertheau2023": {
+   "AKM": [
+    "NACE",
+    "PNR",
+    "SOCIO",
+    "TYP"
+   ],
+   "FIRM": [
+    "CVRNR",
+    "JUR_FUNKKODE"
+   ],
+   "IDAS": [
+    "ANTNOV",
+    "ARBGNR",
+    "ARB_HOVED_BRA_DB07",
+    "BRANCHE03",
+    "BRANCHE1",
+    "CVRNR",
+    "EJERKO",
+    "ENDNEDL",
+    "LBNR",
+    "SMALT_LOEN_BELOEB"
+   ],
+   "IND": [
+    "ARBLHU",
+    "BRUTTO",
+    "LOENMV",
+    "LOENMV_13",
+    "PERINDKIALT",
+    "PERINDKIALT_13",
+    "PNR"
+   ],
+   "IDAN": [
+    "ANSDAGE",
+    "ANSDAGE_2008",
+    "ARBGNR",
+    "ARB_HOVED_BRA_DB07",
+    "CVRNR",
+    "DISCO_KODE",
+    "JOBKAT",
+    "JOBLON",
+    "LBNR",
+    "LOENTIMER",
+    "PNR",
+    "SMALT_LOEN_BELOEB",
+    "STILL",
+    "TILKNYT",
+    "TYPE_2008"
+   ],
+   "IDAP": [
+    "ALDERNOV",
+    "ERHVER",
+    "ERHVER79",
+    "KON",
+    "LEDDEL",
+    "LEDFULD",
+    "LEDIGHED_BRUTTO",
+    "LEDIGHED_NETTO",
+    "LONIND",
+    "PNR",
+    "SAMLET_BREDT_LOEN_BELOEB",
+    "SAMLET_SMALT_LOEN_BELOEB",
+    "SLON"
+   ]
+  },
+  "bingley2019": {
+   "FTDB": [
+    "MADOPT",
+    "PNRF",
+    "PNRM"
+   ]
+  },
+  "bjerrenielsen2024": {},
+  "bruze2024": {
+   "IND": [
+    "ANDAKAS",
+    "ARBLHUMV",
+    "BANKGAELD",
+    "DISPON_NY",
+    "ERHVERVSINDK",
+    "ERHVERVSINDK_13",
+    "KOEJD",
+    "KONTANTHJ_13",
+    "KONT_GL",
+    "LOENMV",
+    "LOENMV_13",
+    "NETOVSKUD",
+    "NETOVSKUD_13",
+    "NETOVSKUD_GL",
+    "OBLGAELD",
+    "PANTGAELD",
+    "PERINDKIALT",
+    "PNR",
+    "QAKTIVF",
+    "QAKTIVF_NY05",
+    "QPASSIV",
+    "QPASSIVN",
+    "TILBTOT"
+   ]
+  },
+  "butikofer2024": {},
+  "buus2025": {
+   "FIRM": [
+    "CVRNR",
+    "GF_AARE",
+    "GF_AARSV",
+    "GF_AINV",
+    "GF_AT",
+    "GF_EGUL",
+    "GF_GR019_DB07",
+    "GF_GR036_DB07",
+    "GF_GR127_DB07",
+    "GF_NACE_DB07",
+    "GF_OMS"
+   ],
+   "FIRE": [
+    "AADI",
+    "ATAM",
+    "CVRNR",
+    "FMAA",
+    "GRBY",
+    "HLUL",
+    "IAAT",
+    "JURNR",
+    "KEB",
+    "KENE",
+    "KRH",
+    "KRHE",
+    "KVV",
+    "LGAG",
+    "OMS",
+    "PERIOD",
+    "TDRT",
+    "TGT",
+    "UDBY",
+    "UDHL",
+    "UFKV"
+   ],
+   "VARS": [
+    "CVRNR",
+    "FAG_HOVED_BRA_DB07",
+    "MAENGDE",
+    "MGD_TEKST",
+    "PERIODE",
+    "SAFLBNR",
+    "VAERDI",
+    "VARENR"
+   ],
+   "UHDI": [
+    "CVRNR",
+    "ENHEDSKODE",
+    "ENHEDSKODETEKST",
+    "LAND",
+    "MGD",
+    "VARE",
+    "VGT",
+    "VRD"
+   ]
+  },
+  "chan2025": {},
+  "cosar2015": {},
+  "crawley2023": {
+   "IND": [
+    "AKTIEINDK",
+    "ANDBISTANDYD",
+    "ANDOVERFORSEL",
+    "ARBLHUMV",
+    "BANKAKT",
+    "BANKGAELD",
+    "BRUTTO",
+    "DISPON_13",
+    "EJENDOMSVURDERING",
+    "ERHVERVSINDK_13",
+    "FORMREST_NY05",
+    "FORMUEINDK_BRUTTO",
+    "FORMUEINDK_NY",
+    "FRADRAG",
+    "INDESTPI",
+    "KURSAKT",
+    "LEJEV_EGEN_BOLIG",
+    "LOENMV_13",
+    "NETOVSKUD_13",
+    "OBLAKT",
+    "OBLGAELD",
+    "OVERFORSINDK",
+    "PANTAKT",
+    "PANTGAELD",
+    "PENBPA",
+    "PENBPB",
+    "PENSBLB2",
+    "PENSBLB7",
+    "PERINDKIALT_13",
+    "PNR",
+    "QAKTIVF_NY05",
+    "QANDPENS",
+    "QPASSIVN",
+    "QPENSIALT",
+    "QRENTIND",
+    "QTILPENS",
+    "QTJPENS",
+    "RENTEINDK",
+    "RENTUDGPR",
+    "RENTUDIO",
+    "RENTUPRI",
+    "RENTVIRK",
+    "RESUINK_13",
+    "RNTIOVIR",
+    "RNTUDIOV",
+    "RNTUDSTU",
+    "RUDGBANK",
+    "SAMLINK_NY",
+    "SKATMVIALT_13",
+    "UDLAKT",
+    "UDPRIGAEL"
+   ],
+   "FIDA": [
+    "ARBGNR",
+    "ARBNR",
+    "CVRNR",
+    "DSKOD",
+    "DSKODI",
+    "LBNR",
+    "PNR",
+    "PSTILL",
+    "SSTILL"
+   ],
+   "LON": [
+    "ARBNR",
+    "CVRNR",
+    "FUNK",
+    "PENSION",
+    "PNR",
+    "TIMPRAE"
+   ],
+   "LONN": [
+    "ARBNR",
+    "CVRNR",
+    "FUNK",
+    "PNR",
+    "TIMPRAE"
+   ],
+   "IDAN": [
+    "ARBGNR",
+    "ARBNR",
+    "ARB_HOVED_BRA_DB07",
+    "CVRNR",
+    "KOM",
+    "LBNR",
+    "PERSBRC",
+    "PNR",
+    "TYPE_2008"
+   ],
+   "IDAP": [
+    "ARLEDGR",
+    "LEDIGHED_BRUTTO",
+    "PNR",
+    "PSOC_STATUS_KODE",
+    "PSTILL",
+    "SSTILL"
+   ],
+   "REAL": [
+    "AFSLUT",
+    "AFSTART",
+    "BIDRAG",
+    "EJDKOM",
+    "EJDNR",
+    "EJENDOM",
+    "HOVEDKNT",
+    "LAANDATO",
+    "LAANNR",
+    "LOBETID",
+    "LTIDREST",
+    "LTV",
+    "PNR",
+    "RBTYPE",
+    "RENTE",
+    "RESTOBL",
+    "RLOFT",
+    "RNTBIND",
+    "RSTJN105",
+    "RSTSEP45",
+    "TERMINER"
+   ],
+   "BEF": [
+    "AEGTE_ID",
+    "ALDER",
+    "ANTBOERNF",
+    "BOP_VFRA",
+    "CIVST",
+    "FAMILIE_ID",
+    "FAMILIE_TYPE",
+    "KOEN",
+    "KOM",
+    "PLADS",
+    "PNR"
+   ],
+   "BOL": [
+    "AMT",
+    "BOLIGTYPE",
+    "BOPIKOM",
+    "EJENDOMSNUMMER",
+    "EJERFORHOLD",
+    "EJERLEJLIGHED",
+    "KOM",
+    "SAMLET_AREAL"
+   ],
+   "EJER": [
+    "EJENDOMSNUMMER",
+    "EJERPCT",
+    "EJERSTART_DTO_TXT",
+    "KOM",
+    "PNR"
+   ],
+   "FORMEJER": [
+    "EJENDOMSNUMMER",
+    "KOM",
+    "MARKEDSVAERDI",
+    "PNR"
+   ],
+   "FORMAND": [
+    "MARKEDSVAERDI",
+    "PNR"
+   ],
+   "INPI": [
+    "ARBPEN10",
+    "ARBPEN11",
+    "ARBPEN11_2012",
+    "ARBPEN12",
+    "ARBPEN13",
+    "ARBPEN14",
+    "ARBPEN15",
+    "ARBPEN16",
+    "ARBPEN18",
+    "ARBPEN4445",
+    "PNR",
+    "PRIPEN10",
+    "PRIPEN11",
+    "PRIPEN11_2012",
+    "PRIPEN12",
+    "PRIPEN13",
+    "PRIPEN14",
+    "PRIPEN15",
+    "PRIPEN18",
+    "PRIPEN33"
+   ],
+   "UDDA": [
+    "HFAUDD",
+    "PNR"
+   ],
+   "INHP": [
+    "ATP_ENGANG",
+    "ATP_ENGANGAF",
+    "HAEVPEN",
+    "HAEVPENAF",
+    "LD_UDBETAL",
+    "LD_UDBETALAF",
+    "PNR",
+    "SP_PENSION",
+    "SP_PENSIONAF"
+   ],
+   "AKM": [
+    "DISCOALLE_INDK",
+    "PNR",
+    "SOCIO13"
+   ],
+   "SYHB": [
+    "IANTS",
+    "KOEN",
+    "PDGS",
+    "PNR"
+   ],
+   "FAIK": [
+    "FAMANTALFSKATTEPLIGTIGE",
+    "FAMBOLIGFORM",
+    "FAMBOLIGTYPE",
+    "FAMEJENDOMSVURDERING",
+    "FAMFORMREST_NY05",
+    "FAMHOEJSTUDDA",
+    "FAMILIE_ID",
+    "FAMLEJEV_EGEN_BOLIG",
+    "FAMLOENMV_13",
+    "FAMSKATMVIALT_13"
+   ],
+   "FORMBIL": [
+    "FAMILIE_ID",
+    "VEJLEDENDE_SALGSPRIS"
+   ],
+   "DMRB": [
+    "EJER_PNR",
+    "E_GYLDIGFRA",
+    "E_GYLDIGTIL",
+    "FOERSTEREGISTRERINGDATO",
+    "R_STATUS",
+    "STANDARDPRISDKK"
+   ],
+   "PENSFORM": [
+    "ANDAKKRGUBLB",
+    "ANDKOLBONUSBLB",
+    "ANDSAEBONUSBLB",
+    "CPSSKATKOD",
+    "GARANYDELSBLB",
+    "PENSDEPOTBLB",
+    "PNR",
+    "SSKTYPKOD"
+   ]
+  },
+  "cristea2016": {},
+  "dahl2024": {
+   "IND": [
+    "ANDOVERFORSEL",
+    "BRUTTO",
+    "DISPON_NY",
+    "EFTLOEN",
+    "ERHVERVSINDK_GL",
+    "FORMUEINDK_NY",
+    "KONTHJ",
+    "KONTSKFRI",
+    "KONT_GL",
+    "LOENMV",
+    "NETOVSKUD_GL",
+    "OVERFORSINDK",
+    "OVERG",
+    "OVSKEJD02_NY",
+    "OVSKEJD07",
+    "PERINDKIALT",
+    "PNR",
+    "QAKTIVF",
+    "QAKTIVF_NY05",
+    "QANDPENS",
+    "QPASSIV",
+    "QPASSIVN",
+    "QPENSNY",
+    "RESUINK_GL",
+    "SKATMVIALT_NY",
+    "TILBTOT",
+    "VARMEHJALP"
+   ]
+  },
+  "damm2014": {},
+  "daysal2022": {
+   "UDDA": [
+    "ALMAUDD",
+    "ALM_VFRA",
+    "ERHAUDD",
+    "ERH_VFRA",
+    "HFAUDD",
+    "HF_KILDE",
+    "HF_VFRA",
+    "PNR",
+    "UDD"
+   ],
+   "IEPE": [
+    "GENERATION",
+    "IE_TYPE",
+    "OPR_LAND",
+    "PNR"
+   ],
+   "UDFK": [
+    "FAGDISCIPLIN",
+    "FAGKODE",
+    "GRUNDSKOLEFAG",
+    "INSTNR",
+    "KLBETEGN",
+    "KLTRIN",
+    "OPR_KARAKTER",
+    "PNR",
+    "PROEVEFORM",
+    "SKOLEAAR"
+   ],
+   "DAGI": [
+    "PNR",
+    "YDELSE"
+   ],
+   "LMDB": [
+    "APK",
+    "ATC",
+    "ATC4",
+    "EKSD",
+    "RECU",
+    "VOLUME"
+   ]
+  },
+  "daysal2026": {
+   "LPRMFRLF": [
+    "B_FLERFOLD",
+    "D_FODTDTO",
+    "V_APGAR5",
+    "V_SVLANGDE",
+    "V_TIDLLEV",
+    "V_VAGT"
+   ],
+   "UDFK": [
+    "FAGDISCIPLIN",
+    "GRUNDSKOLEFAG",
+    "GRUNDSKOLEKARAKTER",
+    "GRUNDSKOLENIVEAU",
+    "KLTRIN",
+    "PNR",
+    "SKOLEAAR"
+   ],
+   "DAGI": [
+    "DKOM",
+    "INSTNRBP",
+    "PNR",
+    "YDELSE"
+   ]
+  },
+  "druedahl2022": {
+   "EJER": [
+    "EJERPCT",
+    "PNR"
+   ]
+  },
+  "dustmann2021": {
+   "FAIN": [
+    "ALDER",
+    "BOPIKOM",
+    "CIVST",
+    "KOEN",
+    "KOM",
+    "PNR"
+   ],
+   "BOL": [
+    "BOPIKOM",
+    "BYKODE",
+    "DUBLET",
+    "KOM"
+   ],
+   "KRAF": [
+    "AFG_AFGOEDTO",
+    "AFG_AFGRETKO",
+    "AFG_AFGTYP3",
+    "AFG_AFGTYPKO",
+    "AFG_ANKEDTO",
+    "AFG_BSTRFLGD",
+    "AFG_DAGBOANT",
+    "AFG_DAGBOBEL",
+    "AFG_GER7",
+    "AFG_UBSTRFLG",
+    "JOURNR",
+    "PNR"
+   ],
+   "KRSI": [
+    "JOURNR",
+    "PNR"
+   ],
+   "KRAN": [
+    "ANM_GER7",
+    "ANM_REGDATO",
+    "ANM_SIGTDATO",
+    "ANM_SLUTDATO",
+    "ANM_STARTDTO",
+    "JOURNR"
+   ],
+   "RAS": [
+    "ARBSTIL",
+    "KOEN",
+    "PNR",
+    "SOC_STATUS_KODE"
+   ],
+   "FTDB": [
+    "FODTDATO",
+    "INDDTO",
+    "MDOED",
+    "PNRB",
+    "PNRF",
+    "PNRM"
+   ],
+   "SYIN": [
+    "PDOMD99",
+    "PNR"
+   ]
+  },
+  "dustmann2024": {
+   "IND": [
+    "BRUTTO",
+    "CPRTJEK",
+    "CPRTYPE",
+    "FAGFKDB",
+    "KORSTOETT",
+    "LOENMV",
+    "LOENMV_13",
+    "PERINDKIALT",
+    "PNR",
+    "QAKTIVF_NY05",
+    "QPASSIVN",
+    "QRENTUD2",
+    "SKATFRIYD"
+   ],
+   "FAIN": [
+    "ALDER",
+    "BOPIKOM",
+    "CIVST",
+    "KOEN",
+    "KOM",
+    "PNR"
+   ],
+   "IDAN": [
+    "CPRTJEK",
+    "CPRTYPE",
+    "KOM",
+    "PNR",
+    "SOC_STATUS_KODE",
+    "STILL",
+    "TIMELON",
+    "TLONKVAL"
+   ],
+   "RAS": [
+    "CPRTJEK",
+    "CPRTYPE",
+    "IE_TYPE",
+    "KOEN",
+    "NOVPRIO",
+    "OPR_LAND",
+    "PNR",
+    "PRIMAER_STATUS_KODE",
+    "SOCSTIL_KODE",
+    "SOC_STATUS_KODE"
+   ],
+   "OPHG": [
+    "CPRTJEK",
+    "CPRTYPE",
+    "GRUNDLAG",
+    "KATEGORI",
+    "PNR",
+    "TILLADELSESDATO"
+   ],
+   "BEF": [
+    "ALDER",
+    "CIVST",
+    "CPRTJEK",
+    "CPRTYPE",
+    "FAMILIE_ID",
+    "FOED_DAG",
+    "FOERSTE_INDVANDRING",
+    "IE_TYPE",
+    "KOEN",
+    "KOM",
+    "OPR_LAND",
+    "PNR"
+   ],
+   "DREAM": [
+    "CPRTJEK",
+    "CPRTYPE",
+    "PNR"
+   ],
+   "KRAF": [
+    "AFG_AFGOEDTO",
+    "AFG_ANKEDTO",
+    "AFG_BSTRFKOD",
+    "AFG_UBSTRFKO",
+    "CPRTJEK",
+    "CPRTYPE",
+    "JOURNR",
+    "PNR"
+   ],
+   "KRSI": [
+    "CPRTJEK",
+    "CPRTYPE",
+    "JOURNR",
+    "PNR",
+    "SIG_GER1DTO",
+    "SIG_GER2DTO",
+    "SIG_SIGTDTO"
+   ],
+   "KRAN": [
+    "ANM_GER7",
+    "ANM_REGDATO",
+    "ANM_SIGTDATO",
+    "ANM_SLUTDATO",
+    "ANM_STARTDTO",
+    "JOURNR"
+   ],
+   "VNDS": [
+    "CPRTJEK",
+    "CPRTYPE",
+    "PNR"
+   ]
+  },
+  "dustmann2024app": {
+   "IND": [
+    "CPRTJEK",
+    "CPRTYPE",
+    "ERHVERVSINDK_13",
+    "KORSTOETT",
+    "LOENMV",
+    "PERINDKIALT",
+    "PNR",
+    "QAKTIVF_NY05",
+    "QPASSIVN",
+    "QRENTUD2",
+    "SKATFRIYD"
+   ],
+   "KRAF": [
+    "AFG_AFGOEDTO",
+    "AFG_ANKEDTO",
+    "AFG_BSTRFKOD",
+    "AFG_UBSTRFKO",
+    "CPRTJEK",
+    "CPRTYPE",
+    "JOURNR",
+    "PNR"
+   ],
+   "KRSI": [
+    "CPRTJEK",
+    "CPRTYPE",
+    "JOURNR",
+    "PNR",
+    "SIG_GER1DTO",
+    "SIG_GER2DTO",
+    "SIG_SIGTDTO"
+   ],
+   "KRAN": [
+    "ANM_GER7",
+    "ANM_REGDATO",
+    "ANM_SIGTDATO",
+    "ANM_SLUTDATO",
+    "ANM_STARTDTO",
+    "JOURNR"
+   ],
+   "RAS": [
+    "CPRTJEK",
+    "CPRTYPE",
+    "KOEN",
+    "NOVPRIO",
+    "PNR",
+    "PRIMAER_STATUS_KODE",
+    "SOCSTIL_KODE"
+   ],
+   "FAIN": [
+    "ALDER",
+    "CIVST",
+    "FAR_ID",
+    "KOEN",
+    "KOM",
+    "MOR_ID",
+    "PNR"
+   ],
+   "UDDA": [
+    "CPRTJEK",
+    "CPRTYPE",
+    "HFAUDD",
+    "PNR",
+    "UDD"
+   ],
+   "DAGI": [
+    "CPRTJEK",
+    "CPRTYPE",
+    "PNR",
+    "YDELSE"
+   ],
+   "UDFK": [
+    "BEDOEMMELSESFORM",
+    "CPRTJEK",
+    "CPRTYPE",
+    "FAGDISCIPLIN",
+    "FAGKODE",
+    "GRUNDSKOLEFAG",
+    "GRUNDSKOLEKARAKTER",
+    "GRUNDSKOLENIVEAU",
+    "INSTNR",
+    "KARAKTERAARSAG",
+    "KLASSETYPE",
+    "KLBETEGN",
+    "KLTRIN",
+    "OPR_KARAKTER",
+    "PNR",
+    "PROEVEART",
+    "PROEVEFORM",
+    "SKALA",
+    "SKOLEAAR"
+   ],
+   "VNDS": [
+    "CPRTJEK",
+    "CPRTYPE",
+    "PNR"
+   ],
+   "BEF": [
+    "ALDER",
+    "CIVST",
+    "CPRTJEK",
+    "CPRTYPE",
+    "FAR_ID",
+    "KOEN",
+    "KOM",
+    "MOR_ID",
+    "PNR"
+   ]
+  },
+  "epper2020": {
+   "PENSFORM": [
+    "ANDAKKRGUBLB",
+    "ANDKOLBONUSBLB",
+    "ANDSAEBONUSBLB",
+    "PENSDEPOTBLB",
+    "PNR"
+   ],
+   "BEF": [
+    "ALDER",
+    "ANTBOERNH",
+    "FAMILIE_ID",
+    "FAR_ID",
+    "FOEDREG_KODE",
+    "FOED_DAG",
+    "IE_TYPE",
+    "KOEN",
+    "KOM",
+    "MOR_ID",
+    "PNR",
+    "STATSB"
+   ],
+   "IDAP": [
+    "ARLEDGR",
+    "ARLEDGR_BRUTTO",
+    "PNR",
+    "PSOC_STATUS_KODE"
+   ]
+  },
+  "eshaghnia2025": {
+   "FAIN": [
+    "ALDER",
+    "BOPIKOM",
+    "CIVST",
+    "FAR_ID",
+    "KOEN",
+    "KOM",
+    "MOR_ID",
+    "PNR",
+    "STATSB"
+   ],
+   "BEF": [
+    "ADRESSE_ID",
+    "AEGTE_ID",
+    "ALDER",
+    "ANTBOERNH",
+    "ANTPERSH",
+    "BETALINGSKOM",
+    "BOP_VFRA",
+    "CIVST",
+    "CIV_VFRA",
+    "E_FAELLE_ID",
+    "FAMILIE_ID",
+    "FAMILIE_TYPE",
+    "FAR_ID",
+    "FM_MARK",
+    "FOEDREG_KODE",
+    "FOED_DAG",
+    "HUSTYPE",
+    "IE_TYPE",
+    "KOEN",
+    "KOM",
+    "MOR_ID",
+    "OPR_LAND",
+    "PNR",
+    "STATSB"
+   ],
+   "KRAF": [
+    "AFG_AFGTYP3",
+    "AFG_GER7",
+    "AFG_UBSTRFKO",
+    "AFG_UBSTRFLG",
+    "JOURNR",
+    "PNR"
+   ],
+   "UDFK": [
+    "FAGDISCIPLIN",
+    "GRUNDSKOLEFAG",
+    "GRUNDSKOLEKARAKTER",
+    "PNR",
+    "SKOLEAAR"
+   ],
+   "IND": [
+    "BRUTTO",
+    "DAGPENGE_KONTANT_13",
+    "DISPON_13",
+    "EJENDOMSVURDERING",
+    "FORMUEINDK_BRUTTO",
+    "FORMUEINDK_NY",
+    "KOEJD",
+    "KORYDIAL",
+    "KURSAKT",
+    "LEJEV_EGEN_BOLIG",
+    "LOENMV",
+    "LOENMV_13",
+    "NETOVSKUD_13",
+    "OBLAKT",
+    "OFFPENS_EFTERLON_13",
+    "OFF_OVERFORSEL_13",
+    "OVERFORSINDK",
+    "OVRIG_OVERFORSEL_13",
+    "PERINDKIALT_13",
+    "PNR",
+    "QAKTIVF",
+    "QAKTIVF_NY05",
+    "QPASSIV",
+    "QPASSIVN",
+    "QSPLINDK",
+    "RENTUDGPR",
+    "SKATFRIYD",
+    "SKATMVIALT_13",
+    "SKATTOT_13",
+    "SKATTOT_NY",
+    "UNDERHOL"
+   ]
+  },
+  "faccini2026": {
+   "BEF": [
+    "AEGTE_ID",
+    "ALDER",
+    "ANTBOERNF",
+    "BOP_VFRA",
+    "CIVST",
+    "FAMILIE_ID",
+    "FAMILIE_TYPE",
+    "KOEN",
+    "KOM",
+    "PLADS",
+    "PNR"
+   ],
+   "BOL": [
+    "AMT",
+    "BOLIGTYPE",
+    "BOPIKOM",
+    "EJENDOMSNUMMER",
+    "EJERFORHOLD",
+    "EJERLEJLIGHED",
+    "KOM",
+    "SAMLET_AREAL"
+   ],
+   "REAL": [
+    "AFSLUT",
+    "AFSTART",
+    "BIDRAG",
+    "EJDKOM",
+    "EJDNR",
+    "EJENDOM",
+    "HOVEDKNT",
+    "LAANDATO",
+    "LAANNR",
+    "LOBETID",
+    "LTIDREST",
+    "LTV",
+    "PNR",
+    "RBTYPE",
+    "RENTE",
+    "RESTOBL",
+    "RLOFT",
+    "RNTBIND",
+    "RSTJN105",
+    "RSTSEP45",
+    "TERMINER"
+   ],
+   "EJER": [
+    "EJENDOMSNUMMER",
+    "EJERPCT",
+    "EJERSTART_DTO_TXT",
+    "KOM",
+    "PNR",
+    "SENR"
+   ],
+   "FORMEJER": [
+    "EJENDOMSNUMMER",
+    "KOM",
+    "MARKEDSVAERDI",
+    "PNR"
+   ],
+   "FORMAND": [
+    "MARKEDSVAERDI",
+    "PNR"
+   ],
+   "IND": [
+    "AKTIEINDK",
+    "ANDBISTANDYD",
+    "ANDOVERFORSEL",
+    "ARBLHUMV",
+    "BANKAKT",
+    "BANKGAELD",
+    "BRUTTO",
+    "DISPON_13",
+    "EJENDOMSVURDERING",
+    "ERHVERVSINDK_13",
+    "FORMREST_NY05",
+    "FORMUEINDK_BRUTTO",
+    "FORMUEINDK_NY",
+    "FRADRAG",
+    "INDESTPI",
+    "KURSAKT",
+    "LEJEV_EGEN_BOLIG",
+    "LOENMV_13",
+    "NETOVSKUD_13",
+    "OBLAKT",
+    "OBLGAELD",
+    "OVERFORSINDK",
+    "PANTAKT",
+    "PANTGAELD",
+    "PENBPA",
+    "PENBPB",
+    "PENSBLB2",
+    "PENSBLB7",
+    "PERINDKIALT_13",
+    "PNR",
+    "QAKTIVF_NY05",
+    "QANDPENS",
+    "QPASSIVN",
+    "QPENSIALT",
+    "QRENTIND",
+    "QTILPENS",
+    "QTJPENS",
+    "RENTEINDK",
+    "RENTUDGPR",
+    "RENTUDIO",
+    "RENTUPRI",
+    "RENTVIRK",
+    "RESUINK_13",
+    "RNTIOVIR",
+    "RNTUDIOV",
+    "RNTUDSTU",
+    "RUDGBANK",
+    "SAMLINK_NY",
+    "SKATMVIALT_13",
+    "UDLAKT",
+    "UDPRIGAEL"
+   ],
+   "INPI": [
+    "ARBPEN10",
+    "ARBPEN11",
+    "ARBPEN11_2012",
+    "ARBPEN12",
+    "ARBPEN13",
+    "ARBPEN14",
+    "ARBPEN15",
+    "ARBPEN16",
+    "ARBPEN18",
+    "ARBPEN4445",
+    "PNR",
+    "PRIPEN10",
+    "PRIPEN11",
+    "PRIPEN11_2012",
+    "PRIPEN12",
+    "PRIPEN13",
+    "PRIPEN14",
+    "PRIPEN15",
+    "PRIPEN18",
+    "PRIPEN33"
+   ],
+   "IDAP": [
+    "ARLEDGR",
+    "LEDIGHED_BRUTTO",
+    "PNR"
+   ],
+   "UDDA": [
+    "HFAUDD",
+    "PNR"
+   ],
+   "INHP": [
+    "ATP_ENGANG",
+    "ATP_ENGANGAF",
+    "HAEVPEN",
+    "HAEVPENAF",
+    "LD_UDBETAL",
+    "LD_UDBETALAF",
+    "PNR",
+    "SP_PENSION",
+    "SP_PENSIONAF"
+   ],
+   "AKM": [
+    "DISCOALLE_INDK",
+    "PNR",
+    "SENR",
+    "SOCIO13"
+   ],
+   "SYHB": [
+    "IANTS",
+    "KOEN",
+    "PDGS",
+    "PNR"
+   ],
+   "FAIK": [
+    "FAMANTALFSKATTEPLIGTIGE",
+    "FAMBOLIGFORM",
+    "FAMBOLIGTYPE",
+    "FAMEJENDOMSVURDERING",
+    "FAMFORMREST_NY05",
+    "FAMHOEJSTUDDA",
+    "FAMILIE_ID",
+    "FAMLEJEV_EGEN_BOLIG",
+    "FAMLOENMV_13",
+    "FAMSKATMVIALT_13"
+   ],
+   "FORMBIL": [
+    "FAMILIE_ID",
+    "VEJLEDENDE_SALGSPRIS"
+   ],
+   "DMRB": [
+    "EJER_PNR",
+    "E_GYLDIGFRA",
+    "E_GYLDIGTIL",
+    "FOERSTEREGISTRERINGDATO",
+    "STANDARDPRISDKK"
+   ],
+   "PENSFORM": [
+    "ANDAKKRGUBLB",
+    "ANDKOLBONUSBLB",
+    "ANDSAEBONUSBLB",
+    "CPSSKATKOD",
+    "GARANYDELSBLB",
+    "PENSDEPOTBLB",
+    "PNR",
+    "SSKTYPKOD"
+   ]
+  },
+  "fadlon2016": {
+   "RAS": [
+    "AKASSE_RAS",
+    "ARBGNR",
+    "BRANCHE_77",
+    "FORSKAT_RAS",
+    "IE_TYPE",
+    "PNR"
+   ]
+  },
+  "fadlon2019": {
+   "LMDB": [
+    "ATC",
+    "ATC2",
+    "ATC3",
+    "ATC4",
+    "EKSD",
+    "KOM",
+    "SEKTOR",
+    "VOLUME"
+   ],
+   "BEF": [
+    "FAR_ID",
+    "IE_TYPE",
+    "KOEN",
+    "KOM",
+    "MOR_ID",
+    "PNR",
+    "VAN_VTIL"
+   ],
+   "FAIN": [
+    "ADRDATO",
+    "C_FAELLE_ID",
+    "FAR_ID",
+    "KOEN",
+    "KOM",
+    "MOR_ID",
+    "PNR"
+   ],
+   "IDAN": [
+    "ANSAAR",
+    "ANSDAGE",
+    "ARBGNR",
+    "CVRNR",
+    "JOBKAT",
+    "JOBLON",
+    "KOM",
+    "LBNR",
+    "PERSBRC",
+    "PERSBRC07",
+    "PNR",
+    "STILL",
+    "TILKNYT",
+    "TIMELON",
+    "TLONKVAL"
+   ],
+   "SYSI": [
+    "BARNMAK",
+    "BRUHON",
+    "HONUGE",
+    "PATTYP",
+    "PNR",
+    "SPECIALE",
+    "YDERNR",
+    "YDLANT",
+    "YDTYP"
+   ]
+  },
+  "fadlon2021": {
+   "LPR_ADM": [
+    "PNR",
+    "RECNUM"
+   ],
+   "BEF": [
+    "AEGTE_ID",
+    "CIVST",
+    "CIV_VFRA",
+    "FAR_ID",
+    "FOEDREG_KODE",
+    "FOED_DAG",
+    "IE_TYPE",
+    "KOM",
+    "MOR_ID",
+    "PNR"
+   ],
+   "FAIN": [
+    "ADRDATO",
+    "AEGTEFAELLE_ID",
+    "CIVDATO",
+    "CIVST",
+    "C_FAELLE_ID",
+    "C_FAMILIE_ID",
+    "C_STATUS",
+    "C_TYPE",
+    "FAR_ID",
+    "KOM",
+    "MOR_ID",
+    "PNR"
+   ],
+   "IDAP": [
+    "ARLEDGR",
+    "ATPXX",
+    "ERHVER",
+    "ERHVER79",
+    "KON",
+    "LONIND",
+    "PENSALD",
+    "PNR",
+    "PSTILL"
+   ],
+   "SYGL": [
+    "BARNMAK",
+    "PNR",
+    "SPEC4",
+    "SUMBRU",
+    "SUMYDL"
+   ],
+   "UDDA": [
+    "ALMAUDD",
+    "ALM_VFRA",
+    "ERHAUDD",
+    "ERHINSTNR",
+    "ERH_VFRA",
+    "HFAUDD",
+    "HF_KILDE",
+    "HF_VFRA",
+    "IGINSTNR",
+    "IG_VFRA",
+    "PNR",
+    "UDD"
+   ]
+  },
+  "fadlon2026": {
+   "BEF": [
+    "ADRESSE_ID",
+    "ALDER",
+    "BOP_VFRA",
+    "CIVST",
+    "E_FAELLE_ID",
+    "FAMILIE_ID",
+    "FAR_ID",
+    "KOEN",
+    "MOR_ID",
+    "OPR_LAND",
+    "PNR",
+    "STATSB"
+   ],
+   "LMDB": [
+    "ATC",
+    "EKSD",
+    "EKSP",
+    "PTP"
+   ]
+  },
+  "foged2016": {},
+  "foged2024": {
+   "OPHG": [
+    "CPRTJEK",
+    "CPRTYPE",
+    "FORKLAR",
+    "GRUNDLAG",
+    "IMPUTERET",
+    "KATEGORI",
+    "PNR",
+    "TILLADELSESDATO"
+   ],
+   "BEF": [
+    "ADRESSE_ID",
+    "BOP_VFRA",
+    "CIVST",
+    "CPRTJEK",
+    "CPRTYPE",
+    "FAMILIE_ID",
+    "FOED_DAG",
+    "IE_TYPE",
+    "KOEN",
+    "KOM",
+    "OPR_LAND",
+    "PNR",
+    "REFERENCETID",
+    "STATSB"
+   ],
+   "IDAP": [
+    "CPRTJEK",
+    "CPRTYPE",
+    "ERHVER",
+    "ERHVER79",
+    "KON",
+    "PNR"
+   ]
+  },
+  "frederiksen2026": {
+   "AKU": [
+    "EVENWK",
+    "FTPT",
+    "HWACTUAL",
+    "HWUSUAL",
+    "ISCO4D",
+    "NIGHTWK",
+    "PNR",
+    "REFWEEK",
+    "REFYEAR",
+    "SATWK",
+    "SHIFTWK",
+    "STAPRO",
+    "SUNWK"
+   ]
+  },
+  "gruber2021": {
+   "EJVK": [
+    "EJDVBLB",
+    "KOM"
+   ],
+   "BOL": [
+    "BOLIGAREAL",
+    "BOLIGTYPE",
+    "BOPIKOM",
+    "EJERLEJLIGHED",
+    "KOM",
+    "KVMBEB",
+    "SAMLET_AREAL",
+    "UDLEJNINGSFORHOLD"
+   ],
+   "FAIN": [
+    "ADRDATO",
+    "ALDER",
+    "BOPIKOM",
+    "FAR_ID",
+    "KOM",
+    "MOR_ID",
+    "PNR"
+   ]
+  },
+  "hansen2025": {
+   "MFR": [
+    "ALDERVEDDOED_DAGE_BARN",
+    "BARNSNUMMER_FLERFOLDSFOEDSEL",
+    "BESOEGHOSJORDEMODER",
+    "BESOEGHOSLAEGE",
+    "BMI_MODER",
+    "BOPAELSKOMMUNE_MODER",
+    "CPR_BARN",
+    "CPR_FADER",
+    "CPR_MODER",
+    "DOEDSDATO_BARN",
+    "FLERFOLDSFOEDSEL_BEREGNET",
+    "FOEDSELSAAR",
+    "FOEDSELSDATO",
+    "GESTATIONSALDER_DAGE",
+    "HOVEDOMFANG",
+    "KOEN_BARN",
+    "LAENGDE_BARN",
+    "MARKOER_GRAVIDITETSKOMPLIKATIO",
+    "MARKOER_HJEMMEFOEDSEL_BEREGNET",
+    "MARKOER_KEJSERSNIT",
+    "PARITET",
+    "SENGEDAGE_BEREGNET_BARN",
+    "VAEGT_BARN"
+   ],
+   "SSSY": [
+    "BRUHON",
+    "HONUGE",
+    "KONTAKT",
+    "PNR",
+    "SPEC2",
+    "SPECIALE",
+    "YDTYP"
+   ],
+   "DREAM": [
+    "PNR",
+    "Y_1201",
+    "Y_1553",
+    "Y_2052"
+   ]
+  },
+  "harrison2020": {},
+  "he2025": {
+   "IND": [
+    "ARBLHU",
+    "BRUTTO",
+    "KOEJD",
+    "PERINDKP",
+    "PNR"
+   ],
+   "FIRE": [
+    "AARSV",
+    "CVRNR",
+    "EGUL",
+    "JURNR",
+    "KRH",
+    "KRHE",
+    "KVV",
+    "OMS",
+    "POSTNR",
+    "VIRKFORM"
+   ]
+  },
+  "heinesen2026": {},
+  "hjort2017": {
+   "DOD": [
+    "DODDATO",
+    "PNR"
+   ]
+  },
+  "humlum2025": {
+   "VEUV": [
+    "AFSLUTN",
+    "AKOMFANG",
+    "INSTNR",
+    "KURSIST_VFRA",
+    "KURSIST_VTIL",
+    "PNR",
+    "UDD"
+   ],
+   "UDDA": [
+    "HFAUDD",
+    "HF_VFRA",
+    "IGINSTNR",
+    "IG_VFRA",
+    "PNR",
+    "UDD"
+   ],
+   "DREAM": [
+    "INDT",
+    "PNR"
+   ],
+   "BEF": [
+    "ALDER",
+    "HUSTYPE",
+    "KOM",
+    "PNR"
+   ],
+   "IND": [
+    "ADAGP",
+    "ADAGPAGN",
+    "ARBLHU",
+    "BANKGAELD",
+    "FORMREST_NY05",
+    "FRADRAG",
+    "INDESTPI",
+    "KHFLYGT",
+    "KOEJD",
+    "KONTHJ",
+    "KONTSKFRI",
+    "KORSTOETT",
+    "KORYDIAL",
+    "KURSAKT",
+    "LEDIGHEDSYDELSE",
+    "LOENMV_13",
+    "OFFPENS",
+    "PANTGAELD",
+    "PERINDKIALT_13",
+    "PNR",
+    "QEFTLON",
+    "REVAL",
+    "STIP"
+   ],
+   "LPR_ADM": [
+    "C_ADIAG",
+    "C_KONTAARS",
+    "C_PATTYPE",
+    "C_SPEC",
+    "D_HENDTO",
+    "D_INDDTO",
+    "D_UDDTO",
+    "PNR",
+    "RECNUM",
+    "V_BEHDAGE",
+    "V_SENGDAGE"
+   ],
+   "IDAP": [
+    "LONIND",
+    "PNR",
+    "PSOC_STATUS_KODE",
+    "PSTILL",
+    "SAMLET_SMALT_LOEN_BELOEB"
+   ],
+   "UDFK": [
+    "GRUNDSKOLEFAG",
+    "GRUNDSKOLEKARAKTER",
+    "INSTNR",
+    "PNR",
+    "SKOLEAAR"
+   ]
+  },
+  "hummels2014": {
+   "IDAP": [
+    "ERHVER",
+    "ERHVER79",
+    "KON",
+    "LONIND",
+    "PNR",
+    "PSTILL"
+   ],
+   "FIDA": [
+    "CVRNR",
+    "JURNR",
+    "LBNR",
+    "PNR",
+    "PSTILL"
+   ],
+   "FIRM": [
+    "CVRNR",
+    "GF_AARSV_1",
+    "GF_BRANCHE_93",
+    "GF_FUNK_KODE_1",
+    "GF_KOM_KODE_1",
+    "GF_LGAGMV_1",
+    "GF_OMS",
+    "GF_VIRKFKOD_1",
+    "GF_VTV",
+    "JKOD"
+   ],
+   "FIGT": [
+    "DSKOM",
+    "EJER",
+    "FBRN",
+    "JURNR",
+    "LOEN",
+    "OMS",
+    "SENR",
+    "VAERK"
+   ],
+   "LON": [
+    "CVRNR",
+    "JURNR",
+    "PENSION",
+    "PNR",
+    "SENR",
+    "SFTJ",
+    "TIMFRA",
+    "TIMOVER",
+    "TIMPRAE"
+   ],
+   "MOMS": [
+    "BRANCHE_DB03",
+    "BRANCHE_DB93",
+    "CVRNR",
+    "EXPORTEU",
+    "EXPORTMV",
+    "IMPORT",
+    "IMPORTEU",
+    "KOBIALT",
+    "KOM",
+    "SALGIALT",
+    "SENR"
+   ],
+   "FIRE": [
+    "AADI",
+    "ARFS",
+    "ATAM",
+    "ATIT",
+    "BRANCHE_DB03",
+    "BRANCHE_DB93",
+    "CVRNR",
+    "FMAA",
+    "GRBY",
+    "HKOB",
+    "IAAT",
+    "JKOD",
+    "JURNR",
+    "KENE",
+    "KLOE",
+    "KRH",
+    "KRHE",
+    "KVV",
+    "OMS",
+    "PERIOD"
+   ]
+  },
+  "hummels2025": {
+   "MOMS": [
+    "CVRNR",
+    "IMPORT",
+    "KOM"
+   ],
+   "FIKS": [
+    "CVRNR",
+    "IMPORT",
+    "KOB_IALT",
+    "PERIODE_AAR",
+    "PERIODE_MD",
+    "SALG_IALT"
+   ],
+   "FIRM": [
+    "CVRNR",
+    "GF_AARSV",
+    "GF_EKSP",
+    "GF_IMPORT",
+    "GF_OMS",
+    "GF_VTV"
+   ],
+   "BFL": [
+    "AJO_BREDT_LOENBELOEB",
+    "AJO_CVR_NR_FRA_PROD_JOB",
+    "AJO_INDBERETTEDE_LOENTIMER",
+    "AJO_JOB_START_DATO",
+    "AJO_LOENTIMER",
+    "AJO_LOENTIME_KODE",
+    "AJO_SMALT_LOENBELOEB",
+    "PNR"
+   ],
+   "LMDB": [
+    "ATC",
+    "ATC1",
+    "ATC2",
+    "ATC3",
+    "ATC4",
+    "EKSD",
+    "EKSP",
+    "KOM",
+    "PATT",
+    "PTP",
+    "SEKTOR",
+    "VNR"
+   ],
+   "LON": [
+    "BFER",
+    "BFRA",
+    "CVRNR",
+    "GTIL",
+    "JURNR",
+    "PENS",
+    "PGOD",
+    "PNR",
+    "SEKTOR",
+    "SFTJ",
+    "SMFTJ",
+    "TIMFRA",
+    "TIMOVER",
+    "TIMPRAE"
+   ],
+   "LONN": [
+    "CVRNR",
+    "FORTJ_PRAE",
+    "FRAV_PRAE",
+    "GENE_PRAE",
+    "PENSION_PRAE",
+    "PERSGODE_PRAE",
+    "PNR",
+    "SEKTOR",
+    "SFG_PRAE",
+    "TIMFRA",
+    "TIMOVER",
+    "TIMPRAE"
+   ],
+   "FIDA": [
+    "CVRNR",
+    "JURNR",
+    "LBNR",
+    "PNR"
+   ]
+  },
+  "jakobsen2020": {
+   "FAIN": [
+    "AEGTEFAELLE_ID",
+    "ALDER",
+    "CIVST",
+    "C_FAELLE_ID",
+    "C_FAMILIE_ID",
+    "C_STATUS",
+    "KOEN",
+    "PNR"
+   ],
+   "BEF": [
+    "AEGTE_ID",
+    "ALDER",
+    "CIVST",
+    "FAMILIE_ID",
+    "KOEN",
+    "PNR"
+   ]
+  },
+  "jakobsen2026": {
+   "FAIN": [
+    "AEGTEFAELLE_ID",
+    "ALDER",
+    "CIVST",
+    "C_FAELLE_ID",
+    "C_FAMILIE_ID",
+    "C_STATUS",
+    "FAR_ID",
+    "KOEN",
+    "MOR_ID",
+    "PNR"
+   ],
+   "BEF": [
+    "AEGTE_ID",
+    "ALDER",
+    "CIVST",
+    "CPRTJEK",
+    "CPRTYPE",
+    "FAMILIE_ID",
+    "FAR_ID",
+    "KOEN",
+    "MOR_ID",
+    "PNR"
+   ],
+   "IND": [
+    "CPRTJEK",
+    "CPRTYPE",
+    "FORMREST_NY05",
+    "NETOVSKUD",
+    "NETOVSKUD_GL",
+    "PNR"
+   ]
+  },
+  "jensen2014restat": {
+   "IND": [
+    "BRUTTO",
+    "PNR"
+   ],
+   "SYHB": [
+    "KOEN",
+    "PNR"
+   ]
+  },
+  "jensen2017": {},
+  "jensen2025": {
+   "IND": [
+    "BESKST",
+    "BESKST13",
+    "DAGPENGE_KONTANT_13",
+    "ERHVERVSINDK_13",
+    "ERHVERVSINDK_GL",
+    "OFF_OVERFORSEL_13",
+    "OMFANG",
+    "PNR"
+   ],
+   "AKM": [
+    "BESKST",
+    "BESKST13",
+    "DISCO_ALLE_INDK_13",
+    "OMFANG",
+    "PNR",
+    "SOCIO13"
+   ],
+   "UDDA": [
+    "HFAUDD",
+    "HF_KILDE",
+    "HF_VFRA",
+    "PNR"
+   ],
+   "KRAF": [
+    "AFG_AFGALD",
+    "AFG_AFGOEDTO",
+    "AFG_AFGTYPKO",
+    "AFG_BSTRFLGD",
+    "AFG_UBSTRFKO",
+    "AFG_UBSTRFLG",
+    "JOURNR",
+    "PNR"
+   ],
+   "KRSI": [
+    "JOURNR",
+    "PNR",
+    "SIG_GER1DTO",
+    "SIG_GER7",
+    "SIG_SIGTDTO"
+   ],
+   "KRKO": [
+    "JOURNR",
+    "KON_AFGTYPKO",
+    "KON_KONFJOUR",
+    "PNR"
+   ],
+   "BEF": [
+    "ALDER",
+    "CIVST",
+    "CIV_VFRA",
+    "FAR_ID",
+    "FOEDREG_KODE",
+    "FOED_DAG",
+    "IE_TYPE",
+    "KOEN",
+    "KOM",
+    "MOR_ID",
+    "PNR"
+   ],
+   "FAIN": [
+    "ALDER",
+    "BOPIKOM",
+    "CIVST",
+    "FAR_ID",
+    "KOEN",
+    "KOM",
+    "MOR_ID",
+    "PNR"
+   ],
+   "VNDS": [
+    "HAEND_DATO",
+    "INDUD_KODE",
+    "PNR"
+   ],
+   "IDAN": [
+    "ANSAAR",
+    "ARB_HOVED_BRA_DB07",
+    "ARB_SEKTORKODE",
+    "BREDT_LOEN_BELOEB",
+    "CVRNR",
+    "DISCO_KODE",
+    "KOM",
+    "LOENTIMER",
+    "PNR",
+    "SMALT_LOEN_BELOEB",
+    "TYPE_2008"
+   ]
+  },
+  "jensen2026aer": {
+   "LMDB": [
+    "ATC",
+    "KOM"
+   ],
+   "BEF": [
+    "ADRESSE_ID",
+    "AEGTE_ID",
+    "ALDER",
+    "CIVST",
+    "CIV_VFRA",
+    "E_FAELLE_ID",
+    "FAMILIE_ID",
+    "FAR_ID",
+    "FOED_DAG",
+    "IE_TYPE",
+    "KOEN",
+    "KOM",
+    "MOR_ID",
+    "OPR_LAND",
+    "PLADS",
+    "PNR",
+    "STATSB"
+   ],
+   "UDDA": [
+    "HFAUDD",
+    "HF_VFRA",
+    "PNR"
+   ],
+   "IND": [
+    "BESKST",
+    "BESKST13",
+    "ERHVERVSINDK_13",
+    "ERHVERVSINDK_GL",
+    "FORMREST_NY05",
+    "LOENMV",
+    "LOENMV_13",
+    "PNR"
+   ],
+   "AKM": [
+    "BESKST",
+    "BESKST13",
+    "DISCO08_LOEN_INDK",
+    "DISCO08_SEL_INDK",
+    "DISCOLOEN_INDK",
+    "DISCOSEL_INDK",
+    "PNR"
+   ],
+   "IDAP": [
+    "ARLEDGR",
+    "ARLEDGR_BRUTTO",
+    "ARLEDGR_NETTO",
+    "ATPAR",
+    "ATPXX",
+    "PNR"
+   ],
+   "IDAS": [
+    "EJERKO",
+    "KOM",
+    "LBNR",
+    "SMALT_LOEN_BELOEB"
+   ],
+   "IDAN": [
+    "ARB_SEKTORKODE",
+    "KOM",
+    "LBNR",
+    "PNR",
+    "SMALT_LOEN_BELOEB",
+    "STILL",
+    "TYPE_2008"
+   ],
+   "FAIN": [
+    "ALDER",
+    "BOPIKOM",
+    "CIVDATO",
+    "CIVST",
+    "C_FAMILIE_ID",
+    "FAR_ID",
+    "KOEN",
+    "KOM",
+    "MOR_ID",
+    "PNR",
+    "STATSB"
+   ],
+   "LPR_ADM": [
+    "C_ADIAG",
+    "C_SEX",
+    "D_INDDTO",
+    "D_UDDTO",
+    "PNR"
+   ],
+   "PSYK_ADM": [
+    "C_ADIAG",
+    "C_SEX",
+    "D_INDDTO",
+    "D_UDDTO",
+    "PNR"
+   ],
+   "SYSI": [
+    "PNR",
+    "SPECIALE",
+    "YDLANT"
+   ],
+   "SSSY": [
+    "PNR",
+    "SPECIALE",
+    "YDLANT"
+   ],
+   "DODSAARS": [
+    "C_LISTE_49",
+    "C_SEX",
+    "D_DODSDTO",
+    "PNR"
+   ],
+   "DODSAASG": [
+    "C_LISTE49",
+    "C_SEX",
+    "D_STATDATO",
+    "PNR"
+   ],
+   "DAGI": [
+    "PNR",
+    "YDELSE"
+   ],
+   "BOERNSB": [
+    "KOM",
+    "PNR"
+   ]
+  },
+  "johannesen2026": {
+   "BEF": [
+    "CIVST",
+    "E_FAELLE_ID",
+    "FOED_DAG",
+    "IE_TYPE",
+    "KOEN",
+    "PNR"
+   ],
+   "IND": [
+    "BANKAKT",
+    "KOEJD",
+    "KURSAKT",
+    "OBLAKT",
+    "OFF_OVERFORSEL_13",
+    "PANTAKT",
+    "PERINDKIALT_13",
+    "PNR",
+    "QAKTIVF_NY05",
+    "QPASSIVN"
+   ],
+   "ILME": [
+    "PNR",
+    "VMO_A_INDK_AM_BIDRAG_FRI",
+    "VMO_BASIS_AAR",
+    "VMO_BASIS_MAANED",
+    "VMO_INDKOMST_ART_KODE",
+    "VMO_SLUTDATO",
+    "VMO_STARTDATO"
+   ],
+   "PENSFORM": [
+    "PENSDEPOTBLB",
+    "PNR"
+   ]
+  },
+  "kleven2014aej": {
+   "FAIN": [
+    "ALDER",
+    "CIVST",
+    "KOM",
+    "PNR"
+   ]
+  },
+  "kleven2019": {
+   "FAIN": [
+    "AEGTEFAELLE_ID",
+    "ALDER",
+    "BOPIKOM",
+    "CIVST",
+    "C_FAELLE_ID",
+    "D_FAMILIE_ID",
+    "D_TYPE",
+    "FAR_ID",
+    "FMMARK",
+    "KOEN",
+    "KOM",
+    "MOR_ID",
+    "PNR"
+   ],
+   "BEF": [
+    "AEGTE_ID",
+    "ALDER",
+    "CIVST",
+    "FAMILIE_ID",
+    "FAMILIE_TYPE",
+    "FAR_ID",
+    "FM_MARK",
+    "FOED_DAG",
+    "KOEN",
+    "KOM",
+    "MOR_ID",
+    "OPR_LAND",
+    "PNR"
+   ],
+   "UDDA": [
+    "HFAUDD",
+    "HFINSTNR",
+    "HF_VFRA",
+    "PNR",
+    "UDD"
+   ],
+   "IDAP": [
+    "ATPXX",
+    "PNR",
+    "PSTILL",
+    "SATP79"
+   ],
+   "RAS": [
+    "ARBGNR",
+    "ARBRANCE",
+    "ARBSTIL",
+    "ARB_HOVED_BRA_DB07",
+    "BRANCHE_KODE",
+    "CVRNR",
+    "I_BEFOLKNINGEN_KODE",
+    "KOEN",
+    "NOVPRIO",
+    "NYARB",
+    "NYSTIL",
+    "OPR_LAND",
+    "PNR",
+    "PRIMAER_STATUS_KODE",
+    "SOCSTIL_KODE",
+    "SOC_STATUS_KODE"
+   ],
+   "IND": [
+    "ERHVERVSINDK",
+    "ERHVERVSINDK_GL",
+    "LOENMV",
+    "PNR",
+    "QAKTIVF",
+    "QAKTIVF_NY05",
+    "QPASSIV",
+    "QPASSIVN"
+   ]
+  },
+  "kleven2021": {
+   "RAS": [
+    "ARBGNR",
+    "ARBRANCE",
+    "ARB_HOVED_BRA_DB07",
+    "BRANCHE_KODE",
+    "CVRNR",
+    "I_BEFOLKNINGEN_KODE",
+    "KOEN",
+    "NOVPRIO",
+    "OPR_LAND",
+    "PNR"
+   ],
+   "ADOP": [
+    "ADOPTIONSAAR",
+    "ADOPTIONSTYPE",
+    "ALDER",
+    "FODEGRUP",
+    "FODLAND",
+    "FOEDSTED",
+    "HANDDTO",
+    "INUDLAN",
+    "INUDLGRP",
+    "KOEN",
+    "PNRB",
+    "PNRF",
+    "PNRM"
+   ],
+   "VNDS": [
+    "HAEND_DATO",
+    "INDUD_KODE",
+    "INDUD_LAND",
+    "PNR"
+   ],
+   "FTBARN": [
+    "FOEDREG_KODE",
+    "FOED_DAG",
+    "INDDAG",
+    "KOEN",
+    "MOR_FOED_ADOP",
+    "PNR"
+   ],
+   "IDAP": [
+    "ATPXX",
+    "PNR",
+    "PSOC_STATUS_KODE",
+    "PSTILL"
+   ]
+  },
+  "kleven2025": {
+   "AKM": [
+    "DISCO08_ALLE_INDK",
+    "DISCO08_ALLE_INDK_13",
+    "DISCO08_LOEN_INDK",
+    "DISCOALLE_INDK",
+    "DISCOLOEN_INDK",
+    "DISCOTYP",
+    "DISCO_ALLE_INDK_13",
+    "NYSTGR",
+    "OMFANG",
+    "PNR",
+    "SOCIO",
+    "SOCIO02",
+    "SOCIO13",
+    "SOCIO_GL"
+   ],
+   "BEF": [
+    "AEGTE_ID",
+    "ALDER",
+    "CIVST",
+    "FAR_ID",
+    "FOED_DAG",
+    "IE_TYPE",
+    "KOEN",
+    "KOM",
+    "MOR_ID",
+    "PNR"
+   ],
+   "FAIN": [
+    "ADRDATO",
+    "AEGTEFAELLE_ID",
+    "ALDER",
+    "BOPIKOM",
+    "CIVDATO",
+    "CIVST",
+    "C_FAELLE_ID",
+    "C_FAMILIE_ID",
+    "C_STATUS",
+    "C_TYPE",
+    "D_FAMILIE_ID",
+    "D_TYPE",
+    "FAR_ID",
+    "KOEN",
+    "KOM",
+    "MOR_ID",
+    "PNR"
+   ],
+   "IDAN": [
+    "ANSAAR",
+    "ANSDAGE",
+    "ANSDAGE_2008",
+    "ANSXFREM",
+    "ANSXTILB",
+    "ARBGNR",
+    "ARBLED",
+    "ARBNR",
+    "ARBSTK",
+    "ARB_HOVED_BRA_DB07",
+    "ARB_SEKTORKODE",
+    "ATP_BELOEB",
+    "BRED_TIMELOEN",
+    "BRUTTO_GRADAAR",
+    "BRUTTO_LEDIGHED",
+    "CVRNR",
+    "DISCO_KODE",
+    "DISCO_MATCHPRIO_KODE",
+    "JOBATP",
+    "JOBKAT",
+    "JOBLON",
+    "KOM",
+    "LBNR",
+    "LOENTIMER",
+    "NETTO_GRADAAR",
+    "NETTO_LEDIGHED",
+    "OPGIKOM",
+    "PERSBRC",
+    "PERSBRC07",
+    "PNR",
+    "SMALT_LOEN_BELOEB",
+    "SMAL_TIMELOEN",
+    "SOC_STATUS_KODE",
+    "STILL",
+    "STOETTE_BESK_KODE",
+    "TILKNYT",
+    "TIMELON",
+    "TLONKVAL",
+    "TYPE_2008"
+   ],
+   "IND": [
+    "AFHFORM",
+    "AKTIEINDK",
+    "AMTSSK",
+    "ATPABES",
+    "BANKAKT",
+    "BANKGAELD",
+    "BDAGP",
+    "BUNSKA",
+    "CORFRYNS",
+    "DISPON_13",
+    "DISPON_NY",
+    "EJENDOMSVURDERING",
+    "ERHVERVSINDK_13",
+    "ERHVERVSINDK_GL",
+    "FOSFUFRD",
+    "FRADRAG",
+    "FRADRAGBES",
+    "HONNY",
+    "INDSKIB",
+    "KAPINDKP",
+    "KAPITIALT",
+    "KAPITVIRK",
+    "KAPPENS",
+    "KMSKAT",
+    "KOEJD",
+    "LIGNFRDP",
+    "LOENMV",
+    "LOENMV_13",
+    "MLLSKA",
+    "NETOVSKUD_13",
+    "NETOVSKUD_GL",
+    "NYSTGR",
+    "OBLAKT",
+    "OBLGAELD",
+    "OMFANG",
+    "OVSKEJD",
+    "PANTAKT",
+    "PANTGAELD",
+    "PERINDKP",
+    "PFRDKM",
+    "PFRDST",
+    "PNR",
+    "QAKTIVF",
+    "QAKTIVF_NY05",
+    "QAKTSKA",
+    "QPASSIVN",
+    "QRENTUD2",
+    "QSPLINDK",
+    "RENTEINDK",
+    "RNTUDIOV",
+    "SAMSKAT",
+    "SKPLDGAN",
+    "SLUSKAT",
+    "SLUTBID",
+    "ST12PCT",
+    "ST22PCT",
+    "ST6PCT",
+    "STIP",
+    "STSKAT",
+    "SUNDHEDSBIDRAG",
+    "TOPSKA",
+    "UDLFAKF",
+    "UDLOEN",
+    "UDLSKAT",
+    "VIRKKOD"
+   ],
+   "RAS": [
+    "AFSTAND",
+    "ANSFRA",
+    "ANSTIL",
+    "ARBGNR",
+    "ARBNR",
+    "ARB_BEL_KOM_KODE",
+    "ARB_DST_ADGANGSADRESSE",
+    "ARB_DST_ENHEDSADRESSE",
+    "ARB_HOVED_BRA_DB07",
+    "ARB_SEKTORKODE",
+    "ATP_BELOEB",
+    "BOPAEL_ADGANGSADRESSE",
+    "BOPAEL_ENHEDSADRESSE",
+    "BOPAEL_KOM_KODE",
+    "BRANCHE_KODE",
+    "BREDT_LOENBELOEB",
+    "BREDT_LOENBELOEB_EBS",
+    "CVRNR",
+    "DISCO_KODE",
+    "DISCO_MATCHPRIO_KODE",
+    "DISCO_RAS_KODE",
+    "DSKOD",
+    "FIKTIV_ARB_KODE",
+    "HELTID_32_KODE",
+    "HELTID_DELTID_KODE",
+    "IE_TYPE",
+    "I_BEFOLKNINGEN_KODE",
+    "KOEN",
+    "LOENBLB",
+    "LOENTIMER",
+    "NOVPRIO",
+    "OK_NR",
+    "PNR",
+    "PRIMAER_STATUS_KODE",
+    "SMALT_LOENBELOEB",
+    "SOCSTIL_KODE",
+    "SOC_STATUS_KODE",
+    "STOETTE_BESK_KODE",
+    "TILSTAND_GRAD_AAR_AMR",
+    "TILSTAND_KODE_AMR"
+   ],
+   "UDGK": [
+    "BEVISAAR",
+    "FAG_TXT",
+    "KARAKTER",
+    "KARAKTER_OMREGNET",
+    "NIVEAU",
+    "PNR",
+    "SKALA",
+    "UDD"
+   ],
+   "UDG": [
+    "KARAKTER_UDD",
+    "KARAKTER_UDD_VTIL",
+    "PNR",
+    "SKALA"
+   ],
+   "BFL": [
+    "AJO_ARBNR_SENR",
+    "AJO_ARB_KOMKODE",
+    "AJO_ATP_BELOEB",
+    "AJO_ATP_BIDRAG_SATS_KODE",
+    "AJO_BRANCHE07",
+    "AJO_BREDT_LOENBELOEB",
+    "AJO_CVR_NR_FRA_PROD_JOB",
+    "AJO_FIKTIV_ARB_KODE",
+    "AJO_FULDTID_BESKAEFTIGET",
+    "AJO_FUNKTIONSKODE",
+    "AJO_INDBERETTEDE_LOENTIMER",
+    "AJO_INDKOMST_ART_KODE",
+    "AJO_JOB_SLUT_DATO",
+    "AJO_JOB_START_DATO",
+    "AJO_LOENTIMER",
+    "AJO_LOENTIME_KODE",
+    "AJO_OK_NR",
+    "AJO_PROD_NR_FRA_PROD_JOB",
+    "AJO_SE_NR_FRA_PROD_JOB",
+    "AJO_SMALT_LOENBELOEB",
+    "ARBNR",
+    "PNR",
+    "SEKTORKODE",
+    "VMO_DISCO_KODE",
+    "VMO_DISCO_MATCHPRIO_KODE",
+    "VMO_DISCO_SLUT_DATO",
+    "VMO_DISCO_START_DATO"
+   ],
+   "INPI": [
+    "ARBPEN16",
+    "PNR",
+    "QARBPEN",
+    "QARBPENK",
+    "QARBPENL",
+    "QPRIPEN",
+    "QPRIPENK",
+    "QPRIPENL"
+   ],
+   "AKU": [
+    "EVENWK",
+    "FTPT",
+    "HWACTUAL",
+    "HWUSUAL",
+    "HWWISH",
+    "INTWAVE",
+    "INTWEEK",
+    "KOM",
+    "LEAVREAS",
+    "MODE",
+    "NIGHTWK",
+    "PNR",
+    "REFWEEK",
+    "REFYEAR",
+    "REGION",
+    "REGISTER",
+    "SATWK",
+    "SEEKREAS",
+    "SEEKWORK",
+    "STAPRO",
+    "SUNWK",
+    "SUPVISOR",
+    "WISHMORE",
+    "YEARBIR"
+   ]
+  },
+  "kreiner2016": {
+   "FAIN": [
+    "ALDER",
+    "CIVST",
+    "KOEN",
+    "KOM",
+    "PNR"
+   ]
+  },
+  "kreiner2019": {},
+  "kreiner2020restat": {
+   "BEF": [
+    "ALDER",
+    "FAR_ID",
+    "FOED_DAG",
+    "KOEN",
+    "MOR_ID",
+    "PNR"
+   ],
+   "UDFK": [
+    "GRUNDSKOLEKARAKTER",
+    "KLASSETYPE",
+    "KLTRIN",
+    "PNR",
+    "PROEVEART",
+    "SKOLEAAR"
+   ]
+  },
+  "kristiansen2025": {
+   "LMDB": [
+    "APK",
+    "ATC",
+    "ATC3",
+    "EKSD",
+    "KOM",
+    "PACKSIZE",
+    "VOLTYPECODE",
+    "VOLUME"
+   ]
+  },
+  "lethpetersen2010": {},
+  "lundborg2017": {},
+  "moscarini2012": {},
+  "munch2018": {},
+  "nielsen2010": {},
+  "olney2021": {
+   "FIRM": [
+    "CVRNR",
+    "GF_AINV",
+    "GF_AINV_1",
+    "GF_BRANCHE_93",
+    "GF_EGUL",
+    "GF_EGUL_1",
+    "GF_KOM_KODE_2",
+    "GF_OMS",
+    "GF_OMS_1",
+    "JKOD"
+   ],
+   "IDFI": [
+    "ANTALARB",
+    "ARBGNR",
+    "CVRNR",
+    "FANSH",
+    "STORDB03",
+    "STORDB07",
+    "STORDB93"
+   ],
+   "IDAN": [
+    "ARBGNR",
+    "CVRNR",
+    "JOBLON",
+    "KOM",
+    "LBNR",
+    "PNR",
+    "TILKNYT",
+    "TIMELON",
+    "TLONKVAL"
+   ]
+  },
+  "renkin2024": {
+   "UHDM": [
+    "CVRNR",
+    "LAND"
+   ],
+   "FIRM": [
+    "CVRNR",
+    "GF_AARE",
+    "GF_AARSV",
+    "GF_ANSATTE",
+    "GF_AT",
+    "GF_BAGATEL",
+    "GF_EGUL",
+    "GF_EKSP",
+    "GF_NACE_DB07",
+    "GF_OMS",
+    "GF_RFEP",
+    "GF_VTV",
+    "JKOD",
+    "JUR_BEL_KOM_KODE",
+    "JUR_FRA_DATO",
+    "JUR_VIRK_FORM"
+   ],
+   "FIKS": [
+    "CVRNR",
+    "EKSPORT_IALT",
+    "GRP_NR",
+    "IMPORT",
+    "INDENLANDSK_SALG",
+    "JUR_BEL_KOM_KODE",
+    "KOB_IALT",
+    "SALG_IALT"
+   ],
+   "FIRE": [
+    "AKG",
+    "ALG",
+    "BESK",
+    "CVRNR",
+    "EGUL",
+    "ELPR",
+    "ELUL",
+    "HENS",
+    "HLPR",
+    "HLUL",
+    "JKOD",
+    "KGL",
+    "LGAG",
+    "LGL",
+    "LIBE",
+    "PAST",
+    "PERIOD",
+    "RFEP",
+    "RUDG",
+    "TGT",
+    "UDBY",
+    "UVBT"
+   ]
+  },
+  "rossinslater2020": {
+   "FTDB": [
+    "FTDB_LBNR",
+    "INDDTO",
+    "MDOED",
+    "PNRF",
+    "PNRM"
+   ],
+   "DOD": [
+    "DODDATO",
+    "PNR"
+   ]
+  },
+  "serena2025": {
+   "LMDB": [
+    "ATC",
+    "EKSD",
+    "IBGP",
+    "KOM",
+    "PTP"
+   ],
+   "SSSY": [
+    "AFRPER",
+    "BRUHON",
+    "PNR",
+    "SPEC2",
+    "SPECIALE",
+    "YDERNR",
+    "YDLANT",
+    "YDTYP"
+   ],
+   "BEF": [
+    "BOP_VFRA",
+    "CIVST",
+    "CIV_VFRA",
+    "FAMILIE_TYPE",
+    "FAR_ID",
+    "FOED_DAG",
+    "IE_TYPE",
+    "KOEN",
+    "KOM",
+    "MOR_ID",
+    "PNR"
+   ],
+   "IND": [
+    "KONTANTHJ_13",
+    "LOENMV_13",
+    "OFFPENS",
+    "PERINDKIALT_13",
+    "PNR",
+    "QAKTIVF_NY05",
+    "QPASSIVN"
+   ],
+   "LON": [
+    "PENSION",
+    "PNR",
+    "REF_FRADATO",
+    "REF_TILDATO",
+    "TIMFRA",
+    "TIMPRAE"
+   ]
+  },
+  "stoyanov2012": {},
+  "taubinsky2026": {
+   "IND": [
+    "LOENMV_13",
+    "PERINDKIALT_13",
+    "PNR"
+   ],
+   "BEF": [
+    "ALDER",
+    "ANTBOERNH",
+    "E_FAELLE_ID",
+    "KOEN",
+    "PNR"
+   ],
+   "UDDA": [
+    "HFAUDD",
+    "PNR"
+   ]
+  },
+  "torslov2023": {},
+  "traiberman2019": {},
+  "utar2014": {},
+  "utar2018": {}
+ },
+ "language": {
+  "heinesen2026": "do",
+  "dustmann2021": "do",
+  "arendt2025": "do",
+  "eshaghnia2025": "r",
+  "andersen2026": "py",
+  "taubinsky2026": "do",
+  "utar2018": "m",
+  "bingley2019": "do",
+  "kreiner2020restat": "do",
+  "olney2021": "do",
+  "daysal2022": "sas",
+  "druedahl2022": "m",
+  "altindag2024": "do",
+  "andersen2024restat": "sas",
+  "bargain2024": "do",
+  "bruze2024": "do",
+  "dahl2024": "do",
+  "foged2024": "do",
+  "buus2025": "do",
+  "hansen2025": "do",
+  "he2025": "do",
+  "hummels2025": "do",
+  "kristiansen2025": "do",
+  "serena2025": "sas",
+  "almar2026": "do",
+  "frederiksen2026": "do",
+  "jensen2014restat": "do",
+  "cosar2015": "m",
+  "andersen2018restat": "do",
+  "harrison2020": "do",
+  "butikofer2024": "do",
+  "chan2025": "do",
+  "moscarini2012": "do",
+  "bagger2014": "",
+  "hummels2014": "do",
+  "damm2014": "do",
+  "lundborg2017": "do",
+  "alstadsaeter2019": "do",
+  "hjort2017": "do",
+  "foged2016": "do",
+  "stoyanov2012": "do",
+  "utar2014": "m",
+  "cristea2016": "do",
+  "kreiner2016": "do",
+  "munch2018": "",
+  "nielsen2010": "do",
+  "kleven2014aej": "sas",
+  "epper2020": "do",
+  "lethpetersen2010": "do",
+  "jensen2017": "do",
+  "fadlon2019": "do",
+  "fadlon2016": "sas",
+  "kleven2019": "do",
+  "kreiner2019": "do",
+  "agersnap2020": "do",
+  "andersen2020": "do",
+  "fadlon2021": "do",
+  "gruber2021": "do",
+  "anker2021": "do",
+  "kleven2021": "do",
+  "torslov2023": "do",
+  "crawley2023": "r",
+  "andersen2023": "do",
+  "andersen2022": "do",
+  "bertheau2023": "do",
+  "dustmann2024": "do",
+  "renkin2024": "do",
+  "bjerrenielsen2024": "py",
+  "dustmann2024app": "do",
+  "andersen2024": "do",
+  "andersen2026app": "do",
+  "jensen2025": "do",
+  "humlum2025": "do",
+  "kleven2025": "do",
+  "faccini2026": "jl",
+  "traiberman2019": "m",
+  "rossinslater2020": "do",
+  "johannesen2026": "r",
+  "fadlon2026": "do",
+  "daysal2026": "do",
+  "jensen2026aer": "do",
+  "jakobsen2026": "do",
+  "jakobsen2020": "do"
+ }
+}

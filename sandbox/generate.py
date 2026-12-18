@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""DST sandbox, version 0.1: a made-up population of 10,000 people whose lives are written out as register files.
+"""DST sandbox: a made-up population of 10,000 people whose lives are written out as register files.
 
 Nobody in these files exists. The simulation starts from the published age, sex and marital-status structure of Denmark
 on 1 January 2008 and moves year by year to 2025: people die, are born, move in together, marry, divorce, move between
 municipalities, finish school and earn incomes. The rates come from published StatBank tables (calibration.json, made by
 fetch_calibration.py). Where no table is used the parameter is marked STYLISED here and listed in README.md.
 
-Output: sandbox/out/*.csv, files/sandbox/dst-sandbox-v0.1.zip and data/sandbox.json (for the page). The files carry
+Output: sandbox/out/*.csv, files/sandbox/dst-sandbox-v<version>.zip and data/sandbox.json (for the page). The files carry
 the dataset and variable names of Statistics Denmark's research registers BEF, UDDA, IND and DOD.
 
 Run: python3 sandbox/generate.py      (standard library only; the same seed gives the same files)"""
@@ -17,9 +17,10 @@ from statistics import NormalDist
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 C = json.load(open(os.path.join(HERE, "calibration.json")))
-VERSION, N0, SEED = "0.1", 10_000, 20080101
+VERSION, N0, SEED = "0.2", 10_000, 20080101
 Y0, Y1 = C["years"]
 R = random.Random(SEED)
+RX = random.Random(SEED + 2)   # everything added after version 0.1 draws from here, so the people, events and incomes of 0.1 stay the same
 ND = NormalDist()
 date, days = datetime.date, datetime.timedelta
 SX = {1: "M", 2: "K"}  # StatBank letters for men and women
@@ -48,11 +49,19 @@ SCHEMA = {
         ("E_FAELLE_ID", "E_fælle", "PNR of the other adult in the couple, married or not."),
         ("IE_TYPE", "Indvandrere, efterkommere, personer med dansk oprindelse", "Origin: 1 Danish origin, 2 immigrant, 3 descendant."),
         ("OPR_LAND", "Oprindelsesland", "Country of origin, Statistics Denmark's country codes; 5100 is Denmark."),
+        ("FM_MARK", "Forældremarkering", "For a child at home: 1 lives with both parents, 2 with the mother who has a new partner, 3 with a single mother, 4 with the father who has a new partner, 5 with a single father. 6 for everyone who does not live with a parent."),
+        ("HUSTYPE", "Husstandstype", "Household type: 1 single man, 2 single woman, 3 married couple, 4 other couple, 5 child under 18 not living with a parent. Every family is its own household here."),
+        ("ANTPERSH", "Antal personer i husstanden", "Number of people in the household. Equal to ANTPERSF here."),
+        ("ANTBOERNH", "Antal børn i husstanden", "Number of children in the household. Equal to ANTBOERNF here."),
+        ("STATSB", "Statsborgerskab", "Citizenship, country codes: Danish (5100) or the country of origin. Nobody changes citizenship."),
     ]),
     "UDDA": ("Uddannelser (BUE)", "Education: one row per person with a completed education, on 30 September", "UDDA200809 ... UDDA202509", [
         ("PNR", "Personnummer", "Person identifier."),
         ("HFAUDD", "Højest fuldførte uddannelse", "Code of the highest completed education. Real codes; the level of each is in hfaudd_levels.csv."),
         ("HF_VFRA", "Tidspunkt for opnået højst fuldførte uddannelse", "Date the highest completed education was obtained."),
+        ("HF_KILDE", "Kilde til uddannelsesoplysningen", "Where the information comes from: 15 the student register; 17 and 18 an education an immigrant brought along, reported or imputed."),
+        ("UDD", "Uddannelseskode", "Code of the education in progress, empty if none. The sandbox uses the code the finished education will get."),
+        ("IG_VFRA", "Påbegyndelsestidspunkt for igangværende uddannelse", "Date the education in progress began."),
     ]),
     "IND": ("Indkomst", "Income: one row per person aged 15 or more on 31 December, amounts for the calendar year in whole kroner", "IND200812 ... IND202512", [
         ("PNR", "Personnummer", "Person identifier."),
@@ -67,12 +76,39 @@ SCHEMA = {
         ("RENTUDGPR", "Fradragsberettigede renteudgifter", "Interest paid."),
         ("SKATMVIALT_13", "Skat, arbejdsmarkedsbidrag og særlig pension i alt", "Taxes."),
         ("DISPON_13", "Indkomst efter skat og renteudgifter tillagt beregnet lejeværdi af egen bolig", "Disposable income. Here PERINDKIALT_13 + LEJEV_EGEN_BOLIG - RENTUDGPR - SKATMVIALT_13."),
+        ("BANKAKT", "Indestående i pengeinstitut pr. 31. 12", "Bank deposits at the end of the year."),
+        ("KURSAKT", "Kursværdi af danske aktier og investeringsforeningsbeviser i depot pr. 31. december", "Market value of shares and investment fund units."),
+        ("OBLAKT", "Kursværdi af obligationer i depot (aktiver) pr. 31. 12", "Market value of bonds."),
+        ("PANTAKT", "Kursværdi af pantebreve i depot (aktiver) pr. 31. 12.", "Market value of mortgage deeds held."),
+        ("KOEJD", "Kontant værdi af ejendomme i Danmark ejet pr. 31. 12", "Value of real estate owned. It follows published market values, which are higher than the public valuation in the real variable."),
+        ("EJENDOMSVURDERING", "Kontant ejendomsværdi af ejendomme i Danmark ejet pr. 31. 12", "Equal to KOEJD here."),
+        ("BANKGAELD", "Gæld til pengeinstitutter mv. pr. 31. 12", "Debt to banks: mortgage loans from banks and other loans."),
+        ("OBLGAELD", "Kursværdi af obligationsgæld pr. 31. 12", "Mortgage-bond debt."),
+        ("PANTGAELD", "Pantebrevsgæld pr. 31. 12", "Mortgage-deed debt."),
+        ("QAKTIVF_NY05", "Aktiver ultimo året, ekskl. pensionsformuer", "Assets without pensions. Here BANKAKT + KURSAKT + OBLAKT + PANTAKT + KOEJD."),
+        ("QPASSIVN", "Passiver ultimo året", "Debts. Here BANKGAELD + OBLGAELD + PANTGAELD."),
+        ("FORMREST_NY05", "Nettorestformue ultimo året, ekskl. pensionsformuer", "Net wealth without pensions. Here QAKTIVF_NY05 - QPASSIVN."),
+        ("LOENMV", "Lønindkomst i alt", "Old name, in the files up to 2013 only. Equal to LOENMV_13 here.", (None, 2013)),
+        ("NETOVSKUD", "Nettooverskud af selvstændig virksomhed inkl. visse honorarer", "Old name, up to 2013 only. Equal to NETOVSKUD_13 here.", (None, 2013)),
+        ("ERHVERVSINDK", "Erhvervsindkomst, løn og nettooverskud af selvstændig virksomhed", "Old name, up to 2013 only. Equal to ERHVERVSINDK_13 here.", (None, 2013)),
+        ("FORMUEINDK_NY", "Samlede formueindkomster inkl. beregnet lejeværdi af egen bolig", "Old capital income, up to 2013 only. Here FORMUEINDK_BRUTTO + LEJEV_EGEN_BOLIG.", (None, 2013)),
+        ("DISPON_NY", "Indkomst efter skat og renter", "Old disposable income, up to 2013 only. Equal to DISPON_13 here.", (None, 2013)),
     ]),
     "DOD": ("Døde i Danmark", "Deaths: one row per person who died, 2008 to 2025", "DOD2025", [
         ("PNR", "Personnummer", "Person identifier."),
         ("DODDATO", "Dato for dødsfald", "Date of death."),
     ]),
 }
+def in_file(v, y):
+    """Is this variable in the file for year y? Old income names stop after 2013, as in the real register."""
+    return len(v) < 4 or ((v[3][0] is None or y >= v[3][0]) and (v[3][1] is None or y <= v[3][1]))
+
+
+# wealth variable -> wealth types in StatBank table FORMUE11 (summed)
+WEALTH = {"BANKAKT": ["FGB1"], "KURSAKT": ["FGB3", "FGB4"], "OBLAKT": ["FGB2"], "PANTAKT": ["FGB5"], "KOEJD": ["FGA1", "FGA3", "FGA4"],
+          "BANKGAELD": ["FGD2", "FGE"], "OBLGAELD": ["FGD1"], "PANTGAELD": ["FGD3"]}
+# STYLISED: years an education takes, used for the start date of an education in progress
+DUR = {"H20": 3, "H30": 3, "H40": 2, "H50": 4, "H60": 3, "H70": 2, "H80": 3}
 # income variable -> income type in StatBank table INDKP201
 INC = {"LOENMV_13": "115", "NETOVSKUD_13": "120", "OFF_OVERFORSEL_13": "130", "PRIVAT_PENSION_13": "205", "FORMUEINDK_BRUTTO": "225",
        "LEJEV_EGEN_BOLIG": "245", "RENTUDGPR": "250"}
@@ -164,7 +200,7 @@ def new_fam():
 
 class P:
     __slots__ = ("pnr", "sex", "born", "died", "mor", "far", "mom", "dad", "kids", "kom", "bop", "civ", "civd", "partner", "spouse", "aegte",
-                 "home", "fam", "ie", "land", "ez", "level", "path", "perm", "emp", "tr", "se", "own", "cap", "pens", "n", "w")
+                 "home", "fam", "ie", "land", "ez", "level", "path", "perm", "emp", "tr", "se", "own", "cap", "pens", "n", "w", "stb", "hfk", "debt")
 
     def __init__(s, sex, born):
         s.pnr, s.sex, s.born, s.died = new_pnr(sex), sex, born, None
@@ -176,6 +212,7 @@ class P:
         s.perm = 0.55 * s.ez + 0.835 * R.gauss(0, 1)
         s.emp, s.tr, s.se, s.own, s.cap, s.pens = (R.gauss(0, 1) for _ in range(6))
         s.w = 0.5   # had wages last year: 1 yes, 0 no, 0.5 not known yet
+        s.stb = s.hfk = s.debt = None   # citizenship, source of education and a taste for borrowing, drawn when first needed
 
     def age(s, y):   # age on 31 December of year y
         return y - s.born.year
@@ -589,6 +626,26 @@ def year(y, living):
 
 
 # ---------- writing the registers ----------
+def statsb(p):
+    if p.stb is None:   # Danish origin: Danish; others: Danish with the published share for their origin and age, else the country of origin
+        p.stb = "5100"
+        if p.ie != 1:
+            c = C["citizenship"]["4" if p.ie == 2 else "3"][str(min(max(p.age(Y0 - 1), 0) // 10 * 10, 80))]
+            if RX.random() >= c["DANSK"] / max(c["DANSK"] + c["UDLAND"], 1):
+                p.stb = p.land
+    return p.stb
+
+
+def fm_mark(p):
+    h = p.home
+    if h is None:
+        return 6
+    o = h.partner
+    if h is p.mom:
+        return 1 if (o is not None and o is p.dad) else 2 if o is not None else 3
+    return 1 if (o is not None and o is p.mom) else 4 if o is not None else 5
+
+
 def bef(y, living):
     fams = defaultdict(list)
     for p in living:
@@ -606,15 +663,16 @@ def bef(y, living):
             w = next(p for p in heads if p.sex == 2)
             m = w.partner
             ftype = (7 if new_codes else 1) if w.spouse is m else 3 if any(k.dad is m for k in w.kids) else 4
-            ident = w
+            ident, hus = w, 3 if w.spouse is m else 4
         else:
             ident = heads[0]
             ftype = (10 if ident.age(y) < 18 else 9) if new_codes else 5
+            hus = 5 if ident.age(y) < 18 else ident.sex
         for p in ms:
             plads = 3 if p.home is not None else 1 if p is ident else 2
             rows.append([p.pnr, p.born.isoformat(), p.age(y), p.sex, p.kom, C["kom"][p.kom][2], p.bop.isoformat(), p.civ,
                          p.civd.isoformat() if p.civd and p.civ != "U" else "", fid, ftype, plads, len(ms), kids, p.mor, p.far, p.aegte,
-                         p.partner.pnr if p.partner is not None else "", p.ie, p.land])
+                         p.partner.pnr if p.partner is not None else "", p.ie, p.land, fm_mark(p), hus, len(ms), kids, statsb(p)])
     rows.sort(key=lambda r: r[0])
     return rows
 
@@ -626,7 +684,18 @@ def udda(y, everyone):
         if p.born <= ref and (p.died is None or p.died > ref):
             h = hfaudd(p, ref)
             if h is not None:
-                rows.append([p.pnr, h[1], h[0].isoformat()])
+                kilde = 15
+                if p.ie == 2 and h[0].year < Y0:   # STYLISED: an education an immigrant had before 2008 counts as brought along
+                    if p.hfk is None:
+                        p.hfk = 17 if RX.random() < 0.6 else 18
+                    kilde = p.hfk
+                udd = start = ""
+                nxt = next((st for st in p.path if st[0] > ref), None)
+                if nxt is not None:
+                    b = max(date(nxt[0].year - DUR[nxt[2]], 9, 1), date(h[0].year, 9, 1))
+                    if b <= ref:
+                        udd, start = nxt[1], b.isoformat()
+                rows.append([p.pnr, h[1], h[0].isoformat(), kilde, udd, start])
     rows.sort(key=lambda r: r[0])
     return rows
 
@@ -659,6 +728,54 @@ def qfun(c, signed=False):
     return q
 
 
+def wealth(y, living, owner, borrower):
+    """Assets and debts on 31 December for people aged 18 or more, by the published distributions for sex and age group.
+    The table starts in 2014; earlier years use 2014 scaled by average disposable income (STYLISED)."""
+    yy = str(max(y, 2014))
+    scale = 1.0
+    if y < 2014:
+        avg = lambda t: sum(c["100"]["mean_all"] * c["100"]["people_all"] for s in "MK" for c in C["income"][str(t)][s].values() if c.get("100", {}).get("mean_all") is not None) / \
+            sum(c["100"]["people_all"] for s in "MK" for c in C["income"][str(t)][s].values() if c.get("100", {}).get("mean_all") is not None)
+        scale = avg(y) / avg(2014)
+    grp = lambda a: "1824" if a < 25 else "9099" if a >= 90 else f"{a // 5 * 5}{a // 5 * 5 + 4}"
+    pt = lambda p: 0.6 if p.partner is not None else 0
+    cells = defaultdict(list)
+    for p in living:
+        if p.age(y) >= 18:
+            if p.debt is None:
+                p.debt = RX.gauss(0, 1)
+            p.debt = 0.9 * p.debt + 0.436 * RX.gauss(0, 1)
+            cells[(p.sex, grp(p.age(y)))].append((p, [RX.gauss(0, 1) for _ in range(6)]))
+    # who holds each kind of wealth, and who holds more: home owners are the people with imputed rent and interest (STYLISED)
+    has = {"FGB1": lambda p, n: 0.5 * p.cap + 0.3 * p.perm + n[0], "FGB2": lambda p, n: p.cap + 0.3 * p.perm + 0.5 * n[1], "FGB3": lambda p, n: p.cap + 0.4 * p.perm + 0.3 * n[1],
+           "FGB4": lambda p, n: 0.8 * p.cap + 0.4 * p.perm + 0.5 * n[2], "FGB5": lambda p, n: p.cap + n[3],
+           "FGA1": lambda p, n: p.own + 0.4 * p.perm + pt(p) + 10 * (p.pnr in owner),      # people with imputed rent own their home
+           "FGA3": lambda p, n: 0.6 * p.own + 0.6 * p.cap + n[4], "FGA4": lambda p, n: 0.5 * p.own + 0.7 * p.cap + 0.3 * p.se + n[5],
+           "FGD1": lambda p, n: p.own + 0.3 * n[0] + pt(p) + 3 * (p.pnr in borrower) + 5 * (p.pnr in owner), "FGD2": lambda p, n: p.own + n[1], "FGD3": lambda p, n: 0.5 * p.own + n[2], "FGE": lambda p, n: p.debt - 0.2 * p.perm}
+    amt = {"FGB1": lambda p, n: 0.6 * p.cap + 0.4 * p.perm + 0.3 * n[1], "FGB2": lambda p, n: p.cap + 0.3 * n[2], "FGB3": lambda p, n: p.cap + 0.3 * p.perm + 0.3 * n[3],
+           "FGB4": lambda p, n: p.cap + 0.3 * p.perm + 0.3 * n[4], "FGB5": lambda p, n: p.cap + n[5], "FGA1": lambda p, n: 0.6 * p.own + 0.5 * p.perm + 0.3 * n[0],
+           "FGA3": lambda p, n: 0.5 * p.own + 0.5 * p.cap + 0.5 * n[1], "FGA4": lambda p, n: 0.5 * p.cap + 0.5 * p.se + 0.5 * n[2],
+           "FGD1": lambda p, n: 0.5 * p.own + 0.4 * p.perm + 0.4 * n[3], "FGD2": lambda p, n: 0.5 * p.own + n[4], "FGD3": lambda p, n: n[5], "FGE": lambda p, n: p.debt + 0.3 * p.perm + 0.3 * n[0]}
+    out = {}
+    for (sex, g), L in cells.items():
+        cal = C["wealth"][yy][SX[sex]][g]
+        v = {p.pnr: dict.fromkeys(WEALTH, 0) for p, _ in L}
+        for var, types in WEALTH.items():
+            for t in types:
+                c = cal.get(t) or {}
+                if not c.get("people_all") or not c.get("people_with"):
+                    continue
+                q = qfun(c)
+                k = min(len(L), round(c["people_with"] / c["people_all"] * len(L)))
+                if q is None or k == 0:
+                    continue
+                chosen = sorted(sorted(L, key=lambda pn: has[t](*pn), reverse=True)[:k], key=lambda pn: amt[t](*pn))
+                for r, (p, _) in enumerate(chosen):
+                    v[p.pnr][var] += round(scale * q((r + 0.5) / k))
+        out.update(v)
+    return out
+
+
 def ind(y, living):
     for p in living:   # each person's luck moves slowly from year to year (STYLISED)
         p.emp = 0.85 * p.emp + 0.527 * R.gauss(0, 1)
@@ -686,7 +803,8 @@ def ind(y, living):
     for p in living:
         if p.age(y) >= 15:
             cells[(p.sex, g5(p.age(y)))].append(p)
-    rows = []
+    rows, done = [], []
+    cols = [v[0] for v in SCHEMA["IND"][3][1:] if in_file(v, y)]
     for (sex, g), L in cells.items():
         cal = C["income"][str(y)][SX[sex]][g]
         v = {p.pnr: dict.fromkeys(INC, 0) for p in L}
@@ -715,7 +833,18 @@ def ind(y, living):
             x["SKATMVIALT_13"] = round(rate * max(0, tot[p.pnr] - allow))
             x["DISPON_13"] = x["PERINDKIALT_13"] + x["LEJEV_EGEN_BOLIG"] - x["RENTUDGPR"] - x["SKATMVIALT_13"]
             p.w = 1 if x["LOENMV_13"] > 0 else 0   # people who worked last year mostly work this year
-            rows.append([p.pnr] + [x[n] for n, _, _ in SCHEMA["IND"][3][1:]])
+            done.append((p.pnr, x))
+    held = wealth(y, living, {k for k, x in done if x["LEJEV_EGEN_BOLIG"] > 0}, {k for k, x in done if x["RENTUDGPR"] > 0})
+    for pnr, x in done:
+        if True:
+            x.update(held.get(pnr) or dict.fromkeys(WEALTH, 0))
+            x["EJENDOMSVURDERING"] = x["KOEJD"]
+            x["QAKTIVF_NY05"] = x["BANKAKT"] + x["KURSAKT"] + x["OBLAKT"] + x["PANTAKT"] + x["KOEJD"]
+            x["QPASSIVN"] = x["BANKGAELD"] + x["OBLGAELD"] + x["PANTGAELD"]
+            x["FORMREST_NY05"] = x["QAKTIVF_NY05"] - x["QPASSIVN"]
+            x.update(LOENMV=x["LOENMV_13"], NETOVSKUD=x["NETOVSKUD_13"], ERHVERVSINDK=x["ERHVERVSINDK_13"],
+                     FORMUEINDK_NY=x["FORMUEINDK_BRUTTO"] + x["LEJEV_EGEN_BOLIG"], DISPON_NY=x["DISPON_13"])
+            rows.append([pnr] + [x[n] for n in cols])
     rows.sort(key=lambda r: r[0])
     return rows
 
@@ -747,6 +876,7 @@ def checks(files):
             for r in rows:
                 assert r[0] in b and b[r[0]][2] >= 15, f"{name}: income for someone not in BEF or under 15"
                 assert r[3] == r[1] + r[2] and r[7] == r[3] + r[4] + r[5] + r[6] and r[11] == r[7] + r[8] - r[9] - r[10], f"{name}: sums do not add up"
+                assert r[21] == r[12] + r[13] + r[14] + r[15] + r[16] and r[22] == r[18] + r[19] + r[20] and r[23] == r[21] - r[22], f"{name}: wealth does not add up"
     return True
 
 
@@ -766,7 +896,7 @@ def main():
     os.makedirs(out, exist_ok=True)
     for f in os.listdir(out):
         os.remove(os.path.join(out, f))
-    header = lambda name: [v[0] for v in SCHEMA["".join(ch for ch in name if ch.isalpha())][3]]
+    header = lambda name: [v[0] for v in SCHEMA["".join(ch for ch in name if ch.isalpha())][3] if in_file(v, int(name.lstrip("ABCDEFGHIJKLMNOPQRSTUVWXYZ")[:4]))]
     texts = {}
     for name, rows in files.items():
         buf = io.StringIO()
@@ -776,9 +906,9 @@ def main():
         texts[name + ".csv"] = buf.getvalue()
     buf = io.StringIO()
     w = csv.writer(buf, lineterminator="\n")
-    w.writerow(["register", "variable", "label_dst", "in_the_sandbox"])
+    w.writerow(["register", "variable", "label_dst", "in_the_sandbox", "last_year"])
     for reg, (_, _, _, vs) in SCHEMA.items():
-        w.writerows([reg, *v] for v in vs)
+        w.writerows([reg, v[0], v[1], v[2], v[3][1] if len(v) > 3 else ""] for v in vs)
     texts["variables.csv"] = buf.getvalue()
     buf = io.StringIO()
     w = csv.writer(buf, lineterminator="\n")
@@ -809,7 +939,7 @@ def summary(files, living, zpath):
          "tables": C["tables"], "retrieved": C["retrieved"],
          "by_year": [{"year": y, **{k: LOG[y][k] for k in ("population", "births", "deaths", "weddings", "divorces", "moved_in_together", "moved_apart", "left_home", "moves")}}
                      for y in range(Y0, Y1 + 1)],
-         "schema": {reg: {"title": t, "what": w, "files": f, "vars": [list(v) for v in vs]} for reg, (t, w, f, vs) in SCHEMA.items()}}
+         "schema": {reg: {"title": t, "what": w, "files": f, "vars": [list(v[:3]) for v in vs]} for reg, (t, w, f, vs) in SCHEMA.items()}}
     # sandbox against Denmark
     fit = []
     dk = lambda y, f: sum(C["pop"][str(y)][s][c][a] for s in ("1", "2") for c in "UGEF" for a in range(126) if f(int(s), a, c)) / \
@@ -830,6 +960,20 @@ def summary(files, living, zpath):
                         num += c[t]["mean_all"] * c[t]["people_all"]
                         den += c[t]["people_all"]
             fit.append({"what": label, "when": str(y), "sandbox": round(sum(r[col] for r in rows) / len(rows) / 1000), "denmark": round(num / den / 1000), "unit": "thousand kr."})
+    rows = files[f"IND{Y1}12"]
+    adult = {r[0] for r in files[f"BEF{Y1}12"] if r[2] >= 18}
+    cols = [v[0] for v in SCHEMA["IND"][3] if in_file(v, Y1)]
+    for var, label in (("BANKAKT", "Average bank deposits, everyone aged 18 or more"), ("OBLGAELD", "Average mortgage-bond debt, everyone aged 18 or more")):
+        num = den = 0
+        for s in ("M", "K"):
+            for g, c in C["wealth"][str(Y1)][s].items():
+                for t in WEALTH[var]:
+                    if c.get(t, {}).get("mean_all") is not None:
+                        num += c[t]["mean_all"] * c[t]["people_all"]
+                den += c[WEALTH[var][0]]["people_all"]
+        k = cols.index(var)
+        vals = [r[k] for r in rows if r[0] in adult]
+        fit.append({"what": label, "when": str(Y1), "sandbox": round(sum(vals) / len(vals) / 1000), "denmark": round(num / den / 1000), "unit": "thousand kr."})
     S["fit"] = fit
     # a few lives to follow on the page
     bef_by = {n: {r[0]: r for r in rows} for n, rows in files.items() if n.startswith("BEF")}

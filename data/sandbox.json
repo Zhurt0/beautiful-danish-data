@@ -1,5 +1,5 @@
 {
- "version": "0.1",
+ "version": "0.2",
  "seed": 20080101,
  "start": 10000,
  "years": [
@@ -7,7 +7,7 @@
   2025
  ],
  "people_ever": 11752,
- "zip_mb": 12.6,
+ "zip_mb": 16.1,
  "rows": {
   "BEF": 189764,
   "UDDA": 146759,
@@ -81,6 +81,18 @@
    "unit": "-",
    "updated": "2026-11-13",
    "used_for": "incomes by type, sex and age group (nominal prices)"
+  },
+  "FORMUE11": {
+   "title": "Wealth",
+   "unit": "-",
+   "updated": "2026-11-25",
+   "used_for": "assets and debts by type, sex and age group (nominal prices, from 2014)"
+  },
+  "FOLK2": {
+   "title": "Population 1. January",
+   "unit": "Number",
+   "updated": "2026-02-12",
+   "used_for": "Danish or foreign citizenship by origin and age"
   }
  },
  "retrieved": "2026-12-18",
@@ -407,6 +419,31 @@
      "OPR_LAND",
      "Oprindelsesland",
      "Country of origin, Statistics Denmark's country codes; 5100 is Denmark."
+    ],
+    [
+     "FM_MARK",
+     "Forældremarkering",
+     "For a child at home: 1 lives with both parents, 2 with the mother who has a new partner, 3 with a single mother, 4 with the father who has a new partner, 5 with a single father. 6 for everyone who does not live with a parent."
+    ],
+    [
+     "HUSTYPE",
+     "Husstandstype",
+     "Household type: 1 single man, 2 single woman, 3 married couple, 4 other couple, 5 child under 18 not living with a parent. Every family is its own household here."
+    ],
+    [
+     "ANTPERSH",
+     "Antal personer i husstanden",
+     "Number of people in the household. Equal to ANTPERSF here."
+    ],
+    [
+     "ANTBOERNH",
+     "Antal børn i husstanden",
+     "Number of children in the household. Equal to ANTBOERNF here."
+    ],
+    [
+     "STATSB",
+     "Statsborgerskab",
+     "Citizenship, country codes: Danish (5100) or the country of origin. Nobody changes citizenship."
     ]
    ]
   },
@@ -429,6 +466,21 @@
      "HF_VFRA",
      "Tidspunkt for opnået højst fuldførte uddannelse",
      "Date the highest completed education was obtained."
+    ],
+    [
+     "HF_KILDE",
+     "Kilde til uddannelsesoplysningen",
+     "Where the information comes from: 15 the student register; 17 and 18 an education an immigrant brought along, reported or imputed."
+    ],
+    [
+     "UDD",
+     "Uddannelseskode",
+     "Code of the education in progress, empty if none. The sandbox uses the code the finished education will get."
+    ],
+    [
+     "IG_VFRA",
+     "Påbegyndelsestidspunkt for igangværende uddannelse",
+     "Date the education in progress began."
     ]
    ]
   },
@@ -496,6 +548,91 @@
      "DISPON_13",
      "Indkomst efter skat og renteudgifter tillagt beregnet lejeværdi af egen bolig",
      "Disposable income. Here PERINDKIALT_13 + LEJEV_EGEN_BOLIG - RENTUDGPR - SKATMVIALT_13."
+    ],
+    [
+     "BANKAKT",
+     "Indestående i pengeinstitut pr. 31. 12",
+     "Bank deposits at the end of the year."
+    ],
+    [
+     "KURSAKT",
+     "Kursværdi af danske aktier og investeringsforeningsbeviser i depot pr. 31. december",
+     "Market value of shares and investment fund units."
+    ],
+    [
+     "OBLAKT",
+     "Kursværdi af obligationer i depot (aktiver) pr. 31. 12",
+     "Market value of bonds."
+    ],
+    [
+     "PANTAKT",
+     "Kursværdi af pantebreve i depot (aktiver) pr. 31. 12.",
+     "Market value of mortgage deeds held."
+    ],
+    [
+     "KOEJD",
+     "Kontant værdi af ejendomme i Danmark ejet pr. 31. 12",
+     "Value of real estate owned. It follows published market values, which are higher than the public valuation in the real variable."
+    ],
+    [
+     "EJENDOMSVURDERING",
+     "Kontant ejendomsværdi af ejendomme i Danmark ejet pr. 31. 12",
+     "Equal to KOEJD here."
+    ],
+    [
+     "BANKGAELD",
+     "Gæld til pengeinstitutter mv. pr. 31. 12",
+     "Debt to banks: mortgage loans from banks and other loans."
+    ],
+    [
+     "OBLGAELD",
+     "Kursværdi af obligationsgæld pr. 31. 12",
+     "Mortgage-bond debt."
+    ],
+    [
+     "PANTGAELD",
+     "Pantebrevsgæld pr. 31. 12",
+     "Mortgage-deed debt."
+    ],
+    [
+     "QAKTIVF_NY05",
+     "Aktiver ultimo året, ekskl. pensionsformuer",
+     "Assets without pensions. Here BANKAKT + KURSAKT + OBLAKT + PANTAKT + KOEJD."
+    ],
+    [
+     "QPASSIVN",
+     "Passiver ultimo året",
+     "Debts. Here BANKGAELD + OBLGAELD + PANTGAELD."
+    ],
+    [
+     "FORMREST_NY05",
+     "Nettorestformue ultimo året, ekskl. pensionsformuer",
+     "Net wealth without pensions. Here QAKTIVF_NY05 - QPASSIVN."
+    ],
+    [
+     "LOENMV",
+     "Lønindkomst i alt",
+     "Old name, in the files up to 2013 only. Equal to LOENMV_13 here."
+    ],
+    [
+     "NETOVSKUD",
+     "Nettooverskud af selvstændig virksomhed inkl. visse honorarer",
+     "Old name, up to 2013 only. Equal to NETOVSKUD_13 here."
+    ],
+    [
+     "ERHVERVSINDK",
+     "Erhvervsindkomst, løn og nettooverskud af selvstændig virksomhed",
+     "Old name, up to 2013 only. Equal to ERHVERVSINDK_13 here."
+    ],
+    [
+     "FORMUEINDK_NY",
+     "Samlede formueindkomster inkl. beregnet lejeværdi af egen bolig",
+     "Old capital income, up to 2013 only. Here FORMUEINDK_BRUTTO + LEJEV_EGEN_BOLIG."
+    ],
+    [
+     "DISPON_NY",
+     "Indkomst efter skat og renter",
+     "Old disposable income, up to 2013 only. Equal to DISPON_13 here."
     ]
    ]
   },
@@ -586,6 +723,20 @@
    "when": "2025",
    "sandbox": 297,
    "denmark": 300,
+   "unit": "thousand kr."
+  },
+  {
+   "what": "Average bank deposits, everyone aged 18 or more",
+   "when": "2025",
+   "sandbox": 232,
+   "denmark": 226,
+   "unit": "thousand kr."
+  },
+  {
+   "what": "Average mortgage-bond debt, everyone aged 18 or more",
+   "when": "2025",
+   "sandbox": 402,
+   "denmark": 399,
    "unit": "thousand kr."
   }
  ],

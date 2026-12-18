@@ -134,6 +134,28 @@ def main():
         inc.setdefault(r["TID"], {}).setdefault(r["KOEN"], {}).setdefault(r["ALDER"], {}).setdefault(r["INDKOMSTTYPE"], {})[key] = r["n"]
     C["income"] = inc
 
+    # wealth by type, sex and age group (2014 onwards): number of people, mean, median and quartiles among those with the type
+    i = note("FORMUE11", "assets and debts by type, sex and age group (nominal prices, from 2014)")
+    wtypes = ["FGB1", "FGB2", "FGB3", "FGB4", "FGB5", "FGA1", "FGA3", "FGA4", "FGD1", "FGD2", "FGD3", "FGE"]
+    C["wealth_types"] = {v["id"]: v["text"] for v in next(x for x in i["variables"] if x["id"] == "FORM1")["values"] if v["id"] in wtypes}
+    wyears = [v["id"] for v in next(x for x in i["variables"] if x["id"] == "Tid")["values"] if int(v["id"]) <= Y1]
+    wl = {}
+    for r in data("FORMUE11", **{"FORM1": wtypes, "ENHED": ["220", "225", "230", "235", "240"], "ALDER": ["*"], "KØN": ["M", "K"], "POPU": ["5005", "5025"], "Tid": wyears}):
+        if r["ALDER"] == "1802":
+            continue
+        key = {"220": "median", "225": "q1", "230": "q3", "235": "mean", "240": "people"}[r["ENHED"]] + ("_all" if r["POPU"] == "5005" else "_with")
+        wl.setdefault(r["TID"], {}).setdefault(r["KØN"], {}).setdefault(r["ALDER"], {}).setdefault(r["FORM1"], {})[key] = r["n"]
+    C["wealth"] = wl
+
+    # citizenship: Danish or foreign, by origin and age (countries summed out)
+    note("FOLK2", "Danish or foreign citizenship by origin and age")
+    cz = {}
+    for r in data("FOLK2", **{"ALDER": ["*"], "KØN": ["M", "K"], "HERKOMST": ["5", "4", "3"], "STATSB": ["DANSK", "UDLAND"], "IELAND": ["*"], "Tid": str(Y0)}):
+        g = min(int(r["ALDER"]) // 10 * 10, 80)
+        c = cz.setdefault(r["HERKOMST"], {}).setdefault(str(g), {"DANSK": 0, "UDLAND": 0})
+        c[r["STATSB"]] += int(r["n"] or 0)
+    C["citizenship"] = cz
+
     with open(os.path.join(HERE, "calibration.json"), "w") as f:
         json.dump(C, f, ensure_ascii=False, separators=(",", ":"))
     print("tables:", ", ".join(C["tables"]), "| size", os.path.getsize(os.path.join(HERE, "calibration.json")) // 1024, "KB")

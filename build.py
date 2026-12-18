@@ -2062,10 +2062,12 @@ SANDBOX = json.loads(_SB.read_text()) if _SB.exists() else None
 SB_CODE = "https://github.com/Zhurt0/beautiful-danish-data/tree/main/sandbox"
 SB_LIMITS = [
     "Nobody immigrates or emigrates, so the sandbox grows older than Denmark.",
-    "Only four registers, and only some of their variables. Jobs, firms, health and wealth are not there yet.",
-    "Every family is its own household, and only moves between municipalities are simulated.",
+    "Only four registers so far. Jobs and firms come next; health, crime and housing are not there yet.",
+    "The files start in 2008. Many papers use earlier years, and registers that ended before then, such as FAIN.",
     "Some behaviour has no published table behind it and is set by hand, for example when young adults leave home and when couples move in together.",
 ]
+_SBU = ROOT / "sandbox" / "usage.json"
+SB_USAGE = json.loads(_SBU.read_text()) if _SBU.exists() else None
 
 
 def build_sandbox():
@@ -2153,6 +2155,30 @@ def build_sandbox():
                 </div>
             </details>
 """
+    usage = ""
+    if SB_USAGE:
+        U = SB_USAGE
+        rows_u = ""
+        for reg, d in list(U["registers"].items())[:10]:
+            have = {v[0] for v in S["schema"][reg]["vars"]} if reg in S["schema"] else set()
+            uses = sum(d["variables"].values())
+            cov = f"{round(100 * sum(n for v, n in d['variables'].items() if v in have) / uses)}%" if have and uses else "not yet"
+            top = [v for v in d["variables"] if v not in ("PNR", "CPRTJEK", "CPRTYPE")][:5]
+            rows_u += (f'<tr><td><code>{reg}</code> <span class="muted" lang="da">{e(d["title"])}</span></td><td class="num">{len(d["papers"])}</td><td class="num">{cov}</td>'
+                       f'<td>{" ".join(f"<code>{v}</code>" for v in top)}</td></tr>')
+        usage = f"""    <section class="section" id="usage">
+        <div class="container">
+            <h2 class="section-title">What the papers use</h2>
+            <p class="blurb">The replication code of {U["packages"]} papers on this site was read to see which registers it loads and which of their variables it names; {U["with_register"]} of them name a register. This decides what the sandbox gets next. The share shows how much of the papers' use of a register's variables the sandbox already has.</p>
+            <div class="table-wrap">
+            <table class="sb-fit sb-use">
+                <thead><tr><th>Register</th><th>Papers</th><th>In the sandbox</th><th>Variables used most</th></tr></thead>
+                <tbody>{rows_u}</tbody>
+            </table>
+            </div>
+        </div>
+    </section>
+"""
     fit = "".join(f'<tr><td>{e(f["what"])}</td><td>{e(f["when"])}</td><td class="num">{f["sandbox"]}{"%" if f["unit"] == "%" else ""}</td><td class="num">{f["denmark"]}{"%" if f["unit"] == "%" else ""}</td></tr>' for f in S["fit"])
     tabs = ", ".join(S["tables"])
     got = date.fromisoformat(S["retrieved"])
@@ -2163,7 +2189,7 @@ def build_sandbox():
             <p class="blurb">Four registers to start with. Open one to see its variables.</p>
 {regs}        </div>
     </section>
-    <section class="section" id="fit">
+{usage}    <section class="section" id="fit">
         <div class="container">
             <h2 class="section-title">How close to Denmark</h2>
             <p class="blurb">The town starts as a scaled copy of Denmark on 1 January {y0} and then runs on its own. Incomes are in thousand kroner.</p>

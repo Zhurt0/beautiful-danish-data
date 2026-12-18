@@ -638,6 +638,8 @@ body.sb-js .sb-life h3 { display: none; }
 .sb-table .muted { color: var(--muted); }
 td.num, .sb-table th:nth-child(n+9) { text-align: right; font-variant-numeric: tabular-nums; }
 .sb-fit { max-width: 46rem; }
+.sb-use { max-width: 62rem; }
+.sb-use td:last-child code { margin-right: 4px; }
 .sb-reg { max-width: none; margin-bottom: 12px; }
 .sb-reg summary code { margin-right: 6px; }
 .sb-reg table td:first-child { white-space: nowrap; }
