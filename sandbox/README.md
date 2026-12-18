@@ -1,4 +1,4 @@
-# DST sandbox, version 0.4
+# DST sandbox, version 0.5
 
 A made-up population of 10,000 people, written out as files shaped like Statistics Denmark's research registers.
 Nobody in these files exists. The point is to let you write and test code against files with the real dataset names,
@@ -15,11 +15,12 @@ Do not use the sandbox to learn about Denmark. Results from it mean nothing.
 | `IND200812.csv` ... `IND202512.csv` | Income in the calendar year and wealth on 31 December, people aged 15 or more | one per person |
 | `IDAN2008.csv` ... `IDAN2024.csv` | Jobs held in the year | one per job |
 | `IDAS2008.csv` ... `IDAS2023.csv` | Workplaces with employees in November | one per workplace |
+| `IDAP2008.csv` ... `IDAP2024.csv` | Share of the year unemployed, gross and net | one per person |
 | `AKM200812.csv` ... `AKM202512.csv` | Labour-market status, occupation and industry | one per person |
 | `LMDB200812.csv` ... `LMDB202512.csv` | Prescriptions redeemed at a pharmacy | one per prescription |
 | `DOD2025.csv` | Deaths 2008 to 2025 | one per death |
 | `variables.csv` | Every variable, Statistics Denmark's label and what the sandbox puts there | |
-| `hfaudd_levels.csv`, `kom.csv` | Level of each education code; municipality names and regions | |
+| `hfaudd_levels.csv`, `kom.csv` | Level of each education code; municipality names, regions and groups of municipalities | |
 
 Comma-separated, one header row, dates as `YYYY-MM-DD`, empty field for missing. `PNR` links everything.
 
@@ -27,21 +28,33 @@ The Stata download holds the same content as `.dta` files, shaped the way most r
 names in lower case, one file per register and year named `bef2008.dta`, `ind2008.dta` and so on, dates as Stata
 daily dates, and text or numbers as described under "Checked against real code".
 
+## Urban and rural
+
+`kom.csv` (`kom.dta`) gives each municipality's group in Statistics Denmark's classification of municipalities
+(`KOMGRP`: 1 capital, 2 metropolitan, 3 provincial, 4 commuter, 5 rural). Merge it on `KOM` to split anything into urban
+and rural. People settle so that each five-year age group is spread over the five groups as in the published population
+table for the year, and people with more education and higher earnings potential lean towards the groups where
+education and incomes are higher. Unemployment follows the published rate of each group.
+`files/sandbox/dst-sandbox-v0.5-dashboard.csv` holds the yearly rates shown on the page, for the sandbox and for Denmark.
+
 ## How it is made
 
 `generate.py` starts from Denmark's population on 1 January 2008 by sex, age and marital status, scaled to 10,000
 people, and then simulates each year to 2025. People die, are born, move in together, marry, divorce, leave their
-parents' home, move between municipalities, finish school and earn incomes.
+parents' home, move between municipalities, finish school, earn incomes, hold jobs and are out of work.
 
 The rates come from published StatBank tables only, downloaded by `fetch_calibration.py` into `calibration.json`:
 FOLK1A and FOLK1C (population), FOD (births), HISB8 (deaths), FLY and FLY33 (moves), VIEAND1 and SKIAND1 (weddings and
 divorces), FAM44N (families), HFUDD11 (education), INDKP201 (incomes), FORMUE11 (wealth), FOLK2 (citizenship), LBESK20
 (employees by industry), ERHV3A (workplaces by size), LONS20 (employees and earnings by occupation), MEDI1 and
-PAAROE35 (prescriptions by type of medicine, age and sex). No microdata were used at any point.
+PAAROE35 (prescriptions by type of medicine, age and sex), BEV107 (births and deaths by municipality), AUL01, AUL02,
+AULP01 and RAS400 (unemployment and the labour force), LABY03, LABY06 and LABY19A (the groups of municipalities, and
+income and education in each). No microdata were used at any point.
 
 Variable names, labels and codes follow Statistics Denmark's research variable lists and the TIMES documentation.
 The education codes are real codes; the sex and origin codes were checked against published replication code.
-Industry and occupation codes come from Statistics Denmark's DB07 and DISCO-08 classifications, and drug codes from
+Industry and occupation codes and the groups of municipalities come from Statistics Denmark's classifications (DB07,
+DISCO-08, Kommunegrupper), and drug codes from
 the ATC/DDD Index of the WHO Collaborating Centre for Drug Statistics Methodology (`fetch_classifications.py`).
 
 ## Checked against real code
@@ -71,6 +84,9 @@ This is a check of names, types and values. No package's code has been run on th
 - Many adults have a `MOR_ID` or `FAR_ID` that is in no file, because the parent died before 2008.
 - Jobs are spread over small and large workplaces, and over industries, as in the published tables. A person's jobs
   add up to the wages in `IND`. The job, workplace and status files end in 2024, 2023 and 2025, as the real ones do.
+- `ARLEDGR_BRUTTO` and `ARLEDGR_NETTO` are in thousandths of the year, and status 210 in `AKM` means net unemployment
+  above 500, as Statistics Denmark defines it. The number of people unemployed for a tenth, two tenths ... of the year
+  is the published one by sex and age.
 - Each income and wealth component matches the published mean, median and quartiles by sex and five-year age group.
 - The old income names (`LOENMV`, `DISPON_NY` and others) are in the files up to 2013 and then stop, as in the real
   register. Code that runs across 2013 must switch to the `_13` names.
@@ -94,9 +110,15 @@ This is a check of names, types and values. No package's code has been run on th
   to year; that students earn little and receive grants, that a birth brings a year of leave, and that people who
   worked last year mostly work this year; the shape of the tax
   function.
-- Jobs and firms: there are no spells of unemployment within a year, no hours table behind the paid hours, and no
-  link between a person's occupation and the industry of the workplace. Workplaces are placed by population, and people
-  prefer one in their own municipality. Firms have no accounts.
+- Jobs and firms: no hours table behind the paid hours, and no link between a person's occupation and the industry of
+  the workplace. Workplaces are placed by population, and people prefer one in their own municipality. Firms have no
+  accounts.
+- Unemployment is laid over incomes that were drawn first. Who is unemployed is a guess: people with public transfers
+  and less than a full year's wages, more often those unemployed the year before. Benefit amounts are not modelled,
+  there are no dated spells, and time in activation is given to a random part of the unemployed.
+- Where people live: incomes do not depend on the place itself, only on who settles there. Two strengths were set by
+  hand so that education and income differ between the groups of municipalities about as much as in the published
+  tables. Within a group a municipality is drawn by its size in 2008. Nobody lives on Christiansø, which is in no group.
 - Set by hand in the jobs part: the kind of work that goes with each education level, how often people change
   workplace, how often workplaces close, the share with a second job, the ratio of pay per paid hour to earnings per
   hour worked, the status of people under 60 who live on transfers, and when a larger workplace belongs to an
@@ -118,6 +140,9 @@ because that table showed papers use them most.
 
 ## Versions
 
+- 0.5: urban and rural (where people live now follows age, education and earnings potential), unemployment (`IDAP`),
+  and the yearly rates behind the dashboard. People, families, education, incomes, wealth and deaths are those of 0.4;
+  `KOM` and `REG` changed everywhere, and jobs, workplaces and labour-market status were drawn again.
 - 0.4: prescriptions (`LMDB`), Stata files, and the check against replication code. Industry codes became numbers and
   `HF_KILDE` uses 3 and 9 for education brought from abroad, as the code expects.
 - 0.3: jobs (`IDAN`), workplaces (`IDAS`) and labour-market status (`AKM`). Nothing in the earlier files changed.
@@ -129,8 +154,8 @@ because that table showed papers use them most.
 
 ```
 python3 sandbox/fetch_calibration.py   # only to refresh the published tables
-python3 sandbox/generate.py            # writes sandbox/out/, files/sandbox/dst-sandbox-v0.4.zip and data/sandbox.json
-python3 sandbox/export_stata.py        # writes the Stata files and files/sandbox/dst-sandbox-v0.4-stata.zip (needs pandas)
+python3 sandbox/generate.py            # writes sandbox/out/, files/sandbox/dst-sandbox-v0.5.zip and data/sandbox.json
+python3 sandbox/export_stata.py        # writes the Stata files and files/sandbox/dst-sandbox-v0.5-stata.zip (needs pandas)
 ```
 
 Python 3.12 or later. `generate.py` needs only the standard library; the same seed gives the same files.

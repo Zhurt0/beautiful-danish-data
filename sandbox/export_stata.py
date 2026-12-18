@@ -66,10 +66,21 @@ def main():
         first = back.iloc[0, 0], back.iloc[-1, 0]
         assert (str(first[0]), str(first[1])) == (str(df.iloc[0, 0]), str(df.iloc[-1, 0])), f
         done.append(os.path.basename(target))
+    # the list of municipalities, with region and Statistics Denmark's group (1 capital ... 5 rural), to merge on kom
+    kom = pd.read_csv(os.path.join(src, "kom.csv"), dtype=str, keep_default_na=False)
+    kom.columns = [c.lower() for c in kom.columns]
+    for c in ("kom", "reg", "komgrp"):
+        kom[c] = pd.to_numeric(kom[c].where(kom[c] != "", None))
+    kom.to_stata(os.path.join(out, "kom.dta"), write_index=False, version=118, data_label=f"DST sandbox {S['version']}: municipalities", time_stamp=STAMP,
+                 variable_labels={"kom": "Kommunekode", "name": "Municipality", "reg": "Region", "komgrp": "Kommunegruppe (1 capital ... 5 rural)", "group": "Group of municipalities"})
+    assert len(pd.read_stata(os.path.join(out, "kom.dta"))) == len(kom)
+    done.append("kom.dta")
     readme = f"""DST sandbox {S['version']}, Stata files. Made-up data: nobody in these files exists.
 
 One file per register and year, named the way most replication code builds the name: bef2008.dta, ind2008.dta,
-udda2008.dta, idan2008.dta, idas2008.dta, akm2008.dta, lmdb2008.dta, dod{S['years'][1]}.dta.
+udda2008.dta, idan2008.dta, idas2008.dta, idap2008.dta, akm2008.dta, lmdb2008.dta, dod{S['years'][1]}.dta.
+kom.dta lists the municipalities with their region and Statistics Denmark's group of municipalities (komgrp: 1 capital,
+2 metropolitan, 3 provincial, 4 commuter, 5 rural); merge it on kom to split anything into urban and rural.
 Variable names are in lower case. Text, numbers and dates are stored the way published replication code treats them;
 dates are Stata daily dates (%td). Variable labels are Statistics Denmark's. The CSV download has the same content,
 with the official dataset names (BEF200812) and upper-case variable names, and lists every variable in variables.csv.
@@ -79,7 +90,7 @@ with the official dataset names (BEF200812) and upper-case variable names, and l
         z.writestr(zipfile.ZipInfo(f"dst-sandbox-v{S['version']}-stata/README.txt", date_time=(2026, 1, 1, 0, 0, 0)), readme, zipfile.ZIP_DEFLATED, 9)
         for name in done:
             z.writestr(zipfile.ZipInfo(f"dst-sandbox-v{S['version']}-stata/{name}", date_time=(2026, 1, 1, 0, 0, 0)), open(os.path.join(out, name), "rb").read(), zipfile.ZIP_DEFLATED, 9)
-    S["stata"] = {"files": len(done), "zip_mb": round(os.path.getsize(zpath) / 1e6, 1)}
+    S["stata"] = {"files": len(done) - 1, "zip_mb": round(os.path.getsize(zpath) / 1e6, 1)}   # register files, without the list of municipalities
     json.dump(S, open(os.path.join(ROOT, "data", "sandbox.json"), "w"), ensure_ascii=False, indent=1)
     print("Stata files:", len(done), "| zip", S["stata"]["zip_mb"], "MB |", done[0], "...", done[-1])
 

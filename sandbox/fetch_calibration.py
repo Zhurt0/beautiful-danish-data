@@ -193,9 +193,81 @@ def main():
         c[r["KON"]] += r["n"] or 0
     C["medicine_sex"] = msex
 
+    urban(C, note)
     with open(os.path.join(HERE, "calibration.json"), "w") as f:
         json.dump(C, f, ensure_ascii=False, separators=(",", ":"))
     print("tables:", ", ".join(C["tables"]), "| size", os.path.getsize(os.path.join(HERE, "calibration.json")) // 1024, "KB")
+
+
+def urban(C, note):
+    """Tables by type of municipality, and unemployment. Municipalities are added up to Statistics Denmark's five groups
+    (classifications.json, from fetch_classifications.py); "000" is all of Denmark."""
+    grp = json.load(open(os.path.join(HERE, "classifications.json")))["komgrp"]["kom"]
+    koms, areas = sorted(grp), ["000", "1", "2", "3", "4", "5"]
+    i = note("LABY03", "names of the five groups of municipalities; its shares were used to check the grouping")
+    C["groups"] = {v["id"]: v["text"] for v in next(x for x in i["variables"] if x["id"] == "KOMGRP")["values"] if v["id"] in areas}
+    # people by single age in each group on 1 January (FOLK1A, municipality by municipality)
+    where = {}
+    for r in data("FOLK1A", **{"OMRÅDE": koms, "KØN": "TOT", "ALDER": [str(a) for a in range(126)], "CIVILSTAND": "TOT", "Tid": [f"{y}K1" for y in range(Y0, Y1 + 2)]}):
+        where.setdefault(r["TID"][:4], {}).setdefault(grp[r["OMRÅDE"]], [0] * 126)[int(r["ALDER"])] += int(r["n"] or 0)
+    C["where"] = where
+    # births, deaths and population by group
+    note("BEV107", "births, deaths and population by municipality, added up to the groups")
+    vital = {}
+    for r in data("BEV107", **{"OMRÅDE": koms, "BEVÆGELSE": ["B01A", "B02", "B03", "B20A"], "KØN": ["M", "K"], "Tid": YEARS}):
+        for a in ("000", grp[r["OMRÅDE"]]):
+            c = vital.setdefault(r["TID"], {}).setdefault(a, {"B01A": 0, "B02": 0, "B03": 0, "B20A": 0})
+            c[r["BEVÆGELSE"]] += int(r["n"] or 0)
+    C["vital"] = {y: {a: [c["B01A"], c["B02"], c["B03"], c["B20A"]] for a, c in d.items()} for y, d in vital.items()}
+    # unemployment: full-time unemployed (gross) and the labour force they are measured against
+    note("AUL01", "gross full-time unemployed by municipality, added up to the groups")
+    note("RAS400", "labour force at the end of November by municipality, and by age and sex")
+    note("AULP01", "published unemployment rate, as a check on the two tables above")
+    note("AUL02", "unemployed people by the share of the year they were unemployed, by age and sex; the part in activation")
+    un = {"area": {}, "published": {}, "lf": {}, "bands": {}, "activation": {}}
+    for r in data("AUL01", **{"OMRÅDE": ["000"] + koms, "YDELSESTYPE": "TOT", "AKASSE": "TOT", "ALDER": "TOT", "KØN": "TOT", "Tid": YEARS}):
+        a = r["OMRÅDE"] if r["OMRÅDE"] == "000" else grp[r["OMRÅDE"]]
+        c = un["area"].setdefault(r["TID"], {}).setdefault(a, [0, 0])
+        c[0] += r["n"] or 0
+    for r in data("RAS400", **{"OMRÅDE": ["000"] + koms, "ALDER": "TOT", "KØN": ["M", "K"], "Tid": YEARS}):
+        a = r["OMRÅDE"] if r["OMRÅDE"] == "000" else grp[r["OMRÅDE"]]
+        un["area"][r["TID"]][a][1] += r["n"] or 0
+    for r in data("AULP01", **{"OMRÅDE": "000", "ALDER": "TOT", "KØN": "TOT", "Tid": YEARS}):
+        un["published"][r["TID"]] = r["n"]
+    ages = ["16-24", "25-29", "30-34", "35-39", "40-44", "45-49", "50-54", "55-59", "6099"]
+    for r in data("RAS400", **{"OMRÅDE": "000", "ALDER": ["*"], "KØN": ["M", "K"], "Tid": YEARS}):
+        if r["ALDER"] != "TOT" and r["n"]:
+            lo = int(r["ALDER"][:2])
+            g = "16-24" if lo < 25 else "6099" if lo >= 60 else r["ALDER"]
+            c = un["lf"].setdefault(r["TID"], {}).setdefault(r["KØN"], {})
+            c[g] = c.get(g, 0) + r["n"]
+    bands = ["0.001-0.100", "0.101-0.200", "0.201-0.300", "0.301-0.400", "0.401-0.500", "0.501-0.600", "0.601-0.700", "0.701-0.800", "0.801-0.900", "0.901-1.000"]
+    act = {}
+    for r in data("AUL02", **{"TYPE": ["DEL", "FTM"], "YDELSESTYPE": ["TOT", "ADP", "AKT"], "ALDER": ages, "KØN": ["M", "K"], "LEDGRAD": ["TOT"] + bands, "Tid": YEARS}):
+        key = (r["TID"], r["KØN"], r["ALDER"])
+        if r["YDELSESTYPE"] == "TOT" and r["LEDGRAD"] != "TOT":
+            c = un["bands"].setdefault(key[0], {}).setdefault(key[1], {}).setdefault(key[2], {"people": [0] * 10, "fulltime": [0] * 10})
+            c["people" if r["TYPE"] == "DEL" else "fulltime"][bands.index(r["LEDGRAD"])] = r["n"] or 0
+        elif r["TYPE"] == "FTM" and r["LEDGRAD"] == "TOT":
+            c = act.setdefault(key, [0, 0])
+            c[0 if r["YDELSESTYPE"] == "TOT" else 1] += r["n"] or 0
+    for (y, s, a), (gross, activated) in act.items():   # share of gross full-time unemployment that is activation
+        un["activation"].setdefault(y, {}).setdefault(s, {})[a] = round(activated / gross, 4) if gross else 0
+    C["unemployment"] = un
+    # disposable income and education by group
+    note("LABY06", "average disposable income by group of municipalities, for everyone and for people aged 30 to 59")
+    C["income_area"], C["income_prime"] = {}, {}
+    for r in data("LABY06", KOMGRP=areas, ALDER=["00", "30-39", "40-49", "50-59"], Tid=YEARS):
+        if r["ALDER"] == "00":
+            C["income_area"].setdefault(r["TID"], {})[r["KOMGRP"]] = r["n"]
+        else:   # the three age groups weigh the same
+            c = C["income_prime"].setdefault(r["TID"], {})
+            c[r["KOMGRP"]] = round(c.get(r["KOMGRP"], 0) + r["n"] / 3, 1)
+    note("LABY19A", "highest completed education (15-69 years) by group of municipalities, per cent")
+    C["education_area"] = {}
+    for r in data("LABY19A", KOMGRP=areas, HFUDD2=["*"], Tid=YEARS):
+        if r["HFUDD2"] != "TOT":
+            C["education_area"].setdefault(r["TID"], {}).setdefault(r["KOMGRP"], {})[r["HFUDD2"]] = r["n"] or 0
 
 
 if __name__ == "__main__":

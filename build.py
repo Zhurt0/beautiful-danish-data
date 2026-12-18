@@ -8,6 +8,7 @@ import hashlib
 import html
 import re
 import json
+import math
 import urllib.parse
 from pathlib import Path
 
@@ -383,7 +384,7 @@ PAPER_SEARCH = """    <script>
             return s.toLowerCase().replace(/ø/g, 'o').replace(/æ/g, 'ae').replace(/å/g, 'a').normalize('NFD').replace(/[\\u0300-\\u036f]/g, '');
         }
         function run() {
-            var words = plain(box.value).split(/\s+/).filter(Boolean), n = 0;
+            var words = plain(box.value).split(/\\s+/).filter(Boolean), n = 0;
             if (!text) text = cards.map(function (c) { return plain(c.textContent); });
             cards.forEach(function (c, i) {
                 var hit = words.every(function (w) { return text[i].indexOf(w) >= 0; });
@@ -2060,14 +2061,109 @@ def home_hero():
 _SB = ROOT / "data" / "sandbox.json"
 SANDBOX = json.loads(_SB.read_text()) if _SB.exists() else None
 SB_CODE = "https://github.com/Zhurt0/beautiful-danish-data/tree/main/sandbox"
+SB_COUNT = {8: "Eight", 9: "Nine", 10: "Ten", 11: "Eleven", 12: "Twelve"}
 SB_LIMITS = [
     "Nobody immigrates or emigrates, so the sandbox grows older than Denmark.",
-    "Eight registers so far. Hospital visits, crime, housing and firm accounts are not there yet.",
+    "{n} registers so far. Hospital visits, crime, housing and firm accounts are not there yet.",
+    "Unemployment is laid over incomes that were drawn first. The totals follow the published tables, but benefit amounts are not modelled.",
     "The files start in 2008. Many papers use earlier years, and registers that ended before then, such as FAIN.",
     "Some behaviour has no published table behind it and is set by hand, for example when young adults leave home and when couples move in together.",
 ]
 _SBU = ROOT / "sandbox" / "usage.json"
 SB_USAGE = json.loads(_SBU.read_text()) if _SBU.exists() else None
+
+
+SB_AREA = {"000": "All Denmark", "1": "Capital", "2": "Metropolitan", "3": "Provincial", "4": "Commuter", "5": "Rural"}
+SB_PLOT = dict(W=340, H=176, L=34, R=12, T=10, B=22)   # the hover script below uses the same numbers
+SB_DASH_JS = """    <script>
+    (function () {
+        var dash = document.getElementById('sb-dash');
+        if (!dash) return;
+        var L = %(L)d, R = %(R)d, T = %(T)d, B = %(B)d, W = %(W)d, H = %(H)d;
+        var plots = Array.prototype.slice.call(dash.querySelectorAll('svg.sb-plot')).map(function (svg) {
+            var box = svg.parentNode, q = function (c) { return box.querySelector(c); };
+            return { svg: svg, s: svg.getAttribute('data-s').split(','), d: svg.getAttribute('data-d').split(','), lo: +svg.getAttribute('data-lo'), hi: +svg.getAttribute('data-hi'),
+                     y0: +svg.getAttribute('data-y0'), i0: +svg.getAttribute('data-i0'), x: q('.sb-x'), ps: q('.sb-ps'), pd: q('.sb-pd'), yr: q('.sb-yr'), vs: q('.sb-vs'), vd: q('.sb-vd') };
+        });
+        function show(i) {
+            plots.forEach(function (p) {
+                var on = i !== null, k = on ? i : p.i0, n = p.s.length, x = L + k * (W - L - R) / (n - 1);
+                var y = function (v) { return T + (H - T - B) * (1 - (v - p.lo) / (p.hi - p.lo)); };
+                p.yr.textContent = p.y0 + k;
+                p.vs.textContent = p.s[k] === '' ? '\u2013' : p.s[k];
+                p.vd.textContent = p.d[k] === '' ? '\u2013' : p.d[k];
+                p.x.style.display = on ? '' : 'none';
+                p.x.setAttribute('x1', x); p.x.setAttribute('x2', x);
+                [[p.ps, p.s[k]], [p.pd, p.d[k]]].forEach(function (m) {
+                    m[0].style.display = on && m[1] !== '' ? '' : 'none';
+                    if (m[1] !== '') { m[0].setAttribute('cx', x); m[0].setAttribute('cy', y(+m[1])); }
+                });
+            });
+        }
+        plots.forEach(function (p) {
+            function at(ev) {
+                var r = p.svg.getBoundingClientRect(), x = (ev.clientX - r.left) / r.width * W, n = p.s.length;
+                show(Math.max(0, Math.min(n - 1, Math.round((x - L) / ((W - L - R) / (n - 1))))));
+            }
+            p.svg.addEventListener('pointermove', at);
+            p.svg.addEventListener('pointerdown', at);
+            p.svg.addEventListener('pointerleave', function () { show(null); });
+        });
+    })();
+    </script>
+""" % SB_PLOT
+
+
+def sb_dashboard(S):
+    """Six small line charts, the sandbox next to Denmark, drawn once for the country and once for each group of municipalities.
+    A row of radio buttons picks the area (CSS only); the script adds a read-out of the year under the pointer."""
+    D = S["dashboard"]
+    years, n = D["years"], len(D["years"])
+    W, H, L, R, T, B = (SB_PLOT[k] for k in "WHLRTB")
+    sx = lambda i: L + i * (W - L - R) / (n - 1)
+    fmt = lambda v: "" if v is None else f"{v:.1f}"
+    cards = ""
+    for c in D["charts"]:
+        vals = [v for side in ("sandbox", "denmark") for a in c[side].values() for v in a if v is not None]
+        lo, hi = (0 if c["id"] == "unemployment" else min(vals)), max(vals)
+        step = next(s for s in (1, 2, 5, 10, 20, 50, 100) if (hi - lo) / s <= 4.5)
+        lo, hi = math.floor(lo / step) * step, math.ceil(hi / step) * step
+        sy = lambda v: T + (H - T - B) * (1 - (v - lo) / (hi - lo))
+        grid = "".join(f'<line x1="{L}" y1="{sy(v):.1f}" x2="{W - R}" y2="{sy(v):.1f}" stroke="#dfecf2" stroke-width="1"/><text x="{L - 6}" y="{sy(v) + 3.5:.1f}" text-anchor="end">{v}</text>'
+                       for v in range(lo, hi + 1, step))
+        grid += "".join(f'<text x="{sx(i):.1f}" y="{H - 6}" text-anchor="middle">{y}</text>' for i, y in enumerate(years) if (y - years[0]) % 4 == 0)
+        path = lambda vs: " ".join(f"{'M' if j == 0 else 'L'}{sx(i):.1f} {sy(v):.1f}" for j, (i, v) in enumerate((i, v) for i, v in enumerate(vs) if v is not None))
+        blocks = ""
+        for k, a in enumerate(D["areas"]):
+            s, d = c["sandbox"][a["id"]], c["denmark"][a["id"]]
+            i0 = max(i for i, v in enumerate(s) if v is not None)   # the read-out starts on the sandbox's last year
+            blocks += (f'<div class="sb-a sb-a{k}"><p class="sb-read"><span class="sb-yr">{years[i0]}</span> <span class="sb-k sb-ks">Sandbox</span> <b class="sb-vs">{fmt(s[i0])}</b> '
+                       f'<span class="sb-k sb-kd">Denmark</span> <b class="sb-vd">{fmt(d[i0])}</b></p>'
+                       f'<svg class="sb-plot" viewBox="0 0 {W} {H}" role="img" aria-label="{e(c["title"])}: sandbox and Denmark by year" data-s="{",".join(map(fmt, s))}" data-d="{",".join(map(fmt, d))}" '
+                       f'data-lo="{lo}" data-hi="{hi}" data-y0="{years[0]}" data-i0="{i0}">{grid}'
+                       f'<line class="sb-x" x1="0" y1="{T}" x2="0" y2="{H - B}" stroke="#9fb4c2" stroke-width="1" style="display:none"/>'
+                       f'<path d="{path(d)}" fill="none" stroke="#4a5672" stroke-width="1.5" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>'
+                       f'<path d="{path(s)}" fill="none" stroke="{BLUE}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'
+                       f'<circle cx="{sx(i0):.1f}" cy="{sy(s[i0]):.1f}" r="4" fill="{BLUE}" stroke="#fff" stroke-width="2"/>'
+                       f'<circle class="sb-pd" r="4" fill="#4a5672" stroke="#fff" stroke-width="2" style="display:none"/><circle class="sb-ps" r="4.5" fill="{BLUE}" stroke="#fff" stroke-width="2" style="display:none"/>'
+                       f'</svg></div>')
+        cards += f'                <div class="sb-card"><h3>{e(c["title"])} <span class="muted">{e(c["unit"])}</span></h3>{blocks}</div>\n'
+    radios = "".join(f'<input type="radio" name="sb-area" id="sba{k}"{" checked" if k == 0 else ""}>' for k in range(len(D["areas"])))
+    labels = "".join(f'<label for="sba{k}">{SB_AREA[a["id"]]}</label>' for k, a in enumerate(D["areas"]))
+    caps = ""
+    for k, a in enumerate(D["areas"]):
+        big = a["largest"] if a["municipalities"] <= 3 else a["largest"][:2]
+        names = " and ".join([", ".join(big[:-1]), big[-1]]) if a["municipalities"] <= 3 else f'{big[0]}, {big[1]} and {a["municipalities"] - 2} more'
+        what = f'All {a["municipalities"]} municipalities.' if a["id"] == "000" else f'{e(a["name"])}: {e(names)}.'
+        caps += f'<p class="muted sb-cap sb-a sb-a{k}">{what} {a["people"]:,} of the sandbox\'s people lived there at the end of {years[-1]}.</p>'
+    return f"""            <div class="sb-dash" id="sb-dash">
+                {radios}
+                <div class="sb-dash-head"><span class="explore-label">Area</span><div class="seg sb-seg">{labels}</div></div>
+                {caps}
+                <div class="sb-grid">
+{cards}                </div>
+            </div>
+"""
 
 
 def build_sandbox():
@@ -2096,6 +2192,26 @@ def build_sandbox():
         </div>
     </section>
 """
+    # the sandbox next to Denmark: the dashboard, then the older table of single comparisons
+    fit = "".join(f'<tr><td>{e(f["what"])}</td><td>{e(f["when"])}</td><td class="num">{f["sandbox"]}{"%" if f["unit"] == "%" else ""}</td><td class="num">{f["denmark"]}{"%" if f["unit"] == "%" else ""}</td></tr>' for f in S["fit"])
+    out += f"""    <section class="section" id="fit">
+        <div class="container">
+            <h2 class="section-title">How close to Denmark</h2>
+            <p class="blurb">Each chart shows the sandbox, counted from its own files, next to Denmark, from Statistics Denmark's published tables. Pick a type of municipality to split the country into urban and rural; the five groups are Statistics Denmark's.</p>
+{sb_dashboard(S)}            <p class="note">The sandbox has only {S['start']:,} people, so its lines jump from year to year, most in the smaller groups. Nobody moves in from abroad, so it grows older than Denmark, with fewer births and more deaths per 1,000 people in the later years. Unemployment is full-time unemployment, with people in activation counted; the unemployment file <code>IDAP</code> ends in 2024, as the real one does. <a href="files/sandbox/dst-sandbox-v{S['version']}-dashboard.csv" download>The numbers behind the charts</a>.</p>
+            <details class="defs sb-more">
+                <summary>More comparisons</summary>
+                <p class="muted">The town starts as a scaled copy of Denmark on 1 January {y0} and then runs on its own. Incomes are in thousand kroner.</p>
+                <div class="table-wrap">
+                <table class="sb-fit">
+                    <thead><tr><th>Measure</th><th>When</th><th>Sandbox</th><th>Denmark</th></tr></thead>
+                    <tbody>{fit}</tbody>
+                </table>
+                </div>
+            </details>
+        </div>
+    </section>
+{SB_DASH_JS}"""
     # six lives, one table each
     sex = {1: "Man", 2: "Woman"}
     origin = {1: "Danish origin", 2: "Immigrant", 3: "Descendant"}
@@ -2192,33 +2308,22 @@ def build_sandbox():
         </div>
     </section>
 """
-    fit = "".join(f'<tr><td>{e(f["what"])}</td><td>{e(f["when"])}</td><td class="num">{f["sandbox"]}{"%" if f["unit"] == "%" else ""}</td><td class="num">{f["denmark"]}{"%" if f["unit"] == "%" else ""}</td></tr>' for f in S["fit"])
     tabs = ", ".join(S["tables"])
     got = date.fromisoformat(S["retrieved"])
     got = f"{got.day} {got:%B} {got.year}"
+    n_reg = SB_COUNT[len(S["schema"])]
     out += f"""    <section class="section" id="files">
         <div class="container">
             <h2 class="section-title">What is in the files</h2>
-            <p class="blurb">Eight registers so far. Open one to see its variables.</p>
-{regs}        </div>
-    </section>
-{usage}    <section class="section" id="fit">
-        <div class="container">
-            <h2 class="section-title">How close to Denmark</h2>
-            <p class="blurb">The town starts as a scaled copy of Denmark on 1 January {y0} and then runs on its own. Incomes are in thousand kroner.</p>
-            <div class="table-wrap">
-            <table class="sb-fit">
-                <thead><tr><th>Measure</th><th>When</th><th>Sandbox</th><th>Denmark</th></tr></thead>
-                <tbody>{fit}</tbody>
-            </table>
-            </div>
+            <p class="blurb">{n_reg} registers so far. Open one to see its variables.</p>
+{regs}            <p class="note">Both downloads also list the municipalities with their region and Statistics Denmark's group of municipalities (capital, metropolitan, provincial, commuter or rural). Merge it on <code>KOM</code> to split anything into urban and rural.</p>
         </div>
     </section>
-    <section class="section" id="limits">
+{usage}    <section class="section" id="limits">
         <div class="container">
             <h2 class="section-title">What it does not do yet</h2>
             <ul class="sb-limits">
-{"".join(f"                <li>{e(x)}</li>" + chr(10) for x in SB_LIMITS)}            </ul>
+{"".join(f"                <li>{e(x.format(n=n_reg))}</li>" + chr(10) for x in SB_LIMITS)}            </ul>
             <p class="note">Rates come from StatBank tables {tabs}, retrieved on {got}. Variable names, labels and codes follow Statistics Denmark's research variable lists and TIMES documentation; drug codes are from the ATC/DDD Index of the WHO Collaborating Centre for Drug Statistics Methodology. The full list of simplifications is in the <a href="{SB_CODE}" target="_blank" rel="noopener">README</a>.</p>
         </div>
     </section>

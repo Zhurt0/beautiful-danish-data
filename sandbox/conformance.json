@@ -30,6 +30,10 @@
   "IDAS": {
    "macro": 2
   },
+  "IDAP": {
+   "macro": 10,
+   "year": 3
+  },
   "AKM": {
    "macro": 7,
    "year": 1,
@@ -51,6 +55,7 @@
     "UDDA",
     "IND",
     "IDAN",
+    "IDAP",
     "AKM",
     "DOD"
    ],
@@ -1080,6 +1085,30 @@
   "FILIAL": {
    "registers": [
     "IDAS"
+   ],
+   "text": 0,
+   "number": 0,
+   "date": 0,
+   "destring": 0,
+   "tostring": 0,
+   "text_values": {},
+   "number_values": {}
+  },
+  "ARLEDGR_BRUTTO": {
+   "registers": [
+    "IDAP"
+   ],
+   "text": 0,
+   "number": 0,
+   "date": 0,
+   "destring": 0,
+   "tostring": 0,
+   "text_values": {},
+   "number_values": {}
+  },
+  "ARLEDGR_NETTO": {
+   "registers": [
+    "IDAP"
    ],
    "text": 0,
    "number": 0,

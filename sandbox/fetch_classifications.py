@@ -1,13 +1,15 @@
-"""Download Statistics Denmark's classifications of industries (DB07) and occupations (DISCO-08).
+"""Download Statistics Denmark's classifications of industries (DB07), occupations (DISCO-08) and groups of municipalities.
 
-Source: the CSV files linked from https://www.dst.dk/da/Statistik/dokumentation/nomenklaturer/db07 and .../disco-08.
-The result is sandbox/classifications.json: every six-digit DB07 code with its title and section, and every DISCO-08 code.
+Source: the CSV files linked from https://www.dst.dk/da/Statistik/dokumentation/nomenklaturer/db07, .../disco-08 and .../kommunegrupper.
+The result is sandbox/classifications.json: every six-digit DB07 code with its title and section, every DISCO-08 code, and the
+group (capital, metropolitan, provincial, commuter or rural) of each municipality.
 Run: python3 sandbox/fetch_classifications.py"""
 import csv, datetime, html, io, json, os, re, ssl, sys, time, urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 BASE = "https://www.dst.dk/klassifikationsbilag/"
-FILES = {"db07": "65339dc4-f735-4347-a0ae-6afb7410ba95", "disco08": "27573556-f064-4660-946b-53ab7938ee2b"}   # DB07 by its 19 sections; DISCO-08
+FILES = {"db07": "65339dc4-f735-4347-a0ae-6afb7410ba95", "disco08": "27573556-f064-4660-946b-53ab7938ee2b",   # DB07 by its 19 sections; DISCO-08
+         "komgrp": "edaa83b4-6045-4708-9493-bff4d71282d8"}                                                       # Kommunegrupper, v1:2018
 CA = os.environ.get("SSL_CERT_FILE") or ("/root/.ccr/ca-bundle.crt" if os.path.exists("/root/.ccr/ca-bundle.crt") else None)
 CTX = ssl.create_default_context(cafile=CA)
 
@@ -68,10 +70,18 @@ def main():
         else:
             out["db07"].append([r["KODE"].replace(".", ""), r["TITEL"], sec])
     out["disco08"] = [[r["KODE"], int(r["NIVEAU"]), r["TITEL"]] for r in rows("disco08")]
+    out["komgrp"] = {"groups": {}, "kom": {}}   # listed group by group: a group, then its municipalities
+    for r in rows("komgrp"):
+        if r["NIVEAU"] == "1":
+            grp = r["KODE"]
+            out["komgrp"]["groups"][grp] = r["TITEL"]
+        else:
+            out["komgrp"]["kom"][r["KODE"]] = grp
     out["atc_source"] = ATC
     out["atc"] = atc_codes(prev.get("atc"))
     json.dump(out, open(os.path.join(HERE, "classifications.json"), "w"), ensure_ascii=False, separators=(",", ":"))
-    print("DB07 codes:", len(out["db07"]), "in", len(out["db07_sections"]), "sections | DISCO-08 codes:", len(out["disco08"]), "| ATC codes:", len(out["atc"]))
+    print("DB07 codes:", len(out["db07"]), "in", len(out["db07_sections"]), "sections | DISCO-08 codes:", len(out["disco08"]), "| ATC codes:", len(out["atc"]),
+          "| municipalities in groups:", len(out["komgrp"]["kom"]))
 
 
 if __name__ == "__main__":

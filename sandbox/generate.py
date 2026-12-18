@@ -3,11 +3,11 @@
 
 Nobody in these files exists. The simulation starts from the published age, sex and marital-status structure of Denmark
 on 1 January 2008 and moves year by year to 2025: people die, are born, move in together, marry, divorce, move between
-municipalities, finish school and earn incomes. The rates come from published StatBank tables (calibration.json, made by
+municipalities, finish school, earn incomes, hold jobs and are out of work. The rates come from published StatBank tables (calibration.json, made by
 fetch_calibration.py). Where no table is used the parameter is marked STYLISED here and listed in README.md.
 
 Output: sandbox/out/*.csv, files/sandbox/dst-sandbox-v<version>.zip and data/sandbox.json (for the page). The files carry
-the dataset and variable names of Statistics Denmark's research registers BEF, UDDA, IND and DOD.
+the dataset and variable names of Statistics Denmark's research registers (BEF, UDDA, IND, IDAN, IDAS, IDAP, AKM, LMDB, DOD).
 
 Run: python3 sandbox/generate.py      (standard library only; the same seed gives the same files)"""
 import csv, datetime, io, json, math, os, random, zipfile
@@ -17,12 +17,14 @@ from statistics import NormalDist
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 C = json.load(open(os.path.join(HERE, "calibration.json")))
-VERSION, N0, SEED = "0.4", 10_000, 20080101
+VERSION, N0, SEED = "0.5", 10_000, 20080101
 Y0, Y1 = C["years"]
 R = random.Random(SEED)
 RX = random.Random(SEED + 2)   # everything added after version 0.1 draws from here, so the people, events and incomes of 0.1 stay the same
 RJ = random.Random(SEED + 3)   # jobs and firms (version 0.3) have their own draws for the same reason
 RL = random.Random(SEED + 4)   # and so do prescriptions (version 0.4)
+RU = random.Random(SEED + 5)   # where people live (version 0.5)
+RV = random.Random(SEED + 6)   # unemployment (version 0.5)
 K = json.load(open(os.path.join(HERE, "classifications.json")))
 ND = NormalDist()
 date, days = datetime.date, datetime.timedelta
@@ -120,9 +122,14 @@ SCHEMA = {
         ("SMALT_LOEN_BELOEB", "Smalt lønbeløb", "Wages paid at the workplace in the year."),
         ("FILIAL", "Antal arbejdssteder i firmaet (max. 9)", "Number of workplaces in the firm, at most 9."),
     ]),
+    "IDAP": ("IDA persondata", "People in IDA: one row per person living in the sandbox on 31 December", "IDAP2008 ... IDAP2024", [
+        ("PNR", "Personnummer", "Person identifier."),
+        ("ARLEDGR_BRUTTO", "Årsledighedsgrad (bruttoledighed)", "Share of the year the person was unemployed, in thousandths: 1000 is the whole year, 0 not at all. Gross: time in activation counts as unemployment."),
+        ("ARLEDGR_NETTO", "Årsledighedsgrad (nettoledighed)", "The same without the time in activation, so never more than ARLEDGR_BRUTTO."),
+    ]),
     "AKM": ("Arbejdsklassifikationsmodulet", "Labour-market status: one row per person living in the sandbox on 31 December", "AKM200812 ... AKM202512", [
         ("PNR", "Personnummer", "Person identifier."),
-        ("SOCIO13", "Socioøkonomisk klassifikation version 2013", "Main status in the year: 114 self-employed; 131 to 135 employee by skill level, 139 level unknown; 210 unemployed; 220 sickness or leave; 310 in education; 321 disability pension; 322 old-age pension; 323 early retirement; 330 cash benefits; 410 other; 420 child under 15. Worked out from the person's incomes, age and occupation."),
+        ("SOCIO13", "Socioøkonomisk klassifikation version 2013", "Main status in the year: 114 self-employed; 131 to 135 employee by skill level, 139 level unknown; 210 unemployed for more than half the year (ARLEDGR_NETTO above 500); 220 sickness or leave; 310 in education; 321 disability pension; 322 old-age pension; 323 early retirement; 330 cash benefits; 410 other; 420 child under 15. Worked out from the person's incomes, age and occupation."),
         ("DISCO08_ALLE_INDK_13", "Fagkode for væsentligste beskæftigelse i året", "Occupation of the main job, four-digit DISCO-08 code."),
         ("NACE_DB07_13", "Branche for væsentligste beskæftigelse", "Industry of the main job, six-digit DB07 code."),
     ]),
@@ -255,7 +262,7 @@ def new_fam():
 
 class P:
     __slots__ = ("pnr", "sex", "born", "died", "mor", "far", "mom", "dad", "kids", "kom", "bop", "civ", "civd", "partner", "spouse", "aegte",
-                 "home", "fam", "ie", "land", "ez", "level", "path", "perm", "emp", "tr", "se", "own", "cap", "pens", "n", "w", "stb", "hfk", "debt", "inc", "job", "occ", "occl", "nonemp", "selfw", "med", "drug")
+                 "home", "fam", "ie", "land", "ez", "level", "path", "perm", "emp", "tr", "se", "own", "cap", "pens", "n", "w", "stb", "hfk", "debt", "inc", "job", "occ", "occl", "nonemp", "selfw", "med", "drug", "k0", "led", "ledn")
 
     def __init__(s, sex, born):
         s.pnr, s.sex, s.born, s.died = new_pnr(sex), sex, born, None
@@ -270,6 +277,8 @@ class P:
         s.stb = s.hfk = s.debt = None   # citizenship, source of education and a taste for borrowing, drawn when first needed
         s.inc = s.job = s.occ = s.occl = s.nonemp = s.selfw = None   # this year's incomes, workplace, occupation, status without work
         s.med = s.drug = None   # how prone the person is to each type of medicine, and the usual drug of each type
+        s.k0 = None             # the municipality as versions before 0.5 drew it; never written (see 'where people live')
+        s.led, s.ledn = (0, 0), False   # this year's unemployment (gross, net) in thousandths of the year, and whether unemployed last year
 
     def age(s, y):   # age on 31 December of year y
         return y - s.born.year
@@ -302,6 +311,75 @@ def move_rate(y, sex, a):
 KOMS = sorted(C["kom"])
 KOM_W = [C["kom"][k][1] for k in KOMS]
 MAGES = list(range(15, 50))
+
+# ---------- where people live ----------
+# Versions before 0.5 drew every municipality with the same chances for everyone. Those draws are still made, into p.k0,
+# which is never written, so that the people, families and incomes of earlier versions stay exactly as they were. The
+# municipality that is written (p.kom) has draws of its own (RU): a household that moves goes to one of Statistics
+# Denmark's five groups of municipalities that is short of people of its ages, measured against the published number
+# of people of each age in each group (FOLK1A by municipality, added up to the groups).
+GRP = K["komgrp"]["kom"]                       # municipality -> group: 1 capital, 2 metropolitan, 3 provincial, 4 commuter, 5 rural
+GROUPS = sorted(set(GRP.values()))
+KOM_IN = {g: [k for k in KOMS if GRP.get(k) == g] for g in GROUPS}
+KOM_IN_W = {g: [C["kom"][k][1] for k in KOM_IN[g]] for g in GROUPS}
+BAND = lambda a: min(a // 5, 18)               # five-year age bands; 90 and over together
+HIGHER = ("H40", "H50", "H60", "H70", "H80")
+EDU_PULL, INC_PULL = 1.2, 6.5                  # STYLISED: see edu_tilt
+NEED = {}                                      # (age band, group) -> people the group is short of this year
+DASH = defaultdict(lambda: defaultdict(Counter))   # year -> area -> counts for the dashboard on the page
+
+
+def need_table(y, people):
+    """People each group of municipalities is short of, by age band, against the published spread on 1 January of y+1."""
+    w = C["where"][str(y + 1)]
+    n, have, need = Counter(), Counter(), {}
+    for p in people:
+        b = BAND(p.age(y))
+        n[b] += 1
+        if p.kom is not None:
+            have[(b, GRP[p.kom])] += 1
+    for b in range(19):
+        tot = {g: sum(w[g][b * 5:b * 5 + 5 if b < 18 else 126]) for g in GROUPS}
+        for g in GROUPS:
+            need[(b, g)] = n[b] * tot[g] / sum(tot.values()) - have[(b, g)]
+    need["n"] = n
+    return need
+
+
+def edu_tilt(y, g, p):
+    """How much more common the person's final education is in the group than in the country (LABY19A), and how the
+    group's incomes at ages 30 to 59 compare with the country's (LABY06): people with higher earnings potential lean towards
+    the groups with higher incomes. STYLISED: the two strengths below, set so that education and income differ between the
+    groups about as much as in the published tables."""
+    if p.age(y) < 18:
+        return 1.0
+    yy = str(min(max(y, Y0), Y1))
+    t, inc = C["education_area"][yy], C["income_prime"][yy]
+    lv = p.level or "H90"
+    return (max(t[g].get(lv, 0), 0.05) / max(t["000"].get(lv, 0), 0.05)) ** EDU_PULL * (inc[g] / inc["000"]) ** (INC_PULL * p.perm)
+
+
+def settle(ms, head, y, avoid=None):
+    """A municipality for a household that moves: the group by how short it is of people of the household's ages and by
+    the education of its adult, then a municipality in the group by its size."""
+    b = BAND(head.age(y))
+    wt = []
+    for g in GROUPS:
+        short = sum(NEED[(BAND(q.age(y)), g)] for q in ms) / len(ms)
+        base = sum(C["where"][str(y + 1)][g][b * 5:b * 5 + 5 if b < 18 else 126])
+        wt.append(base * math.exp(max(-3.0, min(3.0, short / max(3.0, 0.02 * NEED["n"][b])))) * edu_tilt(y, g, head))
+    for _ in range(8):   # a move between municipalities ends in another municipality
+        g = RU.choices(GROUPS, weights=wt)[0]
+        k = RU.choices(KOM_IN[g], weights=KOM_IN_W[g])[0]
+        if k != avoid:
+            break
+    return k
+
+
+def household(p):
+    """The person, a partner, and the children living with either of them."""
+    heads = [q for q in (p, p.partner) if q is not None]
+    return heads + [k for q in heads for k in q.kids if k.home is q]
 MAGE_W = [C["births"]["2008"]["D"].get(str(a), 0) + C["births"]["2008"]["P"].get(str(a), 0) for a in MAGES]
 IMM_SHARE = {}
 for _s in ("1", "2"):
@@ -372,10 +450,19 @@ def marry(w, m, d):
     w.civd = m.civd = d
 
 
-def move(p, kom, d):
+def move(p, kom, d, y):
     """Move a person and the children living with them."""
     for q in [p] + [k for k in p.kids if k.home is p]:
+        if NEED and q.kom is not None:
+            NEED[(BAND(q.age(y)), GRP[q.kom])] += 1
+            NEED[(BAND(q.age(y)), GRP[kom])] -= 1
         q.kom, q.bop = kom, d
+
+
+def move0(p, k0):
+    """The same move in the municipalities of the earlier versions (see 'where people live')."""
+    for q in [p] + [k for k in p.kids if k.home is p]:
+        q.k0 = k0
 
 
 def init():
@@ -434,12 +521,12 @@ def init():
         if p.fam is None:
             p.fam = new_fam()
     for p in adults:   # where they live, and since when
-        if p.kom is None:
+        if p.k0 is None:
             k = wchoice(KOMS, KOM_W)
             d = date(Y0 - 1, 12, 31) - days(int(min(R.expovariate(1 / 7), max(A(p) - 17, 0.2)) * 365))
             for q in (p, p.partner):
                 if q is not None:
-                    q.kom, q.bop = k, max(d, q.born)
+                    q.k0, q.bop = k, max(d, q.born)
     # children at home get a mother and a father
     women_by_age = defaultdict(list)
     men_by_age = defaultdict(list)
@@ -461,7 +548,7 @@ def init():
             ms = [m for a in range(A(mother) - 3, A(mother) + 9) for m in men_by_age.get(a, []) if m is not pt and a >= A(c) + 16]
             father = R.choice(ms) if ms else None
         child_of(c, mother, father)
-        c.home, c.kom, c.bop, c.fam = mother, mother.kom, max(mother.bop, c.born), None
+        c.home, c.k0, c.bop, c.fam = mother, mother.k0, max(mother.bop, c.born), None
         if mother.ie == 1 or (father is not None and father.ie == 1):
             c.ie, c.land = 1, "5100"
         else:
@@ -507,6 +594,15 @@ def init():
     for p in ALL:
         inherit(p)
         set_education(p)
+    # where everyone lives on 1 January 2008: household by household, filling each group of municipalities to its published size by age
+    NEED.update(need_table(Y0 - 1, ALL))
+    for p in ALL:
+        if p.home is None and p.kom is None:
+            ms = household(p)
+            k = settle(ms, next((q for q in ms[:2] if q.sex == 2), p), Y0 - 1)
+            for q in ms:
+                NEED[(BAND(A(q)), GRP[k])] -= 1
+                q.kom = k
 
 
 def child_of(c, mother, father):
@@ -542,18 +638,21 @@ def die(p, d, y):
         if k.home is p:
             other = k.dad if k.mom is p else k.mom
             if other is not None and other.died is None:
-                k.home = other
+                k.home, k.k0 = other, other.k0
                 if k.kom != other.kom:
                     k.kom, k.bop = other.kom, d
             else:
                 k.home, k.fam = None, new_fam()   # no parent left; under 18 this is a child not living with a parent
     LOG[y]["deaths"] += 1
+    for area in ("000", GRP[p.kom]):
+        DASH[y][area]["deaths"] += 1
 
 
 def leave_home(p, d, y, far=None):
     p.home, p.fam = None, new_fam()
     if far if far is not None else R.random() < 0.45:   # STYLISED: nearly half leave for another municipality
-        p.kom = wchoice(KOMS, KOM_W)
+        p.k0 = wchoice(KOMS, KOM_W)
+        move(p, settle([p], p, y, avoid=p.kom), d, y)
     p.bop = d
     LOG[y]["left_home"] += 1
 
@@ -589,7 +688,9 @@ def year(y, living):
                 child_of(c, w, father)
                 if w.home is not None:
                     leave_home(w, d, y, far=False)
-                c.home, c.kom, c.bop = w, w.kom, d
+                c.home, c.kom, c.k0, c.bop = w, w.kom, w.k0, d
+                for area in ("000", GRP[w.kom]):
+                    DASH[y][area]["births"] += 1
                 if w.ie == 1 or (father is not None and father.ie == 1):
                     c.ie, c.land = 1, "5100"
                 else:
@@ -600,6 +701,8 @@ def year(y, living):
                 LOG[y]["births"] += 1
     ALL.extend(born)
     living += born
+    NEED.clear()
+    NEED.update(need_table(y, living))
     # couples: divorce and moving apart
     for w in living:
         m = w.partner
@@ -624,7 +727,9 @@ def year(y, living):
             mover = m if R.random() < 0.7 else w
             for k in kids:   # a child stays with its own parent; with both parents in the couple, mostly with the mother
                 k.home = (w if R.random() < 0.85 else m) if (k.mom is w and k.dad is m) else (w if k.mom is w else m)
-            move(mover, wchoice(KOMS, KOM_W) if R.random() < 0.25 else mover.kom, d)
+            far = R.random() < 0.25   # STYLISED: one in four moves to another municipality
+            move0(mover, wchoice(KOMS, KOM_W) if far else mover.k0)
+            move(mover, settle([mover] + [k for k in mover.kids if k.home is mover], mover, y, avoid=mover.kom) if far else mover.kom, d, y)
     # weddings: couples living together marry at the published rate for unmarried women of the same age
     unm, coh = Counter(), Counter()
     for p in living:
@@ -649,7 +754,7 @@ def year(y, living):
             cs = [m for aa in range(a - 6, a + 13) for m in free.get(aa, []) if m is not w.dad and m.mom is not w and (m.mom is None or m.mom is not w.mom)]
             if not cs:
                 continue
-            m = wchoice(cs, [math.exp(-abs(m.age(y) - a - 2) / 3) * (3 if m.kom == w.kom else 1) for m in cs])
+            m = wchoice(cs, [math.exp(-abs(m.age(y) - a - 2) / 3) * (3 if m.k0 == w.k0 else 1) for m in cs])
             free[m.age(y)].remove(m)
             d = rdate(y)
             stay, mover = (w, m) if R.random() < 0.5 else (m, w)
@@ -661,7 +766,8 @@ def year(y, living):
                     q.home = None
                     LOG[y]["left_home"] += 1
             stay.bop = d if stay.bop is None else stay.bop
-            move(mover, stay.kom, d)
+            move0(mover, stay.k0)
+            move(mover, stay.kom, d, y)
             LOG[y]["moved_in_together"] += 1
     # leaving the parents' home
     for p in living:
@@ -672,12 +778,14 @@ def year(y, living):
     # moves between municipalities: one draw per family, at the rate for the identifying person's age and sex
     for p in living:
         if p.home is None and (p.partner is None or p.sex == 2) and R.random() < move_rate(y, p.sex, p.age(y)):
-            k = wchoice(KOMS, KOM_W)
-            if k != p.kom:
+            k0 = wchoice(KOMS, KOM_W)
+            if k0 != p.k0:
                 d = rdate(y)
+                k = settle(household(p), p, y, avoid=p.kom)
                 for q in (p, p.partner):
                     if q is not None:
-                        move(q, k, d)
+                        move0(q, k0)
+                        move(q, k, d, y)
                         LOG[y]["moves"] += 1 + sum(1 for c in q.kids if c.home is q)
     return living
 
@@ -708,7 +816,7 @@ def bef(y, living):
     for p in living:
         if p.home is not None:
             assert p.home.died is None and p.age(y) < 25 and p.civ == "U" and not p.kids and p.partner is None, "child at home breaks the rules"
-            p.kom = p.home.kom
+            p.kom, p.k0 = p.home.kom, p.home.k0
         fams[p.home.fam if p.home is not None else p.fam].append(p)
     new_codes = y >= 2015   # the family types were recoded from the file for 31 December 2015
     rows = []
@@ -907,6 +1015,78 @@ def ind(y, living):
     return rows
 
 
+# ---------- unemployment ----------
+UAGE = lambda a: "16-24" if a < 25 else "6099" if a >= 60 else f"{a // 5 * 5}-{a // 5 * 5 + 4}"   # age groups of the unemployment tables
+LF_CODES = {114, 131, 132, 133, 134, 135, 139, 210}   # statuses that count as in the labour force: employed or unemployed
+
+
+def in_education(p, y):
+    """A student with low wages: status 310 in AKM."""
+    return bool(p.n[7]) and p.inc["LOENMV_13"] < 0.6 * (C["income"][str(y)][SX[p.sex]][g5(p.age(y))].get("115", {}).get("median_with") or 1e12)
+
+
+def works(p, y):
+    """Would AKM count the person as employed, going by this year's incomes?"""
+    x = p.inc
+    other = x["OFF_OVERFORSEL_13"] + x["PRIVAT_PENSION_13"]
+    return not in_education(p, y) and (x["NETOVSKUD_13"] > max(x["LOENMV_13"], other, 0) or (x["LOENMV_13"] > 0 and x["LOENMV_13"] >= other))
+
+
+def unemployment(y, living):
+    """The share of the year each person was unemployed, gross and net, laid over the incomes already drawn.
+
+    How many people are unemployed for a tenth, two tenths ... of the year is the published number by sex and age (AUL02),
+    scaled by the sandbox's employed people against Denmark's (RAS400 less the full-time unemployed). STYLISED: who they are
+    - people with public transfers and less than a full year's wages, more often those unemployed the year before, and
+    more often in the groups of municipalities that are behind their published number (AUL01, RAS400) - and who among
+    them spends part of the time in activation; the size of that part is the published one."""
+    U = C["unemployment"]
+    full = sorted(p.inc["LOENMV_13"] for p in living if p.inc is not None and 30 <= p.age(y) <= 59 and p.inc["LOENMV_13"] > 0)
+    typical = full[len(full) // 2]   # a typical full year's wages
+    cells = defaultdict(list)
+    for p in living:
+        p.ledn, p.led = p.led[0] > 0, (0, 0)
+        if p.inc is not None and 16 <= p.age(y) <= 66:
+            cells[(SX[p.sex], UAGE(p.age(y)))].append(p)
+    # how much full-time unemployment each group of municipalities should end up with: the published number per employed person
+    emp = Counter(GRP[p.kom] for ps in cells.values() for p in ps if works(p, y))
+    quota = {k: U["area"][str(y)][k][0] / (U["area"][str(y)][k][1] - U["area"][str(y)][k][0]) * emp[k] for k in GROUPS}
+    got = Counter()
+    for (s, g), ps in sorted(cells.items()):
+        t = U["bands"][str(y)][s][g]
+        done = sum(got.values()) / sum(quota.values())
+        lean = {k: min(4.0, max(0.25, (quota[k] - got[k]) / (quota[k] * (1 - done)))) ** 2 if done < 0.97 else 1.0 for k in GROUPS}   # groups behind their number come first
+        scale = sum(1 for p in ps if works(p, y)) / (U["lf"][str(y)][s][g] - sum(t["fulltime"]))
+        room = {}   # the largest share of the year the person's incomes leave room for
+        for p in ps:
+            x = p.inc
+            if in_education(p, y) or p.nonemp in (321, 323) or x["NETOVSKUD_13"] > max(x["LOENMV_13"], x["OFF_OVERFORSEL_13"] + x["PRIVAT_PENSION_13"], 0):
+                continue
+            r = min(1.0, x["OFF_OVERFORSEL_13"] / (0.4 * typical), 1.5 - x["LOENMV_13"] / typical)
+            if r > 0:
+                room[p] = r
+        order = {p: RV.random() ** (1 / ((3.0 if p.ledn else 1.0) * lean[GRP[p.kom]])) for p in room}
+        left = sorted(room, key=order.get, reverse=True)
+        act = min(1.0, U["activation"][str(y)][s][g] / 0.55)   # chance of time in activation; such a person spends 20 to 90% of the time there
+        for b in range(9, -1, -1):   # from those unemployed nearly all year down to a few weeks
+            lo, n = b / 10, t["people"][b] * scale
+            n = int(n) + (RV.random() < n - int(n))
+            if n == 0 or not left:
+                continue
+            mean = min(max((t["fulltime"][b] / t["people"][b] - lo) * 10, 0.05), 0.95)   # published average within the tenth
+            fit = [p for p in left if room[p] >= lo][:n]
+            if len(fit) < n:   # too few with that much room: then those with the most
+                took = set(map(id, fit))
+                fit += sorted((p for p in left if id(p) not in took), key=room.get, reverse=True)[:n - len(fit)]
+            for p in fit:
+                gross = max(1, min(1000, round(1000 * (lo + RV.random() ** ((1 - mean) / mean) / 10))))
+                net = round(gross * (1 - RV.uniform(0.2, 0.9))) if RV.random() < act else gross
+                p.led = (gross, net)
+                got[GRP[p.kom]] += gross / 1000
+            took = set(map(id, fit))
+            left = [p for p in left if id(p) not in took]
+
+
 # ---------- jobs and firms ----------
 SIZES = {"1": (1, 1), "2-4": (2, 4), "5-9": (5, 9), "10-19": (10, 19), "20-49": (20, 49), "50-99": (50, 99), "130": (100, None)}
 DB07 = defaultdict(list)
@@ -920,8 +1100,8 @@ MAJOR = {"H10": {9: .30, 5: .25, 8: .15, 4: .10, 7: .10, 3: .05, 6: .03, 1: .02}
 SEP = lambda a: 0.32 if a < 25 else 0.22 if a < 35 else 0.14 if a < 50 else 0.10      # STYLISED: yearly chance of changing workplace
 CLOSE = lambda t: 0.08 if t < 5 else 0.04 if t < 20 else 0.01                         # STYLISED: yearly chance that a workplace closes
 SOCIO_EMP = {"1": 131, "2": 132, "3": 133, "4": 134, "5": 134, "6": 134, "7": 134, "8": 134, "9": 135}
-# STYLISED: status of people under 60 whose main income is transfers, by age
-NONEMP = {"young": {210: .25, 330: .30, 220: .15, 321: .05, 410: .25}, "prime": {210: .25, 330: .20, 220: .15, 321: .30, 410: .10}}
+# STYLISED: status of people under 60 whose main income is transfers, by age (unemployed, 210, comes from ARLEDGR_NETTO instead)
+NONEMP = {"young": {330: .30, 220: .15, 321: .05, 410: .25}, "prime": {330: .20, 220: .15, 321: .30, 410: .10}}
 WPS = []      # workplaces that are open
 _nos = set()
 
@@ -1082,10 +1262,12 @@ def jobs(y, living):
             socio = 420 if a < 15 else 410
         else:
             wage, self_, other = x["LOENMV_13"], x["NETOVSKUD_13"], x["OFF_OVERFORSEL_13"] + x["PRIVAT_PENSION_13"]
-            if p.n[7] and wage < 0.6 * (C["income"][str(y)][SX[p.sex]][g5(a)].get("115", {}).get("median_with") or 1e12):
+            if in_education(p, y):
                 socio = 310
             elif self_ > max(wage, other, 0):
                 socio, ind_ = 114, int(p.selfw[3]) if p.selfw else ""
+            elif p.led[1] > 500:   # net unemployed for more than half the year
+                socio = 210
             elif wage > 0 and wage >= other:
                 socio = SOCIO_EMP.get(p.occ[0], 139) if p.occ else 139
             elif wage + self_ + other <= 0:
@@ -1107,6 +1289,10 @@ def jobs(y, living):
             if job is not None and socio in (131, 132, 133, 134, 135, 139, 310):
                 occ, ind_ = job[6], job[5]
         akm.append([p.pnr, socio, occ, ind_])
+        if 16 <= a <= 66:
+            for area in ("000", GRP[p.kom]):
+                DASH[y][area]["fulltime"] += p.led[0]
+                DASH[y][area]["lf"] += socio in LF_CODES
     akm.sort(key=lambda r: r[0])
     LOG[y]["job_changes"] += moved
     LOG[y]["workplaces"] = len(idas)
@@ -1205,6 +1391,14 @@ def checks(files):
                 assert r[3] == r[1] + r[2] and r[7] == r[3] + r[4] + r[5] + r[6] and r[11] == r[7] + r[8] - r[9] - r[10], f"{name}: sums do not add up"
                 assert r[21] == r[12] + r[13] + r[14] + r[15] + r[16] and r[22] == r[18] + r[19] + r[20] and r[23] == r[21] - r[22], f"{name}: wealth does not add up"
     for name, rows in files.items():
+        if name.startswith("IDAP"):
+            y = name[4:]
+            assert [r[0] for r in rows] == [r[0] for r in files[f"BEF{y}12"]], f"{name}: not the same people as BEF"
+            assert all(0 <= r[2] <= r[1] <= 1000 for r in rows), f"{name}: unemployment outside 0 to 1000, or net above gross"
+            half = {r[0] for r in rows if r[2] > 500}
+            assert all(r[0] in half for r in files[f"AKM{y}12"] if r[1] == 210), f"{name}: status 210 without more than half a year of unemployment"
+        if name.startswith("BEF"):
+            assert all(r[4] in GRP for r in rows), f"{name}: a municipality without a group"
         if name.startswith("IDAN"):
             y = name[4:]
             wages = defaultdict(int)
@@ -1231,9 +1425,11 @@ def main():
         files[f"UDDA{y}09"] = udda(y, ALL)
         files[f"BEF{y}12"] = bef(y, living)
         files[f"IND{y}12"] = ind(y, living)
+        unemployment(y, living)
         idan, idas, akm = jobs(y, living)
         if y <= 2024:   # the real registers end here for now
             files[f"IDAN{y}"] = idan
+            files[f"IDAP{y}"] = sorted([p.pnr, p.led[0], p.led[1]] for p in living)
         if y <= 2023:
             files[f"IDAS{y}"] = idas
         files[f"AKM{y}12"] = akm
@@ -1271,8 +1467,8 @@ def main():
     texts["hfaudd_levels.csv"] = buf.getvalue()
     buf = io.StringIO()
     w = csv.writer(buf, lineterminator="\n")
-    w.writerow(["KOM", "name", "REG"])
-    w.writerows([k, C["kom"][k][0], C["kom"][k][2]] for k in KOMS)
+    w.writerow(["KOM", "name", "REG", "KOMGRP", "group"])   # KOMGRP: Statistics Denmark's groups of municipalities, 1 capital ... 5 rural
+    w.writerows([k, C["kom"][k][0], C["kom"][k][2], GRP.get(k, ""), C["groups"].get(GRP.get(k), "")] for k in KOMS)
     texts["kom.csv"] = buf.getvalue()
     texts["README.md"] = open(os.path.join(HERE, "README.md")).read()
     for name, t in texts.items():
@@ -1325,6 +1521,68 @@ def conformance(files):
             if miss and v in ("CIVST", "KOEN", "IE_TYPE", "FAMILIE_TYPE", "PLADS", "HUSTYPE", "TYPE_2008", "SOCIO13", "HF_KILDE", "FM_MARK"):
                 never[v] = miss[:8]
     return {"packages": E["packages"], "checked": checked, "agree": agree, "mixed": sorted(mixed), "never": never, "lower_case": E["stata_case"]}
+
+
+def dashboard(files):
+    """Yearly rates for the page: the sandbox, counted from its files, next to Denmark, from the published tables.
+    One set for the whole country and one for each of the five groups of municipalities."""
+    years, areas = list(range(Y0, Y1 + 1)), ["000"] + GROUPS
+    level = {c: lv for lv, codes in EDU.items() for c, _ in codes}
+    U, r1 = C["unemployment"]["area"], lambda v: None if v is None else round(v, 1)
+    charts = [("unemployment", "Unemployment", "% of the labour force", ["AUL01", "RAS400"]),
+              ("births", "Births", "per 1,000 people", ["BEV107"]), ("deaths", "Deaths", "per 1,000 people", ["BEV107"]),
+              ("old", "Aged 65 or more", "% of everyone, end of year", ["FOLK1A"]),
+              ("income", "Disposable income", "thousand kr., people aged 15+", ["LABY06"]),
+              ("education", "Higher education", "% of people aged 15 to 69", ["LABY19A"])]
+    out = {k: {"title": t, "unit": u, "tables": tb, "sandbox": {a: [] for a in areas}, "denmark": {a: [] for a in areas}} for k, t, u, tb in charts}
+    for y in years:
+        b0, b1 = files[f"BEF{y - 1}12"], files[f"BEF{y}12"]
+        where = {r[0]: GRP[r[4]] for r in b1}
+        age = {r[0]: r[2] for r in b1}
+        n0, n1, old, n1569, inc, inc_n, high = (Counter() for _ in range(7))
+        for r in b0:
+            n0["000"] += 1
+            n0[GRP[r[4]]] += 1
+        for r in b1:
+            for a in ("000", GRP[r[4]]):
+                n1[a] += 1
+                old[a] += r[2] >= 65
+                n1569[a] += 15 <= r[2] <= 69
+        for r in files[f"IND{y}12"]:
+            for a in ("000", where[r[0]]):
+                inc[a] += r[11]
+                inc_n[a] += 1
+        for r in files[f"UDDA{y}09"]:
+            if r[0] in age and 15 <= age[r[0]] <= 69 and level[r[1]] in HIGHER:
+                for a in ("000", where[r[0]]):
+                    high[a] += 1
+        w = C["where"][str(y + 1)]
+        for a in areas:
+            d, v = DASH[y][a], C["vital"][str(y)][a]
+            mid = (n0[a] + n1[a]) / 2
+            sb = {"unemployment": 100 * d["fulltime"] / 1000 / d["lf"] if f"IDAP{y}" in files else None,   # only for years with an IDAP file
+                  "births": 1000 * d["births"] / mid, "deaths": 1000 * d["deaths"] / mid, "old": 100 * old[a] / n1[a],
+                  "income": inc[a] / inc_n[a] / 1000, "education": 100 * high[a] / n1569[a]}
+            gs = GROUPS if a == "000" else [a]
+            dk = {"unemployment": 100 * U[str(y)][a][0] / U[str(y)][a][1], "births": 1000 * v[1] / ((v[0] + v[3]) / 2), "deaths": 1000 * v[2] / ((v[0] + v[3]) / 2),
+                  "old": 100 * sum(sum(w[g][65:]) for g in gs) / sum(sum(w[g]) for g in gs), "income": C["income_area"][str(y)][a] / 1000,
+                  "education": sum(C["education_area"][str(y)][a].get(k, 0) for k in HIGHER)}
+            for k in out:
+                out[k]["sandbox"][a].append(r1(sb[k]))
+                out[k]["denmark"][a].append(r1(dk[k]))
+    info = []
+    for a in areas:
+        ks = sorted((k for k in GRP if a in ("000", GRP[k])), key=lambda k: -C["kom"][k][1])
+        info.append({"id": a, "name": C["groups"][a], "municipalities": len(ks), "largest": [C["kom"][k][0] for k in ks[:3]],
+                     "people": sum(1 for r in files[f"BEF{Y1}12"] if a in ("000", GRP[r[4]]))})
+    buf = io.StringIO()   # the same numbers as a file, for anyone who wants them as a table
+    w = csv.writer(buf, lineterminator="\n")
+    w.writerow(["measure", "unit", "area", "year", "sandbox", "denmark"])
+    for k, t, u, _ in charts:
+        for i in info:
+            w.writerows([t, u, i["name"], y, "" if s is None else s, d] for y, s, d in zip(years, out[k]["sandbox"][i["id"]], out[k]["denmark"][i["id"]]))
+    open(os.path.join(ROOT, "files", "sandbox", f"dst-sandbox-v{VERSION}-dashboard.csv"), "w").write(buf.getvalue())
+    return {"years": years, "areas": info, "charts": [{"id": k, **out[k]} for k, *_ in charts]}
 
 
 def summary(files, living, zpath, conf=None):
@@ -1383,6 +1641,7 @@ def summary(files, living, zpath, conf=None):
         dk_p = sum(sum(C["pop"][ym][s][c_]) for s in ("1", "2") for c_ in "UGEF")
         fit.append({"what": "Prescriptions per person", "when": ym, "sandbox": round(BIG[f"LMDB{ym}12"][1] / len(files[f"BEF{ym}12"]), 1), "denmark": round(dk_n / dk_p, 1), "unit": ""})
     S["fit"] = fit
+    S["dashboard"] = dashboard(files)
     # a few lives to follow on the page
     bef_by = {n: {r[0]: r for r in rows} for n, rows in files.items() if n.startswith("BEF")}
     ind_by = {n: {r[0]: r for r in rows} for n, rows in files.items() if n.startswith("IND")}
