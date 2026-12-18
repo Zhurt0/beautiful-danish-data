@@ -1,0 +1,88 @@
+"""Write the sandbox as Stata files, the way most replication code expects to find the registers.
+
+Reads sandbox/out/*.csv (made by generate.py) and writes one .dta per file: lower-case variable names, file names made of
+the register and the year (bef2008.dta), text, numbers and dates stored as in generate.py, and Statistics Denmark's labels
+as variable labels. Each file is read back and compared with the CSV before it is zipped.
+
+Run: python3 sandbox/export_stata.py      (needs pandas)"""
+import json, os, re, sys, zipfile
+from datetime import datetime
+
+import pandas as pd
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+sys.path.insert(0, HERE)
+S = json.load(open(os.path.join(ROOT, "data", "sandbox.json")))
+TYPES = S["types"]
+STAMP = datetime(2026, 1, 1)
+LABEL = {(reg, v[0]): v[1] for reg, d in S["schema"].items() for v in d["vars"]}
+
+
+def stata_name(name):
+    """BEF200812 -> bef2008, IDAN2008 -> idan2008: register and year, as most code builds the file name."""
+    m = re.fullmatch(r"([A-Z]+)(\d{4})(\d{2})?", name)
+    return m.group(1).lower() + m.group(2)
+
+
+def frame(path):
+    df = pd.read_csv(path, dtype=str, keep_default_na=False)
+    for c in df.columns:
+        k = TYPES[c]
+        if k == "text":
+            df[c] = df[c].astype(str)
+        elif k == "date":
+            df[c] = pd.to_datetime(df[c].where(df[c] != "", None), format="%Y-%m-%d")
+        else:
+            x = pd.to_numeric(df[c].where(df[c] != "", None))
+            if x.isna().any() or (x % 1 != 0).any():
+                df[c] = x.astype("float64")
+            else:
+                df[c] = pd.to_numeric(x.astype("int64"), downcast="integer")
+    return df
+
+
+def main():
+    out = os.path.join(HERE, "out_stata")
+    os.makedirs(out, exist_ok=True)
+    for f in os.listdir(out):
+        os.remove(os.path.join(out, f))
+    src = os.path.join(HERE, "out")
+    done = []
+    for f in sorted(os.listdir(src)):
+        name = f[:-4]
+        if not re.fullmatch(r"[A-Z]+\d{4,6}", name):
+            continue
+        df = frame(os.path.join(src, f))
+        n_rows, cols = len(df), list(df.columns)
+        dates = {c.lower(): "td" for c in cols if TYPES[c] == "date"}
+        reg = re.match(r"[A-Z]+", name).group(0)
+        labels = {c.lower(): LABEL[(reg, c)][:80] for c in cols}
+        df.columns = [c.lower() for c in cols]
+        target = os.path.join(out, stata_name(name) + ".dta")
+        df.to_stata(target, write_index=False, version=118, convert_dates=dates, variable_labels=labels, data_label=f"DST sandbox {S['version']}: made-up data", time_stamp=STAMP)   # fixed stamp: the same input gives the same files
+        back = pd.read_stata(target)   # read it back: same shape, same names, same first and last person
+        assert len(back) == n_rows and list(back.columns) == [c.lower() for c in cols], f
+        first = back.iloc[0, 0], back.iloc[-1, 0]
+        assert (str(first[0]), str(first[1])) == (str(df.iloc[0, 0]), str(df.iloc[-1, 0])), f
+        done.append(os.path.basename(target))
+    readme = f"""DST sandbox {S['version']}, Stata files. Made-up data: nobody in these files exists.
+
+One file per register and year, named the way most replication code builds the name: bef2008.dta, ind2008.dta,
+udda2008.dta, idan2008.dta, idas2008.dta, akm2008.dta, lmdb2008.dta, dod{S['years'][1]}.dta.
+Variable names are in lower case. Text, numbers and dates are stored the way published replication code treats them;
+dates are Stata daily dates (%td). Variable labels are Statistics Denmark's. The CSV download has the same content,
+with the official dataset names (BEF200812) and upper-case variable names, and lists every variable in variables.csv.
+"""
+    zpath = os.path.join(ROOT, "files", "sandbox", f"dst-sandbox-v{S['version']}-stata.zip")
+    with zipfile.ZipFile(zpath, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
+        z.writestr(zipfile.ZipInfo(f"dst-sandbox-v{S['version']}-stata/README.txt", date_time=(2026, 1, 1, 0, 0, 0)), readme, zipfile.ZIP_DEFLATED, 9)
+        for name in done:
+            z.writestr(zipfile.ZipInfo(f"dst-sandbox-v{S['version']}-stata/{name}", date_time=(2026, 1, 1, 0, 0, 0)), open(os.path.join(out, name), "rb").read(), zipfile.ZIP_DEFLATED, 9)
+    S["stata"] = {"files": len(done), "zip_mb": round(os.path.getsize(zpath) / 1e6, 1)}
+    json.dump(S, open(os.path.join(ROOT, "data", "sandbox.json"), "w"), ensure_ascii=False, indent=1)
+    print("Stata files:", len(done), "| zip", S["stata"]["zip_mb"], "MB |", done[0], "...", done[-1])
+
+
+if __name__ == "__main__":
+    main()

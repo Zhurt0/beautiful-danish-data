@@ -2062,7 +2062,7 @@ SANDBOX = json.loads(_SB.read_text()) if _SB.exists() else None
 SB_CODE = "https://github.com/Zhurt0/beautiful-danish-data/tree/main/sandbox"
 SB_LIMITS = [
     "Nobody immigrates or emigrates, so the sandbox grows older than Denmark.",
-    "Seven registers so far. Health, crime, housing and firm accounts are not there yet.",
+    "Eight registers so far. Hospital visits, crime, housing and firm accounts are not there yet.",
     "The files start in 2008. Many papers use earlier years, and registers that ended before then, such as FAIN.",
     "Some behaviour has no published table behind it and is set by hand, for example when young adults leave home and when couples move in together.",
 ]
@@ -2090,9 +2090,9 @@ def build_sandbox():
             <p>A made-up town of {S['start']:,} people who live through the years {y0} to {y1}. They are born, move, pair up, study, earn and die, and each event leaves rows in files shaped like Statistics Denmark's research registers, with the real dataset names, variable names and codes. Use it to write and test code before you sit at the research machine.</p>
             <p class="note">Nobody in these files exists, and results from them say nothing about Denmark. The simulation runs on published StatBank tables only; no microdata were used.</p>
             <dl class="stats sb-stats">{st}</dl>
-            <p class="dl"><a class="dl-btn" href="files/sandbox/dst-sandbox-v{S['version']}.zip" download>Download the files</a></p>
-            <p class="muted sb-ver">Version {S['version']}: {S['n_files']} CSV files in one zip, {S['zip_mb']} MB. The <a href="{SB_CODE}" target="_blank" rel="noopener">code that makes them</a> is on GitHub.</p>
-            <p>Over the {n_years} years the town sees {ev['births']:,} births, {ev['deaths']:,} deaths, {ev['weddings']:,} weddings, {ev['divorces']:,} divorces and {ev['moves']:,} moves between municipalities, and people change workplace {ev['job_changes']:,} times.</p>
+            <p class="dl"><a class="dl-btn" href="files/sandbox/dst-sandbox-v{S['version']}-stata.zip" download>Download for Stata</a> <a class="dl-btn" href="files/sandbox/dst-sandbox-v{S['version']}.zip" download>Download as CSV</a></p>
+            <p class="muted sb-ver">Version {S['version']}: {S['n_files']} files. Stata {S['stata']['zip_mb']} MB, CSV {S['zip_mb']} MB. The <a href="{SB_CODE}" target="_blank" rel="noopener">code that makes them</a> is on GitHub.</p>
+            <p>Over the {n_years} years the town sees {ev['births']:,} births, {ev['deaths']:,} deaths, {ev['weddings']:,} weddings, {ev['divorces']:,} divorces and {ev['moves']:,} moves between municipalities, and people change workplace {ev['job_changes']:,} times and redeem {ev['prescriptions']:,} prescriptions.</p>
         </div>
     </section>
 """
@@ -2159,18 +2159,31 @@ def build_sandbox():
     if SB_USAGE:
         U = SB_USAGE
         rows_u = ""
-        for reg, d in list(U["registers"].items())[:10]:
+        shown = list(U["registers"])[:10]
+        shown += [r for r in U["registers"] if r in S["schema"] and r not in shown]   # every register the sandbox has is listed
+        for reg in shown:
+            d = U["registers"][reg]
             have = {v[0] for v in S["schema"][reg]["vars"]} if reg in S["schema"] else set()
             uses = sum(d["variables"].values())
             cov = f"{round(100 * sum(n for v, n in d['variables'].items() if v in have) / uses)}%" if have and uses else "not yet"
             top = [v for v in d["variables"] if v not in ("PNR", "CPRTJEK", "CPRTYPE")][:5]
             rows_u += (f'<tr><td><code>{reg}</code> <span class="muted" lang="da">{e(d["title"])}</span></td><td class="num">{len(d["papers"])}</td><td class="num">{cov}</td>'
                        f'<td>{" ".join(f"<code>{v}</code>" for v in top)}</td></tr>')
+        conf = ""
+        if S.get("conformance"):
+            c = S["conformance"]
+            low, up = c["lower_case"].get("lower", 0), c["lower_case"].get("upper", 0)
+            mixed = " and ".join(f"<code>{v}</code>" for v in c["mixed"])
+            never = "; ".join(f"<code>{v}</code> " + ", ".join(x for x in xs if len(x) == 1 or x.isdigit()) for v, xs in c["never"].items())
+            conf = (f'            <p class="blurb">The same code decides how each variable is stored, so that code written here runs unchanged on the research machine. '
+                    f'The code compares, converts or applies date functions to {c["checked"]} of the sandbox variables; {c["agree"]} are stored the way it treats them, as text, number or date. '
+                    f'Different papers treat {mixed} both ways. The Stata files use lower-case variable names and names like <code>bef2008.dta</code>, as {low} of the {low + up} Stata files in that code do. '
+                    f'Values the code tests for that the sandbox never has: {never}.</p>\n')
         usage = f"""    <section class="section" id="usage">
         <div class="container">
             <h2 class="section-title">What the papers use</h2>
             <p class="blurb">The replication code of {U["packages"]} papers on this site was read to see which registers it loads and which of their variables it names; {U["with_register"]} of them name a register. This decides what the sandbox gets next. The share shows how much of the papers' use of a register's variables the sandbox already has.</p>
-            <div class="table-wrap">
+{conf}            <div class="table-wrap">
             <table class="sb-fit sb-use">
                 <thead><tr><th>Register</th><th>Papers</th><th>In the sandbox</th><th>Variables used most</th></tr></thead>
                 <tbody>{rows_u}</tbody>
@@ -2186,7 +2199,7 @@ def build_sandbox():
     out += f"""    <section class="section" id="files">
         <div class="container">
             <h2 class="section-title">What is in the files</h2>
-            <p class="blurb">Seven registers so far. Open one to see its variables.</p>
+            <p class="blurb">Eight registers so far. Open one to see its variables.</p>
 {regs}        </div>
     </section>
 {usage}    <section class="section" id="fit">
@@ -2206,7 +2219,7 @@ def build_sandbox():
             <h2 class="section-title">What it does not do yet</h2>
             <ul class="sb-limits">
 {"".join(f"                <li>{e(x)}</li>" + chr(10) for x in SB_LIMITS)}            </ul>
-            <p class="note">Rates come from StatBank tables {tabs}, retrieved on {got}. Variable names, labels and codes follow Statistics Denmark's research variable lists and TIMES documentation. The full list of simplifications is in the <a href="{SB_CODE}" target="_blank" rel="noopener">README</a>.</p>
+            <p class="note">Rates come from StatBank tables {tabs}, retrieved on {got}. Variable names, labels and codes follow Statistics Denmark's research variable lists and TIMES documentation; drug codes are from the ATC/DDD Index of the WHO Collaborating Centre for Drug Statistics Methodology. The full list of simplifications is in the <a href="{SB_CODE}" target="_blank" rel="noopener">README</a>.</p>
         </div>
     </section>
 """

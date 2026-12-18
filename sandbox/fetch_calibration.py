@@ -177,6 +177,22 @@ def main():
             occ.setdefault(r["TID"], {}).setdefault(r["KØN"], {}).setdefault(r["ARBF"], {})["n" if r["LØNMÅL"] == "ANTAL" else "hourly"] = r["n"]
     C["occupation"] = occ
 
+    # prescriptions: people who redeemed one, and prescriptions, by type of medicine and age (from 2020), and by sex for adults
+    i = note("MEDI1", "people with a prescription and prescriptions, by type of medicine and age (from 2020)")
+    kinds = [v["id"] for v in next(x for x in i["variables"] if x["id"] == "MEDICINTYPE")["values"] if len(v["id"]) == 3 and v["id"][1:].isdigit() and v["id"][1:] != "00"]
+    C["medicine_types"] = {v["id"]: v["text"] for v in next(x for x in i["variables"] if x["id"] == "MEDICINTYPE")["values"] if v["id"] in kinds}
+    my = [v["id"] for v in next(x for x in i["variables"] if x["id"] == "Tid")["values"] if int(v["id"]) <= Y1]
+    med = {}
+    for r in data("MEDI1", **{"KOMMUNEDK": "000", "BNØGLE": ["1000", "1050"], "MEDICINTYPE": kinds, "ALERAMS": ["0117", "18-29", "30-59", "60-"], "Tid": my}):
+        med.setdefault(r["TID"], {}).setdefault(r["ALERAMS"], {}).setdefault(r["MEDICINTYPE"], {})["people" if r["BNØGLE"] == "1000" else "n"] = r["n"]
+    C["medicine"] = med
+    note("PAAROE35", "the same by sex for adults (relationship groups summed)")
+    msex = {}
+    for r in data("PAAROE35", **{"PÅRØRENDEFORHOLD": ["*"], "BNØGLE": "1000", "MEDICINTYPE": kinds, "ALERAMS": ["18-29", "30-59", "60-"], "KON": ["M", "K"], "Tid": my[-1]}):
+        c = msex.setdefault(r["ALERAMS"], {}).setdefault(r["MEDICINTYPE"], {"M": 0, "K": 0})
+        c[r["KON"]] += r["n"] or 0
+    C["medicine_sex"] = msex
+
     with open(os.path.join(HERE, "calibration.json"), "w") as f:
         json.dump(C, f, ensure_ascii=False, separators=(",", ":"))
     print("tables:", ", ".join(C["tables"]), "| size", os.path.getsize(os.path.join(HERE, "calibration.json")) // 1024, "KB")

@@ -1,5 +1,5 @@
 {
- "version": "0.3",
+ "version": "0.4",
  "seed": 20080101,
  "start": 10000,
  "years": [
@@ -7,7 +7,7 @@
   2025
  ],
  "people_ever": 11752,
- "zip_mb": 20.2,
+ "zip_mb": 32.7,
  "rows": {
   "BEF": 189764,
   "UDDA": 146759,
@@ -15,9 +15,10 @@
   "IDAN": 117522,
   "IDAS": 7970,
   "AKM": 179764,
+  "LMDB": 1633269,
   "DOD": 1869
  },
- "n_files": 107,
+ "n_files": 125,
  "tables": {
   "FOLK1A": {
    "title": "Population at the first day of the quarter",
@@ -114,9 +115,127 @@
    "unit": "DKK",
    "updated": "2026-09-29",
    "used_for": "employees and earnings per hour by occupation (DISCO-08) and sex, from 2013"
+  },
+  "MEDI1": {
+   "title": "Purchases of prescription medicine",
+   "unit": "Number",
+   "updated": "2026-09-03",
+   "used_for": "people with a prescription and prescriptions, by type of medicine and age (from 2020)"
+  },
+  "PAAROE35": {
+   "title": "Purchases of prescription medicine",
+   "unit": "Number",
+   "updated": "2026-09-03",
+   "used_for": "the same by sex for adults (relationship groups summed)"
   }
  },
  "retrieved": "2026-12-18",
+ "conformance": {
+  "packages": 83,
+  "checked": 50,
+  "agree": 48,
+  "mixed": [
+   "FAMILIE_ID",
+   "UDD"
+  ],
+  "never": {
+   "CIVST": [
+    "P",
+    "L",
+    "O"
+   ],
+   "TYPE_2008": [
+    "A"
+   ]
+  },
+  "lower_case": {
+   "lower": 769,
+   "upper": 31
+  }
+ },
+ "types": {
+  "PNR": "text",
+  "FOED_DAG": "date",
+  "ALDER": "number",
+  "KOEN": "number",
+  "KOM": "number",
+  "REG": "number",
+  "BOP_VFRA": "date",
+  "CIVST": "text",
+  "CIV_VFRA": "date",
+  "FAMILIE_ID": "number",
+  "FAMILIE_TYPE": "number",
+  "PLADS": "number",
+  "ANTPERSF": "number",
+  "ANTBOERNF": "number",
+  "MOR_ID": "text",
+  "FAR_ID": "text",
+  "AEGTE_ID": "text",
+  "E_FAELLE_ID": "text",
+  "IE_TYPE": "number",
+  "OPR_LAND": "number",
+  "FM_MARK": "number",
+  "HUSTYPE": "number",
+  "ANTPERSH": "number",
+  "ANTBOERNH": "number",
+  "STATSB": "number",
+  "HFAUDD": "number",
+  "HF_VFRA": "date",
+  "HF_KILDE": "number",
+  "UDD": "number",
+  "IG_VFRA": "date",
+  "LOENMV_13": "number",
+  "NETOVSKUD_13": "number",
+  "ERHVERVSINDK_13": "number",
+  "OFF_OVERFORSEL_13": "number",
+  "PRIVAT_PENSION_13": "number",
+  "FORMUEINDK_BRUTTO": "number",
+  "PERINDKIALT_13": "number",
+  "LEJEV_EGEN_BOLIG": "number",
+  "RENTUDGPR": "number",
+  "SKATMVIALT_13": "number",
+  "DISPON_13": "number",
+  "BANKAKT": "number",
+  "KURSAKT": "number",
+  "OBLAKT": "number",
+  "PANTAKT": "number",
+  "KOEJD": "number",
+  "EJENDOMSVURDERING": "number",
+  "BANKGAELD": "number",
+  "OBLGAELD": "number",
+  "PANTGAELD": "number",
+  "QAKTIVF_NY05": "number",
+  "QPASSIVN": "number",
+  "FORMREST_NY05": "number",
+  "LOENMV": "number",
+  "NETOVSKUD": "number",
+  "ERHVERVSINDK": "number",
+  "FORMUEINDK_NY": "number",
+  "DISPON_NY": "number",
+  "ARBNR": "text",
+  "CVRNR": "text",
+  "LBNR": "text",
+  "TYPE_2008": "text",
+  "ARB_HOVED_BRA_DB07": "number",
+  "DISCO_KODE": "text",
+  "SMALT_LOEN_BELOEB": "number",
+  "LOENTIMER": "number",
+  "SMAL_TIMELOEN": "number",
+  "ANSDAGE_2008": "number",
+  "ANTNOV": "number",
+  "FILIAL": "number",
+  "SOCIO13": "number",
+  "DISCO08_ALLE_INDK_13": "text",
+  "NACE_DB07_13": "number",
+  "EKSD": "date",
+  "ATC": "text",
+  "ATC1": "text",
+  "ATC2": "text",
+  "ATC3": "text",
+  "ATC4": "text",
+  "APK": "number",
+  "DODDATO": "date"
+ },
  "by_year": [
   {
    "year": 2008,
@@ -130,7 +249,8 @@
    "left_home": 184,
    "moves": 480,
    "job_changes": 0,
-   "workplaces": 506
+   "workplaces": 506,
+   "prescriptions": 85136
   },
   {
    "year": 2009,
@@ -144,7 +264,8 @@
    "left_home": 161,
    "moves": 500,
    "job_changes": 955,
-   "workplaces": 496
+   "workplaces": 496,
+   "prescriptions": 85089
   },
   {
    "year": 2010,
@@ -158,7 +279,8 @@
    "left_home": 117,
    "moves": 459,
    "job_changes": 1019,
-   "workplaces": 481
+   "workplaces": 481,
+   "prescriptions": 85248
   },
   {
    "year": 2011,
@@ -172,7 +294,8 @@
    "left_home": 144,
    "moves": 492,
    "job_changes": 859,
-   "workplaces": 485
+   "workplaces": 485,
+   "prescriptions": 85654
   },
   {
    "year": 2012,
@@ -186,7 +309,8 @@
    "left_home": 131,
    "moves": 495,
    "job_changes": 949,
-   "workplaces": 481
+   "workplaces": 481,
+   "prescriptions": 86533
   },
   {
    "year": 2013,
@@ -200,7 +324,8 @@
    "left_home": 139,
    "moves": 500,
    "job_changes": 978,
-   "workplaces": 481
+   "workplaces": 481,
+   "prescriptions": 86487
   },
   {
    "year": 2014,
@@ -214,7 +339,8 @@
    "left_home": 137,
    "moves": 471,
    "job_changes": 945,
-   "workplaces": 483
+   "workplaces": 483,
+   "prescriptions": 87493
   },
   {
    "year": 2015,
@@ -228,7 +354,8 @@
    "left_home": 126,
    "moves": 532,
    "job_changes": 886,
-   "workplaces": 486
+   "workplaces": 486,
+   "prescriptions": 88013
   },
   {
    "year": 2016,
@@ -242,7 +369,8 @@
    "left_home": 121,
    "moves": 487,
    "job_changes": 966,
-   "workplaces": 490
+   "workplaces": 490,
+   "prescriptions": 88783
   },
   {
    "year": 2017,
@@ -256,7 +384,8 @@
    "left_home": 115,
    "moves": 553,
    "job_changes": 960,
-   "workplaces": 495
+   "workplaces": 495,
+   "prescriptions": 88633
   },
   {
    "year": 2018,
@@ -270,7 +399,8 @@
    "left_home": 122,
    "moves": 599,
    "job_changes": 950,
-   "workplaces": 492
+   "workplaces": 492,
+   "prescriptions": 90110
   },
   {
    "year": 2019,
@@ -284,7 +414,8 @@
    "left_home": 115,
    "moves": 533,
    "job_changes": 1033,
-   "workplaces": 503
+   "workplaces": 503,
+   "prescriptions": 90334
   },
   {
    "year": 2020,
@@ -298,7 +429,8 @@
    "left_home": 136,
    "moves": 641,
    "job_changes": 957,
-   "workplaces": 507
+   "workplaces": 507,
+   "prescriptions": 91467
   },
   {
    "year": 2021,
@@ -312,7 +444,8 @@
    "left_home": 102,
    "moves": 605,
    "job_changes": 969,
-   "workplaces": 522
+   "workplaces": 522,
+   "prescriptions": 92681
   },
   {
    "year": 2022,
@@ -326,7 +459,8 @@
    "left_home": 135,
    "moves": 581,
    "job_changes": 1465,
-   "workplaces": 531
+   "workplaces": 531,
+   "prescriptions": 93248
   },
   {
    "year": 2023,
@@ -340,7 +474,8 @@
    "left_home": 110,
    "moves": 528,
    "job_changes": 1024,
-   "workplaces": 531
+   "workplaces": 531,
+   "prescriptions": 98886
   },
   {
    "year": 2024,
@@ -354,7 +489,8 @@
    "left_home": 107,
    "moves": 507,
    "job_changes": 1142,
-   "workplaces": 529
+   "workplaces": 529,
+   "prescriptions": 102834
   },
   {
    "year": 2025,
@@ -368,7 +504,8 @@
    "left_home": 120,
    "moves": 531,
    "job_changes": 987,
-   "workplaces": 521
+   "workplaces": 521,
+   "prescriptions": 106640
   }
  ],
  "schema": {
@@ -527,7 +664,7 @@
     [
      "HF_KILDE",
      "Kilde til uddannelsesoplysningen",
-     "Where the information comes from: 15 the student register; 17 and 18 an education an immigrant brought along, reported or imputed."
+     "Where the information comes from: 15 the student register; 3 and 9 an education an immigrant brought along, reported or imputed."
     ],
     [
      "UDD",
@@ -829,6 +966,58 @@
     ]
    ]
   },
+  "LMDB": {
+   "title": "Lægemiddeldatabasen",
+   "what": "Prescriptions: one row per prescription redeemed at a pharmacy",
+   "files": "LMDB200812 ... LMDB202512",
+   "vars": [
+    [
+     "PNR",
+     "CPR-nummer",
+     "Person identifier. Statistics Denmark's list calls it PNR12; the papers' code reads it as pnr."
+    ],
+    [
+     "EKSD",
+     "Ekspeditionsdato",
+     "Date the prescription was redeemed."
+    ],
+    [
+     "ATC",
+     "ATC-kode detaljeret (s)",
+     "The drug: seven-character ATC code from the WHO index."
+    ],
+    [
+     "ATC1",
+     "ATC-niveau 1 (s)",
+     "First character of ATC, the main group."
+    ],
+    [
+     "ATC2",
+     "ATC-niveau 2 (s)",
+     "First three characters of ATC."
+    ],
+    [
+     "ATC3",
+     "ATC-niveau 3 (s)",
+     "First four characters of ATC."
+    ],
+    [
+     "ATC4",
+     "ATC-niveau 4 (s)",
+     "First five characters of ATC."
+    ],
+    [
+     "APK",
+     "Antal pakninger",
+     "Number of packages."
+    ],
+    [
+     "KOM",
+     "Kommunekode",
+     "Municipality of residence."
+    ]
+   ]
+  },
   "DOD": {
    "title": "Døde i Danmark",
    "what": "Deaths: one row per person who died, 2008 to 2025",
@@ -945,6 +1134,13 @@
    "sandbox": 35.3,
    "denmark": 36.0,
    "unit": "%"
+  },
+  {
+   "what": "Prescriptions per person",
+   "when": "2025",
+   "sandbox": 10.8,
+   "denmark": 10.4,
+   "unit": ""
   }
  ],
  "lives": [
@@ -2961,5 +3157,9 @@
     ]
    }
   }
+ },
+ "stata": {
+  "files": 125,
+  "zip_mb": 31.8
  }
 }

@@ -17,11 +17,12 @@ from statistics import NormalDist
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 C = json.load(open(os.path.join(HERE, "calibration.json")))
-VERSION, N0, SEED = "0.3", 10_000, 20080101
+VERSION, N0, SEED = "0.4", 10_000, 20080101
 Y0, Y1 = C["years"]
 R = random.Random(SEED)
 RX = random.Random(SEED + 2)   # everything added after version 0.1 draws from here, so the people, events and incomes of 0.1 stay the same
 RJ = random.Random(SEED + 3)   # jobs and firms (version 0.3) have their own draws for the same reason
+RL = random.Random(SEED + 4)   # and so do prescriptions (version 0.4)
 K = json.load(open(os.path.join(HERE, "classifications.json")))
 ND = NormalDist()
 date, days = datetime.date, datetime.timedelta
@@ -61,7 +62,7 @@ SCHEMA = {
         ("PNR", "Personnummer", "Person identifier."),
         ("HFAUDD", "Højest fuldførte uddannelse", "Code of the highest completed education. Real codes; the level of each is in hfaudd_levels.csv."),
         ("HF_VFRA", "Tidspunkt for opnået højst fuldførte uddannelse", "Date the highest completed education was obtained."),
-        ("HF_KILDE", "Kilde til uddannelsesoplysningen", "Where the information comes from: 15 the student register; 17 and 18 an education an immigrant brought along, reported or imputed."),
+        ("HF_KILDE", "Kilde til uddannelsesoplysningen", "Where the information comes from: 15 the student register; 3 and 9 an education an immigrant brought along, reported or imputed."),
         ("UDD", "Uddannelseskode", "Code of the education in progress, empty if none. The sandbox uses the code the finished education will get."),
         ("IG_VFRA", "Påbegyndelsestidspunkt for igangværende uddannelse", "Date the education in progress began."),
     ]),
@@ -125,11 +126,34 @@ SCHEMA = {
         ("DISCO08_ALLE_INDK_13", "Fagkode for væsentligste beskæftigelse i året", "Occupation of the main job, four-digit DISCO-08 code."),
         ("NACE_DB07_13", "Branche for væsentligste beskæftigelse", "Industry of the main job, six-digit DB07 code."),
     ]),
+    "LMDB": ("Lægemiddeldatabasen", "Prescriptions: one row per prescription redeemed at a pharmacy", "LMDB200812 ... LMDB202512", [
+        ("PNR", "CPR-nummer", "Person identifier. Statistics Denmark's list calls it PNR12; the papers' code reads it as pnr."),
+        ("EKSD", "Ekspeditionsdato", "Date the prescription was redeemed."),
+        ("ATC", "ATC-kode detaljeret (s)", "The drug: seven-character ATC code from the WHO index."),
+        ("ATC1", "ATC-niveau 1 (s)", "First character of ATC, the main group."),
+        ("ATC2", "ATC-niveau 2 (s)", "First three characters of ATC."),
+        ("ATC3", "ATC-niveau 3 (s)", "First four characters of ATC."),
+        ("ATC4", "ATC-niveau 4 (s)", "First five characters of ATC."),
+        ("APK", "Antal pakninger", "Number of packages."),
+        ("KOM", "Kommunekode", "Municipality of residence."),
+    ]),
     "DOD": ("Døde i Danmark", "Deaths: one row per person who died, 2008 to 2025", "DOD2025", [
         ("PNR", "Personnummer", "Person identifier."),
         ("DODDATO", "Dato for dødsfald", "Date of death."),
     ]),
 }
+# How each variable is stored. Replication code treats these as text (compares them with quoted values, takes substrings,
+# or has to destring them) or as dates (applies date functions); everything else is a number. sandbox/conformance.py
+# collects that evidence and the run stops if a type here disagrees with it, unless the variable is listed as MIXED.
+TEXT = {"PNR", "MOR_ID", "FAR_ID", "AEGTE_ID", "E_FAELLE_ID", "CIVST", "ARBNR", "CVRNR", "LBNR", "TYPE_2008", "DISCO_KODE", "DISCO08_ALLE_INDK_13",
+        "ATC", "ATC1", "ATC2", "ATC3", "ATC4"}
+DATES = {"FOED_DAG", "BOP_VFRA", "CIV_VFRA", "HF_VFRA", "IG_VFRA", "DODDATO", "EKSD"}
+MIXED = {"KOM": "number here; about as many papers treat it as text", "FAMILIE_ID": "number here; some papers destring it",
+         "UDD": "number here; one paper compares it with text", "LBNR": "text here; one paper compares it with a number",
+         "E_FAELLE_ID": "text here; one paper compares it with a number", "AEGTE_ID": "text here, as the papers that destring it imply"}
+kind = lambda v: "text" if v in TEXT else "date" if v in DATES else "number"
+
+
 def in_file(v, y):
     """Is this variable in the file for year y? Old income names stop after 2013, as in the real register."""
     return len(v) < 4 or ((v[3][0] is None or y >= v[3][0]) and (v[3][1] is None or y <= v[3][1]))
@@ -231,7 +255,7 @@ def new_fam():
 
 class P:
     __slots__ = ("pnr", "sex", "born", "died", "mor", "far", "mom", "dad", "kids", "kom", "bop", "civ", "civd", "partner", "spouse", "aegte",
-                 "home", "fam", "ie", "land", "ez", "level", "path", "perm", "emp", "tr", "se", "own", "cap", "pens", "n", "w", "stb", "hfk", "debt", "inc", "job", "occ", "occl", "nonemp", "selfw")
+                 "home", "fam", "ie", "land", "ez", "level", "path", "perm", "emp", "tr", "se", "own", "cap", "pens", "n", "w", "stb", "hfk", "debt", "inc", "job", "occ", "occl", "nonemp", "selfw", "med", "drug")
 
     def __init__(s, sex, born):
         s.pnr, s.sex, s.born, s.died = new_pnr(sex), sex, born, None
@@ -245,6 +269,7 @@ class P:
         s.w = 0.5   # had wages last year: 1 yes, 0 no, 0.5 not known yet
         s.stb = s.hfk = s.debt = None   # citizenship, source of education and a taste for borrowing, drawn when first needed
         s.inc = s.job = s.occ = s.occl = s.nonemp = s.selfw = None   # this year's incomes, workplace, occupation, status without work
+        s.med = s.drug = None   # how prone the person is to each type of medicine, and the usual drug of each type
 
     def age(s, y):   # age on 31 December of year y
         return y - s.born.year
@@ -718,8 +743,8 @@ def udda(y, everyone):
             if h is not None:
                 kilde = 15
                 if p.ie == 2 and h[0].year < Y0:   # STYLISED: an education an immigrant had before 2008 counts as brought along
-                    if p.hfk is None:
-                        p.hfk = 17 if RX.random() < 0.6 else 18
+                    if p.hfk is None:   # 3 reported, 9 imputed: the codes for information collected up to 2006
+                        p.hfk = 3 if RX.random() < 0.6 else 9
                     kilde = p.hfk
                 udd = start = ""
                 nxt = next((st for st in p.path if st[0] > ref), None)
@@ -1035,19 +1060,19 @@ def jobs(y, living):
                 continue
             hours = max(1, round(min(1924 * d / 365 * 1.05, amount / hourly(p, y))))
             w.pay += amount
-            idan.append([p.pnr, w.arbnr, w.cvr, w.lbnr, kind, w.db07, p.occ, amount, hours, round(amount / hours, 2), d])
+            idan.append([p.pnr, w.arbnr, w.cvr, w.lbnr, kind, int(w.db07), p.occ, amount, hours, round(amount / hours, 2), d])
     for p in living:   # the self-employed: a firm of their own
         if p.inc is not None and p.inc["NETOVSKUD_13"] > max(p.inc["LOENMV_13"], 0):
             if p.selfw is None:
                 sec_n = C["industry"][str(y)]
                 secs = [k for k in sec_n if k in DB07]
                 p.selfw = (new_no(10), new_no(8), new_no(9), RJ.choice(DB07[RJ.choices(secs, weights=[sec_n[k] for k in secs])[0]]))
-            idan.append([p.pnr, p.selfw[0], p.selfw[1], p.selfw[2], "S", p.selfw[3], "", 0, 0, "", 365])
+            idan.append([p.pnr, p.selfw[0], p.selfw[1], p.selfw[2], "S", int(p.selfw[3]), "", 0, 0, "", 365])
     idan.sort(key=lambda r: (r[0], r[4] != "H", r[3]))
     main_job = {r[0]: r for r in idan if r[4] == "H"}
     firm_n = Counter(w.cvr for w in WPS if w.staff > 0)
     nov = Counter(r[3] for r in idan if r[4] == "H")
-    idas = sorted([w.lbnr, w.arbnr, w.cvr, w.kom, w.db07, nov[w.lbnr], w.pay, min(9, firm_n[w.cvr])] for w in WPS if nov[w.lbnr] > 0)
+    idas = sorted([w.lbnr, w.arbnr, w.cvr, w.kom, int(w.db07), nov[w.lbnr], w.pay, min(9, firm_n[w.cvr])] for w in WPS if nov[w.lbnr] > 0)
     akm = []
     for p in living:
         a, x = p.age(y), p.inc
@@ -1060,7 +1085,7 @@ def jobs(y, living):
             if p.n[7] and wage < 0.6 * (C["income"][str(y)][SX[p.sex]][g5(a)].get("115", {}).get("median_with") or 1e12):
                 socio = 310
             elif self_ > max(wage, other, 0):
-                socio, ind_ = 114, p.selfw[3] if p.selfw else ""
+                socio, ind_ = 114, int(p.selfw[3]) if p.selfw else ""
             elif wage > 0 and wage >= other:
                 socio = SOCIO_EMP.get(p.occ[0], 139) if p.occ else 139
             elif wage + self_ + other <= 0:
@@ -1086,6 +1111,69 @@ def jobs(y, living):
     LOG[y]["job_changes"] += moved
     LOG[y]["workplaces"] = len(idas)
     return idan, idas, akm
+
+
+# ---------- prescriptions ----------
+ATC = defaultdict(list)   # type of medicine (first three characters) -> seven-character codes
+for _c, _n in K.get("atc", []):
+    ATC[_c[:3]].append(_c)
+MED = [t for t in C.get("medicine_types", {}) if ATC.get(t)]
+MAGE = lambda a: "0117" if a < 18 else "18-29" if a < 30 else "30-59" if a < 60 else "60-"
+
+
+def poisson(mean):
+    lim, k, prod = math.exp(-mean), 0, RL.random()
+    while prod > lim:
+        k += 1
+        prod *= RL.random()
+    return k
+
+
+def lmdb(y, living):
+    """Prescriptions redeemed in the year. For each type of medicine the share of people who redeem one, and how many,
+    follow the published table by age (and by sex for adults). The table starts in 2020; earlier years use 2020 (STYLISED)."""
+    yy = str(min(max(y, min(map(int, C["medicine"]))), max(map(int, C["medicine"]))))
+    cal, sexes = C["medicine"][yy], C["medicine_sex"]
+    dk = Counter()   # Denmark's population by age group and sex in the table's year
+    for s_ in (1, 2):
+        for a in range(126):
+            dk[(MAGE(a), s_)] += pop(int(yy), s_, a)
+    rate = {}        # (age group, sex, type) -> share with a prescription, prescriptions per user
+    for g in ("0117", "18-29", "30-59", "60-"):
+        n_g = dk[(g, 1)] + dk[(g, 2)]
+        for t in MED:
+            c = cal[g].get(t) or {}
+            if not c.get("people") or not c.get("n"):
+                continue
+            for s_ in (1, 2):
+                tilt = 1.0
+                if g in sexes and sexes[g].get(t) and sum(sexes[g][t].values()):
+                    tilt = (sexes[g][t][SX[s_]] / sum(sexes[g][t].values())) / (dk[(g, s_)] / n_g)
+                rate[(g, s_, t)] = (min(0.98, c["people"] / n_g * tilt), max(1.0, c["n"] / c["people"]))
+    lines, last = [], date(y, 12, 31)
+    for p in living:
+        if p.med is None:
+            p.med, p.drug = [RL.random() for _ in MED], {}
+        g, first = MAGE(p.age(y)), max(p.born, date(y, 1, 1))
+        span = (last - first).days + 1
+        for k, t in enumerate(MED):
+            r = rate.get((g, p.sex, t))
+            if r is None:
+                continue
+            u = p.med[k] if RL.random() < 0.8 else RL.random()   # STYLISED: four in five keep their place from year to year
+            if u >= r[0]:
+                continue
+            if t not in p.drug:
+                p.drug[t] = RL.choice(ATC[t])
+            for _ in range(1 + poisson(r[1] - 1)):
+                code = p.drug[t] if RL.random() < 0.85 else RL.choice(ATC[t])   # STYLISED: mostly the same drug again
+                d = first + days(RL.randrange(span))
+                apk = 1 if RL.random() < 0.85 else RL.choice((2, 2, 2, 3))
+                lines.append((p.pnr, d.isoformat(), code, apk, p.kom))
+    lines.sort()
+    LOG[y]["prescriptions"] = len(lines)
+    head = ",".join(v[0] for v in SCHEMA["LMDB"][3])
+    return head + "\n" + "".join(f"{a},{b},{c},{c[0]},{c[:3]},{c[:4]},{c[:5]},{k},{m}\n" for a, b, c, k, m in lines), len(lines)
 
 
 # ---------- run, check, write ----------
@@ -1131,6 +1219,9 @@ def checks(files):
     return True
 
 
+BIG = {}
+
+
 def main():
     init()
     living = list(ALL)
@@ -1146,9 +1237,12 @@ def main():
         if y <= 2023:
             files[f"IDAS{y}"] = idas
         files[f"AKM{y}12"] = akm
+        if MED:
+            BIG[f"LMDB{y}12"] = lmdb(y, living)   # too many rows to keep as lists: kept as the finished text
         LOG[y]["population"] = len(living)
     files[f"DOD{Y1}"] = sorted([p.pnr, p.died.isoformat()] for p in ALL if p.died is not None)
     checks(files)
+    conf = conformance(files)
     out = os.path.join(HERE, "out")
     os.makedirs(out, exist_ok=True)
     for f in os.listdir(out):
@@ -1161,11 +1255,13 @@ def main():
         w.writerow(header(name))
         w.writerows(rows)
         texts[name + ".csv"] = buf.getvalue()
+    for name, (text, _) in BIG.items():
+        texts[name + ".csv"] = text
     buf = io.StringIO()
     w = csv.writer(buf, lineterminator="\n")
-    w.writerow(["register", "variable", "label_dst", "in_the_sandbox", "last_year"])
+    w.writerow(["register", "variable", "stored_as", "label_dst", "in_the_sandbox", "last_year"])
     for reg, (_, _, _, vs) in SCHEMA.items():
-        w.writerows([reg, v[0], v[1], v[2], v[3][1] if len(v) > 3 else ""] for v in vs)
+        w.writerows([reg, v[0], kind(v[0]), v[1], v[2], v[3][1] if len(v) > 3 else ""] for v in vs)
     texts["variables.csv"] = buf.getvalue()
     buf = io.StringIO()
     w = csv.writer(buf, lineterminator="\n")
@@ -1186,15 +1282,58 @@ def main():
     with zipfile.ZipFile(zpath, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
         for name in sorted(texts):   # fixed dates so that the same run gives the same zip
             z.writestr(zipfile.ZipInfo(f"dst-sandbox-v{VERSION}/{name}", date_time=(2026, 1, 1, 0, 0, 0)), texts[name], zipfile.ZIP_DEFLATED, 9)
-    summary(files, living, zpath)
+    summary(files, living, zpath, conf)
 
 
-def summary(files, living, zpath):
+def conformance(files):
+    """Compare how the sandbox stores each variable with how replication code treats it (sandbox/conformance.json).
+    A plain disagreement stops the run. Returns the numbers shown on the page."""
+    path = os.path.join(HERE, "conformance.json")
+    if not os.path.exists(path):
+        return None
+    E = json.load(open(path))
+    have = {v[0]: reg for reg, d in SCHEMA.items() for v in d[3]}
+    seen = defaultdict(set)   # values the sandbox produces, for variables with few values
+    for name, rows in files.items():
+        reg = "".join(ch for ch in name if ch.isalpha())
+        y = int(name.lstrip("ABCDEFGHIJKLMNOPQRSTUVWXYZ")[:4])
+        cols = [v[0] for v in SCHEMA[reg][3] if in_file(v, y)]
+        for k, c in enumerate(cols):
+            if len(seen[c]) <= 40:
+                seen[c].update(str(r[k]) for r in rows[:4000])
+    agree, mixed, never, checked = 0, [], {}, 0
+    for v, e in E["variables"].items():
+        if v not in have:
+            continue
+        votes = {"text": e["text"] + e["destring"], "number": e["number"] + e["tostring"], "date": e["date"]}
+        if not sum(votes.values()):
+            continue
+        checked += 1
+        top = max(votes, key=votes.get)
+        clear = votes[top] >= 2 and votes[top] >= 3 * max(x for k, x in votes.items() if k != top)
+        if kind(v) == top or (kind(v) == "date" and votes["date"]):
+            agree += 1
+        elif v in MIXED or not clear:
+            mixed.append(v)
+        else:
+            raise SystemExit(f"{v}: stored as {kind(v)} but replication code treats it as {top} {votes}")
+        if len(seen[v]) <= 40 and kind(v) != "date":
+            tested = [x for x in (e["text_values"] if kind(v) == "text" else e["number_values"]) if x.strip(" .") and not x.startswith("&")]
+            miss = [x for x in tested if x not in seen[v] and (kind(v) == "text" or (x.lstrip("-").isdigit() and v not in ("ALDER", "ANTBOERNH", "ANTBOERNF", "ANTPERSF", "ANTPERSH")))]
+            if v == "CIVST":
+                miss = [x for x in miss if x in "UGFEPOLD9"]   # only values that are in the official code list
+            if miss and v in ("CIVST", "KOEN", "IE_TYPE", "FAMILIE_TYPE", "PLADS", "HUSTYPE", "TYPE_2008", "SOCIO13", "HF_KILDE", "FM_MARK"):
+                never[v] = miss[:8]
+    return {"packages": E["packages"], "checked": checked, "agree": agree, "mixed": sorted(mixed), "never": never, "lower_case": E["stata_case"]}
+
+
+def summary(files, living, zpath, conf=None):
     """Numbers for the page, and the comparison with the published tables printed to the screen."""
     S = {"version": VERSION, "seed": SEED, "start": N0, "years": [Y0, Y1], "people_ever": len(ALL), "zip_mb": round(os.path.getsize(zpath) / 1e6, 1),
-         "rows": {k: sum(len(v) for n, v in files.items() if n.startswith(k)) for k in SCHEMA}, "n_files": len(files),
-         "tables": C["tables"], "retrieved": C["retrieved"],
-         "by_year": [{"year": y, **{k: LOG[y][k] for k in ("population", "births", "deaths", "weddings", "divorces", "moved_in_together", "moved_apart", "left_home", "moves", "job_changes", "workplaces")}}
+         "rows": {k: sum(len(v) for n, v in files.items() if n.startswith(k)) + sum(n_ for n, (_, n_) in BIG.items() if n.startswith(k)) for k in SCHEMA},
+         "n_files": len(files) + len(BIG),
+         "tables": C["tables"], "retrieved": C["retrieved"], "conformance": conf, "types": {v[0]: kind(v[0]) for d in SCHEMA.values() for v in d[3]},
+         "by_year": [{"year": y, **{k: LOG[y][k] for k in ("population", "births", "deaths", "weddings", "divorces", "moved_in_together", "moved_apart", "left_home", "moves", "job_changes", "workplaces", "prescriptions")}}
                      for y in range(Y0, Y1 + 1)],
          "schema": {reg: {"title": t, "what": w, "files": f, "vars": [list(v[:3]) for v in vs]} for reg, (t, w, f, vs) in SCHEMA.items()}}
     # sandbox against Denmark
@@ -1238,6 +1377,11 @@ def summary(files, living, zpath):
                 "denmark": round(sum(v["ANSATTE"] for v in z.values()) / sum(v["ARBSTED"] for v in z.values()), 1), "unit": ""})
     fit.append({"what": "Share of jobs at workplaces with 100 or more jobs", "when": str(yw), "sandbox": round(100 * sum(x for x in sizes if x >= 100) / sum(sizes), 1),
                 "denmark": round(100 * z["130"]["ANSATTE"] / sum(v["ANSATTE"] for v in z.values()), 1), "unit": "%"})
+    if BIG:
+        ym = str(max(map(int, C["medicine"])))
+        dk_n = sum(c["n"] for g in C["medicine"][ym].values() for t, c in g.items() if t in MED and c.get("n"))
+        dk_p = sum(sum(C["pop"][ym][s][c_]) for s in ("1", "2") for c_ in "UGEF")
+        fit.append({"what": "Prescriptions per person", "when": ym, "sandbox": round(BIG[f"LMDB{ym}12"][1] / len(files[f"BEF{ym}12"]), 1), "denmark": round(dk_n / dk_p, 1), "unit": ""})
     S["fit"] = fit
     # a few lives to follow on the page
     bef_by = {n: {r[0]: r for r in rows} for n, rows in files.items() if n.startswith("BEF")}
@@ -1294,6 +1438,7 @@ def summary(files, living, zpath):
     for f in fit:
         print(f"   {f['what']:<52} {f['when']:<16} sandbox {f['sandbox']:>7} | Denmark {f['denmark']:>7} {f['unit']}")
     print("   lives picked:", [l["why"] for l in pick])
+    print("   against replication code:", conf)
 
 
 if __name__ == "__main__":

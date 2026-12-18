@@ -1,4 +1,4 @@
-# DST sandbox, version 0.3
+# DST sandbox, version 0.4
 
 A made-up population of 10,000 people, written out as files shaped like Statistics Denmark's research registers.
 Nobody in these files exists. The point is to let you write and test code against files with the real dataset names,
@@ -16,11 +16,16 @@ Do not use the sandbox to learn about Denmark. Results from it mean nothing.
 | `IDAN2008.csv` ... `IDAN2024.csv` | Jobs held in the year | one per job |
 | `IDAS2008.csv` ... `IDAS2023.csv` | Workplaces with employees in November | one per workplace |
 | `AKM200812.csv` ... `AKM202512.csv` | Labour-market status, occupation and industry | one per person |
+| `LMDB200812.csv` ... `LMDB202512.csv` | Prescriptions redeemed at a pharmacy | one per prescription |
 | `DOD2025.csv` | Deaths 2008 to 2025 | one per death |
 | `variables.csv` | Every variable, Statistics Denmark's label and what the sandbox puts there | |
 | `hfaudd_levels.csv`, `kom.csv` | Level of each education code; municipality names and regions | |
 
 Comma-separated, one header row, dates as `YYYY-MM-DD`, empty field for missing. `PNR` links everything.
+
+The Stata download holds the same content as `.dta` files, shaped the way most replication code expects: variable
+names in lower case, one file per register and year named `bef2008.dta`, `ind2008.dta` and so on, dates as Stata
+daily dates, and text or numbers as described under "Checked against real code".
 
 ## How it is made
 
@@ -31,12 +36,31 @@ parents' home, move between municipalities, finish school and earn incomes.
 The rates come from published StatBank tables only, downloaded by `fetch_calibration.py` into `calibration.json`:
 FOLK1A and FOLK1C (population), FOD (births), HISB8 (deaths), FLY and FLY33 (moves), VIEAND1 and SKIAND1 (weddings and
 divorces), FAM44N (families), HFUDD11 (education), INDKP201 (incomes), FORMUE11 (wealth), FOLK2 (citizenship), LBESK20
-(employees by industry), ERHV3A (workplaces by size) and LONS20 (employees and earnings by occupation). No microdata were used at any point.
+(employees by industry), ERHV3A (workplaces by size), LONS20 (employees and earnings by occupation), MEDI1 and
+PAAROE35 (prescriptions by type of medicine, age and sex). No microdata were used at any point.
 
 Variable names, labels and codes follow Statistics Denmark's research variable lists and the TIMES documentation.
 The education codes are real codes; the sex and origin codes were checked against published replication code.
-Industry and occupation codes come from Statistics Denmark's DB07 and DISCO-08 classifications
-(`fetch_classifications.py`).
+Industry and occupation codes come from Statistics Denmark's DB07 and DISCO-08 classifications, and drug codes from
+the ATC/DDD Index of the WHO Collaborating Centre for Drug Statistics Methodology (`fetch_classifications.py`).
+
+## Checked against real code
+
+Code written on the sandbox should run unchanged on the research machine. `conformance.py` reads the replication
+packages and records, for every sandbox variable, whether the code compares it with quoted text or with numbers, has to
+`destring` or `tostring` it, or applies date functions to it, and which code values it tests for. `generate.py` stops if
+the way it stores a variable disagrees with that evidence.
+
+- 50 sandbox variables are handled in the code in a way that shows their type; 48 are stored that way here.
+  `FAMILIE_ID` and `UDD` are treated as text by some papers and as numbers by others; they are numbers here.
+- Identifiers (`PNR`, `MOR_ID`, `FAR_ID`, `CVRNR`, `ARBNR`, `LBNR`) are text, as are `CIVST`, `TYPE_2008`, occupation and
+  ATC codes. Municipality, country, education and industry codes are numbers, so an industry code has no leading zero.
+- 769 of the 800 Stata files in the packages write variable names in lower case, and most build file names from the
+  register and the year. The Stata download follows both.
+- The code tests for a few values the sandbox never has: `CIVST` P, L and O (registered partnerships) and `TYPE_2008` A
+  (employers).
+
+This is a check of names, types and values. No package's code has been run on the sandbox.
 
 ## Where it follows the real registers
 
@@ -77,6 +101,11 @@ Industry and occupation codes come from Statistics Denmark's DB07 and DISCO-08 c
   workplace, how often workplaces close, the share with a second job, the ratio of pay per paid hour to earnings per
   hour worked, the status of people under 60 who live on transfers, and when a larger workplace belongs to an
   existing firm.
+- Prescriptions: only nine variables; no product number, price or patient payment. The published table starts in
+  2020, so earlier years use the 2020 rates. Within a type of medicine every drug is equally likely, and prescriptions
+  are not linked to illness or income.
+- Set by hand for prescriptions: that four in five people keep their place from year to year, that a person mostly
+  gets the same drug again, and the number of packages.
 - Many variables of the real registers are missing, and so are all other registers.
 
 ## What decides the next variables
@@ -89,6 +118,8 @@ because that table showed papers use them most.
 
 ## Versions
 
+- 0.4: prescriptions (`LMDB`), Stata files, and the check against replication code. Industry codes became numbers and
+  `HF_KILDE` uses 3 and 9 for education brought from abroad, as the code expects.
 - 0.3: jobs (`IDAN`), workplaces (`IDAS`) and labour-market status (`AKM`). Nothing in the earlier files changed.
 - 0.2: wealth, old income names, `STATSB`, `FM_MARK`, `HUSTYPE`, `HF_KILDE`, `UDD`, `IG_VFRA`. The people, events and
   incomes are those of 0.1; only columns were added.
@@ -98,7 +129,8 @@ because that table showed papers use them most.
 
 ```
 python3 sandbox/fetch_calibration.py   # only to refresh the published tables
-python3 sandbox/generate.py            # writes sandbox/out/, files/sandbox/dst-sandbox-v0.3.zip and data/sandbox.json
+python3 sandbox/generate.py            # writes sandbox/out/, files/sandbox/dst-sandbox-v0.4.zip and data/sandbox.json
+python3 sandbox/export_stata.py        # writes the Stata files and files/sandbox/dst-sandbox-v0.4-stata.zip (needs pandas)
 ```
 
-Python 3.12 or later, standard library only. The same seed gives the same files.
+Python 3.12 or later. `generate.py` needs only the standard library; the same seed gives the same files.

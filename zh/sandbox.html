@@ -16,7 +16,7 @@
     <meta property="og:title" content="沙盒 | Beautiful Danish Data">
     <meta property="og:description" content="一个由 10,000 个虚构居民组成的人口，文件结构与丹麦统计局的研究用登记数据一致，可在接触真实数据之前用来编写和测试代码。">
     <meta property="og:url" content="https://zhurt0.github.io/beautiful-danish-data/zh/sandbox.html">
-    <link rel="stylesheet" href="../css/styles.css?v=b72544ad">
+    <link rel="stylesheet" href="../css/styles.css?v=4bb158f2">
 </head>
 <body>
     <header>
@@ -40,10 +40,10 @@
             <h2 class="section-title">沙盒</h2>
             <p>一个虚构的小镇，住着 10,000 个人，从 2008 年生活到 2025 年。他们出生、搬家、结伴、上学、挣钱、去世，每件事都会在数据文件里留下记录。这些文件的结构与丹麦统计局的研究用登记数据一致，数据集名称、变量名和代码都是真实的。在坐到研究机前，可以先用它编写和测试代码。</p>
             <p class="note">文件里的人都不存在，用它得出的结果也不能说明丹麦的任何情况。模拟只使用 StatBank 公开发布的汇总表，没有用到任何微观数据。</p>
-            <dl class="stats sb-stats"><div><dt>起始人数</dt><dd>10,000</dd></div><div><dt>累计人数</dt><dd>11,752</dd></div><div><dt>年数</dt><dd>18</dd></div><div><dt>文件数</dt><dd>107</dd></div><div><dt>记录行数</dt><dd>793,946</dd></div></dl>
-            <p class="dl"><a class="dl-btn" href="../files/sandbox/dst-sandbox-v0.3.zip" download>下载文件</a></p>
-            <p class="muted sb-ver">0.3 版：107 个 CSV 文件打包成一个 zip，20.2 MB。<a href="https://github.com/Zhurt0/beautiful-danish-data/tree/main/sandbox" target="_blank" rel="noopener">生成这些文件的代码</a>在 GitHub 上。</p>
-            <p>这 18 年里，小镇共有 1,752 次出生、1,869 次死亡、931 场婚礼、469 次离婚和 9,494 次跨市搬迁，人们换工作单位 17,044 次。</p>
+            <dl class="stats sb-stats"><div><dt>起始人数</dt><dd>10,000</dd></div><div><dt>累计人数</dt><dd>11,752</dd></div><div><dt>年数</dt><dd>18</dd></div><div><dt>文件数</dt><dd>125</dd></div><div><dt>记录行数</dt><dd>2,427,215</dd></div></dl>
+            <p class="dl"><a class="dl-btn" href="../files/sandbox/dst-sandbox-v0.4-stata.zip" download>下载 Stata 格式</a> <a class="dl-btn" href="../files/sandbox/dst-sandbox-v0.4.zip" download>下载 CSV 格式</a></p>
+            <p class="muted sb-ver">0.4 版：共 125 个文件。Stata 格式 31.8 MB，CSV 格式 32.7 MB。<a href="https://github.com/Zhurt0/beautiful-danish-data/tree/main/sandbox" target="_blank" rel="noopener">生成这些文件的代码</a>在 GitHub 上。</p>
+            <p>这 18 年里，小镇共有 1,752 次出生、1,869 次死亡、931 场婚礼、469 次离婚和 9,494 次跨市搬迁，人们换工作单位 17,044 次，凭处方取药 1,633,269 次。</p>
         </div>
     </section>
     <section class="section" id="lives">
@@ -130,7 +130,7 @@
     <section class="section" id="files">
         <div class="container">
             <h2 class="section-title">文件里有什么</h2>
-            <p class="blurb">目前有七个登记库。点开可以查看变量。</p>
+            <p class="blurb">目前有八个登记库。点开可以查看变量。</p>
             <details class="defs sb-reg">
                 <summary><code>BEF</code> 人口：12 月 31 日住在沙盒里的每个人一行</summary>
                 <p class="muted">文件：BEF200712、BEF200812 … BEF202512，共 189,764 行。</p>
@@ -147,7 +147,7 @@
                 <div class="table-wrap">
                 <table>
                     <thead><tr><th>变量</th><th>丹麦统计局的标签</th><th>在沙盒中</th></tr></thead>
-                    <tbody><tr><td><code>PNR</code></td><td lang="da">Personnummer</td><td>个人标识符。</td></tr><tr><td><code>HFAUDD</code></td><td lang="da">Højest fuldførte uddannelse</td><td>最高已完成教育的代码。代码是真实的；各代码对应的层次见 hfaudd_levels.csv。</td></tr><tr><td><code>HF_VFRA</code></td><td lang="da">Tidspunkt for opnået højst fuldførte uddannelse</td><td>取得最高已完成教育的日期。</td></tr><tr><td><code>HF_KILDE</code></td><td lang="da">Kilde til uddannelsesoplysningen</td><td>信息来源：15 学生登记库；17 和 18 表示移民带来的学历，分别为自报和推算。</td></tr><tr><td><code>UDD</code></td><td lang="da">Uddannelseskode</td><td>在读教育的代码，没有则为空。沙盒使用该教育完成后将得到的代码。</td></tr><tr><td><code>IG_VFRA</code></td><td lang="da">Påbegyndelsestidspunkt for igangværende uddannelse</td><td>在读教育的开始日期。</td></tr></tbody>
+                    <tbody><tr><td><code>PNR</code></td><td lang="da">Personnummer</td><td>个人标识符。</td></tr><tr><td><code>HFAUDD</code></td><td lang="da">Højest fuldførte uddannelse</td><td>最高已完成教育的代码。代码是真实的；各代码对应的层次见 hfaudd_levels.csv。</td></tr><tr><td><code>HF_VFRA</code></td><td lang="da">Tidspunkt for opnået højst fuldførte uddannelse</td><td>取得最高已完成教育的日期。</td></tr><tr><td><code>HF_KILDE</code></td><td lang="da">Kilde til uddannelsesoplysningen</td><td>信息来源：15 学生登记库；3 和 9 表示移民带来的学历，分别为自报和推算。</td></tr><tr><td><code>UDD</code></td><td lang="da">Uddannelseskode</td><td>在读教育的代码，没有则为空。沙盒使用该教育完成后将得到的代码。</td></tr><tr><td><code>IG_VFRA</code></td><td lang="da">Påbegyndelsestidspunkt for igangværende uddannelse</td><td>在读教育的开始日期。</td></tr></tbody>
                 </table>
                 </div>
             </details>
@@ -192,6 +192,16 @@
                 </div>
             </details>
             <details class="defs sb-reg">
+                <summary><code>LMDB</code> 处方：在药房取药的每张处方一行</summary>
+                <p class="muted">文件：LMDB200812 … LMDB202512，共 1,633,269 行。</p>
+                <div class="table-wrap">
+                <table>
+                    <thead><tr><th>变量</th><th>丹麦统计局的标签</th><th>在沙盒中</th></tr></thead>
+                    <tbody><tr><td><code>PNR</code></td><td lang="da">CPR-nummer</td><td>个人标识符。丹麦统计局的清单称它为 PNR12；论文的代码把它读作 pnr。</td></tr><tr><td><code>EKSD</code></td><td lang="da">Ekspeditionsdato</td><td>取药日期。</td></tr><tr><td><code>ATC</code></td><td lang="da">ATC-kode detaljeret (s)</td><td>药品：七位 ATC 代码，取自世界卫生组织的索引。</td></tr><tr><td><code>ATC1</code></td><td lang="da">ATC-niveau 1 (s)</td><td>ATC 的第一位，即主类。</td></tr><tr><td><code>ATC2</code></td><td lang="da">ATC-niveau 2 (s)</td><td>ATC 的前三位。</td></tr><tr><td><code>ATC3</code></td><td lang="da">ATC-niveau 3 (s)</td><td>ATC 的前四位。</td></tr><tr><td><code>ATC4</code></td><td lang="da">ATC-niveau 4 (s)</td><td>ATC 的前五位。</td></tr><tr><td><code>APK</code></td><td lang="da">Antal pakninger</td><td>包装数。</td></tr><tr><td><code>KOM</code></td><td lang="da">Kommunekode</td><td>居住市镇。</td></tr></tbody>
+                </table>
+                </div>
+            </details>
+            <details class="defs sb-reg">
                 <summary><code>DOD</code> 死亡：2008 至 2025 年间去世的每个人一行</summary>
                 <p class="muted">文件：DOD2025，共 1,869 行。</p>
                 <div class="table-wrap">
@@ -207,10 +217,11 @@
         <div class="container">
             <h2 class="section-title">论文实际用到什么</h2>
             <p class="blurb">我们读了本站 83 篇论文的复现代码，看它们加载哪些登记库、提到其中哪些变量；其中 58 篇提到了登记库的名称。沙盒下一步加什么由此决定。百分比表示论文对该登记库变量的使用中，沙盒已经具备的部分。</p>
+            <p class="blurb">每个变量如何存储也由这些代码决定，这样在这里写的代码拿到研究机上无需改动就能运行。代码对沙盒中的 50 个变量做过比较、类型转换或日期运算；其中 48 个在沙盒里的存储方式（文本、数值或日期）与代码的用法一致。<code>FAMILIE_ID</code> 和 <code>UDD</code> 在不同论文里两种用法都有。Stata 文件使用小写变量名，文件名形如 <code>bef2008.dta</code>，这些代码里的 800 个 Stata 文件中有 769 个也是这样。代码会检验、但沙盒里从不出现的取值：<code>CIVST</code> 的 P、L、O；<code>TYPE_2008</code> 的 A。</p>
             <div class="table-wrap">
             <table class="sb-fit sb-use">
                 <thead><tr><th>登记库</th><th>论文</th><th>在沙盒中</th><th>最常用的变量</th></tr></thead>
-                <tbody><tr><td><code>BEF</code> <span class="muted" lang="da">Befolkningen</span></td><td class="num">31</td><td class="num">93%</td><td><code>KOEN</code> <code>ALDER</code> <code>KOM</code> <code>CIVST</code> <code>FAR_ID</code></td></tr><tr><td><code>IND</code> <span class="muted" lang="da">Indkomst</span></td><td class="num">27</td><td class="num">50%</td><td><code>QAKTIVF_NY05</code> <code>QPASSIVN</code> <code>LOENMV_13</code> <code>ERHVERVSINDK_13</code> <code>BRUTTO</code></td></tr><tr><td><code>FAIN</code> <span class="muted" lang="da">Husstande og familier</span></td><td class="num">17</td><td class="num">暂无</td><td><code>ALDER</code> <code>KOM</code> <code>CIVST</code> <code>KOEN</code> <code>FAR_ID</code></td></tr><tr><td><code>UDDA</code> <span class="muted" lang="da">Uddannelser (BUE)</span></td><td class="num">17</td><td class="num">81%</td><td><code>HFAUDD</code> <code>HF_VFRA</code> <code>UDD</code> <code>HF_KILDE</code> <code>IG_VFRA</code></td></tr><tr><td><code>IDAP</code> <span class="muted" lang="da">IDA persondata</span></td><td class="num">14</td><td class="num">暂无</td><td><code>PSTILL</code> <code>ARLEDGR</code> <code>ERHVER</code> <code>ERHVER79</code> <code>LEDIGHED_BRUTTO</code></td></tr><tr><td><code>RAS</code> <span class="muted" lang="da">Registerbaserede arbejdsstyrkestatistik</span></td><td class="num">10</td><td class="num">暂无</td><td><code>KOEN</code> <code>NOVPRIO</code> <code>IE_TYPE</code> <code>SOCSTIL_KODE</code> <code>SOC_STATUS_KODE</code></td></tr><tr><td><code>IDAN</code> <span class="muted" lang="da">IDA ansættelser</span></td><td class="num">9</td><td class="num">37%</td><td><code>KOM</code> <code>CVRNR</code> <code>LBNR</code> <code>ARBGNR</code> <code>JOBLON</code></td></tr><tr><td><code>AKM</code> <span class="muted" lang="da">Arbejdsklassifikationsmodulet</span></td><td class="num">8</td><td class="num">33%</td><td><code>SOCIO13</code> <code>SOCIO</code> <code>DISCOALLE_INDK</code> <code>BESKST</code> <code>BESKST13</code></td></tr><tr><td><code>KRAF</code> <span class="muted" lang="da">Kriminalstatistik afgørelser</span></td><td class="num">7</td><td class="num">暂无</td><td><code>JOURNR</code> <code>AFG_AFGOEDTO</code> <code>AFG_GER7</code> <code>AFG_UBSTRFLG</code> <code>AFG_UBSTRFKO</code></td></tr><tr><td><code>KRSI</code> <span class="muted" lang="da">Kriminalstatistik sigtelser</span></td><td class="num">7</td><td class="num">暂无</td><td><code>JOURNR</code> <code>SIG_GER1DTO</code> <code>SIG_SIGTDTO</code> <code>SIG_GER7</code> <code>SIG_GER2DTO</code></td></tr></tbody>
+                <tbody><tr><td><code>BEF</code> <span class="muted" lang="da">Befolkningen</span></td><td class="num">31</td><td class="num">93%</td><td><code>KOEN</code> <code>ALDER</code> <code>KOM</code> <code>CIVST</code> <code>FAR_ID</code></td></tr><tr><td><code>IND</code> <span class="muted" lang="da">Indkomst</span></td><td class="num">27</td><td class="num">50%</td><td><code>QAKTIVF_NY05</code> <code>QPASSIVN</code> <code>LOENMV_13</code> <code>ERHVERVSINDK_13</code> <code>BRUTTO</code></td></tr><tr><td><code>FAIN</code> <span class="muted" lang="da">Husstande og familier</span></td><td class="num">17</td><td class="num">暂无</td><td><code>ALDER</code> <code>KOM</code> <code>CIVST</code> <code>KOEN</code> <code>FAR_ID</code></td></tr><tr><td><code>UDDA</code> <span class="muted" lang="da">Uddannelser (BUE)</span></td><td class="num">17</td><td class="num">81%</td><td><code>HFAUDD</code> <code>HF_VFRA</code> <code>UDD</code> <code>HF_KILDE</code> <code>IG_VFRA</code></td></tr><tr><td><code>IDAP</code> <span class="muted" lang="da">IDA persondata</span></td><td class="num">14</td><td class="num">暂无</td><td><code>PSTILL</code> <code>ARLEDGR</code> <code>ERHVER</code> <code>ERHVER79</code> <code>LEDIGHED_BRUTTO</code></td></tr><tr><td><code>RAS</code> <span class="muted" lang="da">Registerbaserede arbejdsstyrkestatistik</span></td><td class="num">10</td><td class="num">暂无</td><td><code>KOEN</code> <code>NOVPRIO</code> <code>IE_TYPE</code> <code>SOCSTIL_KODE</code> <code>SOC_STATUS_KODE</code></td></tr><tr><td><code>IDAN</code> <span class="muted" lang="da">IDA ansættelser</span></td><td class="num">9</td><td class="num">37%</td><td><code>KOM</code> <code>CVRNR</code> <code>LBNR</code> <code>ARBGNR</code> <code>JOBLON</code></td></tr><tr><td><code>AKM</code> <span class="muted" lang="da">Arbejdsklassifikationsmodulet</span></td><td class="num">8</td><td class="num">33%</td><td><code>SOCIO13</code> <code>SOCIO</code> <code>DISCOALLE_INDK</code> <code>BESKST</code> <code>BESKST13</code></td></tr><tr><td><code>KRAF</code> <span class="muted" lang="da">Kriminalstatistik afgørelser</span></td><td class="num">7</td><td class="num">暂无</td><td><code>JOURNR</code> <code>AFG_AFGOEDTO</code> <code>AFG_GER7</code> <code>AFG_UBSTRFLG</code> <code>AFG_UBSTRFKO</code></td></tr><tr><td><code>KRSI</code> <span class="muted" lang="da">Kriminalstatistik sigtelser</span></td><td class="num">7</td><td class="num">暂无</td><td><code>JOURNR</code> <code>SIG_GER1DTO</code> <code>SIG_SIGTDTO</code> <code>SIG_GER7</code> <code>SIG_GER2DTO</code></td></tr><tr><td><code>LMDB</code> <span class="muted" lang="da">Lægemiddeldatabasen</span></td><td class="num">7</td><td class="num">64%</td><td><code>ATC</code> <code>EKSD</code> <code>KOM</code> <code>ATC4</code> <code>VOLUME</code></td></tr><tr><td><code>DOD</code> <span class="muted" lang="da">Døde i Danmark</span></td><td class="num">4</td><td class="num">89%</td><td><code>DODDATO</code> <code>ALDER_HAEND</code></td></tr><tr><td><code>IDAS</code> <span class="muted" lang="da">IDA arbejdssteder</span></td><td class="num">2</td><td class="num">57%</td><td><code>EJERKO</code> <code>LBNR</code> <code>SMALT_LOEN_BELOEB</code> <code>ANTNOV</code> <code>ARBGNR</code></td></tr></tbody>
             </table>
             </div>
         </div>
@@ -222,7 +233,7 @@
             <div class="table-wrap">
             <table class="sb-fit">
                 <thead><tr><th>指标</th><th>时间</th><th>沙盒</th><th>丹麦</th></tr></thead>
-                <tbody><tr><td>未满 18 岁的比例</td><td>2008 年 1 月 1 日</td><td class="num">22.2%</td><td class="num">22.2%</td></tr><tr><td>65 岁及以上的比例</td><td>2008 年 1 月 1 日</td><td class="num">15.6%</td><td class="num">15.6%</td></tr><tr><td>已婚比例</td><td>2008 年 1 月 1 日</td><td class="num">39.8%</td><td class="num">39.8%</td></tr><tr><td>未满 18 岁的比例</td><td>2026 年 1 月 1 日</td><td class="num">17.7%</td><td class="num">18.9%</td></tr><tr><td>65 岁及以上的比例</td><td>2026 年 1 月 1 日</td><td class="num">22.5%</td><td class="num">21.1%</td></tr><tr><td>已婚比例</td><td>2026 年 1 月 1 日</td><td class="num">34.0%</td><td class="num">36.0%</td></tr><tr><td>15 岁及以上人口的平均工资</td><td>2008</td><td class="num">184</td><td class="num">184</td></tr><tr><td>15 岁及以上人口的平均可支配收入</td><td>2008</td><td class="num">173</td><td class="num">176</td></tr><tr><td>15 岁及以上人口的平均工资</td><td>2025</td><td class="num">276</td><td class="num">279</td></tr><tr><td>15 岁及以上人口的平均可支配收入</td><td>2025</td><td class="num">297</td><td class="num">300</td></tr><tr><td>18 岁及以上人口的平均银行存款</td><td>2025</td><td class="num">232</td><td class="num">226</td></tr><tr><td>18 岁及以上人口的平均抵押债券贷款</td><td>2025</td><td class="num">402</td><td class="num">399</td></tr><tr><td>每个工作场所的岗位数</td><td>2023</td><td class="num">10.7</td><td class="num">10.4</td></tr><tr><td>100 人及以上工作场所的岗位占比</td><td>2023</td><td class="num">35.3%</td><td class="num">36.0%</td></tr></tbody>
+                <tbody><tr><td>未满 18 岁的比例</td><td>2008 年 1 月 1 日</td><td class="num">22.2%</td><td class="num">22.2%</td></tr><tr><td>65 岁及以上的比例</td><td>2008 年 1 月 1 日</td><td class="num">15.6%</td><td class="num">15.6%</td></tr><tr><td>已婚比例</td><td>2008 年 1 月 1 日</td><td class="num">39.8%</td><td class="num">39.8%</td></tr><tr><td>未满 18 岁的比例</td><td>2026 年 1 月 1 日</td><td class="num">17.7%</td><td class="num">18.9%</td></tr><tr><td>65 岁及以上的比例</td><td>2026 年 1 月 1 日</td><td class="num">22.5%</td><td class="num">21.1%</td></tr><tr><td>已婚比例</td><td>2026 年 1 月 1 日</td><td class="num">34.0%</td><td class="num">36.0%</td></tr><tr><td>15 岁及以上人口的平均工资</td><td>2008</td><td class="num">184</td><td class="num">184</td></tr><tr><td>15 岁及以上人口的平均可支配收入</td><td>2008</td><td class="num">173</td><td class="num">176</td></tr><tr><td>15 岁及以上人口的平均工资</td><td>2025</td><td class="num">276</td><td class="num">279</td></tr><tr><td>15 岁及以上人口的平均可支配收入</td><td>2025</td><td class="num">297</td><td class="num">300</td></tr><tr><td>18 岁及以上人口的平均银行存款</td><td>2025</td><td class="num">232</td><td class="num">226</td></tr><tr><td>18 岁及以上人口的平均抵押债券贷款</td><td>2025</td><td class="num">402</td><td class="num">399</td></tr><tr><td>每个工作场所的岗位数</td><td>2023</td><td class="num">10.7</td><td class="num">10.4</td></tr><tr><td>100 人及以上工作场所的岗位占比</td><td>2023</td><td class="num">35.3%</td><td class="num">36.0%</td></tr><tr><td>人均处方数</td><td>2025</td><td class="num">10.8</td><td class="num">10.4</td></tr></tbody>
             </table>
             </div>
         </div>
@@ -232,11 +243,11 @@
             <h2 class="section-title">目前还做不到的</h2>
             <ul class="sb-limits">
                 <li>没有人迁入或迁出，所以沙盒的人口比丹麦老得更快。</li>
-                <li>目前有七个登记库。健康、犯罪、住房和企业财务数据还没有。</li>
+                <li>目前有八个登记库。住院就诊、犯罪、住房和企业财务数据还没有。</li>
                 <li>文件从 2008 年开始。许多论文使用更早的年份，以及在那之前就已停止的登记库，例如 FAIN。</li>
                 <li>有些行为没有公开的统计表可依据，是手工设定的，例如年轻人何时离开父母家、伴侣何时开始同居。</li>
             </ul>
-            <p class="note">各项比率来自 StatBank 的 FOLK1A、FOLK1C、FOD、HISB8、FLY、FLY33、VIEAND1、SKIAND1、FAM44N、HFUDD11、INDKP201、FORMUE11、FOLK2、LBESK20、ERHV3A、LONS20 表，获取于 2026 年 12 月 18 日。变量名、标签和代码依据丹麦统计局的研究变量清单和 TIMES 文档。全部简化之处见 <a href="https://github.com/Zhurt0/beautiful-danish-data/tree/main/sandbox" target="_blank" rel="noopener">README</a>。</p>
+            <p class="note">各项比率来自 StatBank 的 FOLK1A、FOLK1C、FOD、HISB8、FLY、FLY33、VIEAND1、SKIAND1、FAM44N、HFUDD11、INDKP201、FORMUE11、FOLK2、LBESK20、ERHV3A、LONS20、MEDI1、PAAROE35 表，获取于 2026 年 12 月 18 日。变量名、标签和代码依据丹麦统计局的研究变量清单和 TIMES 文档；药品代码取自世界卫生组织药物统计方法合作中心的 ATC/DDD 索引。全部简化之处见 <a href="https://github.com/Zhurt0/beautiful-danish-data/tree/main/sandbox" target="_blank" rel="noopener">README</a>。</p>
         </div>
     </section>
     <footer>

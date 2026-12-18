@@ -26,7 +26,7 @@ All content lives in JSON files under `data/`. The HTML pages are generated from
 - `data/surveys.json`: one object per survey with its owner, documents (and a `mirror` record for copies on this site) and the papers that use it.
 - `data/network.json`: authors (`name`, `papers`, `primary` and all `institutions` as listed on these papers in OpenAlex, colour `group`) and co-author `links` with the joint papers. Research networks such as NBER, CEPR, IZA and CESifo are dropped from affiliations.
 - `data/variables.json`: registers under `individual` and `firm`, each with a short description, a list of `[variable, meaning]` pairs and the ids of papers that use it.
-- `sandbox/`: the DST sandbox, a made-up population of 10,000 people written out as files shaped like the research registers. `sandbox/generate.py` makes `files/sandbox/dst-sandbox-v0.3.zip` and `data/sandbox.json` (read by `sandbox.html`); see `sandbox/README.md`.
+- `sandbox/`: the DST sandbox, a made-up population of 10,000 people written out as files shaped like the research registers. `sandbox/generate.py` makes `files/sandbox/dst-sandbox-v0.4.zip` and `data/sandbox.json` (read by `sandbox.html`); see `sandbox/README.md`.
 
 After editing, regenerate the pages and commit everything:
 

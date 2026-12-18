@@ -626,6 +626,7 @@ table.regvars tr.total td { border-top: 1px solid var(--navy); font-weight: 700;
 .sb-stats { grid-template-columns: repeat(5, minmax(0, 1fr)); max-width: 46rem; margin: 22px 0 18px; }
 .sb-stats dd { font-size: 1.7rem; }
 .intro .sb-ver { font-size: 0.9rem; margin: -6px 0 16px; }
+.intro .dl .dl-btn + .dl-btn { background: var(--blue); }
 .sb-life { margin: 14px 0 22px; }
 .sb-life h3 { font-size: 1.05rem; margin-bottom: 8px; }
 body.sb-js .sb-life h3 { display: none; }
