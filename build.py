@@ -167,6 +167,10 @@ FOOTER = f"""    <footer>
 """
 
 
+# front page only: the invitation above the footer, and the funding line in it
+SUGGEST = f'We welcome suggestions and ideas for where this site should go next: a paper or register that is missing, a correction, or a new direction. Open an <a href="https://github.com/Zhurt0/beautiful-danish-data/issues" target="_blank" rel="noopener">issue on GitHub</a> or write to <a href="{HOME}">Rentian Zhu</a>.'
+TOKENS = "The AI tokens used to build this site were funded by Anders Humlum."
+
 NOT_FOUND = "Not stated in the sources checked"
 
 
@@ -338,9 +342,15 @@ def build_index():
 {"".join(f'                <li><a href="papers.html#{g}">{e(n)}</a><span>{counts[g]}</span></li>' + chr(10) for g, n, _ in GROUPS)}            </ul>
         </div>
     </section>
+    <section class="section intro">
+        <div class="container">
+            <h2 class="section-title">Suggestions and future directions</h2>
+            <p>{SUGGEST}</p>
+        </div>
+    </section>
     <script>/* old links pointed at papers on this page */ if (location.hash.length > 1 && !document.getElementById(location.hash.slice(1))) location.replace('papers.html' + location.hash);</script>
 """
-    out += FOOTER
+    out += FOOTER.replace("</p>\n        </div>", f"</p>\n            <p>{TOKENS}</p>\n        </div>", 1)
     return out
 
 

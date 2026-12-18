@@ -1816,7 +1816,10 @@
   "Share of papers whose acknowledgments thank someone for research assistance, in the Top {0} journals and in the other journals on this site.": "致谢中感谢了研究助理的论文占比，分别看 Top {0} 期刊和本站收录的其他期刊。",
   "Based on the {0} papers in the Top {1} journals and the {2} in other journals whose full text could be read. Most texts are working-paper versions, whose acknowledgments can differ from the published ones.": "基于能读到全文的 Top {1} 期刊论文 {0} 篇和其他期刊论文 {2} 篇。多数是工作论文版本，其致谢可能与发表版不同。",
   "What the acknowledgments say, for the {0} papers in the Top {1} journals and the {2} in the other journals on this site.": "致谢里写了什么：Top {1} 期刊的 {0} 篇论文，对比本站收录的其他期刊的 {2} 篇。",
-  "Top {0} and other journals": "Top {0} 与其他期刊"
+  "Top {0} and other journals": "Top {0} 与其他期刊",
+  "Suggestions and future directions": "建议与未来方向",
+  "We welcome suggestions and ideas for where this site should go next: a paper or register that is missing, a correction, or a new direction. Open an <a href=\"https://github.com/Zhurt0/beautiful-danish-data/issues\" target=\"_blank\" rel=\"noopener\">issue on GitHub</a> or write to <a href=\"https://zhurt0.github.io/rentianzhu/\">Rentian Zhu</a>.": "欢迎提出建议，也欢迎告诉我们本站下一步该往哪里走：遗漏的论文或登记数据、需要更正的地方，或是新的方向。请在 <a href=\"https://github.com/Zhurt0/beautiful-danish-data/issues\" target=\"_blank\" rel=\"noopener\">GitHub 上提 issue</a>，或联系 <a href=\"https://zhurt0.github.io/rentianzhu/\">Rentian Zhu（朱任天）</a>。",
+  "The AI tokens used to build this site were funded by Anders Humlum.": "本站制作所用的 AI token 由 Anders Humlum 资助。"
  },
  "js": {
   "Age": "年龄",
