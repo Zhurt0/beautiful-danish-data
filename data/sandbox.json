@@ -1,5 +1,5 @@
 {
- "version": "0.2",
+ "version": "0.3",
  "seed": 20080101,
  "start": 10000,
  "years": [
@@ -7,14 +7,17 @@
   2025
  ],
  "people_ever": 11752,
- "zip_mb": 16.1,
+ "zip_mb": 20.2,
  "rows": {
   "BEF": 189764,
   "UDDA": 146759,
   "IND": 150298,
+  "IDAN": 117522,
+  "IDAS": 7970,
+  "AKM": 179764,
   "DOD": 1869
  },
- "n_files": 56,
+ "n_files": 107,
  "tables": {
   "FOLK1A": {
    "title": "Population at the first day of the quarter",
@@ -93,6 +96,24 @@
    "unit": "Number",
    "updated": "2026-02-12",
    "used_for": "Danish or foreign citizenship by origin and age"
+  },
+  "LBESK20": {
+   "title": "Employees",
+   "unit": "Number",
+   "updated": "2026-06-23",
+   "used_for": "employees by industry section (DB07), fourth quarter"
+  },
+  "ERHV3A": {
+   "title": "Workplaces and job",
+   "unit": "Number",
+   "updated": "2026-11-26",
+   "used_for": "workplaces and jobs by size of workplace (2018 onwards, all years pooled)"
+  },
+  "LONS20": {
+   "title": "Earnings",
+   "unit": "DKK",
+   "updated": "2026-09-29",
+   "used_for": "employees and earnings per hour by occupation (DISCO-08) and sex, from 2013"
   }
  },
  "retrieved": "2026-12-18",
@@ -107,7 +128,9 @@
    "moved_in_together": 90,
    "moved_apart": 25,
    "left_home": 184,
-   "moves": 480
+   "moves": 480,
+   "job_changes": 0,
+   "workplaces": 506
   },
   {
    "year": 2009,
@@ -119,7 +142,9 @@
    "moved_in_together": 92,
    "moved_apart": 31,
    "left_home": 161,
-   "moves": 500
+   "moves": 500,
+   "job_changes": 955,
+   "workplaces": 496
   },
   {
    "year": 2010,
@@ -131,7 +156,9 @@
    "moved_in_together": 88,
    "moved_apart": 24,
    "left_home": 117,
-   "moves": 459
+   "moves": 459,
+   "job_changes": 1019,
+   "workplaces": 481
   },
   {
    "year": 2011,
@@ -143,7 +170,9 @@
    "moved_in_together": 92,
    "moved_apart": 26,
    "left_home": 144,
-   "moves": 492
+   "moves": 492,
+   "job_changes": 859,
+   "workplaces": 485
   },
   {
    "year": 2012,
@@ -155,7 +184,9 @@
    "moved_in_together": 90,
    "moved_apart": 35,
    "left_home": 131,
-   "moves": 495
+   "moves": 495,
+   "job_changes": 949,
+   "workplaces": 481
   },
   {
    "year": 2013,
@@ -167,7 +198,9 @@
    "moved_in_together": 80,
    "moved_apart": 21,
    "left_home": 139,
-   "moves": 500
+   "moves": 500,
+   "job_changes": 978,
+   "workplaces": 481
   },
   {
    "year": 2014,
@@ -179,7 +212,9 @@
    "moved_in_together": 100,
    "moved_apart": 26,
    "left_home": 137,
-   "moves": 471
+   "moves": 471,
+   "job_changes": 945,
+   "workplaces": 483
   },
   {
    "year": 2015,
@@ -191,7 +226,9 @@
    "moved_in_together": 100,
    "moved_apart": 41,
    "left_home": 126,
-   "moves": 532
+   "moves": 532,
+   "job_changes": 886,
+   "workplaces": 486
   },
   {
    "year": 2016,
@@ -203,7 +240,9 @@
    "moved_in_together": 93,
    "moved_apart": 37,
    "left_home": 121,
-   "moves": 487
+   "moves": 487,
+   "job_changes": 966,
+   "workplaces": 490
   },
   {
    "year": 2017,
@@ -215,7 +254,9 @@
    "moved_in_together": 130,
    "moved_apart": 21,
    "left_home": 115,
-   "moves": 553
+   "moves": 553,
+   "job_changes": 960,
+   "workplaces": 495
   },
   {
    "year": 2018,
@@ -227,7 +268,9 @@
    "moved_in_together": 107,
    "moved_apart": 37,
    "left_home": 122,
-   "moves": 599
+   "moves": 599,
+   "job_changes": 950,
+   "workplaces": 492
   },
   {
    "year": 2019,
@@ -239,7 +282,9 @@
    "moved_in_together": 88,
    "moved_apart": 34,
    "left_home": 115,
-   "moves": 533
+   "moves": 533,
+   "job_changes": 1033,
+   "workplaces": 503
   },
   {
    "year": 2020,
@@ -251,7 +296,9 @@
    "moved_in_together": 109,
    "moved_apart": 28,
    "left_home": 136,
-   "moves": 641
+   "moves": 641,
+   "job_changes": 957,
+   "workplaces": 507
   },
   {
    "year": 2021,
@@ -263,7 +310,9 @@
    "moved_in_together": 79,
    "moved_apart": 33,
    "left_home": 102,
-   "moves": 605
+   "moves": 605,
+   "job_changes": 969,
+   "workplaces": 522
   },
   {
    "year": 2022,
@@ -275,7 +324,9 @@
    "moved_in_together": 123,
    "moved_apart": 40,
    "left_home": 135,
-   "moves": 581
+   "moves": 581,
+   "job_changes": 1465,
+   "workplaces": 531
   },
   {
    "year": 2023,
@@ -287,7 +338,9 @@
    "moved_in_together": 88,
    "moved_apart": 34,
    "left_home": 110,
-   "moves": 528
+   "moves": 528,
+   "job_changes": 1024,
+   "workplaces": 531
   },
   {
    "year": 2024,
@@ -299,7 +352,9 @@
    "moved_in_together": 118,
    "moved_apart": 38,
    "left_home": 107,
-   "moves": 507
+   "moves": 507,
+   "job_changes": 1142,
+   "workplaces": 529
   },
   {
    "year": 2025,
@@ -311,7 +366,9 @@
    "moved_in_together": 101,
    "moved_apart": 32,
    "left_home": 120,
-   "moves": 531
+   "moves": 531,
+   "job_changes": 987,
+   "workplaces": 521
   }
  ],
  "schema": {
@@ -636,6 +693,142 @@
     ]
    ]
   },
+  "IDAN": {
+   "title": "IDA ansættelser",
+   "what": "Jobs: one row per job a person held in the year",
+   "files": "IDAN2008 ... IDAN2024",
+   "vars": [
+    [
+     "PNR",
+     "Personnummer",
+     "Person identifier."
+    ],
+    [
+     "ARBNR",
+     "Arbejdsgivernummer for virksomheden",
+     "Number of the workplace."
+    ],
+    [
+     "CVRNR",
+     "CVR-nummer",
+     "Number of the firm. A firm can have several workplaces."
+    ],
+    [
+     "LBNR",
+     "Arbejdsstedets løbenummer",
+     "Serial number of the workplace; it stays with the workplace over the years."
+    ],
+    [
+     "TYPE_2008",
+     "Type for jobbet",
+     "Kind of job: H main job in November, B second job in November, E job that did not cover November, S self-employed."
+    ],
+    [
+     "ARB_HOVED_BRA_DB07",
+     "Arbejdsstedets branche",
+     "Industry of the workplace, six-digit DB07 code."
+    ],
+    [
+     "DISCO_KODE",
+     "Disco kode for lønmodtagere",
+     "Occupation, four-digit DISCO-08 code."
+    ],
+    [
+     "SMALT_LOEN_BELOEB",
+     "Smalt lønbeløb",
+     "Wages in the job in the year. A person's jobs add up to LOENMV_13 in IND."
+    ],
+    [
+     "LOENTIMER",
+     "Løntimer i jobbet",
+     "Paid hours in the job."
+    ],
+    [
+     "SMAL_TIMELOEN",
+     "Timeløn (smalt lønbeløb)",
+     "Hourly wage: SMALT_LOEN_BELOEB divided by LOENTIMER."
+    ],
+    [
+     "ANSDAGE_2008",
+     "Antal dage i jobbet",
+     "Days in the job in the year."
+    ]
+   ]
+  },
+  "IDAS": {
+   "title": "IDA arbejdssteder",
+   "what": "Workplaces: one row per workplace with employees in November",
+   "files": "IDAS2008 ... IDAS2023",
+   "vars": [
+    [
+     "LBNR",
+     "Arbejdsstedets løbenummer",
+     "Serial number of the workplace."
+    ],
+    [
+     "ARBNR",
+     "Arbejdsstedsnummer",
+     "Number of the workplace."
+    ],
+    [
+     "CVRNR",
+     "CVR-nummer",
+     "Number of the firm."
+    ],
+    [
+     "KOM",
+     "Arbejdsstedets kommunekode",
+     "Municipality of the workplace."
+    ],
+    [
+     "ARB_HOVED_BRA_DB07",
+     "Arbejdsstedets branche",
+     "Industry of the workplace, six-digit DB07 code."
+    ],
+    [
+     "ANTNOV",
+     "Antal ansatte pr. november",
+     "Employees with their main job here in November."
+    ],
+    [
+     "SMALT_LOEN_BELOEB",
+     "Smalt lønbeløb",
+     "Wages paid at the workplace in the year."
+    ],
+    [
+     "FILIAL",
+     "Antal arbejdssteder i firmaet (max. 9)",
+     "Number of workplaces in the firm, at most 9."
+    ]
+   ]
+  },
+  "AKM": {
+   "title": "Arbejdsklassifikationsmodulet",
+   "what": "Labour-market status: one row per person living in the sandbox on 31 December",
+   "files": "AKM200812 ... AKM202512",
+   "vars": [
+    [
+     "PNR",
+     "Personnummer",
+     "Person identifier."
+    ],
+    [
+     "SOCIO13",
+     "Socioøkonomisk klassifikation version 2013",
+     "Main status in the year: 114 self-employed; 131 to 135 employee by skill level, 139 level unknown; 210 unemployed; 220 sickness or leave; 310 in education; 321 disability pension; 322 old-age pension; 323 early retirement; 330 cash benefits; 410 other; 420 child under 15. Worked out from the person's incomes, age and occupation."
+    ],
+    [
+     "DISCO08_ALLE_INDK_13",
+     "Fagkode for væsentligste beskæftigelse i året",
+     "Occupation of the main job, four-digit DISCO-08 code."
+    ],
+    [
+     "NACE_DB07_13",
+     "Branche for væsentligste beskæftigelse",
+     "Industry of the main job, six-digit DB07 code."
+    ]
+   ]
+  },
   "DOD": {
    "title": "Døde i Danmark",
    "what": "Deaths: one row per person who died, 2008 to 2025",
@@ -738,6 +931,20 @@
    "sandbox": 402,
    "denmark": 399,
    "unit": "thousand kr."
+  },
+  {
+   "what": "Jobs per workplace",
+   "when": "2023",
+   "sandbox": 10.7,
+   "denmark": 10.4,
+   "unit": ""
+  },
+  {
+   "what": "Share of jobs at workplaces with 100 or more jobs",
+   "when": "2023",
+   "sandbox": 35.3,
+   "denmark": 36.0,
+   "unit": "%"
   }
  ],
  "lives": [

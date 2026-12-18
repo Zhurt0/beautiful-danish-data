@@ -1,4 +1,4 @@
-# DST sandbox, version 0.2
+# DST sandbox, version 0.3
 
 A made-up population of 10,000 people, written out as files shaped like Statistics Denmark's research registers.
 Nobody in these files exists. The point is to let you write and test code against files with the real dataset names,
@@ -13,6 +13,9 @@ Do not use the sandbox to learn about Denmark. Results from it mean nothing.
 | `BEF200712.csv` ... `BEF202512.csv` | Population, everyone living in the sandbox on 31 December | one per person |
 | `UDDA200809.csv` ... `UDDA202509.csv` | Highest completed education on 30 September | one per person with an education |
 | `IND200812.csv` ... `IND202512.csv` | Income in the calendar year and wealth on 31 December, people aged 15 or more | one per person |
+| `IDAN2008.csv` ... `IDAN2024.csv` | Jobs held in the year | one per job |
+| `IDAS2008.csv` ... `IDAS2023.csv` | Workplaces with employees in November | one per workplace |
+| `AKM200812.csv` ... `AKM202512.csv` | Labour-market status, occupation and industry | one per person |
 | `DOD2025.csv` | Deaths 2008 to 2025 | one per death |
 | `variables.csv` | Every variable, Statistics Denmark's label and what the sandbox puts there | |
 | `hfaudd_levels.csv`, `kom.csv` | Level of each education code; municipality names and regions | |
@@ -27,10 +30,13 @@ parents' home, move between municipalities, finish school and earn incomes.
 
 The rates come from published StatBank tables only, downloaded by `fetch_calibration.py` into `calibration.json`:
 FOLK1A and FOLK1C (population), FOD (births), HISB8 (deaths), FLY and FLY33 (moves), VIEAND1 and SKIAND1 (weddings and
-divorces), FAM44N (families), HFUDD11 (education), INDKP201 (incomes), FORMUE11 (wealth) and FOLK2 (citizenship). No microdata were used at any point.
+divorces), FAM44N (families), HFUDD11 (education), INDKP201 (incomes), FORMUE11 (wealth), FOLK2 (citizenship), LBESK20
+(employees by industry), ERHV3A (workplaces by size) and LONS20 (employees and earnings by occupation). No microdata were used at any point.
 
 Variable names, labels and codes follow Statistics Denmark's research variable lists and the TIMES documentation.
 The education codes are real codes; the sex and origin codes were checked against published replication code.
+Industry and occupation codes come from Statistics Denmark's DB07 and DISCO-08 classifications
+(`fetch_classifications.py`).
 
 ## Where it follows the real registers
 
@@ -39,6 +45,8 @@ The education codes are real codes; the sex and origin codes were checked agains
 - `FAMILIE_ID` changes when a couple forms or splits, as in the real register.
 - `FAMILIE_TYPE` is recoded from `BEF201512` (1 becomes 7, 5 becomes 9 or 10). Code that runs across 2015 must handle it.
 - Many adults have a `MOR_ID` or `FAR_ID` that is in no file, because the parent died before 2008.
+- Jobs are spread over small and large workplaces, and over industries, as in the published tables. A person's jobs
+  add up to the wages in `IND`. The job, workplace and status files end in 2024, 2023 and 2025, as the real ones do.
 - Each income and wealth component matches the published mean, median and quartiles by sex and five-year age group.
 - The old income names (`LOENMV`, `DISPON_NY` and others) are in the files up to 2013 and then stop, as in the real
   register. Code that runs across 2013 must switch to the `_13` names.
@@ -62,6 +70,13 @@ The education codes are real codes; the sex and origin codes were checked agains
   to year; that students earn little and receive grants, that a birth brings a year of leave, and that people who
   worked last year mostly work this year; the shape of the tax
   function.
+- Jobs and firms: there are no spells of unemployment within a year, no hours table behind the paid hours, and no
+  link between a person's occupation and the industry of the workplace. Workplaces are placed by population, and people
+  prefer one in their own municipality. Firms have no accounts.
+- Set by hand in the jobs part: the kind of work that goes with each education level, how often people change
+  workplace, how often workplaces close, the share with a second job, the ratio of pay per paid hour to earnings per
+  hour worked, the status of people under 60 who live on transfers, and when a larger workplace belongs to an
+  existing firm.
 - Many variables of the real registers are missing, and so are all other registers.
 
 ## What decides the next variables
@@ -74,6 +89,7 @@ because that table showed papers use them most.
 
 ## Versions
 
+- 0.3: jobs (`IDAN`), workplaces (`IDAS`) and labour-market status (`AKM`). Nothing in the earlier files changed.
 - 0.2: wealth, old income names, `STATSB`, `FM_MARK`, `HUSTYPE`, `HF_KILDE`, `UDD`, `IG_VFRA`. The people, events and
   incomes are those of 0.1; only columns were added.
 - 0.1: population, education, income and deaths.
@@ -82,7 +98,7 @@ because that table showed papers use them most.
 
 ```
 python3 sandbox/fetch_calibration.py   # only to refresh the published tables
-python3 sandbox/generate.py            # writes sandbox/out/, files/sandbox/dst-sandbox-v0.2.zip and data/sandbox.json
+python3 sandbox/generate.py            # writes sandbox/out/, files/sandbox/dst-sandbox-v0.3.zip and data/sandbox.json
 ```
 
 Python 3.12 or later, standard library only. The same seed gives the same files.

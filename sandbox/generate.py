@@ -17,10 +17,12 @@ from statistics import NormalDist
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 C = json.load(open(os.path.join(HERE, "calibration.json")))
-VERSION, N0, SEED = "0.2", 10_000, 20080101
+VERSION, N0, SEED = "0.3", 10_000, 20080101
 Y0, Y1 = C["years"]
 R = random.Random(SEED)
 RX = random.Random(SEED + 2)   # everything added after version 0.1 draws from here, so the people, events and incomes of 0.1 stay the same
+RJ = random.Random(SEED + 3)   # jobs and firms (version 0.3) have their own draws for the same reason
+K = json.load(open(os.path.join(HERE, "classifications.json")))
 ND = NormalDist()
 date, days = datetime.date, datetime.timedelta
 SX = {1: "M", 2: "K"}  # StatBank letters for men and women
@@ -93,6 +95,35 @@ SCHEMA = {
         ("ERHVERVSINDK", "Erhvervsindkomst, løn og nettooverskud af selvstændig virksomhed", "Old name, up to 2013 only. Equal to ERHVERVSINDK_13 here.", (None, 2013)),
         ("FORMUEINDK_NY", "Samlede formueindkomster inkl. beregnet lejeværdi af egen bolig", "Old capital income, up to 2013 only. Here FORMUEINDK_BRUTTO + LEJEV_EGEN_BOLIG.", (None, 2013)),
         ("DISPON_NY", "Indkomst efter skat og renter", "Old disposable income, up to 2013 only. Equal to DISPON_13 here.", (None, 2013)),
+    ]),
+    "IDAN": ("IDA ansættelser", "Jobs: one row per job a person held in the year", "IDAN2008 ... IDAN2024", [
+        ("PNR", "Personnummer", "Person identifier."),
+        ("ARBNR", "Arbejdsgivernummer for virksomheden", "Number of the workplace."),
+        ("CVRNR", "CVR-nummer", "Number of the firm. A firm can have several workplaces."),
+        ("LBNR", "Arbejdsstedets løbenummer", "Serial number of the workplace; it stays with the workplace over the years."),
+        ("TYPE_2008", "Type for jobbet", "Kind of job: H main job in November, B second job in November, E job that did not cover November, S self-employed."),
+        ("ARB_HOVED_BRA_DB07", "Arbejdsstedets branche", "Industry of the workplace, six-digit DB07 code."),
+        ("DISCO_KODE", "Disco kode for lønmodtagere", "Occupation, four-digit DISCO-08 code."),
+        ("SMALT_LOEN_BELOEB", "Smalt lønbeløb", "Wages in the job in the year. A person's jobs add up to LOENMV_13 in IND."),
+        ("LOENTIMER", "Løntimer i jobbet", "Paid hours in the job."),
+        ("SMAL_TIMELOEN", "Timeløn (smalt lønbeløb)", "Hourly wage: SMALT_LOEN_BELOEB divided by LOENTIMER."),
+        ("ANSDAGE_2008", "Antal dage i jobbet", "Days in the job in the year."),
+    ]),
+    "IDAS": ("IDA arbejdssteder", "Workplaces: one row per workplace with employees in November", "IDAS2008 ... IDAS2023", [
+        ("LBNR", "Arbejdsstedets løbenummer", "Serial number of the workplace."),
+        ("ARBNR", "Arbejdsstedsnummer", "Number of the workplace."),
+        ("CVRNR", "CVR-nummer", "Number of the firm."),
+        ("KOM", "Arbejdsstedets kommunekode", "Municipality of the workplace."),
+        ("ARB_HOVED_BRA_DB07", "Arbejdsstedets branche", "Industry of the workplace, six-digit DB07 code."),
+        ("ANTNOV", "Antal ansatte pr. november", "Employees with their main job here in November."),
+        ("SMALT_LOEN_BELOEB", "Smalt lønbeløb", "Wages paid at the workplace in the year."),
+        ("FILIAL", "Antal arbejdssteder i firmaet (max. 9)", "Number of workplaces in the firm, at most 9."),
+    ]),
+    "AKM": ("Arbejdsklassifikationsmodulet", "Labour-market status: one row per person living in the sandbox on 31 December", "AKM200812 ... AKM202512", [
+        ("PNR", "Personnummer", "Person identifier."),
+        ("SOCIO13", "Socioøkonomisk klassifikation version 2013", "Main status in the year: 114 self-employed; 131 to 135 employee by skill level, 139 level unknown; 210 unemployed; 220 sickness or leave; 310 in education; 321 disability pension; 322 old-age pension; 323 early retirement; 330 cash benefits; 410 other; 420 child under 15. Worked out from the person's incomes, age and occupation."),
+        ("DISCO08_ALLE_INDK_13", "Fagkode for væsentligste beskæftigelse i året", "Occupation of the main job, four-digit DISCO-08 code."),
+        ("NACE_DB07_13", "Branche for væsentligste beskæftigelse", "Industry of the main job, six-digit DB07 code."),
     ]),
     "DOD": ("Døde i Danmark", "Deaths: one row per person who died, 2008 to 2025", "DOD2025", [
         ("PNR", "Personnummer", "Person identifier."),
@@ -200,7 +231,7 @@ def new_fam():
 
 class P:
     __slots__ = ("pnr", "sex", "born", "died", "mor", "far", "mom", "dad", "kids", "kom", "bop", "civ", "civd", "partner", "spouse", "aegte",
-                 "home", "fam", "ie", "land", "ez", "level", "path", "perm", "emp", "tr", "se", "own", "cap", "pens", "n", "w", "stb", "hfk", "debt")
+                 "home", "fam", "ie", "land", "ez", "level", "path", "perm", "emp", "tr", "se", "own", "cap", "pens", "n", "w", "stb", "hfk", "debt", "inc", "job", "occ", "occl", "nonemp", "selfw")
 
     def __init__(s, sex, born):
         s.pnr, s.sex, s.born, s.died = new_pnr(sex), sex, born, None
@@ -213,6 +244,7 @@ class P:
         s.emp, s.tr, s.se, s.own, s.cap, s.pens = (R.gauss(0, 1) for _ in range(6))
         s.w = 0.5   # had wages last year: 1 yes, 0 no, 0.5 not known yet
         s.stb = s.hfk = s.debt = None   # citizenship, source of education and a taste for borrowing, drawn when first needed
+        s.inc = s.job = s.occ = s.occl = s.nonemp = s.selfw = None   # this year's incomes, workplace, occupation, status without work
 
     def age(s, y):   # age on 31 December of year y
         return y - s.born.year
@@ -834,6 +866,7 @@ def ind(y, living):
             x["DISPON_13"] = x["PERINDKIALT_13"] + x["LEJEV_EGEN_BOLIG"] - x["RENTUDGPR"] - x["SKATMVIALT_13"]
             p.w = 1 if x["LOENMV_13"] > 0 else 0   # people who worked last year mostly work this year
             done.append((p.pnr, x))
+            p.inc = x
     held = wealth(y, living, {k for k, x in done if x["LEJEV_EGEN_BOLIG"] > 0}, {k for k, x in done if x["RENTUDGPR"] > 0})
     for pnr, x in done:
         if True:
@@ -849,13 +882,219 @@ def ind(y, living):
     return rows
 
 
+# ---------- jobs and firms ----------
+SIZES = {"1": (1, 1), "2-4": (2, 4), "5-9": (5, 9), "10-19": (10, 19), "20-49": (20, 49), "50-99": (50, 99), "130": (100, None)}
+DB07 = defaultdict(list)
+for _c, _t, _s in K["db07"]:
+    DB07[_s].append(_c)
+# STYLISED: the kind of work (first digit of the occupation code) people with each education level do
+MAJOR = {"H10": {9: .30, 5: .25, 8: .15, 4: .10, 7: .10, 3: .05, 6: .03, 1: .02}, "H20": {5: .30, 4: .25, 9: .15, 3: .15, 2: .05, 8: .05, 1: .05},
+         "H30": {7: .30, 5: .22, 4: .15, 8: .12, 3: .10, 9: .05, 6: .03, 1: .03}, "H40": {3: .55, 4: .15, 2: .15, 1: .08, 5: .07},
+         "H50": {2: .65, 3: .22, 1: .08, 4: .05}, "H60": {2: .50, 3: .25, 4: .12, 1: .08, 5: .05}, "H70": {2: .75, 1: .13, 3: .10, 4: .02},
+         "H80": {2: .88, 1: .10, 3: .02}, None: {9: .40, 5: .25, 8: .15, 7: .10, 4: .10}}
+SEP = lambda a: 0.32 if a < 25 else 0.22 if a < 35 else 0.14 if a < 50 else 0.10      # STYLISED: yearly chance of changing workplace
+CLOSE = lambda t: 0.08 if t < 5 else 0.04 if t < 20 else 0.01                         # STYLISED: yearly chance that a workplace closes
+SOCIO_EMP = {"1": 131, "2": 132, "3": 133, "4": 134, "5": 134, "6": 134, "7": 134, "8": 134, "9": 135}
+# STYLISED: status of people under 60 whose main income is transfers, by age
+NONEMP = {"young": {210: .25, 330: .30, 220: .15, 321: .05, 410: .25}, "prime": {210: .25, 330: .20, 220: .15, 321: .30, 410: .10}}
+WPS = []      # workplaces that are open
+_nos = set()
+
+
+def new_no(digits=8):
+    while True:
+        s_ = str(RJ.randrange(10 ** (digits - 1), 10 ** digits))
+        if s_ not in _nos:
+            _nos.add(s_)
+            return s_
+
+
+class Wp:
+    __slots__ = ("lbnr", "arbnr", "cvr", "kom", "db07", "sec", "target", "staff", "pay")
+
+    def __init__(s, target, sec, cvr=None):
+        s.lbnr, s.arbnr, s.cvr = new_no(9), new_no(10), cvr or new_no(8)
+        s.kom = RJ.choices(KOMS, weights=KOM_W)[0]
+        s.sec, s.db07 = sec, RJ.choice(DB07[sec])
+        s.target, s.staff, s.pay = target, 0, 0
+
+
+def size_class(t):
+    return next(c for c, (lo, hi) in SIZES.items() if t >= lo and (hi is None or t <= hi))
+
+
+def open_workplaces(jobs_needed, y):
+    """Open workplaces until there is room for everyone. Jobs are shared between small and large workplaces, and between
+    industries, as in the published tables: each new workplace goes to the industry that is furthest below its share."""
+    sz, sec_n = C["workplace_size"], C["industry"][str(y)]
+    secs = [k for k in sec_n if k in DB07]
+    tot_s, tot_j = sum(sec_n[k] for k in secs), sum(v["ANSATTE"] for v in sz.values())
+    big = sz["130"]["ANSATTE"] / sz["130"]["ARBSTED"]
+    room, by_sec = Counter(), Counter()
+    for w in WPS:
+        room[size_class(w.target)] += w.target
+        by_sec[w.sec] += w.target
+    for c in sorted(SIZES, key=lambda c: -SIZES[c][0]):   # the largest first, so they spread over the large industries
+        lo, hi = SIZES[c]
+        quota = jobs_needed * sz[c]["ANSATTE"] / tot_j
+        while room[c] < quota - lo / 2:
+            t = RJ.randint(lo, hi) if hi else max(100, min(int(100 + RJ.expovariate(1 / (big - 100))), 600, round(quota - room[c])))
+            total = sum(by_sec.values()) + t
+            sec = max(secs, key=lambda k: sec_n[k] / tot_s * total - by_sec[k] + RJ.random())
+            cvr = None
+            if t >= 10 and RJ.random() < 0.25:   # STYLISED: a quarter of the larger workplaces belong to a firm that already has one
+                same = [w for w in WPS if w.target >= 10]
+                cvr = RJ.choice(same).cvr if same else None
+            WPS.append(Wp(t, sec, cvr))
+            room[c] += t
+            by_sec[sec] += t
+
+
+def occupation(p, y):
+    """A four-digit occupation: the kind of work follows the education level, the code within it the published numbers of employees."""
+    h = hfaudd(p, date(y, 12, 31))
+    lvl = h[2] if h else None
+    if p.occ is None or lvl != p.occl:
+        yy = str(min(max(y, 2013), Y1))
+        table = C["occupation"][yy][SX[p.sex]]
+        while True:
+            m = RJ.choices(list(MAJOR[lvl]), weights=list(MAJOR[lvl].values()))[0]
+            if m != 1 or p.age(y) >= 28:   # nobody manages before 28
+                break
+        codes = [c for c in table if c[0] == str(m) and table[c].get("n")]
+        p.occ, p.occl = RJ.choices(codes, weights=[table[c]["n"] for c in codes])[0], lvl
+    return p.occ
+
+
+def hourly(p, y):
+    yy = str(min(max(y, 2013), Y1))
+    t = C["occupation"][yy][SX[p.sex]]
+    v = t.get(p.occ, {}).get("hourly")
+    if v is None:
+        same = [t[c]["hourly"] for c in t if c[0] == p.occ[0] and t[c].get("hourly")]
+        v = sum(same) / len(same)
+    if y < 2013:   # the table starts in 2013: earlier years follow average wages (STYLISED)
+        avg = lambda q: sum(c["115"]["mean_with"] * c["115"]["people_with"] for s_ in "MK" for c in C["income"][str(q)][s_].values() if c.get("115", {}).get("mean_with")) / \
+            sum(c["115"]["people_with"] for s_ in "MK" for c in C["income"][str(q)][s_].values() if c.get("115", {}).get("mean_with"))
+        v *= avg(y) / avg(2013)
+    return 0.66 * v * math.exp(0.2 * p.perm + 0.1 * RJ.gauss(0, 1))   # STYLISED: pay per paid hour is about two thirds of earnings per hour worked
+
+
+def jobs(y, living):
+    """Give everyone with wages a workplace and an occupation, and write the job, workplace and status files for the year."""
+    region = lambda k: C["kom"][k][2]
+    for w in list(WPS):   # some workplaces close
+        if y > Y0 and RJ.random() < CLOSE(w.target):
+            WPS.remove(w)
+    alive = set(map(id, WPS))
+    workers = [p for p in living if p.inc is not None and p.age(y) >= 15 and p.inc["LOENMV_13"] > 0]
+    for p in living:
+        if p.job is not None and (id(p.job) not in alive or p.inc is None or p.inc["LOENMV_13"] <= 0):
+            p.job = None if (p.inc is None or p.inc["LOENMV_13"] <= 0) else p.job   # a closed workplace is handled below as a move
+    open_workplaces(round(len(workers) * 1.02), y)
+    for w in WPS:
+        w.staff, w.pay = 0, 0
+    for p in workers:
+        if p.job is not None and id(p.job) in alive:
+            p.job.staff += 1
+    idan, moved = [], 0
+    for p in workers:
+        occupation(p, y)
+        old = p.job
+        stay = old is not None and id(old) in alive and RJ.random() >= SEP(p.age(y))
+        spells = []
+        if stay:
+            spells.append((old, "H", 365))
+        else:
+            if old is not None and id(old) in alive:
+                old.staff -= 1
+            wts = [max(w.target - w.staff, 0.02) * (25 if w.kom == p.kom else 4 if region(w.kom) == region(p.kom) else 1) * (0 if w is old else 1) for w in WPS]
+            new = RJ.choices(WPS, weights=wts)[0]
+            new.staff += 1
+            p.job = new
+            if old is not None:   # a change of workplace during the year: the job held on 30 November is the main one
+                d = RJ.randint(15, 350 if id(old) in alive else 330)   # a workplace that closed was gone before November
+                spells += [(old, "E", d), (new, "H", 365 - d)] if d <= 334 else [(old, "H", d), (new, "E", 365 - d)]
+                moved += 1
+            else:
+                first = p.w != 1 and p.age(y) < 30
+                spells.append((new, "H", RJ.randint(60, 365) if first else 365))
+        wage = p.inc["LOENMV_13"]
+        second = round(wage * RJ.uniform(0.05, 0.2)) if RJ.random() < 0.07 and wage > 20000 else 0   # STYLISED: seven in a hundred have a second job
+        spells.sort(key=lambda sp: sp[1] == "H")   # the main job takes what is left, so it never ends up without pay
+        days, rest, paid = sum(d for *_, d in spells), wage - second, []
+        for i, (w, kind, d) in enumerate(spells):   # wages follow the days in each job and add up to the year's wages exactly
+            amount = rest if i == len(spells) - 1 else max(0, min(round((wage - second) * d / days), rest - 1))
+            rest -= amount
+            paid.append((w, kind, d, amount))
+        if second:
+            paid.append((RJ.choice(WPS), "B", 365, second))
+        spells = paid
+        for w, kind, d, amount in spells:
+            if amount <= 0:
+                continue
+            hours = max(1, round(min(1924 * d / 365 * 1.05, amount / hourly(p, y))))
+            w.pay += amount
+            idan.append([p.pnr, w.arbnr, w.cvr, w.lbnr, kind, w.db07, p.occ, amount, hours, round(amount / hours, 2), d])
+    for p in living:   # the self-employed: a firm of their own
+        if p.inc is not None and p.inc["NETOVSKUD_13"] > max(p.inc["LOENMV_13"], 0):
+            if p.selfw is None:
+                sec_n = C["industry"][str(y)]
+                secs = [k for k in sec_n if k in DB07]
+                p.selfw = (new_no(10), new_no(8), new_no(9), RJ.choice(DB07[RJ.choices(secs, weights=[sec_n[k] for k in secs])[0]]))
+            idan.append([p.pnr, p.selfw[0], p.selfw[1], p.selfw[2], "S", p.selfw[3], "", 0, 0, "", 365])
+    idan.sort(key=lambda r: (r[0], r[4] != "H", r[3]))
+    main_job = {r[0]: r for r in idan if r[4] == "H"}
+    firm_n = Counter(w.cvr for w in WPS if w.staff > 0)
+    nov = Counter(r[3] for r in idan if r[4] == "H")
+    idas = sorted([w.lbnr, w.arbnr, w.cvr, w.kom, w.db07, nov[w.lbnr], w.pay, min(9, firm_n[w.cvr])] for w in WPS if nov[w.lbnr] > 0)
+    akm = []
+    for p in living:
+        a, x = p.age(y), p.inc
+        job = main_job.get(p.pnr)
+        occ = ind_ = ""
+        if a < 15 or x is None:
+            socio = 420 if a < 15 else 410
+        else:
+            wage, self_, other = x["LOENMV_13"], x["NETOVSKUD_13"], x["OFF_OVERFORSEL_13"] + x["PRIVAT_PENSION_13"]
+            if p.n[7] and wage < 0.6 * (C["income"][str(y)][SX[p.sex]][g5(a)].get("115", {}).get("median_with") or 1e12):
+                socio = 310
+            elif self_ > max(wage, other, 0):
+                socio, ind_ = 114, p.selfw[3] if p.selfw else ""
+            elif wage > 0 and wage >= other:
+                socio = SOCIO_EMP.get(p.occ[0], 139) if p.occ else 139
+            elif wage + self_ + other <= 0:
+                socio = 410
+            elif a >= 65:
+                socio = 322
+            elif a >= 60:
+                if p.nonemp not in (321, 323):
+                    p.nonemp = 323 if RJ.random() < 0.55 else 321
+                socio = p.nonemp
+            else:
+                if any(k.born.year == y for k in p.kids) and p.sex == 2:
+                    socio = 220
+                else:
+                    if p.nonemp is None or p.nonemp in (322, 323) or RJ.random() < 0.3:
+                        t = NONEMP["young" if a < 30 else "prime"]
+                        p.nonemp = RJ.choices(list(t), weights=list(t.values()))[0]
+                    socio = p.nonemp
+            if job is not None and socio in (131, 132, 133, 134, 135, 139, 310):
+                occ, ind_ = job[6], job[5]
+        akm.append([p.pnr, socio, occ, ind_])
+    akm.sort(key=lambda r: r[0])
+    LOG[y]["job_changes"] += moved
+    LOG[y]["workplaces"] = len(idas)
+    return idan, idas, akm
+
+
 # ---------- run, check, write ----------
 def checks(files):
     """Things that must hold in any register extract; the run stops if one fails."""
     seen_dead = {r[0]: r[1] for r in files["DOD2025"]}
     sex = {}
     for name, rows in files.items():
-        assert len({r[0] for r in rows}) == len(rows), f"{name}: a person appears twice"
+        assert name.startswith("IDAN") or len({r[0] for r in rows}) == len(rows), f"{name}: a person or workplace appears twice"
         if name.startswith("BEF"):
             y = int(name[3:7])
             ids = {r[0]: r for r in rows}
@@ -877,6 +1116,18 @@ def checks(files):
                 assert r[0] in b and b[r[0]][2] >= 15, f"{name}: income for someone not in BEF or under 15"
                 assert r[3] == r[1] + r[2] and r[7] == r[3] + r[4] + r[5] + r[6] and r[11] == r[7] + r[8] - r[9] - r[10], f"{name}: sums do not add up"
                 assert r[21] == r[12] + r[13] + r[14] + r[15] + r[16] and r[22] == r[18] + r[19] + r[20] and r[23] == r[21] - r[22], f"{name}: wealth does not add up"
+    for name, rows in files.items():
+        if name.startswith("IDAN"):
+            y = name[4:]
+            wages = defaultdict(int)
+            for r in rows:
+                wages[r[0]] += r[7]
+            inc = {r[0]: r[1] for r in files[f"IND{y}12"]}
+            assert all(wages[k] == inc[k] for k in wages if wages[k] or inc.get(k, 0) > 0), f"{name}: jobs do not add up to the year's wages"
+            assert Counter(r[0] for r in rows if r[4] == "H") == Counter({k: 1 for k in wages if wages[k] > 0}), f"{name}: not exactly one main job"
+            if f"IDAS{y}" in files:
+                nov = Counter(r[3] for r in rows if r[4] == "H")
+                assert {r[0]: r[5] for r in files[f"IDAS{y}"]} == dict(nov), f"{name}: workplace file does not match the jobs"
     return True
 
 
@@ -889,6 +1140,12 @@ def main():
         files[f"UDDA{y}09"] = udda(y, ALL)
         files[f"BEF{y}12"] = bef(y, living)
         files[f"IND{y}12"] = ind(y, living)
+        idan, idas, akm = jobs(y, living)
+        if y <= 2024:   # the real registers end here for now
+            files[f"IDAN{y}"] = idan
+        if y <= 2023:
+            files[f"IDAS{y}"] = idas
+        files[f"AKM{y}12"] = akm
         LOG[y]["population"] = len(living)
     files[f"DOD{Y1}"] = sorted([p.pnr, p.died.isoformat()] for p in ALL if p.died is not None)
     checks(files)
@@ -937,7 +1194,7 @@ def summary(files, living, zpath):
     S = {"version": VERSION, "seed": SEED, "start": N0, "years": [Y0, Y1], "people_ever": len(ALL), "zip_mb": round(os.path.getsize(zpath) / 1e6, 1),
          "rows": {k: sum(len(v) for n, v in files.items() if n.startswith(k)) for k in SCHEMA}, "n_files": len(files),
          "tables": C["tables"], "retrieved": C["retrieved"],
-         "by_year": [{"year": y, **{k: LOG[y][k] for k in ("population", "births", "deaths", "weddings", "divorces", "moved_in_together", "moved_apart", "left_home", "moves")}}
+         "by_year": [{"year": y, **{k: LOG[y][k] for k in ("population", "births", "deaths", "weddings", "divorces", "moved_in_together", "moved_apart", "left_home", "moves", "job_changes", "workplaces")}}
                      for y in range(Y0, Y1 + 1)],
          "schema": {reg: {"title": t, "what": w, "files": f, "vars": [list(v[:3]) for v in vs]} for reg, (t, w, f, vs) in SCHEMA.items()}}
     # sandbox against Denmark
@@ -974,6 +1231,13 @@ def summary(files, living, zpath):
         k = cols.index(var)
         vals = [r[k] for r in rows if r[0] in adult]
         fit.append({"what": label, "when": str(Y1), "sandbox": round(sum(vals) / len(vals) / 1000), "denmark": round(num / den / 1000), "unit": "thousand kr."})
+    yw = max(int(n[4:]) for n in files if n.startswith("IDAS"))
+    sizes = [r[5] for r in files[f"IDAS{yw}"]]
+    z = C["workplace_size"]
+    fit.append({"what": "Jobs per workplace", "when": str(yw), "sandbox": round(sum(sizes) / len(sizes), 1),
+                "denmark": round(sum(v["ANSATTE"] for v in z.values()) / sum(v["ARBSTED"] for v in z.values()), 1), "unit": ""})
+    fit.append({"what": "Share of jobs at workplaces with 100 or more jobs", "when": str(yw), "sandbox": round(100 * sum(x for x in sizes if x >= 100) / sum(sizes), 1),
+                "denmark": round(100 * z["130"]["ANSATTE"] / sum(v["ANSATTE"] for v in z.values()), 1), "unit": "%"})
     S["fit"] = fit
     # a few lives to follow on the page
     bef_by = {n: {r[0]: r for r in rows} for n, rows in files.items() if n.startswith("BEF")}

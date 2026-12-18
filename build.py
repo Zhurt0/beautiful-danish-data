@@ -2062,7 +2062,7 @@ SANDBOX = json.loads(_SB.read_text()) if _SB.exists() else None
 SB_CODE = "https://github.com/Zhurt0/beautiful-danish-data/tree/main/sandbox"
 SB_LIMITS = [
     "Nobody immigrates or emigrates, so the sandbox grows older than Denmark.",
-    "Only four registers so far. Jobs and firms come next; health, crime and housing are not there yet.",
+    "Seven registers so far. Health, crime, housing and firm accounts are not there yet.",
     "The files start in 2008. Many papers use earlier years, and registers that ended before then, such as FAIN.",
     "Some behaviour has no published table behind it and is set by hand, for example when young adults leave home and when couples move in together.",
 ]
@@ -2092,7 +2092,7 @@ def build_sandbox():
             <dl class="stats sb-stats">{st}</dl>
             <p class="dl"><a class="dl-btn" href="files/sandbox/dst-sandbox-v{S['version']}.zip" download>Download the files</a></p>
             <p class="muted sb-ver">Version {S['version']}: {S['n_files']} CSV files in one zip, {S['zip_mb']} MB. The <a href="{SB_CODE}" target="_blank" rel="noopener">code that makes them</a> is on GitHub.</p>
-            <p>Over the {n_years} years the town sees {ev['births']:,} births, {ev['deaths']:,} deaths, {ev['weddings']:,} weddings, {ev['divorces']:,} divorces and {ev['moves']:,} moves between municipalities.</p>
+            <p>Over the {n_years} years the town sees {ev['births']:,} births, {ev['deaths']:,} deaths, {ev['weddings']:,} weddings, {ev['divorces']:,} divorces and {ev['moves']:,} moves between municipalities, and people change workplace {ev['job_changes']:,} times.</p>
         </div>
     </section>
 """
@@ -2186,7 +2186,7 @@ def build_sandbox():
     out += f"""    <section class="section" id="files">
         <div class="container">
             <h2 class="section-title">What is in the files</h2>
-            <p class="blurb">Four registers to start with. Open one to see its variables.</p>
+            <p class="blurb">Seven registers so far. Open one to see its variables.</p>
 {regs}        </div>
     </section>
 {usage}    <section class="section" id="fit">

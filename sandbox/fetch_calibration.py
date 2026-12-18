@@ -156,6 +156,27 @@ def main():
         c[r["STATSB"]] += int(r["n"] or 0)
     C["citizenship"] = cz
 
+    # jobs and firms: employees by industry section, workplaces by size, and employees and hourly earnings by occupation
+    i = note("LBESK20", "employees by industry section (DB07), fourth quarter")
+    secs = [v["id"] for v in next(x for x in i["variables"] if x["id"] == "BRANCHEDB071038")["values"] if v["id"].isalpha() and len(v["id"]) == 1]
+    ind = {}
+    for r in data("LBESK20", TAL="1020", BRANCHEDB071038=secs, Tid=[f"{y}K4" for y in range(Y0, Y1 + 1)]):
+        ind.setdefault(r["TID"][:4], {})[r["BRANCHEDB071038"]] = int(r["n"] or 0)
+    C["industry"] = ind
+    note("ERHV3A", "workplaces and jobs by size of workplace (2018 onwards, all years pooled)")
+    size = {}
+    for r in data("ERHV3A", BRANCHEDB25="A-V", TAL=["ARBSTED", "ANSATTE"], ARBSTRDK=["1", "2-4", "5-9", "10-19", "20-49", "50-99", "130"], Tid=["*"]):
+        size.setdefault(r["ARBSTRDK"], {"ARBSTED": 0, "ANSATTE": 0})[r["TAL"]] += int(r["n"] or 0)
+    C["workplace_size"] = size
+    i = note("LONS20", "employees and earnings per hour by occupation (DISCO-08) and sex, from 2013")
+    occ4 = [v["id"] for v in next(x for x in i["variables"] if x["id"] == "ARBF")["values"] if len(v["id"]) == 4 and v["id"].isdigit()]
+    oyears = [v["id"] for v in next(x for x in i["variables"] if x["id"] == "Tid")["values"] if int(v["id"]) <= Y1]
+    occ = {}
+    for r in data("LONS20", **{"ARBF": occ4, "SEKTOR": "1000", "AFLOEN": "TIFA", "LONGRP": "LTOT", "LØNMÅL": ["ANTAL", "FORINKL"], "KØN": ["M", "K"], "Tid": oyears}):
+        if r["n"] is not None:
+            occ.setdefault(r["TID"], {}).setdefault(r["KØN"], {}).setdefault(r["ARBF"], {})["n" if r["LØNMÅL"] == "ANTAL" else "hourly"] = r["n"]
+    C["occupation"] = occ
+
     with open(os.path.join(HERE, "calibration.json"), "w") as f:
         json.dump(C, f, ensure_ascii=False, separators=(",", ":"))
     print("tables:", ", ".join(C["tables"]), "| size", os.path.getsize(os.path.join(HERE, "calibration.json")) // 1024, "KB")
