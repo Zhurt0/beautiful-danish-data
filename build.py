@@ -3,6 +3,7 @@
 
 Run `python3 build.py` after editing data/papers.json or data/variables.json.
 """
+from datetime import date
 import hashlib
 import html
 import re
@@ -123,7 +124,7 @@ def head(title, description, canonical):
 NAV_MAIN = [("index.html", "Summary")]
 # Two themes: the people in the data (what the registers record) and the people who work on the data (the economists)
 NAV_GROUPS = [
-    ("Registers", [("lifecycle.html", "Life course"), ("survey.html", "Survey"), ("variables.html", "Variables"), ("samples.html", "Data & samples")]),
+    ("Registers", [("lifecycle.html", "Life course"), ("sandbox.html", "Sandbox"), ("survey.html", "Survey"), ("variables.html", "Variables"), ("samples.html", "Data & samples")]),
     ("Economists", [("papers.html", "Papers"), ("network.html", "Author network"), ("schools.html", "Places and fields"), ("publication.html", "Publication analysis"), ("ideas.html", "Ideas to work on")]),
 ]
 
@@ -1362,7 +1363,7 @@ def build_lifecycle():
     out += f"""    <section class="section intro life-intro">
         <div class="container">
             <h2 class="section-title">A life in the registers</h2>
-            <p>Scroll to walk through a life, from birth to old age. Each stop shows what the registers record at that age and the papers about that point in life. Papers were placed one by one from what they study, so a paper on toddlers is at the first stop even if its theme is health. A paper that follows people from one stage to another appears at both.</p>
+            <p>Scroll to walk through a life, from birth to old age. Each stop shows what the registers record at that age and the papers about that point in life. Papers were placed one by one from what they study, so a paper on toddlers is at the first stop even if its theme is health. A paper that follows people from one stage to another appears at both. To try the registers on made-up people, open the <a href="sandbox.html">sandbox</a>.</p>
         </div>
     </section>
     <div class="container life">
@@ -2055,6 +2056,138 @@ def home_hero():
 """
 
 
+# ---------- Sandbox: a made-up population in files shaped like the registers (made by sandbox/generate.py) ----------
+_SB = ROOT / "data" / "sandbox.json"
+SANDBOX = json.loads(_SB.read_text()) if _SB.exists() else None
+SB_CODE = "https://github.com/Zhurt0/beautiful-danish-data/tree/main/sandbox"
+SB_LIMITS = [
+    "Nobody immigrates or emigrates, so the sandbox grows older than Denmark.",
+    "Only four registers, and only some of their variables. Jobs, firms, health and wealth are not there yet.",
+    "Every family is its own household, and only moves between municipalities are simulated.",
+    "Some behaviour has no published table behind it and is set by hand, for example when young adults leave home and when couples move in together.",
+]
+
+
+def build_sandbox():
+    S = SANDBOX
+    y0, y1 = S["years"]
+    n_years = y1 - y0 + 1
+    ev = {k: sum(r[k] for r in S["by_year"]) for k in S["by_year"][0] if k != "year"}
+    rows_all = sum(S["rows"].values())
+    stats = [(f"{S['start']:,}", "People at the start"), (f"{S['people_ever']:,}", "People in all"), (str(n_years), "Years"), (str(S["n_files"]), "Files"), (f"{rows_all:,}", "Rows")]
+    st = "".join(f"<div><dt>{e(l)}</dt><dd>{v}</dd></div>" for v, l in stats)
+    out = head(
+        "Sandbox | Beautiful Danish Data",
+        "A made-up population of 10,000 people in files shaped like Statistics Denmark's research registers, for writing and testing code before working on the real data.",
+        "sandbox.html",
+    )
+    out += nav("sandbox.html")
+    out += f"""    <section class="section intro">
+        <div class="container">
+            <h2 class="section-title">Sandbox</h2>
+            <p>A made-up town of {S['start']:,} people who live through the years {y0} to {y1}. They are born, move, pair up, study, earn and die, and each event leaves rows in files shaped like Statistics Denmark's research registers, with the real dataset names, variable names and codes. Use it to write and test code before you sit at the research machine.</p>
+            <p class="note">Nobody in these files exists, and results from them say nothing about Denmark. The simulation runs on published StatBank tables only; no microdata were used.</p>
+            <dl class="stats sb-stats">{st}</dl>
+            <p class="dl"><a class="dl-btn" href="files/sandbox/dst-sandbox-v{S['version']}.zip" download>Download the files</a></p>
+            <p class="muted sb-ver">Version {S['version']}: {S['n_files']} CSV files in one zip, {S['zip_mb']} MB. The <a href="{SB_CODE}" target="_blank" rel="noopener">code that makes them</a> is on GitHub.</p>
+            <p>Over the {n_years} years the town sees {ev['births']:,} births, {ev['deaths']:,} deaths, {ev['weddings']:,} weddings, {ev['divorces']:,} divorces and {ev['moves']:,} moves between municipalities.</p>
+        </div>
+    </section>
+"""
+    # six lives, one table each
+    sex = {1: "Man", 2: "Woman"}
+    origin = {1: "Danish origin", 2: "Immigrant", 3: "Descendant"}
+    kr = lambda v: "" if v is None else f"{v:,}"
+    opts = "".join(f'<option value="{i}"{" selected" if i == 1 else ""}>{e(l["why"])}</option>' for i, l in enumerate(S["lives"]))   # start on an adult life
+    lives = ""
+    for i, l in enumerate(S["lives"]):
+        who = [("PNR", f'<code>{l["PNR"]}</code>'), ("Sex", sex[l["KOEN"]]), ("Born", l["FOED_DAG"]), ("Origin", origin[l["IE_TYPE"]]), ("Own children", str(l["n_children"]))]
+        if l["DODDATO"]:
+            who.append(("Died", l["DODDATO"]))
+        dl = "".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in who)
+        edu = "".join(f"<li>{d[:4]}: <code>{c}</code> <span lang=\"da\">{e(t)}</span></li>" for d, c, t in l["edu"])
+        body = "".join(
+            f'<tr><td>{r["year"]}</td><td>{r["ALDER"]}</td><td><code>{r["KOM"]}</code> <span class="muted">{e(r["kom_name"])}</span></td><td><code>{r["CIVST"]}</code></td>'
+            f'<td>{r["FAMILIE_TYPE"]}</td><td>{r["PLADS"]}</td><td>{r["ANTBOERNF"]}</td><td>{r["HFAUDD"]}</td><td class="num">{kr(r["LOENMV_13"])}</td><td class="num">{kr(r["OFF_OVERFORSEL_13"])}</td><td class="num">{kr(r["DISPON_13"])}</td></tr>'
+            for r in l["rows"])
+        lives += f"""            <div class="sb-life" data-i="{i}">
+                <h3>{e(l["why"])}</h3>
+                <dl class="sb-who">{dl}</dl>
+                {f'<ul class="sb-edu">{edu}</ul>' if edu else ''}
+                <div class="table-wrap">
+                <table class="sb-table">
+                    <thead><tr><th>Year</th><th><code>ALDER</code></th><th><code>KOM</code></th><th><code>CIVST</code></th><th><code>FAMILIE_TYPE</code></th><th><code>PLADS</code></th><th><code>ANTBOERNF</code></th><th><code>HFAUDD</code></th><th><code>LOENMV_13</code></th><th><code>OFF_OVERFORSEL_13</code></th><th><code>DISPON_13</code></th></tr></thead>
+                    <tbody>{body}</tbody>
+                </table>
+                </div>
+            </div>
+"""
+    out += f"""    <section class="section" id="lives">
+        <div class="container">
+            <h2 class="section-title">Follow one person</h2>
+            <p class="blurb">Six of the people, as the registers see them: one row per year, with the population, education and income files joined on <code>PNR</code>.</p>
+            <p><select id="sb-pick" class="net-input" aria-label="Choose a person">{opts}</select></p>
+{lives}            <p class="note"><code>CIVST</code>: U never married, G married, F divorced, E widowed. <code>FAMILIE_TYPE</code>: married couple is 1 up to 2014 and 7 from 2015, single is 5 and then 9; 3 and 4 are couples living together unmarried. <code>PLADS</code>: 1 identifying person, 2 partner, 3 child living at home. Amounts are in kroner.</p>
+        </div>
+    </section>
+    <script>
+    (function () {{
+        var pick = document.getElementById('sb-pick'), lives = document.querySelectorAll('.sb-life');
+        function show() {{ lives.forEach(function (d) {{ d.hidden = d.getAttribute('data-i') !== pick.value; }}); }}
+        document.body.classList.add('sb-js'); pick.addEventListener('change', show); show();
+    }})();
+    </script>
+"""
+    # the files, register by register
+    regs = ""
+    for reg, r in S["schema"].items():
+        rows = "".join(f'<tr><td><code>{v}</code></td><td lang="da">{e(lab)}</td><td>{e(what)}</td></tr>' for v, lab, what in r["vars"])
+        regs += f"""            <details class="defs sb-reg">
+                <summary><code>{reg}</code> {e(r["what"])}</summary>
+                <p class="muted">Files: {e(r["files"])}. {S["rows"][reg]:,} rows in all.</p>
+                <div class="table-wrap">
+                <table>
+                    <thead><tr><th>Variable</th><th>Statistics Denmark's label</th><th>In the sandbox</th></tr></thead>
+                    <tbody>{rows}</tbody>
+                </table>
+                </div>
+            </details>
+"""
+    fit = "".join(f'<tr><td>{e(f["what"])}</td><td>{e(f["when"])}</td><td class="num">{f["sandbox"]}{"%" if f["unit"] == "%" else ""}</td><td class="num">{f["denmark"]}{"%" if f["unit"] == "%" else ""}</td></tr>' for f in S["fit"])
+    tabs = ", ".join(S["tables"])
+    got = date.fromisoformat(S["retrieved"])
+    got = f"{got.day} {got:%B} {got.year}"
+    out += f"""    <section class="section" id="files">
+        <div class="container">
+            <h2 class="section-title">What is in the files</h2>
+            <p class="blurb">Four registers to start with. Open one to see its variables.</p>
+{regs}        </div>
+    </section>
+    <section class="section" id="fit">
+        <div class="container">
+            <h2 class="section-title">How close to Denmark</h2>
+            <p class="blurb">The town starts as a scaled copy of Denmark on 1 January {y0} and then runs on its own. Incomes are in thousand kroner.</p>
+            <div class="table-wrap">
+            <table class="sb-fit">
+                <thead><tr><th>Measure</th><th>When</th><th>Sandbox</th><th>Denmark</th></tr></thead>
+                <tbody>{fit}</tbody>
+            </table>
+            </div>
+        </div>
+    </section>
+    <section class="section" id="limits">
+        <div class="container">
+            <h2 class="section-title">What it does not do yet</h2>
+            <ul class="sb-limits">
+{"".join(f"                <li>{e(x)}</li>" + chr(10) for x in SB_LIMITS)}            </ul>
+            <p class="note">Rates come from StatBank tables {tabs}, retrieved on {got}. Variable names, labels and codes follow Statistics Denmark's research variable lists and TIMES documentation. The full list of simplifications is in the <a href="{SB_CODE}" target="_blank" rel="noopener">README</a>.</p>
+        </div>
+    </section>
+"""
+    out += FOOTER
+    return out
+
+
 # ---------- Chinese edition (zh/) ----------
 # The English pages are built first; the Chinese pages are the same HTML with text replaced from a translation table.
 # data/zh.json holds interface text ("text": English HTML fragment -> Chinese HTML fragment; "js": string literals in scripts).
@@ -2522,6 +2655,8 @@ if __name__ == "__main__":
         built["network.html"] = build_network(); built["schools.html"] = build_schools()
     if PUB:
         built["publication.html"] = build_publication()
+    if SANDBOX:
+        built["sandbox.html"] = build_sandbox()
     # "Papers per researcher" (build_productivity) is not published for now
     variables_workbook()
     for old, new in REDIRECTS.items():   # pages that were merged into others keep working as links

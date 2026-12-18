@@ -1,0 +1,892 @@
+#!/usr/bin/env python3
+"""DST sandbox, version 0.1: a made-up population of 10,000 people whose lives are written out as register files.
+
+Nobody in these files exists. The simulation starts from the published age, sex and marital-status structure of Denmark
+on 1 January 2008 and moves year by year to 2025: people die, are born, move in together, marry, divorce, move between
+municipalities, finish school and earn incomes. The rates come from published StatBank tables (calibration.json, made by
+fetch_calibration.py). Where no table is used the parameter is marked STYLISED here and listed in README.md.
+
+Output: sandbox/out/*.csv, files/sandbox/dst-sandbox-v0.1.zip and data/sandbox.json (for the page). The files carry
+the dataset and variable names of Statistics Denmark's research registers BEF, UDDA, IND and DOD.
+
+Run: python3 sandbox/generate.py      (standard library only; the same seed gives the same files)"""
+import csv, datetime, io, json, math, os, random, zipfile
+from collections import Counter, defaultdict
+from statistics import NormalDist
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+C = json.load(open(os.path.join(HERE, "calibration.json")))
+VERSION, N0, SEED = "0.1", 10_000, 20080101
+Y0, Y1 = C["years"]
+R = random.Random(SEED)
+ND = NormalDist()
+date, days = datetime.date, datetime.timedelta
+SX = {1: "M", 2: "K"}  # StatBank letters for men and women
+
+# ---------- what is in the files ----------
+# (variable, Statistics Denmark's label, what the sandbox puts there)
+SCHEMA = {
+    "BEF": ("Befolkningen", "Population: one row per person living in the sandbox on 31 December", "BEF200712, BEF200812 ... BEF202512", [
+        ("PNR", "Personnummer", "Person identifier. Made up: it starts with 99, which no real CPR number can. The last digit is odd for men and even for women, as in CPR."),
+        ("FOED_DAG", "Fødselsdato", "Date of birth."),
+        ("ALDER", "Alder på referencetidspunktet", "Age on 31 December."),
+        ("KOEN", "Køn", "Sex: 1 man, 2 woman."),
+        ("KOM", "Kommunekode", "Municipality of residence, the codes in use since 2007."),
+        ("REG", "Region", "Region: 81 Nordjylland, 82 Midtjylland, 83 Syddanmark, 84 Hovedstaden, 85 Sjælland."),
+        ("BOP_VFRA", "Dato for tilflytning/indvandring", "Date the person moved to the current home. Only moves between municipalities, moving in together, moving apart and leaving home are simulated."),
+        ("CIVST", "Civilstand", "Marital status: U never married, G married, F divorced, E widowed."),
+        ("CIV_VFRA", "Civilstandsdato", "Date of the latest change in marital status. Empty for the never married."),
+        ("FAMILIE_ID", "Familiens identificerende nummer", "Family number. A single person keeps it while single; a couple keeps it while the same two people live together; children at home share it."),
+        ("FAMILIE_TYPE", "Familietype", "Up to 2014: 1 married couple, 3 couple with a joint child, 4 other couple living together, 5 single. From BEF201512: 7 married couple, 3, 4, 9 single, 10 child under 18 not living with a parent."),
+        ("PLADS", "Familiestatus", "Place in the family: 1 identifying person (the woman in a couple, otherwise the oldest), 2 partner, 3 child living at home."),
+        ("ANTPERSF", "Antal personer i familien", "Number of people in the family."),
+        ("ANTBOERNF", "Antal børn i familien", "Number of children living at home: under 25, never married, without children or a partner of their own."),
+        ("MOR_ID", "Moderens Person Id", "Mother's PNR. For many adults it points to a mother who is not in any file (she died before 2008). Empty for immigrants."),
+        ("FAR_ID", "Faderens Person Id", "Father's PNR, with the same gaps; also empty when no father is registered."),
+        ("AEGTE_ID", "Ægtefælle ID", "Spouse's PNR for the married. A few point to a spouse who does not live in the sandbox."),
+        ("E_FAELLE_ID", "E_fælle", "PNR of the other adult in the couple, married or not."),
+        ("IE_TYPE", "Indvandrere, efterkommere, personer med dansk oprindelse", "Origin: 1 Danish origin, 2 immigrant, 3 descendant."),
+        ("OPR_LAND", "Oprindelsesland", "Country of origin, Statistics Denmark's country codes; 5100 is Denmark."),
+    ]),
+    "UDDA": ("Uddannelser (BUE)", "Education: one row per person with a completed education, on 30 September", "UDDA200809 ... UDDA202509", [
+        ("PNR", "Personnummer", "Person identifier."),
+        ("HFAUDD", "Højest fuldførte uddannelse", "Code of the highest completed education. Real codes; the level of each is in hfaudd_levels.csv."),
+        ("HF_VFRA", "Tidspunkt for opnået højst fuldførte uddannelse", "Date the highest completed education was obtained."),
+    ]),
+    "IND": ("Indkomst", "Income: one row per person aged 15 or more on 31 December, amounts for the calendar year in whole kroner", "IND200812 ... IND202512", [
+        ("PNR", "Personnummer", "Person identifier."),
+        ("LOENMV_13", "Lønindkomst i alt", "Wages and salaries."),
+        ("NETOVSKUD_13", "Nettooverskud af selvstændig virksomhed", "Net profit from self-employment; can be negative."),
+        ("ERHVERVSINDK_13", "Erhvervsindkomst", "Earnings. Here LOENMV_13 + NETOVSKUD_13; fees are left out."),
+        ("OFF_OVERFORSEL_13", "Offentlige overførsler", "Public transfers, including public pensions."),
+        ("PRIVAT_PENSION_13", "Udbetalte private pensioner", "Private and labour-market pensions paid out."),
+        ("FORMUEINDK_BRUTTO", "Renteindtægter og realiserede tab/gevinster på værdipapirer", "Gross capital income; can be negative."),
+        ("PERINDKIALT_13", "Personindkomst i alt ekskl. beregnet lejeværdi af egen bolig", "Total income before tax. Here ERHVERVSINDK_13 + OFF_OVERFORSEL_13 + PRIVAT_PENSION_13 + FORMUEINDK_BRUTTO."),
+        ("LEJEV_EGEN_BOLIG", "Beregnet lejeværdi af egen bolig", "Imputed rent for home owners."),
+        ("RENTUDGPR", "Fradragsberettigede renteudgifter", "Interest paid."),
+        ("SKATMVIALT_13", "Skat, arbejdsmarkedsbidrag og særlig pension i alt", "Taxes."),
+        ("DISPON_13", "Indkomst efter skat og renteudgifter tillagt beregnet lejeværdi af egen bolig", "Disposable income. Here PERINDKIALT_13 + LEJEV_EGEN_BOLIG - RENTUDGPR - SKATMVIALT_13."),
+    ]),
+    "DOD": ("Døde i Danmark", "Deaths: one row per person who died, 2008 to 2025", "DOD2025", [
+        ("PNR", "Personnummer", "Person identifier."),
+        ("DODDATO", "Dato for dødsfald", "Date of death."),
+    ]),
+}
+# income variable -> income type in StatBank table INDKP201
+INC = {"LOENMV_13": "115", "NETOVSKUD_13": "120", "OFF_OVERFORSEL_13": "130", "PRIVAT_PENSION_13": "205", "FORMUEINDK_BRUTTO": "225",
+       "LEJEV_EGEN_BOLIG": "245", "RENTUDGPR": "250"}
+
+# Real education codes (HFAUDD) by level; titles as in Statistics Denmark's code list. The mix within a level is STYLISED.
+EDU = {
+    "H10": [("1009", "9. klasse"), ("1010", "10. klasse")],
+    "H20": [("1199", "Stx"), ("1539", "Hf"), ("5090", "Hhx, 3-årig"), ("5080", "Htx, 3-årig")],
+    "H30": [("4283", "Tømrer"), ("4278", "Murer"), ("3248", "Elektriker 1"), ("4424", "Kok"), ("4488", "Frisør"),
+            ("5152", "Social- og sundhedsassistent"), ("5147", "Social- og sundhedshjælper"), ("4978", "Kontor, administration")],
+    "H40": [("4014", "Datamatiker"), ("5143", "Markedsføringsøkonom"), ("5121", "Finansøkonom"), ("4036", "Laborant"), ("4060", "Byggetekniker")],
+    "H50": [("5166", "Sygeplejerske, prof.bach."), ("5444", "Pædagog, prof.bach."), ("5440", "Folkeskolelærer, prof.bach."), ("5127", "Socialrådgiver, prof.bach.")],
+    "H60": [("3304", "Erhvervsøkonomi, bach."), ("3379", "Jura, bach."), ("7062", "Økonomi, bach."), ("7172", "Medicin, bach."),
+            ("3080", "Statskundskab, bach."), ("7153", "Psykologi, bach."), ("3342", "Datalogi, bach.")],
+    "H70": [("5703", "Erhvervsøkonomi, cand.merc."), ("7085", "Jura, cand.jur."), ("7065", "Økonomi, cand.oecon."), ("7170", "Medicin, cand.med."),
+            ("7101", "Statskundskab, cand.scient.pol."), ("7155", "Psykologi, cand.psych."), ("6033", "Datalogi, cand.scient.")],
+    "H80": [("5705", "Erhvervsøkonomi, ph.d."), ("7070", "Økonomi, ph.d."), ("7180", "Sundhedsvidenskab, ph.d."), ("8000", "Naturvidenskab, ph.d."), ("5399", "Teknisk videnskab, ph.d.")],
+}
+LEVELS = list(EDU)
+LEVEL_NAME = {"H10": "Primary school", "H20": "Upper secondary", "H30": "Vocational", "H40": "Short higher education",
+              "H50": "Professional bachelor", "H60": "Bachelor", "H70": "Master", "H80": "PhD"}
+# STYLISED: typical age at completion and the steps taken on the way to each level
+STEP_AGE = {"H10": 16, "H20": 19, "H30": 21, "H40": 22, "H50": 24, "H60": 23, "H70": 25, "H80": 29}
+STEPS = {"H10": ["H10"], "H20": ["H10", "H20"], "H30": ["H10", "H30"], "H40": ["H10", "H20", "H40"], "H50": ["H10", "H20", "H50"],
+         "H60": ["H10", "H20", "H60"], "H70": ["H10", "H20", "H60", "H70"], "H80": ["H10", "H20", "H60", "H70", "H80"]}
+# STYLISED behaviour without a published table behind it
+HOME_AT = {18: 0.85, 19: 0.68, 20: 0.50, 21: 0.36, 22: 0.25, 23: 0.16, 24: 0.10}  # share living with parents on 1 January 2008
+LEAVE = {18: 0.22, 19: 0.32, 20: 0.36, 21: 0.38, 22: 0.40, 23: 0.42, 24: 0.45}     # yearly chance of leaving the parents' home
+
+
+def together(a):   # yearly chance that a single woman moves in with a partner
+    return 0.05 if a < 20 else 0.15 if a < 25 else 0.17 if a < 30 else 0.13 if a < 35 else 0.09 if a < 40 else 0.055 if a < 50 else 0.03 if a < 60 else 0.012 if a < 70 else 0.003
+
+
+def apart(a):      # yearly chance that an unmarried couple moves apart
+    return 0.12 if a < 25 else 0.09 if a < 30 else 0.06 if a < 40 else 0.035 if a < 50 else 0.02
+
+
+COHAB_W = lambda a: 0.15 if a < 20 else 1.0 if a < 25 else 1.6 if a < 30 else 1.2 if a < 35 else 0.8 if a < 40 else 0.5 if a < 50 else 0.3 if a < 60 else 0.15 if a < 70 else 0.05
+RHO_EDU, BIRTH_PARTNERED, BIRTH_SINGLE = 0.4, 1.6, 0.4   # parent-child link in schooling; births tilt towards women in couples
+PARITY = lambda n: (1.0, 2.2, 0.5, 0.2)[n] if n < 4 else 0.05   # a second child is common, a fourth is rare
+
+
+# ---------- small helpers ----------
+def rdate(y):
+    return date(y, 1, 1) + days(R.randrange((date(y + 1, 1, 1) - date(y, 1, 1)).days))
+
+
+def wchoice(items, weights):
+    return R.choices(items, weights=weights, k=1)[0]
+
+
+def alloc(weights, n):
+    """Share n out in proportion to the weights (largest remainders), so the starting population matches the table."""
+    tot = sum(weights)
+    raw = [w * n / tot for w in weights]
+    out = [int(x) for x in raw]
+    for i in sorted(range(len(raw)), key=lambda i: raw[i] - out[i], reverse=True)[:n - sum(out)]:
+        out[i] += 1
+    return out
+
+
+def g5(a):      # age groups of the income table
+    return "80-00" if a >= 80 else f"{a // 5 * 5}-{a // 5 * 5 + 4}"
+
+
+def g10(a):     # age groups of the marriage and divorce tables
+    return "U20" if a < 20 else "70OV" if a >= 70 else f"{a // 10 * 10}{a // 10 * 10 + 9}"
+
+
+_ids = set()
+
+
+def new_pnr(sex):
+    while True:
+        s = f"99{R.randrange(10 ** 7):07d}{R.choice('13579' if sex == 1 else '02468')}"
+        if s not in _ids:
+            _ids.add(s)
+            return s
+
+
+def new_fam():
+    while True:
+        s = str(R.randrange(10 ** 8, 10 ** 9))
+        if s not in _ids:
+            _ids.add(s)
+            return s
+
+
+class P:
+    __slots__ = ("pnr", "sex", "born", "died", "mor", "far", "mom", "dad", "kids", "kom", "bop", "civ", "civd", "partner", "spouse", "aegte",
+                 "home", "fam", "ie", "land", "ez", "level", "path", "perm", "emp", "tr", "se", "own", "cap", "pens", "n", "w")
+
+    def __init__(s, sex, born):
+        s.pnr, s.sex, s.born, s.died = new_pnr(sex), sex, born, None
+        s.mor = s.far = s.aegte = ""
+        s.mom = s.dad = s.partner = s.spouse = s.home = None
+        s.kids, s.kom, s.bop, s.civ, s.civd, s.fam = [], None, None, "U", None, None
+        s.ie, s.land, s.level, s.path = 1, "5100", None, []
+        s.ez = R.gauss(0, 1)
+        s.perm = 0.55 * s.ez + 0.835 * R.gauss(0, 1)
+        s.emp, s.tr, s.se, s.own, s.cap, s.pens = (R.gauss(0, 1) for _ in range(6))
+        s.w = 0.5   # had wages last year: 1 yes, 0 no, 0.5 not known yet
+
+    def age(s, y):   # age on 31 December of year y
+        return y - s.born.year
+
+
+# ---------- rates from the published tables ----------
+def pop(y, sex, a):
+    """People of a sex and age on 1 January, averaged over the start and the end of the year."""
+    f = lambda yy: sum(C["pop"][str(yy)][str(sex)][c][min(a, 125)] for c in "UGEF")
+    return (f(y) + f(y + 1)) / 2
+
+
+def death_rate(y, sex, a):
+    l = C["survivors"][f"{y - 1}:{y}"][SX[sex]]
+    if a >= 99:
+        return min(0.6, 1.08 * (1 - l[99] / l[98]))   # the table ends at 99
+    return 1 - l[a + 1] / l[a]
+
+
+def birth_rate(y, a):
+    b = C["births"][str(y)]
+    return (b["D"].get(str(a), 0) + b["P"].get(str(a), 0)) / max(pop(y, 2, a), 1)
+
+
+def move_rate(y, sex, a):
+    a = min(a, 98)
+    return C["moves"][str(y)][SX[sex]][a] / max(pop(y, sex, a), 1)
+
+
+KOMS = sorted(C["kom"])
+KOM_W = [C["kom"][k][1] for k in KOMS]
+MAGES = list(range(15, 50))
+MAGE_W = [C["births"]["2008"]["D"].get(str(a), 0) + C["births"]["2008"]["P"].get(str(a), 0) for a in MAGES]
+IMM_SHARE = {}
+for _s in ("1", "2"):
+    for _g, _o in C["origin"][_s].items():
+        IMM_SHARE[(_s, _g)] = _o.get("4", 0) / max(sum(_o.values()), 1)
+
+
+def edu_shares(p):
+    """Final education of a cohort: read from the table when the cohort is in its late thirties, or as late as the table allows."""
+    b = p.born.year
+    y = min(Y1, max(Y0, b + 37))
+    a = min(max(y - b, 30), 69)
+    d = C["education"][str(y)][SX[p.sex]][f"{a // 5 * 5}-{a // 5 * 5 + 4}"]
+    lv = {k: d.get(k, 0) for k in LEVELS}
+    lv["H20"] += d.get("H35", 0)
+    unknown = d.get("H90", 0) / max(sum(lv.values()) + d.get("H90", 0), 1)
+    return lv, unknown
+
+
+def set_education(p):
+    """Level from the person's schooling rank, then the dated steps on the way there."""
+    lv, unknown = edu_shares(p)
+    if p.ie == 2:   # 'not stated' in the table is given to immigrants only (STYLISED)
+        g = min(p.age(Y0 - 1) // 5 * 5, 95)
+        if R.random() < min(0.8, unknown / max(IMM_SHARE.get((str(p.sex), f"{g}-{g + 4}"), 0.05), 0.02)):
+            p.level, p.path = None, []
+            return
+    u, acc, tot = ND.cdf(p.ez), 0.0, sum(lv.values())
+    for k in LEVELS:
+        acc += lv[k] / tot
+        if u <= acc:
+            break
+    p.level = k
+    field, gap, d, path = R.randrange(7), R.choice([0, 0, 0, 1, 1, 2]), None, []
+    for s in STEPS[k]:
+        a = STEP_AGE[s] + (gap if s != "H10" else 0) + (R.choice([0, 0, 1]) if s in ("H30", "H40", "H50", "H70", "H80") else 0)
+        nd = date(p.born.year + a, 6, R.randint(15, 30))
+        d = nd if d is None or nd > d else date(d.year + 1, 6, R.randint(15, 30))
+        code = EDU[s][field][0] if s in ("H60", "H70") else R.choice(EDU[s])[0]
+        path.append((d, code, s))
+    p.path = path
+
+
+def hfaudd(p, on):
+    best = None
+    for step in p.path:
+        if step[0] <= on:
+            best = step
+    return best
+
+
+# ---------- the population on 1 January 2008 ----------
+ALL, LOG = [], defaultdict(Counter)
+GHOSTS = defaultdict(list)   # mothers who died before 2008, by birth year: [mother id, father id, father, children]
+
+
+def couple(w, m, married, d=None):
+    w.partner, m.partner = m, w
+    w.fam = m.fam = new_fam()
+    w.home = m.home = None
+    if married:
+        marry(w, m, d)
+
+
+def marry(w, m, d):
+    w.spouse, m.spouse, w.aegte, m.aegte = m, w, m.pnr, w.pnr
+    w.civ = m.civ = "G"
+    w.civd = m.civd = d
+
+
+def move(p, kom, d):
+    """Move a person and the children living with them."""
+    for q in [p] + [k for k in p.kids if k.home is p]:
+        q.kom, q.bop = kom, d
+
+
+def init():
+    p8 = C["pop"]["2008"]
+    cells = [(int(s), a, c, p8[s][c][a]) for s in ("1", "2") for c in "UGEF" for a in range(126) if p8[s][c][a]]
+    for (sex, a, civ, _), k in zip(cells, alloc([x[3] for x in cells], N0)):
+        for _ in range(k):
+            p = P(sex, rdate(Y0 - 1 - a))
+            p.civ = civ
+            ALL.append(p)
+    R.shuffle(ALL)
+    A = lambda p: p.age(Y0 - 1)
+    for p in ALL:   # origin
+        g = "100OV" if A(p) >= 100 else f"{A(p) // 5 * 5}-{A(p) // 5 * 5 + 4}"
+        o = C["origin"][str(p.sex)][g]
+        p.ie = {"5": 1, "4": 2, "3": 3}[wchoice(["5", "4", "3"], [o.get(k, 0) for k in ("5", "4", "3")])]
+        if p.ie != 1:
+            lst = C["origin_country"]["4" if p.ie == 2 else "3"]
+            p.land = wchoice([x[0] for x in lst], [x[2] for x in lst])
+    # who lives with their parents
+    athome = [p for p in ALL if A(p) < 18 or (p.civ == "U" and A(p) in HOME_AT and R.random() < HOME_AT[A(p)])]
+    home = set(map(id, athome))
+    adults = [p for p in ALL if id(p) not in home]
+    # married couples: pair husbands and wives by age; the few left over have a spouse outside the sandbox
+    men = sorted((p for p in adults if p.sex == 1 and p.civ == "G"), key=lambda p: A(p) + R.gauss(0, 3))
+    women = sorted((p for p in adults if p.sex == 2 and p.civ == "G"), key=lambda p: A(p) + 2.3 + R.gauss(0, 3))
+    for w, m in zip(women, men):
+        if abs(A(m) - A(w)) < 25:
+            d = rdate(max(min(w.born.year, m.born.year) + 22, Y0 - 1 - R.randrange(0, max(1, min(A(w), A(m)) - 20))))
+            couple(w, m, True, min(d, date(Y0 - 1, 12, 31)))
+    for p in adults:
+        if p.civ in "GFE":
+            if p.civd is None:
+                p.civd = rdate(R.randint(min(p.born.year + 22, Y0 - 1), Y0 - 1))
+            if p.civ == "G" and p.spouse is None:
+                p.aegte = new_pnr(3 - p.sex)
+    # couples living together unmarried: as many as the family table implies
+    fam = C["families"]["2008"]
+    n_c = round(N0 * (fam.get("SL", 0) + fam.get("SB", 0)) / sum(sum(p8[s][c]) for s in p8 for c in p8[s]))
+    singles_m = defaultdict(list)
+    for p in adults:
+        if p.sex == 1 and p.partner is None and p.civ != "G" and A(p) >= 18:
+            singles_m[A(p)].append(p)
+    cand = [p for p in adults if p.sex == 2 and p.partner is None and p.civ != "G" and A(p) >= 18]
+    order = sorted(cand, key=lambda p: R.random() ** (1 / COHAB_W(A(p))), reverse=True)   # weighted draw without replacement
+    made = 0
+    for w in order:
+        if made >= n_c:
+            break
+        ages = [a for a in range(A(w) - 4, A(w) + 10) if singles_m.get(a)]
+        if ages:
+            a = wchoice(ages, [math.exp(-abs(a - A(w) - 2) / 3) for a in ages])
+            couple(w, singles_m[a].pop(R.randrange(len(singles_m[a]))), False)
+            made += 1
+    for p in adults:
+        if p.fam is None:
+            p.fam = new_fam()
+    for p in adults:   # where they live, and since when
+        if p.kom is None:
+            k = wchoice(KOMS, KOM_W)
+            d = date(Y0 - 1, 12, 31) - days(int(min(R.expovariate(1 / 7), max(A(p) - 17, 0.2)) * 365))
+            for q in (p, p.partner):
+                if q is not None:
+                    q.kom, q.bop = k, max(d, q.born)
+    # children at home get a mother and a father
+    women_by_age = defaultdict(list)
+    men_by_age = defaultdict(list)
+    for p in adults:
+        (women_by_age if p.sex == 2 else men_by_age)[A(p)].append(p)
+    for c in sorted(athome, key=A, reverse=True):
+        mother = None
+        for _ in range(40):
+            cs = women_by_age.get(A(c) + wchoice(MAGES, MAGE_W), [])
+            if cs:
+                mother = wchoice(cs, [PARITY(len(w.kids)) * (2.5 if w.partner else 1) for w in cs])
+                break
+        if mother is None:
+            mother = R.choice([w for a in range(A(c) + 16, A(c) + 49) for w in women_by_age.get(a, [])])
+        father, pt = None, mother.partner
+        if pt is not None and A(pt) >= A(c) + 16 and R.random() < 0.85:
+            father = pt
+        elif R.random() < 0.8:
+            ms = [m for a in range(A(mother) - 3, A(mother) + 9) for m in men_by_age.get(a, []) if m is not pt and a >= A(c) + 16]
+            father = R.choice(ms) if ms else None
+        child_of(c, mother, father)
+        c.home, c.kom, c.bop, c.fam = mother, mother.kom, max(mother.bop, c.born), None
+        if mother.ie == 1 or (father is not None and father.ie == 1):
+            c.ie, c.land = 1, "5100"
+        else:
+            c.ie, c.land = (2 if c.ie == 2 else 3), mother.land
+    # adults get parents too: a living person of the right age, or a mother and father who died before 2008
+    lf, lm = C["survivors"]["2007:2008"]["K"], C["survivors"]["2007:2008"]["M"]
+    for p in sorted(adults, key=A):
+        if p.ie == 2:
+            continue
+        m_at = wchoice(MAGES, MAGE_W)
+        mother = father = None
+        if A(p) + m_at <= 99 and R.random() < lf[A(p) + m_at] / lf[m_at]:
+            cs = [w for a in (A(p) + m_at, A(p) + m_at + 1, A(p) + m_at - 1) for w in women_by_age.get(a, []) if len(w.kids) < 5]
+            if cs:
+                mother = wchoice(cs, [PARITY(len(w.kids)) for w in cs])
+        if mother is not None:
+            sp = mother.spouse
+            if sp is not None and A(sp) >= A(p) + 16 and R.random() < 0.75:
+                father = sp
+        f_at = max(16, round(m_at + R.gauss(2.5, 3.5)))
+        if mother is None:
+            pool = [g for b in (p.born.year - m_at - 1, p.born.year - m_at, p.born.year - m_at + 1) for g in GHOSTS[b] if g[3] < 4]
+            if pool and R.random() < 0.5:   # a sibling of someone already placed
+                g = R.choice(pool)
+            else:
+                g = [new_pnr(2), None, None, 0]
+                GHOSTS[p.born.year - m_at].append(g)
+                if A(p) + f_at <= 99 and R.random() < lm[A(p) + f_at] / lm[f_at]:
+                    cs = [m for a in (A(p) + f_at, A(p) + f_at + 1, A(p) + f_at - 1) for m in men_by_age.get(a, [])]
+                    g[2] = R.choice(cs) if cs else None
+                g[1] = g[2].pnr if g[2] is not None else new_pnr(1)
+            g[3] += 1
+            p.mor, p.far, p.dad = g[0], g[1], g[2]
+            if g[2] is not None:
+                g[2].kids.append(p)
+        else:
+            if father is None and A(p) + f_at <= 99 and R.random() < lm[A(p) + f_at] / lm[f_at]:
+                cs = [m for a in (A(p) + f_at, A(p) + f_at + 1, A(p) + f_at - 1) for m in men_by_age.get(a, []) if m is not mother.partner]
+                father = R.choice(cs) if cs else None
+            child_of(p, mother, father)
+            if father is None:
+                p.far = new_pnr(1)
+    for p in ALL:
+        inherit(p)
+        set_education(p)
+
+
+def child_of(c, mother, father):
+    c.mom, c.mor = mother, mother.pnr
+    mother.kids.append(c)
+    if father is not None:
+        c.dad, c.far = father, father.pnr
+        father.kids.append(c)
+
+
+def inherit(c):
+    """Schooling rank and earnings potential run in families (STYLISED strength)."""
+    ps = [q for q in (c.mom, c.dad) if q is not None]
+    if ps:
+        c.ez = RHO_EDU * sum(q.ez for q in ps) / len(ps) + math.sqrt(1 - RHO_EDU ** 2) * R.gauss(0, 1)
+        c.perm = 0.45 * c.ez + 0.25 * sum(q.perm for q in ps) / len(ps) + 0.8 * R.gauss(0, 1)
+
+
+# ---------- one year of events ----------
+def single_again(p):
+    p.partner = None
+    p.fam = new_fam()
+
+
+def die(p, d, y):
+    p.died = d
+    q = p.partner
+    if q is not None:
+        if p.spouse is q:
+            q.civ, q.civd, q.spouse, q.aegte = "E", d, None, ""
+        single_again(q)
+    for k in p.kids:
+        if k.home is p:
+            other = k.dad if k.mom is p else k.mom
+            if other is not None and other.died is None:
+                k.home = other
+                if k.kom != other.kom:
+                    k.kom, k.bop = other.kom, d
+            else:
+                k.home, k.fam = None, new_fam()   # no parent left; under 18 this is a child not living with a parent
+    LOG[y]["deaths"] += 1
+
+
+def leave_home(p, d, y, far=None):
+    p.home, p.fam = None, new_fam()
+    if far if far is not None else R.random() < 0.45:   # STYLISED: nearly half leave for another municipality
+        p.kom = wchoice(KOMS, KOM_W)
+    p.bop = d
+    LOG[y]["left_home"] += 1
+
+
+def year(y, living):
+    # deaths
+    for p in living:
+        if R.random() < death_rate(y, p.sex, p.age(y)):
+            die(p, rdate(y), y)
+    living = [p for p in living if p.died is None]
+    # births
+    by_age = defaultdict(list)
+    for p in living:
+        if p.sex == 2 and 15 <= p.age(y) <= 49:
+            by_age[p.age(y)].append(p)
+    boys = sum(C["births"][str(y)]["D"].values()) / (sum(C["births"][str(y)]["D"].values()) + sum(C["births"][str(y)]["P"].values()))
+    men = defaultdict(list)
+    for p in living:
+        if p.sex == 1 and p.partner is None and p.home is None and p.age(y) >= 17:
+            men[p.age(y)].append(p)
+    born = []
+    for a, ws in by_age.items():
+        tilt = {id(w): (BIRTH_PARTNERED if w.partner is not None else BIRTH_SINGLE) * PARITY(len(w.kids)) for w in ws}
+        mix = sum(tilt.values()) / len(ws)   # the tilts leave the published rate for the age unchanged
+        for w in ws:
+            if R.random() < birth_rate(y, a) * tilt[id(w)] / mix:
+                d = rdate(y)
+                c = P(1 if R.random() < boys else 2, d)
+                father = w.partner
+                if father is None and R.random() < 0.85:
+                    ms = [m for aa in range(a - 3, a + 9) for m in men.get(aa, [])]
+                    father = R.choice(ms) if ms else None
+                child_of(c, w, father)
+                if w.home is not None:
+                    leave_home(w, d, y, far=False)
+                c.home, c.kom, c.bop = w, w.kom, d
+                if w.ie == 1 or (father is not None and father.ie == 1):
+                    c.ie, c.land = 1, "5100"
+                else:
+                    c.ie, c.land = 3, w.land
+                inherit(c)
+                set_education(c)
+                born.append(c)
+                LOG[y]["births"] += 1
+    ALL.extend(born)
+    living += born
+    # couples: divorce and moving apart
+    for w in living:
+        m = w.partner
+        if w.sex != 2 or m is None:
+            continue
+        married = w.spouse is m
+        if married:
+            pr = (C["divorce"][str(y)]["2"][g10(w.age(y))] + C["divorce"][str(y)]["1"][g10(m.age(y))]) / 2000
+        else:
+            pr = apart(w.age(y)) * (0.6 if any(k.dad is m for k in w.kids) else 1)
+        if R.random() < pr:
+            d = rdate(y)
+            if married:
+                for q in (w, m):
+                    q.civ, q.civd, q.spouse, q.aegte = "F", d, None, ""
+                LOG[y]["divorces"] += 1
+            else:
+                LOG[y]["moved_apart"] += 1
+            kids = [k for k in dict.fromkeys(w.kids + m.kids) if k.home in (w, m)]
+            single_again(w)
+            single_again(m)
+            mover = m if R.random() < 0.7 else w
+            for k in kids:   # a child stays with its own parent; with both parents in the couple, mostly with the mother
+                k.home = (w if R.random() < 0.85 else m) if (k.mom is w and k.dad is m) else (w if k.mom is w else m)
+            move(mover, wchoice(KOMS, KOM_W) if R.random() < 0.25 else mover.kom, d)
+    # weddings: couples living together marry at the published rate for unmarried women of the same age
+    unm, coh = Counter(), Counter()
+    for p in living:
+        if p.sex == 2 and p.civ != "G" and p.age(y) >= 18:
+            unm[g10(p.age(y))] += 1
+            coh[g10(p.age(y))] += p.partner is not None
+    for w in living:
+        m = w.partner
+        if w.sex == 2 and m is not None and w.spouse is None and m.spouse is None and w.civ != "G" and m.civ != "G":
+            g = g10(w.age(y))
+            if R.random() < min(0.6, C["marry"][str(y)]["2"][g] / 1000 * unm[g] / max(coh[g], 1)):
+                marry(w, m, rdate(y))
+                LOG[y]["weddings"] += 1
+    # moving in together
+    free = defaultdict(list)
+    for p in living:
+        if p.sex == 1 and p.partner is None and p.civ != "G" and p.age(y) >= 18:
+            free[p.age(y)].append(p)
+    for w in living:
+        a = w.age(y)
+        if w.sex == 2 and w.partner is None and w.civ != "G" and a >= 18 and R.random() < together(a):
+            cs = [m for aa in range(a - 6, a + 13) for m in free.get(aa, []) if m is not w.dad and m.mom is not w and (m.mom is None or m.mom is not w.mom)]
+            if not cs:
+                continue
+            m = wchoice(cs, [math.exp(-abs(m.age(y) - a - 2) / 3) * (3 if m.kom == w.kom else 1) for m in cs])
+            free[m.age(y)].remove(m)
+            d = rdate(y)
+            stay, mover = (w, m) if R.random() < 0.5 else (m, w)
+            kids = [k for q in (w, m) for k in q.kids if k.home is q]
+            w.partner, m.partner = m, w
+            w.fam = m.fam = new_fam()
+            for q in (w, m):
+                if q.home is not None:
+                    q.home = None
+                    LOG[y]["left_home"] += 1
+            stay.bop = d if stay.bop is None else stay.bop
+            move(mover, stay.kom, d)
+            LOG[y]["moved_in_together"] += 1
+    # leaving the parents' home
+    for p in living:
+        if p.home is not None:
+            a = p.age(y)
+            if a >= 25 or (a in LEAVE and R.random() < LEAVE[a]):
+                leave_home(p, rdate(y), y)
+    # moves between municipalities: one draw per family, at the rate for the identifying person's age and sex
+    for p in living:
+        if p.home is None and (p.partner is None or p.sex == 2) and R.random() < move_rate(y, p.sex, p.age(y)):
+            k = wchoice(KOMS, KOM_W)
+            if k != p.kom:
+                d = rdate(y)
+                for q in (p, p.partner):
+                    if q is not None:
+                        move(q, k, d)
+                        LOG[y]["moves"] += 1 + sum(1 for c in q.kids if c.home is q)
+    return living
+
+
+# ---------- writing the registers ----------
+def bef(y, living):
+    fams = defaultdict(list)
+    for p in living:
+        if p.home is not None:
+            assert p.home.died is None and p.age(y) < 25 and p.civ == "U" and not p.kids and p.partner is None, "child at home breaks the rules"
+            p.kom = p.home.kom
+        fams[p.home.fam if p.home is not None else p.fam].append(p)
+    new_codes = y >= 2015   # the family types were recoded from the file for 31 December 2015
+    rows = []
+    for fid, ms in fams.items():
+        heads = [p for p in ms if p.home is None]
+        assert 1 <= len(heads) <= 2, "a family has one or two adults"
+        kids = len(ms) - len(heads)
+        if len(heads) == 2:
+            w = next(p for p in heads if p.sex == 2)
+            m = w.partner
+            ftype = (7 if new_codes else 1) if w.spouse is m else 3 if any(k.dad is m for k in w.kids) else 4
+            ident = w
+        else:
+            ident = heads[0]
+            ftype = (10 if ident.age(y) < 18 else 9) if new_codes else 5
+        for p in ms:
+            plads = 3 if p.home is not None else 1 if p is ident else 2
+            rows.append([p.pnr, p.born.isoformat(), p.age(y), p.sex, p.kom, C["kom"][p.kom][2], p.bop.isoformat(), p.civ,
+                         p.civd.isoformat() if p.civd and p.civ != "U" else "", fid, ftype, plads, len(ms), kids, p.mor, p.far, p.aegte,
+                         p.partner.pnr if p.partner is not None else "", p.ie, p.land])
+    rows.sort(key=lambda r: r[0])
+    return rows
+
+
+def udda(y, everyone):
+    ref = date(y, 9, 30)
+    rows = []
+    for p in everyone:
+        if p.born <= ref and (p.died is None or p.died > ref):
+            h = hfaudd(p, ref)
+            if h is not None:
+                rows.append([p.pnr, h[1], h[0].isoformat()])
+    rows.sort(key=lambda r: r[0])
+    return rows
+
+
+def qfun(c, signed=False):
+    """Quantile function of an income among those who have it, built to pass through the published quartiles and median
+    and to give the published mean. Between the quartiles it is a straight line; the bottom and top quarters are power curves."""
+    q1, m, q3, mean = (c.get(k) for k in ("q1_with", "median_with", "q3_with", "mean_with"))
+    if None in (q1, m, q3, mean):
+        return None
+    if not q1 <= m <= q3:
+        return lambda u: mean
+    clamp = lambda x, lo, hi: max(lo, min(hi, x))
+    low = q1 - 2 * max(m - q1, abs(q1) / 2, 1) if signed else 0.0           # the smallest value
+    cb = clamp((m - q1) / (q1 - low), 0.25, 4) if q1 > low else 1.0
+    below = low + (q1 - low) / (cb + 1)                                      # mean of the bottom quarter
+    top = (mean - 0.25 * (below + (q1 + m) / 2 + (m + q3) / 2)) / 0.25       # mean the top quarter must have
+    if top <= q3:                                                            # the mean is lower than the quartiles allow: keep the quartiles
+        top = q3 + 0.05 * max(q3 - m, 1)
+    ct = clamp(2 * (top - q3) / max(q3 - m, 1e-9), 0.3, 6)
+
+    def q(u):
+        if u < 0.25:
+            return low + (q1 - low) * (u / 0.25) ** cb
+        if u < 0.5:
+            return q1 + (m - q1) * (u - 0.25) / 0.25
+        if u < 0.75:
+            return m + (q3 - m) * (u - 0.5) / 0.25
+        return q3 + (top - q3) * (ct + 1) * ((u - 0.75) / 0.25) ** ct
+    return q
+
+
+def ind(y, living):
+    for p in living:   # each person's luck moves slowly from year to year (STYLISED)
+        p.emp = 0.85 * p.emp + 0.527 * R.gauss(0, 1)
+        p.tr = 0.8 * p.tr + 0.6 * R.gauss(0, 1)
+        p.se = 0.93 * p.se + 0.37 * R.gauss(0, 1)
+        p.own = 0.97 * p.own + 0.243 * R.gauss(0, 1)
+        stud = 1 if p.path and p.path[-1][0].year > y and p.age(y) >= 16 else 0   # still on the way to the final education
+        baby = [k.born.year for k in p.kids if k.born.year in (y, y - 1)]            # a child born this year or last
+        leave = (1.0 if y in baby else 0.5 if baby else 0) if p.sex == 2 else (0.3 if y in baby else 0)
+        teen = 0.35 * (p.age(y) - 17) if p.age(y) < 20 else 0                        # a 15-year-old earns less than a 19-year-old
+        p.n = [R.gauss(0, 1) for _ in range(7)] + [stud, leave, teen]
+    pt = lambda p: 0.6 if p.partner is not None else 0
+    # who has each income, and who has more of it: students earn little and get grants, a birth means leave (STYLISED)
+    has = {"LOENMV_13": lambda p: 0.6 * p.perm + 0.8 * p.emp - 0.3 * p.n[7] + p.n[9] + 1.4 * (p.w - 0.5), "NETOVSKUD_13": lambda p: p.se,
+           "OFF_OVERFORSEL_13": lambda p: -(0.5 * p.perm + p.emp) + 0.4 * p.n[1] + 2.5 * p.n[7] * (p.age(y) >= 18) + 2.5 * p.n[8],
+           "PRIVAT_PENSION_13": lambda p: 0.5 * p.perm + 0.9 * p.pens,
+           "FORMUEINDK_BRUTTO": lambda p: p.cap + 0.3 * p.perm, "LEJEV_EGEN_BOLIG": lambda p: p.own + 0.4 * p.perm + pt(p),
+           "RENTUDGPR": lambda p: p.own + 0.3 * p.n[5] + pt(p)}
+    amt = {"LOENMV_13": lambda p: 0.85 * p.perm + 0.3 * p.tr + 0.2 * p.emp - 1.6 * p.n[7] - 0.9 * p.n[8] + p.n[9], "NETOVSKUD_13": lambda p: 0.6 * p.perm + 0.8 * p.n[0],
+           "OFF_OVERFORSEL_13": lambda p: (0.3 * p.n[2] if p.n[7] else -(0.6 * p.perm + 0.8 * p.emp) + 0.5 * p.n[2]) + 0.8 * p.n[8],
+           "PRIVAT_PENSION_13": lambda p: 0.7 * p.perm + 0.7 * p.pens,
+           "FORMUEINDK_BRUTTO": lambda p: p.cap + 0.3 * p.perm + 0.3 * p.n[3], "LEJEV_EGEN_BOLIG": lambda p: 0.6 * p.own + 0.5 * p.perm + 0.4 * p.n[4],
+           "RENTUDGPR": lambda p: 0.5 * p.own + 0.4 * p.perm + 0.5 * p.n[6]}
+    cells = defaultdict(list)
+    for p in living:
+        if p.age(y) >= 15:
+            cells[(p.sex, g5(p.age(y)))].append(p)
+    rows = []
+    for (sex, g), L in cells.items():
+        cal = C["income"][str(y)][SX[sex]][g]
+        v = {p.pnr: dict.fromkeys(INC, 0) for p in L}
+        for var, t in INC.items():
+            c = cal.get(t) or {}
+            if not c.get("people_all") or not c.get("people_with"):
+                continue
+            q = qfun(c, signed=var in ("NETOVSKUD_13", "FORMUEINDK_BRUTTO"))
+            k = min(len(L), round(c["people_with"] / c["people_all"] * len(L)))
+            if q is None or k == 0:
+                continue
+            chosen = sorted(sorted(L, key=has[var], reverse=True)[:k], key=amt[var])
+            for r, p in enumerate(chosen):
+                v[p.pnr][var] = round(q((r + 0.5) / k))
+        tot = {}
+        for p in L:
+            x = v[p.pnr]
+            x["ERHVERVSINDK_13"] = x["LOENMV_13"] + x["NETOVSKUD_13"]
+            tot[p.pnr] = x["PERINDKIALT_13"] = x["ERHVERVSINDK_13"] + x["OFF_OVERFORSEL_13"] + x["PRIVAT_PENSION_13"] + x["FORMUEINDK_BRUTTO"]
+        # taxes: a flat rate above an allowance (STYLISED shape), set so that the average matches the published average tax
+        allow = 0.15 * sorted(tot.values())[len(tot) // 2]
+        base = sum(max(0, t - allow) for t in tot.values()) / len(L)
+        rate = min(0.7, ((cal.get("255") or {}).get("mean_all") or 0) / base) if base > 0 else 0
+        for p in L:
+            x = v[p.pnr]
+            x["SKATMVIALT_13"] = round(rate * max(0, tot[p.pnr] - allow))
+            x["DISPON_13"] = x["PERINDKIALT_13"] + x["LEJEV_EGEN_BOLIG"] - x["RENTUDGPR"] - x["SKATMVIALT_13"]
+            p.w = 1 if x["LOENMV_13"] > 0 else 0   # people who worked last year mostly work this year
+            rows.append([p.pnr] + [x[n] for n, _, _ in SCHEMA["IND"][3][1:]])
+    rows.sort(key=lambda r: r[0])
+    return rows
+
+
+# ---------- run, check, write ----------
+def checks(files):
+    """Things that must hold in any register extract; the run stops if one fails."""
+    seen_dead = {r[0]: r[1] for r in files["DOD2025"]}
+    sex = {}
+    for name, rows in files.items():
+        assert len({r[0] for r in rows}) == len(rows), f"{name}: a person appears twice"
+        if name.startswith("BEF"):
+            y = int(name[3:7])
+            ids = {r[0]: r for r in rows}
+            for r in rows:
+                sex[r[0]] = r[3]
+                assert r[0] not in seen_dead or seen_dead[r[0]] > f"{y}-12-31", f"{name}: a dead person is listed"
+                for other, col in ((r[17], 17), (r[16], 16)):
+                    if other in ids:
+                        assert ids[other][col] == r[0], f"{name}: partner links do not match"
+                if r[14] in ids:
+                    assert ids[r[14]][3] == 2 and ids[r[14]][2] - r[2] >= 13, f"{name}: implausible mother"
+                if r[15] in ids:
+                    assert ids[r[15]][3] == 1 and ids[r[15]][2] - r[2] >= 13, f"{name}: implausible father"
+            size = Counter(r[9] for r in rows)
+            assert all(size[r[9]] == r[12] for r in rows), f"{name}: family size does not match"
+        if name.startswith("IND"):
+            b = {r[0]: r for r in files["BEF" + name[3:]]}
+            for r in rows:
+                assert r[0] in b and b[r[0]][2] >= 15, f"{name}: income for someone not in BEF or under 15"
+                assert r[3] == r[1] + r[2] and r[7] == r[3] + r[4] + r[5] + r[6] and r[11] == r[7] + r[8] - r[9] - r[10], f"{name}: sums do not add up"
+    return True
+
+
+def main():
+    init()
+    living = list(ALL)
+    files = {f"BEF{Y0 - 1}12": bef(Y0 - 1, living)}
+    for y in range(Y0, Y1 + 1):
+        living = year(y, living)
+        files[f"UDDA{y}09"] = udda(y, ALL)
+        files[f"BEF{y}12"] = bef(y, living)
+        files[f"IND{y}12"] = ind(y, living)
+        LOG[y]["population"] = len(living)
+    files[f"DOD{Y1}"] = sorted([p.pnr, p.died.isoformat()] for p in ALL if p.died is not None)
+    checks(files)
+    out = os.path.join(HERE, "out")
+    os.makedirs(out, exist_ok=True)
+    for f in os.listdir(out):
+        os.remove(os.path.join(out, f))
+    header = lambda name: [v[0] for v in SCHEMA["".join(ch for ch in name if ch.isalpha())][3]]
+    texts = {}
+    for name, rows in files.items():
+        buf = io.StringIO()
+        w = csv.writer(buf, lineterminator="\n")
+        w.writerow(header(name))
+        w.writerows(rows)
+        texts[name + ".csv"] = buf.getvalue()
+    buf = io.StringIO()
+    w = csv.writer(buf, lineterminator="\n")
+    w.writerow(["register", "variable", "label_dst", "in_the_sandbox"])
+    for reg, (_, _, _, vs) in SCHEMA.items():
+        w.writerows([reg, *v] for v in vs)
+    texts["variables.csv"] = buf.getvalue()
+    buf = io.StringIO()
+    w = csv.writer(buf, lineterminator="\n")
+    w.writerow(["HFAUDD", "title", "level", "level_name"])
+    for lv, codes in EDU.items():
+        w.writerows([c, t, lv, LEVEL_NAME[lv]] for c, t in codes)
+    texts["hfaudd_levels.csv"] = buf.getvalue()
+    buf = io.StringIO()
+    w = csv.writer(buf, lineterminator="\n")
+    w.writerow(["KOM", "name", "REG"])
+    w.writerows([k, C["kom"][k][0], C["kom"][k][2]] for k in KOMS)
+    texts["kom.csv"] = buf.getvalue()
+    texts["README.md"] = open(os.path.join(HERE, "README.md")).read()
+    for name, t in texts.items():
+        open(os.path.join(out, name), "w").write(t)
+    zpath = os.path.join(ROOT, "files", "sandbox", f"dst-sandbox-v{VERSION}.zip")
+    os.makedirs(os.path.dirname(zpath), exist_ok=True)
+    with zipfile.ZipFile(zpath, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
+        for name in sorted(texts):   # fixed dates so that the same run gives the same zip
+            z.writestr(zipfile.ZipInfo(f"dst-sandbox-v{VERSION}/{name}", date_time=(2026, 1, 1, 0, 0, 0)), texts[name], zipfile.ZIP_DEFLATED, 9)
+    summary(files, living, zpath)
+
+
+def summary(files, living, zpath):
+    """Numbers for the page, and the comparison with the published tables printed to the screen."""
+    S = {"version": VERSION, "seed": SEED, "start": N0, "years": [Y0, Y1], "people_ever": len(ALL), "zip_mb": round(os.path.getsize(zpath) / 1e6, 1),
+         "rows": {k: sum(len(v) for n, v in files.items() if n.startswith(k)) for k in SCHEMA}, "n_files": len(files),
+         "tables": C["tables"], "retrieved": C["retrieved"],
+         "by_year": [{"year": y, **{k: LOG[y][k] for k in ("population", "births", "deaths", "weddings", "divorces", "moved_in_together", "moved_apart", "left_home", "moves")}}
+                     for y in range(Y0, Y1 + 1)],
+         "schema": {reg: {"title": t, "what": w, "files": f, "vars": [list(v) for v in vs]} for reg, (t, w, f, vs) in SCHEMA.items()}}
+    # sandbox against Denmark
+    fit = []
+    dk = lambda y, f: sum(C["pop"][str(y)][s][c][a] for s in ("1", "2") for c in "UGEF" for a in range(126) if f(int(s), a, c)) / \
+        sum(C["pop"][str(y)][s][c][a] for s in ("1", "2") for c in "UGEF" for a in range(126))
+    for y in (Y0 - 1, Y1):
+        rows = files[f"BEF{y}12"]
+        sb = lambda f: sum(1 for r in rows if f(r[3], r[2], r[7])) / len(rows)
+        for label, f in (("under 18", lambda s, a, c: a < 18), ("aged 65 or more", lambda s, a, c: a >= 65), ("married", lambda s, a, c: c == "G")):
+            fit.append({"what": f"Share {label}", "when": f"1 January {y + 1}", "sandbox": round(100 * sb(f), 1), "denmark": round(100 * dk(y + 1, f), 1), "unit": "%"})
+    for y in (Y0, Y1):
+        rows = files[f"IND{y}12"]
+        ages = {r[0]: (r[3], r[2]) for r in files[f"BEF{y}12"]}
+        for t, col, label in (("115", 1, "Average wages, everyone aged 15 or more"), ("100", 11, "Average disposable income, everyone aged 15 or more")):
+            num = den = 0
+            for s in ("M", "K"):
+                for g, c in C["income"][str(y)][s].items():
+                    if c.get(t, {}).get("mean_all") is not None:
+                        num += c[t]["mean_all"] * c[t]["people_all"]
+                        den += c[t]["people_all"]
+            fit.append({"what": label, "when": str(y), "sandbox": round(sum(r[col] for r in rows) / len(rows) / 1000), "denmark": round(num / den / 1000), "unit": "thousand kr."})
+    S["fit"] = fit
+    # a few lives to follow on the page
+    bef_by = {n: {r[0]: r for r in rows} for n, rows in files.items() if n.startswith("BEF")}
+    ind_by = {n: {r[0]: r for r in rows} for n, rows in files.items() if n.startswith("IND")}
+    udd_by = {n: {r[0]: r for r in rows} for n, rows in files.items() if n.startswith("UDDA")}
+
+    def life(p, why):
+        rows = []
+        for y in range(Y0 - 1, Y1 + 1):
+            b = bef_by[f"BEF{y}12"].get(p.pnr)
+            if b is None:
+                continue
+            i = ind_by.get(f"IND{y}12", {}).get(p.pnr)
+            u = udd_by.get(f"UDDA{y}09", {}).get(p.pnr)
+            rows.append({"year": y, "ALDER": b[2], "KOM": b[4], "kom_name": C["kom"][b[4]][0], "CIVST": b[7], "FAMILIE_TYPE": b[10], "PLADS": b[11], "ANTPERSF": b[12],
+                         "ANTBOERNF": b[13], "HFAUDD": u[1] if u else "", "LOENMV_13": i[1] if i else None, "OFF_OVERFORSEL_13": i[4] if i else None,
+                         "DISPON_13": i[11] if i else None})
+        titles = {c: t for codes in EDU.values() for c, t in codes}
+        return {"why": why, "PNR": p.pnr, "KOEN": p.sex, "FOED_DAG": p.born.isoformat(), "DODDATO": p.died.isoformat() if p.died else "", "IE_TYPE": p.ie,
+                "n_children": len(p.kids), "rows": rows, "edu": [[d.isoformat(), c, titles[c]] for d, c, _ in p.path if d.year <= Y1]}
+    pick = []
+    cands = [
+        ("Born in the first year, followed to age 17", lambda p: p.born.year == Y0 and p.died is None),
+        ("Finishes a master's degree, marries and has children", lambda p: p.sex == 2 and p.level == "H70" and Y0 + 2 <= p.path[-1][0].year <= Y0 + 6 and p.civ == "G" and
+         sum(1 for k in p.kids if k.born.year >= Y0) >= 2 and p.died is None),
+        ("Has a vocational education, marries and divorces", lambda p: p.sex == 1 and p.level == "H30" and p.civ == "F" and p.civd.year > Y0 + 3 and 30 <= p.age(Y0) <= 45 and p.died is None),
+        ("Retires during the period", lambda p: 55 <= p.age(Y0) <= 58 and p.died is None and p.civ == "G"),
+        ("Widowed, then dies", lambda p: p.sex == 2 and p.civ == "E" and p.civd.year >= Y0 + 2 and p.died is not None and p.died.year >= Y0 + 8),
+        ("Descendant of immigrants who grows up and leaves home", lambda p: p.ie == 3 and 8 <= p.age(Y0) <= 12 and p.died is None and p.home is None),
+    ]
+    for why, f in cands:
+        c = [p for p in ALL if f(p)]
+        if c:
+            pick.append(life(sorted(c, key=lambda p: p.pnr)[0], why))
+    S["lives"] = pick
+    # population by age and sex at the start and the end, with Denmark for comparison (shares in %)
+    pyr = {}
+    for y in (Y0 - 1, Y1):
+        rows = files[f"BEF{y}12"]
+        sbc = Counter((r[3], min(r[2] // 5, 19)) for r in rows)
+        dkc = Counter()
+        for s in ("1", "2"):
+            for c in "UGEF":
+                for a in range(126):
+                    dkc[(int(s), min(a // 5, 19))] += C["pop"][str(y + 1)][s][c][a]
+        tot_d = sum(dkc.values())
+        pyr[str(y + 1)] = {"sandbox": {str(s): [round(100 * sbc[(s, g)] / len(rows), 2) for g in range(20)] for s in (1, 2)},
+                           "denmark": {str(s): [round(100 * dkc[(s, g)] / tot_d, 2) for g in range(20)] for s in (1, 2)}}
+    S["pyramid"] = pyr
+    json.dump(S, open(os.path.join(ROOT, "data", "sandbox.json"), "w"), ensure_ascii=False, indent=1)
+    print(f"people ever: {len(ALL):,} | living at the end: {len(living):,} | files: {len(files)} | zip: {S['zip_mb']} MB | rows: {S['rows']}")
+    for r in S["by_year"][::4] + [S["by_year"][-1]]:
+        print("  ", r)
+    for f in fit:
+        print(f"   {f['what']:<52} {f['when']:<16} sandbox {f['sandbox']:>7} | Denmark {f['denmark']:>7} {f['unit']}")
+    print("   lives picked:", [l["why"] for l in pick])
+
+
+if __name__ == "__main__":
+    main()

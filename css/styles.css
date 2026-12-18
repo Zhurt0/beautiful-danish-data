@@ -622,6 +622,29 @@ table.regvars tr.total td { border-top: 1px solid var(--navy); font-weight: 700;
 .intro .suggest-note { margin: 0; font-family: var(--sans); font-size: 0.8rem; color: var(--muted); }
 @media (max-width: 520px) { .suggest { grid-template-columns: 1fr; } }
 
+/* Sandbox page */
+.sb-stats { grid-template-columns: repeat(5, minmax(0, 1fr)); max-width: 46rem; margin: 22px 0 18px; }
+.sb-stats dd { font-size: 1.7rem; }
+.intro .sb-ver { font-size: 0.9rem; margin: -6px 0 16px; }
+.sb-life { margin: 14px 0 22px; }
+.sb-life h3 { font-size: 1.05rem; margin-bottom: 8px; }
+body.sb-js .sb-life h3 { display: none; }
+.sb-who { display: flex; flex-wrap: wrap; gap: 6px 22px; margin-bottom: 8px; font-size: 0.9rem; }
+.sb-who > div { display: flex; gap: 6px; }
+.sb-who dt { color: var(--muted); }
+.sb-edu { list-style: none; display: flex; flex-wrap: wrap; gap: 4px 18px; margin-bottom: 10px; font-size: 0.86rem; color: var(--secondary-color); }
+.sb-table, .sb-fit, .sb-reg table { font-family: var(--sans); font-size: 0.84rem; }
+.sb-table th, .sb-table td { white-space: nowrap; }
+.sb-table .muted { color: var(--muted); }
+td.num, .sb-table th:nth-child(n+9) { text-align: right; font-variant-numeric: tabular-nums; }
+.sb-fit { max-width: 46rem; }
+.sb-reg { max-width: none; margin-bottom: 12px; }
+.sb-reg summary code { margin-right: 6px; }
+.sb-reg table td:first-child { white-space: nowrap; }
+.sb-limits { margin: 0 0 14px 1.2em; max-width: 72ch; }
+.sb-limits li { margin-bottom: 6px; }
+@media (max-width: 700px) { .sb-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
 /* Variables page: download button */
 .dl { margin: 14px 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; font-size: 0.9rem; }
 .dl-btn { display: inline-block; font-family: var(--sans); font-size: 0.86rem; font-weight: 700; color: #fff; background: var(--navy); border-radius: 999px; padding: 8px 18px; }
