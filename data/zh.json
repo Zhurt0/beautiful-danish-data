@@ -1805,7 +1805,6 @@
   "Economists": "经济学家",
   "Articles published from {0} to {1}, including articles accepted and forthcoming as of December {2}. The earliest paper found is from {3}. The {4} journals added in December {5} were screened from {6}. Papers by publication year: up to {7}: {8}; {9}&ndash;{10}: {11}; {12}&ndash;{13}: {14}; {15}&ndash;{16}: {17}; {18}&ndash;{19}: {20}; {21} onwards: {22}.": "收录 {0} 年至 {1} 年发表的文章，包括截至 {2} 年十二月已接受和待刊的文章。找到的最早一篇发表于 {3} 年。{5} 年十二月新增的 {4} 本期刊从 {6} 年起筛查。按发表年份：{7} 年及以前 {8} 篇；{9}&ndash;{10} 年 {11} 篇；{12}&ndash;{13} 年 {14} 篇；{15}&ndash;{16} 年 {17} 篇；{18}&ndash;{19} 年 {20} 篇；{21} 年起 {22} 篇。",
   "<em>AEA Papers and Proceedings</em>, finance journals, and papers whose only Danish input is aggregate statistics, a survey that is not linked to the registers, a commercial database or historical records. In the statistics journals, only economics papers count.": "<em>AEA Papers and Proceedings</em>、金融类期刊，以及在丹麦方面只用到汇总统计、未与登记库链接的调查、商业数据库或历史档案的论文。统计学期刊中只收录经济学论文。",
-  "Denmark links every resident, firm, hospital visit, tax return and job to a single identifier, and lets researchers work with the whole population from the {0}s onwards. This page is a reading list of the economics that has come out of that infrastructure in {1} leading journals in economics and econometrics: what question each paper asks, what it finds, and which registers it is built from. It tells two stories: <a href=\"lifecycle.html\">the people in the data</a>, the Danes whose lives the registers record, and <a href=\"network.html\">the people who work on the data</a>, the economists who turn those records into research.": "丹麦用同一个识别号把每一位居民、每一家企业、每一次就诊、每一份报税单和每一份工作连在一起，研究者可以使用 {0} 年代以来的全体人口数据。本页是一份阅读清单，收录依托这套基础设施、发表在 {1} 本主要经济学和计量经济学期刊上的经济学研究：每篇论文问了什么问题、发现了什么、用了哪些登记库。网站讲两个故事：<a href=\"lifecycle.html\">数据里的人</a>，即被登记库记录下一生的丹麦人；以及<a href=\"network.html\">研究数据的人</a>，即把这些记录变成研究的经济学家。",
   "Summaries of economics papers in leading journals that use Danish administrative register data, organised by journal, by theme and by variable.": "基于丹麦行政登记数据、发表于主要期刊的经济学论文摘要，按期刊、主题和变量整理。",
   "Other general-interest journals": "其他综合类期刊",
   "Other field journals": "其他领域期刊",
@@ -1825,9 +1824,7 @@
   "Name": "姓名",
   "Email": "邮箱",
   "Send": "发送",
-  "Sandbox | Beautiful Danish Data": "沙盒 | Beautiful Danish Data",
   "Sandbox": "沙盒",
-  "A made-up population of {0} people in files shaped like Statistics Denmark&#x{1};s research registers, for writing and testing code before working on the real data.": "一个由 {0} 个虚构居民组成的人口，文件结构与丹麦统计局的研究用登记数据一致，可在接触真实数据之前用来编写和测试代码。",
   "A made-up town of {0} people who live through the years {1} to {2}. They are born, move, pair up, study, earn and die, and each event leaves rows in files shaped like Statistics Denmark's research registers, with the real dataset names, variable names and codes. Use it to write and test code before you sit at the research machine.": "一个虚构的小镇，住着 {0} 个人，从 {1} 年生活到 {2} 年。他们出生、搬家、结伴、上学、挣钱、去世，每件事都会在数据文件里留下记录。这些文件的结构与丹麦统计局的研究用登记数据一致，数据集名称、变量名和代码都是真实的。在坐到研究机前，可以先用它编写和测试代码。",
   "Nobody in these files exists, and results from them say nothing about Denmark. The simulation runs on published StatBank tables only; no microdata were used.": "文件里的人都不存在，用它得出的结果也不能说明丹麦的任何情况。模拟只使用 StatBank 公开发布的汇总表，没有用到任何微观数据。",
   "People at the start": "起始人数",
@@ -2051,9 +2048,11 @@
   "<a href=\"#fit\">Next to Denmark</a><a href=\"#lives\">One person</a><a href=\"#files\">The files</a><a href=\"#usage\">What papers use</a><a href=\"#limits\">Limits</a>": "<a href=\"#fit\">与丹麦对比</a><a href=\"#lives\">跟随一个人</a><a href=\"#files\">文件内容</a><a href=\"#usage\">论文用到什么</a><a href=\"#limits\">尚未做到的</a>",
   "The people of the sandbox as points of light, year by year": "沙盒里的人化作点点灯火，逐年变化",
   "Play again": "再放一遍",
-  "DST's parallelunivers": "DST's parallelunivers · DST Parallel Universe",
-  "DST <em>Parallel Universe</em>": "DST <em>平行宇宙</em>",
-  "Each light is one person: the oldest in the middle, newborns at the rim. A light goes out when the person dies.": "每盏灯是一个人：最年长的在中心，新生儿在边缘。人去世，灯就熄灭。"
+  "Each light is one person: the oldest in the middle, newborns at the rim. A light goes out when the person dies.": "每盏灯是一个人：最年长的在中心，新生儿在边缘。人去世，灯就熄灭。",
+  "The parallel universe of DST&#x{0};s registers": "DST 登记库的平行宇宙",
+  "Datamark, the parallel universe of DST&#x{0};s registers: a made-up population of {1} people in files shaped like Statistics Denmark&#x{2};s research registers, for writing and testing code before working on the real data.": "Datamark，DST 登记库的平行宇宙：一个由 {1} 个虚构居民组成的人口，文件结构与丹麦统计局的研究用登记数据一致，可在接触真实数据之前用来编写和测试代码。",
+  "Denmark links every resident, firm, hospital visit, tax return and job to a single identifier, and lets researchers work with the whole population from the {0}s onwards. This page is a reading list of the economics that has come out of that infrastructure in {1} leading journals in economics and econometrics: what question each paper asks, what it finds, and which registers it is built from. It tells two stories: <a href=\"lifecycle.html\">the people in the data</a>, the Danes whose lives the registers record, and <a href=\"network.html\">the people who work on the data</a>, the economists who turn those records into research. To try your own code there is <a href=\"sandbox.html\">Datamark</a>, the parallel universe of DST's registers.": "丹麦用同一个识别号把每一位居民、每一家企业、每一次就诊、每一份报税单和每一份工作连在一起，研究者可以使用 {0} 年代以来的全体人口数据。本页是一份阅读清单，收录依托这套基础设施、发表在 {1} 本主要经济学和计量经济学期刊上的经济学研究：每篇论文问了什么问题、发现了什么、用了哪些登记库。网站讲两个故事：<a href=\"lifecycle.html\">数据里的人</a>，即被登记库记录下一生的丹麦人；以及<a href=\"network.html\">研究数据的人</a>，即把这些记录变成研究的经济学家。想自己动手写代码，可以去 <a href=\"sandbox.html\">Datamark</a>，DST 登记库的平行宇宙。",
+  "The parallel universe of DST&#x{0};s registers: {1} made-up people whose lives fill files shaped like the real ones. Write and test your code there.": "DST 登记库的平行宇宙：{1} 个虚构的人，他们的一生写在与真实登记库同样结构的文件里。可以先在这里编写和测试代码。"
  },
  "js": {
   "Age": "年龄",

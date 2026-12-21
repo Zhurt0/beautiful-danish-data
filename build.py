@@ -260,7 +260,7 @@ def paper_card(p, show_themes=True):
 
 
 # ---------- selection note on the Summary page ----------
-HOME_INTRO = "Denmark links every resident, firm, hospital visit, tax return and job to a single identifier, and lets researchers work with the whole population from the 1980s onwards. This page is a reading list of the economics that has come out of that infrastructure in 31 leading journals in economics and econometrics: what question each paper asks, what it finds, and which registers it is built from. It tells two stories: <a href=\"lifecycle.html\">the people in the data</a>, the Danes whose lives the registers record, and <a href=\"network.html\">the people who work on the data</a>, the economists who turn those records into research."
+HOME_INTRO = "Denmark links every resident, firm, hospital visit, tax return and job to a single identifier, and lets researchers work with the whole population from the 1980s onwards. This page is a reading list of the economics that has come out of that infrastructure in 31 leading journals in economics and econometrics: what question each paper asks, what it finds, and which registers it is built from. It tells two stories: <a href=\"lifecycle.html\">the people in the data</a>, the Danes whose lives the registers record, and <a href=\"network.html\">the people who work on the data</a>, the economists who turn those records into research. To try your own code there is <a href=\"sandbox.html\">Datamark</a>, the parallel universe of DST's registers."
 SELECTION_AS_OF = "December 2026"
 SELECTION_EXTRA = ("The list was then checked twice. The <em>Review of Economic Studies</em> for 2005&ndash;2018 was screened article by article "
                    "(titles and abstracts of all 710 articles in volumes 72&ndash;85), which added one paper, "
@@ -2016,6 +2016,22 @@ EXPLORE_JS = """            <script>
             </script>
 """
 
+def thumb_datamark():
+    """The sandbox's people as points of light on a sunflower spiral, the oldest in the middle: a still of the picture on its
+    page, with one point for about every eight people and gaps where they have died."""
+    L = SANDBOX["lights"]
+    n, m, W, H, R = len(L["born"]), 1400, 420, 250, 112
+    golden = math.pi * (3 - math.sqrt(5))
+    d = ""
+    for j in range(m):
+        i = j * n // m
+        if L["gone"][i] == "0":   # still alive at the end
+            r, a = R * math.sqrt((j + 0.5) / m), j * golden
+            d += f"M{W / 2 + r * math.cos(a):.1f} {H / 2 + r * math.sin(a):.1f}h0"
+    return (f'<svg viewBox="0 0 {W} {H}" role="img" aria-hidden="true"><rect width="{W}" height="{H}" rx="10" fill="{NAVY}"/>'
+            f'<path d="{d}" fill="none" stroke="{PALE}" stroke-width="2.4" stroke-linecap="round"/></svg>')
+
+
 def home_hero():
     n_defs = sum(len(p.get("definitions", [])) for p in PAPERS)
     n_regs = len(VARS["individual"]) + len(VARS["firm"])
@@ -2031,6 +2047,9 @@ def home_hero():
             ("schools.html", "Places", s_svg, "Different places, different fields", f"Copenhagen, Aarhus and Odense use the same registers for different questions. {top[0]}: {top[1][0]:.0f}%, {top[1][1]:.0f}% and {top[1][2]:.0f}% of their papers."),
             ("lifecycle.html", "Life course", l_svg, "Life course", f"{n_ev} events in a life, from birth to death, and the {n_reg} registers that record them."),
         ]
+        if SANDBOX:
+            tabs.append(("sandbox.html", "Datamark", thumb_datamark(), "Datamark",
+                         f"The parallel universe of DST's registers: {SANDBOX['start']:,} made-up people whose lives fill files shaped like the real ones. Write and test your code there."))
         inputs = "".join(f'<input type="radio" name="explore" id="ex{i}"{" checked" if i == 1 else ""}>' for i in range(1, len(tabs) + 1))
         labels = "".join(f'<label for="ex{i}">{e(t[1])}</label>' for i, t in enumerate(tabs, 1))
         cards = "".join(
@@ -2073,8 +2092,8 @@ _SBU = ROOT / "sandbox" / "usage.json"
 SB_USAGE = json.loads(_SBU.read_text()) if _SBU.exists() else None
 
 
-SB_NAME = ("DST", "Parallel Universe")   # the sandbox's own name; the second part is set in italics
-SB_NAME_DA = "DST's parallelunivers"     # and in Danish, shown above it
+SB_NAME = "Datamark"   # the sandbox's own name, with a subtitle in English and in Danish
+SB_SUB, SB_SUB_DA = "The parallel universe of DST's registers", "DST-registrenes parallelunivers"
 # The picture at the top: every person a point of light on a sunflower spiral, in order of birth, so the oldest sit in the
 # middle and each year's newborns form the rim. The years play once; a click plays them again.
 SB_LIGHTS_JS = """    <script>
@@ -2217,8 +2236,8 @@ def build_sandbox():
     stats = [(f"{S['start']:,}", "People at the start"), (f"{S['people_ever']:,}", "People in all"), (str(n_years), "Years"), (str(S["n_files"]), "Files"), (f"{rows_all:,}", "Rows")]
     st = "".join(f"<div><dt>{e(l)}</dt><dd>{v}</dd></div>" for v, l in stats)
     out = head(
-        "Sandbox | Beautiful Danish Data",
-        "A made-up population of 10,000 people in files shaped like Statistics Denmark's research registers, for writing and testing code before working on the real data.",
+        f"{SB_NAME} | Beautiful Danish Data",
+        f"{SB_NAME}, the parallel universe of DST's registers: a made-up population of 10,000 people in files shaped like Statistics Denmark's research registers, for writing and testing code before working on the real data.",
         "sandbox.html",
     )
     out += nav("sandbox.html")
@@ -2227,8 +2246,9 @@ def build_sandbox():
     out += f"""    <section class="hero sb-hero">
         <div class="container hero-grid">
             <div class="hero-text intro">
-                <p class="explore-label sb-kicker">{SB_NAME_DA}</p>
-                <h2 class="hero-title">{SB_NAME[0]} <em>{SB_NAME[1]}</em></h2>
+                <h2 class="hero-title sb-name" translate="no"><em>{SB_NAME[:4]}</em>{SB_NAME[4:]}</h2>
+                <p class="sb-sub">{e(SB_SUB)}</p>
+                <p class="explore-label sb-kicker" lang="da">{SB_SUB_DA}</p>
                 <p class="hero-lead">A made-up town of {S['start']:,} people who live through the years {y0} to {y1}. They are born, move, pair up, study, earn and die, and each event leaves rows in files shaped like Statistics Denmark's research registers, with the real dataset names, variable names and codes. Use it to write and test code before you sit at the research machine.</p>
                 <p class="dl"><a class="dl-btn" href="files/sandbox/dst-sandbox-v{S['version']}-stata.zip" download>Download for Stata</a> <a class="dl-btn" href="files/sandbox/dst-sandbox-v{S['version']}.zip" download>Download as CSV</a></p>
                 <p class="muted sb-ver">Version {S['version']}: {S['n_files']} files. Stata {S['stata']['zip_mb']} MB, CSV {S['zip_mb']} MB. The <a href="{SB_CODE}" target="_blank" rel="noopener">code that makes them</a> is on GitHub.</p>
@@ -2403,6 +2423,7 @@ ZH_LEAF = re.compile(r"<(p|li|h[1-4]|th|td|dt|dd|summary|option|label|title|butt
 ZH_TEXT = re.compile(r">([^<>]+)<")
 ZH_NUM = re.compile(r"\d[\d,.]*\d|\d")
 ZH_ATTR = re.compile(r'\b(placeholder|title|aria-label|data-label|alt)="([^"]*)"')
+ZH_KEEP = re.compile(r'<(\w+)\b[^>]*\btranslate="no"[^>]*>.*?</\1>', re.S)   # names: an element marked translate="no" is left as it is
 ZH_META = re.compile(r'(<meta (?:name="description"|property="og:title"|property="og:description") content=")([^"]*)(")')
 
 
@@ -2790,16 +2811,23 @@ def zh_page(page, src, tm, js):
         body = ZH_TEXT.sub(text, body)
         return m.group(1) + body + m.group(3)
 
+    kept = []
+
+    def hold(m):
+        kept.append(m.group(0))
+        return f"\x00{len(kept) - 1}\x00"
+
     parts = re.split(r"(<script\b[^>]*>.*?</script>)", src, flags=re.S)
     for i, part in enumerate(parts):
         if part.startswith("<script"):
             parts[i] = re.sub(r"(<script\b[^>]*>)(.*?)(</script>)", script, part, flags=re.S)
         else:
             part = ZH_META.sub(lambda m: m.group(1) + (re.sub("<[^>]+>", "", zh_get(tm, m.group(2)) or m.group(2))) + m.group(3), part)
+            part = ZH_KEEP.sub(hold, part)
             part = ZH_LEAF.sub(block, part)
             part = ZH_TEXT.sub(text, part)
             parts[i] = ZH_ATTR.sub(attr, part)
-    out = "".join(parts)
+    out = re.sub("\x00(\\d+)\x00", lambda m: kept[int(m.group(1))], "".join(parts))
     out = out.replace('<html lang="en">', '<html lang="zh-Hans">', 1)
     out = out.replace(f'<link rel="canonical" href="{SITE}', f'<link rel="canonical" href="{SITE}zh/', 1)
     out = out.replace(f'<meta property="og:url" content="{SITE}', f'<meta property="og:url" content="{SITE}zh/', 1)
