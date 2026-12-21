@@ -724,11 +724,11 @@ REG_SHORT = {
     "MFR — Medical Birth Register": "Births (MFR)",
     "DOD — Death register": "Deaths (DOD)",
     "KRAF / KRSI — Crime registers": "Crime (KRAF/KRSI)",
-    "VNDS / Residence histories": "Migration and addresses",
+    "BEFADR / FLYT / VNDS — Addresses, moves and migrations": "Migration and addresses",
     "FIRM / FIRE — Firm statistics and Accounts Statistics": "Firm accounts (FIRM/FIRE)",
     "FIDA — Firm–employee link": "Firm–worker link (FIDA)",
     "UHDI / UHDM — Foreign trade by firm": "Foreign trade (UHDI)",
-    "VNDS / Moms — VAT-based turnover": "VAT turnover",
+    "MOMS / FIKS — VAT-based turnover": "VAT turnover",
     "Company registers (CVR, ownership, management)": "Company registers (CVR)",
     "Patents and R&D (external, linked by firm)": "Patents and R&D",
 }
@@ -991,7 +991,7 @@ def build_survey():
 
 
 LC_REG = {
-    "BEF": "BEF — Population register", "VNDS": "VNDS / Residence histories", "MFR": "MFR — Medical Birth Register",
+    "BEF": "BEF — Population register", "VNDS": "BEFADR / FLYT / VNDS — Addresses, moves and migrations", "MFR": "MFR — Medical Birth Register",
     "LPR": "LPR — National Patient Register", "LMDB": "LMDB — Prescription register", "DOD": "DOD — Death register",
     "UDDA": "UDDA — Education register", "IDA": "IDA / IDAN / IDAP — Integrated labour market database",
     "AKM": "AKM — Labour market classification", "BFL": "BFL / eIndkomst — Monthly payroll",

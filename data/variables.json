@@ -736,8 +736,8 @@
       ]
     },
     {
-      "register": "VNDS / Residence histories",
-      "what": "Full address histories with dates of moves, including municipality, parish and address identifiers.",
+      "register": "BEFADR / FLYT / VNDS — Addresses, moves and migrations",
+      "what": "Address histories (BEFADR), moves within Denmark (FLYT) and immigration and emigration (VNDS), each with dates.",
       "variables": [
         [
           "ADRESSE_ID / BOP_VFRA (BEF)",
@@ -898,7 +898,7 @@
       ]
     },
     {
-      "register": "VNDS / Moms — VAT-based turnover",
+      "register": "MOMS / FIKS — VAT-based turnover",
       "what": "Monthly or quarterly VAT returns giving domestic sales and purchases for all VAT-registered firms. Useful for high-frequency firm activity.",
       "variables": [
         [
