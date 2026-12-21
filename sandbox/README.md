@@ -1,4 +1,4 @@
-# DST sandbox, version 0.5
+# DST sandbox, version 0.6
 
 A made-up population of 10,000 people, written out as files shaped like Statistics Denmark's research registers.
 Nobody in these files exists. The point is to let you write and test code against files with the real dataset names,
@@ -34,8 +34,10 @@ daily dates, and text or numbers as described under "Checked against real code".
 (`KOMGRP`: 1 capital, 2 metropolitan, 3 provincial, 4 commuter, 5 rural). Merge it on `KOM` to split anything into urban
 and rural. People settle so that each five-year age group is spread over the five groups as in the published population
 table for the year, and people with more education and higher earnings potential lean towards the groups where
-education and incomes are higher. Unemployment follows the published rate of each group.
-`files/sandbox/dst-sandbox-v0.5-dashboard.csv` holds the yearly rates shown on the page, for the sandbox and for Denmark.
+education and incomes are higher. Regions (`REG`) are not steered directly, only through the municipalities. Employment
+at the end of November and unemployment follow the published rates of each group and each region.
+`files/sandbox/dst-sandbox-v0.6-dashboard.csv` holds the yearly rates shown on the page (unemployment, employment,
+income, births, deaths, marriages, age and education), for the sandbox and for Denmark, by group and by region.
 
 ## How it is made
 
@@ -48,8 +50,9 @@ FOLK1A and FOLK1C (population), FOD (births), HISB8 (deaths), FLY and FLY33 (mov
 divorces), FAM44N (families), HFUDD11 (education), INDKP201 (incomes), FORMUE11 (wealth), FOLK2 (citizenship), LBESK20
 (employees by industry), ERHV3A (workplaces by size), LONS20 (employees and earnings by occupation), MEDI1 and
 PAAROE35 (prescriptions by type of medicine, age and sex), BEV107 (births and deaths by municipality), AUL01, AUL02,
-AULP01 and RAS400 (unemployment and the labour force), LABY03, LABY06 and LABY19A (the groups of municipalities, and
-income and education in each). No microdata were used at any point.
+AULP01 and RAS400 (unemployment and the labour force), RAS201 (employment at the end of November), LABY03, LABY06 and
+LABY19A (the groups of municipalities, and income and education in each), VIE325 and INDKP101 (marriages and income by
+municipality, for the dashboard). No microdata were used at any point.
 
 Variable names, labels and codes follow Statistics Denmark's research variable lists and the TIMES documentation.
 The education codes are real codes; the sex and origin codes were checked against published replication code.
@@ -87,6 +90,9 @@ This is a check of names, types and values. No package's code has been run on th
 - `ARLEDGR_BRUTTO` and `ARLEDGR_NETTO` are in thousandths of the year, and status 210 in `AKM` means net unemployment
   above 500, as Statistics Denmark defines it. The number of people unemployed for a tenth, two tenths ... of the year
   is the published one by sex and age.
+- A person's main job in November (`TYPE_2008` H) exists only for as many people as Denmark has in work at the end of
+  November, by sex and age from 16 to 64. Other people with wages have jobs that did not cover November (E), so code
+  that counts employment from the November job gets the published employment rate.
 - Each income and wealth component matches the published mean, median and quartiles by sex and five-year age group.
 - The old income names (`LOENMV`, `DISPON_NY` and others) are in the files up to 2013 and then stop, as in the real
   register. Code that runs across 2013 must switch to the `_13` names.
@@ -113,6 +119,8 @@ This is a check of names, types and values. No package's code has been run on th
 - Jobs and firms: no hours table behind the paid hours, and no link between a person's occupation and the industry of
   the workplace. Workplaces are placed by population, and people prefer one in their own municipality. Firms have no
   accounts.
+- Who is without a job at the end of November is a guess: people unemployed for more of the year and people who earned
+  less than a year's pay come first. Their days and hours in the job are cut to fit; there are no dated spells.
 - Unemployment is laid over incomes that were drawn first. Who is unemployed is a guess: people with public transfers
   and less than a full year's wages, more often those unemployed the year before. Benefit amounts are not modelled,
   there are no dated spells, and time in activation is given to a random part of the unemployed.
@@ -140,6 +148,10 @@ because that table showed papers use them most.
 
 ## Versions
 
+- 0.6: employment at the end of November follows the published share by sex and age, by group of municipalities and by
+  region, so some people with wages no longer have a main job in November. Unemployment is steered by region too.
+  People, families, where they live, education, incomes, wealth, prescriptions and deaths are those of 0.5; unemployment
+  (`IDAP`), jobs (`IDAN`), workplaces (`IDAS`) and labour-market status (`AKM`) were drawn again.
 - 0.5: urban and rural (where people live now follows age, education and earnings potential), unemployment (`IDAP`),
   and the yearly rates behind the dashboard. People, families, education, incomes, wealth and deaths are those of 0.4;
   `KOM` and `REG` changed everywhere, and jobs, workplaces and labour-market status were drawn again.
@@ -154,8 +166,8 @@ because that table showed papers use them most.
 
 ```
 python3 sandbox/fetch_calibration.py   # only to refresh the published tables
-python3 sandbox/generate.py            # writes sandbox/out/, files/sandbox/dst-sandbox-v0.5.zip and data/sandbox.json
-python3 sandbox/export_stata.py        # writes the Stata files and files/sandbox/dst-sandbox-v0.5-stata.zip (needs pandas)
+python3 sandbox/generate.py            # writes sandbox/out/, files/sandbox/dst-sandbox-v0.6.zip and data/sandbox.json
+python3 sandbox/export_stata.py        # writes the Stata files and files/sandbox/dst-sandbox-v0.6-stata.zip (needs pandas)
 ```
 
 Python 3.12 or later. `generate.py` needs only the standard library; the same seed gives the same files.

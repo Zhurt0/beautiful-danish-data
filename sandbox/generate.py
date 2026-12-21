@@ -17,7 +17,7 @@ from statistics import NormalDist
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 C = json.load(open(os.path.join(HERE, "calibration.json")))
-VERSION, N0, SEED = "0.5", 10_000, 20080101
+VERSION, N0, SEED = "0.6", 10_000, 20080101
 Y0, Y1 = C["years"]
 R = random.Random(SEED)
 RX = random.Random(SEED + 2)   # everything added after version 0.1 draws from here, so the people, events and incomes of 0.1 stay the same
@@ -25,6 +25,8 @@ RJ = random.Random(SEED + 3)   # jobs and firms (version 0.3) have their own dra
 RL = random.Random(SEED + 4)   # and so do prescriptions (version 0.4)
 RU = random.Random(SEED + 5)   # where people live (version 0.5)
 RV = random.Random(SEED + 6)   # unemployment (version 0.5)
+RN = random.Random(SEED + 7)   # who is without a job at the end of November (version 0.6)
+RS = random.Random(SEED + 8)   # status of people who live on transfers: apart from the job draws from 0.6, so a change in unemployment no longer reshuffles jobs
 K = json.load(open(os.path.join(HERE, "classifications.json")))
 ND = NormalDist()
 date, days = datetime.date, datetime.timedelta
@@ -327,6 +329,8 @@ HIGHER = ("H40", "H50", "H60", "H70", "H80")
 EDU_PULL, INC_PULL = 1.2, 6.5                  # STYLISED: see edu_tilt
 NEED = {}                                      # (age band, group) -> people the group is short of this year
 DASH = defaultdict(lambda: defaultdict(Counter))   # year -> area -> counts for the dashboard on the page
+INSIDE = {k: ("000", GRP[k], f"0{C['kom'][k][2]}") for k in GRP}   # a municipality counts in the country, its group and its region
+REGIONS = ["084", "085", "083", "082", "081"]   # Hovedstaden, Sjælland, Syddanmark, Midtjylland, Nordjylland
 
 
 def need_table(y, people):
@@ -644,7 +648,7 @@ def die(p, d, y):
             else:
                 k.home, k.fam = None, new_fam()   # no parent left; under 18 this is a child not living with a parent
     LOG[y]["deaths"] += 1
-    for area in ("000", GRP[p.kom]):
+    for area in INSIDE[p.kom]:
         DASH[y][area]["deaths"] += 1
 
 
@@ -689,7 +693,7 @@ def year(y, living):
                 if w.home is not None:
                     leave_home(w, d, y, far=False)
                 c.home, c.kom, c.k0, c.bop = w, w.kom, w.k0, d
-                for area in ("000", GRP[w.kom]):
+                for area in INSIDE[w.kom]:
                     DASH[y][area]["births"] += 1
                 if w.ie == 1 or (father is not None and father.ie == 1):
                     c.ie, c.land = 1, "5100"
@@ -743,6 +747,8 @@ def year(y, living):
             if R.random() < min(0.6, C["marry"][str(y)]["2"][g] / 1000 * unm[g] / max(coh[g], 1)):
                 marry(w, m, rdate(y))
                 LOG[y]["weddings"] += 1
+                for area in INSIDE[w.kom]:
+                    DASH[y][area]["marriages"] += 1
     # moving in together
     free = defaultdict(list)
     for p in living:
@@ -1017,7 +1023,6 @@ def ind(y, living):
 
 # ---------- unemployment ----------
 UAGE = lambda a: "16-24" if a < 25 else "6099" if a >= 60 else f"{a // 5 * 5}-{a // 5 * 5 + 4}"   # age groups of the unemployment tables
-LF_CODES = {114, 131, 132, 133, 134, 135, 139, 210}   # statuses that count as in the labour force: employed or unemployed
 
 
 def in_education(p, y):
@@ -1025,20 +1030,13 @@ def in_education(p, y):
     return bool(p.n[7]) and p.inc["LOENMV_13"] < 0.6 * (C["income"][str(y)][SX[p.sex]][g5(p.age(y))].get("115", {}).get("median_with") or 1e12)
 
 
-def works(p, y):
-    """Would AKM count the person as employed, going by this year's incomes?"""
-    x = p.inc
-    other = x["OFF_OVERFORSEL_13"] + x["PRIVAT_PENSION_13"]
-    return not in_education(p, y) and (x["NETOVSKUD_13"] > max(x["LOENMV_13"], other, 0) or (x["LOENMV_13"] > 0 and x["LOENMV_13"] >= other))
-
-
 def unemployment(y, living):
     """The share of the year each person was unemployed, gross and net, laid over the incomes already drawn.
 
     How many people are unemployed for a tenth, two tenths ... of the year is the published number by sex and age (AUL02),
-    scaled by the sandbox's employed people against Denmark's (RAS400 less the full-time unemployed). STYLISED: who they are
+    scaled by the sandbox's people of that sex and age against Denmark's. STYLISED: who they are
     - people with public transfers and less than a full year's wages, more often those unemployed the year before, and
-    more often in the groups of municipalities that are behind their published number (AUL01, RAS400) - and who among
+    more often in the groups of municipalities and the regions that are behind their published number (AUL01, RAS400) - and who among
     them spends part of the time in activation; the size of that part is the published one."""
     U = C["unemployment"]
     full = sorted(p.inc["LOENMV_13"] for p in living if p.inc is not None and 30 <= p.age(y) <= 59 and p.inc["LOENMV_13"] > 0)
@@ -1048,15 +1046,17 @@ def unemployment(y, living):
         p.ledn, p.led = p.led[0] > 0, (0, 0)
         if p.inc is not None and 16 <= p.age(y) <= 66:
             cells[(SX[p.sex], UAGE(p.age(y)))].append(p)
-    # how much full-time unemployment each group of municipalities should end up with: the published number per employed person
-    emp = Counter(GRP[p.kom] for ps in cells.values() for p in ps if works(p, y))
-    quota = {k: U["area"][str(y)][k][0] / (U["area"][str(y)][k][1] - U["area"][str(y)][k][0]) * emp[k] for k in GROUPS}
+    # how much full-time unemployment each group of municipalities and each region should end up with: the published number per person aged 16 to 64
+    n1664 = Counter(a for p in living if 16 <= p.age(y) <= 64 for a in INSIDE[p.kom][1:])
+    ar = C["areas"][str(y)]
+    quota = {k: ar[k]["unemployment"][0] / ar[k]["employment"][1] * n1664[k] for k in GROUPS + REGIONS}
     got = Counter()
     for (s, g), ps in sorted(cells.items()):
         t = U["bands"][str(y)][s][g]
-        done = sum(got.values()) / sum(quota.values())
-        lean = {k: min(4.0, max(0.25, (quota[k] - got[k]) / (quota[k] * (1 - done)))) ** 2 if done < 0.97 else 1.0 for k in GROUPS}   # groups behind their number come first
-        scale = sum(1 for p in ps if works(p, y)) / (U["lf"][str(y)][s][g] - sum(t["fulltime"]))
+        done = sum(got[k] for k in GROUPS) / sum(quota[k] for k in GROUPS)
+        lean = {k: min(4.0, max(0.25, (quota[k] - got[k]) / (quota[k] * (1 - done)))) ** 2 if done < 0.97 else 1.0 for k in quota}   # areas behind their number come first
+        lo, hi = (60, 66) if g == "6099" else (int(g[:2]), int(g[3:]))
+        scale = len(ps) / sum(pop(y, 1 if s == "M" else 2, a) for a in range(lo, hi + 1))   # the sandbox's people of that sex and age over Denmark's
         room = {}   # the largest share of the year the person's incomes leave room for
         for p in ps:
             x = p.inc
@@ -1065,7 +1065,7 @@ def unemployment(y, living):
             r = min(1.0, x["OFF_OVERFORSEL_13"] / (0.4 * typical), 1.5 - x["LOENMV_13"] / typical)
             if r > 0:
                 room[p] = r
-        order = {p: RV.random() ** (1 / ((3.0 if p.ledn else 1.0) * lean[GRP[p.kom]])) for p in room}
+        order = {p: RV.random() ** (1 / ((3.0 if p.ledn else 1.0) * lean[GRP[p.kom]] * lean[INSIDE[p.kom][2]])) for p in room}
         left = sorted(room, key=order.get, reverse=True)
         act = min(1.0, U["activation"][str(y)][s][g] / 0.55)   # chance of time in activation; such a person spends 20 to 90% of the time there
         for b in range(9, -1, -1):   # from those unemployed nearly all year down to a few weeks
@@ -1082,7 +1082,8 @@ def unemployment(y, living):
                 gross = max(1, min(1000, round(1000 * (lo + RV.random() ** ((1 - mean) / mean) / 10))))
                 net = round(gross * (1 - RV.uniform(0.2, 0.9))) if RV.random() < act else gross
                 p.led = (gross, net)
-                got[GRP[p.kom]] += gross / 1000
+                for a in INSIDE[p.kom][1:]:
+                    got[a] += gross / 1000
             took = set(map(id, fit))
             left = [p for p in left if id(p) not in took]
 
@@ -1185,6 +1186,66 @@ def hourly(p, y):
     return 0.66 * v * math.exp(0.2 * p.perm + 0.1 * RJ.gauss(0, 1))   # STYLISED: pay per paid hour is about two thirds of earnings per hour worked
 
 
+RAGE = lambda a: "16-19" if a < 20 else f"{a // 5 * 5}-{a // 5 * 5 + 4}"   # age groups of the employment table
+
+
+def november(y, living, idan):
+    """People with wages who have no job at the end of November.
+
+    Everyone with wages was given a workplace above, which is more people in work at the end of November than Denmark has:
+    some worked only part of the year. As many of them lose November as it takes to bring employment at ages 16 to 64 down
+    to the published share for their sex and age (RAS201). Their jobs become jobs that did not cover November, with the
+    days cut to fit. STYLISED: who they are - first those unemployed for more of the year and those who earned less than
+    a year's pay, and more of them where employment is further above the published share of the group of municipalities
+    and of the region."""
+    rows = defaultdict(list)
+    for r in idan:
+        rows[r[0]].append(r)
+    full = sorted(p.inc["LOENMV_13"] for p in living if p.inc is not None and 30 <= p.age(y) <= 59 and p.inc["LOENMV_13"] > 0)
+    typical = full[len(full) // 2]
+    cells, pop, need, cands = defaultdict(list), Counter(), Counter(), Counter()
+    for p in living:
+        if 16 <= p.age(y) <= 64:
+            cell, rs = (SX[p.sex], RAGE(p.age(y))), rows.get(p.pnr, [])
+            pop[cell] += 1
+            works = bool(rs)
+            for a in INSIDE[p.kom][1:]:
+                pop[a] += 1
+                need[a] += works
+            if works:
+                need[cell] += 1
+                if not any(r[4] == "S" for r in rs):   # the self-employed keep their firm
+                    cells[cell].append(p)
+                    for a in INSIDE[p.kom][1:]:
+                        cands[a] += 1
+    t, ar = C["employment"][str(y)], C["areas"][str(y)]
+    for a in list(GROUPS) + REGIONS:   # people in work above the published share of the area
+        need[a] -= ar[a]["employment"][0] / ar[a]["employment"][1] * pop[a]
+    off = set()
+    for cell, ps in sorted(cells.items()):
+        n = round(need[cell] - t[cell[0]][cell[1]][0] / t[cell[0]][cell[1]][1] * pop[cell])
+        press = {a: need[a] / max(cands[a], 1) for a in list(GROUPS) + REGIONS}
+        score = {p.pnr: 0.5 * p.led[0] / 1000 + 0.5 * (1 - min(1.0, p.inc["LOENMV_13"] / typical)) + 3.0 * sum(press[a] for a in INSIDE[p.kom][1:]) + 0.1 * RN.random() for p in ps}
+        gone = sorted(ps, key=lambda p: score[p.pnr], reverse=True)[:max(n, 0)]
+        for p in ps:
+            for a in INSIDE[p.kom][1:]:
+                cands[a] -= 1
+        for p in gone:
+            off.add(p.pnr)
+            for a in INSIDE[p.kom][1:]:
+                need[a] -= 1
+            rs = rows[p.pnr]
+            main = next(r for r in rs if r[4] == "H")
+            before = sum(r[10] for r in rs if r[4] == "E")
+            main[10] = max(7, min(round(365 * main[8] / 1924), 325 - before))   # the job ends before the end of November
+            for r in rs:
+                if r[4] == "B":
+                    r[10] = min(334, before + main[10])
+                r[8] = max(1, min(r[8], round(1924 * r[10] / 365 * 1.05)))
+                r[9], r[4] = round(r[7] / r[8], 2), "E"
+    return off
+
+
 def jobs(y, living):
     """Give everyone with wages a workplace and an occupation, and write the job, workplace and status files for the year."""
     region = lambda k: C["kom"][k][2]
@@ -1248,15 +1309,20 @@ def jobs(y, living):
                 secs = [k for k in sec_n if k in DB07]
                 p.selfw = (new_no(10), new_no(8), new_no(9), RJ.choice(DB07[RJ.choices(secs, weights=[sec_n[k] for k in secs])[0]]))
             idan.append([p.pnr, p.selfw[0], p.selfw[1], p.selfw[2], "S", int(p.selfw[3]), "", 0, 0, "", 365])
+    november(y, living, idan)
     idan.sort(key=lambda r: (r[0], r[4] != "H", r[3]))
-    main_job = {r[0]: r for r in idan if r[4] == "H"}
+    best_job = {}   # the job with the most pay, for the occupation and industry of the year
+    for r in idan:
+        if r[4] != "S" and (r[0] not in best_job or (r[4] == "H") > (best_job[r[0]][4] == "H") or (r[4] != "H" and best_job[r[0]][4] != "H" and r[7] > best_job[r[0]][7])):
+            best_job[r[0]] = r
+    in_work = {r[0] for r in idan if r[4] in ("H", "S")}   # a job at the end of November, or a firm of their own
     firm_n = Counter(w.cvr for w in WPS if w.staff > 0)
     nov = Counter(r[3] for r in idan if r[4] == "H")
     idas = sorted([w.lbnr, w.arbnr, w.cvr, w.kom, int(w.db07), nov[w.lbnr], w.pay, min(9, firm_n[w.cvr])] for w in WPS if nov[w.lbnr] > 0)
     akm = []
     for p in living:
         a, x = p.age(y), p.inc
-        job = main_job.get(p.pnr)
+        job = best_job.get(p.pnr)
         occ = ind_ = ""
         if a < 15 or x is None:
             socio = 420 if a < 15 else 410
@@ -1276,23 +1342,26 @@ def jobs(y, living):
                 socio = 322
             elif a >= 60:
                 if p.nonemp not in (321, 323):
-                    p.nonemp = 323 if RJ.random() < 0.55 else 321
+                    p.nonemp = 323 if RS.random() < 0.55 else 321
                 socio = p.nonemp
             else:
                 if any(k.born.year == y for k in p.kids) and p.sex == 2:
                     socio = 220
                 else:
-                    if p.nonemp is None or p.nonemp in (322, 323) or RJ.random() < 0.3:
+                    if p.nonemp is None or p.nonemp in (322, 323) or RS.random() < 0.3:
                         t = NONEMP["young" if a < 30 else "prime"]
-                        p.nonemp = RJ.choices(list(t), weights=list(t.values()))[0]
+                        p.nonemp = RS.choices(list(t), weights=list(t.values()))[0]
                     socio = p.nonemp
             if job is not None and socio in (131, 132, 133, 134, 135, 139, 310):
                 occ, ind_ = job[6], job[5]
         akm.append([p.pnr, socio, occ, ind_])
-        if 16 <= a <= 66:
-            for area in ("000", GRP[p.kom]):
+        for area in INSIDE[p.kom]:
+            if 16 <= a <= 66:   # the labour force: people in work at the end of November and the full-time unemployed
                 DASH[y][area]["fulltime"] += p.led[0]
-                DASH[y][area]["lf"] += socio in LF_CODES
+                DASH[y][area]["lf"] += (p.pnr in in_work) + p.led[0] / 1000
+            if 16 <= a <= 64:
+                DASH[y][area]["working"] += p.pnr in in_work
+                DASH[y][area]["n1664"] += 1
     akm.sort(key=lambda r: r[0])
     LOG[y]["job_changes"] += moved
     LOG[y]["workplaces"] = len(idas)
@@ -1406,7 +1475,9 @@ def checks(files):
                 wages[r[0]] += r[7]
             inc = {r[0]: r[1] for r in files[f"IND{y}12"]}
             assert all(wages[k] == inc[k] for k in wages if wages[k] or inc.get(k, 0) > 0), f"{name}: jobs do not add up to the year's wages"
-            assert Counter(r[0] for r in rows if r[4] == "H") == Counter({k: 1 for k in wages if wages[k] > 0}), f"{name}: not exactly one main job"
+            mains = Counter(r[0] for r in rows if r[4] == "H")
+            assert all(v == 1 for v in mains.values()) and all(k in wages for k, v in inc.items() if v > 0), f"{name}: more than one main job, or wages without a job"
+            assert all(r[10] <= 334 for r in rows if r[4] == "E" and r[0] not in mains), f"{name}: a job without November that lasts past November"
             if f"IDAS{y}" in files:
                 nov = Counter(r[3] for r in rows if r[4] == "H")
                 assert {r[0]: r[5] for r in files[f"IDAS{y}"]} == dict(nov), f"{name}: workplace file does not match the jobs"
@@ -1524,61 +1595,61 @@ def conformance(files):
 
 
 def dashboard(files):
-    """Yearly rates for the page: the sandbox, counted from its files, next to Denmark, from the published tables.
-    One set for the whole country and one for each of the five groups of municipalities."""
-    years, areas = list(range(Y0, Y1 + 1)), ["000"] + GROUPS
+    """Yearly rates for the page: the sandbox, counted from its files, next to Denmark, from the published tables (added up
+    from municipalities by fetch_calibration.py). One set for the country, one for each of the five groups of
+    municipalities and one for each of the five regions."""
+    years, areas = list(range(Y0, Y1 + 1)), ["000"] + GROUPS + REGIONS
     level = {c: lv for lv, codes in EDU.items() for c, _ in codes}
-    U, r1 = C["unemployment"]["area"], lambda v: None if v is None else round(v, 1)
-    charts = [("unemployment", "Unemployment", "% of the labour force", ["AUL01", "RAS400"]),
-              ("births", "Births", "per 1,000 people", ["BEV107"]), ("deaths", "Deaths", "per 1,000 people", ["BEV107"]),
-              ("old", "Aged 65 or more", "% of everyone, end of year", ["FOLK1A"]),
-              ("income", "Disposable income", "thousand kr., people aged 15+", ["LABY06"]),
-              ("education", "Higher education", "% of people aged 15 to 69", ["LABY19A"])]
-    out = {k: {"title": t, "unit": u, "tables": tb, "sandbox": {a: [] for a in areas}, "denmark": {a: [] for a in areas}} for k, t, u, tb in charts}
+    r1 = lambda v: None if v is None else round(v, 1)
+    # (id, title, unit, tables behind Denmark's line, what the published ratio is multiplied by)
+    charts = [("unemployment", "Unemployment", "% of the labour force", ["AUL01", "RAS400"], 100),
+              ("employment", "Employment", "% of people aged 16 to 64", ["RAS201"], 100),
+              ("income", "Disposable income", "thousand kr., aged 15+", ["INDKP101"], 1),
+              ("births", "Births", "per 1,000 people", ["BEV107"], 1000), ("deaths", "Deaths", "per 1,000 people", ["BEV107"], 1000),
+              ("marriages", "Marriages", "per 1,000 people", ["VIE325", "BEV107"], 1000),
+              ("old", "Aged 65 or more", "% of everyone, end of year", ["FOLK1A"], 100),
+              ("education", "Higher education", "% of people aged 15 to 69", ["HFUDD11"], 100)]
+    out = {k: {"title": t, "unit": u, "tables": tb, "sandbox": {a: [] for a in areas}, "denmark": {a: [] for a in areas}} for k, t, u, tb, _ in charts}
     for y in years:
         b0, b1 = files[f"BEF{y - 1}12"], files[f"BEF{y}12"]
-        where = {r[0]: GRP[r[4]] for r in b1}
+        where = {r[0]: INSIDE[r[4]] for r in b1}
         age = {r[0]: r[2] for r in b1}
         n0, n1, old, n1569, inc, inc_n, high = (Counter() for _ in range(7))
         for r in b0:
-            n0["000"] += 1
-            n0[GRP[r[4]]] += 1
+            for a in INSIDE[r[4]]:
+                n0[a] += 1
         for r in b1:
-            for a in ("000", GRP[r[4]]):
+            for a in INSIDE[r[4]]:
                 n1[a] += 1
                 old[a] += r[2] >= 65
                 n1569[a] += 15 <= r[2] <= 69
         for r in files[f"IND{y}12"]:
-            for a in ("000", where[r[0]]):
+            for a in where[r[0]]:
                 inc[a] += r[11]
                 inc_n[a] += 1
         for r in files[f"UDDA{y}09"]:
             if r[0] in age and 15 <= age[r[0]] <= 69 and level[r[1]] in HIGHER:
-                for a in ("000", where[r[0]]):
+                for a in where[r[0]]:
                     high[a] += 1
-        w = C["where"][str(y + 1)]
         for a in areas:
-            d, v = DASH[y][a], C["vital"][str(y)][a]
-            mid = (n0[a] + n1[a]) / 2
+            d, mid = DASH[y][a], (n0[a] + n1[a]) / 2
             sb = {"unemployment": 100 * d["fulltime"] / 1000 / d["lf"] if f"IDAP{y}" in files else None,   # only for years with an IDAP file
-                  "births": 1000 * d["births"] / mid, "deaths": 1000 * d["deaths"] / mid, "old": 100 * old[a] / n1[a],
-                  "income": inc[a] / inc_n[a] / 1000, "education": 100 * high[a] / n1569[a]}
-            gs = GROUPS if a == "000" else [a]
-            dk = {"unemployment": 100 * U[str(y)][a][0] / U[str(y)][a][1], "births": 1000 * v[1] / ((v[0] + v[3]) / 2), "deaths": 1000 * v[2] / ((v[0] + v[3]) / 2),
-                  "old": 100 * sum(sum(w[g][65:]) for g in gs) / sum(sum(w[g]) for g in gs), "income": C["income_area"][str(y)][a] / 1000,
-                  "education": sum(C["education_area"][str(y)][a].get(k, 0) for k in HIGHER)}
-            for k in out:
+                  "employment": 100 * d["working"] / d["n1664"] if f"IDAN{y}" in files else None,           # and with an IDAN file
+                  "births": 1000 * d["births"] / mid, "deaths": 1000 * d["deaths"] / mid, "marriages": 1000 * d["marriages"] / mid,
+                  "old": 100 * old[a] / n1[a], "income": inc[a] / inc_n[a] / 1000, "education": 100 * high[a] / n1569[a]}
+            dk = C["areas"][str(y)][a]
+            for k, _, _, _, f in charts:
                 out[k]["sandbox"][a].append(r1(sb[k]))
-                out[k]["denmark"][a].append(r1(dk[k]))
+                out[k]["denmark"][a].append(r1(f * dk[k][0] / dk[k][1]))
     info = []
     for a in areas:
-        ks = sorted((k for k in GRP if a in ("000", GRP[k])), key=lambda k: -C["kom"][k][1])
-        info.append({"id": a, "name": C["groups"][a], "municipalities": len(ks), "largest": [C["kom"][k][0] for k in ks[:3]],
-                     "people": sum(1 for r in files[f"BEF{Y1}12"] if a in ("000", GRP[r[4]]))})
+        ks = sorted((k for k in GRP if a in INSIDE[k]), key=lambda k: -C["kom"][k][1])
+        info.append({"id": a, "name": C["groups"][a] if a in C["groups"] else "Region " + C["regions"][a], "kind": "country" if a == "000" else "group" if a in GROUPS else "region",
+                     "municipalities": len(ks), "largest": [C["kom"][k][0] for k in ks[:3]], "people": sum(1 for r in files[f"BEF{Y1}12"] if a in INSIDE[r[4]])})
     buf = io.StringIO()   # the same numbers as a file, for anyone who wants them as a table
     w = csv.writer(buf, lineterminator="\n")
     w.writerow(["measure", "unit", "area", "year", "sandbox", "denmark"])
-    for k, t, u, _ in charts:
+    for k, t, u, _, _ in charts:
         for i in info:
             w.writerows([t, u, i["name"], y, "" if s is None else s, d] for y, s, d in zip(years, out[k]["sandbox"][i["id"]], out[k]["denmark"][i["id"]]))
     open(os.path.join(ROOT, "files", "sandbox", f"dst-sandbox-v{VERSION}-dashboard.csv"), "w").write(buf.getvalue())

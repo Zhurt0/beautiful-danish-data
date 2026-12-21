@@ -2073,7 +2073,8 @@ _SBU = ROOT / "sandbox" / "usage.json"
 SB_USAGE = json.loads(_SBU.read_text()) if _SBU.exists() else None
 
 
-SB_AREA = {"000": "All Denmark", "1": "Capital", "2": "Metropolitan", "3": "Provincial", "4": "Commuter", "5": "Rural"}
+SB_AREA = {"000": "All Denmark", "1": "Capital", "2": "Metropolitan", "3": "Provincial", "4": "Commuter", "5": "Rural",
+           "084": "Hovedstaden", "085": "Sjælland", "083": "Syddanmark", "082": "Midtjylland", "081": "Nordjylland"}
 SB_PLOT = dict(W=340, H=176, L=34, R=12, T=10, B=22)   # the hover script below uses the same numbers
 SB_DASH_JS = """    <script>
     (function () {
@@ -2115,8 +2116,8 @@ SB_DASH_JS = """    <script>
 
 
 def sb_dashboard(S):
-    """Six small line charts, the sandbox next to Denmark, drawn once for the country and once for each group of municipalities.
-    A row of radio buttons picks the area (CSS only); the script adds a read-out of the year under the pointer."""
+    """Small line charts, the sandbox next to Denmark, drawn once for the country, once for each group of municipalities and
+    once for each region. Radio buttons pick the area (CSS only); the script adds a read-out of the year under the pointer."""
     D = S["dashboard"]
     years, n = D["years"], len(D["years"])
     W, H, L, R, T, B = (SB_PLOT[k] for k in "WHLRTB")
@@ -2149,7 +2150,7 @@ def sb_dashboard(S):
                        f'</svg></div>')
         cards += f'                <div class="sb-card"><h3>{e(c["title"])} <span class="muted">{e(c["unit"])}</span></h3>{blocks}</div>\n'
     radios = "".join(f'<input type="radio" name="sb-area" id="sba{k}"{" checked" if k == 0 else ""}>' for k in range(len(D["areas"])))
-    labels = "".join(f'<label for="sba{k}">{SB_AREA[a["id"]]}</label>' for k, a in enumerate(D["areas"]))
+    labels = lambda kinds: "".join(f'<label for="sba{k}">{SB_AREA[a["id"]]}</label>' for k, a in enumerate(D["areas"]) if a["kind"] in kinds)
     caps = ""
     for k, a in enumerate(D["areas"]):
         big = a["largest"] if a["municipalities"] <= 3 else a["largest"][:2]
@@ -2158,7 +2159,8 @@ def sb_dashboard(S):
         caps += f'<p class="muted sb-cap sb-a sb-a{k}">{what} {a["people"]:,} of the sandbox\'s people lived there at the end of {years[-1]}.</p>'
     return f"""            <div class="sb-dash" id="sb-dash">
                 {radios}
-                <div class="sb-dash-head"><span class="explore-label">Area</span><div class="seg sb-seg">{labels}</div></div>
+                <div class="sb-dash-head"><span class="explore-label">By type of municipality</span><div class="seg sb-seg">{labels(("country", "group"))}</div></div>
+                <div class="sb-dash-head"><span class="explore-label">By region</span><div class="seg sb-seg">{labels(("region",))}</div></div>
                 {caps}
                 <div class="sb-grid">
 {cards}                </div>
@@ -2197,8 +2199,8 @@ def build_sandbox():
     out += f"""    <section class="section" id="fit">
         <div class="container">
             <h2 class="section-title">How close to Denmark</h2>
-            <p class="blurb">Each chart shows the sandbox, counted from its own files, next to Denmark, from Statistics Denmark's published tables. Pick a type of municipality to split the country into urban and rural; the five groups are Statistics Denmark's.</p>
-{sb_dashboard(S)}            <p class="note">The sandbox has only {S['start']:,} people, so its lines jump from year to year, most in the smaller groups. Nobody moves in from abroad, so it grows older than Denmark, with fewer births and more deaths per 1,000 people in the later years. Unemployment is full-time unemployment, with people in activation counted; the unemployment file <code>IDAP</code> ends in 2024, as the real one does. <a href="files/sandbox/dst-sandbox-v{S['version']}-dashboard.csv" download>The numbers behind the charts</a>.</p>
+            <p class="blurb">Each chart shows the sandbox, counted from its own files, next to Denmark, from Statistics Denmark's published tables. Pick a type of municipality (Statistics Denmark's five groups, from urban to rural) or a region to split the country.</p>
+{sb_dashboard(S)}            <p class="note">The sandbox has only {S['start']:,} people, so its lines jump from year to year, most in the smaller areas. Nobody moves in from abroad, so it grows older than Denmark, with fewer births and more deaths per 1,000 people in the later years. Employment is a job at the end of November or a firm of one's own. Unemployment is full-time unemployment, with people in activation counted, over the people in work and the unemployed. Both lines end in 2024, where the job file <code>IDAN</code> and the unemployment file <code>IDAP</code> end, as the real ones do. <a href="files/sandbox/dst-sandbox-v{S['version']}-dashboard.csv" download>The numbers behind the charts</a>.</p>
             <details class="defs sb-more">
                 <summary>More comparisons</summary>
                 <p class="muted">The town starts as a scaled copy of Denmark on 1 January {y0} and then runs on its own. Incomes are in thousand kroner.</p>

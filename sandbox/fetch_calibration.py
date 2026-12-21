@@ -194,6 +194,7 @@ def main():
     C["medicine_sex"] = msex
 
     urban(C, note)
+    areas(C, note)
     with open(os.path.join(HERE, "calibration.json"), "w") as f:
         json.dump(C, f, ensure_ascii=False, separators=(",", ":"))
     print("tables:", ", ".join(C["tables"]), "| size", os.path.getsize(os.path.join(HERE, "calibration.json")) // 1024, "KB")
@@ -268,6 +269,71 @@ def urban(C, note):
     for r in data("LABY19A", KOMGRP=areas, HFUDD2=["*"], Tid=YEARS):
         if r["HFUDD2"] != "TOT":
             C["education_area"].setdefault(r["TID"], {}).setdefault(r["KOMGRP"], {})[r["HFUDD2"]] = r["n"] or 0
+
+
+def areas(C, note):
+    """Denmark's side of the dashboard on the page: yearly counts for the country ("000"), the five groups of municipalities
+    ("1" to "5") and the five regions ("081" to "085"), every one added up from its municipalities.
+    C["areas"][year][area] = {measure: [numerator, denominator]}."""
+    grp = json.load(open(os.path.join(HERE, "classifications.json")))["komgrp"]["kom"]
+    koms = sorted(grp)
+    inside = {k: ("000", grp[k], f"0{C['kom'][k][2]}") for k in koms}
+    A = {}
+
+    def add(y, k, key, num=0, den=0):
+        for a in inside[k]:
+            c = A.setdefault(y, {}).setdefault(a, {}).setdefault(key, [0, 0])
+            c[0] += num
+            c[1] += den
+
+    # births, deaths and the population they are set against (the average of the start and the end of the year)
+    for r in data("BEV107", **{"OMRÅDE": koms, "BEVÆGELSE": ["B01A", "B02", "B03", "B20A"], "KØN": ["M", "K"], "Tid": YEARS}):
+        n = int(r["n"] or 0)
+        if r["BEVÆGELSE"] in ("B01A", "B20A"):
+            for key in ("births", "deaths", "marriages"):
+                add(r["TID"], r["OMRÅDE"], key, den=n / 2)
+        else:
+            add(r["TID"], r["OMRÅDE"], "births" if r["BEVÆGELSE"] == "B02" else "deaths", num=n)
+    # people aged 65 or more at the end of the year (1 January of the next)
+    for r in data("FOLK1A", **{"OMRÅDE": koms, "KØN": "TOT", "ALDER": ["IALT"] + [str(a) for a in range(65, 126)], "CIVILSTAND": "TOT", "Tid": [f"{y}K1" for y in range(Y0 + 1, Y1 + 2)]}):
+        y, n = str(int(r["TID"][:4]) - 1), int(r["n"] or 0)
+        add(y, r["OMRÅDE"], "old", num=0 if r["ALDER"] == "IALT" else n, den=n if r["ALDER"] == "IALT" else 0)
+    # unemployment: gross full-time unemployed over the labour force
+    for r in data("AUL01", **{"OMRÅDE": koms, "YDELSESTYPE": "TOT", "AKASSE": "TOT", "ALDER": "TOT", "KØN": "TOT", "Tid": YEARS}):
+        add(r["TID"], r["OMRÅDE"], "unemployment", num=r["n"] or 0)
+    for r in data("RAS400", **{"OMRÅDE": koms, "ALDER": "TOT", "KØN": ["M", "K"], "Tid": YEARS}):
+        add(r["TID"], r["OMRÅDE"], "unemployment", den=r["n"] or 0)
+    # employment at the end of November, people aged 16 to 64
+    note("RAS201", "people aged 16 to 64 by employment at the end of November, by municipality")
+    ages = ["16-19", "20-24", "25-29", "30-34", "35-39", "40-44", "45-49", "50-54", "55-59", "60-64"]
+    emp_age = {}
+    for r in data("RAS201", **{"OMRÅDE": koms, "SOCIO": ["*"], "HERKOMST": ["*"], "ALDER": ages, "KØN": ["M", "K"], "Tid": YEARS}):
+        n = r["n"] or 0
+        add(r["TID"], r["OMRÅDE"], "employment", num=n if r["SOCIO"] == "00" else 0, den=n)
+        c = emp_age.setdefault(r["TID"], {}).setdefault(r["KØN"], {}).setdefault(r["ALDER"], [0, 0])
+        c[0] += n if r["SOCIO"] == "00" else 0
+        c[1] += n
+    C["employment"] = emp_age   # the country by sex and age: [employed, everyone]
+    # marriages: half a marriage is counted where each of the two lives
+    note("VIE325", "marriages by the municipality each of the two lives in")
+    for side in ("BOPAEGT1", "BOPAEGT2"):
+        other = "BOPAEGT2" if side == "BOPAEGT1" else "BOPAEGT1"
+        for r in data("VIE325", **{side: koms, other: "000", "VIMDR": ["*"], "VIMYN": ["*"], "Tid": YEARS}):
+            add(r["TID"], r[side], "marriages", num=(r["n"] or 0) / 2)
+    # disposable income per person aged 15 or more: the amount over the people (amount divided by the average)
+    note("INDKP101", "disposable income by municipality: amount and average for all people")
+    inc = {}
+    for r in data("INDKP101", **{"OMRÅDE": koms, "ENHED": ["110", "116"], "KOEN": "MOK", "INDKOMSTTYPE": "100", "Tid": YEARS}):
+        inc.setdefault((r["TID"], r["OMRÅDE"]), {})[r["ENHED"]] = r["n"]
+    for (y, k), v in inc.items():
+        add(y, k, "income", num=v["110"], den=v["110"] * 1000 / v["116"])   # thousand kroner over people
+    # higher education among people aged 15 to 69
+    for r in data("HFUDD11", BOPOMR=koms, HERKOMST="TOT", HFUDD=["TOT", "H40", "H50", "H60", "H70", "H80"], ALDER="TOT", **{"KØN": "TOT"}, Tid=YEARS):
+        add(r["TID"], r["BOPOMR"], "education", num=0 if r["HFUDD"] == "TOT" else (r["n"] or 0), den=(r["n"] or 0) if r["HFUDD"] == "TOT" else 0)
+    for y in A:   # the country's unemployment is the national figure; the municipalities leave out people with no known municipality
+        A[y]["000"]["unemployment"] = list(C["unemployment"]["area"][y]["000"])
+    C["areas"] = {y: {a: {k: [round(v[0], 1), round(v[1], 1)] for k, v in d.items()} for a, d in ar.items()} for y, ar in A.items()}
+    C["regions"] = {"081": "Nordjylland", "082": "Midtjylland", "083": "Syddanmark", "084": "Hovedstaden", "085": "Sjælland"}
 
 
 if __name__ == "__main__":
