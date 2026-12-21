@@ -2285,6 +2285,8 @@ def sb_firms(S):
 def build_sandbox():
     S = SANDBOX
     y0, y1 = S["years"]
+    sb_note = zh_dyn('The sandbox has only {start} people, so its lines jump from year to year, most in the smaller areas. Nobody moves in from abroad, so it grows older than Denmark, with fewer births and more deaths per 1,000 people in the later years. Employment is a job at the end of November or a firm of one\'s own. Unemployment is full-time unemployment, with people in activation counted, over the people in work and the unemployed. Both lines end in 2024, where the job file <code>IDAN</code> and the unemployment file <code>IDAP</code> end, as the real ones do. <a href="files/sandbox/dst-sandbox-v{version}-dashboard.csv" download>The numbers behind the charts</a>.',
+                     {"start": f"{S['start']:,}", "version": S["version"]})
     n_years = y1 - y0 + 1
     ev = {k: sum(r[k] for r in S["by_year"]) for k in S["by_year"][0] if k != "year"}
     rows_all = sum(S["rows"].values())
@@ -2329,7 +2331,7 @@ def build_sandbox():
         <div class="container">
             <h2 class="section-title">How close to Denmark</h2>
             <p class="blurb">Each chart shows the sandbox, counted from its own files, next to Denmark, from Statistics Denmark's published tables. Pick a type of municipality (Statistics Denmark's five groups, from urban to rural) or a region to split the country.</p>
-{sb_dashboard(S)}            <p class="note">The sandbox has only {S['start']:,} people, so its lines jump from year to year, most in the smaller areas. Nobody moves in from abroad, so it grows older than Denmark, with fewer births and more deaths per 1,000 people in the later years. Employment is a job at the end of November or a firm of one's own. Unemployment is full-time unemployment, with people in activation counted, over the people in work and the unemployed. Both lines end in 2024, where the job file <code>IDAN</code> and the unemployment file <code>IDAP</code> end, as the real ones do. <a href="files/sandbox/dst-sandbox-v{S['version']}-dashboard.csv" download>The numbers behind the charts</a>.</p>
+{sb_dashboard(S)}            <p class="note">{sb_note}</p>
             <details class="defs sb-more">
                 <summary>More comparisons</summary>
                 <p class="muted">The town starts as a scaled copy of Denmark on 1 January {y0} and then runs on its own. Incomes are in thousand kroner.</p>
@@ -2422,12 +2424,14 @@ def build_sandbox():
         if S.get("conformance"):
             c = S["conformance"]
             low, up = c["lower_case"].get("lower", 0), c["lower_case"].get("upper", 0)
-            mixed = " and ".join(f"<code>{v}</code>" for v in c["mixed"])
-            never = "; ".join(f"<code>{v}</code> " + ", ".join(x for x in xs if len(x) == 1 or x.isdigit()) for v, xs in c["never"].items())
-            conf = (f'            <p class="blurb">The same code decides how each variable is stored, so that code written here runs unchanged on the research machine. '
-                    f'The code compares, converts or applies date functions to {c["checked"]} of the sandbox variables; {c["agree"]} are stored the way it treats them, as text, number or date. '
-                    f'Different papers treat {mixed} both ways. The Stata files use lower-case variable names and names like <code>bef2008.dta</code>, as {low} of the {low + up} Stata files in that code do. '
-                    f'Values the code tests for that the sandbox never has: {never}.</p>\n')
+            codes = [f"<code>{v}</code>" for v in c["mixed"]]
+            vals = {v: [x for x in xs if len(x) == 1 or x.isdigit()] for v, xs in c["never"].items()}
+            conf = '            <p class="blurb">' + zh_dyn(
+                'The same code decides how each variable is stored, so that code written here runs unchanged on the research machine. The code compares, converts or applies date functions to {checked} of the sandbox variables; {agree} are stored the way it treats them, as text, number or date. Different papers treat {mixed} both ways. The Stata files use lower-case variable names and names like <code>bef2008.dta</code>, as {low} of the {files} Stata files in that code do. Values the code tests for that the sandbox never has: {never}.',
+                {"checked": c["checked"], "agree": c["agree"], "low": low, "files": low + up, "mixed": " and ".join(codes),
+                 "never": "; ".join(f"<code>{v}</code> " + ", ".join(xs) for v, xs in vals.items())},
+                {"mixed": "、".join(codes[:-1]) + " 和 " + codes[-1] if len(codes) > 1 else "".join(codes),
+                 "never": "；".join(f"<code>{v}</code> 的 " + "、".join(xs) for v, xs in vals.items())}) + "</p>\n"
         usage = f"""    <section class="section" id="usage">
         <div class="container">
             <h2 class="section-title">What the papers use</h2>
@@ -2465,7 +2469,9 @@ def build_sandbox():
 """
     tabs = ", ".join(S["tables"])
     got = date.fromisoformat(S["retrieved"])
-    got = f"{got.day} {got:%B} {got.year}"
+    sb_src = zh_dyn('Rates come from StatBank tables {tabs}, retrieved on {got}. Variable names, labels and codes follow Statistics Denmark\'s research variable lists and TIMES documentation; drug codes are from the ATC/DDD Index of the WHO Collaborating Centre for Drug Statistics Methodology. The full list of simplifications is in the <a href="{readme}" target="_blank" rel="noopener">README</a>.',
+                    {"tabs": tabs, "got": f"{got.day} {got:%B} {got.year}", "readme": SB_CODE},
+                    {"tabs": "、".join(S["tables"]), "got": f"{got.year} 年 {got.month} 月 {got.day} 日"})
     n_reg = SB_COUNT[len(S["schema"])]
     out += f"""    <section class="section" id="files">
         <div class="container">
@@ -2483,7 +2489,7 @@ def build_sandbox():
 {"".join(f"                <li>{e(x.format(n=n_reg))}</li>" + chr(10) for x in SB_LIMITS)}            </ul>
             <details class="defs sb-src">
                 <summary>Sources</summary>
-                <p class="note">Rates come from StatBank tables {tabs}, retrieved on {got}. Variable names, labels and codes follow Statistics Denmark's research variable lists and TIMES documentation; drug codes are from the ATC/DDD Index of the WHO Collaborating Centre for Drug Statistics Methodology. The full list of simplifications is in the <a href="{SB_CODE}" target="_blank" rel="noopener">README</a>.</p>
+                <p class="note">{sb_src}</p>
                 <p class="note">The cancer register follows the Danish Health Data Authority's documentation of its table and its yearly reports of new cancer cases.</p>
             </details>
         </div>
@@ -2802,6 +2808,16 @@ def build_productivity():
     return out
 
 
+ZH_DYN = {}     # sentences that hold a version or a generated list: English text -> (template, values, Chinese values)
+
+
+def zh_dyn(template, en, zh=None):
+    """English text of a sentence whose template is the key in data/zh.json, so that a new version or a longer list keeps its translation."""
+    s = template.format(**en)
+    ZH_DYN[zh_col(s)] = (zh_col(template), en, zh or {})
+    return s
+
+
 def zh_col(s):
     return re.sub(r"\s+", " ", s).strip()
 
@@ -2823,6 +2839,10 @@ def zh_get(tm, s):
         return None
     if key in tm:
         return tm[key]
+    if key in ZH_DYN:
+        template, en, zh = ZH_DYN[key]
+        if template in tm:
+            return tm[template].format(**{**en, **zh})
     nkey, nums = zh_norm(key)
     if nums and nkey in tm:
         out = tm[nkey]
