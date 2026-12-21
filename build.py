@@ -116,7 +116,7 @@ def head(title, description, canonical):
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="css/styles.css?v={CSS_VERSION}">
-    <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 </head>
 <body>
 """
@@ -2132,7 +2132,7 @@ SB_LIGHTS_JS = """    <script>
                 alive++;
                 var r = R * Math.sqrt((i + 0.5) / n), a = i * golden, fresh = b === t && t > 0;
                 ctx.globalAlpha = fresh ? 1 : 0.35 + 0.5 * ((i * 7919) % 97) / 96;
-                ctx.fillStyle = fresh ? '#e4572e' : i % 5 ? '#3375b1' : '#03045e';
+                ctx.fillStyle = fresh ? '#E66A57' : i % 5 ? '#4967AA' : '#242E70';
                 ctx.beginPath();
                 ctx.arc(mid + r * Math.cos(a), mid + r * Math.sin(a), fresh ? 4.4 : 2.6, 0, 6.2832);
                 ctx.fill();

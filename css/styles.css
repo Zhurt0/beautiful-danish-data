@@ -914,3 +914,15 @@ html[lang^="zh"] .sb-hero ~ .section .section-title, html[lang^="zh"] .sb-hero ~
 .sb-hero .hero-text { max-width: 31rem; }
 .sb-town-read { bottom: auto; top: 18%; left: auto; right: 22%; transform: none; }
 @media (max-width: 900px) { .sb-hero .hero-text { max-width: none; } }
+
+/* Datamark page in CBS's house style (design.cbs.dk): CBS Sans, which is Inter, for text; CBS blue leads, with the
+   guide's dark blue, middle blue and light blue. CBS NEW, the headline face, is exclusive to CBS and is not embedded. */
+.sb-hero, .sb-hero ~ .section { --cbs: "Inter", -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; --sans: var(--cbs); --navy: #242E70; --blue: #4967AA; --sky: #6793D6; --pale: #C9E0F5; --mist: #E4EFFA; --ink: #242E70; --accent-color: #4967AA; --border-color: #D5E3F3; --section-bg: #EEF4FB; }
+.sb-hero, .sb-hero ~ .section { font-family: var(--cbs); }
+.sb-hero ~ .section a { color: var(--blue); }
+.sb-hero .hero-title, html[lang^="zh"] .sb-hero .hero-title { color: var(--blue); }
+.sb-hero .hero-title em, html[lang^="zh"] .sb-name em { color: var(--navy); }
+.sb-hero .dl .dl-btn { background: var(--blue); }
+.sb-hero .dl .dl-btn:hover { background: var(--navy); }
+.sb-hero .sb-stats, .sb-town-read { font-family: var(--cbs); font-variant-numeric: tabular-nums; }
+.sb-hero::before { background: linear-gradient(rgba(73, 103, 170, 0.08) 1px, transparent 1px) 0 0 / 100% 56px, linear-gradient(90deg, rgba(73, 103, 170, 0.08) 1px, transparent 1px) 0 0 / 56px 100%; }
