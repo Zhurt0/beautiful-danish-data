@@ -10,14 +10,14 @@ bertheau2023,train,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES
 bertheau2023,train,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/00-Importdata_IDAP.do,58,,YEAR,year branch,== 2007,reference,0,year branch never reached,0,18,script
 bertheau2023,train,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/00-Importdata_IDAP.do,58,,YEAR,year branch,== 2008,reference,1,,1,18,script
 bertheau2023,train,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/00-Importdata_IDAP.do,62,,YEAR,year branch,< 2008,reference,0,year branch never reached,0,18,script
-bertheau2023,train,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/00-Importdata_IDAP.do,63,,YEAR,year branch,> 2007,reference,1,,18,18,script
+bertheau2023,train,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/00-Importdata_IDAP.do,63,,YEAR,year branch,> 2007,reference,0,year branch always taken: the other side never happens,18,18,script
 bertheau2023,train,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/00-Importdata_IDAP.do,72,,YEAR,year branch,== 2007,reference,0,year branch never reached,0,18,script
 bertheau2023,train,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/00-Importdata_IDAP.do,72,,YEAR,year branch,== 2008,reference,1,,1,18,script
 bertheau2023,train,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/00-Importdata_IDAS_EstablishmentPanel.do,54,,YEAR,year branch,== 1980,reference,0,year branch never reached,0,18,script
-bertheau2023,train,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/01_aConstruction_Yearly_Panel_Worker.do,78,,YEAR,year branch,> 2007,reference,1,,18,18,script
+bertheau2023,train,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/01_aConstruction_Yearly_Panel_Worker.do,78,,YEAR,year branch,> 2007,reference,0,year branch always taken: the other side never happens,18,18,script
 bertheau2023,train,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/01_bConstruction_Yearly_Panel_Esta.do,34,,YEAR,year branch,< 2008,reference,0,year branch never reached,0,18,script
-bertheau2023,train,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/01_bConstruction_Yearly_Panel_Esta.do,38,,YEAR,year branch,> 2007,reference,1,,18,18,script
-bertheau2023,train,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/06_b_Final_dataset.do,73,IND,LOENMV,replace compare <,0,reference,0,code value never present,0,49379,"script, through a rename"
+bertheau2023,train,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/01_bConstruction_Yearly_Panel_Esta.do,38,,YEAR,year branch,> 2007,reference,0,year branch always taken: the other side never happens,18,18,script
+bertheau2023,train,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/06_b_Final_dataset.do,73,IND,LOENMV,replace compare <,0,reference,0,threshold never crossed,0,49379,"script, through a rename"
 bertheau2023,train,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/06_b_Final_dataset.do,96,IND,LOENMV,replace compare ==,0,reference,1,,17395,49379,"script, through a rename"
 bertheau2023,train,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/06_b_Final_dataset.do,97,IND,LOENMV,replace compare >,0,reference,1,,31984,49379,"script, through a rename"
 bertheau2023,train,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/06_b_Final_dataset.do,114,,YEAR,year branch,== 1980,reference,0,year branch never reached,0,18,script
@@ -169,56 +169,51 @@ andersen2020,train,1_Data.do,1979,,YEAR,year branch,== 2014,reference,1,,1,18,sc
 andersen2020,train,1_Data.do,1980,,YEAR,year branch,== 2015,reference,1,,1,18,script
 andersen2020,train,1_Data.do,1981,,YEAR,year branch,== 2016,reference,1,,1,18,script
 andersen2020,train,1_Data.do,2061,,YEAR,year branch,< 2018,reference,1,,10,18,script
-humlum2025,train,ChangingTracksReplication/build/code/0_baseline_sample/01_injurydata/011_injury.sas,15,,YEAR,year branch,>= 1991,reference,1,,18,18,script
+humlum2025,train,ChangingTracksReplication/build/code/0_baseline_sample/01_injurydata/011_injury.sas,15,,YEAR,year branch,>= 1991,reference,0,year branch always taken: the other side never happens,18,18,script
 humlum2025,train,ChangingTracksReplication/build/code/0_baseline_sample/02_misc_controls/023_workerctrls.sas,20,IND,LOENMV_13,if compare ~=,0,reference,1,,97557,150298,package
 humlum2025,train,ChangingTracksReplication/build/code/0_baseline_sample/02_misc_controls/023_workerctrls.sas,39,IND,KOEJD,if compare >,0,reference,1,,65064,150298,package
 humlum2025,train,ChangingTracksReplication/build/code/0_baseline_sample/02_misc_controls/023_workerctrls.sas,43,BEF,HUSTYPE,if inlist,3 | 4,reference,1,,128347,189764,package
 humlum2025,train,ChangingTracksReplication/build/code/0_baseline_sample/02_misc_controls/023_workerctrls.sas,65,IND,LOENMV_13,if compare ~=,0,reference,1,,97557,150298,package
 humlum2025,train,ChangingTracksReplication/build/code/0_baseline_sample/02_misc_controls/023_workerctrls.sas,85,IND,KOEJD,if compare >,0,reference,1,,65064,150298,package
 humlum2025,train,ChangingTracksReplication/build/code/0_baseline_sample/02_misc_controls/023_workerctrls.sas,89,BEF,HUSTYPE,if inlist,3 | 4,reference,1,,128347,189764,package
-humlum2025,train,ChangingTracksReplication/build/code/0_baseline_sample/02_misc_controls/028_hfaudd_injuryrates.sas,38,UDDA,HFAUDD,keep if not missing,missing .,repair,0,variable never missing,0,146759,package
-humlum2025,train,ChangingTracksReplication/build/code/0_baseline_sample/02_misc_controls/028_hfaudd_injuryrates.sas,51,UDDA,HFAUDD,keep if not missing,missing .,repair,0,variable never missing,0,146759,package
-humlum2025,train,ChangingTracksReplication/build/code/0_baseline_sample/02_misc_controls/028_hfaudd_injuryrates.sas,64,UDDA,HFAUDD,keep if not missing,missing .,repair,0,variable never missing,0,146759,package
 humlum2025,train,ChangingTracksReplication/build/code/0_baseline_sample/03_educ/031_udda.sas,21,UDDA,UDD,keep if not missing,missing .,repair,1,,135539,146759,script
 humlum2025,train,ChangingTracksReplication/build/code/0_baseline_sample/03_educ/031_udda.sas,43,UDDA,UDD,keep if not missing,missing .,repair,1,,135539,146759,script
 humlum2025,train,ChangingTracksReplication/build/code/0_baseline_sample/03_educ/032_udda_udd.sas,19,UDDA,UDD,keep if not missing,missing .,repair,1,,135539,146759,script
 humlum2025,train,ChangingTracksReplication/build/code/0_baseline_sample/03_educ/032_udda_udd.sas,39,UDDA,UDD,keep if not missing,missing .,repair,1,,135539,146759,script
-humlum2025,train,ChangingTracksReplication/build/code/0_baseline_sample/03_educ/034_veuv_udd.sas,11,,YEAR,year branch,> 1994,reference,1,,18,18,script
+humlum2025,train,ChangingTracksReplication/build/code/0_baseline_sample/03_educ/034_veuv_udd.sas,11,,YEAR,year branch,> 1994,reference,0,year branch always taken: the other side never happens,18,18,script
 humlum2025,train,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/051_cons_iv.sas,20,UDDA,UDD,if inlist,5130 | 5640,reference,0,code value never present,0,146759,script
 humlum2025,train,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/051_cons_iv.sas,22,UDDA,UDD,keep if not missing,missing .,repair,1,,135539,146759,script
 humlum2025,train,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/051_cons_iv.sas,40,UDDA,UDD,if inlist,5130 | 5640,reference,0,code value never present,0,146759,script
 humlum2025,train,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/051_cons_iv.sas,42,UDDA,UDD,keep if not missing,missing .,repair,1,,135539,146759,script
-humlum2025,train,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/051_cons_iv.sas,53,,YEAR,year branch,>= 1995,reference,1,,18,18,script
+humlum2025,train,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/051_cons_iv.sas,53,,YEAR,year branch,>= 1995,reference,0,year branch always taken: the other side never happens,18,18,script
 humlum2025,train,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/051_cons_iv.sas,189,,YEAR,year branch,< 2003,reference,0,year branch never reached,0,18,script
 humlum2025,train,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/051_cons_iv.sas,326,,YEAR,year branch,< 2007,reference,0,year branch never reached,0,18,script
-humlum2025,train,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/051_cons_iv.sas,327,,YEAR,year branch,>= 2007,reference,1,,18,18,script
+humlum2025,train,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/051_cons_iv.sas,327,,YEAR,year branch,>= 2007,reference,0,year branch always taken: the other side never happens,18,18,script
 humlum2025,train,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/052_paed_iv.sas,119,,YEAR,year branch,< 2003,reference,0,year branch never reached,0,18,script
 humlum2025,train,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/052_paed_iv.sas,218,,YEAR,year branch,< 2007,reference,0,year branch never reached,0,18,script
-humlum2025,train,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/052_paed_iv.sas,219,,YEAR,year branch,>= 2007,reference,1,,18,18,script
-humlum2025,train,ChangingTracksReplication/build/code/0_baseline_sample/2_baseline_sample_combine.do,39,,YEAR,year branch,> 2006,reference,1,,18,18,script
-humlum2025,train,ChangingTracksReplication/build/code/0_baseline_sample/2_baseline_sample_combine.do,40,,YEAR,year branch,> 2006,reference,1,,18,18,script
+humlum2025,train,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/052_paed_iv.sas,219,,YEAR,year branch,>= 2007,reference,0,year branch always taken: the other side never happens,18,18,script
+humlum2025,train,ChangingTracksReplication/build/code/0_baseline_sample/2_baseline_sample_combine.do,39,,YEAR,year branch,> 2006,reference,0,year branch always taken: the other side never happens,18,18,script
+humlum2025,train,ChangingTracksReplication/build/code/0_baseline_sample/2_baseline_sample_combine.do,40,,YEAR,year branch,> 2006,reference,0,year branch always taken: the other side never happens,18,18,script
 humlum2025,train,ChangingTracksReplication/build/code/0_baseline_sample/2_baseline_sample_combine.do,45,,YEAR,year branch,< 2007,reference,0,year branch never reached,0,18,script
-humlum2025,train,ChangingTracksReplication/build/code/0_baseline_sample/2_baseline_sample_combine.do,46,,YEAR,year branch,> 2006,reference,1,,18,18,script
+humlum2025,train,ChangingTracksReplication/build/code/0_baseline_sample/2_baseline_sample_combine.do,46,,YEAR,year branch,> 2006,reference,0,year branch always taken: the other side never happens,18,18,script
 humlum2025,train,ChangingTracksReplication/build/code/2_misc_samples/5_misc/2_stackable_degrees_by_sector_cluster.sas,92,UDDA,HFAUDD,if compare =,5171,reference,0,code value never present,0,146759,package
 humlum2025,train,ChangingTracksReplication/build/code/2_misc_samples/5_misc/2_stackable_degrees_by_sector_cluster.sas,93,UDDA,HFAUDD,if compare =,5127,reference,1,,5849,146759,package
 humlum2025,train,ChangingTracksReplication/build/code/x_crosswalks/1_udda_udd.sas,19,UDDA,UDD,keep if not missing,missing .,repair,1,,135539,146759,script
 humlum2025,train,ChangingTracksReplication/build/code/x_crosswalks/1_udda_udd.sas,39,UDDA,UDD,keep if not missing,missing .,repair,1,,135539,146759,script
 humlum2025,train,ChangingTracksReplication/build/code/x_crosswalks/2_udda_disco_crosswalk.sas,111,UDDA,HFAUDD,keep if not missing,missing .,repair,0,variable never missing,0,146759,package
-humlum2025,train,ChangingTracksReplication/build/code/x_crosswalks/2_udda_disco_crosswalk.sas,158,UDDA,HFAUDD,keep if not missing,missing .,repair,0,variable never missing,0,146759,package
 humlum2025,train,ChangingTracksReplication/build/code/x_crosswalks/3_udda_sector_crosswalk.sas,142,UDDA,HFAUDD,keep if not missing,missing .,repair,0,variable never missing,0,146759,package
-humlum2025,train,ChangingTracksReplication/build/code/x_crosswalks/3_udda_sector_crosswalk.sas,191,UDDA,HFAUDD,keep if not missing,missing .,repair,0,variable never missing,0,146759,package
 humlum2025,train,ChangingTracksReplication/build/code/x_crosswalks/4_udda_udd_disco_crosswalk.sas,28,UDDA,UDD,first./last. row kept per key (duplicates drop),,repair,1,,146045,,script
 humlum2025,train,ChangingTracksReplication/build/code/x_crosswalks/5_udda_udd_sector_crosswalk.sas,12,UDDA,UDD,first./last. row kept per key (duplicates drop),,repair,1,,146045,,script
 jensen2025,train,code/clean_1_parental_characteristics.do,13,IND,PNR,duplicates drop,,repair,0,key never duplicated,0,,"script, straight after load"
 jensen2025,train,code/clean_1_parental_characteristics.do,20,IND,PNR,duplicates drop,,repair,0,key never duplicated,0,,"script, straight after load"
 jensen2025,train,code/clean_1_parental_characteristics.do,27,IND,PNR,duplicates drop,,repair,0,key never duplicated,0,,"script, straight after load"
 jensen2025,train,code/clean_1_parental_characteristics.do,35,,YEAR,year branch,< 2010,reference,1,,2,18,script
-jensen2025,train,code/clean_1_parental_characteristics.do,70,,YEAR,year branch,> 1988,reference,1,,18,18,script
+jensen2025,train,code/clean_1_parental_characteristics.do,70,,YEAR,year branch,> 1988,reference,0,year branch always taken: the other side never happens,18,18,script
 jensen2025,train,code/clean_1_parental_characteristics.do,131,AKM,PNR,duplicates drop,,repair,0,key never duplicated,0,,"script, straight after load"
-jensen2025,train,code/clean_1_parental_characteristics.do,163,,YEAR,year branch,> 1988,reference,1,,18,18,script
+jensen2025,train,code/clean_1_parental_characteristics.do,163,,YEAR,year branch,> 1988,reference,0,year branch always taken: the other side never happens,18,18,script
 jensen2025,train,code/clean_1_parental_characteristics.do,215,AKM,PNR,duplicates drop,,repair,0,key never duplicated,0,,"script, straight after load"
-jensen2025,train,code/clean_1_parental_characteristics.do,291,,YEAR,year branch,>= 2000,reference,1,,18,18,script
-jensen2025,train,code/clean_3_crime_charges.do,73,,YEAR,year branch,>= 1995,reference,1,,18,18,script
+jensen2025,train,code/clean_1_parental_characteristics.do,291,,YEAR,year branch,>= 2000,reference,0,year branch always taken: the other side never happens,18,18,script
+jensen2025,train,code/clean_3_crime_charges.do,73,,YEAR,year branch,>= 1995,reference,0,year branch always taken: the other side never happens,18,18,script
 jensen2025,train,code/clean_4_cohabitation_with_parents.do,15,AKM,PNR,duplicates drop,,repair,0,key never duplicated,0,,script
 jensen2025,train,code/clean_7_children_marriage.do,8,BEF,ALDER,load compare <,18,reference,1,,38305,189764,script
 jensen2025,train,code/clean_7_children_marriage.do,10,BEF,PNR,drop if missing,"missing """"",repair,0,variable never missing,0,189764,script
@@ -231,6 +226,7 @@ jensen2025,train,code/clean_7_children_marriage.do,46,BEF,PNR,one row kept per k
 jensen2025,train,code/clean_8_final.do,29,AKM,PNR,duplicates drop,,repair,0,key never duplicated,0,,script
 jensen2025,train,code/clean_8_final.do,40,BEF,CIVST,generate compare ==,"""G""",reference,1,,70066,189764,script
 jensen2025,train,code/clean_8_final.do,40,BEF,CIVST,generate compare ==,"""P""",reference,0,code value never present,0,189764,script
+jensen2025,train,code/clean_8_final.do,48,BEF,KOM,replace compare ==,999,repair,0,code value never present,0,189764,"script, through a rename"
 jensen2025,train,code/clean_8_final.do,168,IDAN,CVRNR,drop if missing,"missing """"",repair,0,variable never missing,0,117231,script
 jensen2025,train,code/clean_8_final.do,169,IDAN,CVRNR,drop compare ==,"""    .""",restriction,0,code value never present,0,117231,script
 jensen2025,train,code/clean_8_final.do,170,IDAN,CVRNR,drop compare ==,""".""",restriction,0,code value never present,0,117231,script
@@ -245,27 +241,41 @@ jensen2025,train,code/clean_8_final.do,180,IDAN,DISCO_KODE,replace compare ==,""
 jensen2025,train,code/clean_8_final.do,181,IDAN,DISCO_KODE,replace compare ==,"""21000""",reference,0,code value never present,0,117231,"script, through a rename"
 jensen2025,train,code/clean_8_final.do,182,IDAN,DISCO_KODE,replace compare ==,"""31000""",reference,0,code value never present,0,117231,"script, through a rename"
 jensen2025,train,code/clean_8_final.do,194,IDAN,LOENTIMER,drop compare <,7.4,restriction,1,,5507,117231,"script, through a rename"
-jensen2025,train,code/clean_8_final.do,195,IDAN,LOENTIMER,drop compare >,3500,restriction,0,code value never present,0,117231,"script, through a rename"
+jensen2025,train,code/clean_8_final.do,195,IDAN,LOENTIMER,drop compare >,3500,restriction,0,threshold never crossed,0,117231,"script, through a rename"
 jensen2025,train,code/clean_8_final.do,196,IDAN,SMALT_LOEN_BELOEB,drop compare <,1000,restriction,1,,5297,117231,"script, through a rename"
-jensen2025,train,code/clean_8_final.do,197,IDAN,SMALT_LOEN_BELOEB,drop compare >,10000000,restriction,0,code value never present,0,117231,"script, through a rename"
+jensen2025,train,code/clean_8_final.do,197,IDAN,SMALT_LOEN_BELOEB,drop compare >,10000000,restriction,0,threshold never crossed,0,117231,"script, through a rename"
 kleven2019,train,data/Programs/0a--DataGeneration-1---children.sas,26,,YEAR,year branch,== 1980,reference,0,year branch never reached,0,18,script
 kleven2019,train,data/Programs/0a--DataGeneration-1---children.sas,31,,YEAR,year branch,between 1981 1985,reference,0,year branch never reached,0,18,script
 kleven2019,train,data/Programs/0a--DataGeneration-1---children.sas,36,,YEAR,year branch,== 1986,reference,0,year branch never reached,0,18,script
+kleven2019,train,data/Programs/0a--DataGeneration-1---children.sas,37,BEF,ALDER,keep compare <,50,restriction,1,,114835,189764,script
+kleven2019,train,data/Programs/0a--DataGeneration-1---children.sas,37,BEF,ALDER,keep compare =,0,restriction,1,,1869,189764,script
 kleven2019,train,data/Programs/0a--DataGeneration-1---children.sas,41,,YEAR,year branch,between 1987 2014,reference,1,,7,18,script
+kleven2019,train,data/Programs/0a--DataGeneration-1---children.sas,42,BEF,ALDER,keep compare <,3,restriction,1,,5728,189764,script
+kleven2019,train,data/Programs/0a--DataGeneration-1---children.sas,42,BEF,ALDER,keep compare =,0,restriction,1,,1869,189764,script
 kleven2019,train,data/Programs/0a--DataGeneration-1---children.sas,46,,YEAR,year branch,== 2015,reference,1,,1,18,script
-kleven2019,train,data/Programs/0b--DataGeneration-2---adults.sas,79,,YEAR,year branch,> 1980,reference,1,,18,18,script
+kleven2019,train,data/Programs/0a--DataGeneration-1---children.sas,47,BEF,ALDER,keep compare <,3,restriction,1,,5728,189764,script
+kleven2019,train,data/Programs/0a--DataGeneration-1---children.sas,47,BEF,ALDER,keep compare =,0,restriction,1,,1869,189764,script
+kleven2019,train,data/Programs/0b--DataGeneration-2---adults.sas,79,,YEAR,year branch,> 1980,reference,0,year branch always taken: the other side never happens,18,18,script
 kleven2019,train,data/Programs/0b--DataGeneration-2---adults.sas,80,UDDA,PNR,nodupkey (duplicates drop),,repair,0,key never duplicated,0,,"script, straight after load"
 kleven2019,train,data/Programs/0b--DataGeneration-2---adults.sas,87,,YEAR,year branch,<= 1989,reference,0,year branch never reached,0,18,script
 kleven2019,train,data/Programs/0b--DataGeneration-2---adults.sas,91,,YEAR,year branch,between 1990 1993,reference,0,year branch never reached,0,18,script
 kleven2019,train,data/Programs/0b--DataGeneration-2---adults.sas,95,,YEAR,year branch,between 1994 1995,reference,0,year branch never reached,0,18,script
 kleven2019,train,data/Programs/0b--DataGeneration-2---adults.sas,99,,YEAR,year branch,between 1996 2007,reference,0,year branch never reached,0,18,script
-kleven2019,train,data/Programs/0b--DataGeneration-2---adults.sas,103,,YEAR,year branch,>= 2008,reference,1,,18,18,script
+kleven2019,train,data/Programs/0b--DataGeneration-2---adults.sas,103,,YEAR,year branch,>= 2008,reference,0,year branch always taken: the other side never happens,18,18,script
 kleven2019,train,data/Programs/0b--DataGeneration-2---adults.sas,106,IND,PNR,nodupkey (duplicates drop),,repair,0,key never duplicated,0,,"script, straight after load"
 kleven2019,train,data/Programs/0b--DataGeneration-2---adults.sas,115,,YEAR,year branch,between 1980 1985,reference,0,year branch never reached,0,18,script
 kleven2019,train,data/Programs/0b--DataGeneration-2---adults.sas,137,,YEAR,year branch,between 1986 1991,reference,0,year branch never reached,0,18,script
+kleven2019,train,data/Programs/0b--DataGeneration-2---adults.sas,148,BEF,CIVST,if inlist,"""F"" | ""O""",reference,1,,18965,189764,script
+kleven2019,train,data/Programs/0b--DataGeneration-2---adults.sas,149,BEF,CIVST,if inlist,"""E"" | ""L""",reference,1,,11600,189764,script
 kleven2019,train,data/Programs/0b--DataGeneration-2---adults.sas,155,,YEAR,year branch,between 1992 1995,reference,0,year branch never reached,0,18,script
+kleven2019,train,data/Programs/0b--DataGeneration-2---adults.sas,166,BEF,CIVST,if inlist,"""F"" | ""O""",reference,1,,18965,189764,script
+kleven2019,train,data/Programs/0b--DataGeneration-2---adults.sas,167,BEF,CIVST,if inlist,"""E"" | ""L""",reference,1,,11600,189764,script
 kleven2019,train,data/Programs/0b--DataGeneration-2---adults.sas,174,,YEAR,year branch,between 1996 2007,reference,0,year branch never reached,0,18,script
-kleven2019,train,data/Programs/0b--DataGeneration-2---adults.sas,192,,YEAR,year branch,>= 2008,reference,1,,18,18,script
+kleven2019,train,data/Programs/0b--DataGeneration-2---adults.sas,185,BEF,CIVST,if inlist,"""F"" | ""O""",reference,1,,18965,189764,script
+kleven2019,train,data/Programs/0b--DataGeneration-2---adults.sas,186,BEF,CIVST,if inlist,"""E"" | ""L""",reference,1,,11600,189764,script
+kleven2019,train,data/Programs/0b--DataGeneration-2---adults.sas,192,,YEAR,year branch,>= 2008,reference,0,year branch always taken: the other side never happens,18,18,script
+kleven2019,train,data/Programs/0b--DataGeneration-2---adults.sas,203,BEF,CIVST,if inlist,"""F"" | ""O""",reference,1,,18965,189764,script
+kleven2019,train,data/Programs/0b--DataGeneration-2---adults.sas,204,BEF,CIVST,if inlist,"""E"" | ""L""",reference,1,,11600,189764,script
 kleven2019,train,data/Programs/0b--DataGeneration-2---adults.sas,238,,YEAR,year branch,== 1980,reference,0,year branch never reached,0,18,script
 kleven2019,train,data/Programs/0b--DataGeneration-2---adults.sas,284,UDDA,HF_VFRA,if compare ne,'1jan1970',reference,0,code value never present,0,146759,script
 kleven2019,train,data/Programs/0b--DataGeneration-2---adults.sas,304,,YEAR,year branch,<= 1981,reference,0,year branch never reached,0,18,script
@@ -273,7 +283,7 @@ kleven2019,train,data/Programs/0b--DataGeneration-2---adults.sas,378,,YEAR,year 
 kleven2019,train,data/Programs/0b--DataGeneration-2---adults.sas,379,,YEAR,year branch,between 1990 1991,reference,0,year branch never reached,0,18,script
 kleven2019,train,data/Programs/0b--DataGeneration-2---adults.sas,380,,YEAR,year branch,between 1992 2002,reference,0,year branch never reached,0,18,script
 kleven2019,train,data/Programs/0b--DataGeneration-2---adults.sas,381,,YEAR,year branch,between 2003 2007,reference,0,year branch never reached,0,18,script
-kleven2019,train,data/Programs/0b--DataGeneration-2---adults.sas,383,,YEAR,year branch,>= 2008,reference,1,,18,18,script
+kleven2019,train,data/Programs/0b--DataGeneration-2---adults.sas,383,,YEAR,year branch,>= 2008,reference,0,year branch always taken: the other side never happens,18,18,script
 kleven2019,train,data/Programs/0c--DataGeneration-3---grandparents---export.sas,28,,YEAR,year branch,between 1980 1995,reference,0,year branch never reached,0,18,script
 kleven2019,train,data/Programs/0c--DataGeneration-3---grandparents---export.sas,51,,YEAR,year branch,between 1980 1995,reference,0,year branch never reached,0,18,script
 kleven2019,train,data/Programs/0c--DataGeneration-3---grandparents---export.sas,81,,YEAR,year branch,between 1980 1995,reference,0,year branch never reached,0,18,script

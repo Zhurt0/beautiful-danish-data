@@ -5,12 +5,12 @@
 ## In short
 
 - **Nothing here can run Stata, SAS or R**, so no paper's code was executed. Pass rate and liveness come from a parser that reads the code and checks what it finds against the sandbox files. Definitions are a language model's reading of the code, re-expressed in Python and run on the sandbox.
-- **No script of the five papers would run to its end.** Every paper's build code stops early, most often on a file from before 2008 or on a variable under its older name. Between 19% and 66% of the statements that touch a register would run on their own.
+- **No script of the five papers would run to its end.** Every paper's build code stops early, most often on a file from before 2008 or on a variable under its older name. Between 28% and 67% of the statements that touch a register would run on their own.
 - **Of 137 derived variables, 58 compute** (42%), and those that compute mostly behave: 56 are not degenerate, 2 break the code's own bounds, 1 is incoherent over time. A Reviewer found that many of the 58 compute only because the translation loads fewer columns than the paper's statement does.
-- **About half the conditions never fire**: 144 of 279 are alive. The sandbox has no duplicates, no sentinel values and almost no missing values where the code expects them.
+- **About half the conditions never fire**: 139 of 289 are alive. The sandbox has no duplicates, no sentinel values and almost no missing values where the code expects them.
 - **The four benchmark designs all run and all find nothing lasting**, which is right for a town with nothing planted: mothers' earnings dip for two years and nearly return, moving to a better-paying workplace pays nothing, job loss costs nothing, and nobody bunches at the top-tax threshold.
 - **The largest single gap is the years before 2008.** All five papers ask for them; four go back to the 1980s.
-- **My own fact parser was the weakest part.** A fresh Reviewer found 72 of 104 sampled facts correct. I revised it and a second Reviewer is checking a new sample (section 11).
+- **My own fact parser was the weakest part.** A fresh Reviewer found 72 of 104 sampled facts correct. After a revision a second fresh Reviewer found 94 of 101 correct, but the parser still misses about one in five of the constraints, repairs and restrictions in the code (section 11).
 
 Figures: `benchmarks/figures/`. Tables behind every number: the CSV and JSON files next to this report.
 
@@ -40,37 +40,41 @@ Stata, SAS, R, Julia and Octave are not installed. Python 3.13 with pandas and n
 
 ## 3. Would the code run?
 
-Static, from 10,036 statements in 134 files; 1,144 of them touch a register.
+Static, from 10,036 statements in 134 files; 1,194 of them touch a register.
 
 | Paper | Statements touching a register | Would run on their own | Share of all statements before the first failure in their script | First failing line (first script that fails, in file order) |
 |---|---|---|---|---|
-| andersen2020 | 190 | 66% | 7% | `1_Data.do:180`, file not found: IND 2007 |
+| andersen2020 | 199 | 67% | 7% | `1_Data.do:180`, file not found: IND 2007 |
 | bertheau2023 | 108 | 32% | 79% | `00-00SastoStata_IDAS.sas:9`, file not found: IDAS 1980 to 2017 |
-| humlum2025 | 493 | 47% | 53% | `023_workerctrls.sas:30`, variable not found: IND.QEFTLON |
-| jensen2025 | 219 | 41% | 14% | `clean_1_parental_characteristics.do:11`, file not found: IND 1980 to 2008 |
-| kleven2019 | 134 | 19% | 21% | `0a--DataGeneration-1---children.sas:27`, file not found: FAIN |
+| humlum2025 | 531 | 51% | 53% | `023_workerctrls.sas:30`, variable not found: IND.QEFTLON |
+| jensen2025 | 223 | 42% | 14% | `clean_1_parental_characteristics.do:11`, file not found: IND 1980 to 2008 |
+| kleven2019 | 133 | 28% | 21% | `0a--DataGeneration-1---children.sas:27`, file not found: FAIN |
 
-Errors by class, all five: file not found 301, variable not found 335, type mismatch 0, merge key not unique 0, no observations 0. The zeros are a limit of the parser, not good news (section 12). The 79% for bertheau2023 is high because most of its 43 scripts are analysis that never names a register.
+Errors by class, all five: file not found 291, variable not found 335, type mismatch 0, merge key not unique 0, no observations 0. The zeros are a limit of the parser, not good news (section 12). The 79% for bertheau2023 is high because most of its 43 scripts are analysis that never names a register.
 
 ## 4. Do the conditions fire?
 
-Of 279 conditions the harness could evaluate, **144 are alive (52%)**. Another 103 could not be evaluated (a duplicate test on columns the parser could not follow, or a file the package made itself). Leaving out tests on the year, 40 of 83 are alive (48%).
+Of 289 conditions the harness could evaluate, **139 are alive (48%)**: true for some sandbox rows, or years, and false for others. Another 103 could not be evaluated (a duplicate test on columns the parser could not follow, or a file the package made itself). Leaving out tests on the year, 54 of 93 are alive (58%).
 
 | Dead because | Conditions | Papers | Examples |
 |---|---|---|---|
 | Year branch never reached | 92 | 4 | price index lines for 1980 to 2007; branches for the classifications before 2008 |
-| Code value never present | 17 | 4 | CVRNR `"."` and `"    ."`; DISCO_KODE `"999999"`; industry 999999 and 990000; CIVST `"P"`; UDD 5130; HF_VFRA 1 January 1970 |
+| Year branch always taken, so the other side never happens | 19 | 4 | `aar > 2007`; "from 2008" branches |
+| Code value never present | 15 | 3 | CVRNR `"."` and `"    ."`; DISCO_KODE `"999999"`; industry 999999 and 990000; KOM 999; CIVST `"P"`; UDD 5130 and 5640; HF_VFRA 1 January 1970 |
 | Key never duplicated | 13 | 3 | PNR in IND (4 tests), AKM (4), UDDA, BEF |
-| Variable never missing | 13 | 3 | HFAUDD in UDDA (7 tests); PNR and ALDER in BEF; CVRNR, LOENTIMER and wages in IDAN |
+| Variable never missing | 8 | 3 | wages, CVRNR and LOENTIMER in IDAN; HFAUDD in UDDA; PNR and ALDER in BEF |
+| Threshold never crossed | 3 | 2 | LOENTIMER above 3,500; job wages above 10 million; LOENMV below 0 |
 | Subgroup empty because the town is small | 0 | 0 | none: every value that is absent from the published town is absent from all 20 seed towns |
+
+"Threshold never crossed" and "always taken" are two classes I added to the brief's five, because a numeric cut-off is not a code value and a year test that every sandbox year passes is dead on its other side.
 
 | Paper | Conditions | Alive | Not evaluable |
 |---|---|---|---|
 | andersen2020 | 67 | 62 | 33 |
-| bertheau2023 | 103 | 37 | 18 |
-| humlum2025 | 40 | 25 | 30 |
-| jensen2025 | 39 | 14 | 8 |
-| kleven2019 | 30 | 6 | 14 |
+| bertheau2023 | 103 | 34 | 18 |
+| humlum2025 | 35 | 17 | 30 |
+| jensen2025 | 40 | 10 | 8 |
+| kleven2019 | 44 | 16 | 14 |
 
 Each comparison is checked alone, not jointly with the others on its line.
 
@@ -154,14 +158,14 @@ Paper counts are out of the five. The last column is from the Phase 0 scan of th
 | # | Gap | Papers blocked | Statements | Training packages |
 |---|---|---|---|---|
 | 1 | Files before the sandbox's first year (2007 for IND and UDDA; back to 1980 otherwise) | 5 | 41 loads, each of which stops its script | at least 20 of 26 that name a year |
-| 2 | Variables that today's registers have and the sandbox does not: 26, led by UDDA.IGINSTNR (141 statements), BEF.FOEDREG_KODE (21), IND.REVAL (15), IDAP.ATPXX (12), IDAP.KON (11) | 5 | 263 | |
-| 3 | Variable names that ended between 2001 and 2013: 14, led by AKM.BESKST, AKM.DISCO_ALLE_INDK_13, IDAP.PSTILL, IDAN.ANSDAGE, IND.ERHVERVSINDK_GL. The Extractors add BEF.PNRM, PNRF and EFALLE, which the parser's variable list does not know. | 5 | 72 | |
+| 2 | Variables that today's registers have and the sandbox does not: 24, led by UDDA.IGINSTNR (141 statements), BEF.FOEDREG_KODE (21), IND.REVAL (15), IDAP.KON (10), IDAP.ATPXX (8), IND.INDESTPI (8) | 5 | 258 | |
+| 3 | Variable names that ended between 2001 and 2013: 16, led by AKM.BESKST, AKM.DISCO_ALLE_INDK_13, IDAP.PSTILL, IDAN.ANSDAGE, IND.ERHVERVSINDK_GL. The Extractors add BEF.PNRM, PNRF and EFALLE, which the parser's variable list does not know. | 5 | 77 | |
 | 4 | Statistics Denmark's format tables | 4 | 10 definitions stop; 4 more use a substitute | |
-| 5 | FAIN (population before 1986) | 2 | 29 | 7 |
-| 6 | REAL (mortgages) | 1 | 58 | 1 |
-| 7 | RAS | 1 | 50 | 5 |
-| 8 | Courses and grades: VEUV, UDFK | 1 | 60 | UDFK 4 |
-| 9 | Crime registers KRAF, KRSI, KRKO | 1 | 35 | KRSI 7, KRAF 5 |
+| 5 | REAL (mortgages) | 1 | 60 | 1 |
+| 6 | Courses and grades: VEUV, UDFK | 1 | 60 | UDFK 4 |
+| 7 | RAS | 1 | 51 | 5 |
+| 8 | Crime registers KRAF, KRSI, KRKO | 1 | 35 | KRSI 7, KRAF 5 |
+| 9 | FAIN (population before 1986) | 2 | 16 | 7 |
 | 10 | FIRM | 2 | 4 | |
 
 Next: VNDS (12 statements), LPR (10), DREAM (4 training packages).
@@ -229,7 +233,7 @@ No drop at the loss in any town. The published town drifts down to −18% (stand
 
 | Resolved by | What | Checked |
 |---|---|---|
-| Deterministic parser | 2,083 facts: 1,801 references, 246 repairs, 30 restrictions, 6 constraints | Two Reviewer passes, below |
+| Deterministic parser | 2,190 facts: 1,918 references, 231 repairs, 36 restrictions, 5 constraints | Two Reviewer passes, below |
 | Language model (five Extractors) | 137 definitions, their bounds and published numbers, the sample steps, the Python translations | One Reviewer pass on 24 definitions from four papers; bertheau2023 was not reviewed |
 | Me, by hand | The four benchmark designs; the jensen2025 comparison in section 5 | Run; figures inspected |
 
@@ -237,7 +241,9 @@ No drop at the loss in any town. The published town drifts down to −18% (stand
 
 **What I changed (version 2):** no guessing among registers; files the package made itself are marked and no longer count as raw; two-sided tests on the year are kept whole and assignments to the year are not read as tests; SAS lists, `where`, subsetting `if`, `nodupkey`, `first.` and Stata `bys ...: keep if _n==1` are read; `put()` is not a repair; blanks inside quotes are kept; file years are cut to the year branch they sit in.
 
-**Second Reviewer, parser version 2:** pending at the time of writing; see the end of this section when filled in.
+**Second Reviewer, parser version 2** (fresh context, new sample): 94 of 101 facts correct, 4 wrong, 3 unclear (restrictions 27 of 30, constraints 5 of 6, repairs 22 of 24, references 40 of 41); 29 of 33 liveness rows correct. In the same ten windows it found 76 constraints, repairs and restrictions, of which the parser had 61 with the right role, 3 as plain references and 12 not at all. What it still found wrong: a 1:m merge read as a constraint on the register; rows on a temp file from another script labelled as raw; a rename carried from one year branch into the next; filters on the output of a SAS summary step read as repairs on the register; a numeric cut-off labelled as a code value; age filters on BEF missed when FAIN and BEF are read in one step.
+
+**After the second review** I fixed those six and reran everything. These last fixes, and two additions made while the Reviewer was working (the form of a missing-value test, and tests for "not missing"), have not been reviewed: 7 of the 101 sampled rows already differed from the table it was drawn from. Every number in sections 3, 4 and 7 comes from this final table.
 
 **Definitions Reviewer:** all 24 translations follow the code (same variables, codes, thresholds and order); all 24 pointers are right; all 9 published numbers are in the PDFs where stated. But of the 13 sampled definitions that compute, only 5 would compute if the paper's own statement were run: 4 load fewer columns than the paper's statement, which lists a variable the sandbox lacks; 2 skip the years before 2008 instead of stopping (one of them, `has_child`, changes values); 2 use the sandbox's own table of education levels in place of Statistics Denmark's.
 
@@ -256,8 +262,9 @@ No drop at the loss in any town. The published town drifts down to −18% (stand
 - **The pass rate is optimistic about what it sees and blind to much.** It finds no type mismatch, yet the Extractors list several by reading: FAMILIE_ID, PNR, HFAUDD, UDD, KOM, PSTILL and BESKST13 are text in the projects' files and numbers in the sandbox, or the reverse. The parser loses a variable once it is renamed and saved to a file.
 - **"Computes" is too generous.** A translation that asks only for the columns it needs runs where the paper's statement would stop. From the reviewed sample, perhaps 4 in 10 of the 58 would survive the paper's own statement.
 - **Level 5 compares the wrong population**, and level 3 treats a sample restriction as a bound. Both need a field in the definitions table saying which rows the number is about.
-- **Liveness counts lines, not ideas.** 64 of bertheau2023's 66 dead conditions are tests on years before 2008, most of them a price index written as one line per year. Without year tests the picture is 40 of 83 alive.
-- **Repairs on files the code has already changed are not evidence about the register.** The parser now marks package-made files, but a duplicates drop after a merge still reads as a repair.
+- **Liveness counts lines, not ideas.** 92 of the 150 dead conditions are tests on years the sandbox never reaches, and the second Reviewer traced 56 of them to two price index tables written as one line per year. Without year tests the picture is 54 of 93 alive.
+- **Repairs on files the code has already changed are not evidence about the register.** The parser now marks package-made files, but a drop after a merge of package files still reads as a repair on the register, and at the second review 86 of 246 repairs named no register at all.
+- **The parser still misses things.** Conditions written through macro variables, variables that several loaded registers share, and one side of a two-part condition are lost or read alone.
 - **Five papers are few.** Paper counts of 1 or 2 in section 7 say little; the scan of 30 training packages is the better guide to what blocks most.
 - **Stata abbreviations are not resolved** (`beskst` for `beskst13`).
 
@@ -269,12 +276,24 @@ No drop at the loss in any town. The published town drifts down to −18% (stand
 
 **2.0.** Not yet. Nothing in section 7 needs scale; the gaps are years, names and registers. The needs-scale list so far: the two-way fixed-effects decomposition, bins of DKK 1,000 at the tax threshold, bertheau2023's workplaces above 49 workers, and large workplaces generally.
 
-**Years before 2008.** Yes, and first. All five papers need them, at least 20 of 26 training packages name a file before 2008, and with them come FAIN and the older variable names, which are gaps 3 and 5. Only **three** first-birth cohorts (2013, 2014 and 2015) fit a window of five years before and ten after inside 2008 to 2025: 120 mothers and 127 fathers in the published town, against 787 and 803 with any first birth in those years. kleven2019's balanced sample is empty for that reason. The earliest file each paper reads is 2007 (andersen2020), 1987 (humlum2025) and 1980 (the other three). Files from 1995 would give 16 cohorts with the full window; files from 1980 would give 31 and cover all five papers.
+**Years before 2008.** Yes, and first. All five papers need them, at least 20 of 26 training packages name a file before 2008, and with them come FAIN and the older variable names, which are gaps 3 and 9. Only **three** first-birth cohorts (2013, 2014 and 2015) fit a window of five years before and ten after inside 2008 to 2025: 120 mothers and 127 fathers in the published town, against 787 and 803 with any first birth in those years. kleven2019's balanced sample is empty for that reason. The earliest file each paper reads is 2007 (andersen2020), 1987 (humlum2025) and 1980 (the other three). Files from 1995 would give 16 cohorts with the full window; files from 1980 would give 31 and cover all five papers.
 
-**Clean and quirky downloads.** Offer both, and make the quirky one the default for testing code. The evidence is section 4: 43 conditions are dead because the sandbox has no duplicate, no missing value and none of the odd code values, and every one of them is code a researcher has to write. Keep the clean build for teaching.
+**Clean and quirky downloads.** Offer both, and make the quirky one the default for testing code. The evidence is section 4: 39 conditions are dead because the sandbox has no duplicate, no missing value, none of the odd code values and no extreme values, and every one of them is code a researcher has to write. Keep the clean build for teaching.
 
-**Replication code licences.** Point to the code; do not redistribute it. Of the 83 packages, 53 carry no licence file; 26 carry the AEA's licence (CC BY for text and data, BSD for code), 2 MIT, 1 BSD, 1 other. Of the five, only jensen2025 and kleven2019 have one. The translations stay out of the public repository for now.
+**Replication code licences.** Point to the code by default. By a keyword scan of licence files, 53 of the 83 packages carry none, so their code can only be pointed to; 26 carry one that names CC BY and a BSD licence, 2 MIT, 1 BSD, 1 other, and for those the code could be quoted with attribution once someone has read each licence in full. Of the five, only jensen2025 and kleven2019 have one. The translations stay out of the public repository until you decide.
 
 **A concept library.** Worth publishing, as pointers and descriptions in our own words, which need no licence: 92 concepts, 25 of them defined by two or more papers. Wait until each definition has been reviewed; today 24 of 137 have.
 
 **A names-and-types check at DST.** Yes; it would settle more than any other single step. The five papers already raise specific questions that only a real schema can answer: whether mother and father ids are PNRM and PNRF or MOR_ID and FAR_ID in files before 2017; whether `bef<year>` is the population at the start or the end of the year; which of PNR, FAMILIE_ID, HFAUDD, UDD and KOM are text; when IDAP switches from PSTILL to PSOC_STATUS_KODE (the code says 2014, the documentation 2008); and what the format tables are called. A script that prints only file names, variable names and storage types, with no values, is the version to ask Statistics Denmark about.
+
+## How to run it again
+
+```
+python3 sandbox/loop/seeds.py <scratch folder> 1 2 3 ...     # seed towns, outside the repository
+python3 -I sandbox/loop/facts.py <folder with the zips> <replication_links.csv>
+python3 sandbox/loop/harness.py <scratch folder>             # pass rate, liveness, gaps
+python3 sandbox/loop/definitions.py                          # needs sandbox/loop/local/ from the private repository
+python3 sandbox/loop/benchmarks/run.py <scratch folder> && python3 sandbox/loop/benchmarks/figures.py
+```
+
+The packages, the Extractors' files and the Reviewers' verdicts are in the private repository, branch `claude/sandbox-loop`, folder `sandbox-loop/`.

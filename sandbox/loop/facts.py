@@ -35,7 +35,7 @@ SCOPE = {
 GENERIC = {"version", "type", "id", "start", "slut", "n", "year", "aar", "dato", "kode", "nr", "navn", "antal", "status", "kilde", "tid", "index", "time", "date", "month",
            "day", "age", "sex", "group", "level", "var", "value", "count", "sum", "mean", "min", "max", "first", "last", "obs", "data", "file", "name", "label", "format",
            "length", "sort", "by", "reg", "form", "for", "real", "total", "rate", "in", "if", "to", "on", "or", "and", "not", "end", "do", "use", "set", "run", "save", "keep",
-           "drop", "merge", "kom", "x", "y", "t", "i", "j", "k", "v", "a", "b", "c", "d", "e", "f", "g", "h", "m", "s", "p", "q", "r", "w", "z"}
+           "drop", "merge", "x", "y", "t", "i", "j", "k", "v", "a", "b", "c", "d", "e", "f", "g", "h", "m", "s", "p", "q", "r", "w", "z"}
 WEAK = {"OF", "REG", "FORM", "FOR", "BOL", "REAL", "EJER", "LC", "DUR", "AKU", "BU", "SE", "FIRM", "FIRE", "KOM", "VAR", "UD", "TI", "ID"}
 NOTRAW = re.compile(r"te?mp|interm|deriv|output|work|clean|built|sample|final|analys|result", re.I)   # a folder or library the package writes to
 QUIET = r"(?:qui|quie|quiet|quietl|quietly|cap|capt|captu|captur|capture|noi|nois|noisi|noisil|noisily|xi|sortpreserve)\b\s*:?\s*"
@@ -213,6 +213,8 @@ class Reader:
     def __init__(self):
         D = json.load(open(os.path.join(SB, "dst_variables.json")))["registers"]
         self.regvars = {r: {v[0].lower(): v[0] for v in d["variables"][1:] if isinstance(v, list)} for r, d in D.items()}
+        for r in csv.DictReader(open(os.path.join(SB, "out", "variables.csv"))) if os.path.exists(os.path.join(SB, "out", "variables.csv")) else ():
+            self.regvars.setdefault(r["register"], {}).setdefault(r["variable"].lower(), r["variable"])
         regs = sorted(D, key=len, reverse=True)
         self.low = {r.lower(): r for r in regs}
         alt = "|".join(re.escape(r.lower()) for r in regs)
@@ -234,7 +236,7 @@ class Reader:
         m = re.fullmatch(r"(\d{4})-(\d{4})", r)
         if m:
             lo, hi = int(m.group(1)), int(m.group(2))
-            for w in branch:
+            for w in (b["window"] for b in branch):
                 if w and max(lo, w[0]) <= min(hi, w[1]):
                     lo, hi = max(lo, w[0]), min(hi, w[1])
             r = f"{lo}-{hi}"
@@ -283,9 +285,28 @@ class Reader:
             found += [(r, y, raw) for r, y in got]
         return found, bare
 
+    def dataset_before(self, low, i, branch):
+        """For a SAS dataset option at position i: the register of the dataset it is written on, 'an output table', or None."""
+        depth, k = 0, i - 1
+        while k >= 0:
+            depth += low[k] == ")"
+            if low[k] == "(":
+                if depth == 0:
+                    break
+                depth -= 1
+            k -= 1
+        m = re.search(r"((?:out\s*=\s*)?)([a-z0-9_.&]+)\s*$", low[:max(k, 0)])
+        if not m:
+            return None
+        if m.group(1):
+            return "an output table"
+        base = re.sub(r"^&?[a-z_0-9]+\.(?=.)", "", m.group(2))
+        got = self.registers_in(base, True, branch)
+        return got[0][0] if len(got) == 1 else self.low.get(base.strip("."))
+
     def read(self, paper, fname, text, lang):
         facts, sts = [], []
-        ctx, pristine, alias, nodup, kept, branch = set(), False, {}, None, None, []
+        ctx, pristine, alias, nodup, kept, branch, closed = set(), False, {}, None, None, [], None
 
         def fact(line, reg, var, op, lit="", role="reference", year="", how="script"):
             facts.append({"paper": paper, "file": fname, "line": line, "language": lang, "register": reg, "file_year": year, "variable": var, "operation": op,
@@ -336,16 +357,25 @@ class Reader:
             if m:
                 self.ranges[m.group(1)] = m.group(2)
             macro_tests = [t for t in year_tests(low) if t[-1][0] in "&`"] if re.match(r"(%if|if)\b", low) and not re.search(r"\||%or\b|\bor\b", low) else []
-            if lang == "sas":
-                if first == "%end" and branch:
-                    branch.pop()
-                elif "%do" in low:
-                    branch.append(year_window(macro_tests) if first == "%if" else None)
-            else:
-                if low.startswith("}") and branch:
-                    branch.pop()
-                if low.endswith("{"):
-                    branch.append(year_window(macro_tests) if first == "if" else None)
+            closes = (first == "%end") if lang == "sas" else low.startswith("}")
+            opens = ("%do" in low) if lang == "sas" else low.endswith("{")
+            choice = first in ("%if", "%else") if lang == "sas" else (first in ("if", "else") or low.startswith("} else"))
+            if closes and branch:
+                b = branch.pop()
+                if b["base"] is not None:      # the end of one arm of an if: what follows may have come through any arm
+                    union = (b["union"][0] | ctx, {**b["union"][1], **alias})
+                    ctx, alias = set(b["base"][0]) | union[0], {**b["base"][1], **union[1]}
+                    closed = {"base": b["base"], "union": union}
+            if opens:
+                if choice and closed is not None:   # the next arm starts from what was in memory before the first
+                    branch.append({"window": year_window(macro_tests) if first in ("%if", "if") else None, "base": closed["base"], "union": closed["union"]})
+                    ctx, alias = set(closed["base"][0]), dict(closed["base"][1])
+                elif choice:
+                    branch.append({"window": year_window(macro_tests) if first in ("%if", "if") else None, "base": (set(ctx), dict(alias)), "union": (set(), {})})
+                else:
+                    branch.append({"window": None, "base": None, "union": None})
+            if not (closes and not opens):
+                closed = None
             op = "other"
             if lang == "stata":
                 for pat, name in STATA_OPS:
@@ -389,7 +419,7 @@ class Reader:
                         keys = WORD.findall(low.split(m.group(1), 1)[1].split("using", 1)[0])
                         side = {"1:1": "key unique in both files", "m:1": "key unique in the file merged in", "1:m": "key unique in the file in memory"}[m.group(1)]
                         for reg, y, raw in loads:
-                            fact(line, reg, " ".join(k.upper() for k in keys), "merge " + m.group(1) + ", " + side, role="constraint" if raw else "reference", year=y,
+                            fact(line, reg, " ".join(k.upper() for k in keys), "merge " + m.group(1) + ", " + side, role="constraint" if raw and m.group(1) != "1:m" else "reference", year=y,
                                  how="script" if raw else "a file the package made, named after the register")
                     pristine = False
             if lang == "sas":   # proc sort ... nodupkey; by keys;  is the SAS way of dropping duplicates
@@ -449,7 +479,9 @@ class Reader:
                 rest = body
                 for m in list(re.finditer(r"where\s*=\s*\(", low))[::-1]:
                     end = paren_span(body, m.end() - 1)
-                    segs.append((body[m.end():end], "keep", "restriction"))
+                    on = self.dataset_before(low, m.start(), branch)
+                    if on != "an output table":
+                        segs.append((body[m.end():end], "keep", "restriction", on))
                     rest = rest[:m.start()] + " " * (end + 1 - m.start()) + rest[end + 1:]
                 rl = rest.lower()
                 if op == "restrict":
@@ -467,10 +499,12 @@ class Reader:
                     segs.append((rest[re.search(r"\bwhere\s", rl).end():], "keep", "restriction"))
             seen, n_cond = set(), 0
             target = (re.match(r"replace\s+([a-z_][a-z0-9_]*)\s*=\s*\.\s", low) or [None, None])[1] if op == "replace" else None
-            for seg, what, role in segs:
+            for seg, what, role, *on in segs:
+                only = on[0] if on and on[0] else None      # the register whose dataset option this is
+                owner_ = (lambda tok, only=only: (only, self.regvars[only][tok.lower()], "script") if only and tok.lower() in self.regvars.get(only, {}) else owner(tok))
                 for m in MISS.finditer(seg):
                     v = m.group(2) or m.group(3) or m.group(5)
-                    reg, var, how = owner(v)
+                    reg, var, how = owner_(v)
                     if reg:
                         n_cond += 1
                         seen.add(v.lower())
@@ -479,13 +513,13 @@ class Reader:
                         drops_missing = (what == "drop" and not negated) or (what == "keep" and negated)
                         fact(line, reg, var, what + (" if not missing" if negated else " if missing"), lit=form, role="repair" if drops_missing else role, how=how)
                 for m in INLIST.finditer(seg):
-                    reg, var, how = owner(m.group(2))
+                    reg, var, how = owner_(m.group(2))
                     if reg:
                         n_cond += 1
                         seen.add(m.group(2).lower())
                         fact(line, reg, var, what + " " + m.group(1).lower(), lit=" | ".join(x.strip() for x in m.group(3).split(",")), role=role, how=how)
                 for m in SASIN.finditer(seg) if lang == "sas" else ():
-                    reg, var, how = owner(m.group(1))
+                    reg, var, how = owner_(m.group(1))
                     if reg:
                         n_cond += 1
                         seen.add(m.group(1).lower())
@@ -494,7 +528,7 @@ class Reader:
                     v, lit = m.group(1), m.group(3)
                     if lit in ('""', "''"):
                         continue
-                    reg, var, how = owner(v)
+                    reg, var, how = owner_(v)
                     if reg:
                         n_cond += 1
                         seen.add(v.lower())

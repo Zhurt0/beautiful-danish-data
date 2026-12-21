@@ -4,12 +4,12 @@ bertheau2023,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Progr
 bertheau2023,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/00-00SastoStata_INDdataset_SelfEmployed.sas,30,load,1,0,file not found,"IND asked for 1980-2012, sandbox has 2008-2025",script
 bertheau2023,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/00-00SastoStata_INDdataset_SelfEmployed.sas,49,load,1,1,,,
 bertheau2023,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/00-00_1_SastoStata_IDAN.sas,10,load,1,0,file not found,"IDAN asked for 1980-2018, sandbox has 2008-2024",script
-bertheau2023,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/00-00_1_SastoStata_IDAN.sas,32,load,1,0,variable not found,IDAN.JOBKAT,package
+bertheau2023,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/00-00_1_SastoStata_IDAN.sas,32,load,1,0,variable not found,IDAN.JOBLON,package
 bertheau2023,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/00-00_2_SastoStata_INDdataset.sas,10,load,1,0,variable not found,IND.ARBLHU,script
 bertheau2023,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/00-00_2_SastoStata_INDdataset.sas,31,load,1,0,file not found,"IND asked for 1980-2012, sandbox has 2008-2025",script
 bertheau2023,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/00-00_2_SastoStata_INDdataset.sas,50,load,1,0,variable not found,IND.ARBLHU,script
 bertheau2023,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/00-Importdata_IDAN_IND_check.do,6,merge,1,0,file not found,"IDAN asked for 1980-2018, sandbox has 2008-2024",script
-bertheau2023,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/00-Importdata_IDAN_IND_check.do,16,keep,1,0,variable not found,IDAN.ARBGNR,script
+bertheau2023,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/00-Importdata_IDAN_IND_check.do,16,keep,1,0,variable not found,IDAN.JOBLON,script
 bertheau2023,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/00-Importdata_IDAN_IND_check.do,31,replace,1,0,variable not found,IDAN.ARBGNR,script
 bertheau2023,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/00-Importdata_IDAN_IND_check.do,34,drop,1,0,variable not found,IDAN.ARBGNR,script
 bertheau2023,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/00-Importdata_IDAN_IND_check.do,38,generate,1,1,,,
@@ -34,26 +34,26 @@ bertheau2023,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Progr
 bertheau2023,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/00-Importdata_IDAN_IND_check.do,94,drop,1,1,,,
 bertheau2023,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/00-Importdata_IDAP.do,16,load,1,0,file not found,"IDAP asked for 1980-2007, sandbox has 2008-2024",script
 bertheau2023,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/00-Importdata_IDAP.do,17,type conversion,1,0,variable not found,IDAP.LEDFULD,script
-bertheau2023,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/00-Importdata_IDAP.do,21,merge,1,0,variable not found,IDAP.KON,script
+bertheau2023,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/00-Importdata_IDAP.do,21,merge,1,0,variable not found,IDAP.LONIND,script
 bertheau2023,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/00-Importdata_IDAP.do,34,type conversion,1,0,variable not found,IDAP.ALDERNOV,script
 bertheau2023,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/00-Importdata_IDAP.do,40,merge,1,0,variable not found,IDAP.KON,script
 bertheau2023,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/00-Importdata_IDAP.do,46,merge,1,0,variable not found,IDAP.KON,script
-bertheau2023,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/00-Importdata_IDAP.do,58,other,1,0,variable not found,IDAP.SLON,script
-bertheau2023,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/00-Importdata_IDAP.do,60,drop,1,0,variable not found,IDAP.SAMLET_BREDT_LOEN_BELOEB,script
+bertheau2023,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/00-Importdata_IDAP.do,58,other,1,0,variable not found,IDAP.LONIND,script
+bertheau2023,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/00-Importdata_IDAP.do,60,drop,1,0,variable not found,IDAP.LONIND,script
 bertheau2023,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/00-Importdata_IDAP.do,62,generate,1,0,variable not found,IDAP.SLON,script
 bertheau2023,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/00-Importdata_IDAP.do,63,replace,1,0,variable not found,IDAP.SAMLET_SMALT_LOEN_BELOEB,script
 bertheau2023,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/00-Importdata_IDAP.do,65,other,1,0,variable not found,IDAP.SLON,"script, through a rename"
 bertheau2023,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/00-Importdata_IDAP.do,67,drop,1,0,variable not found,IDAP.SAMLET_SMALT_LOEN_BELOEB,script
-bertheau2023,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/00-Importdata_IDAP.do,72,other,1,0,variable not found,IDAP.LEDIGHED_NETTO,script
+bertheau2023,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/00-Importdata_IDAP.do,72,other,1,0,variable not found,IDAP.LEDDEL,script
 bertheau2023,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/00-Importdata_IDAP.do,75,generate,1,0,variable not found,IDAP.LEDIGHED_BRUTTO,script
 bertheau2023,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/00-Importdata_IDAP.do,76,replace,1,0,variable not found,IDAP.LEDIGHED_BRUTTO,"script, through a rename"
 bertheau2023,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/00-Importdata_IDAP.do,78,other,1,0,variable not found,IDAP.LEDIGHED_BRUTTO,"script, through a rename"
-bertheau2023,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/00-Importdata_IDAP.do,80,drop,1,0,variable not found,IDAP.LEDIGHED_NETTO,script
+bertheau2023,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/00-Importdata_IDAP.do,80,drop,1,0,variable not found,IDAP.LEDDEL,script
 bertheau2023,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/00-Importdata_IDAP.do,83,drop,1,0,variable not found,IDAP.KON,script
 bertheau2023,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/00-Importdata_IDAP.do,84,drop,1,0,variable not found,IDAP.ALDERNOV,script
-bertheau2023,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/00-Importdata_IDAP.do,87,drop,1,0,variable not found,IDAP.ERHVER79,script
+bertheau2023,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/00-Importdata_IDAP.do,87,drop,1,0,variable not found,IDAP.ERHVER,script
 bertheau2023,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/00-Importdata_IDAS_EstablishmentPanel.do,59,merge,1,0,file not found,"IDAS asked for 1980-2017, sandbox has 2008-2023",script
-bertheau2023,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/00-Importdata_IDAS_EstablishmentPanel.do,64,keep,1,0,variable not found,IDAS.ENDNEDL,script
+bertheau2023,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/00-Importdata_IDAS_EstablishmentPanel.do,64,keep,1,0,variable not found,IDAS.EJERKO,script
 bertheau2023,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/00-Importdata_IDAS_EstablishmentPanel.do,68,merge,1,1,,,
 bertheau2023,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/00-Importdata_IDAS_EstablishmentPanel.do,74,merge,1,0,variable not found,IDAS.BRANCHE03,script
 bertheau2023,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/00-Importdata_IDAS_EstablishmentPanel.do,79,merge,1,0,variable not found,IDAS.BRANCHE1,script
@@ -110,6 +110,7 @@ bertheau2023,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Progr
 andersen2020,1_Data.do,21,load,1,1,,,
 andersen2020,1_Data.do,24,rename,1,1,,,
 andersen2020,1_Data.do,25,rename,1,1,,,
+andersen2020,1_Data.do,26,type conversion,1,1,,,
 andersen2020,1_Data.do,30,duplicates,1,1,,,
 andersen2020,1_Data.do,31,generate,1,1,,,
 andersen2020,1_Data.do,32,generate,1,1,,,
@@ -139,6 +140,7 @@ andersen2020,1_Data.do,112,generate,1,1,,,
 andersen2020,1_Data.do,113,generate,1,1,,,
 andersen2020,1_Data.do,114,generate,1,1,,,
 andersen2020,1_Data.do,128,rename,1,1,,,
+andersen2020,1_Data.do,131,merge,1,1,,,
 andersen2020,1_Data.do,148,keep,1,1,,,
 andersen2020,1_Data.do,155,generate,1,1,,,
 andersen2020,1_Data.do,163,keep,1,1,,,
@@ -183,6 +185,7 @@ andersen2020,1_Data.do,302,merge,1,1,,,
 andersen2020,1_Data.do,359,load,1,1,,,
 andersen2020,1_Data.do,362,rename,1,1,,,
 andersen2020,1_Data.do,363,rename,1,1,,,
+andersen2020,1_Data.do,364,type conversion,1,1,,,
 andersen2020,1_Data.do,367,keep,1,1,,,
 andersen2020,1_Data.do,368,rename,1,1,,,
 andersen2020,1_Data.do,369,duplicates,1,1,,,
@@ -205,11 +208,13 @@ andersen2020,1_Data.do,453,reshape,1,1,,,
 andersen2020,1_Data.do,460,rename,1,1,,,
 andersen2020,1_Data.do,461,reshape,1,1,,,
 andersen2020,1_Data.do,471,keep,1,1,,,
+andersen2020,1_Data.do,560,keep,1,1,,,
 andersen2020,1_Data.do,599,keep,1,1,,,
 andersen2020,1_Data.do,785,load,1,0,file not found,register REAL is not in the sandbox,script
 andersen2020,1_Data.do,786,duplicates,1,0,file not found,register REAL is not in the sandbox,"script, straight after load"
 andersen2020,1_Data.do,790,drop,1,0,file not found,register REAL is not in the sandbox,script
 andersen2020,1_Data.do,792,drop,1,0,file not found,register REAL is not in the sandbox,script
+andersen2020,1_Data.do,795,rename,1,0,file not found,register REAL is not in the sandbox,"script, through a rename"
 andersen2020,1_Data.do,796,rename,1,0,file not found,register REAL is not in the sandbox,"script, through a rename"
 andersen2020,1_Data.do,797,rename,1,0,file not found,register REAL is not in the sandbox,"script, through a rename"
 andersen2020,1_Data.do,798,rename,1,0,file not found,register REAL is not in the sandbox,"script, through a rename"
@@ -240,6 +245,7 @@ andersen2020,1_Data.do,841,rename,1,0,file not found,register REAL is not in the
 andersen2020,1_Data.do,843,rename,1,0,file not found,register REAL is not in the sandbox,"script, through a rename"
 andersen2020,1_Data.do,844,rename,1,0,file not found,register REAL is not in the sandbox,"script, through a rename"
 andersen2020,1_Data.do,845,rename,1,0,file not found,register REAL is not in the sandbox,"script, through a rename"
+andersen2020,1_Data.do,846,rename,1,0,file not found,register REAL is not in the sandbox,"script, through a rename"
 andersen2020,1_Data.do,850,replace,1,0,file not found,register REAL is not in the sandbox,"script, through a rename"
 andersen2020,1_Data.do,851,replace,1,0,file not found,register REAL is not in the sandbox,"script, through a rename"
 andersen2020,1_Data.do,854,keep,1,0,file not found,register REAL is not in the sandbox,"script, through a rename"
@@ -259,6 +265,9 @@ andersen2020,1_Data.do,921,generate,1,0,file not found,register REAL is not in t
 andersen2020,1_Data.do,922,generate,1,0,file not found,register REAL is not in the sandbox,"script, through a rename"
 andersen2020,1_Data.do,944,keep,1,0,file not found,register REAL is not in the sandbox,package
 andersen2020,1_Data.do,952,keep,1,0,file not found,register REAL is not in the sandbox,package
+andersen2020,1_Data.do,1008,keep,1,1,,,
+andersen2020,1_Data.do,1034,control,1,1,,,
+andersen2020,1_Data.do,1115,type conversion,1,1,,,
 andersen2020,1_Data.do,1666,generate,1,0,file not found,register REAL is not in the sandbox,package
 andersen2020,1_Data.do,1668,generate,1,0,file not found,register REAL is not in the sandbox,package
 andersen2020,1_Data.do,1704,merge,1,1,,,
@@ -303,13 +312,13 @@ humlum2025,ChangingTracksReplication/build/code/0_baseline_sample/02_misc_contro
 humlum2025,ChangingTracksReplication/build/code/0_baseline_sample/02_misc_controls/023_workerctrls.sas,20,if,1,1,,,
 humlum2025,ChangingTracksReplication/build/code/0_baseline_sample/02_misc_controls/023_workerctrls.sas,24,generate,1,1,,,
 humlum2025,ChangingTracksReplication/build/code/0_baseline_sample/02_misc_controls/023_workerctrls.sas,25,generate,1,1,,,
-humlum2025,ChangingTracksReplication/build/code/0_baseline_sample/02_misc_controls/023_workerctrls.sas,30,generate,1,0,variable not found,IND.OFFPENS,package
-humlum2025,ChangingTracksReplication/build/code/0_baseline_sample/02_misc_controls/023_workerctrls.sas,31,generate,1,0,variable not found,IND.KHFLYGT,package
+humlum2025,ChangingTracksReplication/build/code/0_baseline_sample/02_misc_controls/023_workerctrls.sas,30,generate,1,0,variable not found,IND.QEFTLON,package
+humlum2025,ChangingTracksReplication/build/code/0_baseline_sample/02_misc_controls/023_workerctrls.sas,31,generate,1,0,variable not found,IND.ADAGPAGN,package
 humlum2025,ChangingTracksReplication/build/code/0_baseline_sample/02_misc_controls/023_workerctrls.sas,32,generate,1,0,variable not found,IND.STIP,package
 humlum2025,ChangingTracksReplication/build/code/0_baseline_sample/02_misc_controls/023_workerctrls.sas,34,generate,1,0,variable not found,IND.REVAL,package
 humlum2025,ChangingTracksReplication/build/code/0_baseline_sample/02_misc_controls/023_workerctrls.sas,35,generate,1,0,variable not found,IND.OFFPENS,package
-humlum2025,ChangingTracksReplication/build/code/0_baseline_sample/02_misc_controls/023_workerctrls.sas,36,generate,1,0,variable not found,IND.ADAGP,package
-humlum2025,ChangingTracksReplication/build/code/0_baseline_sample/02_misc_controls/023_workerctrls.sas,37,generate,1,0,variable not found,IND.QEFTLON,package
+humlum2025,ChangingTracksReplication/build/code/0_baseline_sample/02_misc_controls/023_workerctrls.sas,36,generate,1,0,variable not found,IND.ADAGPAGN,package
+humlum2025,ChangingTracksReplication/build/code/0_baseline_sample/02_misc_controls/023_workerctrls.sas,37,generate,1,0,variable not found,IND.KHFLYGT,package
 humlum2025,ChangingTracksReplication/build/code/0_baseline_sample/02_misc_controls/023_workerctrls.sas,39,if,1,1,,,
 humlum2025,ChangingTracksReplication/build/code/0_baseline_sample/02_misc_controls/023_workerctrls.sas,39,if,1,1,,,
 humlum2025,ChangingTracksReplication/build/code/0_baseline_sample/02_misc_controls/023_workerctrls.sas,43,if,1,1,,,
@@ -319,13 +328,13 @@ humlum2025,ChangingTracksReplication/build/code/0_baseline_sample/02_misc_contro
 humlum2025,ChangingTracksReplication/build/code/0_baseline_sample/02_misc_controls/023_workerctrls.sas,65,if,1,1,,,
 humlum2025,ChangingTracksReplication/build/code/0_baseline_sample/02_misc_controls/023_workerctrls.sas,69,generate,1,1,,,
 humlum2025,ChangingTracksReplication/build/code/0_baseline_sample/02_misc_controls/023_workerctrls.sas,70,generate,1,1,,,
-humlum2025,ChangingTracksReplication/build/code/0_baseline_sample/02_misc_controls/023_workerctrls.sas,76,generate,1,0,variable not found,IND.OFFPENS,package
-humlum2025,ChangingTracksReplication/build/code/0_baseline_sample/02_misc_controls/023_workerctrls.sas,77,generate,1,0,variable not found,IND.KHFLYGT,package
+humlum2025,ChangingTracksReplication/build/code/0_baseline_sample/02_misc_controls/023_workerctrls.sas,76,generate,1,0,variable not found,IND.QEFTLON,package
+humlum2025,ChangingTracksReplication/build/code/0_baseline_sample/02_misc_controls/023_workerctrls.sas,77,generate,1,0,variable not found,IND.ADAGPAGN,package
 humlum2025,ChangingTracksReplication/build/code/0_baseline_sample/02_misc_controls/023_workerctrls.sas,78,generate,1,0,variable not found,IND.STIP,package
 humlum2025,ChangingTracksReplication/build/code/0_baseline_sample/02_misc_controls/023_workerctrls.sas,80,generate,1,0,variable not found,IND.REVAL,package
 humlum2025,ChangingTracksReplication/build/code/0_baseline_sample/02_misc_controls/023_workerctrls.sas,81,generate,1,0,variable not found,IND.OFFPENS,package
-humlum2025,ChangingTracksReplication/build/code/0_baseline_sample/02_misc_controls/023_workerctrls.sas,82,generate,1,0,variable not found,IND.ADAGP,package
-humlum2025,ChangingTracksReplication/build/code/0_baseline_sample/02_misc_controls/023_workerctrls.sas,83,generate,1,0,variable not found,IND.QEFTLON,package
+humlum2025,ChangingTracksReplication/build/code/0_baseline_sample/02_misc_controls/023_workerctrls.sas,82,generate,1,0,variable not found,IND.ADAGPAGN,package
+humlum2025,ChangingTracksReplication/build/code/0_baseline_sample/02_misc_controls/023_workerctrls.sas,83,generate,1,0,variable not found,IND.KHFLYGT,package
 humlum2025,ChangingTracksReplication/build/code/0_baseline_sample/02_misc_controls/023_workerctrls.sas,85,if,1,1,,,
 humlum2025,ChangingTracksReplication/build/code/0_baseline_sample/02_misc_controls/023_workerctrls.sas,85,if,1,1,,,
 humlum2025,ChangingTracksReplication/build/code/0_baseline_sample/02_misc_controls/023_workerctrls.sas,89,if,1,1,,,
@@ -499,6 +508,7 @@ humlum2025,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes
 humlum2025,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/051_cons_iv.sas,77,control,1,0,variable not found,UDDA.IGINSTNR,package
 humlum2025,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/051_cons_iv.sas,80,merge,1,0,variable not found,UDDA.IGINSTNR,package
 humlum2025,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/051_cons_iv.sas,81,by,1,0,variable not found,UDDA.IGINSTNR,package
+humlum2025,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/051_cons_iv.sas,89,data,1,1,,,
 humlum2025,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/051_cons_iv.sas,117,proc,1,0,variable not found,UDDA.IGINSTNR,package
 humlum2025,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/051_cons_iv.sas,117,by,1,0,variable not found,UDDA.IGINSTNR,package
 humlum2025,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/051_cons_iv.sas,117,control,1,0,variable not found,UDDA.IGINSTNR,package
@@ -510,7 +520,17 @@ humlum2025,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes
 humlum2025,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/051_cons_iv.sas,135,by,1,0,variable not found,UDDA.IGINSTNR,package
 humlum2025,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/051_cons_iv.sas,135,control,1,0,variable not found,UDDA.IGINSTNR,package
 humlum2025,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/051_cons_iv.sas,139,by,1,0,variable not found,UDDA.IGINSTNR,package
+humlum2025,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/051_cons_iv.sas,148,other,1,1,,,
+humlum2025,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/051_cons_iv.sas,149,other,1,1,,,
+humlum2025,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/051_cons_iv.sas,167,proc,1,1,,,
+humlum2025,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/051_cons_iv.sas,167,by,1,1,,,
+humlum2025,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/051_cons_iv.sas,167,control,1,1,,,
+humlum2025,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/051_cons_iv.sas,168,proc,1,1,,,
+humlum2025,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/051_cons_iv.sas,168,by,1,1,,,
+humlum2025,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/051_cons_iv.sas,168,control,1,1,,,
 humlum2025,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/051_cons_iv.sas,170,data,1,0,variable not found,UDDA.IGINSTNR,package
+humlum2025,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/051_cons_iv.sas,171,merge,1,1,,,
+humlum2025,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/051_cons_iv.sas,172,by,1,1,,,
 humlum2025,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/051_cons_iv.sas,177,proc,1,0,variable not found,UDDA.IGINSTNR,package
 humlum2025,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/051_cons_iv.sas,177,by,1,0,variable not found,UDDA.IGINSTNR,package
 humlum2025,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/051_cons_iv.sas,177,control,1,0,variable not found,UDDA.IGINSTNR,package
@@ -518,6 +538,7 @@ humlum2025,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes
 humlum2025,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/051_cons_iv.sas,183,other,1,0,variable not found,UDDA.IGINSTNR,package
 humlum2025,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/051_cons_iv.sas,188,by,1,0,variable not found,UDDA.IGINSTNR,package
 humlum2025,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/051_cons_iv.sas,189,if,1,0,variable not found,UDDA.IGINSTNR,package
+humlum2025,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/051_cons_iv.sas,190,if,1,1,,,
 humlum2025,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/051_cons_iv.sas,197,other,1,0,variable not found,UDDA.IGINSTNR,package
 humlum2025,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/051_cons_iv.sas,198,other,1,0,variable not found,UDDA.IGINSTNR,package
 humlum2025,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/051_cons_iv.sas,204,other,1,0,variable not found,UDDA.IGINSTNR,package
@@ -579,6 +600,8 @@ humlum2025,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes
 humlum2025,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/051_cons_iv.sas,311,if,1,0,variable not found,UDDA.IGINSTNR,package
 humlum2025,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/051_cons_iv.sas,322,by,1,0,variable not found,UDDA.IGINSTNR,package
 humlum2025,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/051_cons_iv.sas,324,drop,1,0,variable not found,UDDA.IGINSTNR,package
+humlum2025,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/051_cons_iv.sas,326,if,1,1,,,
+humlum2025,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/051_cons_iv.sas,327,if,1,1,,,
 humlum2025,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/052_paed_iv.sas,15,other,1,0,variable not found,UDDA.IGINSTNR,package
 humlum2025,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/052_paed_iv.sas,16,other,1,0,variable not found,UDDA.IGINSTNR,package
 humlum2025,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/052_paed_iv.sas,27,proc,1,0,variable not found,UDDA.IGINSTNR,package
@@ -600,7 +623,17 @@ humlum2025,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes
 humlum2025,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/052_paed_iv.sas,65,by,1,0,variable not found,UDDA.IGINSTNR,package
 humlum2025,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/052_paed_iv.sas,65,control,1,0,variable not found,UDDA.IGINSTNR,package
 humlum2025,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/052_paed_iv.sas,69,by,1,0,variable not found,UDDA.IGINSTNR,package
+humlum2025,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/052_paed_iv.sas,78,other,1,1,,,
+humlum2025,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/052_paed_iv.sas,79,other,1,1,,,
+humlum2025,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/052_paed_iv.sas,97,proc,1,1,,,
+humlum2025,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/052_paed_iv.sas,97,by,1,1,,,
+humlum2025,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/052_paed_iv.sas,97,control,1,1,,,
+humlum2025,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/052_paed_iv.sas,98,proc,1,1,,,
+humlum2025,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/052_paed_iv.sas,98,by,1,1,,,
+humlum2025,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/052_paed_iv.sas,98,control,1,1,,,
 humlum2025,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/052_paed_iv.sas,100,data,1,0,variable not found,UDDA.IGINSTNR,package
+humlum2025,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/052_paed_iv.sas,101,merge,1,1,,,
+humlum2025,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/052_paed_iv.sas,102,by,1,1,,,
 humlum2025,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/052_paed_iv.sas,107,proc,1,0,variable not found,UDDA.IGINSTNR,package
 humlum2025,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/052_paed_iv.sas,107,by,1,0,variable not found,UDDA.IGINSTNR,package
 humlum2025,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/052_paed_iv.sas,107,control,1,0,variable not found,UDDA.IGINSTNR,package
@@ -608,6 +641,7 @@ humlum2025,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes
 humlum2025,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/052_paed_iv.sas,113,other,1,0,variable not found,UDDA.IGINSTNR,package
 humlum2025,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/052_paed_iv.sas,118,by,1,0,variable not found,UDDA.IGINSTNR,package
 humlum2025,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/052_paed_iv.sas,119,if,1,0,variable not found,UDDA.IGINSTNR,package
+humlum2025,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/052_paed_iv.sas,120,if,1,1,,,
 humlum2025,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/052_paed_iv.sas,127,other,1,0,variable not found,UDDA.IGINSTNR,package
 humlum2025,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/052_paed_iv.sas,128,other,1,0,variable not found,UDDA.IGINSTNR,package
 humlum2025,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/052_paed_iv.sas,134,other,1,0,variable not found,UDDA.IGINSTNR,package
@@ -627,12 +661,18 @@ humlum2025,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes
 humlum2025,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/052_paed_iv.sas,200,if,1,0,variable not found,UDDA.IGINSTNR,package
 humlum2025,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/052_paed_iv.sas,214,by,1,0,variable not found,UDDA.IGINSTNR,package
 humlum2025,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/052_paed_iv.sas,216,drop,1,0,variable not found,UDDA.IGINSTNR,package
+humlum2025,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/052_paed_iv.sas,218,if,1,1,,,
+humlum2025,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/052_paed_iv.sas,219,if,1,1,,,
 humlum2025,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/053_vou_iv.sas,14,other,1,0,variable not found,UDDA.IGINSTNR,package
 humlum2025,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/053_vou_iv.sas,15,other,1,0,variable not found,UDDA.IGINSTNR,package
 humlum2025,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/053_vou_iv.sas,31,other,1,0,variable not found,UDDA.IGINSTNR,package
 humlum2025,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/053_vou_iv.sas,44,data,1,0,variable not found,UDDA.IGINSTNR,package
 humlum2025,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/053_vou_iv.sas,48,if,1,0,variable not found,UDDA.IGINSTNR,package
 humlum2025,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/053_vou_iv.sas,57,drop,1,0,variable not found,UDDA.IGINSTNR,package
+humlum2025,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/053_vou_iv.sas,60,proc,1,1,,,
+humlum2025,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/053_vou_iv.sas,60,by,1,1,,,
+humlum2025,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/053_vou_iv.sas,60,control,1,1,,,
+humlum2025,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/053_vou_iv.sas,68,proc,1,1,,,
 humlum2025,ChangingTracksReplication/build/code/0_baseline_sample/06_access/060_create_retraining_list.do,16,generate,1,1,,,
 humlum2025,ChangingTracksReplication/build/code/0_baseline_sample/06_access/060_create_retraining_list.do,17,generate,1,1,,,
 humlum2025,ChangingTracksReplication/build/code/0_baseline_sample/06_access/061_access_degrees.do,9,reshape,1,1,,,
@@ -648,6 +688,13 @@ humlum2025,ChangingTracksReplication/build/code/0_baseline_sample/07_age16_contr
 humlum2025,ChangingTracksReplication/build/code/0_baseline_sample/07_age16_controls/072_grades.sas,21,other,1,0,file not found,register UDFK is not in the sandbox,script
 humlum2025,ChangingTracksReplication/build/code/0_baseline_sample/07_age16_controls/072_grades.sas,22,other,1,0,file not found,register UDFK is not in the sandbox,script
 humlum2025,ChangingTracksReplication/build/code/0_baseline_sample/07_age16_controls/072_grades.sas,23,other,1,0,file not found,register UDFK is not in the sandbox,script
+humlum2025,ChangingTracksReplication/build/code/0_baseline_sample/2_baseline_sample_combine.do,36,type conversion,1,1,,,
+humlum2025,ChangingTracksReplication/build/code/0_baseline_sample/2_baseline_sample_combine.do,39,generate,1,1,,,
+humlum2025,ChangingTracksReplication/build/code/0_baseline_sample/2_baseline_sample_combine.do,40,replace,1,1,,,
+humlum2025,ChangingTracksReplication/build/code/0_baseline_sample/2_baseline_sample_combine.do,42,merge,1,1,,,
+humlum2025,ChangingTracksReplication/build/code/0_baseline_sample/2_baseline_sample_combine.do,44,rename,1,1,,,
+humlum2025,ChangingTracksReplication/build/code/0_baseline_sample/2_baseline_sample_combine.do,46,replace,1,1,,,
+humlum2025,ChangingTracksReplication/build/code/0_baseline_sample/2_baseline_sample_combine.do,48,drop,1,1,,,
 humlum2025,ChangingTracksReplication/build/code/0_baseline_sample/2_baseline_sample_combine.do,69,generate,1,1,,,
 humlum2025,ChangingTracksReplication/build/code/0_baseline_sample/2_baseline_sample_combine.do,79,merge,1,1,,,
 humlum2025,ChangingTracksReplication/build/code/0_baseline_sample/2_baseline_sample_combine.do,114,generate,1,1,,,
@@ -879,7 +926,7 @@ jensen2025,code/clean_3_crime_charges.do,80,generate,1,0,file not found,register
 jensen2025,code/clean_3_crime_charges.do,81,generate,1,0,file not found,register KRKO is not in the sandbox,"script, through a rename"
 jensen2025,code/clean_3_crime_charges.do,82,generate,1,0,file not found,register KRKO is not in the sandbox,"script, through a rename"
 jensen2025,code/clean_3_crime_charges.do,89,type conversion,1,0,file not found,register KRSI is not in the sandbox,script
-jensen2025,code/clean_4_cohabitation_with_parents.do,9,load,1,0,variable not found,AKM.OMFANG,script
+jensen2025,code/clean_4_cohabitation_with_parents.do,9,load,1,0,variable not found,AKM.BESKST13,script
 jensen2025,code/clean_4_cohabitation_with_parents.do,12,keep,1,0,variable not found,AKM.OMFANG,script
 jensen2025,code/clean_4_cohabitation_with_parents.do,15,duplicates,1,1,,,
 jensen2025,code/clean_4_cohabitation_with_parents.do,18,merge,1,1,,,
@@ -890,7 +937,7 @@ jensen2025,code/clean_4_cohabitation_with_parents.do,38,merge,1,0,file not found
 jensen2025,code/clean_4_cohabitation_with_parents.do,42,drop,1,0,file not found,register FAIN is not in the sandbox,script
 jensen2025,code/clean_4_cohabitation_with_parents.do,44,control,1,0,file not found,register FAIN is not in the sandbox,script
 jensen2025,code/clean_4_cohabitation_with_parents.do,49,generate,1,0,file not found,register FAIN is not in the sandbox,"script, through a rename"
-jensen2025,code/clean_4_cohabitation_with_parents.do,50,generate,1,0,file not found,register FAIN is not in the sandbox,"script, through a rename"
+jensen2025,code/clean_4_cohabitation_with_parents.do,50,generate,1,0,file not found,register FAIN is not in the sandbox,script
 jensen2025,code/clean_4_cohabitation_with_parents.do,68,merge,1,0,file not found,register FAIN is not in the sandbox,script
 jensen2025,code/clean_4_cohabitation_with_parents.do,78,replace,1,0,file not found,register FAIN is not in the sandbox,script
 jensen2025,code/clean_5_foedreg_kode.do,40,load,1,0,file not found,"BEF asked for 1986-2018, sandbox has 2007-2025",script
@@ -899,7 +946,7 @@ jensen2025,code/clean_5_foedreg_kode.do,63,type conversion,1,0,variable not foun
 jensen2025,code/clean_5_foedreg_kode.do,64,replace,1,0,variable not found,BEF.FOEDREG_KODE,script
 jensen2025,code/clean_5_foedreg_kode.do,65,generate,1,0,variable not found,BEF.FOEDREG_KODE,script
 jensen2025,code/clean_5_foedreg_kode.do,66,generate,1,0,variable not found,BEF.FOEDREG_KODE,script
-jensen2025,code/clean_5_foedreg_kode.do,67,generate,1,0,variable not found,BEF.FOEDREG_KODE,script
+jensen2025,code/clean_5_foedreg_kode.do,67,generate,1,0,variable not found,BEF.FOEDREG_KODE,"script, through a rename"
 jensen2025,code/clean_5_foedreg_kode.do,70,replace,1,0,variable not found,BEF.FOEDREG_KODE,"script, through a rename"
 jensen2025,code/clean_5_foedreg_kode.do,71,replace,1,0,variable not found,BEF.FOEDREG_KODE,"script, through a rename"
 jensen2025,code/clean_5_foedreg_kode.do,73,type conversion,1,0,variable not found,BEF.FOEDREG_KODE,script
@@ -927,9 +974,9 @@ jensen2025,code/clean_6_immigration_year.do,17,keep,1,0,file not found,register 
 jensen2025,code/clean_6_immigration_year.do,18,generate,1,0,file not found,register VNDS is not in the sandbox,script
 jensen2025,code/clean_6_immigration_year.do,22,replace,1,0,file not found,register VNDS is not in the sandbox,script
 jensen2025,code/clean_6_immigration_year.do,25,generate,1,0,file not found,register VNDS is not in the sandbox,"script, through a rename"
-jensen2025,code/clean_6_immigration_year.do,26,generate,1,0,file not found,register VNDS is not in the sandbox,"script, through a rename"
+jensen2025,code/clean_6_immigration_year.do,26,generate,1,0,file not found,register VNDS is not in the sandbox,script
 jensen2025,code/clean_6_immigration_year.do,31,generate,1,0,file not found,register VNDS is not in the sandbox,script
-jensen2025,code/clean_6_immigration_year.do,32,generate,1,0,file not found,register VNDS is not in the sandbox,"script, through a rename"
+jensen2025,code/clean_6_immigration_year.do,32,generate,1,0,file not found,register VNDS is not in the sandbox,script
 jensen2025,code/clean_7_children_marriage.do,8,load,1,1,,,
 jensen2025,code/clean_7_children_marriage.do,10,drop,1,1,,,
 jensen2025,code/clean_7_children_marriage.do,11,drop,1,1,,,
@@ -945,7 +992,7 @@ jensen2025,code/clean_7_children_marriage.do,43,generate,1,1,,,
 jensen2025,code/clean_7_children_marriage.do,46,keep,1,1,,,
 jensen2025,code/clean_7_children_marriage.do,48,generate,1,1,,,
 jensen2025,code/clean_7_children_marriage.do,49,keep,1,1,,,
-jensen2025,code/clean_8_final.do,12,load,1,0,variable not found,AKM.OMFANG,script
+jensen2025,code/clean_8_final.do,12,load,1,0,variable not found,AKM.BESKST13,script
 jensen2025,code/clean_8_final.do,15,keep,1,0,variable not found,AKM.OMFANG,script
 jensen2025,code/clean_8_final.do,16,type conversion,1,0,variable not found,AKM.BESKST13,script
 jensen2025,code/clean_8_final.do,17,generate,1,0,variable not found,AKM.BESKST,script
@@ -958,6 +1005,10 @@ jensen2025,code/clean_8_final.do,37,generate,1,1,,,
 jensen2025,code/clean_8_final.do,39,generate,1,1,,,
 jensen2025,code/clean_8_final.do,40,generate,1,1,,,
 jensen2025,code/clean_8_final.do,42,drop,1,1,,,
+jensen2025,code/clean_8_final.do,43,rename,1,1,,,
+jensen2025,code/clean_8_final.do,47,type conversion,1,1,,,
+jensen2025,code/clean_8_final.do,48,replace,1,1,,,
+jensen2025,code/clean_8_final.do,49,generate,1,1,,,
 jensen2025,code/clean_8_final.do,62,merge,1,0,variable not found,IND.DAGPENGE_KONTANT_13,script
 jensen2025,code/clean_8_final.do,73,merge,1,1,,,
 jensen2025,code/clean_8_final.do,77,merge,1,1,,,
@@ -978,7 +1029,7 @@ jensen2025,code/clean_8_final.do,114,replace,1,1,,,
 jensen2025,code/clean_8_final.do,134,generate,1,1,,,
 jensen2025,code/clean_8_final.do,137,generate,1,1,,,
 jensen2025,code/clean_8_final.do,142,control,1,1,,,
-jensen2025,code/clean_8_final.do,155,merge,1,0,variable not found,IDAN.ARB_SEKTORKODE,script
+jensen2025,code/clean_8_final.do,155,merge,1,0,variable not found,IDAN.BREDT_LOEN_BELOEB,script
 jensen2025,code/clean_8_final.do,158,rename,1,1,,,
 jensen2025,code/clean_8_final.do,160,rename,1,1,,,
 jensen2025,code/clean_8_final.do,161,rename,1,0,variable not found,IDAN.BREDT_LOEN_BELOEB,"script, through a rename"
@@ -1016,6 +1067,9 @@ kleven2019,data/Programs/0a--DataGeneration-1---children.sas,42,load,1,0,file no
 kleven2019,data/Programs/0a--DataGeneration-1---children.sas,47,load,1,1,,,
 kleven2019,data/Programs/0a--DataGeneration-1---children.sas,54,if,1,1,,,
 kleven2019,data/Programs/0a--DataGeneration-1---children.sas,56,keep,1,1,,,
+kleven2019,data/Programs/0a--DataGeneration-1---children.sas,63,proc,1,1,,,
+kleven2019,data/Programs/0a--DataGeneration-1---children.sas,63,by,1,1,,,
+kleven2019,data/Programs/0a--DataGeneration-1---children.sas,63,control,1,1,,,
 kleven2019,data/Programs/0a--DataGeneration-1---children.sas,66,load,1,1,,,
 kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,80,proc,1,0,file not found,"UDDA asked for 1981-2013, sandbox has 2008-2025",script
 kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,80,by,1,0,file not found,"UDDA asked for 1981-2013, sandbox has 2008-2025",script
@@ -1068,21 +1122,17 @@ kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,128,if,1,0,file not f
 kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,129,if,1,0,file not found,register FAIN is not in the sandbox,script
 kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,130,if,1,0,file not found,register FAIN is not in the sandbox,script
 kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,138,merge,1,0,file not found,"BEF asked for 1986-1991, sandbox has 2007-2025",script
-kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,146,if,1,0,file not found,register FAIN is not in the sandbox,"script, through a rename"
-kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,146,if,1,0,file not found,register FAIN is not in the sandbox,"script, through a rename"
-kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,147,if,1,0,file not found,register FAIN is not in the sandbox,"script, through a rename"
+kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,148,if,1,1,,,
+kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,149,if,1,1,,,
 kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,156,merge,1,0,file not found,"BEF asked for 1992-1995, sandbox has 2007-2025",script
-kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,164,if,1,0,file not found,register FAIN is not in the sandbox,"script, through a rename"
-kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,164,if,1,0,file not found,register FAIN is not in the sandbox,"script, through a rename"
-kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,165,if,1,0,file not found,register FAIN is not in the sandbox,"script, through a rename"
+kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,166,if,1,1,,,
+kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,167,if,1,1,,,
 kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,175,merge,1,0,file not found,"BEF asked for 1996-2007, sandbox has 2007-2025",script
-kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,183,if,1,0,file not found,register FAIN is not in the sandbox,"script, through a rename"
-kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,183,if,1,0,file not found,register FAIN is not in the sandbox,"script, through a rename"
-kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,184,if,1,0,file not found,register FAIN is not in the sandbox,"script, through a rename"
+kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,185,if,1,1,,,
+kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,186,if,1,1,,,
 kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,193,merge,1,0,file not found,register RAS is not in the sandbox,"a file the package made, named after the register"
-kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,201,if,1,0,file not found,register FAIN is not in the sandbox,"script, through a rename"
-kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,201,if,1,0,file not found,register FAIN is not in the sandbox,"script, through a rename"
-kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,202,if,1,0,file not found,register FAIN is not in the sandbox,"script, through a rename"
+kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,203,if,1,1,,,
+kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,204,if,1,1,,,
 kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,220,rename,1,0,file not found,register FAIN is not in the sandbox,"script, through a rename"
 kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,241,generate,1,1,,,
 kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,244,generate,1,1,,,
@@ -1126,11 +1176,11 @@ kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,378,if,1,0,file not f
 kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,380,if,1,0,file not found,register RAS is not in the sandbox,package
 kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,381,if,1,0,file not found,register RAS is not in the sandbox,package
 kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,383,if,1,0,file not found,register RAS is not in the sandbox,package
-kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,405,drop,1,0,file not found,register FAIN is not in the sandbox,package
-kleven2019,data/Programs/0c--DataGeneration-3---grandparents---export.sas,31,keep,1,0,variable not found,IDAP.ATPXX,package
-kleven2019,data/Programs/0c--DataGeneration-3---grandparents---export.sas,53,other,1,0,variable not found,IDAP.ATPXX,package
-kleven2019,data/Programs/0c--DataGeneration-3---grandparents---export.sas,84,keep,1,0,variable not found,IDAP.ATPXX,package
-kleven2019,data/Programs/0c--DataGeneration-3---grandparents---export.sas,105,other,1,0,variable not found,IDAP.ATPXX,package
+kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,405,drop,1,0,file not found,register RAS is not in the sandbox,package
+kleven2019,data/Programs/0c--DataGeneration-3---grandparents---export.sas,31,keep,1,0,variable not found,IDAP.SATP79,package
+kleven2019,data/Programs/0c--DataGeneration-3---grandparents---export.sas,53,other,1,0,variable not found,IDAP.SATP79,package
+kleven2019,data/Programs/0c--DataGeneration-3---grandparents---export.sas,84,keep,1,0,variable not found,IDAP.SATP79,package
+kleven2019,data/Programs/0c--DataGeneration-3---grandparents---export.sas,105,other,1,0,variable not found,IDAP.SATP79,package
 kleven2019,data/Programs/13a--Sample-selection.do,19,drop,1,0,file not found,register RAS is not in the sandbox,package
 kleven2019,data/Programs/13a--Sample-selection.do,57,generate,1,1,,,
 kleven2019,data/Programs/13a--Sample-selection.do,58,replace,1,1,,,

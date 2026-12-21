@@ -193,7 +193,8 @@ def liveness(f, town, others):
         else:
             yr = int(t[1])
             reach = [y for y in range(lo, hi + 1) if {"==": y == yr, "<=": y <= yr, ">=": y >= yr, "<": y < yr, ">": y > yr}[t[0]]]
-        return (bool(reach), "" if reach else "year branch never reached", len(reach), hi - lo + 1)
+        span = hi - lo + 1       # alive like any other condition: true in some of the sandbox's years and false in others
+        return (0 < len(reach) < span, "" if 0 < len(reach) < span else "year branch never reached" if not reach else "year branch always taken: the other side never happens", len(reach), span)
     if "duplicates drop" in op:
         if f["role"] != "repair":
             return None
@@ -237,7 +238,7 @@ def liveness(f, town, others):
                 h2 = 0
             if h2:
                 return (False, "subgroup empty because the town is small", 0, n)
-        return (False, "code value never present", 0, n)
+        return (False, "threshold never crossed" if o in (">", ">=", "<", "<=", "gt", "ge", "lt", "le") or "inrange" in c else "code value never present", 0, n)
     return None
 
 
