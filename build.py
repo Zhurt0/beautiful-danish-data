@@ -2073,7 +2073,8 @@ _SBU = ROOT / "sandbox" / "usage.json"
 SB_USAGE = json.loads(_SBU.read_text()) if _SBU.exists() else None
 
 
-SB_NAME = ("Ten Thousand", "Lights")   # the sandbox's own name; the second part is set in italics
+SB_NAME = ("DST", "Parallel Universe")   # the sandbox's own name; the second part is set in italics
+SB_NAME_DA = "DST's parallelunivers"     # and in Danish, shown above it
 # The picture at the top: every person a point of light on a sunflower spiral, in order of birth, so the oldest sit in the
 # middle and each year's newborns form the rim. The years play once; a click plays them again.
 SB_LIGHTS_JS = """    <script>
@@ -2226,7 +2227,7 @@ def build_sandbox():
     out += f"""    <section class="hero sb-hero">
         <div class="container hero-grid">
             <div class="hero-text intro">
-                <p class="explore-label sb-kicker">The DST sandbox</p>
+                <p class="explore-label sb-kicker">{SB_NAME_DA}</p>
                 <h2 class="hero-title">{SB_NAME[0]} <em>{SB_NAME[1]}</em></h2>
                 <p class="hero-lead">A made-up town of {S['start']:,} people who live through the years {y0} to {y1}. They are born, move, pair up, study, earn and die, and each event leaves rows in files shaped like Statistics Denmark's research registers, with the real dataset names, variable names and codes. Use it to write and test code before you sit at the research machine.</p>
                 <p class="dl"><a class="dl-btn" href="files/sandbox/dst-sandbox-v{S['version']}-stata.zip" download>Download for Stata</a> <a class="dl-btn" href="files/sandbox/dst-sandbox-v{S['version']}.zip" download>Download as CSV</a></p>
@@ -2236,7 +2237,7 @@ def build_sandbox():
             <div class="sb-town">
                 <canvas id="sb-lights" width="760" height="760" role="img" aria-label="The people of the sandbox as points of light, year by year" title="Play again" data-born="{L['born']}" data-gone="{L['gone']}" data-y0="{y0 - 1}"></canvas>
                 <p class="sb-town-read"><b id="sb-lights-year">{y1}</b> <span id="sb-lights-n">{S['by_year'][-1]['population']:,}</span> people</p>
-                <p class="sb-town-cap">Each light is one person: the oldest in the middle, newborns at the rim. A light goes out when the person dies. The name comes from the Chinese phrase 万家灯火, the lights of ten thousand homes.</p>
+                <p class="sb-town-cap">Each light is one person: the oldest in the middle, newborns at the rim. A light goes out when the person dies.</p>
             </div>
         </div>
         <div class="container">
