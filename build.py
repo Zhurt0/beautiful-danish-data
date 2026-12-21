@@ -1048,7 +1048,7 @@ LC_EVENTS = [
       ("VNDS", "Shared address")]),
     ("Having children", 31, 25, 40, "The person now appears as a parent, and the child's records link back to them.",
      [("MFR", "Recorded as the mother or father; the child's birth outcomes"),
-      ("BEF", "The child is linked through MOR_PNR / FAR_PNR"),
+      ("BEF", "The child is linked through MOR_ID / FAR_ID"),
       ("LPR", "Pregnancy and birth admissions for the mother"),
       ("DREAM", "Weeks of parental leave benefit"),
       ("BFL", "Monthly hours and pay around the birth")]),

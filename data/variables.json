@@ -37,7 +37,7 @@
           "Family identifier and family type (couple, single, children)."
         ],
         [
-          "MOR_PNR / FAR_PNR",
+          "MOR_ID / FAR_ID",
           "Mother's and father's PNR. Builds parent–child and sibling links."
         ],
         [
@@ -152,7 +152,7 @@
           "Profit from self-employment."
         ],
         [
-          "OVERFORSINDK_13",
+          "OFF_OVERFORSEL_13",
           "Public transfers received."
         ],
         [
