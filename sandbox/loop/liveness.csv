@@ -13,10 +13,14 @@ bertheau2023,train,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES
 bertheau2023,train,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/00-Importdata_IDAP.do,63,,YEAR,year branch,> 2007,reference,0,year branch always taken: the other side never happens,18,18,script
 bertheau2023,train,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/00-Importdata_IDAP.do,72,,YEAR,year branch,== 2007,reference,0,year branch never reached,0,18,script
 bertheau2023,train,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/00-Importdata_IDAP.do,72,,YEAR,year branch,== 2008,reference,1,,1,18,script
+bertheau2023,train,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/00-Importdata_IDAP.do,83,IDAP,KON,drop if missing,missing(),repair,0,variable never missing,0,169881,script
+bertheau2023,train,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/00-Importdata_IDAP.do,84,IDAP,ALDERNOV,drop if missing,missing(),repair,1,,156,169881,script
 bertheau2023,train,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/00-Importdata_IDAS_EstablishmentPanel.do,54,,YEAR,year branch,== 1980,reference,0,year branch never reached,0,18,script
 bertheau2023,train,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/01_aConstruction_Yearly_Panel_Worker.do,78,,YEAR,year branch,> 2007,reference,0,year branch always taken: the other side never happens,18,18,script
 bertheau2023,train,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/01_bConstruction_Yearly_Panel_Esta.do,34,,YEAR,year branch,< 2008,reference,0,year branch never reached,0,18,script
 bertheau2023,train,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/01_bConstruction_Yearly_Panel_Esta.do,38,,YEAR,year branch,> 2007,reference,0,year branch always taken: the other side never happens,18,18,script
+bertheau2023,train,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/06_b_Final_dataset.do,50,IDAP,KON,generate compare ==,1,reference,1,,84215,169881,script
+bertheau2023,train,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/06_b_Final_dataset.do,51,IDAP,KON,replace compare ==,2,reference,1,,85666,169881,script
 bertheau2023,train,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/06_b_Final_dataset.do,73,IND,LOENMV,replace compare <,0,reference,0,threshold never crossed,0,49379,"script, through a rename"
 bertheau2023,train,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/06_b_Final_dataset.do,96,IND,LOENMV,replace compare ==,0,reference,1,,17395,49379,"script, through a rename"
 bertheau2023,train,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/06_b_Final_dataset.do,97,IND,LOENMV,replace compare >,0,reference,1,,31984,49379,"script, through a rename"
@@ -201,11 +205,78 @@ humlum2025,train,ChangingTracksReplication/build/code/0_baseline_sample/05_trave
 humlum2025,train,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/051_cons_iv.sas,42,UDDA,UDD,keep if not missing,missing .,repair,1,,135539,146759,script
 humlum2025,train,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/051_cons_iv.sas,53,,YEAR,year branch,>= 1995,reference,0,year branch always taken: the other side never happens,18,18,script
 humlum2025,train,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/051_cons_iv.sas,189,,YEAR,year branch,< 2003,reference,0,year branch never reached,0,18,script
+humlum2025,train,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/051_cons_iv.sas,217,UDDA,IGINSTNR,if compare =,"""259408""",reference,0,code value never present,0,146759,package
+humlum2025,train,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/051_cons_iv.sas,218,UDDA,IGINSTNR,if compare =,"""259409""",reference,0,code value never present,0,146759,package
+humlum2025,train,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/051_cons_iv.sas,219,UDDA,IGINSTNR,if compare =,"""373401""",reference,0,code value never present,0,146759,package
+humlum2025,train,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/051_cons_iv.sas,221,UDDA,IGINSTNR,if compare =,"""259408""",reference,0,code value never present,0,146759,package
+humlum2025,train,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/051_cons_iv.sas,222,UDDA,IGINSTNR,if compare =,"""259409""",reference,0,code value never present,0,146759,package
+humlum2025,train,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/051_cons_iv.sas,223,UDDA,IGINSTNR,if compare =,"""373401""",reference,0,code value never present,0,146759,package
+humlum2025,train,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/051_cons_iv.sas,226,UDDA,IGINSTNR,if compare =,"""280041""",reference,0,code value never present,0,146759,package
+humlum2025,train,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/051_cons_iv.sas,227,UDDA,IGINSTNR,if compare =,"""280041""",reference,0,code value never present,0,146759,package
+humlum2025,train,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/051_cons_iv.sas,229,UDDA,IGINSTNR,if compare =,"""561401""",reference,0,subgroup empty because the town is small,0,146759,package
+humlum2025,train,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/051_cons_iv.sas,230,UDDA,IGINSTNR,if compare =,"""561401""",reference,0,subgroup empty because the town is small,0,146759,package
+humlum2025,train,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/051_cons_iv.sas,232,UDDA,IGINSTNR,if compare =,"""561428""",reference,0,code value never present,0,146759,package
+humlum2025,train,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/051_cons_iv.sas,233,UDDA,IGINSTNR,if compare =,"""561428""",reference,0,code value never present,0,146759,package
+humlum2025,train,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/051_cons_iv.sas,235,UDDA,IGINSTNR,if compare =,"""561429""",reference,0,code value never present,0,146759,package
+humlum2025,train,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/051_cons_iv.sas,236,UDDA,IGINSTNR,if compare =,"""561429""",reference,0,code value never present,0,146759,package
+humlum2025,train,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/051_cons_iv.sas,239,UDDA,IGINSTNR,if compare =,"""657420""",reference,0,code value never present,0,146759,package
+humlum2025,train,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/051_cons_iv.sas,240,UDDA,IGINSTNR,if compare =,"""657420""",reference,0,code value never present,0,146759,package
+humlum2025,train,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/051_cons_iv.sas,246,UDDA,IGINSTNR,if compare =,"""280060""",reference,0,code value never present,0,146759,package
+humlum2025,train,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/051_cons_iv.sas,247,UDDA,IGINSTNR,if compare =,"""280060""",reference,0,code value never present,0,146759,package
+humlum2025,train,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/051_cons_iv.sas,249,UDDA,IGINSTNR,if compare =,"""280061""",reference,0,code value never present,0,146759,package
+humlum2025,train,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/051_cons_iv.sas,250,UDDA,IGINSTNR,if compare =,"""280061""",reference,0,code value never present,0,146759,package
+humlum2025,train,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/051_cons_iv.sas,252,UDDA,IGINSTNR,if compare =,"""280586""",reference,0,code value never present,0,146759,package
+humlum2025,train,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/051_cons_iv.sas,253,UDDA,IGINSTNR,if compare =,"""280586""",reference,0,code value never present,0,146759,package
+humlum2025,train,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/051_cons_iv.sas,255,UDDA,IGINSTNR,if compare =,"""751401""",reference,1,,16,146759,package
+humlum2025,train,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/051_cons_iv.sas,256,UDDA,IGINSTNR,if compare =,"""751401""",reference,1,,16,146759,package
+humlum2025,train,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/051_cons_iv.sas,258,UDDA,IGINSTNR,if compare =,"""751473""",reference,0,code value never present,0,146759,package
+humlum2025,train,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/051_cons_iv.sas,259,UDDA,IGINSTNR,if compare =,"""751473""",reference,0,code value never present,0,146759,package
+humlum2025,train,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/051_cons_iv.sas,261,UDDA,IGINSTNR,if compare =,"""751474""",reference,0,code value never present,0,146759,package
+humlum2025,train,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/051_cons_iv.sas,262,UDDA,IGINSTNR,if compare =,"""751474""",reference,0,code value never present,0,146759,package
+humlum2025,train,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/051_cons_iv.sas,265,UDDA,IGINSTNR,if compare =,"""313401""",reference,0,code value never present,0,146759,package
+humlum2025,train,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/051_cons_iv.sas,266,UDDA,IGINSTNR,if compare =,"""313401""",reference,0,code value never present,0,146759,package
+humlum2025,train,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/051_cons_iv.sas,269,UDDA,IGINSTNR,if compare =,"""315401""",reference,0,code value never present,0,146759,package
+humlum2025,train,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/051_cons_iv.sas,270,UDDA,IGINSTNR,if compare =,"""315401""",reference,0,code value never present,0,146759,package
+humlum2025,train,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/051_cons_iv.sas,272,UDDA,IGINSTNR,if compare =,"""315412""",reference,0,code value never present,0,146759,package
+humlum2025,train,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/051_cons_iv.sas,273,UDDA,IGINSTNR,if compare =,"""315412""",reference,0,code value never present,0,146759,package
+humlum2025,train,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/051_cons_iv.sas,280,UDDA,IGINSTNR,if compare =,"""461401""",reference,1,,6,146759,package
+humlum2025,train,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/051_cons_iv.sas,281,UDDA,IGINSTNR,if compare =,"""461401""",reference,1,,6,146759,package
+humlum2025,train,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/051_cons_iv.sas,283,UDDA,IGINSTNR,if compare =,"""461453""",reference,0,code value never present,0,146759,package
+humlum2025,train,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/051_cons_iv.sas,284,UDDA,IGINSTNR,if compare =,"""461453""",reference,0,code value never present,0,146759,package
+humlum2025,train,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/051_cons_iv.sas,287,UDDA,IGINSTNR,if compare =,"""461452""",reference,0,code value never present,0,146759,package
+humlum2025,train,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/051_cons_iv.sas,288,UDDA,IGINSTNR,if compare =,"""461452""",reference,0,code value never present,0,146759,package
+humlum2025,train,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/051_cons_iv.sas,291,UDDA,IGINSTNR,if compare =,"""615401""",reference,1,,2,146759,package
+humlum2025,train,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/051_cons_iv.sas,292,UDDA,IGINSTNR,if compare =,"""615401""",reference,1,,2,146759,package
+humlum2025,train,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/051_cons_iv.sas,294,UDDA,IGINSTNR,if compare =,"""615408""",reference,0,code value never present,0,146759,package
+humlum2025,train,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/051_cons_iv.sas,295,UDDA,IGINSTNR,if compare =,"""615408""",reference,0,code value never present,0,146759,package
+humlum2025,train,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/051_cons_iv.sas,297,UDDA,IGINSTNR,if compare =,"""791413""",reference,0,code value never present,0,146759,package
+humlum2025,train,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/051_cons_iv.sas,298,UDDA,IGINSTNR,if compare =,"""791413""",reference,0,code value never present,0,146759,package
+humlum2025,train,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/051_cons_iv.sas,300,UDDA,IGINSTNR,if compare =,"""791416""",reference,0,code value never present,0,146759,package
+humlum2025,train,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/051_cons_iv.sas,301,UDDA,IGINSTNR,if compare =,"""791416""",reference,0,code value never present,0,146759,package
+humlum2025,train,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/051_cons_iv.sas,303,UDDA,IGINSTNR,if compare =,"""791419""",reference,0,code value never present,0,146759,package
+humlum2025,train,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/051_cons_iv.sas,304,UDDA,IGINSTNR,if compare =,"""791419""",reference,0,code value never present,0,146759,package
+humlum2025,train,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/051_cons_iv.sas,306,UDDA,IGINSTNR,if compare =,"""791421""",reference,0,code value never present,0,146759,package
+humlum2025,train,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/051_cons_iv.sas,307,UDDA,IGINSTNR,if compare =,"""791421""",reference,0,code value never present,0,146759,package
+humlum2025,train,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/051_cons_iv.sas,310,UDDA,IGINSTNR,if compare =,"""657419""",reference,0,code value never present,0,146759,package
+humlum2025,train,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/051_cons_iv.sas,311,UDDA,IGINSTNR,if compare =,"""657419""",reference,0,code value never present,0,146759,package
 humlum2025,train,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/051_cons_iv.sas,326,,YEAR,year branch,< 2007,reference,0,year branch never reached,0,18,script
 humlum2025,train,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/051_cons_iv.sas,327,,YEAR,year branch,>= 2007,reference,0,year branch always taken: the other side never happens,18,18,script
 humlum2025,train,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/052_paed_iv.sas,119,,YEAR,year branch,< 2003,reference,0,year branch never reached,0,18,script
+humlum2025,train,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/052_paed_iv.sas,153,UDDA,IGINSTNR,if compare =,"""280697""",reference,0,code value never present,0,146759,package
+humlum2025,train,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/052_paed_iv.sas,154,UDDA,IGINSTNR,if compare =,"""280697""",reference,0,code value never present,0,146759,package
+humlum2025,train,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/052_paed_iv.sas,156,UDDA,IGINSTNR,if compare =,"""617402""",reference,0,code value never present,0,146759,package
+humlum2025,train,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/052_paed_iv.sas,157,UDDA,IGINSTNR,if compare =,"""617402""",reference,0,code value never present,0,146759,package
+humlum2025,train,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/052_paed_iv.sas,160,UDDA,IGINSTNR,if compare =,"""280716""",reference,0,code value never present,0,146759,package
+humlum2025,train,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/052_paed_iv.sas,161,UDDA,IGINSTNR,if compare =,"""280716""",reference,0,code value never present,0,146759,package
+humlum2025,train,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/052_paed_iv.sas,176,UDDA,IGINSTNR,if compare =,"""397402""",reference,0,code value never present,0,146759,package
+humlum2025,train,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/052_paed_iv.sas,177,UDDA,IGINSTNR,if compare =,"""397402""",reference,0,code value never present,0,146759,package
+humlum2025,train,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/052_paed_iv.sas,195,UDDA,IGINSTNR,if compare =,"""751455""",reference,0,code value never present,0,146759,package
+humlum2025,train,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/052_paed_iv.sas,196,UDDA,IGINSTNR,if compare =,"""751455""",reference,0,code value never present,0,146759,package
+humlum2025,train,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/052_paed_iv.sas,199,UDDA,IGINSTNR,if compare =,"""791415""",reference,0,code value never present,0,146759,package
+humlum2025,train,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/052_paed_iv.sas,200,UDDA,IGINSTNR,if compare =,"""791415""",reference,0,code value never present,0,146759,package
 humlum2025,train,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/052_paed_iv.sas,218,,YEAR,year branch,< 2007,reference,0,year branch never reached,0,18,script
 humlum2025,train,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/052_paed_iv.sas,219,,YEAR,year branch,>= 2007,reference,0,year branch always taken: the other side never happens,18,18,script
+humlum2025,train,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/053_vou_iv.sas,48,UDDA,IGINSTNR,if compare =,"""147411""",reference,0,code value never present,0,146759,package
 humlum2025,train,ChangingTracksReplication/build/code/0_baseline_sample/2_baseline_sample_combine.do,39,,YEAR,year branch,> 2006,reference,0,year branch always taken: the other side never happens,18,18,script
 humlum2025,train,ChangingTracksReplication/build/code/0_baseline_sample/2_baseline_sample_combine.do,40,,YEAR,year branch,> 2006,reference,0,year branch always taken: the other side never happens,18,18,script
 humlum2025,train,ChangingTracksReplication/build/code/0_baseline_sample/2_baseline_sample_combine.do,45,,YEAR,year branch,< 2007,reference,0,year branch never reached,0,18,script
@@ -246,6 +317,9 @@ jensen2025,train,code/clean_3_crime_charges.do,80,KRKO,KON_AFGTYPKO,generate inl
 jensen2025,train,code/clean_3_crime_charges.do,81,KRKO,KON_AFGTYPKO,generate inlist,1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 12 | 13 | 14 | 15 | 16 | 17 | 18 | 19 | 20 | 21 | 22 | 23 | 24 | 33 | 36 | 38 | 41 | 42 | 43 | 44 | 52 | 53 | 62 | 63 | 64 | 70 | 73 | 76 | 78 | 80 | 81 | 82 | 83 | 84 | 86 | 87 | 88 | 104 | 200 | 201 | 202,reference,1,,301,467,"script, through a rename"
 jensen2025,train,code/clean_3_crime_charges.do,82,KRKO,KON_AFGTYPKO,generate inlist,45 | 46 | 47 | 48 | 50 | 51 | 61 | 79 | 91 | 92 | 93 | 94 | 95 | 96 | 97 | 98 | 99,reference,1,,22,467,"script, through a rename"
 jensen2025,train,code/clean_4_cohabitation_with_parents.do,15,AKM,PNR,duplicates drop,,repair,0,key never duplicated,0,,script
+jensen2025,train,code/clean_5_foedreg_kode.do,75,BEF,FOEDREG_KODE,replace compare >,900,reference,1,,9599,189764,script
+jensen2025,train,code/clean_5_foedreg_kode.do,75,BEF,FOEDREG_KODE,replace compare <,960,reference,1,,180165,189764,script
+jensen2025,train,code/clean_5_foedreg_kode.do,76,BEF,FOEDREG_KODE,replace compare <,100,reference,0,threshold never crossed,0,189764,script
 jensen2025,train,code/clean_7_children_marriage.do,8,BEF,ALDER,load compare <,18,reference,1,,38305,189764,script
 jensen2025,train,code/clean_7_children_marriage.do,10,BEF,PNR,drop if missing,"missing """"",repair,0,variable never missing,0,189764,script
 jensen2025,train,code/clean_7_children_marriage.do,11,BEF,ALDER,drop if missing,missing .,repair,0,variable never missing,0,189764,script
