@@ -4,7 +4,7 @@
 
 ## In short
 
-- **Nothing here can run Stata, SAS or R**, so no paper's code was executed. Pass rate and liveness come from a parser that reads the code and checks what it finds against the sandbox files. Definitions are a language model's reading of the code, re-expressed in Python and run on the sandbox.
+- **Nothing here can run Stata, SAS or R**, so no paper's code was executed. (Later the same day three of the five were run in Stata on a local machine: see `DYNAMIC.md`.) Pass rate and liveness come from a parser that reads the code and checks what it finds against the sandbox files. Definitions are a language model's reading of the code, re-expressed in Python and run on the sandbox.
 - **No script of the five papers would run to its end.** Every paper's build code stops early, most often on a file from before 2008 or on a variable under its older name. Between 28% and 67% of the statements that touch a register would run on their own.
 - **Of 137 derived variables, 58 compute** (42%), and those that compute mostly behave: 56 are not degenerate, 2 break the code's own bounds, 1 is incoherent over time. A Reviewer found that many of the 58 compute only because the translation loads fewer columns than the paper's statement does.
 - **About half the conditions never fire**: 139 of 289 are alive. The sandbox has no duplicates, no sentinel values and almost no missing values where the code expects them.

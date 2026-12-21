@@ -1,0 +1,462 @@
+{
+ "andersen2020": {
+  "ran": true,
+  "seconds": 6,
+  "timed_out": false,
+  "lines_changed_for_paths": {
+   "path": 2,
+   "backslash": 36
+  },
+  "log_check": {
+   "return_codes_in_log": 539,
+   "return_codes_not_attached": 0
+  },
+  "scripts": {
+   "1_Data.do": {
+    "statements": 1707,
+    "statements_run": 996,
+    "run_without_error": 457,
+    "executions": 2901,
+    "executions_unmapped": 0,
+    "errors": 539,
+    "first_failure": {
+     "file": "1_Data.do",
+     "line": 44,
+     "verb": "generate",
+     "rc": 111,
+     "class": "variable not found",
+     "message": "pnrm not found"
+    },
+    "statements_before_first_failure": 16
+   }
+  },
+  "statements": 1707,
+  "statements_run_without_error": 457,
+  "statements_before_first_failure": 16,
+  "errors_by_class": {
+   "variable not found": 488,
+   "file not found: register": 3,
+   "file not found: made by the package or supplied with it": 27,
+   "other": 15,
+   "no observations": 4,
+   "no data in memory": 2
+  }
+ },
+ "jensen2025": {
+  "ran": true,
+  "seconds": 0,
+  "timed_out": false,
+  "lines_changed_for_paths": {
+   "path": 30,
+   "backslash": 161
+  },
+  "log_check": {
+   "return_codes_in_log": 212,
+   "return_codes_not_attached": 0
+  },
+  "scripts": {
+   "code/clean_1_parental_characteristics.do": {
+    "statements": 171,
+    "statements_run": 86,
+    "run_without_error": 41,
+    "executions": 98,
+    "executions_unmapped": 0,
+    "errors": 45,
+    "first_failure": {
+     "file": "code/clean_1_parental_characteristics.do",
+     "line": 11,
+     "verb": "use",
+     "rc": 601,
+     "class": "file not found: register",
+     "message": "file <run>/data/IND1980.dta not found"
+    },
+    "statements_before_first_failure": 2
+   },
+   "code/clean_2_prison_sentence.do": {
+    "statements": 29,
+    "statements_run": 24,
+    "run_without_error": 4,
+    "executions": 35,
+    "executions_unmapped": 0,
+    "errors": 20,
+    "first_failure": {
+     "file": "code/clean_2_prison_sentence.do",
+     "line": 9,
+     "verb": "append",
+     "rc": 601,
+     "class": "file not found: register",
+     "message": "file <run>/data/KRAF1980.dta not found"
+    },
+    "statements_before_first_failure": 3
+   },
+   "code/clean_3_crime_charges.do": {
+    "statements": 64,
+    "statements_run": 54,
+    "run_without_error": 10,
+    "executions": 65,
+    "executions_unmapped": 0,
+    "errors": 44,
+    "first_failure": {
+     "file": "code/clean_3_crime_charges.do",
+     "line": 9,
+     "verb": "append",
+     "rc": 601,
+     "class": "file not found: register",
+     "message": "file <run>/data/KRSI1980.dta not found"
+    },
+    "statements_before_first_failure": 3
+   },
+   "code/clean_4_cohabitation_with_parents.do": {
+    "statements": 42,
+    "statements_run": 29,
+    "run_without_error": 11,
+    "executions": 40,
+    "executions_unmapped": 0,
+    "errors": 18,
+    "first_failure": {
+     "file": "code/clean_4_cohabitation_with_parents.do",
+     "line": 9,
+     "verb": "use",
+     "rc": 111,
+     "class": "variable not found",
+     "message": "variable omfang not found"
+    },
+    "statements_before_first_failure": 2
+   },
+   "code/clean_5_foedreg_kode.do": {
+    "statements": 81,
+    "statements_run": 67,
+    "run_without_error": 15,
+    "executions": 78,
+    "executions_unmapped": 0,
+    "errors": 52,
+    "first_failure": {
+     "file": "code/clean_5_foedreg_kode.do",
+     "line": 7,
+     "verb": "use",
+     "rc": 601,
+     "class": "file not found: Statistics Denmark's format library",
+     "message": "file /srvfsenas1/data/Formater/SAS formater i Danmarks Statistik/STATA_datasaet/Statistikbank/n_opr_land_verdel_sb.dta not found"
+    },
+    "statements_before_first_failure": 1
+   },
+   "code/clean_6_immigration_year.do": {
+    "statements": 19,
+    "statements_run": 19,
+    "run_without_error": 1,
+    "executions": 30,
+    "executions_unmapped": 0,
+    "errors": 18,
+    "first_failure": {
+     "file": "code/clean_6_immigration_year.do",
+     "line": 7,
+     "verb": "use",
+     "rc": 601,
+     "class": "file not found: register",
+     "message": "file <run>/data/VNDS2018.dta not found"
+    },
+    "statements_before_first_failure": 1
+   },
+   "code/clean_7_children_marriage.do": {
+    "statements": 27,
+    "statements_run": 26,
+    "run_without_error": 19,
+    "executions": 128,
+    "executions_unmapped": 0,
+    "errors": 7,
+    "first_failure": {
+     "file": "code/clean_7_children_marriage.do",
+     "line": 38,
+     "verb": "append",
+     "rc": 601,
+     "class": "file not found: register",
+     "message": "file <run>/data/BEF1990.dta not found"
+    },
+    "statements_before_first_failure": 18
+   },
+   "code/clean_8_final.do": {
+    "statements": 162,
+    "statements_run": 20,
+    "run_without_error": 12,
+    "executions": 31,
+    "executions_unmapped": 0,
+    "errors": 8,
+    "first_failure": {
+     "file": "code/clean_8_final.do",
+     "line": 12,
+     "verb": "use",
+     "rc": 111,
+     "class": "variable not found",
+     "message": "variable omfang not found"
+    },
+    "statements_before_first_failure": 2
+   }
+  },
+  "statements": 595,
+  "statements_run_without_error": 113,
+  "statements_before_first_failure": 32,
+  "errors_by_class": {
+   "file not found: register": 16,
+   "variable not found": 75,
+   "file not found: made by the package or supplied with it": 20,
+   "no data in memory": 97,
+   "other": 1,
+   "no observations": 2,
+   "file not found: Statistics Denmark's format library": 1
+  }
+ },
+ "bertheau2023": {
+  "ran": true,
+  "seconds": 0,
+  "timed_out": false,
+  "lines_changed_for_paths": {
+   "path": 6,
+   "backslash": 127
+  },
+  "log_check": {
+   "return_codes_in_log": 225,
+   "return_codes_not_attached": 0
+  },
+  "scripts": {
+   "Programs_AERi/00-Importdata_IDAN_IND_check.do": {
+    "statements": 51,
+    "statements_run": 47,
+    "run_without_error": 14,
+    "executions": 47,
+    "executions_unmapped": 0,
+    "errors": 33,
+    "first_failure": {
+     "file": "Programs_AERi/00-Importdata_IDAN_IND_check.do",
+     "line": 6,
+     "verb": "append",
+     "rc": 601,
+     "class": "file not found: register",
+     "message": "file <run>//rawData/idan1980.dta not found"
+    },
+    "statements_before_first_failure": 2
+   },
+   "Programs_AERi/00-Importdata_IDAP.do": {
+    "statements": 52,
+    "statements_run": 33,
+    "run_without_error": 9,
+    "executions": 34,
+    "executions_unmapped": 0,
+    "errors": 24,
+    "first_failure": {
+     "file": "Programs_AERi/00-Importdata_IDAP.do",
+     "line": 16,
+     "verb": "use",
+     "rc": 601,
+     "class": "file not found: register",
+     "message": "file <run>/src/IDAP/RAW_STATA/IDAP1980.dta not found"
+    },
+    "statements_before_first_failure": 10
+   },
+   "Programs_AERi/00-Importdata_IDAS_EstablishmentPanel.do": {
+    "statements": 67,
+    "statements_run": 66,
+    "run_without_error": 15,
+    "executions": 66,
+    "executions_unmapped": 0,
+    "errors": 51,
+    "first_failure": {
+     "file": "Programs_AERi/00-Importdata_IDAS_EstablishmentPanel.do",
+     "line": 6,
+     "verb": "rename",
+     "rc": 111,
+     "class": "no data in memory",
+     "message": "no variables defined"
+    },
+    "statements_before_first_failure": 1
+   },
+   "Programs_AERi/01_aConstruction_Yearly_Panel_Worker.do": {
+    "statements": 62,
+    "statements_run": 62,
+    "run_without_error": 9,
+    "executions": 62,
+    "executions_unmapped": 0,
+    "errors": 53,
+    "first_failure": {
+     "file": "Programs_AERi/01_aConstruction_Yearly_Panel_Worker.do",
+     "line": 19,
+     "verb": "use",
+     "rc": 601,
+     "class": "file not found: made by the package or supplied with it",
+     "message": "file <run>//tempData/idan.dta not found"
+    },
+    "statements_before_first_failure": 3
+   },
+   "Programs_AERi/01_bConstruction_Yearly_Panel_Esta.do": {
+    "statements": 24,
+    "statements_run": 24,
+    "run_without_error": 7,
+    "executions": 24,
+    "executions_unmapped": 0,
+    "errors": 17,
+    "first_failure": {
+     "file": "Programs_AERi/01_bConstruction_Yearly_Panel_Esta.do",
+     "line": 9,
+     "verb": "tab",
+     "rc": 111,
+     "class": "variable not found",
+     "message": "variable ejerko not found"
+    },
+    "statements_before_first_failure": 3
+   },
+   "Programs_AERi/02_Define_Masslayoffs.do": {
+    "statements": 35,
+    "statements_run": 34,
+    "run_without_error": 10,
+    "executions": 35,
+    "executions_unmapped": 0,
+    "errors": 24,
+    "first_failure": {
+     "file": "Programs_AERi/02_Define_Masslayoffs.do",
+     "line": 13,
+     "verb": "egen",
+     "rc": 111,
+     "class": "variable not found",
+     "message": "variable lbnr not found"
+    },
+    "statements_before_first_failure": 4
+   },
+   "Programs_AERi/03_Merge_WorkerPanel_EstaPanel.do": {
+    "statements": 19,
+    "statements_run": 19,
+    "run_without_error": 6,
+    "executions": 19,
+    "executions_unmapped": 0,
+    "errors": 13,
+    "first_failure": {
+     "file": "Programs_AERi/03_Merge_WorkerPanel_EstaPanel.do",
+     "line": 7,
+     "verb": "use",
+     "rc": 601,
+     "class": "file not found: made by the package or supplied with it",
+     "message": "file <run>//tempData/worker_panel.dta not found"
+    },
+    "statements_before_first_failure": 2
+   },
+   "Programs_AERi/04_aRestrictionTreatedControl_Baseline.do": {
+    "statements": 112,
+    "statements_run": 7,
+    "run_without_error": 6,
+    "executions": 7,
+    "executions_unmapped": 0,
+    "errors": 1,
+    "first_failure": {
+     "file": "Programs_AERi/04_aRestrictionTreatedControl_Baseline.do",
+     "line": 11,
+     "verb": "use",
+     "rc": 601,
+     "class": "file not found: made by the package or supplied with it",
+     "message": "file <run>//tempData/03worker_panel_esta_treated.dta not found"
+    },
+    "statements_before_first_failure": 5
+   },
+   "Programs_AERi/04_bRestrictionsTreatedControl_Control_Never_Treated.do": {
+    "statements": 55,
+    "statements_run": 12,
+    "run_without_error": 10,
+    "executions": 12,
+    "executions_unmapped": 0,
+    "errors": 2,
+    "first_failure": {
+     "file": "Programs_AERi/04_bRestrictionsTreatedControl_Control_Never_Treated.do",
+     "line": 15,
+     "verb": "use",
+     "rc": 601,
+     "class": "file not found: made by the package or supplied with it",
+     "message": "file <run>//tempData/04worker_panel_treated19831.dta not found"
+    },
+    "statements_before_first_failure": 5
+   },
+   "Programs_AERi/04_cRestrictionsTreatedControl_DisplacedSameFirm.do": {
+    "statements": 57,
+    "statements_run": 13,
+    "run_without_error": 11,
+    "executions": 14,
+    "executions_unmapped": 0,
+    "errors": 2,
+    "first_failure": {
+     "file": "Programs_AERi/04_cRestrictionsTreatedControl_DisplacedSameFirm.do",
+     "line": 15,
+     "verb": "use",
+     "rc": 601,
+     "class": "file not found: made by the package or supplied with it",
+     "message": "file <run>//tempData/04bworker_panel_treated1983final1.dta not found"
+    },
+    "statements_before_first_failure": 9
+   },
+   "Programs_AERi/05_aSelect_Control_Workers_1to1Matching.do": {
+    "statements": 89,
+    "statements_run": 11,
+    "run_without_error": 9,
+    "executions": 13,
+    "executions_unmapped": 0,
+    "errors": 2,
+    "first_failure": {
+     "file": "Programs_AERi/05_aSelect_Control_Workers_1to1Matching.do",
+     "line": 12,
+     "verb": "use",
+     "rc": 601,
+     "class": "file not found: made by the package or supplied with it",
+     "message": "file <run>//tempData/04cworker_panel_treated1983final1.dta not found"
+    },
+    "statements_before_first_failure": 6
+   },
+   "Programs_AERi/06_a_Merge_Event_Study_with_AdditionalVar.do": {
+    "statements": 54,
+    "statements_run": 9,
+    "run_without_error": 7,
+    "executions": 9,
+    "executions_unmapped": 0,
+    "errors": 2,
+    "first_failure": {
+     "file": "Programs_AERi/06_a_Merge_Event_Study_with_AdditionalVar.do",
+     "line": 13,
+     "verb": "use",
+     "rc": 601,
+     "class": "file not found: made by the package or supplied with it",
+     "message": "file <run>//tempData/05_1to1Matching19831.dta not found"
+    },
+    "statements_before_first_failure": 4
+   },
+   "Programs_AERi/06_b_Final_dataset.do": {
+    "statements": 139,
+    "statements_run": 5,
+    "run_without_error": 4,
+    "executions": 5,
+    "executions_unmapped": 0,
+    "errors": 1,
+    "first_failure": {
+     "file": "Programs_AERi/06_b_Final_dataset.do",
+     "line": 9,
+     "verb": "use",
+     "rc": 601,
+     "class": "file not found: made by the package or supplied with it",
+     "message": "file <run>//tempData/06_EventStudy1.dta not found"
+    },
+    "statements_before_first_failure": 3
+   }
+  },
+  "statements": 816,
+  "statements_run_without_error": 117,
+  "statements_before_first_failure": 57,
+  "errors_by_class": {
+   "file not found: register": 5,
+   "no data in memory": 114,
+   "file not found: made by the package or supplied with it": 15,
+   "variable not found": 89,
+   "other": 2
+  }
+ },
+ "humlum2025": {
+  "ran": false,
+  "why": "raw build is SAS (20 scripts load registers); SAS is not installed"
+ },
+ "kleven2019": {
+  "ran": false,
+  "why": "raw build is SAS (2 scripts load registers); SAS is not installed"
+ }
+}
