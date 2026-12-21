@@ -2256,7 +2256,7 @@ def build_sandbox():
     st = "".join(f"<div><dt>{e(l)}</dt><dd>{v}</dd></div>" for v, l in stats)
     out = head(
         f"{SB_NAME} | Beautiful Danish Data",
-        f"{SB_NAME}, the parallel universe of DST's registers: a made-up population of 10,000 people in files shaped like Statistics Denmark's research registers, for writing and testing code before working on the real data.",
+        f"{SB_NAME}, the parallel universe of DST's registers: a made-up population of 10,000 people in files shaped like Statistics Denmark's research registers, for writing the first version of code that will then run on the real data.",
         "sandbox.html",
     )
     out += nav("sandbox.html")
@@ -2267,7 +2267,7 @@ def build_sandbox():
             <div class="hero-text intro">
                 <h2 class="hero-title sb-name" translate="no"><em>{SB_NAME[:4]}</em>{SB_NAME[4:]}</h2>
                 <p class="sb-sub">{e(SB_SUB)}</p>
-                <p class="hero-lead">A made-up town of {S['start']:,} people who live through the years {y0} to {y1}. They are born, move, pair up, study, earn and die, and each event leaves rows in files shaped like Statistics Denmark's research registers, with the real dataset names, variable names and codes. Use it to write and test code before you sit at the research machine.</p>
+                <p class="hero-lead">Datamark is where the first version of your code gets written. The real registers can only be opened on Statistics Denmark's research machines, so this is a made-up town of {S['start']:,} people living through {y0} to {y1}, written out in files with the real dataset names, variable names and codes. Write and test your code here, on your own or with an AI assistant, then take the code to the research machine and run it on the real data.</p>
                 <p class="dl"><a class="dl-btn" href="files/sandbox/dst-sandbox-v{S['version']}-stata.zip" download>Download for Stata</a></p>
                 <p class="muted sb-ver">Version {S['version']}: {S['n_files']} Stata files, {S['stata']['zip_mb']} MB. The <a href="{SB_CODE}" target="_blank" rel="noopener">code that makes them</a> is on GitHub.</p>
                 <dl class="stats sb-stats">{st}</dl>
