@@ -636,6 +636,7 @@ body.sb-js .sb-life h3 { display: none; }
 .sb-edu { list-style: none; display: flex; flex-wrap: wrap; gap: 4px 18px; margin-bottom: 10px; font-size: 0.86rem; color: var(--secondary-color); }
 .sb-table, .sb-fit, .sb-reg table { font-family: var(--sans); font-size: 0.84rem; }
 .sb-table th, .sb-table td { white-space: nowrap; }
+.sb-table td code { white-space: nowrap; }
 .sb-table .muted { color: var(--muted); }
 td.num, .sb-table th:nth-child(n+9) { text-align: right; font-variant-numeric: tabular-nums; }
 .sb-fit { max-width: 46rem; }
@@ -647,7 +648,43 @@ td.num, .sb-table th:nth-child(n+9) { text-align: right; font-variant-numeric: t
 .sb-limits { margin: 0 0 14px 1.2em; max-width: 72ch; }
 .sb-limits li { margin-bottom: 6px; }
 @media (max-width: 700px) { .sb-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-/* Sandbox dashboard: six small charts; the radio buttons pick the area without any script */
+/* Sandbox hero: the name, the picture of the town, downloads */
+.sb-hero { padding: 30px 0 26px; }
+.sb-hero .hero-grid { grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.9fr); gap: 52px; align-items: center; }
+.sb-kicker { margin-bottom: 10px; }
+.sb-hero .hero-title { margin-bottom: 18px; }
+.sb-hero .hero-lead { margin-bottom: 20px; max-width: 60ch; }
+.sb-hero .dl { margin: 0 0 10px; }
+.sb-hero .dl .dl-btn { font-size: 0.92rem; padding: 10px 22px; }
+.sb-hero .note { max-width: 60ch; margin-bottom: 0; }
+.sb-town { background: radial-gradient(circle at 50% 42%, #0b0e84 0%, var(--navy) 68%); border-radius: 20px; padding: 18px 20px 20px; color: var(--mist); box-shadow: 0 1px 2px rgba(3, 4, 94, 0.08), 0 18px 40px rgba(3, 4, 94, 0.16); }
+.sb-town canvas { display: block; width: 100%; max-width: 400px; height: auto; aspect-ratio: 1; margin: 0 auto; cursor: pointer; }
+.sb-town-read { font-family: var(--sans); text-align: center; font-size: 0.86rem; letter-spacing: 0.04em; color: var(--pale); margin: 4px 0 10px; font-variant-numeric: tabular-nums; }
+.sb-town-read b { font-size: 1.5rem; font-weight: 600; color: #fff; margin-right: 10px; letter-spacing: 0; }
+.sb-town-cap { font-size: 0.82rem; line-height: 1.55; color: var(--pale); opacity: 0.85; text-align: center; max-width: 44ch; margin: 0 auto; }
+.sb-hero .sb-stats { margin: 34px 0 14px; max-width: none; padding: 20px 0; border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color); }
+.sb-sum { color: var(--secondary-color); font-size: 0.95rem; max-width: 84ch; margin-bottom: 16px; }
+.sb-jump { display: flex; flex-wrap: wrap; gap: 8px; font-family: var(--sans); }
+.sb-jump a { font-size: 0.82rem; padding: 5px 14px; border-radius: 999px; border: 1px solid var(--border-color); background: #fff; color: var(--secondary-color); }
+.sb-jump a:hover { border-color: var(--accent-color); color: var(--accent-color); }
+@media (max-width: 900px) { .sb-hero .hero-grid { grid-template-columns: 1fr; gap: 28px; } .sb-town canvas { max-width: 320px; } }
+/* Registers as cards; an open card takes the whole row */
+.sb-regs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px; }
+.sb-regs details.sb-reg { margin: 0; max-width: none; background: #fff; border: 1px solid var(--border-color); border-radius: 12px; padding: 14px 16px 12px; font-size: 0.9rem; transition: border-color 0.15s ease; }
+.sb-regs details.sb-reg:hover { border-color: var(--accent-color); }
+.sb-regs details.sb-reg[open] { grid-column: 1 / -1; border-color: var(--accent-color); }
+.sb-regs summary { list-style: none; cursor: pointer; color: var(--secondary-color); line-height: 1.45; }
+.sb-regs summary::-webkit-details-marker { display: none; }
+.sb-regs summary code { display: block; width: fit-content; font-size: 0.95rem; font-weight: 700; color: var(--ink); background: var(--mist); border-radius: 6px; padding: 1px 9px; margin: 0 0 8px; }
+.sb-regs summary::after { content: attr(data-label); display: block; margin-top: 8px; font-family: var(--sans); font-size: 0.74rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.sb-regs details[open] > summary { margin-bottom: 12px; }
+@media (max-width: 900px) { .sb-regs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .sb-regs { grid-template-columns: 1fr; } }
+/* How much of the papers' use the sandbox covers, as a bar behind the number */
+td.sb-cov { background: linear-gradient(90deg, var(--mist) var(--cov, 0%), transparent var(--cov, 0%)); border-left: 2px solid var(--pale); }
+.sb-src { margin-top: 4px; max-width: none; }
+.sb-src[open] summary { margin-bottom: 8px; }
+/* Sandbox dashboard: small charts; the radio buttons pick the area without any script */
 .sb-dash { position: relative; margin: 20px 0 14px; }
 .sb-dash > input { position: absolute; opacity: 0; pointer-events: none; }
 .sb-dash-head { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 14px; margin-bottom: 10px; }

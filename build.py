@@ -122,10 +122,10 @@ def head(title, description, canonical):
 """
 
 
-NAV_MAIN = [("index.html", "Summary")]
+NAV_MAIN = [("index.html", "Summary"), ("sandbox.html", "Sandbox")]
 # Two themes: the people in the data (what the registers record) and the people who work on the data (the economists)
 NAV_GROUPS = [
-    ("Registers", [("lifecycle.html", "Life course"), ("sandbox.html", "Sandbox"), ("survey.html", "Survey"), ("variables.html", "Variables"), ("samples.html", "Data & samples")]),
+    ("Registers", [("lifecycle.html", "Life course"), ("survey.html", "Survey"), ("variables.html", "Variables"), ("samples.html", "Data & samples")]),
     ("Economists", [("papers.html", "Papers"), ("network.html", "Author network"), ("schools.html", "Places and fields"), ("publication.html", "Publication analysis"), ("ideas.html", "Ideas to work on")]),
 ]
 
@@ -2073,6 +2073,45 @@ _SBU = ROOT / "sandbox" / "usage.json"
 SB_USAGE = json.loads(_SBU.read_text()) if _SBU.exists() else None
 
 
+SB_NAME = ("Ten Thousand", "Lights")   # the sandbox's own name; the second part is set in italics
+# The picture at the top: every person a point of light on a sunflower spiral, in order of birth, so the oldest sit in the
+# middle and each year's newborns form the rim. The years play once; a click plays them again.
+SB_LIGHTS_JS = """    <script>
+    (function () {
+        var c = document.getElementById('sb-lights');
+        if (!c || !c.getContext) return;
+        var born = c.getAttribute('data-born'), gone = c.getAttribute('data-gone'), n = born.length, y0 = +c.getAttribute('data-y0');
+        var year = document.getElementById('sb-lights-year'), count = document.getElementById('sb-lights-n');
+        var ctx = c.getContext('2d'), last = 0, timer = null, golden = Math.PI * (3 - Math.sqrt(5));
+        for (var i = 0; i < n; i++) last = Math.max(last, parseInt(born[i], 36));
+        function draw(t) {
+            var size = c.width, mid = size / 2, R = mid - 10, alive = 0;
+            ctx.clearRect(0, 0, size, size);
+            for (var i = 0; i < n; i++) {
+                var b = parseInt(born[i], 36), g = parseInt(gone[i], 36);
+                if (b > t || (g && g <= t)) continue;
+                alive++;
+                var r = R * Math.sqrt((i + 0.5) / n), a = i * golden, fresh = b === t && t > 0;
+                ctx.globalAlpha = fresh ? 1 : 0.5 + 0.45 * ((i * 7919) % 97) / 96;
+                ctx.fillStyle = fresh ? '#ffffff' : i % 5 ? '#a2deed' : '#d1eff7';
+                ctx.beginPath();
+                ctx.arc(mid + r * Math.cos(a), mid + r * Math.sin(a), fresh ? 2.6 : 1.7, 0, 6.2832);
+                ctx.fill();
+            }
+            year.textContent = y0 + t;
+            count.textContent = alive.toLocaleString('en-US');
+        }
+        function play() {
+            var t = 0;
+            clearInterval(timer);
+            draw(t);
+            timer = setInterval(function () { t++; draw(t); if (t >= last) clearInterval(timer); }, 650);
+        }
+        c.addEventListener('click', play);
+        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) draw(last); else play();
+    })();
+    </script>
+"""
 SB_AREA = {"000": "All Denmark", "1": "Capital", "2": "Metropolitan", "3": "Provincial", "4": "Commuter", "5": "Rural",
            "084": "Hovedstaden", "085": "Sjælland", "083": "Syddanmark", "082": "Midtjylland", "081": "Nordjylland"}
 SB_PLOT = dict(W=340, H=176, L=34, R=12, T=10, B=22)   # the hover script below uses the same numbers
@@ -2182,18 +2221,31 @@ def build_sandbox():
         "sandbox.html",
     )
     out += nav("sandbox.html")
-    out += f"""    <section class="section intro">
+    L = S["lights"]
+    jump = "".join(f'<a href="#{i}">{e(l)}</a>' for i, l in (("fit", "Next to Denmark"), ("lives", "One person"), ("files", "The files"), ("usage", "What papers use"), ("limits", "Limits")))
+    out += f"""    <section class="hero sb-hero">
+        <div class="container hero-grid">
+            <div class="hero-text intro">
+                <p class="explore-label sb-kicker">The DST sandbox</p>
+                <h2 class="hero-title">{SB_NAME[0]} <em>{SB_NAME[1]}</em></h2>
+                <p class="hero-lead">A made-up town of {S['start']:,} people who live through the years {y0} to {y1}. They are born, move, pair up, study, earn and die, and each event leaves rows in files shaped like Statistics Denmark's research registers, with the real dataset names, variable names and codes. Use it to write and test code before you sit at the research machine.</p>
+                <p class="dl"><a class="dl-btn" href="files/sandbox/dst-sandbox-v{S['version']}-stata.zip" download>Download for Stata</a> <a class="dl-btn" href="files/sandbox/dst-sandbox-v{S['version']}.zip" download>Download as CSV</a></p>
+                <p class="muted sb-ver">Version {S['version']}: {S['n_files']} files. Stata {S['stata']['zip_mb']} MB, CSV {S['zip_mb']} MB. The <a href="{SB_CODE}" target="_blank" rel="noopener">code that makes them</a> is on GitHub.</p>
+                <p class="note">Nobody in these files exists, and results from them say nothing about Denmark. The simulation runs on published StatBank tables only; no microdata were used.</p>
+            </div>
+            <div class="sb-town">
+                <canvas id="sb-lights" width="760" height="760" role="img" aria-label="The people of the sandbox as points of light, year by year" title="Play again" data-born="{L['born']}" data-gone="{L['gone']}" data-y0="{y0 - 1}"></canvas>
+                <p class="sb-town-read"><b id="sb-lights-year">{y1}</b> <span id="sb-lights-n">{S['by_year'][-1]['population']:,}</span> people</p>
+                <p class="sb-town-cap">Each light is one person: the oldest in the middle, newborns at the rim. A light goes out when the person dies. The name comes from the Chinese phrase 万家灯火, the lights of ten thousand homes.</p>
+            </div>
+        </div>
         <div class="container">
-            <h2 class="section-title">Sandbox</h2>
-            <p>A made-up town of {S['start']:,} people who live through the years {y0} to {y1}. They are born, move, pair up, study, earn and die, and each event leaves rows in files shaped like Statistics Denmark's research registers, with the real dataset names, variable names and codes. Use it to write and test code before you sit at the research machine.</p>
-            <p class="note">Nobody in these files exists, and results from them say nothing about Denmark. The simulation runs on published StatBank tables only; no microdata were used.</p>
             <dl class="stats sb-stats">{st}</dl>
-            <p class="dl"><a class="dl-btn" href="files/sandbox/dst-sandbox-v{S['version']}-stata.zip" download>Download for Stata</a> <a class="dl-btn" href="files/sandbox/dst-sandbox-v{S['version']}.zip" download>Download as CSV</a></p>
-            <p class="muted sb-ver">Version {S['version']}: {S['n_files']} files. Stata {S['stata']['zip_mb']} MB, CSV {S['zip_mb']} MB. The <a href="{SB_CODE}" target="_blank" rel="noopener">code that makes them</a> is on GitHub.</p>
-            <p>Over the {n_years} years the town sees {ev['births']:,} births, {ev['deaths']:,} deaths, {ev['weddings']:,} weddings, {ev['divorces']:,} divorces and {ev['moves']:,} moves between municipalities, and people change workplace {ev['job_changes']:,} times and redeem {ev['prescriptions']:,} prescriptions.</p>
+            <p class="sb-sum">Over the {n_years} years the town sees {ev['births']:,} births, {ev['deaths']:,} deaths, {ev['weddings']:,} weddings, {ev['divorces']:,} divorces and {ev['moves']:,} moves between municipalities, and people change workplace {ev['job_changes']:,} times and redeem {ev['prescriptions']:,} prescriptions.</p>
+            <p class="sb-jump">{jump}</p>
         </div>
     </section>
-"""
+{SB_LIGHTS_JS}"""
     # the sandbox next to Denmark: the dashboard, then the older table of single comparisons
     fit = "".join(f'<tr><td>{e(f["what"])}</td><td>{e(f["when"])}</td><td class="num">{f["sandbox"]}{"%" if f["unit"] == "%" else ""}</td><td class="num">{f["denmark"]}{"%" if f["unit"] == "%" else ""}</td></tr>' for f in S["fit"])
     out += f"""    <section class="section" id="fit">
@@ -2262,8 +2314,8 @@ def build_sandbox():
     regs = ""
     for reg, r in S["schema"].items():
         rows = "".join(f'<tr><td><code>{v}</code></td><td lang="da">{e(lab)}</td><td>{e(what)}</td></tr>' for v, lab, what in r["vars"])
-        regs += f"""            <details class="defs sb-reg">
-                <summary><code>{reg}</code> {e(r["what"])}</summary>
+        regs += f"""            <details class="sb-reg">
+                <summary data-label="{S["rows"][reg]:,} rows"><code>{reg}</code> {e(r["what"])}</summary>
                 <p class="muted">Files: {e(r["files"])}. {S["rows"][reg]:,} rows in all.</p>
                 <div class="table-wrap">
                 <table>
@@ -2284,8 +2336,9 @@ def build_sandbox():
             have = {v[0] for v in S["schema"][reg]["vars"]} if reg in S["schema"] else set()
             uses = sum(d["variables"].values())
             cov = f"{round(100 * sum(n for v, n in d['variables'].items() if v in have) / uses)}%" if have and uses else "not yet"
+            bar = f' style="--cov: {cov}"' if cov != "not yet" else ""
             top = [v for v in d["variables"] if v not in ("PNR", "CPRTJEK", "CPRTYPE")][:5]
-            rows_u += (f'<tr><td><code>{reg}</code> <span class="muted" lang="da">{e(d["title"])}</span></td><td class="num">{len(d["papers"])}</td><td class="num">{cov}</td>'
+            rows_u += (f'<tr><td><code>{reg}</code> <span class="muted" lang="da">{e(d["title"])}</span></td><td class="num">{len(d["papers"])}</td><td class="num sb-cov"{bar}>{cov}</td>'
                        f'<td>{" ".join(f"<code>{v}</code>" for v in top)}</td></tr>')
         conf = ""
         if S.get("conformance"):
@@ -2318,7 +2371,9 @@ def build_sandbox():
         <div class="container">
             <h2 class="section-title">What is in the files</h2>
             <p class="blurb">{n_reg} registers so far. Open one to see its variables.</p>
-{regs}            <p class="note">Both downloads also list the municipalities with their region and Statistics Denmark's group of municipalities (capital, metropolitan, provincial, commuter or rural). Merge it on <code>KOM</code> to split anything into urban and rural.</p>
+            <div class="sb-regs">
+{regs}            </div>
+            <p class="note">Both downloads also list the municipalities with their region and Statistics Denmark's group of municipalities (capital, metropolitan, provincial, commuter or rural). Merge it on <code>KOM</code> to split anything into urban and rural.</p>
         </div>
     </section>
 {usage}    <section class="section" id="limits">
@@ -2326,7 +2381,10 @@ def build_sandbox():
             <h2 class="section-title">What it does not do yet</h2>
             <ul class="sb-limits">
 {"".join(f"                <li>{e(x.format(n=n_reg))}</li>" + chr(10) for x in SB_LIMITS)}            </ul>
-            <p class="note">Rates come from StatBank tables {tabs}, retrieved on {got}. Variable names, labels and codes follow Statistics Denmark's research variable lists and TIMES documentation; drug codes are from the ATC/DDD Index of the WHO Collaborating Centre for Drug Statistics Methodology. The full list of simplifications is in the <a href="{SB_CODE}" target="_blank" rel="noopener">README</a>.</p>
+            <details class="defs sb-src">
+                <summary>Sources</summary>
+                <p class="note">Rates come from StatBank tables {tabs}, retrieved on {got}. Variable names, labels and codes follow Statistics Denmark's research variable lists and TIMES documentation; drug codes are from the ATC/DDD Index of the WHO Collaborating Centre for Drug Statistics Methodology. The full list of simplifications is in the <a href="{SB_CODE}" target="_blank" rel="noopener">README</a>.</p>
+            </details>
         </div>
     </section>
 """

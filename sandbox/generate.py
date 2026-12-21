@@ -1713,6 +1713,11 @@ def summary(files, living, zpath, conf=None):
         fit.append({"what": "Prescriptions per person", "when": ym, "sandbox": round(BIG[f"LMDB{ym}12"][1] / len(files[f"BEF{ym}12"]), 1), "denmark": round(dk_n / dk_p, 1), "unit": ""})
     S["fit"] = fit
     S["dashboard"] = dashboard(files)
+    # for the picture at the top of the page: one character per person in order of birth. born: 0 before the first year,
+    # then 1, 2 ... for each year; gone: 0 still alive at the end, else the year of death counted the same way (base 36)
+    code = "0123456789abcdefghijklmnopqrstuvwxyz"
+    order = sorted(ALL, key=lambda p: (p.born, p.pnr))
+    S["lights"] = {"born": "".join(code[max(0, p.born.year - Y0 + 1)] for p in order), "gone": "".join(code[p.died.year - Y0 + 1] if p.died else "0" for p in order)}
     # a few lives to follow on the page
     bef_by = {n: {r[0]: r for r in rows} for n, rows in files.items() if n.startswith("BEF")}
     ind_by = {n: {r[0]: r for r in rows} for n, rows in files.items() if n.startswith("IND")}
