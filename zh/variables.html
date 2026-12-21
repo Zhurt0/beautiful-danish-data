@@ -1905,10 +1905,9 @@
                     <tbody>
                     <tr><td><code>FORMREST_NY05</code></td><td>不含养老金财富的净财富。</td></tr>
                     <tr><td><code>BANKAKT</code></td><td>银行存款。</td></tr>
-                    <tr><td><code>AKTIER / OBLIGATIONER</code></td><td>按市值计的股票和债券。</td></tr>
+                    <tr><td><code>KURSAKT / OBLAKT</code></td><td>按市值计的股票和债券。</td></tr>
                     <tr><td><code>KOEJD</code></td><td>不动产的计税评估价值。</td></tr>
-                    <tr><td><code>BANKGAELD / REALKREDIT</code></td><td>银行债务 / 住房抵押贷款债务。</td></tr>
-                    <tr><td><code>PENSFORM（来自养老金登记库）</code></td><td>养老金财富，仅较晚年份可得。</td></tr>
+                    <tr><td><code>BANKGAELD / OBLGAELD</code></td><td>银行债务／按市值计的抵押债券债务。</td></tr>
                     </tbody>
                 </table>
                 <p class="used-by"><strong>使用它的论文：</strong> <a href="papers.html#caplin2026">Caplin (2026)</a>, <a href="papers.html#johannesen2026">Johannesen (2026)</a>, <a href="papers.html#taubinsky2026">Taubinsky (2026)</a>, <a href="papers.html#andersen2024restat">Andersen (2024)</a>, <a href="papers.html#andersen2023">Andersen (2023)</a>, <a href="papers.html#crawley2023">Crawley (2023)</a>, <a href="papers.html#andersen2022">Andersen (2022)</a>, <a href="papers.html#druedahl2022">Druedahl (2022)</a>, <a href="papers.html#fadlon2021">Fadlon (2021)</a>, <a href="papers.html#gruber2021">Gruber (2021)</a>, <a href="papers.html#andersen2020">Andersen (2020)</a>, <a href="papers.html#epper2020">Epper (2020)</a>, <a href="papers.html#jakobsen2020">Jakobsen (2020)</a>, <a href="papers.html#kreiner2020">Kreiner (2020)</a>, <a href="papers.html#alstadsaeter2019">Alstadsæter (2019)</a>, <a href="papers.html#degiorgi2019">Giorgi (2019)</a>, <a href="papers.html#boserup2018">Boserup (2018)</a>, <a href="papers.html#jensen2017">Jensen (2017)</a>, <a href="papers.html#chetty2014">Chetty (2014)</a>, <a href="papers.html#browning2013">Browning (2013)</a>, <a href="papers.html#lethpetersen2010">Leth-Petersen (2010)</a>, <a href="papers.html#nielsen2010">Nielsen (2010)</a>, <a href="papers.html#browning2003">Browning (2003)</a>, <a href="papers.html#andersen2018restat">Andersen (2018)</a>, <a href="papers.html#faccini2026">Faccini (2026)</a>, <a href="papers.html#jakobsen2026">Jakobsen (2026)</a></p>
@@ -1919,14 +1918,14 @@
                 <table>
                     <thead><tr><th>变量</th><th>含义</th></tr></thead>
                     <tbody>
-                    <tr><td><code>ARBGNR / CVRNR</code></td><td>雇主（法人单位）标识符。</td></tr>
+                    <tr><td><code>ARBGNR / CVRNR</code></td><td>雇主标识符：2007 年及以前为 ARBGNR，2008 年起为 CVRNR。</td></tr>
                     <tr><td><code>ARBNR</code></td><td>工作场所（基层单位）标识符。</td></tr>
-                    <tr><td><code>TILKNYT</code></td><td>工作关系类型（主要工作、次要工作）。</td></tr>
-                    <tr><td><code>TIMELON</code></td><td>11 月那份工作的小时工资。</td></tr>
-                    <tr><td><code>STILL / DISCO</code></td><td>职业（2010 年起为 DISCO-08）。</td></tr>
+                    <tr><td><code>TILKNYT / TYPE_2008</code></td><td>工作类型（11 月的主要工作、次要工作）：2007 年及以前为 TILKNYT，2008 年起为 TYPE_2008。</td></tr>
+                    <tr><td><code>TIMELON / SMAL_TIMELOEN</code></td><td>该工作的小时工资：2007 年及以前为 TIMELON，2008 年起为 SMAL_TIMELOEN。</td></tr>
+                    <tr><td><code>STILL / DISCO_KODE</code></td><td>职业：2007 年及以前为 STILL，2008 年起为 DISCO_KODE。</td></tr>
                     <tr><td><code>ERHVER</code></td><td>劳动力市场经验（年数，自 1964 年起）。</td></tr>
-                    <tr><td><code>ARLEDGR</code></td><td>当年的失业程度。</td></tr>
-                    <tr><td><code>PSTILL / SOCIO13</code></td><td>社会经济地位（就业、失业、非劳动力人口）。</td></tr>
+                    <tr><td><code>ARLEDGR / ARLEDGR_BRUTTO</code></td><td>全年失业程度：2007 年及以前为 ARLEDGR，2008 年起为 ARLEDGR_BRUTTO。</td></tr>
+                    <tr><td><code>PSTILL / PSOC_STATUS_KODE</code></td><td>社会经济状态（就业、失业、劳动力之外）：2007 年及以前为 PSTILL，2008 年起为 PSOC_STATUS_KODE。</td></tr>
                     </tbody>
                 </table>
                 <p class="used-by"><strong>使用它的论文：</strong> <a href="papers.html#almar2026">Almar (2026)</a>, <a href="papers.html#frederiksen2026">Frederiksen (2026)</a>, <a href="papers.html#hasager2026">Hasager (2026)</a>, <a href="papers.html#humlum2026">Humlum (2026)</a>, <a href="papers.html#jensen2026aer">Jensen (2026)</a>, <a href="papers.html#he2025">He (2025)</a>, <a href="papers.html#humlum2025">Humlum (2025)</a>, <a href="papers.html#hummels2025">Hummels (2025)</a>, <a href="papers.html#akcigit2024">Akcigit (2024)</a>, <a href="papers.html#brenoe2024">Brenøe (2024)</a>, <a href="papers.html#fluchtmann2024">Fluchtmann (2024)</a>, <a href="papers.html#fluchtmann2024jole">Fluchtmann (2024)</a>, <a href="papers.html#foged2024">Foged (2024)</a>, <a href="papers.html#foged2024jole">Foged (2024)</a>, <a href="papers.html#hvidberg2023">Hvidberg (2023)</a>, <a href="papers.html#lentz2023">Lentz (2023)</a>, <a href="papers.html#sigaard2023">Sigaard (2023)</a>, <a href="papers.html#vonessen2023">Essen (2023)</a>, <a href="papers.html#friedrich2022">Friedrich (2022)</a>, <a href="papers.html#keller2022">Keller (2022)</a>, <a href="papers.html#labanca2022">Labanca (2022)</a>, <a href="papers.html#andersen2021ej">Andersen (2021)</a>, <a href="papers.html#bagger2020">Bagger (2021)</a>, <a href="papers.html#fadlon2021">Fadlon (2021)</a>, <a href="papers.html#friedrich2021">Friedrich (2021)</a>, <a href="papers.html#olney2021">Olney (2021)</a>, <a href="papers.html#taber2020">Taber (2020)</a>, <a href="papers.html#bagger2019">Bagger (2019)</a>, <a href="papers.html#degiorgi2019">Giorgi (2019)</a>, <a href="papers.html#fadlon2019">Fadlon (2019)</a>, <a href="papers.html#kleven2019">Kleven (2019)</a>, <a href="papers.html#traiberman2019">Traiberman (2019)</a>, <a href="papers.html#frederiksen2018">Frederiksen (2018)</a>, <a href="papers.html#utar2018">Utar (2018)</a>, <a href="papers.html#fadlon2016">Fadlon (2016)</a>, <a href="papers.html#foged2016">Foged (2016)</a>, <a href="papers.html#kreiner2015">Kreiner (2015)</a>, <a href="papers.html#bagger2014">Bagger (2014)</a>, <a href="papers.html#chetty2014">Chetty (2014)</a>, <a href="papers.html#hummels2014">Hummels (2014)</a>, <a href="papers.html#kleven2014aej">Kleven (2014)</a>, <a href="papers.html#utar2014">Utar (2014)</a>, <a href="papers.html#dahl2013">Dahl (2013)</a>, <a href="papers.html#stoyanov2012">Stoyanov (2012)</a>, <a href="papers.html#chetty2011">Chetty (2011)</a>, <a href="papers.html#clark2009">Clark (2009)</a>, <a href="papers.html#christensen2005">Christensen (2005)</a>, <a href="papers.html#groes2015">Groes (2015)</a>, <a href="papers.html#buhai2014">Buhai (2014)</a>, <a href="papers.html#chan2025">Chan (2025)</a>, <a href="papers.html#jensen2014restat">Jensen (2014)</a>, <a href="papers.html#belzil2000">Belzil (2000)</a>, <a href="papers.html#ashournia2018">Ashournia (2018)</a>, <a href="papers.html#bertheau2023">Bertheau (2023)</a>, <a href="papers.html#moscarini2012">Moscarini (2012)</a>, <a href="papers.html#roemer2003">Roemer (2003)</a>, <a href="papers.html#ronchi2026">Ronchi (2026)</a></p>
@@ -1938,7 +1937,7 @@
                     <thead><tr><th>变量</th><th>含义</th></tr></thead>
                     <tbody>
                     <tr><td><code>SOCIO13</code></td><td>当年的主要社会经济地位。</td></tr>
-                    <tr><td><code>BESKST13</code></td><td>就业状态代码。</td></tr>
+                    <tr><td><code>BESKST13</code></td><td>个人主要收入来源的代码。</td></tr>
                     </tbody>
                 </table>
                 <p class="used-by"><strong>使用它的论文：</strong> <a href="papers.html#almar2026">Almar (2026)</a>, <a href="papers.html#daysal2026">Daysal (2026)</a>, <a href="papers.html#jensen2026aer">Jensen (2026)</a>, <a href="papers.html#daysal2025">Daysal (2025)</a>, <a href="papers.html#brenoe2024">Brenøe (2024)</a>, <a href="papers.html#bruze2024">Bruze (2024)</a>, <a href="papers.html#dustmann2024">Dustmann (2024)</a>, <a href="papers.html#jorgensen2024">Jørgensen (2024)</a>, <a href="papers.html#dustmann2023ej">Dustmann (2023)</a>, <a href="papers.html#daysal2022">Daysal (2022)</a>, <a href="papers.html#rossinslater2018">Rossin-Slater (2018)</a>, <a href="papers.html#landerso2017">Landersø (2017)</a>, <a href="papers.html#lundborg2017">Lundborg (2017)</a>, <a href="papers.html#joensen2016">Joensen (2016)</a>, <a href="papers.html#dattagupta2010">Gupta (2010)</a>, <a href="papers.html#heinesen2009">Heinesen (2010)</a></p>
@@ -1949,8 +1948,8 @@
                 <table>
                     <thead><tr><th>变量</th><th>含义</th></tr></thead>
                     <tbody>
-                    <tr><td><code>CVRNR / ARBNR</code></td><td>雇主与工作场所。</td></tr>
-                    <tr><td><code>AJO_SMAL_LOENBELOEB</code></td><td>当月窄口径工资支付额。</td></tr>
+                    <tr><td><code>AJO_CVR_NR_FRA_PROD_JOB / AJO_ARBNR_SENR</code></td><td>雇主与工作场所。</td></tr>
+                    <tr><td><code>AJO_SMALT_LOENBELOEB</code></td><td>当月窄口径工资支付额。</td></tr>
                     <tr><td><code>AJO_LOENTIMER</code></td><td>当月带薪工时。</td></tr>
                     <tr><td><code>AJO_JOB_START_DATO / AJO_JOB_SLUT_DATO</code></td><td>工作起止日期。</td></tr>
                     </tbody>
@@ -1963,8 +1962,8 @@
                 <table>
                     <thead><tr><th>变量</th><th>含义</th></tr></thead>
                     <tbody>
-                    <tr><td><code>Y_&lt;yyyy&gt;&lt;ww&gt;</code></td><td>每周一个变量，记录当周所领取福利的代码。</td></tr>
-                    <tr><td><code>BRANCHE</code></td><td>按月记录的就业行业。</td></tr>
+                    <tr><td><code>Y_&lt;yy&gt;&lt;ww&gt;</code></td><td>每周一个变量，记录当周所领取福利的代码。</td></tr>
+                    <tr><td><code>BRANCHE_&lt;yyyy&gt;_&lt;mm&gt;</code></td><td>按月记录的就业行业。</td></tr>
                     </tbody>
                 </table>
                 <p class="used-by"><strong>使用它的论文：</strong> <a href="papers.html#daysal2025">Daysal (2025)</a>, <a href="papers.html#humlum2025">Humlum (2025)</a>, <a href="papers.html#serena2025">Serena (2025)</a>, <a href="papers.html#fluchtmann2024">Fluchtmann (2024)</a>, <a href="papers.html#fluchtmann2024jole">Fluchtmann (2024)</a>, <a href="papers.html#cairo2023">Cairo (2023)</a>, <a href="papers.html#graversen2008">Graversen (2008)</a></p>
@@ -1976,8 +1975,7 @@
                     <thead><tr><th>变量</th><th>含义</th></tr></thead>
                     <tbody>
                     <tr><td><code>HFAUDD</code></td><td>最高完成学历（AUDD 代码）。</td></tr>
-                    <tr><td><code>HFPRIA</code></td><td>最高学历的预期标准学制（年）。</td></tr>
-                    <tr><td><code>HF_VFRA / HF_VTIL</code></td><td>开始和完成日期。</td></tr>
+                    <tr><td><code>HF_VFRA</code></td><td>取得最高学历的日期。</td></tr>
                     <tr><td><code>AUDD / ELEV3_VFRA (KOTRE)</code></td><td>按教育项目划分的在读时段。</td></tr>
                     </tbody>
                 </table>
@@ -2164,9 +2162,9 @@
                 <table>
                     <thead><tr><th>变量</th><th>含义</th></tr></thead>
                     <tbody>
-                    <tr><td><code>VAEGT</code></td><td>出生体重（克）。</td></tr>
-                    <tr><td><code>GESTATIONSALDER</code></td><td>胎龄。</td></tr>
-                    <tr><td><code>APGAR</code></td><td>Apgar 评分。</td></tr>
+                    <tr><td><code>VAEGT_BARN</code></td><td>出生体重（克）。</td></tr>
+                    <tr><td><code>GESTATIONSALDER_DAGE</code></td><td>孕龄（天）。</td></tr>
+                    <tr><td><code>APGARSCORE_EFTER5MINUTTER</code></td><td>出生后五分钟的 Apgar 评分。</td></tr>
                     </tbody>
                 </table>
                 <p class="used-by"><strong>使用它的论文：</strong> <a href="papers.html#daysal2026">Daysal (2026)</a>, <a href="papers.html#altindag2024">Altındağ (2024)</a>, <a href="papers.html#foerster2024">Foerster (2024)</a>, <a href="papers.html#daysal2022">Daysal (2022)</a>, <a href="papers.html#druedahl2022">Druedahl (2022)</a>, <a href="papers.html#black2021">Black (2021)</a>, <a href="papers.html#daysal2021jpube">Daysal (2021)</a>, <a href="papers.html#dustmann2021">Dustmann (2021)</a>, <a href="papers.html#bingley2020">Bingley (2020)</a>, <a href="papers.html#breining2020">Breining (2020)</a>, <a href="papers.html#brenoe2020">Brenøe (2020)</a>, <a href="papers.html#landerso2017">Landersø (2017)</a></p>
@@ -2178,21 +2176,21 @@
                     <thead><tr><th>变量</th><th>含义</th></tr></thead>
                     <tbody>
                     <tr><td><code>DODDATO</code></td><td>死亡日期。</td></tr>
-                    <tr><td><code>C_DOD1A–C_DOD1D</code></td><td>根本死因和促成死因（ICD-10）。</td></tr>
+                    <tr><td><code>C_DOD_1A–C_DOD_1D (DODSAASG)</code></td><td>根本死因和促成死因（ICD-10）。</td></tr>
                     </tbody>
                 </table>
                 <p class="used-by"><strong>使用它的论文：</strong> <a href="papers.html#baker2026">Baker (2026)</a>, <a href="papers.html#fadlon2026">Fadlon (2026)</a>, <a href="papers.html#jensen2026aer">Jensen (2026)</a>, <a href="papers.html#daysal2025">Daysal (2025)</a>, <a href="papers.html#kristiansen2025">Kristiansen (2025)</a>, <a href="papers.html#altindag2024">Altındağ (2024)</a>, <a href="papers.html#dahl2024">Dahl (2024)</a>, <a href="papers.html#druedahl2022">Druedahl (2022)</a>, <a href="papers.html#andersen2021ej">Andersen (2021)</a>, <a href="papers.html#fadlon2021">Fadlon (2021)</a>, <a href="papers.html#friedrich2021">Friedrich (2021)</a>, <a href="papers.html#fadlon2019">Fadlon (2019)</a>, <a href="papers.html#hjort2017">Hjort (2017)</a></p>
             </div>
             <div class="register" id="reg-kraf-krsi-crime-registers">
                 <h3>KRAF / KRSI — 犯罪登记库</h3>
-                <p class="what">指控（KRAF）与定罪 / 判决（KRSI），含罪行代码，自 1980 年起。</p>
+                <p class="what">指控（KRSI）以及判决及其刑罚（KRAF），含罪名代码，自 1980 年起。</p>
                 <table>
                     <thead><tr><th>变量</th><th>含义</th></tr></thead>
                     <tbody>
                     <tr><td><code>AFG_GER7</code></td><td>罪行代码（7 位）。</td></tr>
-                    <tr><td><code>AFG_AFGTYP</code></td><td>裁决类型（罚金、监禁等）。</td></tr>
-                    <tr><td><code>AFG_GERDTO</code></td><td>犯罪日期。</td></tr>
-                    <tr><td><code>AFG_AFGDTO</code></td><td>裁决日期。</td></tr>
+                    <tr><td><code>AFG_AFGTYPKO</code></td><td>裁决类型（罚金、监禁等）。</td></tr>
+                    <tr><td><code>SIG_GER1DTO (KRSI)</code></td><td>犯罪日期。</td></tr>
+                    <tr><td><code>AFG_AFGOEDTO</code></td><td>裁决日期。</td></tr>
                     </tbody>
                 </table>
                 <p class="used-by"><strong>使用它的论文：</strong> <a href="papers.html#andersen2026app">Andersen (2026)</a>, <a href="papers.html#hasager2026">Hasager (2026)</a>, <a href="papers.html#eshaghnia2025">Eshaghnia (2025)</a>, <a href="papers.html#jensen2025">Jensen (2025)</a>, <a href="papers.html#bargain2024">Bargain (2024)</a>, <a href="papers.html#dustmann2024">Dustmann (2024)</a>, <a href="papers.html#dustmann2024app">Dustmann (2024)</a>, <a href="papers.html#foged2024">Foged (2024)</a>, <a href="papers.html#hasager2024">Hasager (2024)</a>, <a href="papers.html#dustmann2023ej">Dustmann (2023)</a>, <a href="papers.html#foged2023jpube">Foged (2023)</a>, <a href="papers.html#anker2021">Anker (2021)</a>, <a href="papers.html#dustmann2021">Dustmann (2021)</a>, <a href="papers.html#bingley2020">Bingley (2020)</a>, <a href="papers.html#breining2020">Breining (2020)</a>, <a href="papers.html#landerso2017">Landersø (2017)</a>, <a href="papers.html#damm2014">Damm (2014)</a>, <a href="papers.html#billings2024">Billings (2024)</a></p>
@@ -2203,8 +2201,8 @@
                 <table>
                     <thead><tr><th>变量</th><th>含义</th></tr></thead>
                     <tbody>
-                    <tr><td><code>ADRESSE_ID / BOP_VFRA</code></td><td>地址标识符和迁入日期。</td></tr>
-                    <tr><td><code>KOM / SOGNEKODE</code></td><td>市镇和堂区。</td></tr>
+                    <tr><td><code>ADRESSE_ID / BOP_VFRA (BEF)</code></td><td>地址标识符和迁入日期。</td></tr>
+                    <tr><td><code>HAEND_DATO / GL_KOM (FLYT)</code></td><td>丹麦境内迁移的日期和迁出的市镇。</td></tr>
                     </tbody>
                 </table>
                 <p class="used-by"><strong>使用它的论文：</strong> <a href="papers.html#hasager2026">Hasager (2026)</a>, <a href="papers.html#arendt2025">Arendt (2025)</a>, <a href="papers.html#foged2024">Foged (2024)</a>, <a href="papers.html#foged2024jole">Foged (2024)</a>, <a href="papers.html#dustmann2023ej">Dustmann (2023)</a>, <a href="papers.html#bingley2021">Bingley (2021)</a>, <a href="papers.html#bratu2020">Bratu (2020)</a>, <a href="papers.html#borjas2019">Borjas (2019)</a></p>
@@ -2222,15 +2220,15 @@
                     <thead><tr><th>变量</th><th>含义</th></tr></thead>
                     <tbody>
                     <tr><td><code>CVRNR</code></td><td>企业（法人单位）标识符，连接所有企业登记库，并通过 IDA/BFL 连接到雇员。</td></tr>
-                    <tr><td><code>BRANCHE (DB07)</code></td><td>行业代码（NACE rev. 2）。</td></tr>
+                    <tr><td><code>GF_NACE_DB07</code></td><td>行业代码（NACE rev. 2）。</td></tr>
                     <tr><td><code>JUR_VIRK_FORM</code></td><td>法律形式（个人独资企业、有限公司等）。</td></tr>
-                    <tr><td><code>ANT_ANSATTE / AARSV</code></td><td>雇员人数 / 全职当量。</td></tr>
-                    <tr><td><code>OMS</code></td><td>营业额。</td></tr>
-                    <tr><td><code>EKSP</code></td><td>出口额。</td></tr>
-                    <tr><td><code>VTV</code></td><td>增加值。</td></tr>
-                    <tr><td><code>KAPI / AKTIVER</code></td><td>资本存量 / 总资产。</td></tr>
-                    <tr><td><code>RESULT / RESULT_FOER_SKAT</code></td><td>利润（税后/税前）。</td></tr>
-                    <tr><td><code>LOENOMK</code></td><td>工资成本。</td></tr>
+                    <tr><td><code>GF_ANSATTE / GF_AARSV</code></td><td>雇员人数 / 全职当量。</td></tr>
+                    <tr><td><code>GF_OMS</code></td><td>营业额。</td></tr>
+                    <tr><td><code>GF_EKSP</code></td><td>出口额。</td></tr>
+                    <tr><td><code>GF_VTV</code></td><td>增加值。</td></tr>
+                    <tr><td><code>GF_EGUL / GF_AT</code></td><td>所有者权益／总资产。</td></tr>
+                    <tr><td><code>AARE / ARFS (FIRE)</code></td><td>利润（税后/税前）。</td></tr>
+                    <tr><td><code>GF_LGAGMV</code></td><td>工资、养老金及其他人员费用。</td></tr>
                     </tbody>
                 </table>
                 <p class="used-by"><strong>使用它的论文：</strong> <a href="papers.html#buus2025">Buus (2025)</a>, <a href="papers.html#he2025">He (2025)</a>, <a href="papers.html#hummels2025">Hummels (2025)</a>, <a href="papers.html#renkin2024">Renkin (2024)</a>, <a href="papers.html#friedrich2022">Friedrich (2022)</a>, <a href="papers.html#labanca2022">Labanca (2022)</a>, <a href="papers.html#olney2021">Olney (2021)</a>, <a href="papers.html#traiberman2019">Traiberman (2019)</a>, <a href="papers.html#bagger2014">Bagger (2014)</a>, <a href="papers.html#hummels2014">Hummels (2014)</a>, <a href="papers.html#utar2014">Utar (2014)</a>, <a href="papers.html#lentz2008">Lentz (2008)</a>, <a href="papers.html#chan2025">Chan (2025)</a>, <a href="papers.html#cristea2016">Cristea (2016)</a>, <a href="papers.html#ashournia2018">Ashournia (2018)</a>, <a href="papers.html#ronchi2026">Ronchi (2026)</a></p>
@@ -2244,7 +2242,7 @@
                     <tr><td><code>PNR</code></td><td>雇员。</td></tr>
                     <tr><td><code>CVRNR</code></td><td>企业。</td></tr>
                     <tr><td><code>ARBNR</code></td><td>工作场所。</td></tr>
-                    <tr><td><code>ANSAT_TYPE</code></td><td>雇员的工作关系类型（主要、次要）。</td></tr>
+                    <tr><td><code>FRA_DATO / TIL_DATO</code></td><td>该关联的起始日和终止日（自 2008 年起）。</td></tr>
                     </tbody>
                 </table>
                 <p class="used-by"><strong>使用它的论文：</strong> <a href="papers.html#hummels2025">Hummels (2025)</a>, <a href="papers.html#akcigit2024">Akcigit (2024)</a>, <a href="papers.html#friedrich2022">Friedrich (2022)</a>, <a href="papers.html#labanca2022">Labanca (2022)</a>, <a href="papers.html#olney2021">Olney (2021)</a>, <a href="papers.html#utar2018">Utar (2018)</a>, <a href="papers.html#hummels2014">Hummels (2014)</a>, <a href="papers.html#groes2015">Groes (2015)</a>, <a href="papers.html#ashournia2018">Ashournia (2018)</a></p>
@@ -2258,8 +2256,8 @@
                     <tr><td><code>CVRNR</code></td><td>企业。</td></tr>
                     <tr><td><code>VARE (CN8)</code></td><td>产品代码。</td></tr>
                     <tr><td><code>LAND</code></td><td>贸易伙伴国。</td></tr>
-                    <tr><td><code>VAERDI / MAENGDE</code></td><td>以 DKK 计的价值 / 数量。</td></tr>
-                    <tr><td><code>IMPEKS</code></td><td>进口或出口标记。</td></tr>
+                    <tr><td><code>VRD / MGD</code></td><td>以 DKK 计的价值 / 数量。</td></tr>
+                    <tr><td><code>IE</code></td><td>进口或出口标记。</td></tr>
                     </tbody>
                 </table>
                 <p class="used-by"><strong>使用它的论文：</strong> <a href="papers.html#andersen2026">Andersen (2026)</a>, <a href="papers.html#buus2025">Buus (2025)</a>, <a href="papers.html#renkin2024">Renkin (2024)</a>, <a href="papers.html#friedrich2022">Friedrich (2022)</a>, <a href="papers.html#labanca2022">Labanca (2022)</a>, <a href="papers.html#olney2021">Olney (2021)</a>, <a href="papers.html#traiberman2019">Traiberman (2019)</a>, <a href="papers.html#hummels2014">Hummels (2014)</a>, <a href="papers.html#utar2014">Utar (2014)</a>, <a href="papers.html#chan2025">Chan (2025)</a>, <a href="papers.html#cristea2016">Cristea (2016)</a></p>
@@ -2271,8 +2269,8 @@
                     <thead><tr><th>变量</th><th>含义</th></tr></thead>
                     <tbody>
                     <tr><td><code>CVRNR</code></td><td>企业。</td></tr>
-                    <tr><td><code>SALG / KOEB</code></td><td>应缴增值税的销售额 / 采购额。</td></tr>
-                    <tr><td><code>PERIODE</code></td><td>申报期。</td></tr>
+                    <tr><td><code>SALG_IALT / KOB_IALT (FIKS)</code></td><td>应缴增值税的销售额 / 采购额。</td></tr>
+                    <tr><td><code>PERIODE_AAR / PERIODE_MD (FIKS)</code></td><td>申报期。</td></tr>
                     </tbody>
                 </table>
                 <p class="used-by"><strong>使用它的论文：</strong> <a href="papers.html#hummels2025">Hummels (2025)</a>, <a href="papers.html#brenoe2024">Brenøe (2024)</a>, <a href="papers.html#fluchtmann2024jole">Fluchtmann (2024)</a>, <a href="papers.html#renkin2024">Renkin (2024)</a></p>
@@ -2285,8 +2283,6 @@
                     <tbody>
                     <tr><td><code>CVRNR</code></td><td>企业。</td></tr>
                     <tr><td><code>PNR</code></td><td>所有者 / CEO / 董事会成员。</td></tr>
-                    <tr><td><code>ROLLE</code></td><td>角色（CEO、董事长、董事会成员、所有者）。</td></tr>
-                    <tr><td><code>EJERANDEL</code></td><td>持股比例。</td></tr>
                     </tbody>
                 </table>
                 <p class="used-by"><strong>使用它的论文：</strong> <a href="papers.html#olney2021">Olney (2021)</a>, <a href="papers.html#bennedsen2007">Bennedsen (2007)</a></p>
@@ -2299,7 +2295,6 @@
                     <tbody>
                     <tr><td><code>appln_id / publn_nr</code></td><td>专利申请标识符和公开标识符。</td></tr>
                     <tr><td><code>IPC / CPC</code></td><td>技术分类。</td></tr>
-                    <tr><td><code>FUI: FOUUDG</code></td><td>企业内部研发支出。</td></tr>
                     </tbody>
                 </table>
                 <p class="used-by"><strong>使用它的论文：</strong> <a href="papers.html#akcigit2024">Akcigit (2024)</a></p>

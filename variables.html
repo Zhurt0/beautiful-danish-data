@@ -1907,10 +1907,9 @@
                     <tbody>
                     <tr><td><code>FORMREST_NY05</code></td><td>Net wealth excluding pension wealth.</td></tr>
                     <tr><td><code>BANKAKT</code></td><td>Bank deposits.</td></tr>
-                    <tr><td><code>AKTIER / OBLIGATIONER</code></td><td>Stocks and bonds at market value.</td></tr>
+                    <tr><td><code>KURSAKT / OBLAKT</code></td><td>Stocks and bonds at market value.</td></tr>
                     <tr><td><code>KOEJD</code></td><td>Tax-assessed value of real estate.</td></tr>
-                    <tr><td><code>BANKGAELD / REALKREDIT</code></td><td>Bank debt / mortgage debt.</td></tr>
-                    <tr><td><code>PENSFORM (from pension registers)</code></td><td>Pension wealth, available for later years.</td></tr>
+                    <tr><td><code>BANKGAELD / OBLGAELD</code></td><td>Bank debt / mortgage-bond debt at market value.</td></tr>
                     </tbody>
                 </table>
                 <p class="used-by"><strong>Used by:</strong> <a href="papers.html#caplin2026">Caplin (2026)</a>, <a href="papers.html#johannesen2026">Johannesen (2026)</a>, <a href="papers.html#taubinsky2026">Taubinsky (2026)</a>, <a href="papers.html#andersen2024restat">Andersen (2024)</a>, <a href="papers.html#andersen2023">Andersen (2023)</a>, <a href="papers.html#crawley2023">Crawley (2023)</a>, <a href="papers.html#andersen2022">Andersen (2022)</a>, <a href="papers.html#druedahl2022">Druedahl (2022)</a>, <a href="papers.html#fadlon2021">Fadlon (2021)</a>, <a href="papers.html#gruber2021">Gruber (2021)</a>, <a href="papers.html#andersen2020">Andersen (2020)</a>, <a href="papers.html#epper2020">Epper (2020)</a>, <a href="papers.html#jakobsen2020">Jakobsen (2020)</a>, <a href="papers.html#kreiner2020">Kreiner (2020)</a>, <a href="papers.html#alstadsaeter2019">Alstadsæter (2019)</a>, <a href="papers.html#degiorgi2019">Giorgi (2019)</a>, <a href="papers.html#boserup2018">Boserup (2018)</a>, <a href="papers.html#jensen2017">Jensen (2017)</a>, <a href="papers.html#chetty2014">Chetty (2014)</a>, <a href="papers.html#browning2013">Browning (2013)</a>, <a href="papers.html#lethpetersen2010">Leth-Petersen (2010)</a>, <a href="papers.html#nielsen2010">Nielsen (2010)</a>, <a href="papers.html#browning2003">Browning (2003)</a>, <a href="papers.html#andersen2018restat">Andersen (2018)</a>, <a href="papers.html#faccini2026">Faccini (2026)</a>, <a href="papers.html#jakobsen2026">Jakobsen (2026)</a></p>
@@ -1921,14 +1920,14 @@
                 <table>
                     <thead><tr><th>Variable</th><th>Meaning</th></tr></thead>
                     <tbody>
-                    <tr><td><code>ARBGNR / CVRNR</code></td><td>Employer (legal unit) identifier.</td></tr>
+                    <tr><td><code>ARBGNR / CVRNR</code></td><td>Employer identifier: ARBGNR to 2007, CVRNR from 2008.</td></tr>
                     <tr><td><code>ARBNR</code></td><td>Workplace (establishment) identifier.</td></tr>
-                    <tr><td><code>TILKNYT</code></td><td>Attachment type (primary job, secondary job).</td></tr>
-                    <tr><td><code>TIMELON</code></td><td>Hourly wage in the November job.</td></tr>
-                    <tr><td><code>STILL / DISCO</code></td><td>Occupation (DISCO-08 from 2010).</td></tr>
+                    <tr><td><code>TILKNYT / TYPE_2008</code></td><td>Type of job (main job in November, secondary job): TILKNYT to 2007, TYPE_2008 from 2008.</td></tr>
+                    <tr><td><code>TIMELON / SMAL_TIMELOEN</code></td><td>Hourly wage in the job: TIMELON to 2007, SMAL_TIMELOEN from 2008.</td></tr>
+                    <tr><td><code>STILL / DISCO_KODE</code></td><td>Occupation: STILL to 2007, DISCO_KODE from 2008.</td></tr>
                     <tr><td><code>ERHVER</code></td><td>Labour market experience (years, from 1964).</td></tr>
-                    <tr><td><code>ARLEDGR</code></td><td>Degree of unemployment during the year.</td></tr>
-                    <tr><td><code>PSTILL / SOCIO13</code></td><td>Socio-economic status (employed, unemployed, outside labour force).</td></tr>
+                    <tr><td><code>ARLEDGR / ARLEDGR_BRUTTO</code></td><td>Degree of unemployment during the year: ARLEDGR to 2007, ARLEDGR_BRUTTO from 2008.</td></tr>
+                    <tr><td><code>PSTILL / PSOC_STATUS_KODE</code></td><td>Socio-economic status (employed, unemployed, outside labour force): PSTILL to 2007, PSOC_STATUS_KODE from 2008.</td></tr>
                     </tbody>
                 </table>
                 <p class="used-by"><strong>Used by:</strong> <a href="papers.html#almar2026">Almar (2026)</a>, <a href="papers.html#frederiksen2026">Frederiksen (2026)</a>, <a href="papers.html#hasager2026">Hasager (2026)</a>, <a href="papers.html#humlum2026">Humlum (2026)</a>, <a href="papers.html#jensen2026aer">Jensen (2026)</a>, <a href="papers.html#he2025">He (2025)</a>, <a href="papers.html#humlum2025">Humlum (2025)</a>, <a href="papers.html#hummels2025">Hummels (2025)</a>, <a href="papers.html#akcigit2024">Akcigit (2024)</a>, <a href="papers.html#brenoe2024">Brenøe (2024)</a>, <a href="papers.html#fluchtmann2024">Fluchtmann (2024)</a>, <a href="papers.html#fluchtmann2024jole">Fluchtmann (2024)</a>, <a href="papers.html#foged2024">Foged (2024)</a>, <a href="papers.html#foged2024jole">Foged (2024)</a>, <a href="papers.html#hvidberg2023">Hvidberg (2023)</a>, <a href="papers.html#lentz2023">Lentz (2023)</a>, <a href="papers.html#sigaard2023">Sigaard (2023)</a>, <a href="papers.html#vonessen2023">Essen (2023)</a>, <a href="papers.html#friedrich2022">Friedrich (2022)</a>, <a href="papers.html#keller2022">Keller (2022)</a>, <a href="papers.html#labanca2022">Labanca (2022)</a>, <a href="papers.html#andersen2021ej">Andersen (2021)</a>, <a href="papers.html#bagger2020">Bagger (2021)</a>, <a href="papers.html#fadlon2021">Fadlon (2021)</a>, <a href="papers.html#friedrich2021">Friedrich (2021)</a>, <a href="papers.html#olney2021">Olney (2021)</a>, <a href="papers.html#taber2020">Taber (2020)</a>, <a href="papers.html#bagger2019">Bagger (2019)</a>, <a href="papers.html#degiorgi2019">Giorgi (2019)</a>, <a href="papers.html#fadlon2019">Fadlon (2019)</a>, <a href="papers.html#kleven2019">Kleven (2019)</a>, <a href="papers.html#traiberman2019">Traiberman (2019)</a>, <a href="papers.html#frederiksen2018">Frederiksen (2018)</a>, <a href="papers.html#utar2018">Utar (2018)</a>, <a href="papers.html#fadlon2016">Fadlon (2016)</a>, <a href="papers.html#foged2016">Foged (2016)</a>, <a href="papers.html#kreiner2015">Kreiner (2015)</a>, <a href="papers.html#bagger2014">Bagger (2014)</a>, <a href="papers.html#chetty2014">Chetty (2014)</a>, <a href="papers.html#hummels2014">Hummels (2014)</a>, <a href="papers.html#kleven2014aej">Kleven (2014)</a>, <a href="papers.html#utar2014">Utar (2014)</a>, <a href="papers.html#dahl2013">Dahl (2013)</a>, <a href="papers.html#stoyanov2012">Stoyanov (2012)</a>, <a href="papers.html#chetty2011">Chetty (2011)</a>, <a href="papers.html#clark2009">Clark (2009)</a>, <a href="papers.html#christensen2005">Christensen (2005)</a>, <a href="papers.html#groes2015">Groes (2015)</a>, <a href="papers.html#buhai2014">Buhai (2014)</a>, <a href="papers.html#chan2025">Chan (2025)</a>, <a href="papers.html#jensen2014restat">Jensen (2014)</a>, <a href="papers.html#belzil2000">Belzil (2000)</a>, <a href="papers.html#ashournia2018">Ashournia (2018)</a>, <a href="papers.html#bertheau2023">Bertheau (2023)</a>, <a href="papers.html#moscarini2012">Moscarini (2012)</a>, <a href="papers.html#roemer2003">Roemer (2003)</a>, <a href="papers.html#ronchi2026">Ronchi (2026)</a></p>
@@ -1940,7 +1939,7 @@
                     <thead><tr><th>Variable</th><th>Meaning</th></tr></thead>
                     <tbody>
                     <tr><td><code>SOCIO13</code></td><td>Main socio-economic status in the year.</td></tr>
-                    <tr><td><code>BESKST13</code></td><td>Employment status code.</td></tr>
+                    <tr><td><code>BESKST13</code></td><td>Code for the person&#x27;s main source of income.</td></tr>
                     </tbody>
                 </table>
                 <p class="used-by"><strong>Used by:</strong> <a href="papers.html#almar2026">Almar (2026)</a>, <a href="papers.html#daysal2026">Daysal (2026)</a>, <a href="papers.html#jensen2026aer">Jensen (2026)</a>, <a href="papers.html#daysal2025">Daysal (2025)</a>, <a href="papers.html#brenoe2024">Brenøe (2024)</a>, <a href="papers.html#bruze2024">Bruze (2024)</a>, <a href="papers.html#dustmann2024">Dustmann (2024)</a>, <a href="papers.html#jorgensen2024">Jørgensen (2024)</a>, <a href="papers.html#dustmann2023ej">Dustmann (2023)</a>, <a href="papers.html#daysal2022">Daysal (2022)</a>, <a href="papers.html#rossinslater2018">Rossin-Slater (2018)</a>, <a href="papers.html#landerso2017">Landersø (2017)</a>, <a href="papers.html#lundborg2017">Lundborg (2017)</a>, <a href="papers.html#joensen2016">Joensen (2016)</a>, <a href="papers.html#dattagupta2010">Gupta (2010)</a>, <a href="papers.html#heinesen2009">Heinesen (2010)</a></p>
@@ -1951,8 +1950,8 @@
                 <table>
                     <thead><tr><th>Variable</th><th>Meaning</th></tr></thead>
                     <tbody>
-                    <tr><td><code>CVRNR / ARBNR</code></td><td>Employer and workplace.</td></tr>
-                    <tr><td><code>AJO_SMAL_LOENBELOEB</code></td><td>Narrow wage payment in the month.</td></tr>
+                    <tr><td><code>AJO_CVR_NR_FRA_PROD_JOB / AJO_ARBNR_SENR</code></td><td>Employer and workplace.</td></tr>
+                    <tr><td><code>AJO_SMALT_LOENBELOEB</code></td><td>Narrow wage payment in the month.</td></tr>
                     <tr><td><code>AJO_LOENTIMER</code></td><td>Paid hours in the month.</td></tr>
                     <tr><td><code>AJO_JOB_START_DATO / AJO_JOB_SLUT_DATO</code></td><td>Job start and end dates.</td></tr>
                     </tbody>
@@ -1965,8 +1964,8 @@
                 <table>
                     <thead><tr><th>Variable</th><th>Meaning</th></tr></thead>
                     <tbody>
-                    <tr><td><code>Y_&lt;yyyy&gt;&lt;ww&gt;</code></td><td>One variable per week with the benefit code received.</td></tr>
-                    <tr><td><code>BRANCHE</code></td><td>Monthly industry of employment.</td></tr>
+                    <tr><td><code>Y_&lt;yy&gt;&lt;ww&gt;</code></td><td>One variable per week with the benefit code received.</td></tr>
+                    <tr><td><code>BRANCHE_&lt;yyyy&gt;_&lt;mm&gt;</code></td><td>Monthly industry of employment.</td></tr>
                     </tbody>
                 </table>
                 <p class="used-by"><strong>Used by:</strong> <a href="papers.html#daysal2025">Daysal (2025)</a>, <a href="papers.html#humlum2025">Humlum (2025)</a>, <a href="papers.html#serena2025">Serena (2025)</a>, <a href="papers.html#fluchtmann2024">Fluchtmann (2024)</a>, <a href="papers.html#fluchtmann2024jole">Fluchtmann (2024)</a>, <a href="papers.html#cairo2023">Cairo (2023)</a>, <a href="papers.html#graversen2008">Graversen (2008)</a></p>
@@ -1978,8 +1977,7 @@
                     <thead><tr><th>Variable</th><th>Meaning</th></tr></thead>
                     <tbody>
                     <tr><td><code>HFAUDD</code></td><td>Highest completed education (AUDD code).</td></tr>
-                    <tr><td><code>HFPRIA</code></td><td>Expected normal duration of the highest education (years).</td></tr>
-                    <tr><td><code>HF_VFRA / HF_VTIL</code></td><td>Start and completion dates.</td></tr>
+                    <tr><td><code>HF_VFRA</code></td><td>Date the highest education was completed.</td></tr>
                     <tr><td><code>AUDD / ELEV3_VFRA (KOTRE)</code></td><td>Enrolment spells by programme.</td></tr>
                     </tbody>
                 </table>
@@ -2166,9 +2164,9 @@
                 <table>
                     <thead><tr><th>Variable</th><th>Meaning</th></tr></thead>
                     <tbody>
-                    <tr><td><code>VAEGT</code></td><td>Birth weight in grams.</td></tr>
-                    <tr><td><code>GESTATIONSALDER</code></td><td>Gestational age.</td></tr>
-                    <tr><td><code>APGAR</code></td><td>Apgar score.</td></tr>
+                    <tr><td><code>VAEGT_BARN</code></td><td>Birth weight in grams.</td></tr>
+                    <tr><td><code>GESTATIONSALDER_DAGE</code></td><td>Gestational age in days.</td></tr>
+                    <tr><td><code>APGARSCORE_EFTER5MINUTTER</code></td><td>Apgar score after five minutes.</td></tr>
                     </tbody>
                 </table>
                 <p class="used-by"><strong>Used by:</strong> <a href="papers.html#daysal2026">Daysal (2026)</a>, <a href="papers.html#altindag2024">Altındağ (2024)</a>, <a href="papers.html#foerster2024">Foerster (2024)</a>, <a href="papers.html#daysal2022">Daysal (2022)</a>, <a href="papers.html#druedahl2022">Druedahl (2022)</a>, <a href="papers.html#black2021">Black (2021)</a>, <a href="papers.html#daysal2021jpube">Daysal (2021)</a>, <a href="papers.html#dustmann2021">Dustmann (2021)</a>, <a href="papers.html#bingley2020">Bingley (2020)</a>, <a href="papers.html#breining2020">Breining (2020)</a>, <a href="papers.html#brenoe2020">Brenøe (2020)</a>, <a href="papers.html#landerso2017">Landersø (2017)</a></p>
@@ -2180,21 +2178,21 @@
                     <thead><tr><th>Variable</th><th>Meaning</th></tr></thead>
                     <tbody>
                     <tr><td><code>DODDATO</code></td><td>Date of death.</td></tr>
-                    <tr><td><code>C_DOD1A–C_DOD1D</code></td><td>Underlying and contributing causes (ICD-10).</td></tr>
+                    <tr><td><code>C_DOD_1A–C_DOD_1D (DODSAASG)</code></td><td>Underlying and contributing causes (ICD-10).</td></tr>
                     </tbody>
                 </table>
                 <p class="used-by"><strong>Used by:</strong> <a href="papers.html#baker2026">Baker (2026)</a>, <a href="papers.html#fadlon2026">Fadlon (2026)</a>, <a href="papers.html#jensen2026aer">Jensen (2026)</a>, <a href="papers.html#daysal2025">Daysal (2025)</a>, <a href="papers.html#kristiansen2025">Kristiansen (2025)</a>, <a href="papers.html#altindag2024">Altındağ (2024)</a>, <a href="papers.html#dahl2024">Dahl (2024)</a>, <a href="papers.html#druedahl2022">Druedahl (2022)</a>, <a href="papers.html#andersen2021ej">Andersen (2021)</a>, <a href="papers.html#fadlon2021">Fadlon (2021)</a>, <a href="papers.html#friedrich2021">Friedrich (2021)</a>, <a href="papers.html#fadlon2019">Fadlon (2019)</a>, <a href="papers.html#hjort2017">Hjort (2017)</a></p>
             </div>
             <div class="register" id="reg-kraf-krsi-crime-registers">
                 <h3>KRAF / KRSI — Crime registers</h3>
-                <p class="what">Charges (KRAF) and convictions / sentences (KRSI) with offence codes, since 1980.</p>
+                <p class="what">Charges (KRSI) and decisions with their sentences (KRAF) with offence codes, since 1980.</p>
                 <table>
                     <thead><tr><th>Variable</th><th>Meaning</th></tr></thead>
                     <tbody>
                     <tr><td><code>AFG_GER7</code></td><td>Offence code (7-digit).</td></tr>
-                    <tr><td><code>AFG_AFGTYP</code></td><td>Decision type (fine, prison, etc.).</td></tr>
-                    <tr><td><code>AFG_GERDTO</code></td><td>Date of offence.</td></tr>
-                    <tr><td><code>AFG_AFGDTO</code></td><td>Date of decision.</td></tr>
+                    <tr><td><code>AFG_AFGTYPKO</code></td><td>Decision type (fine, prison, etc.).</td></tr>
+                    <tr><td><code>SIG_GER1DTO (KRSI)</code></td><td>Date of offence.</td></tr>
+                    <tr><td><code>AFG_AFGOEDTO</code></td><td>Date of decision.</td></tr>
                     </tbody>
                 </table>
                 <p class="used-by"><strong>Used by:</strong> <a href="papers.html#andersen2026app">Andersen (2026)</a>, <a href="papers.html#hasager2026">Hasager (2026)</a>, <a href="papers.html#eshaghnia2025">Eshaghnia (2025)</a>, <a href="papers.html#jensen2025">Jensen (2025)</a>, <a href="papers.html#bargain2024">Bargain (2024)</a>, <a href="papers.html#dustmann2024">Dustmann (2024)</a>, <a href="papers.html#dustmann2024app">Dustmann (2024)</a>, <a href="papers.html#foged2024">Foged (2024)</a>, <a href="papers.html#hasager2024">Hasager (2024)</a>, <a href="papers.html#dustmann2023ej">Dustmann (2023)</a>, <a href="papers.html#foged2023jpube">Foged (2023)</a>, <a href="papers.html#anker2021">Anker (2021)</a>, <a href="papers.html#dustmann2021">Dustmann (2021)</a>, <a href="papers.html#bingley2020">Bingley (2020)</a>, <a href="papers.html#breining2020">Breining (2020)</a>, <a href="papers.html#landerso2017">Landersø (2017)</a>, <a href="papers.html#damm2014">Damm (2014)</a>, <a href="papers.html#billings2024">Billings (2024)</a></p>
@@ -2205,8 +2203,8 @@
                 <table>
                     <thead><tr><th>Variable</th><th>Meaning</th></tr></thead>
                     <tbody>
-                    <tr><td><code>ADRESSE_ID / BOP_VFRA</code></td><td>Address identifier and move-in date.</td></tr>
-                    <tr><td><code>KOM / SOGNEKODE</code></td><td>Municipality and parish.</td></tr>
+                    <tr><td><code>ADRESSE_ID / BOP_VFRA (BEF)</code></td><td>Address identifier and move-in date.</td></tr>
+                    <tr><td><code>HAEND_DATO / GL_KOM (FLYT)</code></td><td>Date of a move within Denmark and the municipality moved from.</td></tr>
                     </tbody>
                 </table>
                 <p class="used-by"><strong>Used by:</strong> <a href="papers.html#hasager2026">Hasager (2026)</a>, <a href="papers.html#arendt2025">Arendt (2025)</a>, <a href="papers.html#foged2024">Foged (2024)</a>, <a href="papers.html#foged2024jole">Foged (2024)</a>, <a href="papers.html#dustmann2023ej">Dustmann (2023)</a>, <a href="papers.html#bingley2021">Bingley (2021)</a>, <a href="papers.html#bratu2020">Bratu (2020)</a>, <a href="papers.html#borjas2019">Borjas (2019)</a></p>
@@ -2224,15 +2222,15 @@
                     <thead><tr><th>Variable</th><th>Meaning</th></tr></thead>
                     <tbody>
                     <tr><td><code>CVRNR</code></td><td>Firm (legal unit) identifier, links to all firm registers and to workers via IDA/BFL.</td></tr>
-                    <tr><td><code>BRANCHE (DB07)</code></td><td>Industry code (NACE rev. 2).</td></tr>
+                    <tr><td><code>GF_NACE_DB07</code></td><td>Industry code (NACE rev. 2).</td></tr>
                     <tr><td><code>JUR_VIRK_FORM</code></td><td>Legal form (sole proprietorship, limited company, etc.).</td></tr>
-                    <tr><td><code>ANT_ANSATTE / AARSV</code></td><td>Number of employees / full-time equivalents.</td></tr>
-                    <tr><td><code>OMS</code></td><td>Turnover.</td></tr>
-                    <tr><td><code>EKSP</code></td><td>Export value.</td></tr>
-                    <tr><td><code>VTV</code></td><td>Value added.</td></tr>
-                    <tr><td><code>KAPI / AKTIVER</code></td><td>Capital stock / total assets.</td></tr>
-                    <tr><td><code>RESULT / RESULT_FOER_SKAT</code></td><td>Profit (after/before tax).</td></tr>
-                    <tr><td><code>LOENOMK</code></td><td>Wage costs.</td></tr>
+                    <tr><td><code>GF_ANSATTE / GF_AARSV</code></td><td>Number of employees / full-time equivalents.</td></tr>
+                    <tr><td><code>GF_OMS</code></td><td>Turnover.</td></tr>
+                    <tr><td><code>GF_EKSP</code></td><td>Export value.</td></tr>
+                    <tr><td><code>GF_VTV</code></td><td>Value added.</td></tr>
+                    <tr><td><code>GF_EGUL / GF_AT</code></td><td>Equity / total assets.</td></tr>
+                    <tr><td><code>AARE / ARFS (FIRE)</code></td><td>Profit (after/before tax).</td></tr>
+                    <tr><td><code>GF_LGAGMV</code></td><td>Wages, pensions and other staff costs.</td></tr>
                     </tbody>
                 </table>
                 <p class="used-by"><strong>Used by:</strong> <a href="papers.html#buus2025">Buus (2025)</a>, <a href="papers.html#he2025">He (2025)</a>, <a href="papers.html#hummels2025">Hummels (2025)</a>, <a href="papers.html#renkin2024">Renkin (2024)</a>, <a href="papers.html#friedrich2022">Friedrich (2022)</a>, <a href="papers.html#labanca2022">Labanca (2022)</a>, <a href="papers.html#olney2021">Olney (2021)</a>, <a href="papers.html#traiberman2019">Traiberman (2019)</a>, <a href="papers.html#bagger2014">Bagger (2014)</a>, <a href="papers.html#hummels2014">Hummels (2014)</a>, <a href="papers.html#utar2014">Utar (2014)</a>, <a href="papers.html#lentz2008">Lentz (2008)</a>, <a href="papers.html#chan2025">Chan (2025)</a>, <a href="papers.html#cristea2016">Cristea (2016)</a>, <a href="papers.html#ashournia2018">Ashournia (2018)</a>, <a href="papers.html#ronchi2026">Ronchi (2026)</a></p>
@@ -2246,7 +2244,7 @@
                     <tr><td><code>PNR</code></td><td>Worker.</td></tr>
                     <tr><td><code>CVRNR</code></td><td>Firm.</td></tr>
                     <tr><td><code>ARBNR</code></td><td>Workplace.</td></tr>
-                    <tr><td><code>ANSAT_TYPE</code></td><td>Employee attachment (primary, secondary).</td></tr>
+                    <tr><td><code>FRA_DATO / TIL_DATO</code></td><td>First and last day of the link (from 2008).</td></tr>
                     </tbody>
                 </table>
                 <p class="used-by"><strong>Used by:</strong> <a href="papers.html#hummels2025">Hummels (2025)</a>, <a href="papers.html#akcigit2024">Akcigit (2024)</a>, <a href="papers.html#friedrich2022">Friedrich (2022)</a>, <a href="papers.html#labanca2022">Labanca (2022)</a>, <a href="papers.html#olney2021">Olney (2021)</a>, <a href="papers.html#utar2018">Utar (2018)</a>, <a href="papers.html#hummels2014">Hummels (2014)</a>, <a href="papers.html#groes2015">Groes (2015)</a>, <a href="papers.html#ashournia2018">Ashournia (2018)</a></p>
@@ -2260,8 +2258,8 @@
                     <tr><td><code>CVRNR</code></td><td>Firm.</td></tr>
                     <tr><td><code>VARE (CN8)</code></td><td>Product code.</td></tr>
                     <tr><td><code>LAND</code></td><td>Partner country.</td></tr>
-                    <tr><td><code>VAERDI / MAENGDE</code></td><td>Value in DKK / quantity.</td></tr>
-                    <tr><td><code>IMPEKS</code></td><td>Import or export flag.</td></tr>
+                    <tr><td><code>VRD / MGD</code></td><td>Value in DKK / quantity.</td></tr>
+                    <tr><td><code>IE</code></td><td>Import or export flag.</td></tr>
                     </tbody>
                 </table>
                 <p class="used-by"><strong>Used by:</strong> <a href="papers.html#andersen2026">Andersen (2026)</a>, <a href="papers.html#buus2025">Buus (2025)</a>, <a href="papers.html#renkin2024">Renkin (2024)</a>, <a href="papers.html#friedrich2022">Friedrich (2022)</a>, <a href="papers.html#labanca2022">Labanca (2022)</a>, <a href="papers.html#olney2021">Olney (2021)</a>, <a href="papers.html#traiberman2019">Traiberman (2019)</a>, <a href="papers.html#hummels2014">Hummels (2014)</a>, <a href="papers.html#utar2014">Utar (2014)</a>, <a href="papers.html#chan2025">Chan (2025)</a>, <a href="papers.html#cristea2016">Cristea (2016)</a></p>
@@ -2273,8 +2271,8 @@
                     <thead><tr><th>Variable</th><th>Meaning</th></tr></thead>
                     <tbody>
                     <tr><td><code>CVRNR</code></td><td>Firm.</td></tr>
-                    <tr><td><code>SALG / KOEB</code></td><td>Sales / purchases subject to VAT.</td></tr>
-                    <tr><td><code>PERIODE</code></td><td>Reporting period.</td></tr>
+                    <tr><td><code>SALG_IALT / KOB_IALT (FIKS)</code></td><td>Sales / purchases subject to VAT.</td></tr>
+                    <tr><td><code>PERIODE_AAR / PERIODE_MD (FIKS)</code></td><td>Reporting period.</td></tr>
                     </tbody>
                 </table>
                 <p class="used-by"><strong>Used by:</strong> <a href="papers.html#hummels2025">Hummels (2025)</a>, <a href="papers.html#brenoe2024">Brenøe (2024)</a>, <a href="papers.html#fluchtmann2024jole">Fluchtmann (2024)</a>, <a href="papers.html#renkin2024">Renkin (2024)</a></p>
@@ -2287,8 +2285,6 @@
                     <tbody>
                     <tr><td><code>CVRNR</code></td><td>Firm.</td></tr>
                     <tr><td><code>PNR</code></td><td>Owner / CEO / board member.</td></tr>
-                    <tr><td><code>ROLLE</code></td><td>Role (CEO, chair, board member, owner).</td></tr>
-                    <tr><td><code>EJERANDEL</code></td><td>Ownership share.</td></tr>
                     </tbody>
                 </table>
                 <p class="used-by"><strong>Used by:</strong> <a href="papers.html#olney2021">Olney (2021)</a>, <a href="papers.html#bennedsen2007">Bennedsen (2007)</a></p>
@@ -2301,7 +2297,6 @@
                     <tbody>
                     <tr><td><code>appln_id / publn_nr</code></td><td>Patent application and publication identifiers.</td></tr>
                     <tr><td><code>IPC / CPC</code></td><td>Technology class.</td></tr>
-                    <tr><td><code>FUI: FOUUDG</code></td><td>In-house R&amp;D expenditure.</td></tr>
                     </tbody>
                 </table>
                 <p class="used-by"><strong>Used by:</strong> <a href="papers.html#akcigit2024">Akcigit (2024)</a></p>

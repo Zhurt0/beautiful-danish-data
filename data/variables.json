@@ -261,7 +261,7 @@
           "Bank deposits."
         ],
         [
-          "AKTIER / OBLIGATIONER",
+          "KURSAKT / OBLAKT",
           "Stocks and bonds at market value."
         ],
         [
@@ -269,12 +269,8 @@
           "Tax-assessed value of real estate."
         ],
         [
-          "BANKGAELD / REALKREDIT",
-          "Bank debt / mortgage debt."
-        ],
-        [
-          "PENSFORM (from pension registers)",
-          "Pension wealth, available for later years."
+          "BANKGAELD / OBLGAELD",
+          "Bank debt / mortgage-bond debt at market value."
         ]
       ],
       "used_by": [
@@ -312,35 +308,35 @@
       "variables": [
         [
           "ARBGNR / CVRNR",
-          "Employer (legal unit) identifier."
+          "Employer identifier: ARBGNR to 2007, CVRNR from 2008."
         ],
         [
           "ARBNR",
           "Workplace (establishment) identifier."
         ],
         [
-          "TILKNYT",
-          "Attachment type (primary job, secondary job)."
+          "TILKNYT / TYPE_2008",
+          "Type of job (main job in November, secondary job): TILKNYT to 2007, TYPE_2008 from 2008."
         ],
         [
-          "TIMELON",
-          "Hourly wage in the November job."
+          "TIMELON / SMAL_TIMELOEN",
+          "Hourly wage in the job: TIMELON to 2007, SMAL_TIMELOEN from 2008."
         ],
         [
-          "STILL / DISCO",
-          "Occupation (DISCO-08 from 2010)."
+          "STILL / DISCO_KODE",
+          "Occupation: STILL to 2007, DISCO_KODE from 2008."
         ],
         [
           "ERHVER",
           "Labour market experience (years, from 1964)."
         ],
         [
-          "ARLEDGR",
-          "Degree of unemployment during the year."
+          "ARLEDGR / ARLEDGR_BRUTTO",
+          "Degree of unemployment during the year: ARLEDGR to 2007, ARLEDGR_BRUTTO from 2008."
         ],
         [
-          "PSTILL / SOCIO13",
-          "Socio-economic status (employed, unemployed, outside labour force)."
+          "PSTILL / PSOC_STATUS_KODE",
+          "Socio-economic status (employed, unemployed, outside labour force): PSTILL to 2007, PSOC_STATUS_KODE from 2008."
         ]
       ],
       "used_by": [
@@ -413,7 +409,7 @@
         ],
         [
           "BESKST13",
-          "Employment status code."
+          "Code for the person's main source of income."
         ]
       ],
       "used_by": [
@@ -440,11 +436,11 @@
       "what": "Monthly employer-reported wages, hours and job spells for every employee since 2008. Replaces the November-only snapshot in IDA for recent years.",
       "variables": [
         [
-          "CVRNR / ARBNR",
+          "AJO_CVR_NR_FRA_PROD_JOB / AJO_ARBNR_SENR",
           "Employer and workplace."
         ],
         [
-          "AJO_SMAL_LOENBELOEB",
+          "AJO_SMALT_LOENBELOEB",
           "Narrow wage payment in the month."
         ],
         [
@@ -479,11 +475,11 @@
       "what": "Weekly codes for all public transfers (unemployment benefits, social assistance, sickness, parental leave, pensions) since 1991.",
       "variables": [
         [
-          "Y_<yyyy><ww>",
+          "Y_<yy><ww>",
           "One variable per week with the benefit code received."
         ],
         [
-          "BRANCHE",
+          "BRANCHE_<yyyy>_<mm>",
           "Monthly industry of employment."
         ]
       ],
@@ -506,12 +502,8 @@
           "Highest completed education (AUDD code)."
         ],
         [
-          "HFPRIA",
-          "Expected normal duration of the highest education (years)."
-        ],
-        [
-          "HF_VFRA / HF_VTIL",
-          "Start and completion dates."
+          "HF_VFRA",
+          "Date the highest education was completed."
         ],
         [
           "AUDD / ELEV3_VFRA (KOTRE)",
@@ -645,16 +637,16 @@
       "what": "Every birth in Denmark with mother, child and birth characteristics.",
       "variables": [
         [
-          "VAEGT",
+          "VAEGT_BARN",
           "Birth weight in grams."
         ],
         [
-          "GESTATIONSALDER",
-          "Gestational age."
+          "GESTATIONSALDER_DAGE",
+          "Gestational age in days."
         ],
         [
-          "APGAR",
-          "Apgar score."
+          "APGARSCORE_EFTER5MINUTTER",
+          "Apgar score after five minutes."
         ]
       ],
       "used_by": [
@@ -681,7 +673,7 @@
           "Date of death."
         ],
         [
-          "C_DOD1A–C_DOD1D",
+          "C_DOD_1A–C_DOD_1D (DODSAASG)",
           "Underlying and contributing causes (ICD-10)."
         ]
       ],
@@ -703,22 +695,22 @@
     },
     {
       "register": "KRAF / KRSI — Crime registers",
-      "what": "Charges (KRAF) and convictions / sentences (KRSI) with offence codes, since 1980.",
+      "what": "Charges (KRSI) and decisions with their sentences (KRAF) with offence codes, since 1980.",
       "variables": [
         [
           "AFG_GER7",
           "Offence code (7-digit)."
         ],
         [
-          "AFG_AFGTYP",
+          "AFG_AFGTYPKO",
           "Decision type (fine, prison, etc.)."
         ],
         [
-          "AFG_GERDTO",
+          "SIG_GER1DTO (KRSI)",
           "Date of offence."
         ],
         [
-          "AFG_AFGDTO",
+          "AFG_AFGOEDTO",
           "Date of decision."
         ]
       ],
@@ -748,12 +740,12 @@
       "what": "Full address histories with dates of moves, including municipality, parish and address identifiers.",
       "variables": [
         [
-          "ADRESSE_ID / BOP_VFRA",
+          "ADRESSE_ID / BOP_VFRA (BEF)",
           "Address identifier and move-in date."
         ],
         [
-          "KOM / SOGNEKODE",
-          "Municipality and parish."
+          "HAEND_DATO / GL_KOM (FLYT)",
+          "Date of a move within Denmark and the municipality moved from."
         ]
       ],
       "used_by": [
@@ -778,7 +770,7 @@
           "Firm (legal unit) identifier, links to all firm registers and to workers via IDA/BFL."
         ],
         [
-          "BRANCHE (DB07)",
+          "GF_NACE_DB07",
           "Industry code (NACE rev. 2)."
         ],
         [
@@ -786,32 +778,32 @@
           "Legal form (sole proprietorship, limited company, etc.)."
         ],
         [
-          "ANT_ANSATTE / AARSV",
+          "GF_ANSATTE / GF_AARSV",
           "Number of employees / full-time equivalents."
         ],
         [
-          "OMS",
+          "GF_OMS",
           "Turnover."
         ],
         [
-          "EKSP",
+          "GF_EKSP",
           "Export value."
         ],
         [
-          "VTV",
+          "GF_VTV",
           "Value added."
         ],
         [
-          "KAPI / AKTIVER",
-          "Capital stock / total assets."
+          "GF_EGUL / GF_AT",
+          "Equity / total assets."
         ],
         [
-          "RESULT / RESULT_FOER_SKAT",
+          "AARE / ARFS (FIRE)",
           "Profit (after/before tax)."
         ],
         [
-          "LOENOMK",
-          "Wage costs."
+          "GF_LGAGMV",
+          "Wages, pensions and other staff costs."
         ]
       ],
       "used_by": [
@@ -850,8 +842,8 @@
           "Workplace."
         ],
         [
-          "ANSAT_TYPE",
-          "Employee attachment (primary, secondary)."
+          "FRA_DATO / TIL_DATO",
+          "First and last day of the link (from 2008)."
         ]
       ],
       "used_by": [
@@ -883,11 +875,11 @@
           "Partner country."
         ],
         [
-          "VAERDI / MAENGDE",
+          "VRD / MGD",
           "Value in DKK / quantity."
         ],
         [
-          "IMPEKS",
+          "IE",
           "Import or export flag."
         ]
       ],
@@ -914,11 +906,11 @@
           "Firm."
         ],
         [
-          "SALG / KOEB",
+          "SALG_IALT / KOB_IALT (FIKS)",
           "Sales / purchases subject to VAT."
         ],
         [
-          "PERIODE",
+          "PERIODE_AAR / PERIODE_MD (FIKS)",
           "Reporting period."
         ]
       ],
@@ -940,14 +932,6 @@
         [
           "PNR",
           "Owner / CEO / board member."
-        ],
-        [
-          "ROLLE",
-          "Role (CEO, chair, board member, owner)."
-        ],
-        [
-          "EJERANDEL",
-          "Ownership share."
         ]
       ],
       "used_by": [
@@ -966,10 +950,6 @@
         [
           "IPC / CPC",
           "Technology class."
-        ],
-        [
-          "FUI: FOUUDG",
-          "In-house R&D expenditure."
         ]
       ],
       "used_by": [
