@@ -1682,6 +1682,44 @@ def dashboard(files):
     return {"years": years, "areas": info, "charts": [{"id": k, **out[k]} for k, *_ in charts]}
 
 
+def firm_side(files):
+    """Three comparisons for the page's charts of jobs, workplaces and firms, the sandbox counted from its files next to
+    Denmark from the published tables: main jobs in November by industry (LBESK20), jobs by size of workplace (ERHV3A,
+    its years pooled) and turnover per full-time employee by industry (GF3). Industries are Statistics Denmark's ten groups."""
+    groups = [str(k) for k in range(1, 11)]
+    grp = lambda sec: MORE.GROUP10.get(sec)
+    yj = max(int(n[4:]) for n in files if n.startswith("IDAN"))
+    sb, dk = Counter(), Counter()
+    for r in files[f"IDAN{yj}"]:
+        if r[4] == "H":
+            sb[grp(MORE.section(r[5]))] += 1
+    for sec, n in C["industry"][str(yj)].items():
+        dk[grp(sec)] += n
+    pct = lambda c, k: round(100 * c[k] / sum(v for g, v in c.items() if g in groups), 1)
+    industry = {"year": yj, "rows": [{"id": g, "sandbox": pct(sb, g), "denmark": pct(dk, g)} for g in groups]}
+    yw = max(int(n[4:]) for n in files if n.startswith("IDAS"))
+    jobs = Counter()
+    for r in files[f"IDAS{yw}"]:
+        jobs[size_class(r[5])] += r[5]
+    z = C["workplace_size"]
+    size = {"year": yw, "rows": [{"id": c, "sandbox": round(100 * jobs[c] / sum(jobs.values()), 1),
+                                  "denmark": round(100 * z[c]["ANSATTE"] / sum(v["ANSATTE"] for v in z.values()), 1)} for c in SIZES]}
+    yf = min(max(int(n[4:]) for n in files if n.startswith("FIRM")), max(map(int, MORE.M["gf3"])))
+    oms, fte, d_oms, d_fte = Counter(), Counter(), Counter(), Counter()
+    for r in files[f"FIRM{yf}"]:
+        if float(r[3]) > 0:
+            oms[grp(r[13])] += r[5]
+            fte[grp(r[13])] += float(r[3])
+    for sec, d in MORE.M["gf3"][str(yf)].items():
+        t = d.get("TOT", {})
+        if grp(sec) and t.get("OMS") and t.get("AFU"):
+            d_oms[grp(sec)] += t["OMS"]
+            d_fte[grp(sec)] += t["AFU"]
+    turnover = {"year": yf, "rows": [{"id": g, "sandbox": round(oms[g] / fte[g] / 1e6, 2), "denmark": round(d_oms[g] / d_fte[g], 2)}
+                                     for g in groups if fte[g] > 0 and d_fte[g] > 0]}
+    return {"industry": industry, "size": size, "turnover": turnover}
+
+
 def summary(files, living, zpath, conf=None):
     """Numbers for the page, and the comparison with the published tables printed to the screen."""
     S = {"version": VERSION, "seed": SEED, "start": N0, "years": [Y0, Y1], "people_ever": len(ALL), "zip_mb": round(os.path.getsize(zpath) / 1e6, 1),
@@ -1739,6 +1777,7 @@ def summary(files, living, zpath, conf=None):
         fit.append({"what": "Prescriptions per person", "when": ym, "sandbox": round(BIG[f"LMDB{ym}12"][1] / len(files[f"BEF{ym}12"]), 1), "denmark": round(dk_n / dk_p, 1), "unit": ""})
     S["fit"] = fit
     S["dashboard"] = dashboard(files)
+    S["firms"] = firm_side(files)
     # for the picture at the top of the page: one character per person in order of birth. born: 0 before the first year,
     # then 1, 2 ... for each year; gone: 0 still alive at the end, else the year of death counted the same way (base 36)
     code = "0123456789abcdefghijklmnopqrstuvwxyz"

@@ -2246,6 +2246,42 @@ def sb_dashboard(S):
 """
 
 
+SB_GROUP10 = {"1": "Agriculture and fishing", "2": "Manufacturing and utilities", "3": "Construction", "4": "Trade and transport",
+              "5": "Information and communication", "6": "Finance and insurance", "7": "Real estate", "8": "Business services",
+              "9": "Public sector, education and health", "10": "Arts and other services"}   # Statistics Denmark's ten industry groups, shortened
+SB_SIZE = {"1": "1 job", "2-4": "2 to 4", "5-9": "5 to 9", "10-19": "10 to 19", "20-49": "20 to 49", "50-99": "50 to 99", "130": "100 or more"}
+
+
+def sb_firms(S):
+    """Three cards of bars for the firm side of the town: a bar for the sandbox and a tick for Denmark on the same scale,
+    with both numbers written out, so every row can be read without the colours."""
+    F = S["firms"]
+
+    def card(title, unit, d, names, skip=()):
+        rows = [r for r in d["rows"] if r["id"] not in skip]
+        top = 1.08 * max(max(r["sandbox"], r["denmark"]) for r in rows)
+        fmt = lambda v: f"{v:.1f}"
+        body = "".join(f'<div class="sb-bar"><span class="sb-bar-l">{e(names[r["id"]])}</span><span class="sb-bar-t"><i class="sb-bar-s" style="width:{100 * r["sandbox"] / top:.1f}%"></i>'
+                       f'<i class="sb-bar-d" style="left:{100 * r["denmark"] / top:.1f}%"></i></span><span class="sb-bar-v"><b>{fmt(r["sandbox"])}</b> {fmt(r["denmark"])}</span></div>' for r in rows)
+        return (f'                <div class="sb-card"><h3>{e(title)} <span class="muted">{e(unit)}</span></h3>'
+                f'<p class="sb-read"><span class="sb-yr">{d["year"]}</span> <span class="sb-k sb-kb">Sandbox</span> <span class="sb-k sb-kt">Denmark</span></p>'
+                f'<div class="sb-bars">{body}</div></div>\n')
+
+    cards = (card("Jobs by industry", "% of main jobs", F["industry"], SB_GROUP10)
+             + card("Jobs by size of workplace", "% of jobs", F["size"], SB_SIZE)
+             + card("Turnover per employee", "million kr.", F["turnover"], SB_GROUP10, skip=("9",)))
+    return f"""    <section class="section" id="firms">
+        <div class="container">
+            <h2 class="section-title">Jobs, workplaces and firms</h2>
+            <p class="blurb">The firm side of the town: every job links a person to a workplace and a firm, in <code>IDAN</code>, <code>IDAS</code>, <code>FIRM</code> and, month by month, <code>BFL</code>. A bar is the sandbox, counted from its own files; the tick is Denmark, from Statistics Denmark's published tables.</p>
+            <div class="sb-grid">
+{cards}            </div>
+            <p class="note">Firms in a town of {S['start']:,} people are small, and small firms sell less per employee, so turnover per full-time employee lies below Denmark's in manufacturing and trade. Jobs by industry are main jobs at the end of November. Public sector, education and health are left out of the turnover chart, because the published turnover covers only the private firms there, and finance has no published turnover. Denmark's numbers are from StatBank tables LBESK20 (employees by industry), ERHV3A (jobs by size of workplace, all its years together) and GF3 (firms' turnover and full-time employees).</p>
+        </div>
+    </section>
+"""
+
+
 def build_sandbox():
     S = SANDBOX
     y0, y1 = S["years"]
@@ -2261,7 +2297,7 @@ def build_sandbox():
     )
     out += nav("sandbox.html")
     L = S["lights"]
-    jump = "".join(f'<a href="#{i}">{e(l)}</a>' for i, l in (("fit", "Next to Denmark"), ("lives", "One person"), ("files", "The files"), ("usage", "What papers use"), ("code", "Against real code"), ("limits", "Limits")) if i != "code" or SB_LOOP)
+    jump = "".join(f'<a href="#{i}">{e(l)}</a>' for i, l in (("fit", "Next to Denmark"), ("firms", "Jobs and firms"), ("lives", "One person"), ("files", "The files"), ("usage", "What papers use"), ("code", "Against real code"), ("limits", "Limits")) if i != "code" or SB_LOOP)
     out += f"""    <section class="hero sb-hero">
         <div class="container hero-grid">
             <div class="hero-text intro">
@@ -2335,6 +2371,7 @@ def build_sandbox():
                 </div>
             </div>
 """
+    out += sb_firms(S)
     out += f"""    <section class="section" id="lives">
         <div class="container">
             <h2 class="section-title">Follow one person</h2>
