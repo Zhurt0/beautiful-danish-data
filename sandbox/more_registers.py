@@ -266,6 +266,7 @@ def bfl(G, y, living, idan, rnd):
         total = sum(n for *_, n in months)
         imputed = rnd.random() < 0.03
         pay_left, hours_left = r[7], r[8] * 100          # hours in hundredths
+        G.BROAD[id(r)] = 0
         for i, (a, b, n) in enumerate(months):
             lastm = i == len(months) - 1
             pay = pay_left if lastm else min(pay_left, round(r[7] * n / total))
@@ -273,6 +274,7 @@ def bfl(G, y, living, idan, rnd):
             pay_left -= pay
             hours_left -= hrs
             h = hrs / 100
+            G.BROAD[id(r)] += round(pay * (1 + extra))
             line = [r[0], r[1], r[2], G.WPKOM.get(r[3], ""), r[5], a.isoformat(), b.isoformat(), pay, round(pay * (1 + extra)), f"{h:.2f}",
                     "0.00" if imputed else f"{h:.2f}", 0 if imputed else 1, f"{h / 160.33:.4f}", six[r[6]]]
             lines.append(line + ([r[1]] if arbnr_too else []))

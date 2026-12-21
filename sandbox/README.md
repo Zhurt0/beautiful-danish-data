@@ -1,4 +1,4 @@
-# DST sandbox, version 0.7.2
+# DST sandbox, version 0.8
 
 A made-up population of 10,000 people, written out as files shaped like Statistics Denmark's research registers.
 Nobody in these files exists. The point is to let you write and test code against files with the real dataset names,
@@ -15,7 +15,7 @@ Do not use the sandbox to learn about Denmark. Results from it mean nothing.
 | `IND200812.csv` ... `IND202512.csv` | Income in the calendar year and wealth on 31 December, people aged 15 or more | one per person |
 | `IDAN2008.csv` ... `IDAN2024.csv` | Jobs held in the year | one per job |
 | `IDAS2008.csv` ... `IDAS2023.csv` | Workplaces with employees in November | one per workplace |
-| `IDAP2008.csv` ... `IDAP2024.csv` | Share of the year unemployed, gross and net | one per person |
+| `IDAP2008.csv` ... `IDAP2024.csv` | Share of the year unemployed, gross and net; sex, age in November and the year's wages | one per person |
 | `AKM200812.csv` ... `AKM202512.csv` | Labour-market status, occupation and industry | one per person |
 | `LMDB200812.csv` ... `LMDB202512.csv` | Prescriptions redeemed at a pharmacy | one per prescription |
 | `DOD2025.csv` | Deaths 2008 to 2025 | one per death |
@@ -51,7 +51,7 @@ and rural. People settle so that each five-year age group is spread over the fiv
 table for the year, and people with more education and higher earnings potential lean towards the groups where
 education and incomes are higher. Regions (`REG`) are not steered directly, only through the municipalities. Employment
 at the end of November and unemployment follow the published rates of each group and each region.
-`files/sandbox/dst-sandbox-v0.7.2-dashboard.csv` holds the yearly rates shown on the page (unemployment, employment,
+`files/sandbox/dst-sandbox-v0.8-dashboard.csv` holds the yearly rates shown on the page (unemployment, employment,
 income, births, deaths, marriages, age and education), for the sandbox and for Denmark, by group and by region.
 
 ## How it is made
@@ -131,6 +131,11 @@ This is a check of names, types and values. No package's code has been run on th
 - Every family is its own household. Only moves between municipalities are simulated, not moves within one.
 - Same-sex couples and registered partnerships are not simulated.
 - Incomes leave out fees and other personal income, so totals are slightly below the published ones.
+- The parts of the public transfers (`DAGPENGE_KONTANT_13`, `OFFPENS_EFTERLON_13`, `OVRIG_OVERFORSEL_13`) add up to
+  `OFF_OVERFORSEL_13`, but a person has only one of them, chosen by status and age; in the real register a pensioner
+  can have housing benefit and a wage earner child benefit. `BESKST13` has 8 of the real variable's 13 values.
+- Institutions of education (`IGINSTNR`) and places of birth registration (`FOEDREG_KODE`) are made up: there is no
+  institution register and there are no parishes. An institution has the students of one level in one municipality.
 - The published wealth table starts in 2014. Wealth in 2008 to 2013 is the 2014 distribution scaled by average
   disposable income. Real estate follows published market values, not the public valuation of the real `KOEJD`.
 - A few hundred people have imputed rent but no property, or the reverse, because the income and wealth tables count
@@ -221,10 +226,23 @@ This is a check of names, types and values. No package's code has been run on th
 matches the words in their code against Statistics Denmark's variable lists (`dst_variables.json`, downloaded by
 `fetch_dst_variables.py`). The result, `usage.json`, says which paper's code names which register and which of its
 variables. Version 0.2 added the wealth variables, the old income names and a few population and education variables
-because that table showed papers use them most.
+because that table showed papers use them most. Version 0.8 added the variables that the code of five papers asks
+for and does not find (`sandbox/loop/gaps.csv`), where the variable is in Statistics Denmark's list for 2008 or later.
 
 ## Versions
 
+- 0.8: 16 more variables in registers that were already there. No value that was in 0.7.2 changed, and no register
+  was added. Thirteen are variables that papers' code asks for; `BRED_TIMELOEN`, `OFFPENS_EFTERLON_13` and
+  `OVRIG_OVERFORSEL_13` come along with them. Sums the documentation gives: `PERSONINDK` and `INDESTPI` (`IND`),
+  `BRED_TIMELOEN` (`IDAN`). Read off what was already simulated, in the sandbox's own way where the documentation
+  gives no rule: `KON`, `ALDERNOV` and `SAMLET_SMALT_LOEN_BELOEB` (`IDAP`; the last is the sum of the person's jobs in
+  `IDAN`), `ENDNEDL` (`IDAS`: no employees in any later November, where the real variable follows the workplace's
+  identity into the next year). Set by hand, and marked STYLISED in `variables.csv`: `BREDT_LOEN_BELOEB` (`IDAN`; the
+  sum of the job's months in `BFL`); `BESKST13` (`AKM`, from the unemployment and `SOCIO13`); `DAGPENGE_KONTANT_13`,
+  `OFFPENS_EFTERLON_13`, `OVRIG_OVERFORSEL_13`, `QEFTLON` and `STIP` (`IND`: a person's public transfers are all put
+  in one of the three parts); `IGINSTNR` (`UDDA`: made-up institutions, six characters, the first three the
+  municipality); `FOEDREG_KODE` (`BEF`: a municipality with a 0 in front, or the country of origin for immigrants; the
+  real register mostly has parishes).
 - 0.7.2: the cancer register (`T_TUMOR`) only. Inside a group of cancers the primary site now follows the authority's
   published new cases by site, sex and year; before, every ICD-10 code of a group was equally likely, so kidney cancer
   was almost absent among the urinary cancers. Two kinds of tumour that the reports count and the sandbox left out are
@@ -258,8 +276,8 @@ because that table showed papers use them most.
 python3 sandbox/fetch_calibration.py   # only to refresh the published tables
 python3 sandbox/fetch_more.py          # the same for the registers added in 0.7, and their code lists
 python3 sandbox/fetch_cancer.py <dir>  # the cancer register's documentation and published counts (needs openpyxl and pdftotext)
-python3 sandbox/generate.py            # writes sandbox/out/, files/sandbox/dst-sandbox-v0.7.2.zip and data/sandbox.json
-python3 sandbox/export_stata.py        # writes the Stata files and files/sandbox/dst-sandbox-v0.7.2-stata.zip (needs pandas)
+python3 sandbox/generate.py            # writes sandbox/out/, files/sandbox/dst-sandbox-v0.8.zip and data/sandbox.json
+python3 sandbox/export_stata.py        # writes the Stata files and files/sandbox/dst-sandbox-v0.8-stata.zip (needs pandas)
 ```
 
 Python 3.12 or later. `generate.py` needs only the standard library; the same seed gives the same files.

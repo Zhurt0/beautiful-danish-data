@@ -21,7 +21,7 @@ import cancer_register as CAN   # and the cancer register
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 C = json.load(open(os.path.join(HERE, "calibration.json")))
-VERSION, N0, SEED = "0.7.2", 10_000, 20080101
+VERSION, N0, SEED = "0.8", 10_000, 20080101
 Y0, Y1 = C["years"]
 R = random.Random(SEED)
 RX = random.Random(SEED + 2)   # everything added after version 0.1 draws from here, so the people, events and incomes of 0.1 stay the same
@@ -30,6 +30,7 @@ RL = random.Random(SEED + 4)   # and so do prescriptions (version 0.4)
 RU = random.Random(SEED + 5)   # where people live (version 0.5)
 RV = random.Random(SEED + 6)   # unemployment (version 0.5)
 RN = random.Random(SEED + 7)   # who is without a job at the end of November (version 0.6)
+RI = random.Random(SEED + 16)  # institutions of education (version 0.8); 10 to 15 are the registers of version 0.7
 RS = random.Random(SEED + 8)   # status of people who live on transfers: apart from the job draws from 0.6, so a change in unemployment no longer reshuffles jobs
 K = json.load(open(os.path.join(HERE, "classifications.json")))
 ND = NormalDist()
@@ -65,6 +66,8 @@ SCHEMA = {
         ("ANTPERSH", "Antal personer i husstanden", "Number of people in the household. Equal to ANTPERSF here."),
         ("ANTBOERNH", "Antal børn i husstanden", "Number of children in the household. Equal to ANTBOERNF here."),
         ("STATSB", "Statsborgerskab", "Citizenship, country codes: Danish (5100) or the country of origin. Nobody changes citizenship."),
+        ("FOEDREG_KODE", "Kode for personens fødselsregistreringssted.", "Where the birth was registered, four characters. In the real register mostly a parish (7001 to 9348), also a municipality (0101 to 0961) or, for immigrants, a country (5104 to 5902). "
+                         "STYLISED: the sandbox has no parishes. Immigrants have their country of origin; everyone else has a municipality with a 0 in front: the one the family lives in at the end of the year of birth, or, for people born before 2008, the one they live in at the end of 2007. In Southern Jutland the real register has the codes of civil registrars (0501 to 0545 and 0571 before 2007, 4001 to 4007 after), which the sandbox does not imitate: 0510, 0530 and 0540 are municipalities here."),
     ]),
     "UDDA": ("Uddannelser (BUE)", "Education: one row per person with a completed education, on 30 September", "UDDA200809 ... UDDA202509", [
         ("PNR", "Personnummer", "Person identifier."),
@@ -73,6 +76,8 @@ SCHEMA = {
         ("HF_KILDE", "Kilde til uddannelsesoplysningen", "Where the information comes from: 15 the student register; 3 and 9 an education an immigrant brought along, reported or imputed."),
         ("UDD", "Uddannelseskode", "Code of the education in progress, empty if none. The sandbox uses the code the finished education will get."),
         ("IG_VFRA", "Påbegyndelsestidspunkt for igangværende uddannelse", "Date the education in progress began."),
+        ("IGINSTNR", "Institutionsnummer, igangværende uddannelse", "Number of the institution of the education in progress, six characters; empty if none. STYLISED: made-up institutions, not numbers of the real institution register. "
+                     "The first three characters are the municipality the student lives in when the education is first seen, the fourth is the level of the education and the last two are one of two institutions; the number stays the same until the education ends."),
     ]),
     "IND": ("Indkomst", "Income: one row per person aged 15 or more on 31 December, amounts for the calendar year in whole kroner", "IND200812 ... IND202512", [
         ("PNR", "Personnummer", "Person identifier."),
@@ -104,6 +109,13 @@ SCHEMA = {
         ("ERHVERVSINDK", "Erhvervsindkomst, løn og nettooverskud af selvstændig virksomhed", "Old name, up to 2013 only. Equal to ERHVERVSINDK_13 here.", (None, 2013)),
         ("FORMUEINDK_NY", "Samlede formueindkomster inkl. beregnet lejeværdi af egen bolig", "Old capital income, up to 2013 only. Here FORMUEINDK_BRUTTO + LEJEV_EGEN_BOLIG.", (None, 2013)),
         ("DISPON_NY", "Indkomst efter skat og renter", "Old disposable income, up to 2013 only. Equal to DISPON_13 here.", (None, 2013)),
+        ("PERSONINDK", "Personindkomst i alt uden formueindkomst, og før fradrag af arbejdsmarkedsbidrag og særlig pensionsbidrag.", "Personal income without capital income. Here ERHVERVSINDK_13 + OFF_OVERFORSEL_13 + PRIVAT_PENSION_13, the documented sum from 2014 without its residual income (RESUINK_13), which the sandbox does not have."),
+        ("INDESTPI", "Indestående i pengeinstitutter mv., kursværdi af obligationer og pantebreve i depot pr. 31. december", "Bank deposits, bonds and mortgage deeds together: BANKAKT + OBLAKT + PANTAKT, as documented from 2013."),
+        ("DAGPENGE_KONTANT_13", "Dagpenge og kontanthjælp mv. ialt", "Unemployment benefits, cash benefits, sickness and leave benefits. One of the three parts of OFF_OVERFORSEL_13. STYLISED: a person's public transfers are all of one part: public pensions for people whose status in AKM is 321, 322 or 323 and for others aged 65 or more, other transfers for people in education (310), and this part for everyone else."),
+        ("OFFPENS_EFTERLON_13", "førtids- og folkepenion, varmehjælp, efterløn og fleksydelse.", "Public pensions and early retirement pay; a part of OFF_OVERFORSEL_13. STYLISED, see DAGPENGE_KONTANT_13."),
+        ("OVRIG_OVERFORSEL_13", "Andre overførsler. SU, boligstøtte, grøn check og børnetilskud.", "Other transfers, among them student grants; a part of OFF_OVERFORSEL_13. STYLISED, see DAGPENGE_KONTANT_13: only people in education have it here, although child and housing benefits belong to it."),
+        ("QEFTLON", "Efterløn, overgangsydelse og(fra2008 flexydelse)", "Early retirement pay. STYLISED: OFFPENS_EFTERLON_13 for people whose status in AKM is 323, otherwise 0."),
+        ("STIP", "Stipendier fra Statens Uddannelsesstøtte - SU", "Student grants. STYLISED: equal to OVRIG_OVERFORSEL_13."),
     ]),
     "IDAN": ("IDA ansættelser", "Jobs: one row per job a person held in the year", "IDAN2008 ... IDAN2024", [
         ("PNR", "Personnummer", "Person identifier."),
@@ -117,6 +129,8 @@ SCHEMA = {
         ("LOENTIMER", "Løntimer i jobbet", "Paid hours in the job."),
         ("SMAL_TIMELOEN", "Timeløn (smalt lønbeløb)", "Hourly wage: SMALT_LOEN_BELOEB divided by LOENTIMER."),
         ("ANSDAGE_2008", "Antal dage i jobbet", "Days in the job in the year."),
+        ("BREDT_LOEN_BELOEB", "Bredt lønbeløb", "Wages with fringe benefits and ATP contributions on top of the narrow amount. The job's months in BFL (AJO_BREDT_LOENBELOEB) add up to it. STYLISED: each month's narrow amount plus 0 to 4%, rounded to whole kroner."),
+        ("BRED_TIMELOEN", "Timeløn (bredt lønbeløb)", "Hourly wage: BREDT_LOEN_BELOEB divided by LOENTIMER, as documented; the broad wage itself is STYLISED."),
     ]),
     "IDAS": ("IDA arbejdssteder", "Workplaces: one row per workplace with employees in November", "IDAS2008 ... IDAS2023", [
         ("LBNR", "Arbejdsstedets løbenummer", "Serial number of the workplace."),
@@ -127,17 +141,23 @@ SCHEMA = {
         ("ANTNOV", "Antal ansatte pr. november", "Employees with their main job here in November."),
         ("SMALT_LOEN_BELOEB", "Smalt lønbeløb", "Wages paid at the workplace in the year."),
         ("FILIAL", "Antal arbejdssteder i firmaet (max. 9)", "Number of workplaces in the firm, at most 9."),
+        ("ENDNEDL", "Endelig nedlæggelse af arbejdssted", "Whether the workplace is closed for good in the following year: 0 no, 1 yes. The real variable follows the identity of the workplace into the next year; the sandbox puts 1 when the workplace has no employees in November of any later year, up to 2025."),
     ]),
     "IDAP": ("IDA persondata", "People in IDA: one row per person living in the sandbox on 31 December", "IDAP2008 ... IDAP2024", [
         ("PNR", "Personnummer", "Person identifier."),
         ("ARLEDGR_BRUTTO", "Årsledighedsgrad (bruttoledighed)", "Share of the year the person was unemployed, in thousandths: 1000 is the whole year, 0 not at all. Gross: time in activation counts as unemployment."),
         ("ARLEDGR_NETTO", "Årsledighedsgrad (nettoledighed)", "The same without the time in activation, so never more than ARLEDGR_BRUTTO."),
+        ("KON", "Køn", "Sex: 1 man, 2 woman. KOEN in BEF."),
+        ("ALDERNOV", "Alder beregnet ultimo november", "Age in whole years at the end of November; here on the last working day of November. Empty for a child born after that day."),
+        ("SAMLET_SMALT_LOEN_BELOEB", "Samlet smal løn i året", "The person's wages in the year. Here the sum of SMALT_LOEN_BELOEB over the person's jobs in IDAN; the documentation gives only the label."),
     ]),
     "AKM": ("Arbejdsklassifikationsmodulet", "Labour-market status: one row per person living in the sandbox on 31 December", "AKM200812 ... AKM202512", [
         ("PNR", "Personnummer", "Person identifier."),
         ("SOCIO13", "Socioøkonomisk klassifikation version 2013", "Main status in the year: 114 self-employed; 131 to 135 employee by skill level, 139 level unknown; 210 unemployed for more than half the year (ARLEDGR_NETTO above 500); 220 sickness or leave; 310 in education; 321 disability pension; 322 old-age pension; 323 early retirement; 330 cash benefits; 410 other; 420 child under 15. Worked out from the person's incomes, age and occupation."),
         ("DISCO08_ALLE_INDK_13", "Fagkode for væsentligste beskæftigelse i året", "Occupation of the main job, four-digit DISCO-08 code."),
         ("NACE_DB07_13", "Branche for væsentligste beskæftigelse", "Industry of the main job, six-digit DB07 code."),
+        ("BESKST13", "Kode for personens væsentligste indkomst-kilde (INDKOMST/AKM)", "Main source of income in the year, two characters: 01 self-employed, 04 employee, 07 pensioner, 08 other, 09 early retirement, 10 unemployed for at least half the year (ARLEDGR_NETTO 500 or more), 11 recipient of sickness, leave or other benefits, 12 cash benefits. "
+                     "The real variable also has 02, 03, 05, 06 and 99. STYLISED: 10 goes by the unemployment, the rest is read off SOCIO13 (114 is 01; 131 to 139 are 04; 321 and 322 are 07; 323 is 09; 220 is 11; 330 is 12); people in education, others and children under 15 get 08."),
     ]),
     "LMDB": ("Lægemiddeldatabasen", "Prescriptions: one row per prescription redeemed at a pharmacy", "LMDB200812 ... LMDB202512", [
         ("PNR", "CPR-nummer", "Person identifier. Statistics Denmark's list calls it PNR12; the papers' code reads it as pnr."),
@@ -160,7 +180,7 @@ SCHEMA = {
 # collects that evidence and the run stops if a type here disagrees with it, unless the variable is listed as MIXED.
 SCHEMA.update(MORE.SCHEMA)
 SCHEMA.update(CAN.SCHEMA)
-TEXT = MORE.TEXT | CAN.TEXT | {"PNR", "MOR_ID", "FAR_ID", "AEGTE_ID", "E_FAELLE_ID", "CIVST", "ARBNR", "CVRNR", "LBNR", "TYPE_2008", "DISCO_KODE", "DISCO08_ALLE_INDK_13",
+TEXT = MORE.TEXT | CAN.TEXT | {"PNR", "FOEDREG_KODE", "IGINSTNR", "BESKST13", "MOR_ID", "FAR_ID", "AEGTE_ID", "E_FAELLE_ID", "CIVST", "ARBNR", "CVRNR", "LBNR", "TYPE_2008", "DISCO_KODE", "DISCO08_ALLE_INDK_13",
         "ATC", "ATC1", "ATC2", "ATC3", "ATC4"}
 DATES = MORE.DATES | CAN.DATES | {"FOED_DAG", "BOP_VFRA", "CIV_VFRA", "HF_VFRA", "IG_VFRA", "DODDATO", "EKSD"}
 MIXED = {"KOM": "number here; about as many papers treat it as text", "FAMILIE_ID": "number here; some papers destring it",
@@ -270,7 +290,7 @@ def new_fam():
 
 class P:
     __slots__ = ("pnr", "sex", "born", "died", "mor", "far", "mom", "dad", "kids", "kom", "bop", "civ", "civd", "partner", "spouse", "aegte",
-                 "home", "fam", "ie", "land", "ez", "level", "path", "perm", "emp", "tr", "se", "own", "cap", "pens", "n", "w", "stb", "hfk", "debt", "inc", "job", "occ", "occl", "nonemp", "selfw", "med", "drug", "k0", "led", "ledn", "bfl")
+                 "home", "fam", "ie", "land", "ez", "level", "path", "perm", "emp", "tr", "se", "own", "cap", "pens", "n", "w", "stb", "hfk", "debt", "inc", "job", "occ", "freg", "inst", "occl", "nonemp", "selfw", "med", "drug", "k0", "led", "ledn", "bfl")
 
     def __init__(s, sex, born):
         s.pnr, s.sex, s.born, s.died = new_pnr(sex), sex, born, None
@@ -284,6 +304,7 @@ class P:
         s.w = 0.5   # had wages last year: 1 yes, 0 no, 0.5 not known yet
         s.stb = s.hfk = s.debt = None   # citizenship, source of education and a taste for borrowing, drawn when first needed
         s.inc = s.job = s.occ = s.occl = s.nonemp = s.selfw = None   # this year's incomes, workplace, occupation, status without work
+        s.freg, s.inst = None, {}   # where the birth was registered (FOEDREG_KODE); the institution of each education in progress
         s.med = s.drug = None   # how prone the person is to each type of medicine, and the usual drug of each type
         s.k0 = None             # the municipality as versions before 0.5 drew it; never written (see 'where people live')
         s.bfl = None            # the person's share of pension and benefits on top of wages, and six-digit occupations (BFL)
@@ -847,10 +868,12 @@ def bef(y, living):
             ftype = (10 if ident.age(y) < 18 else 9) if new_codes else 5
             hus = 5 if ident.age(y) < 18 else ident.sex
         for p in ms:
+            if p.freg is None:
+                p.freg = p.land if p.ie == 2 else f"{int(p.kom):04d}"
             plads = 3 if p.home is not None else 1 if p is ident else 2
             rows.append([p.pnr, p.born.isoformat(), p.age(y), p.sex, p.kom, C["kom"][p.kom][2], p.bop.isoformat(), p.civ,
                          p.civd.isoformat() if p.civd and p.civ != "U" else "", fid, ftype, plads, len(ms), kids, p.mor, p.far, p.aegte,
-                         p.partner.pnr if p.partner is not None else "", p.ie, p.land, fm_mark(p), hus, len(ms), kids, statsb(p)])
+                         p.partner.pnr if p.partner is not None else "", p.ie, p.land, fm_mark(p), hus, len(ms), kids, statsb(p), p.freg])
     rows.sort(key=lambda r: r[0])
     return rows
 
@@ -867,13 +890,16 @@ def udda(y, everyone):
                     if p.hfk is None:   # 3 reported, 9 imputed: the codes for information collected up to 2006
                         p.hfk = 3 if RX.random() < 0.6 else 9
                     kilde = p.hfk
-                udd = start = ""
+                udd = start = inst = ""
                 nxt = next((st for st in p.path if st[0] > ref), None)
                 if nxt is not None:
                     b = max(date(nxt[0].year - DUR[nxt[2]], 9, 1), date(h[0].year, 9, 1))
                     if b <= ref:
                         udd, start = nxt[1], b.isoformat()
-                rows.append([p.pnr, h[1], h[0].isoformat(), kilde, udd, start])
+                        if nxt[0] not in p.inst:
+                            p.inst[nxt[0]] = f"{int(p.kom):03d}{nxt[2][1]}{RI.randrange(1, 3):02d}"
+                        inst = p.inst[nxt[0]]
+                rows.append([p.pnr, h[1], h[0].isoformat(), kilde, udd, start, inst])
     rows.sort(key=lambda r: r[0])
     return rows
 
@@ -982,7 +1008,7 @@ def ind(y, living):
         if p.age(y) >= 15:
             cells[(p.sex, g5(p.age(y)))].append(p)
     rows, done = [], []
-    cols = [v[0] for v in SCHEMA["IND"][3][1:] if in_file(v, y)]
+    cols = [v[0] for v in SCHEMA["IND"][3][1:] if in_file(v, y) and v[0] not in PARTS]
     for (sex, g), L in cells.items():
         cal = C["income"][str(y)][SX[sex]][g]
         v = {p.pnr: dict.fromkeys(INC, 0) for p in L}
@@ -1022,7 +1048,8 @@ def ind(y, living):
             x["QPASSIVN"] = x["BANKGAELD"] + x["OBLGAELD"] + x["PANTGAELD"]
             x["FORMREST_NY05"] = x["QAKTIVF_NY05"] - x["QPASSIVN"]
             x.update(LOENMV=x["LOENMV_13"], NETOVSKUD=x["NETOVSKUD_13"], ERHVERVSINDK=x["ERHVERVSINDK_13"],
-                     FORMUEINDK_NY=x["FORMUEINDK_BRUTTO"] + x["LEJEV_EGEN_BOLIG"], DISPON_NY=x["DISPON_13"])
+                     FORMUEINDK_NY=x["FORMUEINDK_BRUTTO"] + x["LEJEV_EGEN_BOLIG"], DISPON_NY=x["DISPON_13"],
+                     PERSONINDK=x["ERHVERVSINDK_13"] + x["OFF_OVERFORSEL_13"] + x["PRIVAT_PENSION_13"], INDESTPI=x["BANKAKT"] + x["OBLAKT"] + x["PANTAKT"])
             rows.append([pnr] + [x[n] for n in cols])
     rows.sort(key=lambda r: r[0])
     return rows
@@ -1111,6 +1138,9 @@ SOCIO_EMP = {"1": 131, "2": 132, "3": 133, "4": 134, "5": 134, "6": 134, "7": 13
 # STYLISED: status of people under 60 whose main income is transfers, by age (unemployed, 210, comes from ARLEDGR_NETTO instead)
 NONEMP = {"young": {330: .30, 220: .15, 321: .05, 410: .25}, "prime": {330: .20, 220: .15, 321: .30, 410: .10}}
 WPS = []      # workplaces that are open
+BESKST = {114: "01", 210: "10", 220: "11", 321: "07", 322: "07", 323: "09", 330: "12", 310: "08", 410: "08", 420: "08"}   # SOCIO13 -> BESKST13; employees are 04
+PARTS = ("DAGPENGE_KONTANT_13", "OFFPENS_EFTERLON_13", "OVRIG_OVERFORSEL_13", "QEFTLON", "STIP")   # of OFF_OVERFORSEL_13: added to IND once the year's status is known
+BROAD = {}    # id of a job's row in IDAN -> the job's broad wage in the year, as the months in BFL add up to
 START = {}    # id of a job's row in IDAN -> the day of the year the job starts on (0 is 1 January); for the monthly file, BFL
 WPKOM = {}    # serial number of a workplace -> its municipality
 _nos = set()
@@ -1370,7 +1400,7 @@ def jobs(y, living):
                     socio = p.nonemp
             if job is not None and socio in (131, 132, 133, 134, 135, 139, 310):
                 occ, ind_ = job[6], job[5]
-        akm.append([p.pnr, socio, occ, ind_])
+        akm.append([p.pnr, socio, occ, ind_, "10" if p.led[1] >= 500 and a >= 15 and x is not None else BESKST.get(socio, "04")])
         for area in INSIDE[p.kom]:
             if 16 <= a <= 66:   # the labour force: people in work at the end of November and the full-time unemployed
                 DASH[y][area]["fulltime"] += p.led[0]
@@ -1475,15 +1505,30 @@ def checks(files):
                 assert r[0] in b and b[r[0]][2] >= 15, f"{name}: income for someone not in BEF or under 15"
                 assert r[3] == r[1] + r[2] and r[7] == r[3] + r[4] + r[5] + r[6] and r[11] == r[7] + r[8] - r[9] - r[10], f"{name}: sums do not add up"
                 assert r[21] == r[12] + r[13] + r[14] + r[15] + r[16] and r[22] == r[18] + r[19] + r[20] and r[23] == r[21] - r[22], f"{name}: wealth does not add up"
+    freg = {}
     for name, rows in files.items():
         if name.startswith("IDAP"):
             y = name[4:]
             assert [r[0] for r in rows] == [r[0] for r in files[f"BEF{y}12"]], f"{name}: not the same people as BEF"
             assert all(0 <= r[2] <= r[1] <= 1000 for r in rows), f"{name}: unemployment outside 0 to 1000, or net above gross"
+            b = {r[0]: r for r in files[f"BEF{y}12"]}
+            assert all(r[3] == b[r[0]][3] and (r[4] == "" and b[r[0]][2] == 0 or 0 <= b[r[0]][2] - r[4] <= 1) for r in rows), f"{name}: sex or age disagrees with BEF"
+            if f"IND{y}12" in files:
+                wages = {r[0]: r[1] for r in files[f"IND{y}12"]}
+                assert all(r[5] == wages.get(r[0], 0) for r in rows), f"{name}: the year's wages are not LOENMV_13 in IND"
             half = {r[0] for r in rows if r[2] > 500}
             assert all(r[0] in half for r in files[f"AKM{y}12"] if r[1] == 210), f"{name}: status 210 without more than half a year of unemployment"
         if name.startswith("BEF"):
             assert all(r[4] in GRP for r in rows), f"{name}: a municipality without a group"
+            for r in rows:
+                assert len(r[25]) == 4 and freg.setdefault(r[0], r[25]) == r[25] and (r[25] == r[19]) == (r[18] == 2), f"{name}: FOEDREG_KODE changes, or is not a country for an immigrant and a municipality for others"
+        if name.startswith("UDDA"):
+            assert all((r[4] == "") == (r[6] == "") and len(r[6]) in (0, 6) for r in rows), f"{name}: an institution without an education in progress, or the other way round"
+        if name.startswith("IND"):
+            n = len(rows[0])
+            assert all(r[4] == r[n - 5] + r[n - 4] + r[n - 3] and r[n - 2] <= r[n - 4] and r[n - 1] == r[n - 3] for r in rows), f"{name}: the parts of the public transfers do not add up"
+        if name.startswith("AKM"):
+            assert all((r[4] == "10" or r[1] != 210) and len(r[4]) == 2 for r in rows), f"{name}: BESKST13 disagrees with SOCIO13"
         if name.startswith("IDAN"):
             y = name[4:]
             wages = defaultdict(int)
@@ -1493,6 +1538,7 @@ def checks(files):
             assert all(wages[k] == inc[k] for k in wages if wages[k] or inc.get(k, 0) > 0), f"{name}: jobs do not add up to the year's wages"
             mains = Counter(r[0] for r in rows if r[4] == "H")
             assert all(v == 1 for v in mains.values()) and all(k in wages for k, v in inc.items() if v > 0), f"{name}: more than one main job, or wages without a job"
+            assert all(r[7] <= r[11] <= r[7] * 1.04 + 12 for r in rows), f"{name}: broad wage below the narrow one, or far above it"
             assert all(r[10] <= 334 for r in rows if r[4] == "E" and r[0] not in mains), f"{name}: a job without November that lasts past November"
             if f"IDAS{y}" in files:
                 nov = Counter(r[3] for r in rows if r[4] == "H")
@@ -1513,6 +1559,7 @@ def main():
     init()
     living = list(ALL)
     files = {f"BEF{Y0 - 1}12": bef(Y0 - 1, living)}
+    open_in = {}                                                  # year -> the workplaces with employees in November
     for y in range(Y0, Y1 + 1):
         living = year(y, living)
         files[f"UDDA{y}09"] = udda(y, ALL)
@@ -1520,16 +1567,34 @@ def main():
         files[f"IND{y}12"] = ind(y, living)
         unemployment(y, living)
         idan, idas, akm = jobs(y, living)
+        status, age = {r[0]: r[1] for r in akm}, {p.pnr: p.age(y) for p in living}
+        for r in files[f"IND{y}12"]:                              # the parts of the public transfers (r[4]), by the year's status
+            s = status[r[0]]
+            pens = s in (321, 322, 323) or (s != 310 and age[r[0]] >= 65)
+            r += [0 if pens or s == 310 else r[4], r[4] if pens else 0, r[4] if s == 310 else 0, r[4] if s == 323 else 0, r[4] if s == 310 else 0]
         if y <= 2024:   # the real registers end here for now
             files[f"IDAN{y}"] = idan
-            files[f"IDAP{y}"] = sorted([p.pnr, p.led[0], p.led[1]] for p in living)
+            paid = Counter()
+            for r in idan:
+                paid[r[0]] += r[7]
+            nov = datetime.date(y, 11, 30)
+            nov -= datetime.timedelta(days=max(0, nov.weekday() - 4))       # the last working day of November
+            files[f"IDAP{y}"] = sorted([p.pnr, p.led[0], p.led[1], p.sex, "" if p.born > nov else nov.year - p.born.year - ((nov.month, nov.day) < (p.born.month, p.born.day)), paid[p.pnr]] for p in living)
+        open_in[y] = {r[0] for r in idas}
         if y <= 2023:
             files[f"IDAS{y}"] = idas
         files[f"AKM{y}12"] = akm
         MORE.year(sys.modules[__name__], y, living, idan, idas, akm, files, BIG)
+        for r in idan:                                            # the broad wage, once the monthly file has set it
+            broad = BROAD.get(id(r), r[7])
+            r += [broad, round(broad / r[8], 2) if r[8] else ""]
         if MED:
             BIG[f"LMDB{y}12"] = lmdb(y, living)   # too many rows to keep as lists: kept as the finished text
         LOG[y]["population"] = len(living)
+    for y in range(Y0, Y1 + 1):                                   # ENDNEDL: no employees in November of any later year
+        if f"IDAS{y}" in files:
+            later = set().union(*(open_in[t] for t in range(y + 1, Y1 + 1)))
+            files[f"IDAS{y}"] = [r + [0 if r[0] in later else 1] for r in files[f"IDAS{y}"]]
     files[f"DOD{Y1}"] = sorted([p.pnr, p.died.isoformat()] for p in ALL if p.died is not None)
     MORE.after(sys.modules[__name__], files, BIG)
     CAN.after(sys.modules[__name__], files, MORE.rng(sys.modules[__name__], "cancer", 15))

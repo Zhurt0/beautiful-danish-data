@@ -1,5 +1,5 @@
 {
- "version": "0.7.2",
+ "version": "0.8",
  "seed": 20080101,
  "start": 10000,
  "years": [
@@ -7,7 +7,7 @@
   2025
  ],
  "people_ever": 11752,
- "zip_mb": 52.9,
+ "zip_mb": 55.9,
  "rows": {
   "BEF": 189764,
   "UDDA": 146759,
@@ -288,11 +288,13 @@
   "ANTPERSH": "number",
   "ANTBOERNH": "number",
   "STATSB": "number",
+  "FOEDREG_KODE": "text",
   "HFAUDD": "number",
   "HF_VFRA": "date",
   "HF_KILDE": "number",
   "UDD": "number",
   "IG_VFRA": "date",
+  "IGINSTNR": "text",
   "LOENMV_13": "number",
   "NETOVSKUD_13": "number",
   "ERHVERVSINDK_13": "number",
@@ -321,6 +323,13 @@
   "ERHVERVSINDK": "number",
   "FORMUEINDK_NY": "number",
   "DISPON_NY": "number",
+  "PERSONINDK": "number",
+  "INDESTPI": "number",
+  "DAGPENGE_KONTANT_13": "number",
+  "OFFPENS_EFTERLON_13": "number",
+  "OVRIG_OVERFORSEL_13": "number",
+  "QEFTLON": "number",
+  "STIP": "number",
   "ARBNR": "text",
   "CVRNR": "text",
   "LBNR": "text",
@@ -331,13 +340,20 @@
   "LOENTIMER": "number",
   "SMAL_TIMELOEN": "number",
   "ANSDAGE_2008": "number",
+  "BREDT_LOEN_BELOEB": "number",
+  "BRED_TIMELOEN": "number",
   "ANTNOV": "number",
   "FILIAL": "number",
+  "ENDNEDL": "number",
   "ARLEDGR_BRUTTO": "number",
   "ARLEDGR_NETTO": "number",
+  "KON": "number",
+  "ALDERNOV": "number",
+  "SAMLET_SMALT_LOEN_BELOEB": "number",
   "SOCIO13": "number",
   "DISCO08_ALLE_INDK_13": "text",
   "NACE_DB07_13": "number",
+  "BESKST13": "text",
   "EKSD": "date",
   "ATC": "text",
   "ATC1": "text",
@@ -841,6 +857,11 @@
      "STATSB",
      "Statsborgerskab",
      "Citizenship, country codes: Danish (5100) or the country of origin. Nobody changes citizenship."
+    ],
+    [
+     "FOEDREG_KODE",
+     "Kode for personens fødselsregistreringssted.",
+     "Where the birth was registered, four characters. In the real register mostly a parish (7001 to 9348), also a municipality (0101 to 0961) or, for immigrants, a country (5104 to 5902). STYLISED: the sandbox has no parishes. Immigrants have their country of origin; everyone else has a municipality with a 0 in front: the one the family lives in at the end of the year of birth, or, for people born before 2008, the one they live in at the end of 2007. In Southern Jutland the real register has the codes of civil registrars (0501 to 0545 and 0571 before 2007, 4001 to 4007 after), which the sandbox does not imitate: 0510, 0530 and 0540 are municipalities here."
     ]
    ]
   },
@@ -878,6 +899,11 @@
      "IG_VFRA",
      "Påbegyndelsestidspunkt for igangværende uddannelse",
      "Date the education in progress began."
+    ],
+    [
+     "IGINSTNR",
+     "Institutionsnummer, igangværende uddannelse",
+     "Number of the institution of the education in progress, six characters; empty if none. STYLISED: made-up institutions, not numbers of the real institution register. The first three characters are the municipality the student lives in when the education is first seen, the fourth is the level of the education and the last two are one of two institutions; the number stays the same until the education ends."
     ]
    ]
   },
@@ -1030,6 +1056,41 @@
      "DISPON_NY",
      "Indkomst efter skat og renter",
      "Old disposable income, up to 2013 only. Equal to DISPON_13 here."
+    ],
+    [
+     "PERSONINDK",
+     "Personindkomst i alt uden formueindkomst, og før fradrag af arbejdsmarkedsbidrag og særlig pensionsbidrag.",
+     "Personal income without capital income. Here ERHVERVSINDK_13 + OFF_OVERFORSEL_13 + PRIVAT_PENSION_13, the documented sum from 2014 without its residual income (RESUINK_13), which the sandbox does not have."
+    ],
+    [
+     "INDESTPI",
+     "Indestående i pengeinstitutter mv., kursværdi af obligationer og pantebreve i depot pr. 31. december",
+     "Bank deposits, bonds and mortgage deeds together: BANKAKT + OBLAKT + PANTAKT, as documented from 2013."
+    ],
+    [
+     "DAGPENGE_KONTANT_13",
+     "Dagpenge og kontanthjælp mv. ialt",
+     "Unemployment benefits, cash benefits, sickness and leave benefits. One of the three parts of OFF_OVERFORSEL_13. STYLISED: a person's public transfers are all of one part: public pensions for people whose status in AKM is 321, 322 or 323 and for others aged 65 or more, other transfers for people in education (310), and this part for everyone else."
+    ],
+    [
+     "OFFPENS_EFTERLON_13",
+     "førtids- og folkepenion, varmehjælp, efterløn og fleksydelse.",
+     "Public pensions and early retirement pay; a part of OFF_OVERFORSEL_13. STYLISED, see DAGPENGE_KONTANT_13."
+    ],
+    [
+     "OVRIG_OVERFORSEL_13",
+     "Andre overførsler. SU, boligstøtte, grøn check og børnetilskud.",
+     "Other transfers, among them student grants; a part of OFF_OVERFORSEL_13. STYLISED, see DAGPENGE_KONTANT_13: only people in education have it here, although child and housing benefits belong to it."
+    ],
+    [
+     "QEFTLON",
+     "Efterløn, overgangsydelse og(fra2008 flexydelse)",
+     "Early retirement pay. STYLISED: OFFPENS_EFTERLON_13 for people whose status in AKM is 323, otherwise 0."
+    ],
+    [
+     "STIP",
+     "Stipendier fra Statens Uddannelsesstøtte - SU",
+     "Student grants. STYLISED: equal to OVRIG_OVERFORSEL_13."
     ]
    ]
   },
@@ -1092,6 +1153,16 @@
      "ANSDAGE_2008",
      "Antal dage i jobbet",
      "Days in the job in the year."
+    ],
+    [
+     "BREDT_LOEN_BELOEB",
+     "Bredt lønbeløb",
+     "Wages with fringe benefits and ATP contributions on top of the narrow amount. The job's months in BFL (AJO_BREDT_LOENBELOEB) add up to it. STYLISED: each month's narrow amount plus 0 to 4%, rounded to whole kroner."
+    ],
+    [
+     "BRED_TIMELOEN",
+     "Timeløn (bredt lønbeløb)",
+     "Hourly wage: BREDT_LOEN_BELOEB divided by LOENTIMER, as documented; the broad wage itself is STYLISED."
     ]
    ]
   },
@@ -1139,6 +1210,11 @@
      "FILIAL",
      "Antal arbejdssteder i firmaet (max. 9)",
      "Number of workplaces in the firm, at most 9."
+    ],
+    [
+     "ENDNEDL",
+     "Endelig nedlæggelse af arbejdssted",
+     "Whether the workplace is closed for good in the following year: 0 no, 1 yes. The real variable follows the identity of the workplace into the next year; the sandbox puts 1 when the workplace has no employees in November of any later year, up to 2025."
     ]
    ]
   },
@@ -1161,6 +1237,21 @@
      "ARLEDGR_NETTO",
      "Årsledighedsgrad (nettoledighed)",
      "The same without the time in activation, so never more than ARLEDGR_BRUTTO."
+    ],
+    [
+     "KON",
+     "Køn",
+     "Sex: 1 man, 2 woman. KOEN in BEF."
+    ],
+    [
+     "ALDERNOV",
+     "Alder beregnet ultimo november",
+     "Age in whole years at the end of November; here on the last working day of November. Empty for a child born after that day."
+    ],
+    [
+     "SAMLET_SMALT_LOEN_BELOEB",
+     "Samlet smal løn i året",
+     "The person's wages in the year. Here the sum of SMALT_LOEN_BELOEB over the person's jobs in IDAN; the documentation gives only the label."
     ]
    ]
   },
@@ -1188,6 +1279,11 @@
      "NACE_DB07_13",
      "Branche for væsentligste beskæftigelse",
      "Industry of the main job, six-digit DB07 code."
+    ],
+    [
+     "BESKST13",
+     "Kode for personens væsentligste indkomst-kilde (INDKOMST/AKM)",
+     "Main source of income in the year, two characters: 01 self-employed, 04 employee, 07 pensioner, 08 other, 09 early retirement, 10 unemployed for at least half the year (ARLEDGR_NETTO 500 or more), 11 recipient of sickness, leave or other benefits, 12 cash benefits. The real variable also has 02, 03, 05, 06 and 99. STYLISED: 10 goes by the unemployment, the rest is read off SOCIO13 (114 is 01; 131 to 139 are 04; 321 and 322 are 07; 323 is 09; 220 is 11; 330 is 12); people in education, others and children under 15 get 08."
     ]
    ]
   },
@@ -7918,6 +8014,6 @@
  },
  "stata": {
   "files": 261,
-  "zip_mb": 53.6
+  "zip_mb": 56.6
  }
 }
