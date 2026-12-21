@@ -2124,17 +2124,17 @@ SB_LIGHTS_JS = """    <script>
         var ctx = c.getContext('2d'), last = 0, timer = null, golden = Math.PI * (3 - Math.sqrt(5));
         for (var i = 0; i < n; i++) last = Math.max(last, parseInt(born[i], 36));
         function draw(t) {
-            var size = c.width, mid = size / 2, R = mid - 10, alive = 0;
+            var size = c.width, mid = size / 2, R = mid - 16, alive = 0;
             ctx.clearRect(0, 0, size, size);
             for (var i = 0; i < n; i++) {
                 var b = parseInt(born[i], 36), g = parseInt(gone[i], 36);
                 if (b > t || (g && g <= t)) continue;
                 alive++;
                 var r = R * Math.sqrt((i + 0.5) / n), a = i * golden, fresh = b === t && t > 0;
-                ctx.globalAlpha = fresh ? 1 : 0.5 + 0.45 * ((i * 7919) % 97) / 96;
-                ctx.fillStyle = fresh ? '#ffffff' : i % 5 ? '#a2deed' : '#d1eff7';
+                ctx.globalAlpha = fresh ? 1 : 0.35 + 0.5 * ((i * 7919) % 97) / 96;
+                ctx.fillStyle = fresh ? '#e4572e' : i % 5 ? '#3375b1' : '#03045e';
                 ctx.beginPath();
-                ctx.arc(mid + r * Math.cos(a), mid + r * Math.sin(a), fresh ? 2.6 : 1.7, 0, 6.2832);
+                ctx.arc(mid + r * Math.cos(a), mid + r * Math.sin(a), fresh ? 4.4 : 2.6, 0, 6.2832);
                 ctx.fill();
             }
             year.textContent = y0 + t;
@@ -2271,16 +2271,18 @@ def build_sandbox():
                 <p class="hero-lead">A made-up town of {S['start']:,} people who live through the years {y0} to {y1}. They are born, move, pair up, study, earn and die, and each event leaves rows in files shaped like Statistics Denmark's research registers, with the real dataset names, variable names and codes. Use it to write and test code before you sit at the research machine.</p>
                 <p class="dl"><a class="dl-btn" href="files/sandbox/dst-sandbox-v{S['version']}-stata.zip" download>Download for Stata</a> <a class="dl-btn" href="files/sandbox/dst-sandbox-v{S['version']}.zip" download>Download as CSV</a></p>
                 <p class="muted sb-ver">Version {S['version']}: {S['n_files']} files. Stata {S['stata']['zip_mb']} MB, CSV {S['zip_mb']} MB. The <a href="{SB_CODE}" target="_blank" rel="noopener">code that makes them</a> is on GitHub.</p>
+                <dl class="stats sb-stats">{st}</dl>
                 <p class="note">Nobody in these files exists, and results from them say nothing about Denmark. The simulation runs on published StatBank tables only; no microdata were used.</p>
             </div>
             <div class="sb-town">
-                <canvas id="sb-lights" width="760" height="760" role="img" aria-label="The people of the sandbox as points of light, year by year" title="Play again" data-born="{L['born']}" data-gone="{L['gone']}" data-y0="{y0 - 1}"></canvas>
+                <canvas id="sb-lights" width="1400" height="1400" role="img" aria-label="The people of the sandbox as points of light, year by year" title="Play again" data-born="{L['born']}" data-gone="{L['gone']}" data-y0="{y0 - 1}"></canvas>
                 <p class="sb-town-read"><b id="sb-lights-year">{y1}</b> <span id="sb-lights-n">{S['by_year'][-1]['population']:,}</span> people</p>
                 <p class="sb-town-cap">Each light is one person: the oldest in the middle, newborns at the rim. A light goes out when the person dies.</p>
             </div>
         </div>
+    </section>
+    <section class="section sb-after">
         <div class="container">
-            <dl class="stats sb-stats">{st}</dl>
             <p class="sb-sum">Over the {n_years} years the town sees {ev['births']:,} births, {ev['deaths']:,} deaths, {ev['weddings']:,} weddings, {ev['divorces']:,} divorces and {ev['moves']:,} moves between municipalities, and people change workplace {ev['job_changes']:,} times and redeem {ev['prescriptions']:,} prescriptions.</p>
             <p class="sb-jump">{jump}</p>
         </div>
