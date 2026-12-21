@@ -1,4 +1,4 @@
-# DST sandbox, version 0.6
+# DST sandbox, version 0.7
 
 A made-up population of 10,000 people, written out as files shaped like Statistics Denmark's research registers.
 Nobody in these files exists. The point is to let you write and test code against files with the real dataset names,
@@ -19,10 +19,25 @@ Do not use the sandbox to learn about Denmark. Results from it mean nothing.
 | `AKM200812.csv` ... `AKM202512.csv` | Labour-market status, occupation and industry | one per person |
 | `LMDB200812.csv` ... `LMDB202512.csv` | Prescriptions redeemed at a pharmacy | one per prescription |
 | `DOD2025.csv` | Deaths 2008 to 2025 | one per death |
+| `RAS200811.csv` ... `RAS202411.csv` | Labour-market status at the end of November | one per person for the main status, plus one per further job |
+| `BFL200812.csv` ... `BFL202512.csv` | Employee jobs month by month | one per job and calendar month |
+| `FIRM2008.csv` ... `FIRM2022.csv` | Firms | one per firm |
+| `KRSI200812.csv` ... `KRSI202512.csv` | Charges | one per charge |
+| `KRAF200812.csv` ... `KRAF202512.csv` | Decisions in criminal cases | one per decision |
+| `KRKO200812.csv` ... `KRKO202512.csv` | Further charges decided with a main case | one per further charge |
+| `REAL2012.csv` ... `REAL2025.csv` | Mortgage-credit loans | one per borrower and loan |
+| `T_TUMOR2025.csv` | The cancer register: tumours diagnosed 2008 to 2025 | one per tumour |
 | `variables.csv` | Every variable, Statistics Denmark's label and what the sandbox puts there | |
 | `hfaudd_levels.csv`, `kom.csv` | Level of each education code; municipality names, regions and groups of municipalities | |
 
 Comma-separated, one header row, dates as `YYYY-MM-DD`, empty field for missing. `PNR` links everything.
+
+Every register comes as one file per year, as at Statistics Denmark. What differs is what a row covers: a person or
+a firm for the year (`BEF`, `IND`, `AKM`, `IDAP`, `UDDA`, `FIRM`), a job or a loan for the year (`IDAN`, `REAL`), a
+person's status at the end of November (`RAS`), a job in one calendar month (`BFL`), or a dated event (`LMDB`, `DOD`,
+`KRSI`, `KRAF`, `T_TUMOR`). In the real registers `BEF` also comes quarterly; the sandbox writes only the file for
+December. `DOD` and `T_TUMOR` are one file for all years; the real cancer table is `t_tumor`, with no year in its name.
+`RAS`, `BFL`, `KRSI`, `KRAF`, `KRKO`, `REAL` and `T_TUMOR` have more than one row per person in a file.
 
 The Stata download holds the same content as `.dta` files, shaped the way most replication code expects: variable
 names in lower case, one file per register and year named `bef2008.dta`, `ind2008.dta` and so on, dates as Stata
@@ -36,7 +51,7 @@ and rural. People settle so that each five-year age group is spread over the fiv
 table for the year, and people with more education and higher earnings potential lean towards the groups where
 education and incomes are higher. Regions (`REG`) are not steered directly, only through the municipalities. Employment
 at the end of November and unemployment follow the published rates of each group and each region.
-`files/sandbox/dst-sandbox-v0.6-dashboard.csv` holds the yearly rates shown on the page (unemployment, employment,
+`files/sandbox/dst-sandbox-v0.7-dashboard.csv` holds the yearly rates shown on the page (unemployment, employment,
 income, births, deaths, marriages, age and education), for the sandbox and for Denmark, by group and by region.
 
 ## How it is made
@@ -53,6 +68,19 @@ PAAROE35 (prescriptions by type of medicine, age and sex), BEV107 (births and de
 AULP01 and RAS400 (unemployment and the labour force), RAS201 (employment at the end of November), LABY03, LABY06 and
 LABY19A (the groups of municipalities, and income and education in each), VIE325 and INDKP101 (marriages and income by
 municipality, for the dashboard). No microdata were used at any point.
+
+Seven of the registers added in version 0.7 (`RAS`, `BFL`, `FIRM`, `KRSI`, `KRAF`, `KRKO`, `REAL`) are made by `more_registers.py`
+from the lives, jobs and incomes already simulated, with random draws of their own, so the earlier files do not change.
+Their published tables are downloaded by `fetch_more.py` into `calibration_more.json`: GF2, GF3 and GF5 (firms, full-time
+employees, turnover and accounts by industry, size and legal form), STRAF40 (decisions by offence, age, sex and kind of
+decision) and DNRUDDKS (mortgage loans by kind of rate and instalments). The code lists they use are
+the value sets on Statistics Denmark's documentation pages, saved with each page's address in `more_codes.json`.
+
+The cancer register (`T_TUMOR`) is not one of Statistics Denmark's registers: it belongs to the Danish Health Data
+Authority. `cancer_register.py` makes it from three public files of the authority, read by `fetch_cancer.py` into
+`cancer.json`: its documentation of the table `t_tumor` (variables, code lists and the ICD-10 codes in use, with the
+dates each code is valid) and its yearly reports "Nye kræfttilfælde i Danmark" for 2016 and 2024 (new cases by sex,
+group of cancers and year, 2007 to 2024, and by age for 2024).
 
 Variable names, labels and codes follow Statistics Denmark's research variable lists and the TIMES documentation.
 The education codes are real codes; the sex and origin codes were checked against published replication code.
@@ -136,6 +164,53 @@ This is a check of names, types and values. No package's code has been run on th
   are not linked to illness or income.
 - Set by hand for prescriptions: that four in five people keep their place from year to year, that a person mostly
   gets the same drug again, and the number of packages.
+- `RAS`: who is unemployed at the end of November is drawn from the share of the year the person was unemployed, and
+  everyone with `AKM` status 210 counts as unemployed; the other statuses follow the person's `AKM` status. Only 19 of
+  the 44 status codes are used. The people are those in `BEF` on 31 December without children born in December, so
+  people who died in December are missing. Employment at the end of November is exactly that of `IDAN`, and wages and
+  hours are `IDAN`'s; the real registers do not agree that neatly.
+- `BFL`: a job runs without breaks from its first day to its last, and wages and hours are spread evenly over its days,
+  so every month looks alike. A job's months add up to its year in `IDAN` exactly, which Statistics Denmark does not
+  promise for the real registers. Occupations are DISCO-08 in every year; the real registers use older codes before 2010. The broad wage is the narrow wage plus a share set by hand, and hours are imputed for 3
+  in 100 jobs. Statistics Denmark's pages do not say whether the real amounts are in kroner or øre; here they are kroner.
+- `FIRM`: turnover and total assets are the published amount per full-time employee in the firm's industry times a
+  factor that stays with the firm; fixed assets and equity are parts of the assets by the industry's published shares.
+  Nothing links them to the firm's wages. Accounts are published to 2013; later years follow turnover. Value added, profit for the year and exports are not there. Legal form uses one
+  code for each published group of forms. A firm is known only through its workplaces and owners in the sandbox.
+- Crime: who is charged and convicted is set by hand (a leaning that stays with the person, and twice the chance after a
+  decision in the last two years); it does not depend on income, education or family. Sentence lengths, fines, the time
+  from offence to charge to decision, and how many further charges a case has are set by hand. Every decision has one
+  charge, a further charge gets the decision of its main case, appeals do not exist, and case numbers carry no
+  information. Before 2020 the detailed offence code is drawn evenly among the codes of its group that Statistics
+  Denmark's list does not mark as out of use; the list does not say when each code came into use. Where the published
+  table gives several kinds of decision together (211 and 212, 411 to 414), they are split by hand.
+- `REAL`: Statistics Denmark's list names this register's variables without describing them. What each variable means
+  here is read from the code of six papers and is not verified; `RBTYPE`, `VALUTA`, `RSTSEP45` and `RSTJN105` are left
+  out because their meaning is not clear, and so are eight names that one paper asks for and Statistics Denmark's list
+  does not have (`HOVEDOBL`, `KURSHVD` and others from an older delivery). `AFSTART`, `AFSLUT` and `RLOFTUDL` are numbers
+  of the form DDMMYYYY, as most of the papers' code reads them; `LAANDATO` is a date. A loan starts at the mortgage-bond debt in `IND` and then follows its own
+  course, so `RESTOBL` and `OBLGAELD` agree only in the year the loan is taken out. A loan gets a new number when it is
+  refinanced, when its borrowers change and when they move to another municipality, which is more often than real loans
+  do: about three in ten borrowers have a new loan number each year. The real register's change of source and of loan
+  numbers between 2018 and 2019 is not there. Interest rates, fees, the 8% yearly chance of refinancing and the 3%
+  yearly instalment are set by hand.
+- `T_TUMOR`: how many tumours there are of each group of cancers follows the published numbers by sex and year, with
+  the age pattern of 2024 in every year. Who gets one is set by hand: someone who dies within five years is six times
+  as likely to be the one diagnosed, so the cancer register and the death register hang together, but nothing else
+  about a person matters. Within a group every valid ICD-10 code is equally likely, apart from secondary cancers, which
+  are left out. So the groups' numbers are right and the sites inside a group are not: kidney cancer, for one, is far
+  too rare among the urinary cancers and cancer of the windpipe far too common among the lung cancers. The authority
+  publishes counts by site (Bilagstabel 19 of the 2024 report), which are not used yet. Stage and basis of diagnosis are shares set by hand. Morphology, laterality, sex, region and the
+  authority's own groupings are left out because the documentation does not give enough to fill them in. Only the
+  cancers the yearly report counts are there; the real table also holds basal cell skin cancer, carcinoma in situ and
+  other tumours. The authority has announced a new data model for the register with new variable names; the sandbox
+  follows the documentation of `t_tumor`.
+- Industry sections: `classifications.json` lists the DB07 codes under the section letters of a later edition of the
+  classification (there P is public administration and Q education; in DB07 they are O and P). Since version 0.3 the
+  jobs part has matched those letters with DB07's in the published table of employees by industry, so from section J on
+  the sandbox's workplaces are spread over industries wrongly: too many in education, too few in health, for example.
+  The codes themselves are valid DB07 codes. `FIRM` works its sections out from the codes and is not affected, but its
+  firms inherit the workplaces' industries. Not fixed in 0.7, because it would change `IDAN`, `IDAS` and `AKM`.
 - Many variables of the real registers are missing, and so are all other registers.
 
 ## What decides the next variables
@@ -148,6 +223,8 @@ because that table showed papers use them most.
 
 ## Versions
 
+- 0.7: eight more registers: `RAS`, `BFL`, `FIRM`, `KRSI`, `KRAF`, `KRKO`, `REAL` and the cancer register (`T_TUMOR`).
+  Nothing in the earlier files changed. The download is larger, mostly because of `BFL` (1.2 million rows).
 - 0.6: employment at the end of November follows the published share by sex and age, by group of municipalities and by
   region, so some people with wages no longer have a main job in November. Unemployment is steered by region too.
   People, families, where they live, education, incomes, wealth, prescriptions and deaths are those of 0.5; unemployment
@@ -166,8 +243,10 @@ because that table showed papers use them most.
 
 ```
 python3 sandbox/fetch_calibration.py   # only to refresh the published tables
-python3 sandbox/generate.py            # writes sandbox/out/, files/sandbox/dst-sandbox-v0.6.zip and data/sandbox.json
-python3 sandbox/export_stata.py        # writes the Stata files and files/sandbox/dst-sandbox-v0.6-stata.zip (needs pandas)
+python3 sandbox/fetch_more.py          # the same for the registers added in 0.7, and their code lists
+python3 sandbox/fetch_cancer.py <dir>  # the cancer register's documentation and published counts (needs openpyxl and pdftotext)
+python3 sandbox/generate.py            # writes sandbox/out/, files/sandbox/dst-sandbox-v0.7.zip and data/sandbox.json
+python3 sandbox/export_stata.py        # writes the Stata files and files/sandbox/dst-sandbox-v0.7-stata.zip (needs pandas)
 ```
 
 Python 3.12 or later. `generate.py` needs only the standard library; the same seed gives the same files.

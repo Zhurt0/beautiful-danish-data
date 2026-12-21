@@ -6,14 +6,14 @@
    "split": "train",
    "statements": 1803,
    "statements_touching_a_register": 199,
-   "pass_rate_of_register_statements": 0.668,
-   "pass_rate_of_all_statements": 0.963,
+   "pass_rate_of_register_statements": 0.94,
+   "pass_rate_of_all_statements": 0.993,
    "share_of_statements_before_the_first_failure_in_their_script": 0.074,
    "scripts": 2,
    "scripts_with_a_failure": 1,
    "errors_by_class": {
-    "file not found": 62,
-    "variable not found": 4
+    "file not found": 3,
+    "variable not found": 9
    },
    "first_failures": [
     {
@@ -26,11 +26,11 @@
      "resolved": "script"
     }
    ],
-   "conditions": 67,
-   "conditions_alive": 62,
-   "conditions_not_evaluable": 33,
-   "conditions_without_year_branches": 12,
-   "alive_without_year_branches": 9,
+   "conditions": 81,
+   "conditions_alive": 68,
+   "conditions_not_evaluable": 32,
+   "conditions_without_year_branches": 26,
+   "alive_without_year_branches": 15,
    "facts": 345,
    "facts_by_role": {
     "reference": 288,
@@ -38,24 +38,28 @@
     "restriction": 5,
     "constraint": 1
    },
-   "liveness": 0.925,
+   "liveness": 0.84,
    "dead_by_class": {
-    "key never duplicated": 3,
-    "year branch never reached": 2
+    "key never duplicated": 4,
+    "year branch never reached": 2,
+    "variable never missing": 2,
+    "threshold never crossed": 2,
+    "always true: the other side never happens": 1,
+    "code value never present": 2
    }
   },
   "bertheau2023": {
    "split": "train",
    "statements": 2824,
    "statements_touching_a_register": 108,
-   "pass_rate_of_register_statements": 0.324,
-   "pass_rate_of_all_statements": 0.974,
+   "pass_rate_of_register_statements": 0.333,
+   "pass_rate_of_all_statements": 0.975,
    "share_of_statements_before_the_first_failure_in_their_script": 0.791,
    "scripts": 43,
    "scripts_with_a_failure": 14,
    "errors_by_class": {
-    "file not found": 10,
-    "variable not found": 63
+    "file not found": 8,
+    "variable not found": 64
    },
    "first_failures": [
     {
@@ -208,14 +212,14 @@
    "split": "train",
    "statements": 3731,
    "statements_touching_a_register": 531,
-   "pass_rate_of_register_statements": 0.507,
+   "pass_rate_of_register_statements": 0.508,
    "pass_rate_of_all_statements": 0.93,
    "share_of_statements_before_the_first_failure_in_their_script": 0.527,
    "scripts": 71,
    "scripts_with_a_failure": 25,
    "errors_by_class": {
     "variable not found": 176,
-    "file not found": 86
+    "file not found": 85
    },
    "first_failures": [
     {
@@ -357,7 +361,7 @@
      "file": "ChangingTracksReplication/build/code/2_misc_samples/1_mle/1_firmpanel.sas",
      "line": 10,
      "error_class": "file not found",
-     "detail": "register FIRM is not in the sandbox",
+     "detail": "FIRM asked for 1995-2017, sandbox has 2008-2022",
      "statements_before_it": 3,
      "statements_in_file": 34,
      "resolved": "script"
@@ -467,13 +471,13 @@
    "split": "train",
    "statements": 682,
    "statements_touching_a_register": 223,
-   "pass_rate_of_register_statements": 0.422,
-   "pass_rate_of_all_statements": 0.811,
+   "pass_rate_of_register_statements": 0.561,
+   "pass_rate_of_all_statements": 0.856,
    "share_of_statements_before_the_first_failure_in_their_script": 0.138,
    "scripts": 10,
    "scripts_with_a_failure": 8,
    "errors_by_class": {
-    "file not found": 62,
+    "file not found": 31,
     "variable not found": 67
    },
    "first_failures": [
@@ -490,7 +494,7 @@
      "file": "code/clean_2_prison_sentence.do",
      "line": 9,
      "error_class": "file not found",
-     "detail": "register KRAF is not in the sandbox",
+     "detail": "KRAF asked for 1980-2018, sandbox has 2008-2025",
      "statements_before_it": 3,
      "statements_in_file": 31,
      "resolved": "script"
@@ -499,7 +503,7 @@
      "file": "code/clean_3_crime_charges.do",
      "line": 9,
      "error_class": "file not found",
-     "detail": "register KRSI is not in the sandbox",
+     "detail": "KRSI asked for 1980-2018, sandbox has 2008-2025",
      "statements_before_it": 3,
      "statements_in_file": 68,
      "resolved": "script"
@@ -550,11 +554,11 @@
      "resolved": "script"
     }
    ],
-   "conditions": 40,
-   "conditions_alive": 10,
-   "conditions_not_evaluable": 8,
-   "conditions_without_year_branches": 35,
-   "alive_without_year_branches": 9,
+   "conditions": 57,
+   "conditions_alive": 17,
+   "conditions_not_evaluable": 4,
+   "conditions_without_year_branches": 52,
+   "alive_without_year_branches": 16,
    "facts": 429,
    "facts_by_role": {
     "reference": 370,
@@ -562,12 +566,12 @@
     "restriction": 15,
     "constraint": 4
    },
-   "liveness": 0.25,
+   "liveness": 0.298,
    "dead_by_class": {
-    "key never duplicated": 8,
+    "key never duplicated": 12,
     "year branch always taken: the other side never happens": 4,
-    "variable never missing": 5,
-    "code value never present": 11,
+    "variable never missing": 10,
+    "code value never present": 12,
     "threshold never crossed": 2
    }
   },
@@ -575,14 +579,14 @@
    "split": "train",
    "statements": 996,
    "statements_touching_a_register": 133,
-   "pass_rate_of_register_statements": 0.278,
-   "pass_rate_of_all_statements": 0.904,
+   "pass_rate_of_register_statements": 0.474,
+   "pass_rate_of_all_statements": 0.93,
    "share_of_statements_before_the_first_failure_in_their_script": 0.208,
    "scripts": 7,
    "scripts_with_a_failure": 6,
    "errors_by_class": {
-    "file not found": 71,
-    "variable not found": 25
+    "file not found": 33,
+    "variable not found": 37
    },
    "first_failures": [
     {
@@ -615,8 +619,8 @@
     {
      "file": "data/Programs/13a--Sample-selection.do",
      "line": 19,
-     "error_class": "file not found",
-     "detail": "register RAS is not in the sandbox",
+     "error_class": "variable not found",
+     "detail": "RAS.ARBGNR",
      "statements_before_it": 9,
      "statements_in_file": 122,
      "resolved": "package"
@@ -640,18 +644,18 @@
      "resolved": "package"
     }
    ],
-   "conditions": 44,
-   "conditions_alive": 16,
+   "conditions": 45,
+   "conditions_alive": 17,
    "conditions_not_evaluable": 14,
-   "conditions_without_year_branches": 17,
-   "alive_without_year_branches": 14,
+   "conditions_without_year_branches": 18,
+   "alive_without_year_branches": 15,
    "facts": 346,
    "facts_by_role": {
     "reference": 315,
     "restriction": 14,
     "repair": 17
    },
-   "liveness": 0.364,
+   "liveness": 0.378,
    "dead_by_class": {
     "year branch never reached": 21,
     "year branch always taken: the other side never happens": 4,
@@ -662,8 +666,8 @@
  },
  "dead_conditions_all_papers": {
   "variable never missing": {
-   "conditions": 8,
-   "papers": 3
+   "conditions": 15,
+   "papers": 4
   },
   "year branch never reached": {
    "conditions": 92,
@@ -674,16 +678,20 @@
    "papers": 4
   },
   "threshold never crossed": {
-   "conditions": 3,
-   "papers": 2
+   "conditions": 5,
+   "papers": 3
   },
   "key never duplicated": {
-   "conditions": 13,
+   "conditions": 18,
    "papers": 3
   },
+  "always true: the other side never happens": {
+   "conditions": 1,
+   "papers": 1
+  },
   "code value never present": {
-   "conditions": 15,
-   "papers": 3
+   "conditions": 18,
+   "papers": 4
   }
  },
  "largest_gaps": [
@@ -692,21 +700,14 @@
    "what": "register FAIN is not in the sandbox",
    "papers": 2,
    "which": "jensen2025 kleven2019",
-   "statements": 16
+   "statements": 17
   },
   {
    "error_class": "variable not found",
    "what": "IND.ERHVERVSINDK_GL",
    "papers": 2,
    "which": "jensen2025 kleven2019",
-   "statements": 5
-  },
-  {
-   "error_class": "file not found",
-   "what": "register FIRM is not in the sandbox",
-   "papers": 2,
-   "which": "bertheau2023 humlum2025",
-   "statements": 4
+   "statements": 6
   },
   {
    "error_class": "variable not found",
@@ -714,20 +715,6 @@
    "papers": 1,
    "which": "humlum2025",
    "statements": 141
-  },
-  {
-   "error_class": "file not found",
-   "what": "register REAL is not in the sandbox",
-   "papers": 1,
-   "which": "andersen2020",
-   "statements": 60
-  },
-  {
-   "error_class": "file not found",
-   "what": "register RAS is not in the sandbox",
-   "papers": 1,
-   "which": "kleven2019",
-   "statements": 51
   },
   {
    "error_class": "file not found",
@@ -746,13 +733,6 @@
   {
    "error_class": "variable not found",
    "what": "AKM.BESKST",
-   "papers": 1,
-   "which": "jensen2025",
-   "statements": 16
-  },
-  {
-   "error_class": "file not found",
-   "what": "register KRAF is not in the sandbox",
    "papers": 1,
    "which": "jensen2025",
    "statements": 16
@@ -780,6 +760,13 @@
   },
   {
    "error_class": "variable not found",
+   "what": "IDAP.PSTILL",
+   "papers": 1,
+   "which": "kleven2019",
+   "statements": 11
+  },
+  {
+   "error_class": "variable not found",
    "what": "IDAP.KON",
    "papers": 1,
    "which": "bertheau2023",
@@ -798,27 +785,6 @@
    "papers": 1,
    "which": "jensen2025",
    "statements": 10
-  },
-  {
-   "error_class": "file not found",
-   "what": "register KRSI is not in the sandbox",
-   "papers": 1,
-   "which": "jensen2025",
-   "statements": 10
-  },
-  {
-   "error_class": "file not found",
-   "what": "register KRKO is not in the sandbox",
-   "papers": 1,
-   "which": "jensen2025",
-   "statements": 9
-  },
-  {
-   "error_class": "variable not found",
-   "what": "IDAP.PSTILL",
-   "papers": 1,
-   "which": "kleven2019",
-   "statements": 9
   },
   {
    "error_class": "variable not found",
@@ -861,6 +827,48 @@
    "papers": 1,
    "which": "bertheau2023",
    "statements": 5
+  },
+  {
+   "error_class": "variable not found",
+   "what": "IDAS.BRANCHE1",
+   "papers": 1,
+   "which": "bertheau2023",
+   "statements": 5
+  },
+  {
+   "error_class": "variable not found",
+   "what": "AKM.BESKST13",
+   "papers": 1,
+   "which": "jensen2025",
+   "statements": 5
+  },
+  {
+   "error_class": "variable not found",
+   "what": "IDAN.BREDT_LOEN_BELOEB",
+   "papers": 1,
+   "which": "jensen2025",
+   "statements": 5
+  },
+  {
+   "error_class": "variable not found",
+   "what": "IDAN.JOBLON",
+   "papers": 1,
+   "which": "bertheau2023",
+   "statements": 4
+  },
+  {
+   "error_class": "variable not found",
+   "what": "IND.PERINDKIALT",
+   "papers": 1,
+   "which": "bertheau2023",
+   "statements": 4
+  },
+  {
+   "error_class": "variable not found",
+   "what": "IDAS.EJERKO",
+   "papers": 1,
+   "which": "bertheau2023",
+   "statements": 4
   }
  ]
 }

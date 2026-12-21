@@ -10,14 +10,18 @@ Output: sandbox/out/*.csv, files/sandbox/dst-sandbox-v<version>.zip and data/san
 the dataset and variable names of Statistics Denmark's research registers (BEF, UDDA, IND, IDAN, IDAS, IDAP, AKM, LMDB, DOD).
 
 Run: python3 sandbox/generate.py      (standard library only; the same seed gives the same files)"""
-import csv, datetime, io, json, math, os, random, zipfile
+import csv, datetime, io, json, math, os, random, re, sys, zipfile
 from collections import Counter, defaultdict
 from statistics import NormalDist
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import more_registers as MORE   # the registers added in version 0.7
+import cancer_register as CAN   # and the cancer register
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 C = json.load(open(os.path.join(HERE, "calibration.json")))
-VERSION, N0, SEED = "0.6", 10_000, 20080101
+VERSION, N0, SEED = "0.7", 10_000, 20080101
 Y0, Y1 = C["years"]
 R = random.Random(SEED)
 RX = random.Random(SEED + 2)   # everything added after version 0.1 draws from here, so the people, events and incomes of 0.1 stay the same
@@ -154,9 +158,11 @@ SCHEMA = {
 # How each variable is stored. Replication code treats these as text (compares them with quoted values, takes substrings,
 # or has to destring them) or as dates (applies date functions); everything else is a number. sandbox/conformance.py
 # collects that evidence and the run stops if a type here disagrees with it, unless the variable is listed as MIXED.
-TEXT = {"PNR", "MOR_ID", "FAR_ID", "AEGTE_ID", "E_FAELLE_ID", "CIVST", "ARBNR", "CVRNR", "LBNR", "TYPE_2008", "DISCO_KODE", "DISCO08_ALLE_INDK_13",
+SCHEMA.update(MORE.SCHEMA)
+SCHEMA.update(CAN.SCHEMA)
+TEXT = MORE.TEXT | CAN.TEXT | {"PNR", "MOR_ID", "FAR_ID", "AEGTE_ID", "E_FAELLE_ID", "CIVST", "ARBNR", "CVRNR", "LBNR", "TYPE_2008", "DISCO_KODE", "DISCO08_ALLE_INDK_13",
         "ATC", "ATC1", "ATC2", "ATC3", "ATC4"}
-DATES = {"FOED_DAG", "BOP_VFRA", "CIV_VFRA", "HF_VFRA", "IG_VFRA", "DODDATO", "EKSD"}
+DATES = MORE.DATES | CAN.DATES | {"FOED_DAG", "BOP_VFRA", "CIV_VFRA", "HF_VFRA", "IG_VFRA", "DODDATO", "EKSD"}
 MIXED = {"KOM": "number here; about as many papers treat it as text", "FAMILIE_ID": "number here; some papers destring it",
          "UDD": "number here; one paper compares it with text", "LBNR": "text here; one paper compares it with a number",
          "E_FAELLE_ID": "text here; one paper compares it with a number", "AEGTE_ID": "text here, as the papers that destring it imply"}
@@ -264,7 +270,7 @@ def new_fam():
 
 class P:
     __slots__ = ("pnr", "sex", "born", "died", "mor", "far", "mom", "dad", "kids", "kom", "bop", "civ", "civd", "partner", "spouse", "aegte",
-                 "home", "fam", "ie", "land", "ez", "level", "path", "perm", "emp", "tr", "se", "own", "cap", "pens", "n", "w", "stb", "hfk", "debt", "inc", "job", "occ", "occl", "nonemp", "selfw", "med", "drug", "k0", "led", "ledn")
+                 "home", "fam", "ie", "land", "ez", "level", "path", "perm", "emp", "tr", "se", "own", "cap", "pens", "n", "w", "stb", "hfk", "debt", "inc", "job", "occ", "occl", "nonemp", "selfw", "med", "drug", "k0", "led", "ledn", "bfl")
 
     def __init__(s, sex, born):
         s.pnr, s.sex, s.born, s.died = new_pnr(sex), sex, born, None
@@ -280,6 +286,7 @@ class P:
         s.inc = s.job = s.occ = s.occl = s.nonemp = s.selfw = None   # this year's incomes, workplace, occupation, status without work
         s.med = s.drug = None   # how prone the person is to each type of medicine, and the usual drug of each type
         s.k0 = None             # the municipality as versions before 0.5 drew it; never written (see 'where people live')
+        s.bfl = None            # the person's share of pension and benefits on top of wages, and six-digit occupations (BFL)
         s.led, s.ledn = (0, 0), False   # this year's unemployment (gross, net) in thousandths of the year, and whether unemployed last year
 
     def age(s, y):   # age on 31 December of year y
@@ -1104,6 +1111,8 @@ SOCIO_EMP = {"1": 131, "2": 132, "3": 133, "4": 134, "5": 134, "6": 134, "7": 13
 # STYLISED: status of people under 60 whose main income is transfers, by age (unemployed, 210, comes from ARLEDGR_NETTO instead)
 NONEMP = {"young": {330: .30, 220: .15, 321: .05, 410: .25}, "prime": {330: .20, 220: .15, 321: .30, 410: .10}}
 WPS = []      # workplaces that are open
+START = {}    # id of a job's row in IDAN -> the day of the year the job starts on (0 is 1 January); for the monthly file, BFL
+WPKOM = {}    # serial number of a workplace -> its municipality
 _nos = set()
 
 
@@ -1249,6 +1258,7 @@ def november(y, living, idan):
 def jobs(y, living):
     """Give everyone with wages a workplace and an occupation, and write the job, workplace and status files for the year."""
     region = lambda k: C["kom"][k][2]
+    START.clear()
     for w in list(WPS):   # some workplaces close
         if y > Y0 and RJ.random() < CLOSE(w.target):
             WPS.remove(w)
@@ -1287,6 +1297,10 @@ def jobs(y, living):
                 spells.append((new, "H", RJ.randint(60, 365) if first else 365))
         wage = p.inc["LOENMV_13"]
         second = round(wage * RJ.uniform(0.05, 0.2)) if RJ.random() < 0.07 and wage > 20000 else 0   # STYLISED: seven in a hundred have a second job
+        begin, at = {}, 0   # spells are in order of time here: the first starts on 1 January, a single short one ends on 31 December
+        for _, kind_, d_ in spells:
+            begin[kind_] = at if len(spells) > 1 else 365 - d_
+            at += d_
         spells.sort(key=lambda sp: sp[1] == "H")   # the main job takes what is left, so it never ends up without pay
         days, rest, paid = sum(d for *_, d in spells), wage - second, []
         for i, (w, kind, d) in enumerate(spells):   # wages follow the days in each job and add up to the year's wages exactly
@@ -1302,6 +1316,8 @@ def jobs(y, living):
             hours = max(1, round(min(1924 * d / 365 * 1.05, amount / hourly(p, y))))
             w.pay += amount
             idan.append([p.pnr, w.arbnr, w.cvr, w.lbnr, kind, int(w.db07), p.occ, amount, hours, round(amount / hours, 2), d])
+            START[id(idan[-1])] = begin.get(kind, 0)
+            WPKOM[w.lbnr] = w.kom
     for p in living:   # the self-employed: a firm of their own
         if p.inc is not None and p.inc["NETOVSKUD_13"] > max(p.inc["LOENMV_13"], 0):
             if p.selfw is None:
@@ -1437,7 +1453,7 @@ def checks(files):
     seen_dead = {r[0]: r[1] for r in files["DOD2025"]}
     sex = {}
     for name, rows in files.items():
-        assert name.startswith("IDAN") or len({r[0] for r in rows}) == len(rows), f"{name}: a person or workplace appears twice"
+        assert name.startswith(("IDAN", "T_TUMOR") + MORE.MANY_ROWS) or len({r[0] for r in rows}) == len(rows), f"{name}: a person or workplace appears twice"
         if name.startswith("BEF"):
             y = int(name[3:7])
             ids = {r[0]: r for r in rows}
@@ -1487,6 +1503,12 @@ def checks(files):
 BIG = {}
 
 
+def name_of(name):
+    """BEF200812 -> ("BEF", 2008), T_TUMOR2025 -> ("T_TUMOR", 2025): the register and the year of a file."""
+    m = re.fullmatch(r"([A-Z_]+)(\d{4})(\d{2})?", name)
+    return m.group(1), int(m.group(2))
+
+
 def main():
     init()
     living = list(ALL)
@@ -1504,17 +1526,22 @@ def main():
         if y <= 2023:
             files[f"IDAS{y}"] = idas
         files[f"AKM{y}12"] = akm
+        MORE.year(sys.modules[__name__], y, living, idan, idas, akm, files, BIG)
         if MED:
             BIG[f"LMDB{y}12"] = lmdb(y, living)   # too many rows to keep as lists: kept as the finished text
         LOG[y]["population"] = len(living)
     files[f"DOD{Y1}"] = sorted([p.pnr, p.died.isoformat()] for p in ALL if p.died is not None)
+    MORE.after(sys.modules[__name__], files, BIG)
+    CAN.after(sys.modules[__name__], files, MORE.rng(sys.modules[__name__], "cancer", 15))
     checks(files)
+    MORE.checks(sys.modules[__name__], files, BIG)
+    CAN.checks(sys.modules[__name__], files, files[f"T_TUMOR{Y1}"])
     conf = conformance(files)
     out = os.path.join(HERE, "out")
     os.makedirs(out, exist_ok=True)
     for f in os.listdir(out):
         os.remove(os.path.join(out, f))
-    header = lambda name: [v[0] for v in SCHEMA["".join(ch for ch in name if ch.isalpha())][3] if in_file(v, int(name.lstrip("ABCDEFGHIJKLMNOPQRSTUVWXYZ")[:4]))]
+    header = lambda name: [v[0] for v in SCHEMA[name_of(name)[0]][3] if in_file(v, name_of(name)[1])]
     texts = {}
     for name, rows in files.items():
         buf = io.StringIO()
@@ -1562,8 +1589,7 @@ def conformance(files):
     have = {v[0]: reg for reg, d in SCHEMA.items() for v in d[3]}
     seen = defaultdict(set)   # values the sandbox produces, for variables with few values
     for name, rows in files.items():
-        reg = "".join(ch for ch in name if ch.isalpha())
-        y = int(name.lstrip("ABCDEFGHIJKLMNOPQRSTUVWXYZ")[:4])
+        reg, y = name_of(name)
         cols = [v[0] for v in SCHEMA[reg][3] if in_file(v, y)]
         for k, c in enumerate(cols):
             if len(seen[c]) <= 40:
@@ -1661,7 +1687,7 @@ def summary(files, living, zpath, conf=None):
     S = {"version": VERSION, "seed": SEED, "start": N0, "years": [Y0, Y1], "people_ever": len(ALL), "zip_mb": round(os.path.getsize(zpath) / 1e6, 1),
          "rows": {k: sum(len(v) for n, v in files.items() if n.startswith(k)) + sum(n_ for n, (_, n_) in BIG.items() if n.startswith(k)) for k in SCHEMA},
          "n_files": len(files) + len(BIG),
-         "tables": C["tables"], "retrieved": C["retrieved"], "conformance": conf, "types": {v[0]: kind(v[0]) for d in SCHEMA.values() for v in d[3]},
+         "tables": {**C["tables"], **MORE.M["tables"]}, "retrieved": C["retrieved"], "conformance": conf, "types": {v[0]: kind(v[0]) for d in SCHEMA.values() for v in d[3]},
          "by_year": [{"year": y, **{k: LOG[y][k] for k in ("population", "births", "deaths", "weddings", "divorces", "moved_in_together", "moved_apart", "left_home", "moves", "job_changes", "workplaces", "prescriptions")}}
                      for y in range(Y0, Y1 + 1)],
          "schema": {reg: {"title": t, "what": w, "files": f, "vars": [list(v[:3]) for v in vs]} for reg, (t, w, f, vs) in SCHEMA.items()}}

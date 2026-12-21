@@ -1,5 +1,5 @@
 {
- "version": "0.6",
+ "version": "0.7",
  "seed": 20080101,
  "start": 10000,
  "years": [
@@ -7,7 +7,7 @@
   2025
  ],
  "people_ever": 11752,
- "zip_mb": 33.5,
+ "zip_mb": 52.8,
  "rows": {
   "BEF": 189764,
   "UDDA": 146759,
@@ -17,9 +17,17 @@
   "IDAP": 169881,
   "AKM": 179764,
   "LMDB": 1633269,
-  "DOD": 1869
+  "DOD": 1869,
+  "RAS": 200373,
+  "BFL": 1203348,
+  "FIRM": 10787,
+  "KRAF": 6564,
+  "KRSI": 6835,
+  "KRKO": 467,
+  "REAL": 42307,
+  "T_TUMOR": 1397
  },
- "n_files": 142,
+ "n_files": 261,
  "tables": {
   "FOLK1A": {
    "title": "Population at the first day of the quarter",
@@ -194,15 +202,49 @@
    "unit": "-",
    "updated": "2026-11-13",
    "used_for": "disposable income by municipality: amount and average for all people"
+  },
+  "GF2": {
+   "title": "General enterprise statistics",
+   "unit": "Number",
+   "updated": "2022-05-11",
+   "used_for": "firms, full-time employees, turnover, wages, assets, equity, result and investment by industry (to 2020)"
+  },
+  "GF3": {
+   "title": "General enterprise statistics",
+   "unit": "-",
+   "updated": "2023-05-03",
+   "used_for": "firms, full-time employees and turnover by industry section and size of firm"
+  },
+  "GF5": {
+   "title": "General enterprise statistics",
+   "unit": "-",
+   "updated": "2023-05-03",
+   "used_for": "firms and full-time employees by industry group and legal form"
+  },
+  "STRAF40": {
+   "title": "Decisions",
+   "unit": "Number",
+   "updated": "2026-04-08",
+   "used_for": "decisions by kind of offence, age and sex, and by kind of offence and kind of decision"
+  },
+  "DNRUDDKS": {
+   "title": "Domestic mortgage loans from mortgage banks",
+   "unit": "m DKK",
+   "updated": "2026-11-26",
+   "used_for": "mortgage loans on owner-occupied homes: fixed or variable rate, with or without instalments (December, from 2013)"
   }
  },
  "retrieved": "2026-12-21",
  "conformance": {
   "packages": 83,
-  "checked": 50,
-  "agree": 48,
+  "checked": 92,
+  "agree": 86,
   "mixed": [
    "FAMILIE_ID",
+   "GF_NACE_DB07",
+   "HOVEDKNT",
+   "RESTOBL",
+   "TERMINER",
    "UDD"
   ],
   "never": {
@@ -303,7 +345,99 @@
   "ATC3": "text",
   "ATC4": "text",
   "APK": "number",
-  "DODDATO": "date"
+  "DODDATO": "date",
+  "PRIMAER_STATUS_KODE": "number",
+  "SOC_STATUS_KODE": "number",
+  "I_BEFOLKNINGEN_KODE": "number",
+  "ALDER_AMR": "number",
+  "BOPAEL_KOM_KODE": "number",
+  "ARB_BEL_KOM_KODE": "number",
+  "SMALT_LOENBELOEB": "number",
+  "AJO_ARBNR_SENR": "text",
+  "AJO_CVR_NR_FRA_PROD_JOB": "text",
+  "AJO_ARB_KOMKODE": "number",
+  "AJO_BRANCHE07": "number",
+  "AJO_JOB_START_DATO": "date",
+  "AJO_JOB_SLUT_DATO": "date",
+  "AJO_SMALT_LOENBELOEB": "number",
+  "AJO_BREDT_LOENBELOEB": "number",
+  "AJO_LOENTIMER": "number",
+  "AJO_INDBERETTEDE_LOENTIMER": "number",
+  "AJO_LOENTIME_KODE": "number",
+  "AJO_FULDTID_BESKAEFTIGET": "number",
+  "VMO_DISCO_KODE": "text",
+  "GF_ANSATTE": "number",
+  "GF_INKLEJER": "number",
+  "GF_AARSV": "number",
+  "GF_LGAGMV": "number",
+  "GF_OMS": "number",
+  "GF_AT": "number",
+  "GF_AAT": "number",
+  "GF_EGUL": "number",
+  "GF_RFEP": "number",
+  "GF_AINV": "number",
+  "GF_BRANCHE": "number",
+  "GF_NACE_DB07": "number",
+  "GF_GR019_DB07": "text",
+  "JUR_VIRK_FORM": "number",
+  "JUR_BEL_KOM_KODE": "number",
+  "JUR_BEL_REGION_KODE": "number",
+  "JOURNR": "text",
+  "AFG_AFGOEDTO": "date",
+  "AFG_GER7": "number",
+  "AFG_AFGTYP3": "number",
+  "AFG_AFGTYPKO": "number",
+  "AFG_AFGALD": "number",
+  "AFG_UBSTRFLG": "number",
+  "AFG_UBSTRFKO": "text",
+  "AFG_BSTRFLGD": "number",
+  "AFG_BSTRFKOD": "text",
+  "AFG_BOEDEBLB": "number",
+  "AFG_KONFSANT": "number",
+  "AFG_STATUS": "number",
+  "SIG_SIGTDTO": "date",
+  "SIG_GER1DTO": "date",
+  "SIG_GER2DTO": "date",
+  "SIG_GER7": "number",
+  "SIG_SIGTALD": "number",
+  "SIG_KONFANT": "number",
+  "KON_KONFJOUR": "text",
+  "KON_GER7": "number",
+  "KON_AFGTYPKO": "number",
+  "LAANNR": "text",
+  "LAANDATO": "date",
+  "EJENDOM": "text",
+  "EJDKOM": "number",
+  "EJDNR": "text",
+  "HOVEDKNT": "number",
+  "RESTOBL": "number",
+  "RENTE": "number",
+  "BIDRAG": "number",
+  "RNTBIND": "number",
+  "RLOFT": "number",
+  "RLOFTUDL": "number",
+  "AFMULIG": "text",
+  "AFSTART": "number",
+  "AFSLUT": "number",
+  "LOBETID": "number",
+  "LTIDREST": "number",
+  "TERMINER": "number",
+  "LTV": "number",
+  "K_CPRNR": "text",
+  "K_TUMORNR": "number",
+  "D_DIAGNOSEDATO": "date",
+  "C_ICD10": "text",
+  "C_TNM_T": "text",
+  "C_TNM_N": "text",
+  "C_TNM_M": "text",
+  "C_MAKROGRUNDLAG": "text",
+  "C_MIKROGRUNDLAG": "text",
+  "D_FDSDATO": "date",
+  "V_DIAGNOSEALDER": "number",
+  "C_KOMMUNE": "text",
+  "C_STATUS": "text",
+  "V_DIAGAAR": "text",
+  "V_DIAGMD": "text"
  },
  "by_year": [
   {
@@ -1123,6 +1257,612 @@
      "DODDATO",
      "Dato for dødsfald",
      "Date of death."
+    ]
+   ]
+  },
+  "RAS": {
+   "title": "Registerbaserede arbejdsstyrkestatistik",
+   "what": "Labour-market status at the end of November: one row per person for the main status, and one more row for each further job. Not one row per person. One file per year",
+   "files": "RAS200811 ... RAS202411",
+   "vars": [
+    [
+     "PNR",
+     "Personnummer",
+     "Person identifier. A person with more than one job has more than one row. Children born in December are not in the file; people who died in December are missing too, which the real register would have."
+    ],
+    [
+     "PRIMAER_STATUS_KODE",
+     "Kode for primær tilknytning til arbejdsmarkedet",
+     "1 the person's main status at the end of November; 0 a further job held at the end of November; 3 a job that did not cover the end of November. Keep 1 to get one row per person."
+    ],
+    [
+     "SOC_STATUS_KODE",
+     "Socioøkonomisk status",
+     "Status: 110 self-employed, 111 self-employed next to a main job; 131 to 135 employee by skill level, 136 level unknown; 137 employee in a further job in November; 138 employee in a job not held in November; 200 unemployed; 316 and 317 maternity and sickness absence from unemployment; 318 cash benefits; 411 disability pension; 412 early retirement; 414 old-age pension; 511 in education; 512 children under 16; 513 others outside the labour force. The other codes of the real list are not used. Worked out from the person's jobs, unemployment and AKM status."
+    ],
+    [
+     "I_BEFOLKNINGEN_KODE",
+     "I befolkningen på referencetidspunktet",
+     "1 in the population at the end of November. Always 1 here: people who live elsewhere are not in the sandbox."
+    ],
+    [
+     "KOEN",
+     "Køn",
+     "Sex: 1 man, 2 woman."
+    ],
+    [
+     "ALDER_AMR",
+     "Alder ultimo måneden",
+     "Age at the end of November."
+    ],
+    [
+     "IE_TYPE",
+     "Indvandrere, efterkommere , personer med dansk oprindelse",
+     "Origin, as in BEF."
+    ],
+    [
+     "OPR_LAND",
+     "Oprindelsesland",
+     "Country of origin, as in BEF."
+    ],
+    [
+     "BOPAEL_KOM_KODE",
+     "Kommunekode for bopælen",
+     "Municipality of residence. The one in BEF on 31 December: moves in December are not simulated apart."
+    ],
+    [
+     "ARBNR",
+     "Arbejdsstedsnummer",
+     "Number of the workplace, as in IDAN. Empty for people without a job."
+    ],
+    [
+     "CVRNR",
+     "CVR-nummer",
+     "Number of the firm, as in IDAN."
+    ],
+    [
+     "ARB_BEL_KOM_KODE",
+     "Arbejdsstedskommune",
+     "Municipality of the workplace. Empty for the self-employed and for people without a job."
+    ],
+    [
+     "ARB_HOVED_BRA_DB07",
+     "Branchekode",
+     "Industry of the workplace, six-digit DB07 code."
+    ],
+    [
+     "DISCO_KODE",
+     "Disco kode for lønmodtagere",
+     "Occupation in the job, four-digit DISCO-08 code in every year, as in the sandbox's IDAN. The real registers use the older DISCO-88 before 2010."
+    ],
+    [
+     "SMALT_LOENBELOEB",
+     "Smalt lønbeløb",
+     "Wages in the job in the year, whole kroner, equal to SMALT_LOEN_BELOEB in IDAN. Statistics Denmark's pages do not say which period and unit the real variable has."
+    ],
+    [
+     "LOENTIMER",
+     "LOENTIMER",
+     "Paid hours in the job in the year, equal to LOENTIMER in IDAN. Statistics Denmark's pages do not say which period the real variable covers."
+    ]
+   ]
+  },
+  "BFL": {
+   "title": "Detaljeret lønmodtagerdata fra e-Indkomst",
+   "what": "Employee jobs month by month: one row per job in a calendar month. One file per year",
+   "files": "BFL200812 ... BFL202512",
+   "vars": [
+    [
+     "PNR",
+     "Personnummer",
+     "Person identifier."
+    ],
+    [
+     "AJO_ARBNR_SENR",
+     "10-cifret identifikationsnummer for et arbejdssted. Nummeret er ikke informationsbærende. Nummeret er entydigt.",
+     "Number of the workplace: ARBNR in IDAN."
+    ],
+    [
+     "AJO_CVR_NR_FRA_PROD_JOB",
+     "Indberetterens CVR-nummer fra prodjob",
+     "Number of the firm: CVRNR in IDAN."
+    ],
+    [
+     "AJO_ARB_KOMKODE",
+     "Arbejdsstedets kommunekode",
+     "Municipality of the workplace."
+    ],
+    [
+     "AJO_BRANCHE07",
+     "DB07 branche knyttet til jobbets arbejdssted",
+     "Industry of the workplace, six-digit DB07 code."
+    ],
+    [
+     "AJO_JOB_START_DATO",
+     "Startdato for det komprimerede job.",
+     "First day of the job in the month."
+    ],
+    [
+     "AJO_JOB_SLUT_DATO",
+     "Slutdato for det komprimerede job.",
+     "Last day of the job in the month."
+    ],
+    [
+     "AJO_SMALT_LOENBELOEB",
+     "Smalt lønbeløb, som omfatter lønindkomst uden ATP-bidrag og personalegoder",
+     "Wages in the month, whole kroner. In the sandbox a job's months add up to SMALT_LOEN_BELOEB in IDAN exactly; Statistics Denmark does not promise that for the real registers. Whether the real variable is in kroner or øre is not stated on Statistics Denmark's pages."
+    ],
+    [
+     "AJO_BREDT_LOENBELOEB",
+     "Bredt lønbeløb er en summering af al lønindkomst i eIR dvs. inkl. ATP-bidrag og personalegoder.",
+     "Wages with pension contributions and benefits in kind. STYLISED: the narrow amount plus 0 to 4%, the same share for a person all year."
+    ],
+    [
+     "AJO_LOENTIMER",
+     "Løntimer på komprimerede job.",
+     "Paid hours in the month. In the sandbox a job's months add up to LOENTIMER in IDAN exactly."
+    ],
+    [
+     "AJO_INDBERETTEDE_LOENTIMER",
+     "Løntimer på prodjob",
+     "Paid hours as the employer reported them: equal to AJO_LOENTIMER, and 0 where the hours are imputed."
+    ],
+    [
+     "AJO_LOENTIME_KODE",
+     "Kode for, om løntimer er indberettet eller imputeret",
+     "1 hours reported, 0 hours imputed. STYLISED: imputed for 3 in 100 jobs."
+    ],
+    [
+     "AJO_FULDTID_BESKAEFTIGET",
+     "Fuldtidsbeskæftigelse",
+     "Full-time equivalents in the month: AJO_LOENTIMER divided by 160.33, as Statistics Denmark defines it."
+    ],
+    [
+     "VMO_DISCO_KODE",
+     "DISCO kode",
+     "Occupation, six-digit DISCO-08 code in every year; its first four digits are DISCO_KODE in the sandbox's IDAN. The real register uses an older classification before 2010 and does not promise this link."
+    ],
+    [
+     "ARBNR",
+     "Ingen label",
+     "In the files from 2018 only, as in the real register. Equal to AJO_ARBNR_SENR here."
+    ]
+   ]
+  },
+  "FIRM": {
+   "title": "Generel firmastatistik",
+   "what": "Firms: one row per firm (CVR number) with a workplace or an owner in the sandbox. One file per year; the real register ends in 2022",
+   "files": "FIRM2008 ... FIRM2022",
+   "vars": [
+    [
+     "CVRNR",
+     "CVR-nummer",
+     "Number of the firm, as in IDAN and IDAS."
+    ],
+    [
+     "GF_ANSATTE",
+     "Antal ansatte november",
+     "Employees with their main job at the firm at the end of November: ANTNOV in IDAS added up over the firm's workplaces. 0 for a firm whose jobs in IDAN did not cover the end of November."
+    ],
+    [
+     "GF_INKLEJER",
+     "Antal beskæftigede inkl. ejer",
+     "GF_ANSATTE plus one for the owner of a sole proprietorship and two for a partnership. The real variable has further adjustments for some other legal forms."
+    ],
+    [
+     "GF_AARSV",
+     "Antal ansatte (i årsværk)",
+     "Full-time employees: the paid hours of the firm's jobs in IDAN divided by 1,924, where a person counts as at most one."
+    ],
+    [
+     "GF_LGAGMV",
+     "Løn, pension mv.",
+     "Wages, pensions etc. in kroner. STYLISED: the wages the firm pays in IDAN plus 12%."
+    ],
+    [
+     "GF_OMS",
+     "Omsætning",
+     "Turnover in kroner. Per full-time employee it follows the published average for the firm's industry and size (GF3); STYLISED: how far a firm lies above or below that, which stays with the firm."
+    ],
+    [
+     "GF_AT",
+     "Aktiver i alt, ultimo",
+     "Total assets in kroner, by the published total per full-time employee in the industry (GF2, published to 2013; later years follow turnover). Empty for firms without employees."
+    ],
+    [
+     "GF_AAT",
+     "Anlægsaktiver i alt",
+     "Fixed assets in kroner: a part of GF_AT, by the published share in the industry."
+    ],
+    [
+     "GF_EGUL",
+     "Egenkapital",
+     "Equity in kroner: a part of GF_AT, by the published share in the industry; never negative here."
+    ],
+    [
+     "GF_RFEP",
+     "Resultat før finansielle og ekstraordinære poster",
+     "Result before financial and extraordinary items in kroner, by the published amount per full-time employee in the industry; can be negative."
+    ],
+    [
+     "GF_AINV",
+     "Investeringer, netto",
+     "Net investment in kroner, by the published amount per full-time employee in the industry."
+    ],
+    [
+     "GF_BRANCHE",
+     "Ingen label",
+     "Industry of the firm: the six-digit DB07 code of its largest workplace."
+    ],
+    [
+     "GF_NACE_DB07",
+     "4 cifret NACE (DB07)",
+     "The first four digits of GF_BRANCHE."
+    ],
+    [
+     "GF_GR019_DB07",
+     "Hovedbranche, 19-Std.grp. (DB0",
+     "Industry section, one letter (A agriculture ... S other services), worked out from the first two digits of GF_BRANCHE."
+    ],
+    [
+     "JUR_VIRK_FORM",
+     "Virksomhedsformen for JUR_enheden",
+     "Legal form: 10 sole proprietorship, 30 partnership, 60 public limited company (A/S), 80 private limited company (ApS), 110 association, 130 co-operative, 250 municipality, 280 other. Drawn by the published numbers for each form and industry group (GF5): firms for those with under 20 employees, full-time employees for larger ones. The sandbox uses one code for each published group."
+    ],
+    [
+     "JUR_BEL_KOM_KODE",
+     "Kommune_kode for JUR_enhed (beliggenhedsadresse)",
+     "Municipality of the firm: that of its largest workplace, or of the owner."
+    ],
+    [
+     "JUR_BEL_REGION_KODE",
+     "Regions_kode for JUR_enhed (beliggenhedsadresse)",
+     "Region of that municipality: 81 to 85."
+    ]
+   ]
+  },
+  "KRAF": {
+   "title": "Kriminalstatistik afgørelser",
+   "what": "Decisions in criminal cases: one row per decision; a person can have several in a year. One file per year",
+   "files": "KRAF200812 ... KRAF202512",
+   "vars": [
+    [
+     "PNR",
+     "Personnummer",
+     "Person identifier."
+    ],
+    [
+     "JOURNR",
+     "Politiets sagsnummer (Journalnummer)",
+     "Case number, 16 characters. Made up: it has the real length (police district, offence, serial number, year), but the first nine characters carry no meaning here."
+    ],
+    [
+     "AFG_AFGOEDTO",
+     "Afgørelsens dato (RP)",
+     "Date of the decision."
+    ],
+    [
+     "AFG_GER7",
+     "Gerningskode syvcifret",
+     "The offence, seven-digit code from Statistics Denmark's list. Its first digit is 1 criminal code, 2 traffic act, 3 other laws. In the files from 2020 only the first four digits are filled in and 000 added, as in the real register. Before 2020 the last three digits are drawn evenly among the codes of the group that the list does not mark as out of use; when a code came into use is not known."
+    ],
+    [
+     "AFG_AFGTYP3",
+     "Afgørelsens eller sanktionens type (DS)",
+     "Kind of decision: 111 to 118 unsuspended sentences (118 youth sanction, under 18 only), 121 to 124 suspended sentences, 211 to 225 fines (214 ticket fine), 311 to 346 charges withdrawn, 411 to 421 charges waived, 510 to 518 other, of which 514 acquitted. By the published numbers for the offence (STRAF40); where the table gives several codes together, they are split by hand."
+    ],
+    [
+     "AFG_AFGTYPKO",
+     "Afgørelsens el. sanktionens type (RP)",
+     "The police's code for the kind of decision, filled in where its list has a code with the same wording as AFG_AFGTYP3 (1 unsuspended, 4 suspended, 21 ticket fine, 11 acquitted ...), otherwise empty."
+    ],
+    [
+     "AFG_AFGALD",
+     "Alder på afgørelsestidspunktet (DS)",
+     "Age on the day of the decision."
+    ],
+    [
+     "AFG_UBSTRFLG",
+     "Længde af ubetinget frihedsstraf.",
+     "Length of the unsuspended sentence in days; 0 when there is none. STYLISED lengths."
+    ],
+    [
+     "AFG_UBSTRFKO",
+     "Arten af ubetinget frihedsstraf.",
+     "Text: 2 imprisonment when AFG_UBSTRFLG is above 0, otherwise 0. The real list also has 3 preventive detention and 6 life, which never occur here."
+    ],
+    [
+     "AFG_BSTRFLGD",
+     "Længde af betinget frihedsstraf",
+     "Length of the suspended sentence in days; 0 when there is none. STYLISED lengths."
+    ],
+    [
+     "AFG_BSTRFKOD",
+     "Betinget strafkode",
+     "Text: 2 imprisonment when AFG_BSTRFLGD is above 0, otherwise 0."
+    ],
+    [
+     "AFG_BOEDEBLB",
+     "Bødebeløbets størrelse",
+     "The fine in kroner; 0 when there is none. STYLISED amounts."
+    ],
+    [
+     "AFG_KONFSANT",
+     "Antal afsluttede bisigtelser (konfererede sager)",
+     "Number of further charges decided together with this one: its rows in KRKO."
+    ],
+    [
+     "AFG_STATUS",
+     "Skal recorden anvendes til tabelleringen eller ikke.",
+     "1 a decision that counts in the published tables. Always 1 here: appeals are not simulated."
+    ]
+   ]
+  },
+  "KRSI": {
+   "title": "Kriminalstatistik sigtelser",
+   "what": "Charges: one row per charge against a person, in the file of the year of the charge. One file per year",
+   "files": "KRSI200812 ... KRSI202512",
+   "vars": [
+    [
+     "PNR",
+     "Personnummer",
+     "Person identifier."
+    ],
+    [
+     "JOURNR",
+     "Politiets sagsnummer (Journalnummer)",
+     "Case number; the decision in KRAF carries the same number. Charges from before 2008 are in no file, and the last years lack the charges whose decision falls after 2025."
+    ],
+    [
+     "SIG_SIGTDTO",
+     "Sigtelsesdato",
+     "Date of the charge. STYLISED: some weeks to a year before the decision, and never before the person turns 15."
+    ],
+    [
+     "SIG_GER1DTO",
+     "Gerningsdag, startdato",
+     "Date of the offence, on or before the date of the charge."
+    ],
+    [
+     "SIG_GER2DTO",
+     "Gerningsdag, slutdato",
+     "Last date of the offence. Equal to SIG_GER1DTO here."
+    ],
+    [
+     "SIG_GER7",
+     "Gerning el. lovovertrædelse til grund for sigtelsen(DS)",
+     "The offence, as AFG_GER7 in KRAF."
+    ],
+    [
+     "SIG_SIGTALD",
+     "Sigtelses-alder.",
+     "Age on the day of the charge."
+    ],
+    [
+     "SIG_KONFANT",
+     "Antal afsluttede bisigtelser (konfererede sager)",
+     "Number of further charges decided together with this one."
+    ]
+   ]
+  },
+  "KRKO": {
+   "title": "Kriminalstatistik konfererede sager",
+   "what": "Further charges decided together with a main case: one row per further charge. One file per year",
+   "files": "KRKO200812 ... KRKO202512",
+   "vars": [
+    [
+     "PNR",
+     "Personnummer",
+     "Person identifier."
+    ],
+    [
+     "JOURNR",
+     "Politiets sagsnummer (Journalnummer)",
+     "Case number of the main case, as in KRAF."
+    ],
+    [
+     "KON_KONFJOUR",
+     "Politiets sagsnummer (journalnummer)",
+     "The further charge's own case number; its charge is in KRSI under this number."
+    ],
+    [
+     "KON_GER7",
+     "Gerningskode syvcifret",
+     "The offence of the further charge. STYLISED: the same kind of offence as the main case."
+    ],
+    [
+     "KON_AFGTYPKO",
+     "Afgørelsens el. sanktionens type (RP)",
+     "The police's code for the kind of decision, as AFG_AFGTYPKO in KRAF (1 unsuspended, 4 suspended, 21 ticket fine, 11 acquitted ...), empty where that is empty. STYLISED: a further charge gets the decision of its main case; in the real register it has its own."
+    ]
+   ]
+  },
+  "REAL": {
+   "title": "Boligfinansiering",
+   "what": "Mortgage-credit loans: one row per borrower and loan, with the whole loan's amounts on each row. One file per year, from 2012. Statistics Denmark's list names the variables without describing them; what each means here is read from the code of six papers and is NOT verified",
+   "files": "REAL2012 ... REAL2025",
+   "vars": [
+    [
+     "PNR",
+     "Personnummer",
+     "Person identifier. Two people who live together and both have mortgage debt share one loan and have a row each."
+    ],
+    [
+     "LAANNR",
+     "Ingen label",
+     "Loan number, text. Made up. In the sandbox a new number is a new loan: the old one was refinanced, the borrowers changed, or they moved. The real register also changed its source and its loan numbers between 2018 and 2019, which the sandbox does not have."
+    ],
+    [
+     "LAANDATO",
+     "Ingen label",
+     "Date the loan was taken out."
+    ],
+    [
+     "EJENDOM",
+     "Ejendomstype",
+     "Kind of property, text. Always Ejer (owner-occupied home) here; the other values of the real variable are not known."
+    ],
+    [
+     "EJDKOM",
+     "Ingen label",
+     "Municipality of the property: where the borrower lives."
+    ],
+    [
+     "EJDNR",
+     "Ingen label",
+     "Number of the property. Made up."
+    ],
+    [
+     "HOVEDKNT",
+     "HOVEDKNT",
+     "The amount borrowed, kroner."
+    ],
+    [
+     "RESTOBL",
+     "Finrest DKK",
+     "Outstanding debt at the end of the year, kroner. In the year a loan is taken out it is OBLGAELD in IND, added up over the borrowers; afterwards it falls by 3% a year, or stays while there are no instalments, and no longer equals OBLGAELD."
+    ],
+    [
+     "RENTE",
+     "Ingen label",
+     "Interest rate in per cent. STYLISED by the year the loan was taken out or last reset; no published table is used."
+    ],
+    [
+     "BIDRAG",
+     "Beregnet bidrag DKK",
+     "Yearly fee to the mortgage bank, kroner. STYLISED: 0.5 to 1.2% of the outstanding debt."
+    ],
+    [
+     "RNTBIND",
+     "Ingen label",
+     "Years the interest rate is fixed: 30 or 20 for a fixed-rate loan, 1, 2, 3, 5 or 10 for a variable-rate loan. Shares by the published amounts of each kind (DNRUDDKS, from 2013)."
+    ],
+    [
+     "RLOFT",
+     "Ingen label",
+     "Interest-rate cap in per cent; 0 when there is none."
+    ],
+    [
+     "RLOFTUDL",
+     "Ingen label",
+     "Date the cap ends, as a number of the form DDMMYYYY (31122030 is 31 December 2030); 0 when there is none."
+    ],
+    [
+     "AFMULIG",
+     "Ingen label",
+     "Ja when the loan has a period without instalments, otherwise Nej. Shares by the published amounts."
+    ],
+    [
+     "AFSTART",
+     "Ingen label",
+     "First day of the period without instalments, as a number of the form DDMMYYYY; 0 when there is none. Some papers' code reads these three dates as numbers and some as text."
+    ],
+    [
+     "AFSLUT",
+     "Ingen label",
+     "Last day of that period, ten years later, in the same form."
+    ],
+    [
+     "LOBETID",
+     "Løbetid",
+     "Term of the loan in years: 30 or 20."
+    ],
+    [
+     "LTIDREST",
+     "LTIDREST",
+     "Years left."
+    ],
+    [
+     "TERMINER",
+     "TERMINER",
+     "Payments per year: 4 for most loans, 12, 2 or 1 for some. STYLISED shares."
+    ],
+    [
+     "LTV",
+     "LTV max indexed",
+     "Outstanding debt in per cent of the property's value (KOEJD in IND), at most 150. Empty when the borrowers own no property in IND."
+    ]
+   ]
+  },
+  "T_TUMOR": {
+   "title": "Cancerregisteret",
+   "what": "The cancer register of the Danish Health Data Authority (not a register of Statistics Denmark; the labels are from the authority's documentation). Tumours: one row per tumour diagnosed from 2008 to 2025; a person can have more than one. One file for all years. The real table is t_tumor, with no year in its name; the sandbox's file names need a year, so the file is T_TUMOR2025, like DOD2025. Only the ICD-10 codes of the cancers that the Health Data Authority's yearly report counts as new cases; the report also uses the kind of tissue, which the sandbox does not have. The real table also holds basal cell skin cancer, carcinoma in situ of breast and cervix, cervical dysplasia and other tumours that are not cancer",
+   "files": "T_TUMOR2025",
+   "vars": [
+    [
+     "K_CPRNR",
+     "Personnummer",
+     "Person identifier: PNR in the other registers."
+    ],
+    [
+     "K_TUMORNR",
+     "Tumor løbenr",
+     "Number of the tumour. Made up: a running number over the whole table, in order of the date of diagnosis. The documentation does not say whether the real number starts again for each person."
+    ],
+    [
+     "D_DIAGNOSEDATO",
+     "DiagnoseDato ( stemmer oprindelig fra diagnoseår og diag.måned )",
+     "Date of diagnosis. STYLISED: every day of the year is equally likely. The documentation gives the type as a number; here it is a date like the other dates in the sandbox."
+    ],
+    [
+     "C_ICD10",
+     "ICD10 koden",
+     "The diagnosis: ICD-10 code with a D in front, five characters (DC509 is breast cancer, not specified). Always a code the documentation lists as in use on the day of diagnosis. How many tumours there are in each of the yearly report's groups of cancers follows the published numbers; STYLISED: within a group every code is equally likely."
+    ],
+    [
+     "C_TNM_T",
+     "TNM klassifikation - T-akse",
+     "Size or extent of the tumour, for the diagnoses the documentation says are staged with TNM; empty for the others (most brain tumours, lymphoma, leukaemia and more). AZCD13 to AZCD16 are T1 to T4 and AZCD19 is not known (Tx). AZCD10 (T0, no primary tumour found) is used for DC77 to DC80, AZCD11 (Ta) and AZCD12 (Tis) for the tumours that have not grown into the tissue, as the code list says. The texts of the codes changed on 1 July 2018 (T1 became cT1); the codes did not. The finer codes (T1a ...) and the codes for the stage found by the pathologist (AZCE.., from 1 July 2018) are not used. STYLISED shares."
+    ],
+    [
+     "C_TNM_N",
+     "TNM klassifikation - N-akse",
+     "Regional lymph nodes: AZCD30 none (N0), AZCD31 to AZCD33 N1 to N3, AZCD39 not known (Nx). Empty when C_TNM_T is. STYLISED shares."
+    ],
+    [
+     "C_TNM_M",
+     "TNM klassifikation - M-akse",
+     "Distant metastasis: AZCD40 none (M0), AZCD41 present (M1), AZCD49 not known (Mx). Empty when C_TNM_T is. STYLISED shares; M1 is more likely for someone who dies within two years."
+    ],
+    [
+     "C_MAKROGRUNDLAG",
+     "Makroskopisk grundlag",
+     "How the tumour was found: AZCK0 operation, AZCK1 endoscopy, AZCK2 imaging, AZCK4 clinical examination, AZCKX not relevant for this report. These are the codes in use from 2004; AZCK3 (autopsy), 8 (death certificate only) and 9 (pathology only) are not used here. STYLISED shares."
+    ],
+    [
+     "C_MIKROGRUNDLAG",
+     "Mikroskopisk grundlag",
+     "What was examined under the microscope: AZCL0 histology or cytology from the primary tumour, AZCL1 from a metastasis, AZCL2 not known from which, AZCL3 other clinical or microscopic examination, AZCL9 none, AZCLX not relevant for this report. The codes in use from 2004. STYLISED shares."
+    ],
+    [
+     "D_FDSDATO",
+     "Fødselsdato",
+     "Date of birth: FOED_DAG in BEF."
+    ],
+    [
+     "V_DIAGNOSEALDER",
+     "Alder på diagnose tidspunkt.",
+     "Age in whole years on the day of diagnosis."
+    ],
+    [
+     "C_KOMMUNE",
+     "Kommunekode",
+     "Municipality, text of three digits: KOM in BEF on 31 December of the year of diagnosis, or of the year before for someone who died or moved later in that year. The documentation does not say which day the real variable refers to, nor how many digits it has."
+    ],
+    [
+     "C_STATUS",
+     "90=død,80=udrejst,70=forsvundet,blank=levende",
+     "90 the person has died by the end of 2025 (and is in DOD); empty: alive. The codes 80 (emigrated) and 70 (disappeared) do not occur: nobody moves away from the sandbox's town."
+    ],
+    [
+     "V_DIAGAAR",
+     "Diagnoseår",
+     "Year of diagnosis, text."
+    ],
+    [
+     "V_DIAGMD",
+     "Diagnosemåned",
+     "Month of diagnosis, text of two digits (01 to 12). The documentation says text, and not whether January is 1 or 01."
     ]
    ]
   }
@@ -7030,7 +7770,7 @@
   }
  },
  "stata": {
-  "files": 142,
-  "zip_mb": 32.6
+  "files": 261,
+  "zip_mb": 53.6
  }
 }

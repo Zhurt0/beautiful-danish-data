@@ -1,7 +1,7 @@
 {
  "andersen2020": {
   "ran": true,
-  "seconds": 6,
+  "seconds": 7,
   "timed_out": false,
   "lines_changed_for_paths": {
    "path": 2,
@@ -214,7 +214,7 @@
    "backslash": 127
   },
   "log_check": {
-   "return_codes_in_log": 225,
+   "return_codes_in_log": 223,
    "return_codes_not_attached": 0
   },
   "scripts": {
@@ -255,10 +255,10 @@
    "Programs_AERi/00-Importdata_IDAS_EstablishmentPanel.do": {
     "statements": 67,
     "statements_run": 66,
-    "run_without_error": 15,
-    "executions": 66,
+    "run_without_error": 17,
+    "executions": 75,
     "executions_unmapped": 0,
-    "errors": 51,
+    "errors": 49,
     "first_failure": {
      "file": "Programs_AERi/00-Importdata_IDAS_EstablishmentPanel.do",
      "line": 6,
@@ -441,13 +441,13 @@
    }
   },
   "statements": 816,
-  "statements_run_without_error": 117,
+  "statements_run_without_error": 119,
   "statements_before_first_failure": 57,
   "errors_by_class": {
-   "file not found: register": 5,
-   "no data in memory": 114,
+   "file not found: register": 4,
+   "no data in memory": 110,
    "file not found: made by the package or supplied with it": 15,
-   "variable not found": 89,
+   "variable not found": 92,
    "other": 2
   }
  },

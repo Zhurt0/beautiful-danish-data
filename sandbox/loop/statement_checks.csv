@@ -61,8 +61,8 @@ bertheau2023,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Progr
 bertheau2023,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/00-Importdata_IDAS_EstablishmentPanel.do,85,type conversion,1,0,variable not found,IDAS.BRANCHE1,"script, through a rename"
 bertheau2023,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/00-Importdata_IDAS_EstablishmentPanel.do,86,merge,1,0,variable not found,IDAS.BRANCHE1,"script, through a rename"
 bertheau2023,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/00-Importdata_IDAS_EstablishmentPanel.do,94,replace,1,0,variable not found,IDAS.BRANCHE1,script
-bertheau2023,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/00-Importdata_IDAS_EstablishmentPanel.do,108,merge,1,0,file not found,register FIRM is not in the sandbox,script
-bertheau2023,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/00-Importdata_IDAS_EstablishmentPanel.do,111,generate,1,0,file not found,register FIRM is not in the sandbox,script
+bertheau2023,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/00-Importdata_IDAS_EstablishmentPanel.do,108,merge,1,1,,,
+bertheau2023,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/00-Importdata_IDAS_EstablishmentPanel.do,111,generate,1,0,variable not found,FIRM.JUR_FUNKKODE,script
 bertheau2023,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/00-Importdata_IDAS_EstablishmentPanel.do,122,load,1,1,,,
 bertheau2023,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/01_aConstruction_Yearly_Panel_Worker.do,19,load,1,1,,,
 bertheau2023,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/01_aConstruction_Yearly_Panel_Worker.do,24,rename,1,0,variable not found,IDAN.ANSDAGE,"script, through a rename"
@@ -210,66 +210,66 @@ andersen2020,1_Data.do,461,reshape,1,1,,,
 andersen2020,1_Data.do,471,keep,1,1,,,
 andersen2020,1_Data.do,560,keep,1,1,,,
 andersen2020,1_Data.do,599,keep,1,1,,,
-andersen2020,1_Data.do,785,load,1,0,file not found,register REAL is not in the sandbox,script
-andersen2020,1_Data.do,786,duplicates,1,0,file not found,register REAL is not in the sandbox,"script, straight after load"
-andersen2020,1_Data.do,790,drop,1,0,file not found,register REAL is not in the sandbox,script
-andersen2020,1_Data.do,792,drop,1,0,file not found,register REAL is not in the sandbox,script
-andersen2020,1_Data.do,795,rename,1,0,file not found,register REAL is not in the sandbox,"script, through a rename"
-andersen2020,1_Data.do,796,rename,1,0,file not found,register REAL is not in the sandbox,"script, through a rename"
-andersen2020,1_Data.do,797,rename,1,0,file not found,register REAL is not in the sandbox,"script, through a rename"
-andersen2020,1_Data.do,798,rename,1,0,file not found,register REAL is not in the sandbox,"script, through a rename"
-andersen2020,1_Data.do,799,rename,1,0,file not found,register REAL is not in the sandbox,"script, through a rename"
-andersen2020,1_Data.do,800,other,1,0,file not found,register REAL is not in the sandbox,"script, through a rename"
-andersen2020,1_Data.do,801,rename,1,0,file not found,register REAL is not in the sandbox,"script, through a rename"
-andersen2020,1_Data.do,802,rename,1,0,file not found,register REAL is not in the sandbox,"script, through a rename"
-andersen2020,1_Data.do,806,rename,1,0,file not found,register REAL is not in the sandbox,"script, through a rename"
-andersen2020,1_Data.do,808,rename,1,0,file not found,register REAL is not in the sandbox,"script, through a rename"
-andersen2020,1_Data.do,810,rename,1,0,file not found,register REAL is not in the sandbox,"script, through a rename"
-andersen2020,1_Data.do,811,rename,1,0,file not found,register REAL is not in the sandbox,"script, through a rename"
-andersen2020,1_Data.do,812,rename,1,0,file not found,register REAL is not in the sandbox,"script, through a rename"
-andersen2020,1_Data.do,813,rename,1,0,file not found,register REAL is not in the sandbox,"script, through a rename"
-andersen2020,1_Data.do,815,type conversion,1,0,file not found,register REAL is not in the sandbox,"script, through a rename"
-andersen2020,1_Data.do,816,type conversion,1,0,file not found,register REAL is not in the sandbox,script
-andersen2020,1_Data.do,817,generate,1,0,file not found,register REAL is not in the sandbox,script
-andersen2020,1_Data.do,819,drop,1,0,file not found,register REAL is not in the sandbox,script
-andersen2020,1_Data.do,823,replace,1,0,file not found,register REAL is not in the sandbox,script
-andersen2020,1_Data.do,824,drop,1,0,file not found,register REAL is not in the sandbox,script
-andersen2020,1_Data.do,825,type conversion,1,0,file not found,register REAL is not in the sandbox,script
-andersen2020,1_Data.do,826,generate,1,0,file not found,register REAL is not in the sandbox,script
-andersen2020,1_Data.do,828,drop,1,0,file not found,register REAL is not in the sandbox,script
-andersen2020,1_Data.do,829,type conversion,1,0,file not found,register REAL is not in the sandbox,script
-andersen2020,1_Data.do,830,generate,1,0,file not found,register REAL is not in the sandbox,script
-andersen2020,1_Data.do,832,drop,1,0,file not found,register REAL is not in the sandbox,script
-andersen2020,1_Data.do,833,rename,1,0,file not found,register REAL is not in the sandbox,"script, through a rename"
-andersen2020,1_Data.do,841,rename,1,0,file not found,register REAL is not in the sandbox,"script, through a rename"
-andersen2020,1_Data.do,843,rename,1,0,file not found,register REAL is not in the sandbox,"script, through a rename"
-andersen2020,1_Data.do,844,rename,1,0,file not found,register REAL is not in the sandbox,"script, through a rename"
-andersen2020,1_Data.do,845,rename,1,0,file not found,register REAL is not in the sandbox,"script, through a rename"
-andersen2020,1_Data.do,846,rename,1,0,file not found,register REAL is not in the sandbox,"script, through a rename"
-andersen2020,1_Data.do,850,replace,1,0,file not found,register REAL is not in the sandbox,"script, through a rename"
-andersen2020,1_Data.do,851,replace,1,0,file not found,register REAL is not in the sandbox,"script, through a rename"
-andersen2020,1_Data.do,854,keep,1,0,file not found,register REAL is not in the sandbox,"script, through a rename"
-andersen2020,1_Data.do,881,keep,1,0,file not found,register REAL is not in the sandbox,"script, through a rename"
-andersen2020,1_Data.do,885,drop,1,0,file not found,register REAL is not in the sandbox,"script, through a rename"
-andersen2020,1_Data.do,887,drop,1,0,file not found,register REAL is not in the sandbox,"script, through a rename"
-andersen2020,1_Data.do,888,drop,1,0,file not found,register REAL is not in the sandbox,"script, through a rename"
-andersen2020,1_Data.do,889,drop,1,0,file not found,register REAL is not in the sandbox,"script, through a rename"
-andersen2020,1_Data.do,890,other,1,0,file not found,register REAL is not in the sandbox,"script, through a rename"
-andersen2020,1_Data.do,893,generate,1,0,file not found,register REAL is not in the sandbox,"script, through a rename"
-andersen2020,1_Data.do,898,replace,1,0,file not found,register REAL is not in the sandbox,"script, through a rename"
-andersen2020,1_Data.do,900,replace,1,0,file not found,register REAL is not in the sandbox,"script, through a rename"
-andersen2020,1_Data.do,902,replace,1,0,file not found,register REAL is not in the sandbox,"script, through a rename"
-andersen2020,1_Data.do,905,generate,1,0,file not found,register REAL is not in the sandbox,"script, through a rename"
-andersen2020,1_Data.do,907,replace,1,0,file not found,register REAL is not in the sandbox,"script, through a rename"
-andersen2020,1_Data.do,921,generate,1,0,file not found,register REAL is not in the sandbox,"script, through a rename"
-andersen2020,1_Data.do,922,generate,1,0,file not found,register REAL is not in the sandbox,"script, through a rename"
-andersen2020,1_Data.do,944,keep,1,0,file not found,register REAL is not in the sandbox,package
-andersen2020,1_Data.do,952,keep,1,0,file not found,register REAL is not in the sandbox,package
+andersen2020,1_Data.do,785,load,1,0,file not found,"REAL asked for 2009-2017, sandbox has 2012-2025",script
+andersen2020,1_Data.do,786,duplicates,1,1,,,
+andersen2020,1_Data.do,790,drop,1,1,,,
+andersen2020,1_Data.do,792,drop,1,1,,,
+andersen2020,1_Data.do,795,rename,1,1,,,
+andersen2020,1_Data.do,796,rename,1,1,,,
+andersen2020,1_Data.do,797,rename,1,1,,,
+andersen2020,1_Data.do,798,rename,1,1,,,
+andersen2020,1_Data.do,799,rename,1,1,,,
+andersen2020,1_Data.do,800,other,1,1,,,
+andersen2020,1_Data.do,801,rename,1,1,,,
+andersen2020,1_Data.do,802,rename,1,0,variable not found,REAL.RBTYPE,"script, through a rename"
+andersen2020,1_Data.do,806,rename,1,1,,,
+andersen2020,1_Data.do,808,rename,1,1,,,
+andersen2020,1_Data.do,810,rename,1,1,,,
+andersen2020,1_Data.do,811,rename,1,1,,,
+andersen2020,1_Data.do,812,rename,1,1,,,
+andersen2020,1_Data.do,813,rename,1,1,,,
+andersen2020,1_Data.do,815,type conversion,1,1,,,
+andersen2020,1_Data.do,816,type conversion,1,1,,,
+andersen2020,1_Data.do,817,generate,1,1,,,
+andersen2020,1_Data.do,819,drop,1,1,,,
+andersen2020,1_Data.do,823,replace,1,1,,,
+andersen2020,1_Data.do,824,drop,1,1,,,
+andersen2020,1_Data.do,825,type conversion,1,1,,,
+andersen2020,1_Data.do,826,generate,1,1,,,
+andersen2020,1_Data.do,828,drop,1,1,,,
+andersen2020,1_Data.do,829,type conversion,1,1,,,
+andersen2020,1_Data.do,830,generate,1,1,,,
+andersen2020,1_Data.do,832,drop,1,1,,,
+andersen2020,1_Data.do,833,rename,1,1,,,
+andersen2020,1_Data.do,841,rename,1,0,variable not found,REAL.RSTSEP45,"script, through a rename"
+andersen2020,1_Data.do,843,rename,1,0,variable not found,REAL.VALUTA,"script, through a rename"
+andersen2020,1_Data.do,844,rename,1,1,,,
+andersen2020,1_Data.do,845,rename,1,1,,,
+andersen2020,1_Data.do,846,rename,1,1,,,
+andersen2020,1_Data.do,850,replace,1,1,,,
+andersen2020,1_Data.do,851,replace,1,1,,,
+andersen2020,1_Data.do,854,keep,1,0,variable not found,REAL.RBTYPE,"script, through a rename"
+andersen2020,1_Data.do,881,keep,1,1,,,
+andersen2020,1_Data.do,885,drop,1,1,,,
+andersen2020,1_Data.do,887,drop,1,1,,,
+andersen2020,1_Data.do,888,drop,1,1,,,
+andersen2020,1_Data.do,889,drop,1,1,,,
+andersen2020,1_Data.do,890,other,1,1,,,
+andersen2020,1_Data.do,893,generate,1,1,,,
+andersen2020,1_Data.do,898,replace,1,0,variable not found,REAL.RBTYPE,"script, through a rename"
+andersen2020,1_Data.do,900,replace,1,1,,,
+andersen2020,1_Data.do,902,replace,1,1,,,
+andersen2020,1_Data.do,905,generate,1,1,,,
+andersen2020,1_Data.do,907,replace,1,1,,,
+andersen2020,1_Data.do,921,generate,1,1,,,
+andersen2020,1_Data.do,922,generate,1,1,,,
+andersen2020,1_Data.do,944,keep,1,1,,,
+andersen2020,1_Data.do,952,keep,1,1,,,
 andersen2020,1_Data.do,1008,keep,1,1,,,
 andersen2020,1_Data.do,1034,control,1,1,,,
 andersen2020,1_Data.do,1115,type conversion,1,1,,,
-andersen2020,1_Data.do,1666,generate,1,0,file not found,register REAL is not in the sandbox,package
-andersen2020,1_Data.do,1668,generate,1,0,file not found,register REAL is not in the sandbox,package
+andersen2020,1_Data.do,1666,generate,1,1,,,
+andersen2020,1_Data.do,1668,generate,1,1,,,
 andersen2020,1_Data.do,1704,merge,1,1,,,
 andersen2020,1_Data.do,1705,drop,1,1,,,
 andersen2020,1_Data.do,1706,keep,1,1,,,
@@ -303,9 +303,9 @@ andersen2020,1_Data.do,1808,keep,1,1,,,
 andersen2020,1_Data.do,1816,generate,1,1,,,
 andersen2020,1_Data.do,1817,generate,1,1,,,
 andersen2020,1_Data.do,1819,other,1,1,,,
-andersen2020,1_Data.do,1987,control,1,0,file not found,register REAL is not in the sandbox,package
-andersen2020,1_Data.do,1992,control,1,0,file not found,register REAL is not in the sandbox,package
-andersen2020,1_Data.do,1996,control,1,0,file not found,register REAL is not in the sandbox,package
+andersen2020,1_Data.do,1987,control,1,1,,,
+andersen2020,1_Data.do,1992,control,1,1,,,
+andersen2020,1_Data.do,1996,control,1,1,,,
 humlum2025,ChangingTracksReplication/build/code/0_baseline_sample/02_misc_controls/022_par_edu.sas,112,data,1,1,,,
 humlum2025,ChangingTracksReplication/build/code/0_baseline_sample/02_misc_controls/023_workerctrls.sas,9,data,1,1,,,
 humlum2025,ChangingTracksReplication/build/code/0_baseline_sample/02_misc_controls/023_workerctrls.sas,15,generate,1,1,,,
@@ -700,8 +700,8 @@ humlum2025,ChangingTracksReplication/build/code/0_baseline_sample/2_baseline_sam
 humlum2025,ChangingTracksReplication/build/code/0_baseline_sample/2_baseline_sample_combine.do,114,generate,1,1,,,
 humlum2025,ChangingTracksReplication/build/code/1_match/4_add_var.do,7,merge,1,0,variable not found,IND.REVAL,package
 humlum2025,ChangingTracksReplication/build/code/1_match/4_add_var.do,10,other,1,0,variable not found,IND.REVAL,package
-humlum2025,ChangingTracksReplication/build/code/2_misc_samples/1_mle/1_firmpanel.sas,10,load,1,0,file not found,register FIRM is not in the sandbox,script
-humlum2025,ChangingTracksReplication/build/code/2_misc_samples/1_mle/1_firmpanel.sas,20,load,1,0,file not found,register FIRM is not in the sandbox,"a file the package made, named after the register"
+humlum2025,ChangingTracksReplication/build/code/2_misc_samples/1_mle/1_firmpanel.sas,10,load,1,0,file not found,"FIRM asked for 1995-2017, sandbox has 2008-2022",script
+humlum2025,ChangingTracksReplication/build/code/2_misc_samples/1_mle/1_firmpanel.sas,20,load,1,1,,,
 humlum2025,ChangingTracksReplication/build/code/2_misc_samples/1_mle/6_match_mle.do,25,other,1,0,variable not found,IND.REVAL,package
 humlum2025,ChangingTracksReplication/build/code/2_misc_samples/1_mle/6_match_mle.do,28,other,1,0,variable not found,IND.REVAL,package
 humlum2025,ChangingTracksReplication/build/code/2_misc_samples/2_seq_match/3_eventpanel_seq.do,47,other,1,0,variable not found,IND.REVAL,package
@@ -891,41 +891,41 @@ jensen2025,code/clean_1_parental_characteristics.do,296,generate,1,1,,,
 jensen2025,code/clean_1_parental_characteristics.do,297,generate,1,1,,,
 jensen2025,code/clean_1_parental_characteristics.do,299,control,1,1,,,
 jensen2025,code/clean_1_parental_characteristics.do,304,drop,1,1,,,
-jensen2025,code/clean_2_prison_sentence.do,9,merge,1,0,file not found,register KRAF is not in the sandbox,script
-jensen2025,code/clean_2_prison_sentence.do,11,drop,1,0,file not found,register KRAF is not in the sandbox,script
-jensen2025,code/clean_2_prison_sentence.do,12,drop,1,0,file not found,register KRAF is not in the sandbox,script
-jensen2025,code/clean_2_prison_sentence.do,14,keep,1,0,file not found,register KRAF is not in the sandbox,script
-jensen2025,code/clean_2_prison_sentence.do,15,replace,1,0,file not found,register KRAF is not in the sandbox,script
-jensen2025,code/clean_2_prison_sentence.do,16,drop,1,0,file not found,register KRAF is not in the sandbox,script
-jensen2025,code/clean_2_prison_sentence.do,17,generate,1,0,file not found,register KRAF is not in the sandbox,script
-jensen2025,code/clean_2_prison_sentence.do,18,generate,1,0,file not found,register KRAF is not in the sandbox,script
-jensen2025,code/clean_2_prison_sentence.do,33,keep,1,0,file not found,register KRAF is not in the sandbox,script
-jensen2025,code/clean_2_prison_sentence.do,36,reshape,1,0,file not found,register KRAF is not in the sandbox,script
-jensen2025,code/clean_3_crime_charges.do,9,merge,1,0,file not found,register KRSI is not in the sandbox,script
-jensen2025,code/clean_3_crime_charges.do,12,drop,1,0,file not found,register KRSI is not in the sandbox,script
-jensen2025,code/clean_3_crime_charges.do,13,keep,1,0,file not found,register KRSI is not in the sandbox,script
-jensen2025,code/clean_3_crime_charges.do,21,merge,1,0,file not found,register KRKO is not in the sandbox,script
-jensen2025,code/clean_3_crime_charges.do,24,drop,1,0,file not found,register KRKO is not in the sandbox,script
-jensen2025,code/clean_3_crime_charges.do,25,keep,1,0,file not found,register KRKO is not in the sandbox,script
-jensen2025,code/clean_3_crime_charges.do,31,merge,1,0,file not found,register KRAF is not in the sandbox,script
-jensen2025,code/clean_3_crime_charges.do,33,drop,1,0,file not found,register KRAF is not in the sandbox,script
-jensen2025,code/clean_3_crime_charges.do,34,keep,1,0,file not found,register KRAF is not in the sandbox,script
-jensen2025,code/clean_3_crime_charges.do,40,rename,1,0,file not found,register KRSI is not in the sandbox,"script, through a rename"
-jensen2025,code/clean_3_crime_charges.do,43,merge,1,0,file not found,register KRSI is not in the sandbox,"script, through a rename"
-jensen2025,code/clean_3_crime_charges.do,47,rename,1,0,file not found,register KRSI is not in the sandbox,"script, through a rename"
-jensen2025,code/clean_3_crime_charges.do,50,merge,1,0,file not found,register KRSI is not in the sandbox,"script, through a rename"
-jensen2025,code/clean_3_crime_charges.do,52,rename,1,0,file not found,register KRSI is not in the sandbox,"script, through a rename"
-jensen2025,code/clean_3_crime_charges.do,54,replace,1,0,file not found,register KRSI is not in the sandbox,"script, through a rename"
-jensen2025,code/clean_3_crime_charges.do,59,merge,1,0,file not found,register KRAF is not in the sandbox,script
-jensen2025,code/clean_3_crime_charges.do,62,drop,1,0,file not found,register KRAF is not in the sandbox,script
-jensen2025,code/clean_3_crime_charges.do,63,generate,1,0,file not found,register KRKO is not in the sandbox,script
-jensen2025,code/clean_3_crime_charges.do,64,replace,1,0,file not found,register KRKO is not in the sandbox,"script, through a rename"
-jensen2025,code/clean_3_crime_charges.do,65,drop,1,0,file not found,register KRKO is not in the sandbox,"script, through a rename"
-jensen2025,code/clean_3_crime_charges.do,70,generate,1,0,file not found,register KRAF is not in the sandbox,script
-jensen2025,code/clean_3_crime_charges.do,80,generate,1,0,file not found,register KRKO is not in the sandbox,"script, through a rename"
-jensen2025,code/clean_3_crime_charges.do,81,generate,1,0,file not found,register KRKO is not in the sandbox,"script, through a rename"
-jensen2025,code/clean_3_crime_charges.do,82,generate,1,0,file not found,register KRKO is not in the sandbox,"script, through a rename"
-jensen2025,code/clean_3_crime_charges.do,89,type conversion,1,0,file not found,register KRSI is not in the sandbox,script
+jensen2025,code/clean_2_prison_sentence.do,9,merge,1,0,file not found,"KRAF asked for 1980-2018, sandbox has 2008-2025",script
+jensen2025,code/clean_2_prison_sentence.do,11,drop,1,1,,,
+jensen2025,code/clean_2_prison_sentence.do,12,drop,1,1,,,
+jensen2025,code/clean_2_prison_sentence.do,14,keep,1,1,,,
+jensen2025,code/clean_2_prison_sentence.do,15,replace,1,1,,,
+jensen2025,code/clean_2_prison_sentence.do,16,drop,1,1,,,
+jensen2025,code/clean_2_prison_sentence.do,17,generate,1,1,,,
+jensen2025,code/clean_2_prison_sentence.do,18,generate,1,1,,,
+jensen2025,code/clean_2_prison_sentence.do,33,keep,1,1,,,
+jensen2025,code/clean_2_prison_sentence.do,36,reshape,1,1,,,
+jensen2025,code/clean_3_crime_charges.do,9,merge,1,0,file not found,"KRSI asked for 1980-2018, sandbox has 2008-2025",script
+jensen2025,code/clean_3_crime_charges.do,12,drop,1,1,,,
+jensen2025,code/clean_3_crime_charges.do,13,keep,1,1,,,
+jensen2025,code/clean_3_crime_charges.do,21,merge,1,0,file not found,"KRKO asked for 1980-2018, sandbox has 2008-2025",script
+jensen2025,code/clean_3_crime_charges.do,24,drop,1,1,,,
+jensen2025,code/clean_3_crime_charges.do,25,keep,1,1,,,
+jensen2025,code/clean_3_crime_charges.do,31,merge,1,0,file not found,"KRAF asked for 1980-2018, sandbox has 2008-2025",script
+jensen2025,code/clean_3_crime_charges.do,33,drop,1,1,,,
+jensen2025,code/clean_3_crime_charges.do,34,keep,1,1,,,
+jensen2025,code/clean_3_crime_charges.do,40,rename,1,1,,,
+jensen2025,code/clean_3_crime_charges.do,43,merge,1,1,,,
+jensen2025,code/clean_3_crime_charges.do,47,rename,1,1,,,
+jensen2025,code/clean_3_crime_charges.do,50,merge,1,1,,,
+jensen2025,code/clean_3_crime_charges.do,52,rename,1,1,,,
+jensen2025,code/clean_3_crime_charges.do,54,replace,1,1,,,
+jensen2025,code/clean_3_crime_charges.do,59,merge,1,1,,,
+jensen2025,code/clean_3_crime_charges.do,62,drop,1,1,,,
+jensen2025,code/clean_3_crime_charges.do,63,generate,1,1,,,
+jensen2025,code/clean_3_crime_charges.do,64,replace,1,1,,,
+jensen2025,code/clean_3_crime_charges.do,65,drop,1,1,,,
+jensen2025,code/clean_3_crime_charges.do,70,generate,1,1,,,
+jensen2025,code/clean_3_crime_charges.do,80,generate,1,1,,,
+jensen2025,code/clean_3_crime_charges.do,81,generate,1,1,,,
+jensen2025,code/clean_3_crime_charges.do,82,generate,1,1,,,
+jensen2025,code/clean_3_crime_charges.do,89,type conversion,1,1,,,
 jensen2025,code/clean_4_cohabitation_with_parents.do,9,load,1,0,variable not found,AKM.BESKST13,script
 jensen2025,code/clean_4_cohabitation_with_parents.do,12,keep,1,0,variable not found,AKM.OMFANG,script
 jensen2025,code/clean_4_cohabitation_with_parents.do,15,duplicates,1,1,,,
@@ -1080,42 +1080,42 @@ kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,84,control,1,0,file n
 kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,85,proc,1,1,,,
 kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,85,by,1,1,,,
 kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,85,control,1,1,,,
-kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,88,proc,1,0,file not found,register RAS is not in the sandbox,script
-kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,88,by,1,0,file not found,register RAS is not in the sandbox,script
-kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,88,control,1,0,file not found,register RAS is not in the sandbox,script
-kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,89,proc,1,0,file not found,register RAS is not in the sandbox,"a file the package made, named after the register"
-kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,89,by,1,0,file not found,register RAS is not in the sandbox,"a file the package made, named after the register"
-kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,89,control,1,0,file not found,register RAS is not in the sandbox,"a file the package made, named after the register"
-kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,92,proc,1,0,file not found,register RAS is not in the sandbox,script
-kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,92,by,1,0,file not found,register RAS is not in the sandbox,script
-kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,92,control,1,0,file not found,register RAS is not in the sandbox,script
-kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,93,proc,1,0,file not found,register RAS is not in the sandbox,"a file the package made, named after the register"
-kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,93,by,1,0,file not found,register RAS is not in the sandbox,"a file the package made, named after the register"
-kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,93,control,1,0,file not found,register RAS is not in the sandbox,"a file the package made, named after the register"
-kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,96,proc,1,0,file not found,register RAS is not in the sandbox,script
-kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,96,by,1,0,file not found,register RAS is not in the sandbox,script
-kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,96,control,1,0,file not found,register RAS is not in the sandbox,script
-kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,97,proc,1,0,file not found,register RAS is not in the sandbox,"a file the package made, named after the register"
-kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,97,by,1,0,file not found,register RAS is not in the sandbox,"a file the package made, named after the register"
-kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,97,control,1,0,file not found,register RAS is not in the sandbox,"a file the package made, named after the register"
-kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,100,proc,1,0,file not found,register RAS is not in the sandbox,script
-kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,100,by,1,0,file not found,register RAS is not in the sandbox,script
-kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,100,control,1,0,file not found,register RAS is not in the sandbox,script
-kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,101,proc,1,0,file not found,register RAS is not in the sandbox,"a file the package made, named after the register"
-kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,101,by,1,0,file not found,register RAS is not in the sandbox,"a file the package made, named after the register"
-kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,101,control,1,0,file not found,register RAS is not in the sandbox,"a file the package made, named after the register"
-kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,104,proc,1,0,file not found,register RAS is not in the sandbox,script
-kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,104,by,1,0,file not found,register RAS is not in the sandbox,script
-kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,104,control,1,0,file not found,register RAS is not in the sandbox,script
-kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,105,proc,1,0,file not found,register RAS is not in the sandbox,"a file the package made, named after the register"
-kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,105,by,1,0,file not found,register RAS is not in the sandbox,"a file the package made, named after the register"
-kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,105,control,1,0,file not found,register RAS is not in the sandbox,"a file the package made, named after the register"
+kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,88,proc,1,0,file not found,"RAS asked for 1980-1989, sandbox has 2008-2024",script
+kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,88,by,1,0,file not found,"RAS asked for 1980-1989, sandbox has 2008-2024",script
+kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,88,control,1,0,file not found,"RAS asked for 1980-1989, sandbox has 2008-2024",script
+kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,89,proc,1,1,,,
+kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,89,by,1,1,,,
+kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,89,control,1,1,,,
+kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,92,proc,1,0,file not found,"RAS asked for 1990-1993, sandbox has 2008-2024",script
+kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,92,by,1,0,file not found,"RAS asked for 1990-1993, sandbox has 2008-2024",script
+kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,92,control,1,0,file not found,"RAS asked for 1990-1993, sandbox has 2008-2024",script
+kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,93,proc,1,1,,,
+kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,93,by,1,1,,,
+kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,93,control,1,1,,,
+kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,96,proc,1,0,file not found,"RAS asked for 1994-1995, sandbox has 2008-2024",script
+kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,96,by,1,0,file not found,"RAS asked for 1994-1995, sandbox has 2008-2024",script
+kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,96,control,1,0,file not found,"RAS asked for 1994-1995, sandbox has 2008-2024",script
+kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,97,proc,1,1,,,
+kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,97,by,1,1,,,
+kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,97,control,1,1,,,
+kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,100,proc,1,0,file not found,"RAS asked for 1996-2007, sandbox has 2008-2024",script
+kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,100,by,1,0,file not found,"RAS asked for 1996-2007, sandbox has 2008-2024",script
+kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,100,control,1,0,file not found,"RAS asked for 1996-2007, sandbox has 2008-2024",script
+kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,101,proc,1,1,,,
+kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,101,by,1,1,,,
+kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,101,control,1,1,,,
+kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,104,proc,1,1,,,
+kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,104,by,1,1,,,
+kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,104,control,1,1,,,
+kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,105,proc,1,1,,,
+kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,105,by,1,1,,,
+kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,105,control,1,1,,,
 kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,106,proc,1,1,,,
 kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,106,by,1,1,,,
 kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,106,control,1,1,,,
-kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,112,other,1,0,file not found,register RAS is not in the sandbox,package
+kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,112,other,1,0,variable not found,RAS.ARBGNR,package
 kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,116,merge,1,0,file not found,register FAIN is not in the sandbox,script
-kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,124,generate,1,0,file not found,register RAS is not in the sandbox,script
+kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,124,generate,1,1,,,
 kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,127,if,1,0,file not found,register FAIN is not in the sandbox,"script, through a rename"
 kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,127,if,1,0,file not found,register FAIN is not in the sandbox,"script, through a rename"
 kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,128,if,1,0,file not found,register FAIN is not in the sandbox,"script, through a rename"
@@ -1130,7 +1130,7 @@ kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,167,if,1,1,,,
 kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,175,merge,1,0,file not found,"BEF asked for 1996-2007, sandbox has 2007-2025",script
 kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,185,if,1,1,,,
 kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,186,if,1,1,,,
-kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,193,merge,1,0,file not found,register RAS is not in the sandbox,"a file the package made, named after the register"
+kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,193,merge,1,0,variable not found,IND.ERHVERVSINDK_GL,script
 kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,203,if,1,1,,,
 kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,204,if,1,1,,,
 kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,220,rename,1,0,file not found,register FAIN is not in the sandbox,"script, through a rename"
@@ -1149,7 +1149,7 @@ kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,289,if,1,0,variable n
 kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,290,if,1,0,variable not found,IDAP.PSTILL,script
 kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,291,if,1,0,variable not found,IDAP.PSTILL,script
 kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,292,if,1,0,variable not found,IDAP.PSTILL,script
-kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,295,if,1,0,file not found,register RAS is not in the sandbox,"script, through a rename"
+kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,295,if,1,1,,,
 kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,298,generate,1,1,,,
 kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,299,generate,1,1,,,
 kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,300,generate,1,1,,,
@@ -1158,30 +1158,30 @@ kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,304,if,1,0,variable n
 kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,305,generate,1,0,variable not found,IDAP.ATPXX,script
 kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,306,generate,1,0,variable not found,IDAP.ATPXX,script
 kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,307,generate,1,0,variable not found,IDAP.SATP79,script
-kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,310,if,1,0,file not found,register RAS is not in the sandbox,"script, through a rename"
-kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,310,if,1,0,file not found,register RAS is not in the sandbox,"script, through a rename"
+kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,310,if,1,0,variable not found,IDAP.PSTILL,script
+kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,310,if,1,0,variable not found,IDAP.PSTILL,script
 kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,316,if,1,0,variable not found,IDAP.PSTILL,script
 kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,316,if,1,0,variable not found,IDAP.PSTILL,script
 kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,318,drop,1,0,variable not found,IND.ERHVERVSINDK_GL,script
-kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,324,load,1,0,file not found,register RAS is not in the sandbox,"script, through a rename"
-kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,334,proc,1,0,file not found,register RAS is not in the sandbox,"script, through a rename"
-kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,334,by,1,0,file not found,register RAS is not in the sandbox,"script, through a rename"
-kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,334,control,1,0,file not found,register RAS is not in the sandbox,"script, through a rename"
-kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,340,drop,1,0,file not found,register RAS is not in the sandbox,package
-kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,370,other,1,0,file not found,register RAS is not in the sandbox,package
-kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,373,generate,1,0,file not found,register RAS is not in the sandbox,package
-kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,374,if,1,0,file not found,register RAS is not in the sandbox,package
-kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,376,if,1,0,file not found,register RAS is not in the sandbox,package
-kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,378,if,1,0,file not found,register RAS is not in the sandbox,package
-kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,380,if,1,0,file not found,register RAS is not in the sandbox,package
-kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,381,if,1,0,file not found,register RAS is not in the sandbox,package
-kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,383,if,1,0,file not found,register RAS is not in the sandbox,package
-kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,405,drop,1,0,file not found,register RAS is not in the sandbox,package
+kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,324,load,1,1,,,
+kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,334,proc,1,1,,,
+kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,334,by,1,1,,,
+kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,334,control,1,1,,,
+kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,340,drop,1,0,variable not found,RAS.ARBGNR,package
+kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,370,other,1,0,variable not found,RAS.ARBGNR,package
+kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,373,generate,1,1,,,
+kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,374,if,1,0,variable not found,RAS.BRANCHE_KODE,package
+kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,376,if,1,0,variable not found,RAS.ARBRANCE,package
+kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,378,if,1,0,variable not found,RAS.ARBRANCE,package
+kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,380,if,1,0,variable not found,RAS.BRANCHE_KODE,package
+kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,381,if,1,0,variable not found,RAS.BRANCHE_KODE,package
+kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,383,if,1,1,,,
+kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,405,drop,1,0,file not found,register FAIN is not in the sandbox,package
 kleven2019,data/Programs/0c--DataGeneration-3---grandparents---export.sas,31,keep,1,0,variable not found,IDAP.SATP79,package
 kleven2019,data/Programs/0c--DataGeneration-3---grandparents---export.sas,53,other,1,0,variable not found,IDAP.SATP79,package
 kleven2019,data/Programs/0c--DataGeneration-3---grandparents---export.sas,84,keep,1,0,variable not found,IDAP.SATP79,package
 kleven2019,data/Programs/0c--DataGeneration-3---grandparents---export.sas,105,other,1,0,variable not found,IDAP.SATP79,package
-kleven2019,data/Programs/13a--Sample-selection.do,19,drop,1,0,file not found,register RAS is not in the sandbox,package
+kleven2019,data/Programs/13a--Sample-selection.do,19,drop,1,0,variable not found,RAS.ARBGNR,package
 kleven2019,data/Programs/13a--Sample-selection.do,57,generate,1,1,,,
 kleven2019,data/Programs/13a--Sample-selection.do,58,replace,1,1,,,
 kleven2019,data/Programs/13a--Sample-selection.do,59,generate,1,1,,,

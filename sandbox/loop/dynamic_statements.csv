@@ -3540,12 +3540,21 @@ bertheau2023,Programs_AERi/00-Importdata_IDAS_EstablishmentPanel.do,98,drop,0,11
 bertheau2023,Programs_AERi/00-Importdata_IDAS_EstablishmentPanel.do,100,save,0,0,,1,1,
 bertheau2023,Programs_AERi/00-Importdata_IDAS_EstablishmentPanel.do,103,clear,0,0,,1,1,
 bertheau2023,Programs_AERi/00-Importdata_IDAS_EstablishmentPanel.do,106,forval,0,0,,1,1,
-bertheau2023,Programs_AERi/00-Importdata_IDAS_EstablishmentPanel.do,108,append,1,601,file not found: register,1,1,file <run>/src/FIRM/RAW_STATA/FIRM2008 not found
+bertheau2023,Programs_AERi/00-Importdata_IDAS_EstablishmentPanel.do,108,append,1,0,,1,1,
+bertheau2023,Programs_AERi/00-Importdata_IDAS_EstablishmentPanel.do,108,append,1,0,,1,1,
+bertheau2023,Programs_AERi/00-Importdata_IDAS_EstablishmentPanel.do,108,append,1,0,,1,1,
+bertheau2023,Programs_AERi/00-Importdata_IDAS_EstablishmentPanel.do,108,append,1,0,,1,1,
+bertheau2023,Programs_AERi/00-Importdata_IDAS_EstablishmentPanel.do,108,append,1,0,,1,1,
+bertheau2023,Programs_AERi/00-Importdata_IDAS_EstablishmentPanel.do,108,append,1,0,,1,1,
+bertheau2023,Programs_AERi/00-Importdata_IDAS_EstablishmentPanel.do,108,append,1,0,,1,1,
+bertheau2023,Programs_AERi/00-Importdata_IDAS_EstablishmentPanel.do,108,append,1,0,,1,1,
+bertheau2023,Programs_AERi/00-Importdata_IDAS_EstablishmentPanel.do,108,append,1,0,,1,1,
+bertheau2023,Programs_AERi/00-Importdata_IDAS_EstablishmentPanel.do,108,append,1,0,,1,1,
 bertheau2023,Programs_AERi/00-Importdata_IDAS_EstablishmentPanel.do,111,gen,0,111,variable not found,1,1,JUR_FUNKKODE not found
-bertheau2023,Programs_AERi/00-Importdata_IDAS_EstablishmentPanel.do,112,keep,0,111,no data in memory,1,1,no variables defined
-bertheau2023,Programs_AERi/00-Importdata_IDAS_EstablishmentPanel.do,114,rename,0,111,no data in memory,1,1,no variables defined
-bertheau2023,Programs_AERi/00-Importdata_IDAS_EstablishmentPanel.do,116,keep,0,111,no data in memory,1,1,no variables defined
-bertheau2023,Programs_AERi/00-Importdata_IDAS_EstablishmentPanel.do,118,save,0,111,no data in memory,1,1,no variables defined
+bertheau2023,Programs_AERi/00-Importdata_IDAS_EstablishmentPanel.do,112,keep,0,111,variable not found,1,1,variable aar not found
+bertheau2023,Programs_AERi/00-Importdata_IDAS_EstablishmentPanel.do,114,rename,0,111,variable not found,1,1,variable aar not found
+bertheau2023,Programs_AERi/00-Importdata_IDAS_EstablishmentPanel.do,116,keep,0,111,variable not found,1,1,variable year not found
+bertheau2023,Programs_AERi/00-Importdata_IDAS_EstablishmentPanel.do,118,save,0,0,,1,1,
 bertheau2023,Programs_AERi/00-Importdata_IDAS_EstablishmentPanel.do,120,clear,0,0,,1,1,
 bertheau2023,Programs_AERi/00-Importdata_IDAS_EstablishmentPanel.do,122,use,0,0,,1,1,
 bertheau2023,Programs_AERi/00-Importdata_IDAS_EstablishmentPanel.do,124,merge,0,111,variable not found,1,1,variable cvrnr not found

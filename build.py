@@ -2080,10 +2080,10 @@ def home_hero():
 _SB = ROOT / "data" / "sandbox.json"
 SANDBOX = json.loads(_SB.read_text()) if _SB.exists() else None
 SB_CODE = "https://github.com/Zhurt0/beautiful-danish-data/tree/main/sandbox"
-SB_COUNT = {8: "Eight", 9: "Nine", 10: "Ten", 11: "Eleven", 12: "Twelve"}
+SB_COUNT = {8: "Eight", 9: "Nine", 10: "Ten", 11: "Eleven", 12: "Twelve", 13: "Thirteen", 14: "Fourteen", 15: "Fifteen", 16: "Sixteen", 17: "Seventeen", 18: "Eighteen", 19: "Nineteen", 20: "Twenty"}
 SB_LIMITS = [
     "Nobody immigrates or emigrates, so the sandbox grows older than Denmark.",
-    "{n} registers so far. Hospital visits, crime, housing and firm accounts are not there yet.",
+    "{n} registers so far. Hospital visits and housing are not there yet, and firm accounts only in outline.",
     "Unemployment is laid over incomes that were drawn first. The totals follow the published tables, but benefit amounts are not modelled.",
     "The files start in 2008. Many papers use earlier years, and registers that ended before then, such as FAIN.",
     "Some behaviour has no published table behind it and is set by hand, for example when young adults leave home and when couples move in together.",
@@ -2447,6 +2447,7 @@ def build_sandbox():
             <details class="defs sb-src">
                 <summary>Sources</summary>
                 <p class="note">Rates come from StatBank tables {tabs}, retrieved on {got}. Variable names, labels and codes follow Statistics Denmark's research variable lists and TIMES documentation; drug codes are from the ATC/DDD Index of the WHO Collaborating Centre for Drug Statistics Methodology. The full list of simplifications is in the <a href="{SB_CODE}" target="_blank" rel="noopener">README</a>.</p>
+                <p class="note">The cancer register follows the Danish Health Data Authority's documentation of its table and its yearly reports of new cancer cases.</p>
             </details>
         </div>
     </section>

@@ -46,6 +46,36 @@
   "DOD": {
    "year .dta": 4,
    "year": 1
+  },
+  "RAS": {
+   "macro": 7,
+   "year": 4,
+   "year .dta": 2
+  },
+  "BFL": {
+   "macro": 3
+  },
+  "FIRM": {
+   "macro": 7,
+   "year": 2
+  },
+  "KRAF": {
+   "macro": 6,
+   "year .dta": 3,
+   "year": 1
+  },
+  "KRSI": {
+   "macro": 5,
+   "year .dta": 4,
+   "year": 1
+  },
+  "KRKO": {
+   "macro": 1
+  },
+  "REAL": {
+   "macro": 6,
+   "year": 2,
+   "year .sas7bdat": 1
   }
  },
  "variables": {
@@ -57,7 +87,13 @@
     "IDAN",
     "IDAP",
     "AKM",
-    "DOD"
+    "DOD",
+    "RAS",
+    "BFL",
+    "KRAF",
+    "KRSI",
+    "KRKO",
+    "REAL"
    ],
    "text": 32,
    "number": 0,
@@ -117,7 +153,8 @@
   },
   "KOEN": {
    "registers": [
-    "BEF"
+    "BEF",
+    "RAS"
    ],
    "text": 2,
    "number": 17,
@@ -380,7 +417,8 @@
   },
   "IE_TYPE": {
    "registers": [
-    "BEF"
+    "BEF",
+    "RAS"
    ],
    "text": 1,
    "number": 7,
@@ -398,7 +436,8 @@
   },
   "OPR_LAND": {
    "registers": [
-    "BEF"
+    "BEF",
+    "RAS"
    ],
    "text": 0,
    "number": 5,
@@ -932,7 +971,9 @@
   "ARBNR": {
    "registers": [
     "IDAN",
-    "IDAS"
+    "IDAS",
+    "RAS",
+    "BFL"
    ],
    "text": 1,
    "number": 0,
@@ -947,7 +988,9 @@
   "CVRNR": {
    "registers": [
     "IDAN",
-    "IDAS"
+    "IDAS",
+    "RAS",
+    "FIRM"
    ],
    "text": 5,
    "number": 0,
@@ -997,7 +1040,8 @@
   "ARB_HOVED_BRA_DB07": {
    "registers": [
     "IDAN",
-    "IDAS"
+    "IDAS",
+    "RAS"
    ],
    "text": 0,
    "number": 0,
@@ -1009,7 +1053,8 @@
   },
   "DISCO_KODE": {
    "registers": [
-    "IDAN"
+    "IDAN",
+    "RAS"
    ],
    "text": 1,
    "number": 0,
@@ -1036,7 +1081,8 @@
   },
   "LOENTIMER": {
    "registers": [
-    "IDAN"
+    "IDAN",
+    "RAS"
    ],
    "text": 0,
    "number": 0,
@@ -1422,6 +1468,1069 @@
    "tostring": 0,
    "text_values": {},
    "number_values": {}
+  },
+  "PRIMAER_STATUS_KODE": {
+   "registers": [
+    "RAS"
+   ],
+   "text": 0,
+   "number": 1,
+   "date": 0,
+   "destring": 0,
+   "tostring": 0,
+   "text_values": {},
+   "number_values": {
+    "1": 1
+   }
+  },
+  "SOC_STATUS_KODE": {
+   "registers": [
+    "RAS"
+   ],
+   "text": 0,
+   "number": 1,
+   "date": 0,
+   "destring": 0,
+   "tostring": 0,
+   "text_values": {},
+   "number_values": {
+    "200": 4
+   }
+  },
+  "I_BEFOLKNINGEN_KODE": {
+   "registers": [
+    "RAS"
+   ],
+   "text": 0,
+   "number": 0,
+   "date": 0,
+   "destring": 0,
+   "tostring": 0,
+   "text_values": {},
+   "number_values": {}
+  },
+  "ALDER_AMR": {
+   "registers": [
+    "RAS"
+   ],
+   "text": 0,
+   "number": 0,
+   "date": 0,
+   "destring": 0,
+   "tostring": 0,
+   "text_values": {},
+   "number_values": {}
+  },
+  "BOPAEL_KOM_KODE": {
+   "registers": [
+    "RAS"
+   ],
+   "text": 0,
+   "number": 0,
+   "date": 0,
+   "destring": 0,
+   "tostring": 0,
+   "text_values": {},
+   "number_values": {}
+  },
+  "ARB_BEL_KOM_KODE": {
+   "registers": [
+    "RAS"
+   ],
+   "text": 0,
+   "number": 0,
+   "date": 0,
+   "destring": 0,
+   "tostring": 0,
+   "text_values": {},
+   "number_values": {}
+  },
+  "SMALT_LOENBELOEB": {
+   "registers": [
+    "RAS"
+   ],
+   "text": 0,
+   "number": 0,
+   "date": 0,
+   "destring": 0,
+   "tostring": 0,
+   "text_values": {},
+   "number_values": {}
+  },
+  "AJO_ARBNR_SENR": {
+   "registers": [
+    "BFL"
+   ],
+   "text": 0,
+   "number": 0,
+   "date": 0,
+   "destring": 0,
+   "tostring": 0,
+   "text_values": {},
+   "number_values": {}
+  },
+  "AJO_CVR_NR_FRA_PROD_JOB": {
+   "registers": [
+    "BFL"
+   ],
+   "text": 0,
+   "number": 0,
+   "date": 0,
+   "destring": 0,
+   "tostring": 0,
+   "text_values": {},
+   "number_values": {}
+  },
+  "AJO_ARB_KOMKODE": {
+   "registers": [
+    "BFL"
+   ],
+   "text": 0,
+   "number": 0,
+   "date": 0,
+   "destring": 0,
+   "tostring": 0,
+   "text_values": {},
+   "number_values": {}
+  },
+  "AJO_BRANCHE07": {
+   "registers": [
+    "BFL"
+   ],
+   "text": 0,
+   "number": 0,
+   "date": 0,
+   "destring": 0,
+   "tostring": 0,
+   "text_values": {},
+   "number_values": {}
+  },
+  "AJO_JOB_START_DATO": {
+   "registers": [
+    "BFL"
+   ],
+   "text": 0,
+   "number": 0,
+   "date": 2,
+   "destring": 0,
+   "tostring": 0,
+   "text_values": {},
+   "number_values": {}
+  },
+  "AJO_JOB_SLUT_DATO": {
+   "registers": [
+    "BFL"
+   ],
+   "text": 0,
+   "number": 0,
+   "date": 1,
+   "destring": 0,
+   "tostring": 0,
+   "text_values": {},
+   "number_values": {}
+  },
+  "AJO_SMALT_LOENBELOEB": {
+   "registers": [
+    "BFL"
+   ],
+   "text": 0,
+   "number": 0,
+   "date": 0,
+   "destring": 0,
+   "tostring": 0,
+   "text_values": {},
+   "number_values": {}
+  },
+  "AJO_BREDT_LOENBELOEB": {
+   "registers": [
+    "BFL"
+   ],
+   "text": 0,
+   "number": 1,
+   "date": 0,
+   "destring": 0,
+   "tostring": 0,
+   "text_values": {},
+   "number_values": {
+    "0": 1
+   }
+  },
+  "AJO_LOENTIMER": {
+   "registers": [
+    "BFL"
+   ],
+   "text": 0,
+   "number": 1,
+   "date": 0,
+   "destring": 0,
+   "tostring": 0,
+   "text_values": {},
+   "number_values": {
+    "0": 2
+   }
+  },
+  "AJO_INDBERETTEDE_LOENTIMER": {
+   "registers": [
+    "BFL"
+   ],
+   "text": 0,
+   "number": 0,
+   "date": 0,
+   "destring": 0,
+   "tostring": 0,
+   "text_values": {},
+   "number_values": {}
+  },
+  "AJO_LOENTIME_KODE": {
+   "registers": [
+    "BFL"
+   ],
+   "text": 0,
+   "number": 1,
+   "date": 0,
+   "destring": 0,
+   "tostring": 0,
+   "text_values": {},
+   "number_values": {
+    "1": 1
+   }
+  },
+  "AJO_FULDTID_BESKAEFTIGET": {
+   "registers": [
+    "BFL"
+   ],
+   "text": 0,
+   "number": 0,
+   "date": 0,
+   "destring": 0,
+   "tostring": 0,
+   "text_values": {},
+   "number_values": {}
+  },
+  "VMO_DISCO_KODE": {
+   "registers": [
+    "BFL"
+   ],
+   "text": 0,
+   "number": 0,
+   "date": 0,
+   "destring": 3,
+   "tostring": 0,
+   "text_values": {},
+   "number_values": {}
+  },
+  "GF_ANSATTE": {
+   "registers": [
+    "FIRM"
+   ],
+   "text": 0,
+   "number": 1,
+   "date": 0,
+   "destring": 0,
+   "tostring": 0,
+   "text_values": {},
+   "number_values": {
+    "1": 3
+   }
+  },
+  "GF_INKLEJER": {
+   "registers": [
+    "FIRM"
+   ],
+   "text": 0,
+   "number": 0,
+   "date": 0,
+   "destring": 0,
+   "tostring": 0,
+   "text_values": {},
+   "number_values": {}
+  },
+  "GF_AARSV": {
+   "registers": [
+    "FIRM"
+   ],
+   "text": 0,
+   "number": 1,
+   "date": 0,
+   "destring": 0,
+   "tostring": 0,
+   "text_values": {},
+   "number_values": {
+    "1": 3,
+    "10": 1
+   }
+  },
+  "GF_LGAGMV": {
+   "registers": [
+    "FIRM"
+   ],
+   "text": 0,
+   "number": 0,
+   "date": 0,
+   "destring": 0,
+   "tostring": 0,
+   "text_values": {},
+   "number_values": {}
+  },
+  "GF_OMS": {
+   "registers": [
+    "FIRM"
+   ],
+   "text": 0,
+   "number": 1,
+   "date": 0,
+   "destring": 0,
+   "tostring": 0,
+   "text_values": {},
+   "number_values": {
+    "1000": 3
+   }
+  },
+  "GF_AT": {
+   "registers": [
+    "FIRM"
+   ],
+   "text": 0,
+   "number": 0,
+   "date": 0,
+   "destring": 0,
+   "tostring": 0,
+   "text_values": {},
+   "number_values": {}
+  },
+  "GF_AAT": {
+   "registers": [
+    "FIRM"
+   ],
+   "text": 0,
+   "number": 0,
+   "date": 0,
+   "destring": 0,
+   "tostring": 0,
+   "text_values": {},
+   "number_values": {}
+  },
+  "GF_EGUL": {
+   "registers": [
+    "FIRM"
+   ],
+   "text": 0,
+   "number": 1,
+   "date": 0,
+   "destring": 0,
+   "tostring": 0,
+   "text_values": {},
+   "number_values": {
+    "0": 5
+   }
+  },
+  "GF_RFEP": {
+   "registers": [
+    "FIRM"
+   ],
+   "text": 0,
+   "number": 0,
+   "date": 0,
+   "destring": 0,
+   "tostring": 0,
+   "text_values": {},
+   "number_values": {}
+  },
+  "GF_AINV": {
+   "registers": [
+    "FIRM"
+   ],
+   "text": 0,
+   "number": 0,
+   "date": 0,
+   "destring": 0,
+   "tostring": 0,
+   "text_values": {},
+   "number_values": {}
+  },
+  "GF_BRANCHE": {
+   "registers": [
+    "FIRM"
+   ],
+   "text": 0,
+   "number": 0,
+   "date": 0,
+   "destring": 0,
+   "tostring": 0,
+   "text_values": {},
+   "number_values": {}
+  },
+  "GF_NACE_DB07": {
+   "registers": [
+    "FIRM"
+   ],
+   "text": 1,
+   "number": 0,
+   "date": 0,
+   "destring": 0,
+   "tostring": 0,
+   "text_values": {},
+   "number_values": {}
+  },
+  "GF_GR019_DB07": {
+   "registers": [
+    "FIRM"
+   ],
+   "text": 0,
+   "number": 0,
+   "date": 0,
+   "destring": 0,
+   "tostring": 0,
+   "text_values": {},
+   "number_values": {}
+  },
+  "JUR_VIRK_FORM": {
+   "registers": [
+    "FIRM"
+   ],
+   "text": 0,
+   "number": 1,
+   "date": 0,
+   "destring": 0,
+   "tostring": 0,
+   "text_values": {},
+   "number_values": {
+    "80": 1
+   }
+  },
+  "JUR_BEL_KOM_KODE": {
+   "registers": [
+    "FIRM"
+   ],
+   "text": 0,
+   "number": 0,
+   "date": 0,
+   "destring": 0,
+   "tostring": 0,
+   "text_values": {},
+   "number_values": {}
+  },
+  "JUR_BEL_REGION_KODE": {
+   "registers": [
+    "FIRM"
+   ],
+   "text": 0,
+   "number": 0,
+   "date": 0,
+   "destring": 0,
+   "tostring": 0,
+   "text_values": {},
+   "number_values": {}
+  },
+  "JOURNR": {
+   "registers": [
+    "KRAF",
+    "KRSI",
+    "KRKO"
+   ],
+   "text": 1,
+   "number": 0,
+   "date": 0,
+   "destring": 0,
+   "tostring": 1,
+   "text_values": {
+    "": 6,
+    "-9999": 2
+   },
+   "number_values": {}
+  },
+  "AFG_AFGOEDTO": {
+   "registers": [
+    "KRAF"
+   ],
+   "text": 0,
+   "number": 0,
+   "date": 3,
+   "destring": 0,
+   "tostring": 0,
+   "text_values": {},
+   "number_values": {}
+  },
+  "AFG_GER7": {
+   "registers": [
+    "KRAF"
+   ],
+   "text": 0,
+   "number": 2,
+   "date": 0,
+   "destring": 0,
+   "tostring": 0,
+   "text_values": {},
+   "number_values": {
+    "2110005": 1,
+    "1200000": 1,
+    "1300000": 1,
+    "1100000": 1,
+    "1400000": 1,
+    "3410000": 1
+   }
+  },
+  "AFG_AFGTYP3": {
+   "registers": [
+    "KRAF"
+   ],
+   "text": 0,
+   "number": 0,
+   "date": 0,
+   "destring": 0,
+   "tostring": 0,
+   "text_values": {},
+   "number_values": {}
+  },
+  "AFG_AFGTYPKO": {
+   "registers": [
+    "KRAF"
+   ],
+   "text": 0,
+   "number": 0,
+   "date": 0,
+   "destring": 0,
+   "tostring": 0,
+   "text_values": {},
+   "number_values": {}
+  },
+  "AFG_AFGALD": {
+   "registers": [
+    "KRAF"
+   ],
+   "text": 0,
+   "number": 1,
+   "date": 0,
+   "destring": 0,
+   "tostring": 0,
+   "text_values": {},
+   "number_values": {
+    "31": 1
+   }
+  },
+  "AFG_UBSTRFLG": {
+   "registers": [
+    "KRAF"
+   ],
+   "text": 0,
+   "number": 2,
+   "date": 0,
+   "destring": 0,
+   "tostring": 0,
+   "text_values": {},
+   "number_values": {
+    "0": 3,
+    "9000": 1,
+    "9999": 1,
+    "5840": 1
+   }
+  },
+  "AFG_UBSTRFKO": {
+   "registers": [
+    "KRAF"
+   ],
+   "text": 1,
+   "number": 0,
+   "date": 0,
+   "destring": 2,
+   "tostring": 0,
+   "text_values": {
+    "6": 1
+   },
+   "number_values": {}
+  },
+  "AFG_BSTRFLGD": {
+   "registers": [
+    "KRAF"
+   ],
+   "text": 0,
+   "number": 2,
+   "date": 0,
+   "destring": 0,
+   "tostring": 0,
+   "text_values": {},
+   "number_values": {
+    "0": 3,
+    "9000": 1,
+    "9999": 1
+   }
+  },
+  "AFG_BSTRFKOD": {
+   "registers": [
+    "KRAF"
+   ],
+   "text": 0,
+   "number": 0,
+   "date": 0,
+   "destring": 2,
+   "tostring": 0,
+   "text_values": {},
+   "number_values": {}
+  },
+  "AFG_BOEDEBLB": {
+   "registers": [
+    "KRAF"
+   ],
+   "text": 0,
+   "number": 0,
+   "date": 0,
+   "destring": 0,
+   "tostring": 0,
+   "text_values": {},
+   "number_values": {}
+  },
+  "AFG_KONFSANT": {
+   "registers": [
+    "KRAF"
+   ],
+   "text": 0,
+   "number": 0,
+   "date": 0,
+   "destring": 0,
+   "tostring": 0,
+   "text_values": {},
+   "number_values": {}
+  },
+  "AFG_STATUS": {
+   "registers": [
+    "KRAF"
+   ],
+   "text": 0,
+   "number": 0,
+   "date": 0,
+   "destring": 0,
+   "tostring": 0,
+   "text_values": {},
+   "number_values": {}
+  },
+  "SIG_SIGTDTO": {
+   "registers": [
+    "KRSI"
+   ],
+   "text": 0,
+   "number": 0,
+   "date": 3,
+   "destring": 0,
+   "tostring": 0,
+   "text_values": {},
+   "number_values": {}
+  },
+  "SIG_GER1DTO": {
+   "registers": [
+    "KRSI"
+   ],
+   "text": 0,
+   "number": 0,
+   "date": 2,
+   "destring": 0,
+   "tostring": 0,
+   "text_values": {},
+   "number_values": {}
+  },
+  "SIG_GER2DTO": {
+   "registers": [
+    "KRSI"
+   ],
+   "text": 0,
+   "number": 0,
+   "date": 2,
+   "destring": 0,
+   "tostring": 0,
+   "text_values": {},
+   "number_values": {}
+  },
+  "SIG_GER7": {
+   "registers": [
+    "KRSI"
+   ],
+   "text": 0,
+   "number": 1,
+   "date": 0,
+   "destring": 0,
+   "tostring": 2,
+   "text_values": {},
+   "number_values": {
+    "1100000": 7,
+    "1200000": 7,
+    "1300000": 7,
+    "1400000": 7,
+    "3410000": 7,
+    "1435000": 6,
+    "2210006": 2,
+    "2210036": 2,
+    "2210073": 2,
+    "2220005": 2
+   }
+  },
+  "SIG_SIGTALD": {
+   "registers": [
+    "KRSI"
+   ],
+   "text": 0,
+   "number": 0,
+   "date": 0,
+   "destring": 0,
+   "tostring": 0,
+   "text_values": {},
+   "number_values": {}
+  },
+  "SIG_KONFANT": {
+   "registers": [
+    "KRSI"
+   ],
+   "text": 0,
+   "number": 0,
+   "date": 0,
+   "destring": 0,
+   "tostring": 0,
+   "text_values": {},
+   "number_values": {}
+  },
+  "KON_KONFJOUR": {
+   "registers": [
+    "KRKO"
+   ],
+   "text": 0,
+   "number": 0,
+   "date": 0,
+   "destring": 0,
+   "tostring": 0,
+   "text_values": {},
+   "number_values": {}
+  },
+  "KON_GER7": {
+   "registers": [
+    "KRKO"
+   ],
+   "text": 0,
+   "number": 0,
+   "date": 0,
+   "destring": 0,
+   "tostring": 0,
+   "text_values": {},
+   "number_values": {}
+  },
+  "KON_AFGTYPKO": {
+   "registers": [
+    "KRKO"
+   ],
+   "text": 0,
+   "number": 0,
+   "date": 0,
+   "destring": 0,
+   "tostring": 0,
+   "text_values": {},
+   "number_values": {}
+  },
+  "LAANNR": {
+   "registers": [
+    "REAL"
+   ],
+   "text": 0,
+   "number": 0,
+   "date": 0,
+   "destring": 0,
+   "tostring": 0,
+   "text_values": {},
+   "number_values": {}
+  },
+  "LAANDATO": {
+   "registers": [
+    "REAL"
+   ],
+   "text": 3,
+   "number": 0,
+   "date": 2,
+   "destring": 0,
+   "tostring": 3,
+   "text_values": {},
+   "number_values": {}
+  },
+  "EJENDOM": {
+   "registers": [
+    "REAL"
+   ],
+   "text": 4,
+   "number": 0,
+   "date": 0,
+   "destring": 0,
+   "tostring": 0,
+   "text_values": {
+    "EJER": 17,
+    "FRITID": 13,
+    "MIKS_EJD": 1
+   },
+   "number_values": {}
+  },
+  "EJDKOM": {
+   "registers": [
+    "REAL"
+   ],
+   "text": 0,
+   "number": 3,
+   "date": 0,
+   "destring": 0,
+   "tostring": 3,
+   "text_values": {},
+   "number_values": {
+    "101": 3,
+    "165": 3,
+    "201": 3,
+    "400": 3,
+    "253": 3,
+    "320": 3,
+    "420": 3,
+    "530": 3,
+    "710": 3,
+    "657": 3,
+    "810": 3
+   }
+  },
+  "EJDNR": {
+   "registers": [
+    "REAL"
+   ],
+   "text": 3,
+   "number": 2,
+   "date": 0,
+   "destring": 0,
+   "tostring": 0,
+   "text_values": {
+    "": 3
+   },
+   "number_values": {
+    "00": 2
+   }
+  },
+  "HOVEDKNT": {
+   "registers": [
+    "REAL"
+   ],
+   "text": 3,
+   "number": 3,
+   "date": 0,
+   "destring": 0,
+   "tostring": 0,
+   "text_values": {
+    " ": 5
+   },
+   "number_values": {
+    "0": 18
+   }
+  },
+  "RESTOBL": {
+   "registers": [
+    "REAL"
+   ],
+   "text": 3,
+   "number": 3,
+   "date": 0,
+   "destring": 0,
+   "tostring": 0,
+   "text_values": {
+    " ": 5
+   },
+   "number_values": {
+    "0": 26
+   }
+  },
+  "RENTE": {
+   "registers": [
+    "REAL"
+   ],
+   "text": 0,
+   "number": 3,
+   "date": 0,
+   "destring": 0,
+   "tostring": 0,
+   "text_values": {},
+   "number_values": {
+    "0": 6
+   }
+  },
+  "BIDRAG": {
+   "registers": [
+    "REAL"
+   ],
+   "text": 0,
+   "number": 0,
+   "date": 0,
+   "destring": 0,
+   "tostring": 0,
+   "text_values": {},
+   "number_values": {}
+  },
+  "RNTBIND": {
+   "registers": [
+    "REAL"
+   ],
+   "text": 0,
+   "number": 3,
+   "date": 0,
+   "destring": 0,
+   "tostring": 0,
+   "text_values": {},
+   "number_values": {
+    "10": 12,
+    "1": 10,
+    "5": 6,
+    "30": 5,
+    "3": 5,
+    "0.25": 5
+   }
+  },
+  "RLOFT": {
+   "registers": [
+    "REAL"
+   ],
+   "text": 0,
+   "number": 0,
+   "date": 0,
+   "destring": 0,
+   "tostring": 0,
+   "text_values": {},
+   "number_values": {}
+  },
+  "RLOFTUDL": {
+   "registers": [
+    "REAL"
+   ],
+   "text": 0,
+   "number": 0,
+   "date": 0,
+   "destring": 0,
+   "tostring": 2,
+   "text_values": {},
+   "number_values": {}
+  },
+  "AFMULIG": {
+   "registers": [
+    "REAL"
+   ],
+   "text": 3,
+   "number": 0,
+   "date": 0,
+   "destring": 0,
+   "tostring": 0,
+   "text_values": {
+    "JA": 4
+   },
+   "number_values": {}
+  },
+  "AFSTART": {
+   "registers": [
+    "REAL"
+   ],
+   "text": 4,
+   "number": 3,
+   "date": 1,
+   "destring": 0,
+   "tostring": 2,
+   "text_values": {
+    "0": 1,
+    "0       ": 1,
+    "       0": 1,
+    "": 1
+   },
+   "number_values": {
+    "0": 9
+   }
+  },
+  "AFSLUT": {
+   "registers": [
+    "REAL"
+   ],
+   "text": 4,
+   "number": 3,
+   "date": 0,
+   "destring": 0,
+   "tostring": 2,
+   "text_values": {
+    "0": 1,
+    "0       ": 1,
+    "       0": 1,
+    "": 1
+   },
+   "number_values": {
+    "0": 10
+   }
+  },
+  "LOBETID": {
+   "registers": [
+    "REAL"
+   ],
+   "text": 0,
+   "number": 3,
+   "date": 0,
+   "destring": 0,
+   "tostring": 0,
+   "text_values": {},
+   "number_values": {
+    "0": 6
+   }
+  },
+  "LTIDREST": {
+   "registers": [
+    "REAL"
+   ],
+   "text": 0,
+   "number": 3,
+   "date": 0,
+   "destring": 0,
+   "tostring": 0,
+   "text_values": {},
+   "number_values": {
+    "0": 6
+   }
+  },
+  "TERMINER": {
+   "registers": [
+    "REAL"
+   ],
+   "text": 3,
+   "number": 3,
+   "date": 0,
+   "destring": 0,
+   "tostring": 0,
+   "text_values": {
+    " ": 5
+   },
+   "number_values": {
+    "1": 36,
+    "2": 36,
+    "4": 36,
+    "12": 36,
+    "0": 6
+   }
+  },
+  "LTV": {
+   "registers": [
+    "REAL"
+   ],
+   "text": 3,
+   "number": 6,
+   "date": 0,
+   "destring": 0,
+   "tostring": 0,
+   "text_values": {
+    " ": 5
+   },
+   "number_values": {
+    "0": 16,
+    "100": 10,
+    "80": 9,
+    "60": 5,
+    "95": 4,
+    "1": 4,
+    "150": 4,
+    "65": 3,
+    "70": 3,
+    "75": 3,
+    "85": 3,
+    "90": 3,
+    "81": 3,
+    "40": 2
+   }
   }
  }
 }

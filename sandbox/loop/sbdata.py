@@ -12,7 +12,7 @@ import pandas as pd
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(os.path.dirname(HERE), "out")
-SUFFIX = {"BEF": "12", "UDDA": "09", "IND": "12", "AKM": "12", "LMDB": "12"}   # month in the file name; the others carry the year only
+SUFFIX = {"BEF": "12", "UDDA": "09", "IND": "12", "AKM": "12", "LMDB": "12", "RAS": "11", "BFL": "12", "KRAF": "12", "KRSI": "12", "KRKO": "12"}   # month in the file name; the others carry the year only
 
 
 class Missing(Exception):
@@ -27,7 +27,7 @@ class SB:
             self.kind[(r["register"], r["variable"])] = r["stored_as"]
         self.years = {}
         for f in os.listdir(folder):
-            m = re.fullmatch(r"([A-Z]+)(\d{4})(\d{2})?\.csv", f)
+            m = re.fullmatch(r"([A-Z_]+)(\d{4})(\d{2})?\.csv", f)
             if m:
                 self.years.setdefault(m.group(1), []).append(int(m.group(2)))
         for v in self.years.values():

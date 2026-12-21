@@ -21,7 +21,7 @@ LABEL = {(reg, v[0]): v[1] for reg, d in S["schema"].items() for v in d["vars"]}
 
 def stata_name(name):
     """BEF200812 -> bef2008, IDAN2008 -> idan2008: register and year, as most code builds the file name."""
-    m = re.fullmatch(r"([A-Z]+)(\d{4})(\d{2})?", name)
+    m = re.fullmatch(r"([A-Z_]+)(\d{4})(\d{2})?", name)
     return m.group(1).lower() + m.group(2)
 
 
@@ -51,12 +51,12 @@ def main():
     done = []
     for f in sorted(os.listdir(src)):
         name = f[:-4]
-        if not re.fullmatch(r"[A-Z]+\d{4,6}", name):
+        if not re.fullmatch(r"[A-Z_]+\d{4,6}", name):
             continue
         df = frame(os.path.join(src, f))
         n_rows, cols = len(df), list(df.columns)
         dates = {c.lower(): "td" for c in cols if TYPES[c] == "date"}
-        reg = re.match(r"[A-Z]+", name).group(0)
+        reg = re.match(r"[A-Z_]+", name).group(0)
         labels = {c.lower(): LABEL[(reg, c)][:80] for c in cols}
         df.columns = [c.lower() for c in cols]
         target = os.path.join(out, stata_name(name) + ".dta")
@@ -78,7 +78,9 @@ def main():
     readme = f"""DST sandbox {S['version']}, Stata files. Made-up data: nobody in these files exists.
 
 One file per register and year, named the way most replication code builds the name: bef2008.dta, ind2008.dta,
-udda2008.dta, idan2008.dta, idas2008.dta, idap2008.dta, akm2008.dta, lmdb2008.dta, dod{S['years'][1]}.dta.
+udda2008.dta, idan2008.dta, idas2008.dta, idap2008.dta, akm2008.dta, lmdb2008.dta, dod{S['years'][1]}.dta, and from
+version 0.7 ras2008.dta, bfl2008.dta, firm2008.dta, krsi2008.dta, kraf2008.dta, krko2008.dta, real2012.dta and
+t_tumor{S['years'][1]}.dta (the cancer register, one file for all years).
 kom.dta lists the municipalities with their region and Statistics Denmark's group of municipalities (komgrp: 1 capital,
 2 metropolitan, 3 provincial, 4 commuter, 5 rural); merge it on kom to split anything into urban and rural.
 Variable names are in lower case. Text, numbers and dates are stored the way published replication code treats them;

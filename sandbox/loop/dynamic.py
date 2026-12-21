@@ -78,7 +78,7 @@ PAPERS = {
         "mkdir": ["Data", "tempData", "rawData", "Graphs", "Tables", "log", "tempGraph", "src/FIRM/RAW_STATA"],
         # the package's SAS steps for IDAN, IDAS and IND only convert each yearly register to Stata,
         # so the sandbox's Stata files stand in for their output; IDAP is read as Stata by the package
-        "data": {"rawData": ["idan", "idas", "ind"], "src/IDAP/RAW_STATA": ["idap"]},
+        "data": {"rawData": ["idan", "idas", "ind"], "src/IDAP/RAW_STATA": ["idap"], "src/FIRM/RAW_STATA": ["firm"]},
         "scripts": ["Programs_AERi/" + s + ".do" for s in [
             "00-Importdata_IDAN_IND_check", "00-Importdata_IDAP", "00-Importdata_IDAS_EstablishmentPanel",
             "01_aConstruction_Yearly_Panel_Worker", "01_bConstruction_Yearly_Panel_Esta",
