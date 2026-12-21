@@ -1,7 +1,118 @@
 paper,variable,concept,computes,not_degenerate,within_bounds,coherent_over_time,near_published,stops_on,note,rows
+andersen2020,age,age,1,1,,1,,,rises by one a year: holds for 100.0% of year-to-year steps; no published statistic for this variable,110090
+andersen2020,male,male,1,1,1,1,,,100.0% in the code's categories; constant within person for 100.0% of people; no published statistic for this variable,110090
+andersen2020,married,married,1,1,1,1,,,100.0% in the code's categories; share moves at most 0.8 points between years; no published statistic for this variable,110090
+andersen2020,immigrant,immigrant,1,1,1,1,,,100.0% in the code's categories; constant within person for 100.0% of people; no published statistic for this variable,110090
+andersen2020,region,region,1,1,1,1,,,100.0% in the code's categories; distribution moves at most 0.01 (total variation) between years; no published statistic for this variable,110090
+andersen2020,educlen,education_years,1,1,,1,,,yearly median moves at most 3% between years; no published statistic for this variable,80659
+andersen2020,finlit,financial_literacy,1,1,1,1,1,,"100.0% in the code's categories; share moves at most 0.1 points between years; sandbox 0.026, paper 0.060 (Section 3.4, printed p. 22 (PDF p. 24) of wp_latest_spiral-imperial-college-london_2020.pdf; the sentence summarises Online Appendix Table B3, which is not in the PDF)",80659
+andersen2020,net_fin_wealth,wealth_net_financial,1,1,,1,,,yearly median moves at most 21% between years; no published statistic for this variable,82722
+andersen2020,housingassets,housing_wealth,1,1,,1,,,yearly median moves at most 0% between years; no published statistic for this variable,82722
+andersen2020,netwealth,wealth_net,1,1,,1,,,yearly median moves at most 19% between years; no published statistic for this variable,82722
+andersen2020,net_fin_wealth_rank,wealth_rank,1,1,1,1,,,100.0% inside the code's bounds; yearly median moves at most 0% between years; no published statistic for this variable,82722
+andersen2020,income,income_total,0,,,,,sandbox lacks: IND.PERSONINDK: variable not in the sandbox file for 2008,,
+andersen2020,mother_link,mother_link,0,,,,,sandbox lacks: BEF.PNRM: variable not in the sandbox file for 2007,,
+andersen2020,father_link,father_link,0,,,,,sandbox lacks: BEF.PNRF: variable not in the sandbox file for 2007,,
+andersen2020,h_adults,household_adults,0,,,,,sandbox lacks: BEF.PNRM: variable not in the sandbox file for 2007,,
+andersen2020,h_kids,n_children,0,,,,,sandbox lacks: BEF.PNRM: variable not in the sandbox file for 2007,,
+andersen2020,h_kidsdummy,has_child,0,,,,,sandbox lacks: BEF.PNRM: variable not in the sandbox file for 2007,,
+andersen2020,htype,household_type,0,,,,,sandbox lacks: BEF.PNRM: variable not in the sandbox file for 2007,,
+andersen2020,married2,married_household,0,,,,,sandbox lacks: BEF.PNRM: variable not in the sandbox file for 2007,,
+andersen2020,maritalpos,marriage_event,0,,,,,sandbox lacks: BEF.PNRM: variable not in the sandbox file for 2007,,
+andersen2020,h_kidsshock,birth_event,0,,,,,sandbox lacks: BEF.PNRM: variable not in the sandbox file for 2007,,
+andersen2020,moved,moved,0,,,,,sandbox lacks: BEF.PNRM: variable not in the sandbox file for 2007,,
+andersen2020,f_finlit,family_financial_literacy,0,,,,,sandbox lacks: BEF.PNRM: variable not in the sandbox file for 2007,,
+andersen2020,income_prank,income_rank,0,,,,,sandbox lacks: BEF.PNRM: variable not in the sandbox file for 2007,,
+andersen2020,FRM,fixed_rate_mortgage,0,,,,,sandbox lacks: REAL: register not in the sandbox,,
+andersen2020,refinance,refinance,0,,,,,sandbox lacks: BEF.PNRM: variable not in the sandbox file for 2007,,
+andersen2020,rank_A,age_rank,0,,,,,sandbox lacks: BEF.PNRM: variable not in the sandbox file for 2007,,
+bertheau2023,main_job_november,employed_november,1,1,1,1,,,100.0% in the code's categories; share moves at most 2.0 points between years; no published statistic for this variable,60102
+bertheau2023,earnIDANMainJob,earnings_main_job,1,1,,1,,,yearly median moves at most 6% between years; no published statistic for this variable,53335
+bertheau2023,daysworked,days_worked_main_job,1,1,,1,,,yearly mean moves at most 9% between years; no published statistic for this variable,53335
+bertheau2023,tot_days,days_worked_annual,1,1,1,1,,,100.0% inside the code's bounds; yearly mean moves at most 0% between years; no published statistic for this variable,53335
+bertheau2023,earnIDAN,earnings_annual_all_jobs_idan,1,1,,1,,,yearly median moves at most 2% between years; no published statistic for this variable,53335
+bertheau2023,nb_job,n_jobs,1,1,1,1,,,100.0% inside the code's bounds; yearly mean moves at most 17% between years; no published statistic for this variable,53335
+bertheau2023,fulltime,full_time,1,1,1,1,0,,"100.0% in the code's categories; share moves at most 1.8 points between years; sandbox 0.538, paper 0.810 (Table 1, paper page 7 (PDF page 13) of published_research-at-the-university-of-copenhagen_2023.pdf)",53335
+bertheau2023,tenure,tenure_years,1,1,1,0,,,100.0% inside the code's bounds; yearly mean moves at most 78% between years,53335
+bertheau2023,salary,earnings_annual,1,1,1,1,,,"100.0% inside the code's bounds; yearly median moves at most 4% between years; the published number is an estimate, not a descriptive statistic of this variable",41726
+bertheau2023,job,employed,1,1,1,1,,,100.0% in the code's categories; share moves at most 0.4 points between years; no published statistic for this variable,41726
+bertheau2023,income,personal_income_total,1,1,,1,,,yearly median moves at most 2% between years; no published statistic for this variable,41726
+bertheau2023,earnIDAP,earnings_annual_idap,0,,,,,sandbox lacks: IDAP.SAMLET_SMALT_LOEN_BELOEB: variable not in the sandbox file for 2008,,
+bertheau2023,u_spell,unemployment_weeks,0,,,,,sandbox lacks: IDAP.LEDIGHED_BRUTTO: variable not in the sandbox file for 2008,,
+bertheau2023,age_worker,age,0,,,,,sandbox lacks: IDAP.ALDERNOV: variable not in the sandbox file for 2008,,
+bertheau2023,sex,female,0,,,,,sandbox lacks: IDAP.KON: variable not in the sandbox file for 2008,,
+bertheau2023,Employment,firm_size,1,1,,1,,,"yearly mean moves at most 4% between years; the published number is an estimate, not a descriptive statistic of this variable",48384
+bertheau2023,masslayoff,mass_layoff,1,1,1,1,,,100.0% in the code's categories; share moves at most 2.6 points between years; no published statistic for this variable,390
+bertheau2023,public,public_sector,0,,,,,sandbox lacks: FIRM: register not in the sandbox,,
+bertheau2023,industry3,industry,0,,,,,sandbox lacks: C_DB07_L1L5_KT: format table from the six-digit DB07 code to its standard grouping is not in the sandbox,,
+bertheau2023,treatedworker,displaced,0,,,,,sandbox lacks: IDAP.ALDERNOV: variable not in the sandbox file for 2008,,
+bertheau2023,matched_control,matched_control,0,,,,,sandbox lacks: IDAP.ALDERNOV: variable not in the sandbox file for 2008,,
+bertheau2023,relative_year,event_time,0,,,,,sandbox lacks: IDAP.ALDERNOV: variable not in the sandbox file for 2008,,
+bertheau2023,log_daily_wages,wage_daily,1,1,,1,,,"yearly median moves at most 0% between years; the published number is an estimate, not a descriptive statistic of this variable",53335
+bertheau2023,OutForGood,permanent_nonemployment,0,,,,,sandbox lacks: IDAP.ALDERNOV: variable not in the sandbox file for 2008,,
+bertheau2023,SepCond,job_change,1,1,1,1,,,100.0% in the code's categories; share moves at most 2.4 points between years; no published statistic for this variable,48384
+humlum2025,udda_enroll_post,student,1,1,1,1,,,100.0% in the code's categories; share moves at most 0.3 points between years; no published statistic for this variable,80659
+humlum2025,udda_enroll_voc,student_vocational,1,1,1,1,,,100.0% in the code's categories; share moves at most 0.2 points between years; no published statistic for this variable,80659
+humlum2025,udda_compl_post,college,1,1,1,1,,,100.0% in the code's categories; never switches back: holds for 100.0% of year-to-year steps; no published statistic for this variable,80659
+humlum2025,udda_start_post,education_start,1,1,1,1,,,100.0% in the code's categories; share moves at most 0.3 points between years; no published statistic for this variable,80659
+humlum2025,net_wealth,wealth_net,1,1,,1,,,yearly median moves at most 19% between years; no published statistic for this variable,82722
+humlum2025,age,age,0,,,,,sandbox lacks: PERSON: register not in the sandbox,,
+humlum2025,female,female,0,,,,,sandbox lacks: PERSON: register not in the sandbox,,
+humlum2025,married,cohabiting,0,,,,,sandbox lacks: PERSON: register not in the sandbox,,
+humlum2025,propowner,homeowner,0,,,,,sandbox lacks: PERSON: register not in the sandbox,,
+humlum2025,educ,education_level,0,,,,,sandbox lacks: PERSON: register not in the sandbox,,
+humlum2025,post_educ,college,0,,,,,sandbox lacks: PERSON: register not in the sandbox,,
+humlum2025,years_school,education_years,0,,,,,sandbox lacks: PERSON: register not in the sandbox,,
+humlum2025,lab_income,earnings_annual,0,,,,,sandbox lacks: PERSON: register not in the sandbox,,
+humlum2025,hoursworked,hours_annual,0,,,,,sandbox lacks: PERSON: register not in the sandbox,,
+humlum2025,hourlywage,wage_hourly,0,,,,,sandbox lacks: PERSON: register not in the sandbox,,
+humlum2025,fulltime,full_time,0,,,,,sandbox lacks: PERSON: register not in the sandbox,,
+humlum2025,empl,employed,0,,,,,sandbox lacks: PERSON: register not in the sandbox,,
+humlum2025,disco88,occupation,0,,,,,sandbox lacks: PERSON: register not in the sandbox,,
+humlum2025,pb03,industry,0,,,,,sandbox lacks: PERSON: register not in the sandbox,,
+humlum2025,firm_exper,tenure_years,0,,,,,sandbox lacks: PERSON: register not in the sandbox,,
+humlum2025,uitransfers,transfers,0,,,,,sandbox lacks: PERSON: register not in the sandbox,,
+humlum2025,dagpenge,unemployment_share_of_year,0,,,,,sandbox lacks: DREAM: register not in the sandbox,,
+humlum2025,injury,work_accident,0,,,,,sandbox lacks: ASK: register not in the sandbox,,
+humlum2025,reskill,reskilling,0,,,,,sandbox lacks: ASK: register not in the sandbox,,
+humlum2025,mother_link,mother_link,0,,,,,sandbox lacks: BEF.PNRF: variable not in the sandbox file for 2007,,
+humlum2025,father_link,father_link,0,,,,,sandbox lacks: BEF.PNRF: variable not in the sandbox file for 2007,,
+humlum2025,par_higher,parent_college,0,,,,,sandbox lacks: BEF.PNRF: variable not in the sandbox file for 2007,,
+humlum2025,employed_idap,employed,0,,,,,sandbox lacks: IDAP.LONIND: variable not in the sandbox file for 2008,,
+humlum2025,mle,displaced,0,,,,,sandbox lacks: FIRM: register not in the sandbox,,
+jensen2025,mor_id,mother_link,1,1,,1,,,constant within person for 100.0% of people; no published statistic for this variable,80050
+jensen2025,far_id,father_link,1,1,,1,,,constant within person for 100.0% of people; no published statistic for this variable,80050
+jensen2025,yob,birth_year,1,1,0,,,,8.9% inside the code's bounds,80050
+jensen2025,female,female,1,1,1,1,1,,"100.0% in the code's categories; constant within person for 100.0% of people; sandbox 0.505, paper 0.492 (Table 2, p. 31 of accepted_oxford-university-research-archive-ora-u_2025.pdf)",80050
+jensen2025,married,married,1,1,1,1,0,,"100.0% in the code's categories; share moves at most 0.8 points between years; sandbox 0.378, paper 0.244 (Table 2, p. 31 of accepted_oxford-university-research-archive-ora-u_2025.pdf)",80050
+jensen2025,numberofchildren,n_children,1,1,,1,,,yearly mean moves at most 2% between years; no published statistic for this variable,80050
+jensen2025,parent,has_child,1,1,1,1,0,,"100.0% in the code's categories; share moves at most 0.7 points between years; sandbox 0.232, paper 0.421 (Table 2, p. 31 of accepted_oxford-university-research-archive-ora-u_2025.pdf)",80050
+jensen2025,age_at_first_marriage,age_first_marriage,1,1,1,,,,100.0% inside the code's bounds; one year or no year: nothing to compare; no published statistic for this variable,10691
+jensen2025,fully_tax_liable,full_tax_liability,0,,,,,sandbox lacks: AKM.OMFANG: variable not in the sandbox file for 2010,,
+jensen2025,tot_lab_in_1000,earnings_annual,1,1,,1,1,,"yearly median moves at most 6% between years; sandbox 207.07, paper 268.78 (Table 2, p. 31 of accepted_oxford-university-research-archive-ora-u_2025.pdf)",66346
+jensen2025,transfers_1000,transfers,1,1,,1,0,,"yearly median moves at most 3% between years; sandbox 60.35, paper 45.48 (Table 2, p. 31 of accepted_oxford-university-research-archive-ora-u_2025.pdf)",66346
+jensen2025,unemployed,unemployed,0,,,,,sandbox lacks: AKM.BESKST13: variable not in the sandbox file for 2008,,
+jensen2025,employed,employed,0,,,,,sandbox lacks: AKM.BESKST13: variable not in the sandbox file for 2008,,
+jensen2025,yearsofedu,education_years,0,,,,,sandbox lacks: format n_audd_pria_l1lx_k: Statistics Denmark format table (AUDD_PRIA_L1LX_K) is not in the sandbox,,
+jensen2025,ltotal_hourly_narrow,wage_hourly,1,1,1,1,1,,"100.0% inside the code's bounds; yearly median moves at most 0% between years; sandbox 5.31, paper 5.23 (Table 2, p. 31 of accepted_oxford-university-research-archive-ora-u_2025.pdf)",41711
+jensen2025,any_prison_ind,prison_sentence,0,,,,,sandbox lacks: KRAF: register not in the sandbox,,
+jensen2025,charge_guilt_cnt,convictions_count,0,,,,,sandbox lacks: KRSI: register not in the sandbox,,
+jensen2025,charge_inno_cnt,charges_dropped_count,0,,,,,sandbox lacks: KRSI: register not in the sandbox,,
+jensen2025,origin_country,country_of_birth,0,,,,,sandbox lacks: format n_opr_land_verdel_sb: Statistics Denmark format table (OPR_LAND_VERDEL_SB) is not in the sandbox,,
+jensen2025,mor_origin_continent_eng,mother_origin_region,0,,,,,sandbox lacks: format n_opr_land_verdel_sb: Statistics Denmark format table (OPR_LAND_VERDEL_SB) is not in the sandbox,,
+jensen2025,far_origin_continent_eng,father_origin_region,0,,,,,sandbox lacks: format n_opr_land_verdel_sb: Statistics Denmark format table (OPR_LAND_VERDEL_SB) is not in the sandbox,,
+jensen2025,parents_born_outside,parents_foreign_born,0,,,,,sandbox lacks: format n_opr_land_verdel_sb: Statistics Denmark format table (OPR_LAND_VERDEL_SB) is not in the sandbox,,
+jensen2025,mor_income_2013_21,mother_earnings,0,,,,,sandbox lacks: IND.ERHVERVSINDK_GL: variable not in the sandbox file for 2008,,
+jensen2025,far_income_2013_21,father_earnings,0,,,,,sandbox lacks: IND.ERHVERVSINDK_GL: variable not in the sandbox file for 2008,,
+jensen2025,mor_unemployed_21,mother_unemployment_years,0,,,,,sandbox lacks: AKM.BESKST13: variable not in the sandbox file for 2008,,
+jensen2025,far_unemployed_21,father_unemployment_years,0,,,,,sandbox lacks: AKM.BESKST13: variable not in the sandbox file for 2008,,
+jensen2025,mor_yearsofedu,mother_education_years,0,,,,,sandbox lacks: format n_audd_pria_l1lx_k: Statistics Denmark format table (AUDD_PRIA_L1LX_K) is not in the sandbox,,
+jensen2025,far_yearsofedu,father_education_years,0,,,,,sandbox lacks: format n_audd_pria_l1lx_k: Statistics Denmark format table (AUDD_PRIA_L1LX_K) is not in the sandbox,,
+jensen2025,mor_disco_2_21,mother_occupation,0,,,,,sandbox lacks: AKM.DISCO_ALLE_INDK_13: variable not in the sandbox file for 2008,,
+jensen2025,far_disco_2_21,father_occupation,0,,,,,sandbox lacks: AKM.DISCO_ALLE_INDK_13: variable not in the sandbox file for 2008,,
 kleven2019,mother_link,mother_link,1,1,,,,,one year or no year: nothing to compare; no published statistic for this variable,1103
 kleven2019,father_link,father_link,1,1,,,,,one year or no year: nothing to compare; no published statistic for this variable,1103
-kleven2019,known_parents,known_parents,1,1,1,,,,100.0% inside the code's bounds; one year or no year: nothing to compare; no published statistic for this variable,1103
+kleven2019,known_parents,known_parents,1,0,,,,,2 distinct value(s) in 1103 filled rows; categories the code defines but no row has: 0,1103
 kleven2019,child_birth_year,birth_year,1,1,,,,,one year or no year: nothing to compare; no published statistic for this variable,1103
 kleven2019,first_birth_year,first_birth_year,1,1,,,,,"one year or no year: nothing to compare; the published number is an estimate, not a descriptive statistic of this variable",1418
 kleven2019,n_children,n_children,1,1,1,,,,100.0% inside the code's bounds; one year or no year: nothing to compare; no published statistic for this variable,8420
@@ -23,5 +134,5 @@ kleven2019,student,student,1,1,1,1,,,100.0% inside the code's bounds; share move
 kleven2019,education_level,education_level,0,,,,,"sandbox lacks: format AUDD2015_L1L5_K, AUDD2015_L1L4_K, AUDD2015_L1L3_K (HFAUDD to education groups, Statistics Denmark's SAS format catalogue): not in the sandbox",,
 kleven2019,education_years,education_years,0,,,,,"sandbox lacks: format AUDD2015_L1L5_K, AUDD2015_L1L4_K, AUDD2015_L1L3_K (HFAUDD to education groups, Statistics Denmark's SAS format catalogue): not in the sandbox",,
 kleven2019,civil_status,civil_status,0,,,,,sandbox lacks: BEF.EFALLE: variable not in the sandbox file for 2007,,
-kleven2019,origin_region,origin_region,1,1,1,1,,,100.0% in the code's categories; constant within person for 100.0% of people; no published statistic for this variable,46939
+kleven2019,origin_region,origin_region,1,0,,,,,3 distinct value(s) in 46939 filled rows; categories the code defines but no row has: ,46939
 kleven2019,municipality,municipality,1,1,,1,,,distribution moves at most 0.02 (total variation) between years; no published statistic for this variable,46939

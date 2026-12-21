@@ -121,12 +121,15 @@ def check(mod, d, sb):
     row.update(computes=1, rows=len(df), frame=df.rename(columns={col: "value"}))
     s = df[col]
     s = s[s.notna() & (s.astype(str) != "")]
-    row["not_degenerate"] = int(len(s) > 0 and s.nunique() > 1)
+    b, cats = d.get("bounds") or {}, d.get("categories")
+    plain = isinstance(cats, list) and cats and all(not isinstance(c, (dict, list)) for c in cats)
+    as_text = lambda x: str(int(x)) if isinstance(x, (int, float, np.integer, np.floating)) and not isinstance(x, bool) and float(x).is_integer() else str(x)
+    empty = sorted({as_text(c) for c in cats} - set(s.map(as_text))) if plain else []
+    row["not_degenerate"] = int(len(s) > 0 and s.nunique() > 1 and not empty)
     if not row["not_degenerate"]:
-        row["note"] = f"{s.nunique()} distinct value(s) in {len(s)} filled rows"
+        row["note"] = f"{s.nunique()} distinct value(s) in {len(s)} filled rows" + (f"; categories the code defines but no row has: {', '.join(empty[:8])}" if empty else "")
         return row
     notes = []
-    b, cats = d.get("bounds") or {}, d.get("categories")
     num = as_number(s)
     inside = None
     if num is not None and (b.get("low") is not None or b.get("high") is not None):

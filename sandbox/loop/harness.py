@@ -69,7 +69,7 @@ class Town:
             hit = s.isna() if kind != "text" else (s == "")
             return int(hit.sum()), len(s)
         if op in ("inlist", "inrange"):
-            vals = [v.strip().strip("\"'") for v in lit.split()]
+            vals = [v.strip().strip("\"'") for v in lit.split(" | ")]
             if op == "inrange" and len(vals) == 2 and kind == "number":
                 hit = (s >= float(vals[0])) & (s <= float(vals[1]))
             elif kind == "number":
@@ -79,6 +79,15 @@ class Town:
             return int(hit.sum()), len(s)
         text = lit[:1] in "\"'"
         val = lit.strip("\"'")
+        if kind == "date":           # a SAS date literal such as '1jan1970'd
+            day = pd.to_datetime(val, format="%d%b%Y", errors="coerce")
+            if pd.isna(day):
+                return None, len(s)
+            hit = {"==": s == day, "=": s == day, "eq": s == day, "!=": s != day, "~=": s != day, "^=": s != day, "ne": s != day, ">": s > day, "gt": s > day,
+                   ">=": s >= day, "ge": s >= day, "<": s < day, "lt": s < day, "<=": s <= day, "le": s <= day}[op]
+            if op in ("!=", "~=", "^=", "ne"):      # a test for "not the sentinel": it is the sentinel that must exist
+                return int((s == day).sum()), len(s)
+            return int(hit.sum()), len(s)
         if kind == "number" and not text:
             v = float(val)
             hit = {"==": s == v, "=": s == v, "eq": s == v, "!=": s != v, "~=": s != v, "^=": s != v, "ne": s != v, ">": s > v, "gt": s > v, ">=": s >= v, "ge": s >= v,
@@ -122,6 +131,8 @@ def check_fact(f, town):
         return "", ""
     if not town.has(reg):
         return "file not found", f"register {reg} is not in the sandbox"
+    if f["resolved"].startswith("a file the package made"):
+        return "", ""
     if op in ("load", "merge") and not var:
         yr = year_range(f["file_year"])
         lo, hi = town.sb.years[reg][0], town.sb.years[reg][-1]
@@ -129,6 +140,8 @@ def check_fact(f, town):
             return "file not found", f"{reg} asked for {f['file_year']}, sandbox has {lo}-{hi}"
         return "", ""
     keys = var.split() if (op.startswith("merge ") or op.startswith("isid") or "duplicates" in op) else [var]
+    if not var:
+        return "", ""
     if op.startswith("merge "):
         missing = [k for k in keys if not town.has(reg, k)]
         if missing:
@@ -146,6 +159,11 @@ def check_fact(f, town):
         return "type mismatch", f"{reg}.{var} is used as text ({f['literal']}), sandbox stores a {kind}"
     if op == "date function" and kind == "text":
         return "type mismatch", f"{reg}.{var} is used as a date ({f['literal']}), sandbox stores text"
+    if op.endswith(("if missing", "if not missing")) and f["language"] == "stata":
+        if f["literal"] == 'missing ""' and kind != "text":
+            return "type mismatch", f"{reg}.{var} is tested against an empty text, sandbox stores a {kind}"
+        if f["literal"] == "missing ." and kind == "text":
+            return "type mismatch", f"{reg}.{var} is tested against a missing number, sandbox stores text"
     if "compare" in op and f["literal"]:
         text = f["literal"][:1] in "\"'"
         if text and kind == "number":
@@ -164,33 +182,36 @@ def check_fact(f, town):
 
 
 def liveness(f, town, others):
-    """(alive, class when dead, rows where true, rows) for a condition; None when the fact is not a condition."""
+    """(alive, class when dead, rows where true, rows) for a condition; None when the fact is not a condition;
+    'not evaluable' when it is one but cannot be checked against the sandbox."""
     reg, var, op = f["register"], f["variable"], f["operation"]
     if op == "year branch":
-        cmp_, yr = f["literal"].split()
-        yr = int(yr)
-        reach = [y for y in range(SB_YEARS[0], SB_YEARS[1] + 1) if {"==": y == yr, "<=": y <= yr, ">=": y >= yr, "<": y < yr, ">": y > yr}[cmp_]]
-        return (bool(reach), "" if reach else "year branch never reached", len(reach), SB_YEARS[1] - SB_YEARS[0] + 1)
-    if not reg or not town.has(reg):
-        return None
-    if "duplicates" in op or op.startswith("isid"):
-        if "report" in op or not var and "drop" not in op:
+        t = f["literal"].split()
+        lo, hi = town.sb.years["BEF"][0] + 1, town.sb.years["BEF"][-1]      # 2008 to 2025
+        if t[0] == "between":
+            reach = [y for y in range(lo, hi + 1) if int(t[1]) <= y <= int(t[2])]
+        else:
+            yr = int(t[1])
+            reach = [y for y in range(lo, hi + 1) if {"==": y == yr, "<=": y <= yr, ">=": y >= yr, "<": y < yr, ">": y > yr}[t[0]]]
+        return (bool(reach), "" if reach else "year branch never reached", len(reach), hi - lo + 1)
+    if "duplicates drop" in op:
+        if f["role"] != "repair":
             return None
+        if not reg or not town.has(reg) or f["resolved"].startswith(("a file the package made", "columns in memory", "register not followed")):
+            return "not evaluable"
         keys = var.split()
-        if not keys:   # duplicates drop on every variable: whole rows
-            d = 0
-            for y in town.sb.years[reg][:1 if reg == "DOD" else None]:
-                d += int(town.sb.load(reg, y).duplicated().sum())
+        if not keys:   # the file as loaded: whole rows
+            d = sum(int(town.sb.load(reg, y).duplicated().sum()) for y in town.sb.years[reg][:1 if reg == "DOD" else None])
         else:
             d = town.duplicated(reg, keys, f["file_year"])
             if d is None:
-                return None
-        if op.startswith("isid"):
-            return None
+                return "not evaluable"
         return (d > 0, "" if d > 0 else "key never duplicated", d, None)
-    if not town.has(reg, var):
+    if not reg or not town.has(reg) or not town.has(reg, var):
         return None
-    if op.endswith("if missing"):
+    if op.endswith(("if missing", "if not missing")):
+        if f["role"] != "repair":       # a fill after a merge tests rows the merge left empty, not the register
+            return None
         hit, n = town.count(reg, var, "missing", "")
         return (hit > 0, "" if hit > 0 else "variable never missing", hit, n)
     if "compare" in op or "inlist" in op or "inrange" in op:
@@ -199,16 +220,19 @@ def liveness(f, town, others):
         try:
             hit, n = town.count(reg, var, o, f["literal"])
         except (ValueError, KeyError, TypeError):
-            return None
+            return "not evaluable"
         if hit is None:
-            return None
+            return "not evaluable"
+        if "not" in c:
+            hit = n - hit
         if 0 < hit < n:
             return (True, "", hit, n)
         if hit == n:
             return (False, "always true: the other side never happens", hit, n)
         for t in others:   # empty here: is it empty in every town, or only because this one is small
             try:
-                h2, _ = t.count(reg, var, o, f["literal"])
+                h2, n2 = t.count(reg, var, o, f["literal"])
+                h2 = n2 - h2 if "not" in c else h2
             except (ValueError, KeyError, TypeError):
                 h2 = 0
             if h2:
@@ -244,13 +268,16 @@ def main():
         checks.append({"paper": s["paper"], "file": s["file"], "line": s["line"], "operation": s["operation"], "touches_register": int(touches),
                        "passes": int(not errs), "error_class": errs[0][0] if errs else "", "detail": errs[0][1] if errs else "",
                        "resolved": errs[0][2]["resolved"] if errs else ""})
-    seen = set()
+    seen, blind = set(), Counter()
     for f in facts:
         r = liveness(f, town, others)
         key = (f["paper"], f["file"], f["line"], f["register"], f["variable"], f["operation"], f["literal"])
         if r is None or key in seen:
             continue
         seen.add(key)
+        if r == "not evaluable":
+            blind[f["paper"]] += 1
+            continue
         live_rows.append({"paper": f["paper"], "split": f["split"], "file": f["file"], "line": f["line"], "register": f["register"], "variable": f["variable"],
                           "operation": f["operation"], "literal": f["literal"], "role": f["role"], "alive": int(r[0]), "dead_class": r[1],
                           "rows_true": r[2], "rows": "" if r[3] is None else r[3], "resolved": f["resolved"]})
@@ -280,7 +307,10 @@ def main():
             "scripts": len(files), "scripts_with_a_failure": len(firsts),
             "errors_by_class": dict(Counter(c["error_class"] for c in cs if not c["passes"])),
             "first_failures": sorted(firsts, key=lambda x: x["file"]),
-            "conditions": len(lv), "conditions_alive": sum(r["alive"] for r in lv),
+            "conditions": len(lv), "conditions_alive": sum(r["alive"] for r in lv), "conditions_not_evaluable": blind[paper],
+            "conditions_without_year_branches": sum(1 for r in lv if r["operation"] != "year branch"),
+            "alive_without_year_branches": sum(r["alive"] for r in lv if r["operation"] != "year branch"),
+            "facts": sum(1 for f in facts if f["paper"] == paper), "facts_by_role": dict(Counter(f["role"] for f in facts if f["paper"] == paper)),
             "liveness": round(sum(r["alive"] for r in lv) / max(1, len(lv)), 3),
             "dead_by_class": dict(Counter(r["dead_class"] for r in lv if not r["alive"])),
         }

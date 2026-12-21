@@ -9,14 +9,133 @@
   "published_share": 0.1,
   "published_level": 0.25
  },
- "definitions": 26,
- "computes": 16,
- "not_degenerate": 16,
- "within_bounds": 8,
- "no_bounds_given": 7,
- "coherent_over_time": 6,
- "nothing_to_compare_over_time": 10,
- "near_published": 0,
- "nothing_comparable_published": 16,
- "concepts_in_two_or_more_papers": {}
+ "definitions": 137,
+ "computes": 58,
+ "not_degenerate": 56,
+ "within_bounds": 30,
+ "no_bounds_given": 26,
+ "coherent_over_time": 44,
+ "nothing_to_compare_over_time": 13,
+ "near_published": 4,
+ "nothing_comparable_published": 50,
+ "concepts_in_two_or_more_papers": {
+  "age": [
+   "andersen2020",
+   "bertheau2023",
+   "humlum2025",
+   "kleven2019"
+  ],
+  "married": [
+   "andersen2020",
+   "jensen2025"
+  ],
+  "education_years": [
+   "andersen2020",
+   "humlum2025",
+   "jensen2025",
+   "kleven2019"
+  ],
+  "wealth_net": [
+   "andersen2020",
+   "humlum2025",
+   "kleven2019"
+  ],
+  "mother_link": [
+   "andersen2020",
+   "humlum2025",
+   "jensen2025",
+   "kleven2019"
+  ],
+  "father_link": [
+   "andersen2020",
+   "humlum2025",
+   "jensen2025",
+   "kleven2019"
+  ],
+  "n_children": [
+   "andersen2020",
+   "jensen2025",
+   "kleven2019"
+  ],
+  "has_child": [
+   "andersen2020",
+   "jensen2025",
+   "kleven2019"
+  ],
+  "employed_november": [
+   "bertheau2023",
+   "kleven2019"
+  ],
+  "full_time": [
+   "bertheau2023",
+   "humlum2025"
+  ],
+  "tenure_years": [
+   "bertheau2023",
+   "humlum2025"
+  ],
+  "earnings_annual": [
+   "bertheau2023",
+   "humlum2025",
+   "jensen2025",
+   "kleven2019"
+  ],
+  "employed": [
+   "bertheau2023",
+   "humlum2025",
+   "jensen2025",
+   "kleven2019"
+  ],
+  "female": [
+   "bertheau2023",
+   "humlum2025",
+   "jensen2025",
+   "kleven2019"
+  ],
+  "public_sector": [
+   "bertheau2023",
+   "kleven2019"
+  ],
+  "industry": [
+   "bertheau2023",
+   "humlum2025"
+  ],
+  "displaced": [
+   "bertheau2023",
+   "humlum2025"
+  ],
+  "event_time": [
+   "bertheau2023",
+   "kleven2019"
+  ],
+  "student": [
+   "humlum2025",
+   "kleven2019"
+  ],
+  "education_level": [
+   "humlum2025",
+   "kleven2019"
+  ],
+  "hours_annual": [
+   "humlum2025",
+   "kleven2019"
+  ],
+  "wage_hourly": [
+   "humlum2025",
+   "jensen2025",
+   "kleven2019"
+  ],
+  "occupation": [
+   "humlum2025",
+   "kleven2019"
+  ],
+  "transfers": [
+   "humlum2025",
+   "jensen2025"
+  ],
+  "birth_year": [
+   "jensen2025",
+   "kleven2019"
+  ]
+ }
 }

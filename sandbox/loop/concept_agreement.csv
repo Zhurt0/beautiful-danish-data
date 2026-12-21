@@ -1,0 +1,16 @@
+concept,paper_a,variable_a,paper_b,variable_b,common_rows,measure,value,ratio_of_means
+age,andersen2020,age,kleven2019,age,46737,share equal,0.0,1.025
+birth_year,jensen2025,yob,kleven2019,child_birth_year,1103,share equal,1.0,1.0
+earnings_annual,bertheau2023,salary,jensen2025,tot_lab_in_1000,33343,correlation,0.906,117.94
+earnings_annual,bertheau2023,salary,kleven2019,earnings_annual,0,too few common rows,,
+earnings_annual,jensen2025,tot_lab_in_1000,kleven2019,earnings_annual,29211,correlation,0.927,0.001
+father_link,jensen2025,far_id,kleven2019,father_link,1103,share equal,1.0,
+female,jensen2025,female,kleven2019,female,8320,share equal,1.0,1.0
+has_child,jensen2025,parent,kleven2019,has_child,8320,share equal,0.8,1.717
+married,andersen2020,married,jensen2025,married,80050,share equal,1.0,1.0
+mother_link,jensen2025,mor_id,kleven2019,mother_link,1103,share equal,1.0,
+n_children,jensen2025,numberofchildren,kleven2019,n_children,8320,share equal,0.725,1.984
+student,humlum2025,udda_enroll_post,kleven2019,student,42447,share equal,0.953,0.454
+wealth_net,andersen2020,netwealth,humlum2025,net_wealth,82722,correlation,1.0,1.0
+wealth_net,andersen2020,netwealth,kleven2019,net_wealth,43753,correlation,0.999,1.055
+wealth_net,humlum2025,net_wealth,kleven2019,net_wealth,43753,correlation,0.999,1.055

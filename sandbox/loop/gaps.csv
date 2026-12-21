@@ -1,71 +1,65 @@
 error_class,what,papers,which,statements
-file not found,register FAIN is not in the sandbox,2,jensen2025 kleven2019,14
-file not found,register FIRM is not in the sandbox,2,bertheau2023 humlum2025,5
-variable not found,IND.ERHVERVSINDK_GL,2,jensen2025 kleven2019,4
-file not found,"IND asked for 1980-2013, sandbox has 2008-2025",2,jensen2025 kleven2019,4
-file not found,register REAL is not in the sandbox,1,andersen2020,178
+file not found,register FAIN is not in the sandbox,2,jensen2025 kleven2019,29
+variable not found,IND.ERHVERVSINDK_GL,2,jensen2025 kleven2019,5
+file not found,register FIRM is not in the sandbox,2,bertheau2023 humlum2025,4
 variable not found,UDDA.IGINSTNR,1,humlum2025,141
-file not found,register RAS is not in the sandbox,1,kleven2019,46
-file not found,register VEUV is not in the sandbox,1,humlum2025,35
-file not found,register KRAF is not in the sandbox,1,jensen2025,21
-variable not found,BEF.FOEDREG_KODE,1,jensen2025,20
+file not found,register REAL is not in the sandbox,1,andersen2020,58
+file not found,register RAS is not in the sandbox,1,kleven2019,50
+file not found,register VEUV is not in the sandbox,1,humlum2025,49
+variable not found,BEF.FOEDREG_KODE,1,jensen2025,21
 variable not found,AKM.BESKST,1,jensen2025,16
-variable not found,IND.PERSONINDK,1,andersen2020,15
-variable not found,IDAN.ANSDAGE,1,bertheau2023,13
-variable not found,IND.REVAL,1,humlum2025,13
-variable not found,AKM.DISCO_ALLE_INDK_13,1,jensen2025,11
-file not found,register VNDS is not in the sandbox,1,jensen2025,11
-file not found,register LPR_ADM is not in the sandbox,1,humlum2025,9
-variable not found,IDAP.KON,1,bertheau2023,8
+file not found,register KRAF is not in the sandbox,1,jensen2025,16
+variable not found,IND.REVAL,1,humlum2025,15
+file not found,register VNDS is not in the sandbox,1,jensen2025,12
+variable not found,IDAP.ATPXX,1,kleven2019,12
+variable not found,IDAP.KON,1,bertheau2023,11
+file not found,register UDFK is not in the sandbox,1,humlum2025,11
+file not found,register LPR_ADM is not in the sandbox,1,humlum2025,10
+variable not found,AKM.DISCO_ALLE_INDK_13,1,jensen2025,10
+file not found,register KRSI is not in the sandbox,1,jensen2025,10
+file not found,register KRKO is not in the sandbox,1,jensen2025,9
+variable not found,IDAP.PSTILL,1,kleven2019,9
+variable not found,IDAN.ANSDAGE,1,bertheau2023,8
 variable not found,IND.INDESTPI,1,humlum2025,8
-file not found,register KRKO is not in the sandbox,1,jensen2025,8
 file not found,"UDDA asked for 1995-2007, sandbox has 2008-2025",1,humlum2025,7
-file not found,"IDAP asked for 1980-2017, sandbox has 2008-2024",1,bertheau2023,6
-file not found,register UDFK is not in the sandbox,1,humlum2025,6
 variable not found,IDAP.ALDERNOV,1,bertheau2023,5
-variable not found,AKM.BESKST13,1,jensen2025,5
-variable not found,IDAP.SATP79,1,kleven2019,5
-variable not found,IDAP.ATPXX,1,kleven2019,5
-file not found,"IND asked for 1980-2012, sandbox has 2008-2025",1,bertheau2023,4
+variable not found,IDAS.BRANCHE1,1,bertheau2023,5
 variable not found,IND.PERINDKIALT,1,bertheau2023,4
-variable not found,IDAP.LEDFULD,1,bertheau2023,4
-variable not found,IDAS.BRANCHE1,1,bertheau2023,4
 variable not found,IDAS.ENDNEDL,1,bertheau2023,4
-variable not found,IND.QPASSIV,1,andersen2020,4
+variable not found,IND.PERSONINDK,1,andersen2020,4
 variable not found,IND.OFFPENS,1,humlum2025,4
-variable not found,IND.ADAGP,1,humlum2025,4
-variable not found,IND.STIP,1,humlum2025,4
-file not found,"UDDA asked for 1995, sandbox has 2008-2025",1,humlum2025,4
 variable not found,IND.DAGPENGE_KONTANT_13,1,jensen2025,4
-file not found,register KRSI is not in the sandbox,1,jensen2025,4
+variable not found,AKM.OMFANG,1,jensen2025,4
 variable not found,IDAN.BREDT_LOEN_BELOEB,1,jensen2025,4
-file not found,"BEF asked for 1980-2013, sandbox has 2007-2025",1,kleven2019,4
-file not found,"IDAS asked for 1980-2017, sandbox has 2008-2023",1,bertheau2023,3
-file not found,"IDAN asked for 1980-2018, sandbox has 2008-2024",1,bertheau2023,3
+variable not found,IDAN.ARBGNR,1,bertheau2023,3
+variable not found,IDAP.SLON,1,bertheau2023,3
+variable not found,IDAP.LEDIGHED_BRUTTO,1,bertheau2023,3
 variable not found,IDAS.EJERKO,1,bertheau2023,3
-file not found,"IND asked for 1988, sandbox has 2008-2025",1,humlum2025,3
-file not found,"BEF asked for 1980-2015, sandbox has 2007-2025",1,kleven2019,3
-file not found,"UDDA asked for 1980-2013, sandbox has 2008-2025",1,kleven2019,3
+variable not found,AKM.BESKST13,1,jensen2025,3
+file not found,"UDDA asked for 1981-2013, sandbox has 2008-2025",1,kleven2019,3
 file not found,"IDAP asked for 1980-2013, sandbox has 2008-2024",1,kleven2019,3
-variable not found,IND.QAKTIVF,1,kleven2019,3
-variable not found,IND.ARBLHU,1,bertheau2023,2
+file not found,"IDAS asked for 1980-2017, sandbox has 2008-2023",1,bertheau2023,2
+file not found,"IND asked for 1980-2012, sandbox has 2008-2025",1,bertheau2023,2
+file not found,"IDAN asked for 1980-2018, sandbox has 2008-2024",1,bertheau2023,2
 variable not found,IDAN.JOBKAT,1,bertheau2023,2
-variable not found,IDAN.ARBGNR,1,bertheau2023,2
+variable not found,IND.ARBLHU,1,bertheau2023,2
 variable not found,IDAN.JOBLON,1,bertheau2023,2
-file not found,"IND asked for 1980-2018, sandbox has 2008-2025",1,bertheau2023,2
-variable not found,IDAP.LONIND,1,bertheau2023,2
-variable not found,IDAP.SLON,1,bertheau2023,2
-variable not found,IDAS.BRANCHE03,1,bertheau2023,2
+variable not found,IDAP.SAMLET_SMALT_LOEN_BELOEB,1,bertheau2023,2
+variable not found,IDAP.LEDIGHED_NETTO,1,bertheau2023,2
+variable not found,IND.KHFLYGT,1,humlum2025,2
+variable not found,IND.STIP,1,humlum2025,2
+variable not found,IND.ADAGP,1,humlum2025,2
 variable not found,IND.QEFTLON,1,humlum2025,2
 file not found,register DREAM is not in the sandbox,1,humlum2025,2
-file not found,"IND asked for 1997, sandbox has 2008-2025",1,humlum2025,2
-file not found,"UDDA asked for 1981-2018, sandbox has 2008-2025",1,jensen2025,2
-variable not found,AKM.OMFANG,1,jensen2025,2
 file not found,"BEF asked for 1986-2018, sandbox has 2007-2025",1,jensen2025,2
 variable not found,IDAN.ARB_SEKTORKODE,1,jensen2025,2
-variable not found,IDAP.SAMLET_SMALT_LOEN_BELOEB,1,bertheau2023,1
-variable not found,IDAP.LEDIGHED_BRUTTO,1,bertheau2023,1
-variable not found,IDAP.ERHVER,1,bertheau2023,1
+variable not found,IDAP.SATP79,1,kleven2019,2
+file not found,"IND asked for 1980-2018, sandbox has 2008-2025",1,bertheau2023,1
+file not found,"IDAP asked for 1980-2007, sandbox has 2008-2024",1,bertheau2023,1
+variable not found,IDAP.LEDFULD,1,bertheau2023,1
+variable not found,IDAP.SAMLET_BREDT_LOEN_BELOEB,1,bertheau2023,1
+variable not found,IDAP.ERHVER79,1,bertheau2023,1
+variable not found,IDAS.BRANCHE03,1,bertheau2023,1
 file not found,"IND asked for 2007-2017, sandbox has 2008-2025",1,andersen2020,1
 file not found,"UDDA asked for 2007-2017, sandbox has 2008-2025",1,andersen2020,1
 file not found,"IND asked for 1988-1993, sandbox has 2008-2025",1,humlum2025,1
@@ -73,10 +67,14 @@ file not found,"IND asked for 1994-1994, sandbox has 2008-2025",1,humlum2025,1
 file not found,"IND asked for 1995-1996, sandbox has 2008-2025",1,humlum2025,1
 file not found,"IND asked for 1997-2017, sandbox has 2008-2025",1,humlum2025,1
 file not found,"BEF asked for 1994-2017, sandbox has 2007-2025",1,humlum2025,1
-file not found,"BEF asked for 1994, sandbox has 2007-2025",1,humlum2025,1
 file not found,"IND asked for 1980-2008, sandbox has 2008-2025",1,jensen2025,1
 file not found,"AKM asked for 1980-1990, sandbox has 2008-2025",1,jensen2025,1
 file not found,"AKM asked for 1991-2017, sandbox has 2008-2025",1,jensen2025,1
-file not found,"AKM asked for 1980-2013, sandbox has 2008-2025",1,jensen2025,1
 file not found,"AKM asked for 2001-2009, sandbox has 2008-2025",1,jensen2025,1
+file not found,"UDDA asked for 1981-2018, sandbox has 2008-2025",1,jensen2025,1
 file not found,"BEF asked for 1990-2017, sandbox has 2007-2025",1,jensen2025,1
+file not found,"BEF asked for 1986-1986, sandbox has 2007-2025",1,kleven2019,1
+file not found,"BEF asked for 1987-2014, sandbox has 2007-2025",1,kleven2019,1
+file not found,"BEF asked for 1986-1991, sandbox has 2007-2025",1,kleven2019,1
+file not found,"BEF asked for 1992-1995, sandbox has 2007-2025",1,kleven2019,1
+file not found,"BEF asked for 1996-2007, sandbox has 2007-2025",1,kleven2019,1

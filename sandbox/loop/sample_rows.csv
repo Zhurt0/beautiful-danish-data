@@ -1,4 +1,8 @@
 paper,step,what,rows_left,share_of_start
+andersen2020,0,stops: sandbox lacks BEF.PNRM: variable not in the sandbox file for 2007,,
+bertheau2023,0,stops: sandbox lacks IDAP.ALDERNOV: variable not in the sandbox file for 2008,,
+humlum2025,0,stops: sandbox lacks ASK: register not in the sandbox,,
+jensen2025,0,stops: sandbox lacks AKM.OMFANG: variable not in the sandbox file for 2010,,
 kleven2019,0,"rows of the population files, loop years 2008 to 2013 (paper: 1980 to 2013; 0b lines 70, 199)",60123,1.0
 kleven2019,1,aged 10 to 70 (0b lines 209-210),46939,0.7807
 kleven2019,2,"has a child, and the first child has both a mother and a father on file (1aB lines 24, 28)",8305,0.1381
