@@ -1,6 +1,7 @@
 """Download Statistics Denmark's classifications of industries (DB07), occupations (DISCO-08) and groups of municipalities.
 
-Source: the CSV files linked from https://www.dst.dk/da/Statistik/dokumentation/nomenklaturer/db07, .../disco-08 and .../kommunegrupper.
+Source: the CSV files linked from https://www.dst.dk/da/Statistik/dokumentation/nomenklaturer/db?id=de614784-e9b1-4a52-b1d8-be24ce29e12e (DB07, v3:2014),
+.../disco-08 and .../kommunegrupper.
 The result is sandbox/classifications.json: every six-digit DB07 code with its title and section, every DISCO-08 code, and the
 group (capital, metropolitan, provincial, commuter or rural) of each municipality.
 Run: python3 sandbox/fetch_classifications.py"""
@@ -8,7 +9,10 @@ import csv, datetime, html, io, json, os, re, ssl, sys, time, urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 BASE = "https://www.dst.dk/klassifikationsbilag/"
-FILES = {"db07": "65339dc4-f735-4347-a0ae-6afb7410ba95", "disco08": "27573556-f064-4660-946b-53ab7938ee2b",   # DB07 by its 19 sections; DISCO-08
+# DB07 (v3:2014) in Statistics Denmark's standard grouping into 19 sections, linked from .../nomenklaturer/db?id=de614784-e9b1-4a52-b1d8-be24ce29e12e.
+# Until version 0.7 this was 65339dc4-..., the file linked from .../nomenklaturer/db07: that address now shows the 2025 edition (DB25),
+# so the sandbox carried DB25 codes and section letters under DB07's name.
+FILES = {"db07": "2aedc848-f1c0-43cb-9ebb-463638dbb67b", "disco08": "27573556-f064-4660-946b-53ab7938ee2b",   # DB07 by its 19 sections; DISCO-08
          "komgrp": "edaa83b4-6045-4708-9493-bff4d71282d8"}                                                       # Kommunegrupper, v1:2018
 CA = os.environ.get("SSL_CERT_FILE") or ("/root/.ccr/ca-bundle.crt" if os.path.exists("/root/.ccr/ca-bundle.crt") else None)
 CTX = ssl.create_default_context(cafile=CA)

@@ -1,4 +1,4 @@
-# DST sandbox, version 0.7
+# DST sandbox, version 0.7.1
 
 A made-up population of 10,000 people, written out as files shaped like Statistics Denmark's research registers.
 Nobody in these files exists. The point is to let you write and test code against files with the real dataset names,
@@ -51,7 +51,7 @@ and rural. People settle so that each five-year age group is spread over the fiv
 table for the year, and people with more education and higher earnings potential lean towards the groups where
 education and incomes are higher. Regions (`REG`) are not steered directly, only through the municipalities. Employment
 at the end of November and unemployment follow the published rates of each group and each region.
-`files/sandbox/dst-sandbox-v0.7-dashboard.csv` holds the yearly rates shown on the page (unemployment, employment,
+`files/sandbox/dst-sandbox-v0.7.1-dashboard.csv` holds the yearly rates shown on the page (unemployment, employment,
 income, births, deaths, marriages, age and education), for the sandbox and for Denmark, by group and by region.
 
 ## How it is made
@@ -205,12 +205,12 @@ This is a check of names, types and values. No package's code has been run on th
   cancers the yearly report counts are there; the real table also holds basal cell skin cancer, carcinoma in situ and
   other tumours. The authority has announced a new data model for the register with new variable names; the sandbox
   follows the documentation of `t_tumor`.
-- Industry sections: `classifications.json` lists the DB07 codes under the section letters of a later edition of the
-  classification (there P is public administration and Q education; in DB07 they are O and P). Since version 0.3 the
-  jobs part has matched those letters with DB07's in the published table of employees by industry, so from section J on
-  the sandbox's workplaces are spread over industries wrongly: too many in education, too few in health, for example.
-  The codes themselves are valid DB07 codes. `FIRM` works its sections out from the codes and is not affected, but its
-  firms inherit the workplaces' industries. Not fixed in 0.7, because it would change `IDAN`, `IDAS` and `AKM`.
+- Industry codes: jobs are spread over DB07's 19 sections as in the published table of employees; within a section
+  every industry code is equally likely, so small industries have too many jobs and large ones too few. A workplace
+  keeps its industry, and one large workplace is several per cent of a small town's jobs, so a section can lie two or
+  three percentage points from its published share: education does in the published town.
+- Large workplaces: about 31% of jobs are at workplaces with 100 or more jobs, against 36% in Denmark, on average over
+  towns built with other seeds. The published town of 0.6 happened to lie at 35%.
 - Many variables of the real registers are missing, and so are all other registers.
 
 ## What decides the next variables
@@ -223,6 +223,13 @@ because that table showed papers use them most.
 
 ## Versions
 
+- 0.7.1: the industry of workplaces. Since 0.3 the classification file was not DB07 but its successor, DB25:
+  Statistics Denmark's address for DB07 had come to show the 2025 edition. So `ARB_HOVED_BRA_DB07` and `NACE_DB07_13`
+  carried DB25 codes (195 of the 738 are not DB07 codes), and because the two editions letter their sections
+  differently, jobs were spread over industries wrongly from section J on (18.5% of jobs in education against 8.8% in
+  Denmark, 1.7% in health against 18.8%). Now the codes are DB07 (v3:2014) and every section is within three
+  percentage points of the published share in every year. `IDAN`, `IDAS` and `AKM` were drawn again, and `RAS`, `BFL`
+  and `FIRM`, which are read off them; wages, incomes and everything else are those of 0.7.
 - 0.7: eight more registers: `RAS`, `BFL`, `FIRM`, `KRSI`, `KRAF`, `KRKO`, `REAL` and the cancer register (`T_TUMOR`).
   Nothing in the earlier files changed. The download is larger, mostly because of `BFL` (1.2 million rows).
 - 0.6: employment at the end of November follows the published share by sex and age, by group of municipalities and by
@@ -245,8 +252,8 @@ because that table showed papers use them most.
 python3 sandbox/fetch_calibration.py   # only to refresh the published tables
 python3 sandbox/fetch_more.py          # the same for the registers added in 0.7, and their code lists
 python3 sandbox/fetch_cancer.py <dir>  # the cancer register's documentation and published counts (needs openpyxl and pdftotext)
-python3 sandbox/generate.py            # writes sandbox/out/, files/sandbox/dst-sandbox-v0.7.zip and data/sandbox.json
-python3 sandbox/export_stata.py        # writes the Stata files and files/sandbox/dst-sandbox-v0.7-stata.zip (needs pandas)
+python3 sandbox/generate.py            # writes sandbox/out/, files/sandbox/dst-sandbox-v0.7.1.zip and data/sandbox.json
+python3 sandbox/export_stata.py        # writes the Stata files and files/sandbox/dst-sandbox-v0.7.1-stata.zip (needs pandas)
 ```
 
 Python 3.12 or later. `generate.py` needs only the standard library; the same seed gives the same files.

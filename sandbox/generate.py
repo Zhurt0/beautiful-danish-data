@@ -21,7 +21,7 @@ import cancer_register as CAN   # and the cancer register
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 C = json.load(open(os.path.join(HERE, "calibration.json")))
-VERSION, N0, SEED = "0.7", 10_000, 20080101
+VERSION, N0, SEED = "0.7.1", 10_000, 20080101
 Y0, Y1 = C["years"]
 R = random.Random(SEED)
 RX = random.Random(SEED + 2)   # everything added after version 0.1 draws from here, so the people, events and incomes of 0.1 stay the same

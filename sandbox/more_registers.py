@@ -82,7 +82,7 @@ SCHEMA = {
         ("GF_AINV", lab("FIRM", "GF_AINV"), "Net investment in kroner, by the published amount per full-time employee in the industry."),
         ("GF_BRANCHE", lab("FIRM", "GF_BRANCHE"), "Industry of the firm: the six-digit DB07 code of its largest workplace."),
         ("GF_NACE_DB07", lab("FIRM", "GF_NACE_DB07"), "The first four digits of GF_BRANCHE."),
-        ("GF_GR019_DB07", lab("FIRM", "GF_GR019_DB07"), "Industry section, one letter (A agriculture ... S other services), worked out from the first two digits of GF_BRANCHE."),
+        ("GF_GR019_DB07", lab("FIRM", "GF_GR019_DB07"), "Industry section of GF_BRANCHE in Statistics Denmark's grouping into 19, one letter (A agriculture ... S other services, X not stated)."),
         ("JUR_VIRK_FORM", lab("FIRM", "JUR_VIRK_FORM"), "Legal form: 10 sole proprietorship, 30 partnership, 60 public limited company (A/S), 80 private limited company (ApS), 110 association, 130 co-operative, 250 municipality, 280 other. Drawn by the published numbers for each form and industry group (GF5): firms for those with under 20 employees, full-time employees for larger ones. The sandbox uses one code for each published group."),
         ("JUR_BEL_KOM_KODE", lab("FIRM", "JUR_BEL_KOM_KODE"), "Municipality of the firm: that of its largest workplace, or of the owner."),
         ("JUR_BEL_REGION_KODE", lab("FIRM", "JUR_BEL_REGION_KODE"), "Region of that municipality: 81 to 85."),
@@ -282,15 +282,25 @@ def bfl(G, y, living, idan, rnd):
 
 
 # ---------- FIRM: one row per firm ----------
-# DB07's sections by the first two digits of the code (DB07 is the Danish version of NACE rev. 2). classifications.json carries
-# another edition's letters, so the sections are worked out here. 97 to 99 (households, international bodies) go with S.
-NACE = [("A", 1, 3), ("B", 5, 9), ("C", 10, 33), ("D", 35, 35), ("E", 36, 39), ("F", 41, 43), ("G", 45, 47), ("H", 49, 53), ("I", 55, 56), ("J", 58, 63),
-        ("K", 64, 66), ("L", 68, 68), ("M", 69, 75), ("N", 77, 82), ("O", 84, 84), ("P", 85, 85), ("Q", 86, 88), ("R", 90, 93), ("S", 94, 99)]
+# DB07's sections, in Statistics Denmark's standard grouping into 19 (classifications.json): by code, and by the first two
+# digits for the industry groups of the published tables. 97 to 99 (households, international bodies) belong to S there.
+_K07 = json.load(open(os.path.join(HERE, "classifications.json")))["db07"]
+SEC = {c: s_ for c, _, s_ in _K07}
+DIV = {}
+for _c, _, _s in _K07:
+    if _s != "X":
+        DIV.setdefault(_c[:2], _s)
 
 
 def section(db07):
-    d = int(str(db07)[:2])
-    return next((s_ for s_, a, b in NACE if a <= d <= b), "X")
+    """The section of a six-digit DB07 code, given as text or as a number without its leading zero."""
+    c = str(db07)
+    return SEC.get(c.zfill(6)) or DIV.get(c.zfill(6)[:2], "X")
+
+
+def group_section(g):
+    """The section of one of the published tables' five-digit industry groups (10001, 62000 ...): by its first two digits."""
+    return None if not g[:2].isdigit() or g == "99999" else DIV.get(g[:2])
 
 
 SIZE = lambda f: "00" if f <= 0 else "1-9" if f < 10 else "10-19" if f < 20 else "20-49" if f < 50 else "50-99" if f < 100 else "100OV"
@@ -313,7 +323,7 @@ def firm(G, y, living, idan, idas, rnd):
     for item in ACCOUNTS.values():
         num, den = Counter(), Counter()
         for g, d in gy2.items():
-            s_ = section(g) if g[:2].isdigit() else None
+            s_ = group_section(g)
             if s_ and d.get(item) is not None and d.get("AFU"):
                 num[s_] += d[item]
                 den[s_] += d["AFU"]

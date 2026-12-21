@@ -2219,7 +2219,8 @@
   "Month of diagnosis, text of two digits (01 to 12). The documentation says text, and not whether January is 1 or 01.": "确诊月份，两位数字文本（01 至 12）。文档注明为文本，但未说明一月是 1 还是 01。",
   "Seventeen registers so far. Open one to see its variables.": "目前有十七个登记册。打开任一登记册即可查看其变量。",
   "Seventeen registers so far. Hospital visits and housing are not there yet, and firm accounts only in outline.": "目前有十七个登记册。尚无医院就诊和住房数据，企业财务数据也只有概要。",
-  "The cancer register follows the Danish Health Data Authority's documentation of its table and its yearly reports of new cancer cases.": "癌症登记册依据丹麦卫生数据局的数据表文档和癌症新发病例年报编制。"
+  "The cancer register follows the Danish Health Data Authority's documentation of its table and its yearly reports of new cancer cases.": "癌症登记册依据丹麦卫生数据局的数据表文档和癌症新发病例年报编制。",
+  "Industry section of GF_BRANCHE in Statistics Denmark&#x27;s grouping into 19, one letter (A agriculture ... S other services, X not stated).": "GF_BRANCHE 所属的行业门类，按丹麦统计局的 19 组标准分组，一个字母（A 农业 ... S 其他服务，X 未说明）。"
  },
  "js": {
   "Age": "年龄",

@@ -1,5 +1,5 @@
 {
- "version": "0.7",
+ "version": "0.7.1",
  "seed": 20080101,
  "start": 10000,
  "years": [
@@ -7,20 +7,20 @@
   2025
  ],
  "people_ever": 11752,
- "zip_mb": 52.8,
+ "zip_mb": 52.9,
  "rows": {
   "BEF": 189764,
   "UDDA": 146759,
   "IND": 150298,
-  "IDAN": 117231,
-  "IDAS": 7572,
+  "IDAN": 117328,
+  "IDAS": 7642,
   "IDAP": 169881,
   "AKM": 179764,
   "LMDB": 1633269,
   "DOD": 1869,
-  "RAS": 200373,
-  "BFL": 1203348,
-  "FIRM": 10787,
+  "RAS": 200470,
+  "BFL": 1203953,
+  "FIRM": 10897,
   "KRAF": 6564,
   "KRSI": 6835,
   "KRKO": 467,
@@ -452,7 +452,7 @@
    "left_home": 184,
    "moves": 480,
    "job_changes": 0,
-   "workplaces": 489,
+   "workplaces": 488,
    "prescriptions": 85136
   },
   {
@@ -466,7 +466,7 @@
    "moved_apart": 31,
    "left_home": 161,
    "moves": 500,
-   "job_changes": 1039,
+   "job_changes": 1295,
    "workplaces": 470,
    "prescriptions": 85089
   },
@@ -481,7 +481,7 @@
    "moved_apart": 24,
    "left_home": 117,
    "moves": 459,
-   "job_changes": 917,
+   "job_changes": 924,
    "workplaces": 462,
    "prescriptions": 85248
   },
@@ -496,7 +496,7 @@
    "moved_apart": 26,
    "left_home": 144,
    "moves": 492,
-   "job_changes": 909,
+   "job_changes": 867,
    "workplaces": 455,
    "prescriptions": 85654
   },
@@ -511,8 +511,8 @@
    "moved_apart": 35,
    "left_home": 131,
    "moves": 495,
-   "job_changes": 930,
-   "workplaces": 458,
+   "job_changes": 888,
+   "workplaces": 456,
    "prescriptions": 86533
   },
   {
@@ -526,8 +526,8 @@
    "moved_apart": 21,
    "left_home": 139,
    "moves": 500,
-   "job_changes": 966,
-   "workplaces": 461,
+   "job_changes": 985,
+   "workplaces": 467,
    "prescriptions": 86487
   },
   {
@@ -541,8 +541,8 @@
    "moved_apart": 26,
    "left_home": 137,
    "moves": 471,
-   "job_changes": 1014,
-   "workplaces": 454,
+   "job_changes": 977,
+   "workplaces": 460,
    "prescriptions": 87493
   },
   {
@@ -556,8 +556,8 @@
    "moved_apart": 41,
    "left_home": 126,
    "moves": 532,
-   "job_changes": 899,
-   "workplaces": 460,
+   "job_changes": 981,
+   "workplaces": 470,
    "prescriptions": 88013
   },
   {
@@ -571,8 +571,8 @@
    "moved_apart": 37,
    "left_home": 121,
    "moves": 487,
-   "job_changes": 920,
-   "workplaces": 462,
+   "job_changes": 979,
+   "workplaces": 471,
    "prescriptions": 88783
   },
   {
@@ -586,7 +586,7 @@
    "moved_apart": 21,
    "left_home": 115,
    "moves": 553,
-   "job_changes": 997,
+   "job_changes": 1010,
    "workplaces": 472,
    "prescriptions": 88633
   },
@@ -601,8 +601,8 @@
    "moved_apart": 37,
    "left_home": 122,
    "moves": 599,
-   "job_changes": 1024,
-   "workplaces": 477,
+   "job_changes": 946,
+   "workplaces": 476,
    "prescriptions": 90110
   },
   {
@@ -616,8 +616,8 @@
    "moved_apart": 34,
    "left_home": 115,
    "moves": 533,
-   "job_changes": 982,
-   "workplaces": 480,
+   "job_changes": 1074,
+   "workplaces": 484,
    "prescriptions": 90334
   },
   {
@@ -631,8 +631,8 @@
    "moved_apart": 28,
    "left_home": 136,
    "moves": 641,
-   "job_changes": 1035,
-   "workplaces": 476,
+   "job_changes": 1007,
+   "workplaces": 484,
    "prescriptions": 91467
   },
   {
@@ -646,8 +646,8 @@
    "moved_apart": 33,
    "left_home": 102,
    "moves": 605,
-   "job_changes": 1076,
-   "workplaces": 495,
+   "job_changes": 896,
+   "workplaces": 503,
    "prescriptions": 92681
   },
   {
@@ -661,8 +661,8 @@
    "moved_apart": 40,
    "left_home": 135,
    "moves": 581,
-   "job_changes": 976,
-   "workplaces": 501,
+   "job_changes": 1061,
+   "workplaces": 515,
    "prescriptions": 93248
   },
   {
@@ -676,8 +676,8 @@
    "moved_apart": 34,
    "left_home": 110,
    "moves": 528,
-   "job_changes": 1043,
-   "workplaces": 500,
+   "job_changes": 1017,
+   "workplaces": 509,
    "prescriptions": 98886
   },
   {
@@ -691,7 +691,7 @@
    "moved_apart": 38,
    "left_home": 107,
    "moves": 507,
-   "job_changes": 978,
+   "job_changes": 923,
    "workplaces": 499,
    "prescriptions": 102834
   },
@@ -706,8 +706,8 @@
    "moved_apart": 32,
    "left_home": 120,
    "moves": 531,
-   "job_changes": 988,
-   "workplaces": 498,
+   "job_changes": 987,
+   "workplaces": 508,
    "prescriptions": 106640
   }
  ],
@@ -1502,7 +1502,7 @@
     [
      "GF_GR019_DB07",
      "Hovedbranche, 19-Std.grp. (DB0",
-     "Industry section, one letter (A agriculture ... S other services), worked out from the first two digits of GF_BRANCHE."
+     "Industry section of GF_BRANCHE in Statistics Denmark's grouping into 19, one letter (A agriculture ... S other services, X not stated)."
     ],
     [
      "JUR_VIRK_FORM",
@@ -1955,14 +1955,14 @@
   {
    "what": "Jobs per workplace",
    "when": "2023",
-   "sandbox": 10.5,
+   "sandbox": 10.3,
    "denmark": 10.4,
    "unit": ""
   },
   {
    "what": "Share of jobs at workplaces with 100 or more jobs",
    "when": "2023",
-   "sandbox": 35.1,
+   "sandbox": 32.6,
    "denmark": 36.0,
    "unit": "%"
   },

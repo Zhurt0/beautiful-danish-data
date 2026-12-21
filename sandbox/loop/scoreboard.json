@@ -555,10 +555,10 @@
     }
    ],
    "conditions": 57,
-   "conditions_alive": 17,
+   "conditions_alive": 19,
    "conditions_not_evaluable": 4,
    "conditions_without_year_branches": 52,
-   "alive_without_year_branches": 16,
+   "alive_without_year_branches": 18,
    "facts": 429,
    "facts_by_role": {
     "reference": 370,
@@ -566,12 +566,12 @@
     "restriction": 15,
     "constraint": 4
    },
-   "liveness": 0.298,
+   "liveness": 0.333,
    "dead_by_class": {
     "key never duplicated": 12,
     "year branch always taken: the other side never happens": 4,
     "variable never missing": 10,
-    "code value never present": 12,
+    "code value never present": 10,
     "threshold never crossed": 2
    }
   },
@@ -690,7 +690,7 @@
    "papers": 1
   },
   "code value never present": {
-   "conditions": 18,
+   "conditions": 16,
    "papers": 4
   }
  },
