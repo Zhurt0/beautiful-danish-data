@@ -2267,10 +2267,9 @@ def build_sandbox():
             <div class="hero-text intro">
                 <h2 class="hero-title sb-name" translate="no"><em>{SB_NAME[:4]}</em>{SB_NAME[4:]}</h2>
                 <p class="sb-sub">{e(SB_SUB)}</p>
-                <p class="explore-label sb-kicker" lang="da">{SB_SUB_DA}</p>
                 <p class="hero-lead">A made-up town of {S['start']:,} people who live through the years {y0} to {y1}. They are born, move, pair up, study, earn and die, and each event leaves rows in files shaped like Statistics Denmark's research registers, with the real dataset names, variable names and codes. Use it to write and test code before you sit at the research machine.</p>
-                <p class="dl"><a class="dl-btn" href="files/sandbox/dst-sandbox-v{S['version']}-stata.zip" download>Download for Stata</a> <a class="dl-btn" href="files/sandbox/dst-sandbox-v{S['version']}.zip" download>Download as CSV</a></p>
-                <p class="muted sb-ver">Version {S['version']}: {S['n_files']} files. Stata {S['stata']['zip_mb']} MB, CSV {S['zip_mb']} MB. The <a href="{SB_CODE}" target="_blank" rel="noopener">code that makes them</a> is on GitHub.</p>
+                <p class="dl"><a class="dl-btn" href="files/sandbox/dst-sandbox-v{S['version']}-stata.zip" download>Download for Stata</a></p>
+                <p class="muted sb-ver">Version {S['version']}: {S['n_files']} Stata files, {S['stata']['zip_mb']} MB. The <a href="{SB_CODE}" target="_blank" rel="noopener">code that makes them</a> is on GitHub.</p>
                 <dl class="stats sb-stats">{st}</dl>
                 <p class="note">Nobody in these files exists, and results from them say nothing about Denmark. The simulation runs on published StatBank tables only; no microdata were used.</p>
             </div>

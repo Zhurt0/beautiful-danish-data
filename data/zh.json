@@ -1980,7 +1980,7 @@
   "Jobs per workplace": "每个工作场所的岗位数",
   "Share of jobs at workplaces with {0} or more jobs": "{0} 人及以上工作场所的岗位占比",
   "Seven registers so far. Health, crime, housing and firm accounts are not there yet.": "目前有七个登记库。健康、犯罪、住房和企业财务数据还没有。",
-  "Version {0}: {1} files. Stata {2} MB, CSV {3} MB. The <a href=\"https://github.com/Zhurt0/beautiful-danish-data/tree/main/sandbox\" target=\"_blank\" rel=\"noopener\">code that makes them</a> is on GitHub.": "{0} 版：共 {1} 个文件。Stata 格式 {2} MB，CSV 格式 {3} MB。<a href=\"https://github.com/Zhurt0/beautiful-danish-data/tree/main/sandbox\" target=\"_blank\" rel=\"noopener\">生成这些文件的代码</a>在 GitHub 上。",
+  "Version {0}: {1} Stata files, {2} MB. The <a href=\"https://github.com/Zhurt0/beautiful-danish-data/tree/main/sandbox\" target=\"_blank\" rel=\"noopener\">code that makes them</a> is on GitHub.": "{0} 版：共 {1} 个 Stata 文件，{2} MB。<a href=\"https://github.com/Zhurt0/beautiful-danish-data/tree/main/sandbox\" target=\"_blank\" rel=\"noopener\">生成这些文件的代码</a>在 GitHub 上。",
   "Over the {0} years the town sees {1} births, {2} deaths, {3} weddings, {4} divorces and {5} moves between municipalities, and people change workplace {6} times and redeem {7} prescriptions.": "这 {0} 年里，小镇共有 {1} 次出生、{2} 次死亡、{3} 场婚礼、{4} 次离婚和 {5} 次跨市搬迁，人们换工作单位 {6} 次，凭处方取药 {7} 次。",
   "<code>LMDB</code> Prescriptions: one row per prescription redeemed at a pharmacy": "<code>LMDB</code> 处方：在药房取药的每张处方一行",
   "Files: LMDB{0} ... LMDB{1}. {2} rows in all.": "文件：LMDB{0} … LMDB{1}，共 {2} 行。",
