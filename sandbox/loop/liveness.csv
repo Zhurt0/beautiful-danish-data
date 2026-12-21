@@ -1,0 +1,346 @@
+paper,split,file,line,register,variable,operation,literal,role,alive,dead_class,rows_true,rows,resolved
+bertheau2023,train,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/00-Importdata_IDAN_IND_check.do,81,,YEAR,year branch,== 1980,reference,0,year branch never reached,0,18,script
+bertheau2023,train,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/00-Importdata_IDAN_IND_check.do,90,IND,PNR,replace if missing,missing,repair,0,variable never missing,0,150298,script
+bertheau2023,train,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/00-Importdata_IDAN_IND_check.do,91,IND,LOENMV,replace if missing,missing,repair,0,variable never missing,0,49379,script
+bertheau2023,train,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/00-Importdata_IDAP.do,8,,YEAR,year branch,== 1980,reference,0,year branch never reached,0,18,script
+bertheau2023,train,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/00-Importdata_IDAP.do,12,,YEAR,year branch,< 2008,reference,0,year branch never reached,0,18,script
+bertheau2023,train,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/00-Importdata_IDAP.do,31,,YEAR,year branch,== 2008,reference,1,,1,18,script
+bertheau2023,train,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/00-Importdata_IDAP.do,38,,YEAR,year branch,> 2007,reference,1,,18,18,script
+bertheau2023,train,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/00-Importdata_IDAP.do,38,,YEAR,year branch,< 2017,reference,1,,9,18,script
+bertheau2023,train,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/00-Importdata_IDAP.do,45,,YEAR,year branch,> 2016,reference,1,,9,18,script
+bertheau2023,train,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/00-Importdata_IDAP.do,62,,YEAR,year branch,< 2008,reference,0,year branch never reached,0,18,script
+bertheau2023,train,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/00-Importdata_IDAP.do,63,,YEAR,year branch,> 2007,reference,1,,18,18,script
+bertheau2023,train,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/00-Importdata_IDAS_EstablishmentPanel.do,54,,YEAR,year branch,== 1980,reference,0,year branch never reached,0,18,script
+bertheau2023,train,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/01_aConstruction_Yearly_Panel_Worker.do,78,,YEAR,year branch,> 2007,reference,1,,18,18,script
+bertheau2023,train,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/01_bConstruction_Yearly_Panel_Esta.do,34,,YEAR,year branch,< 2008,reference,0,year branch never reached,0,18,script
+bertheau2023,train,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/01_bConstruction_Yearly_Panel_Esta.do,38,,YEAR,year branch,> 2007,reference,1,,18,18,script
+bertheau2023,train,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/06_b_Final_dataset.do,71,IND,LOENMV_13,other if missing,missing,reference,0,variable never missing,0,150298,script
+bertheau2023,train,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/06_b_Final_dataset.do,72,IND,LOENMV,replace if missing,missing,repair,0,variable never missing,0,49379,"script, through a rename"
+bertheau2023,train,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/06_b_Final_dataset.do,73,IND,LOENMV,replace compare <,0,reference,0,code value never present,0,49379,"script, through a rename"
+bertheau2023,train,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/06_b_Final_dataset.do,77,IND,PERINDKIALT_13,other if missing,missing,reference,0,variable never missing,0,150298,script
+bertheau2023,train,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/06_b_Final_dataset.do,88,IND,LOENMV,generate compare !=,0,reference,1,,31984,49379,"script, through a rename"
+bertheau2023,train,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/06_b_Final_dataset.do,96,IND,LOENMV,replace compare ==,0,reference,1,,17395,49379,"script, through a rename"
+bertheau2023,train,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/06_b_Final_dataset.do,97,IND,LOENMV,replace compare >,0,reference,1,,31984,49379,"script, through a rename"
+bertheau2023,train,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/06_b_Final_dataset.do,114,,YEAR,year branch,== 1980,reference,0,year branch never reached,0,18,script
+bertheau2023,train,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/06_b_Final_dataset.do,115,,YEAR,year branch,== 1981,reference,0,year branch never reached,0,18,script
+bertheau2023,train,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/06_b_Final_dataset.do,116,,YEAR,year branch,== 1982,reference,0,year branch never reached,0,18,script
+bertheau2023,train,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/06_b_Final_dataset.do,117,,YEAR,year branch,== 1983,reference,0,year branch never reached,0,18,script
+bertheau2023,train,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/06_b_Final_dataset.do,118,,YEAR,year branch,== 1984,reference,0,year branch never reached,0,18,script
+bertheau2023,train,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/06_b_Final_dataset.do,119,,YEAR,year branch,== 1985,reference,0,year branch never reached,0,18,script
+bertheau2023,train,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/06_b_Final_dataset.do,120,,YEAR,year branch,== 1986,reference,0,year branch never reached,0,18,script
+bertheau2023,train,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/06_b_Final_dataset.do,121,,YEAR,year branch,== 1987,reference,0,year branch never reached,0,18,script
+bertheau2023,train,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/06_b_Final_dataset.do,122,,YEAR,year branch,== 1988,reference,0,year branch never reached,0,18,script
+bertheau2023,train,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/06_b_Final_dataset.do,123,,YEAR,year branch,== 1989,reference,0,year branch never reached,0,18,script
+bertheau2023,train,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/06_b_Final_dataset.do,128,,YEAR,year branch,== 1990,reference,0,year branch never reached,0,18,script
+bertheau2023,train,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/06_b_Final_dataset.do,129,,YEAR,year branch,== 1991,reference,0,year branch never reached,0,18,script
+bertheau2023,train,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/06_b_Final_dataset.do,130,,YEAR,year branch,== 1992,reference,0,year branch never reached,0,18,script
+bertheau2023,train,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/06_b_Final_dataset.do,131,,YEAR,year branch,== 1993,reference,0,year branch never reached,0,18,script
+bertheau2023,train,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/06_b_Final_dataset.do,132,,YEAR,year branch,== 1994,reference,0,year branch never reached,0,18,script
+bertheau2023,train,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/06_b_Final_dataset.do,133,,YEAR,year branch,== 1995,reference,0,year branch never reached,0,18,script
+bertheau2023,train,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/06_b_Final_dataset.do,134,,YEAR,year branch,== 1996,reference,0,year branch never reached,0,18,script
+bertheau2023,train,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/06_b_Final_dataset.do,135,,YEAR,year branch,== 1997,reference,0,year branch never reached,0,18,script
+bertheau2023,train,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/06_b_Final_dataset.do,136,,YEAR,year branch,== 1998,reference,0,year branch never reached,0,18,script
+bertheau2023,train,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/06_b_Final_dataset.do,137,,YEAR,year branch,== 1999,reference,0,year branch never reached,0,18,script
+bertheau2023,train,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/06_b_Final_dataset.do,142,,YEAR,year branch,== 2000,reference,0,year branch never reached,0,18,script
+bertheau2023,train,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/06_b_Final_dataset.do,143,,YEAR,year branch,== 2001,reference,0,year branch never reached,0,18,script
+bertheau2023,train,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/06_b_Final_dataset.do,144,,YEAR,year branch,== 2002,reference,0,year branch never reached,0,18,script
+bertheau2023,train,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/06_b_Final_dataset.do,145,,YEAR,year branch,== 2003,reference,0,year branch never reached,0,18,script
+bertheau2023,train,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/06_b_Final_dataset.do,146,,YEAR,year branch,== 2004,reference,0,year branch never reached,0,18,script
+bertheau2023,train,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/06_b_Final_dataset.do,147,,YEAR,year branch,== 2005,reference,0,year branch never reached,0,18,script
+bertheau2023,train,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/06_b_Final_dataset.do,148,,YEAR,year branch,== 2006,reference,0,year branch never reached,0,18,script
+bertheau2023,train,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/06_b_Final_dataset.do,149,,YEAR,year branch,== 2007,reference,0,year branch never reached,0,18,script
+bertheau2023,train,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/06_b_Final_dataset.do,150,,YEAR,year branch,== 2008,reference,1,,1,18,script
+bertheau2023,train,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/06_b_Final_dataset.do,151,,YEAR,year branch,== 2009,reference,1,,1,18,script
+bertheau2023,train,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/06_b_Final_dataset.do,156,,YEAR,year branch,== 2010,reference,1,,1,18,script
+bertheau2023,train,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/06_b_Final_dataset.do,157,,YEAR,year branch,== 2011,reference,1,,1,18,script
+bertheau2023,train,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/06_b_Final_dataset.do,158,,YEAR,year branch,== 2012,reference,1,,1,18,script
+bertheau2023,train,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/06_b_Final_dataset.do,159,,YEAR,year branch,== 2013,reference,1,,1,18,script
+bertheau2023,train,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/06_b_Final_dataset.do,160,,YEAR,year branch,== 2014,reference,1,,1,18,script
+bertheau2023,train,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/06_b_Final_dataset.do,161,,YEAR,year branch,== 2015,reference,1,,1,18,script
+bertheau2023,train,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/06_b_Final_dataset.do,162,,YEAR,year branch,== 2016,reference,1,,1,18,script
+bertheau2023,train,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/06_b_Final_dataset.do,163,,YEAR,year branch,== 2017,reference,1,,1,18,script
+bertheau2023,train,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/06_b_Final_dataset.do,164,,YEAR,year branch,== 2018,reference,1,,1,18,script
+bertheau2023,train,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/06_b_Final_dataset.do,165,,YEAR,year branch,== 2019,reference,1,,1,18,script
+bertheau2023,train,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/06_b_Final_dataset.do,214,IND,LOENMV,replace compare ==,0,reference,1,,17395,49379,"script, through a rename"
+bertheau2023,train,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/06_b_Final_dataset.do,236,IND,LOENMV,replace if missing,missing,repair,0,variable never missing,0,49379,"script, through a rename"
+bertheau2023,train,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/06_b_Final_dataset.do,255,IND,LOENMV,replace if missing,missing,repair,0,variable never missing,0,49379,"script, through a rename"
+bertheau2023,train,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/07_aDescriptive_Statistics.do,37,,YEAR,year branch,== 2000,reference,0,year branch never reached,0,18,script
+bertheau2023,train,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/09_aPrepareAKMdataset.do,22,,YEAR,year branch,== 1980,reference,0,year branch never reached,0,18,script
+bertheau2023,train,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/09_aPrepareAKMdataset.do,23,,YEAR,year branch,== 1981,reference,0,year branch never reached,0,18,script
+bertheau2023,train,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/09_aPrepareAKMdataset.do,24,,YEAR,year branch,== 1982,reference,0,year branch never reached,0,18,script
+bertheau2023,train,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/09_aPrepareAKMdataset.do,25,,YEAR,year branch,== 1983,reference,0,year branch never reached,0,18,script
+bertheau2023,train,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/09_aPrepareAKMdataset.do,26,,YEAR,year branch,== 1984,reference,0,year branch never reached,0,18,script
+bertheau2023,train,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/09_aPrepareAKMdataset.do,27,,YEAR,year branch,== 1985,reference,0,year branch never reached,0,18,script
+bertheau2023,train,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/09_aPrepareAKMdataset.do,28,,YEAR,year branch,== 1986,reference,0,year branch never reached,0,18,script
+bertheau2023,train,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/09_aPrepareAKMdataset.do,29,,YEAR,year branch,== 1987,reference,0,year branch never reached,0,18,script
+bertheau2023,train,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/09_aPrepareAKMdataset.do,30,,YEAR,year branch,== 1988,reference,0,year branch never reached,0,18,script
+bertheau2023,train,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/09_aPrepareAKMdataset.do,31,,YEAR,year branch,== 1989,reference,0,year branch never reached,0,18,script
+bertheau2023,train,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/09_aPrepareAKMdataset.do,36,,YEAR,year branch,== 1990,reference,0,year branch never reached,0,18,script
+bertheau2023,train,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/09_aPrepareAKMdataset.do,37,,YEAR,year branch,== 1991,reference,0,year branch never reached,0,18,script
+bertheau2023,train,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/09_aPrepareAKMdataset.do,38,,YEAR,year branch,== 1992,reference,0,year branch never reached,0,18,script
+bertheau2023,train,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/09_aPrepareAKMdataset.do,39,,YEAR,year branch,== 1993,reference,0,year branch never reached,0,18,script
+bertheau2023,train,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/09_aPrepareAKMdataset.do,40,,YEAR,year branch,== 1994,reference,0,year branch never reached,0,18,script
+bertheau2023,train,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/09_aPrepareAKMdataset.do,41,,YEAR,year branch,== 1995,reference,0,year branch never reached,0,18,script
+bertheau2023,train,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/09_aPrepareAKMdataset.do,42,,YEAR,year branch,== 1996,reference,0,year branch never reached,0,18,script
+bertheau2023,train,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/09_aPrepareAKMdataset.do,43,,YEAR,year branch,== 1997,reference,0,year branch never reached,0,18,script
+bertheau2023,train,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/09_aPrepareAKMdataset.do,44,,YEAR,year branch,== 1998,reference,0,year branch never reached,0,18,script
+bertheau2023,train,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/09_aPrepareAKMdataset.do,45,,YEAR,year branch,== 1999,reference,0,year branch never reached,0,18,script
+bertheau2023,train,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/09_aPrepareAKMdataset.do,50,,YEAR,year branch,== 2000,reference,0,year branch never reached,0,18,script
+bertheau2023,train,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/09_aPrepareAKMdataset.do,51,,YEAR,year branch,== 2001,reference,0,year branch never reached,0,18,script
+bertheau2023,train,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/09_aPrepareAKMdataset.do,52,,YEAR,year branch,== 2002,reference,0,year branch never reached,0,18,script
+bertheau2023,train,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/09_aPrepareAKMdataset.do,53,,YEAR,year branch,== 2003,reference,0,year branch never reached,0,18,script
+bertheau2023,train,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/09_aPrepareAKMdataset.do,54,,YEAR,year branch,== 2004,reference,0,year branch never reached,0,18,script
+bertheau2023,train,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/09_aPrepareAKMdataset.do,55,,YEAR,year branch,== 2005,reference,0,year branch never reached,0,18,script
+bertheau2023,train,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/09_aPrepareAKMdataset.do,56,,YEAR,year branch,== 2006,reference,0,year branch never reached,0,18,script
+bertheau2023,train,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/09_aPrepareAKMdataset.do,57,,YEAR,year branch,== 2007,reference,0,year branch never reached,0,18,script
+bertheau2023,train,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/09_aPrepareAKMdataset.do,58,,YEAR,year branch,== 2008,reference,1,,1,18,script
+bertheau2023,train,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/09_aPrepareAKMdataset.do,59,,YEAR,year branch,== 2009,reference,1,,1,18,script
+bertheau2023,train,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/09_aPrepareAKMdataset.do,64,,YEAR,year branch,== 2010,reference,1,,1,18,script
+bertheau2023,train,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/09_aPrepareAKMdataset.do,65,,YEAR,year branch,== 2011,reference,1,,1,18,script
+bertheau2023,train,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/09_aPrepareAKMdataset.do,66,,YEAR,year branch,== 2012,reference,1,,1,18,script
+bertheau2023,train,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/09_aPrepareAKMdataset.do,67,,YEAR,year branch,== 2013,reference,1,,1,18,script
+bertheau2023,train,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/09_aPrepareAKMdataset.do,68,,YEAR,year branch,== 2014,reference,1,,1,18,script
+bertheau2023,train,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/09_aPrepareAKMdataset.do,69,,YEAR,year branch,== 2015,reference,1,,1,18,script
+bertheau2023,train,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/09_aPrepareAKMdataset.do,70,,YEAR,year branch,== 2016,reference,1,,1,18,script
+bertheau2023,train,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/09_aPrepareAKMdataset.do,71,,YEAR,year branch,== 2017,reference,1,,1,18,script
+bertheau2023,train,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/09_aPrepareAKMdataset.do,72,,YEAR,year branch,== 2018,reference,1,,1,18,script
+bertheau2023,train,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/09_aPrepareAKMdataset.do,73,,YEAR,year branch,== 2019,reference,1,,1,18,script
+bertheau2023,train,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/z_rev_5_Publicsectorjobs.do,15,IDAN,PNR,drop if missing,missing,repair,0,variable never missing,0,117231,"package, several registers have it"
+bertheau2023,train,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/z_rev_5_Publicsectorjobs.do,16,IDAN,LBNR,drop if missing,missing,repair,0,variable never missing,0,117231,"package, several registers have it"
+bertheau2023,train,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/z_rev_5_Publicsectorjobs.do,19,IDAN,DISCO_KODE,drop if missing,missing,repair,1,,3627,117231,package
+andersen2020,train,1_Data.do,23,,YEAR,year branch,== 2017,reference,1,,1,18,script
+andersen2020,train,1_Data.do,30,BEF,,duplicates drop,,repair,0,key never duplicated,0,,"script, straight after load"
+andersen2020,train,1_Data.do,54,BEF,PLADS,drop compare ==,3,restriction,1,,42634,189764,script
+andersen2020,train,1_Data.do,67,BEF,KOEN,generate compare ==,1,reference,1,,94077,189764,script
+andersen2020,train,1_Data.do,73,BEF,CIVST,replace compare ==,"""G""",reference,1,,70066,189764,script
+andersen2020,train,1_Data.do,75,BEF,CIVST,replace compare ==,"""E""",reference,1,,11600,189764,script
+andersen2020,train,1_Data.do,77,BEF,CIVST,replace compare ==,"""F""",reference,1,,18965,189764,script
+andersen2020,train,1_Data.do,112,BEF,IE_TYPE,generate compare >,1,reference,1,,11281,189764,script
+andersen2020,train,1_Data.do,164,BEF,,duplicates drop,,repair,0,key never duplicated,0,,script
+andersen2020,train,1_Data.do,251,IND,,duplicates drop,,repair,0,key never duplicated,0,,script
+andersen2020,train,1_Data.do,287,UDDA,,duplicates drop,,repair,0,key never duplicated,0,,script
+andersen2020,train,1_Data.do,305,IND,PNR,drop if missing,missing,repair,0,variable never missing,0,150298,script
+andersen2020,train,1_Data.do,361,,YEAR,year branch,== 2017,reference,1,,1,18,script
+andersen2020,train,1_Data.do,369,BEF,,duplicates drop,,repair,0,key never duplicated,0,,script
+andersen2020,train,1_Data.do,375,BEF,AEGTE_ID,drop if missing,missing,repair,1,,119698,189764,"script, through a rename"
+andersen2020,train,1_Data.do,376,BEF,,duplicates drop,,repair,0,key never duplicated,0,,script
+andersen2020,train,1_Data.do,386,BEF,MOR_ID,drop if missing,missing,repair,1,,9599,189764,"script, through a rename"
+andersen2020,train,1_Data.do,389,BEF,,duplicates drop,,repair,0,key never duplicated,0,,script
+andersen2020,train,1_Data.do,394,BEF,FAR_ID,drop if missing,missing,repair,1,,12403,189764,"script, through a rename"
+andersen2020,train,1_Data.do,397,BEF,,duplicates drop,,repair,0,key never duplicated,0,,script
+andersen2020,train,1_Data.do,410,BEF,PNR,drop if missing,missing,repair,0,variable never missing,0,189764,script
+andersen2020,train,1_Data.do,411,BEF,,duplicates drop,,repair,0,key never duplicated,0,,script
+andersen2020,train,1_Data.do,419,BEF,MOR_ID,drop if missing,missing,repair,1,,9599,189764,"script, through a rename"
+andersen2020,train,1_Data.do,420,BEF,,duplicates drop,,repair,0,key never duplicated,0,,script
+andersen2020,train,1_Data.do,431,BEF,PNR,drop if missing,missing,repair,0,variable never missing,0,189764,script
+andersen2020,train,1_Data.do,432,BEF,,duplicates drop,,repair,0,key never duplicated,0,,script
+andersen2020,train,1_Data.do,442,BEF,,duplicates drop,,repair,0,key never duplicated,0,,script
+andersen2020,train,1_Data.do,449,BEF,FAR_ID,drop if missing,missing,repair,1,,12403,189764,"script, through a rename"
+andersen2020,train,1_Data.do,450,BEF,,duplicates drop,,repair,0,key never duplicated,0,,script
+andersen2020,train,1_Data.do,462,BEF,PNR,drop if missing,missing,repair,0,variable never missing,0,189764,script
+andersen2020,train,1_Data.do,463,BEF,,duplicates drop,,repair,0,key never duplicated,0,,script
+andersen2020,train,1_Data.do,473,BEF,,duplicates drop,,repair,0,key never duplicated,0,,script
+andersen2020,train,1_Data.do,573,,YEAR,year branch,== 2006,reference,0,year branch never reached,0,18,script
+andersen2020,train,1_Data.do,574,,YEAR,year branch,== 2007,reference,0,year branch never reached,0,18,script
+andersen2020,train,1_Data.do,575,,YEAR,year branch,== 2008,reference,1,,1,18,script
+andersen2020,train,1_Data.do,576,,YEAR,year branch,== 2009,reference,1,,1,18,script
+andersen2020,train,1_Data.do,577,,YEAR,year branch,== 2010,reference,1,,1,18,script
+andersen2020,train,1_Data.do,578,,YEAR,year branch,== 2011,reference,1,,1,18,script
+andersen2020,train,1_Data.do,579,,YEAR,year branch,== 2012,reference,1,,1,18,script
+andersen2020,train,1_Data.do,580,,YEAR,year branch,== 2013,reference,1,,1,18,script
+andersen2020,train,1_Data.do,581,,YEAR,year branch,== 2014,reference,1,,1,18,script
+andersen2020,train,1_Data.do,582,,YEAR,year branch,== 2015,reference,1,,1,18,script
+andersen2020,train,1_Data.do,583,,YEAR,year branch,== 2016,reference,1,,1,18,script
+andersen2020,train,1_Data.do,584,,YEAR,year branch,== 2017,reference,1,,1,18,script
+andersen2020,train,1_Data.do,687,,YEAR,year branch,== 2009,reference,1,,1,18,script
+andersen2020,train,1_Data.do,1123,,YEAR,year branch,== 2017,reference,1,,1,18,script
+andersen2020,train,1_Data.do,1205,,YEAR,year branch,== 2009,reference,1,,1,18,script
+andersen2020,train,1_Data.do,1206,,YEAR,year branch,== 2010,reference,1,,1,18,script
+andersen2020,train,1_Data.do,1207,,YEAR,year branch,== 2011,reference,1,,1,18,script
+andersen2020,train,1_Data.do,1208,,YEAR,year branch,== 2012,reference,1,,1,18,script
+andersen2020,train,1_Data.do,1209,,YEAR,year branch,== 2013,reference,1,,1,18,script
+andersen2020,train,1_Data.do,1210,,YEAR,year branch,== 2014,reference,1,,1,18,script
+andersen2020,train,1_Data.do,1211,,YEAR,year branch,== 2015,reference,1,,1,18,script
+andersen2020,train,1_Data.do,1212,,YEAR,year branch,== 2016,reference,1,,1,18,script
+andersen2020,train,1_Data.do,1323,,YEAR,year branch,== 2009,reference,1,,1,18,script
+andersen2020,train,1_Data.do,1327,,YEAR,year branch,== 2010,reference,1,,1,18,script
+andersen2020,train,1_Data.do,1331,,YEAR,year branch,== 2011,reference,1,,1,18,script
+andersen2020,train,1_Data.do,1335,,YEAR,year branch,== 2012,reference,1,,1,18,script
+andersen2020,train,1_Data.do,1339,,YEAR,year branch,== 2013,reference,1,,1,18,script
+andersen2020,train,1_Data.do,1343,,YEAR,year branch,== 2014,reference,1,,1,18,script
+andersen2020,train,1_Data.do,1347,,YEAR,year branch,== 2015,reference,1,,1,18,script
+andersen2020,train,1_Data.do,1351,,YEAR,year branch,== 2016,reference,1,,1,18,script
+andersen2020,train,1_Data.do,1705,BEF,CIV_VFRA,drop if missing,missing,repair,1,,89133,189764,script
+andersen2020,train,1_Data.do,1712,BEF,,duplicates drop,,repair,0,key never duplicated,0,,script
+andersen2020,train,1_Data.do,1729,BEF,CIV_VFRA,drop if missing,missing,repair,1,,89133,189764,package
+andersen2020,train,1_Data.do,1734,BEF,CIVST,keep compare ==,"""G""",restriction,1,,70066,189764,package
+andersen2020,train,1_Data.do,1739,,YEAR,year branch,== 2010,reference,1,,1,18,script
+andersen2020,train,1_Data.do,1740,,YEAR,year branch,== 2011,reference,1,,1,18,script
+andersen2020,train,1_Data.do,1741,,YEAR,year branch,== 2012,reference,1,,1,18,script
+andersen2020,train,1_Data.do,1742,,YEAR,year branch,== 2013,reference,1,,1,18,script
+andersen2020,train,1_Data.do,1743,,YEAR,year branch,== 2014,reference,1,,1,18,script
+andersen2020,train,1_Data.do,1744,,YEAR,year branch,== 2015,reference,1,,1,18,script
+andersen2020,train,1_Data.do,1745,,YEAR,year branch,== 2016,reference,1,,1,18,script
+andersen2020,train,1_Data.do,1746,,YEAR,year branch,== 2017,reference,1,,1,18,script
+andersen2020,train,1_Data.do,1774,BEF,,duplicates drop,,repair,0,key never duplicated,0,,script
+andersen2020,train,1_Data.do,1778,BEF,,duplicates drop,,repair,0,key never duplicated,0,,script
+andersen2020,train,1_Data.do,1790,BEF,,duplicates drop,,repair,0,key never duplicated,0,,script
+andersen2020,train,1_Data.do,1791,BEF,PNR,drop if missing,missing,repair,0,variable never missing,0,189764,script
+andersen2020,train,1_Data.do,1799,BEF,FAMILIE_ID,drop if missing,missing,repair,0,variable never missing,0,189764,"script, through a rename"
+andersen2020,train,1_Data.do,1800,BEF,,duplicates drop,,repair,0,key never duplicated,0,,script
+andersen2020,train,1_Data.do,1809,BEF,FAMILIE_ID,drop if missing,missing,repair,0,variable never missing,0,189764,"script, through a rename"
+andersen2020,train,1_Data.do,1810,BEF,,duplicates drop,,repair,0,key never duplicated,0,,script
+andersen2020,train,1_Data.do,1822,,YEAR,year branch,== 2010,reference,1,,1,18,script
+andersen2020,train,1_Data.do,1823,,YEAR,year branch,== 2011,reference,1,,1,18,script
+andersen2020,train,1_Data.do,1824,,YEAR,year branch,== 2012,reference,1,,1,18,script
+andersen2020,train,1_Data.do,1825,,YEAR,year branch,== 2013,reference,1,,1,18,script
+andersen2020,train,1_Data.do,1826,,YEAR,year branch,== 2014,reference,1,,1,18,script
+andersen2020,train,1_Data.do,1827,,YEAR,year branch,== 2015,reference,1,,1,18,script
+andersen2020,train,1_Data.do,1828,,YEAR,year branch,== 2016,reference,1,,1,18,script
+andersen2020,train,1_Data.do,1829,,YEAR,year branch,== 2017,reference,1,,1,18,script
+andersen2020,train,1_Data.do,1974,,YEAR,year branch,== 2009,reference,1,,1,18,script
+andersen2020,train,1_Data.do,1975,,YEAR,year branch,== 2010,reference,1,,1,18,script
+andersen2020,train,1_Data.do,1976,,YEAR,year branch,== 2011,reference,1,,1,18,script
+andersen2020,train,1_Data.do,1977,,YEAR,year branch,== 2012,reference,1,,1,18,script
+andersen2020,train,1_Data.do,1978,,YEAR,year branch,== 2013,reference,1,,1,18,script
+andersen2020,train,1_Data.do,1979,,YEAR,year branch,== 2014,reference,1,,1,18,script
+andersen2020,train,1_Data.do,1980,,YEAR,year branch,== 2015,reference,1,,1,18,script
+andersen2020,train,1_Data.do,1981,,YEAR,year branch,== 2016,reference,1,,1,18,script
+andersen2020,train,1_Data.do,2061,,YEAR,year branch,< 2018,reference,1,,10,18,script
+humlum2025,train,ChangingTracksReplication/build/code/0_baseline_sample/01_injurydata/011_injury.sas,15,,YEAR,year branch,>= 1991,reference,1,,18,18,script
+humlum2025,train,ChangingTracksReplication/build/code/0_baseline_sample/02_misc_controls/023_workerctrls.sas,20,IND,LOENMV_13,if compare ~=,0,reference,1,,97557,150298,package
+humlum2025,train,ChangingTracksReplication/build/code/0_baseline_sample/02_misc_controls/023_workerctrls.sas,39,IND,KOEJD,if compare >,0,reference,1,,65064,150298,package
+humlum2025,train,ChangingTracksReplication/build/code/0_baseline_sample/02_misc_controls/023_workerctrls.sas,43,BEF,HUSTYPE,if compare in,3,reference,1,,97032,189764,package
+humlum2025,train,ChangingTracksReplication/build/code/0_baseline_sample/02_misc_controls/023_workerctrls.sas,65,IND,LOENMV_13,if compare ~=,0,reference,1,,97557,150298,package
+humlum2025,train,ChangingTracksReplication/build/code/0_baseline_sample/02_misc_controls/023_workerctrls.sas,85,IND,KOEJD,if compare >,0,reference,1,,65064,150298,package
+humlum2025,train,ChangingTracksReplication/build/code/0_baseline_sample/02_misc_controls/023_workerctrls.sas,89,BEF,HUSTYPE,if compare in,3,reference,1,,97032,189764,package
+humlum2025,train,ChangingTracksReplication/build/code/0_baseline_sample/03_educ/034_veuv_udd.sas,11,,YEAR,year branch,> 1994,reference,1,,18,18,script
+humlum2025,train,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/051_cons_iv.sas,20,UDDA,UDD,if compare in,5130,reference,0,code value never present,0,146759,script
+humlum2025,train,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/051_cons_iv.sas,40,UDDA,UDD,if compare in,5130,reference,0,code value never present,0,146759,script
+humlum2025,train,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/051_cons_iv.sas,53,,YEAR,year branch,>= 1995,reference,1,,18,18,script
+humlum2025,train,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/051_cons_iv.sas,189,,YEAR,year branch,< 2003,reference,0,year branch never reached,0,18,script
+humlum2025,train,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/051_cons_iv.sas,326,,YEAR,year branch,< 2007,reference,0,year branch never reached,0,18,script
+humlum2025,train,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/051_cons_iv.sas,327,,YEAR,year branch,>= 2007,reference,1,,18,18,script
+humlum2025,train,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/052_paed_iv.sas,8,UDDA,UDD,if compare =,5444,reference,1,,507,146759,"package, several registers have it"
+humlum2025,train,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/052_paed_iv.sas,119,,YEAR,year branch,< 2003,reference,0,year branch never reached,0,18,script
+humlum2025,train,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/052_paed_iv.sas,218,,YEAR,year branch,< 2007,reference,0,year branch never reached,0,18,script
+humlum2025,train,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/052_paed_iv.sas,219,,YEAR,year branch,>= 2007,reference,1,,18,18,script
+humlum2025,train,ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/053_vou_iv.sas,7,UDDA,UDD,if compare =,5880,reference,0,code value never present,0,146759,"package, several registers have it"
+humlum2025,train,ChangingTracksReplication/build/code/0_baseline_sample/2_baseline_sample_combine.do,39,,YEAR,year branch,> 2006,reference,1,,18,18,script
+humlum2025,train,ChangingTracksReplication/build/code/0_baseline_sample/2_baseline_sample_combine.do,40,,YEAR,year branch,> 2006,reference,1,,18,18,script
+humlum2025,train,ChangingTracksReplication/build/code/0_baseline_sample/2_baseline_sample_combine.do,45,,YEAR,year branch,< 2007,reference,0,year branch never reached,0,18,script
+humlum2025,train,ChangingTracksReplication/build/code/0_baseline_sample/2_baseline_sample_combine.do,46,,YEAR,year branch,> 2006,reference,1,,18,18,script
+humlum2025,train,ChangingTracksReplication/build/code/2_misc_samples/5_misc/2_stackable_degrees_by_sector_cluster.sas,92,UDDA,HFAUDD,if compare =,5171,reference,0,code value never present,0,146759,package
+humlum2025,train,ChangingTracksReplication/build/code/2_misc_samples/5_misc/2_stackable_degrees_by_sector_cluster.sas,93,UDDA,HFAUDD,if compare =,5127,reference,1,,5849,146759,package
+jensen2025,train,code/clean_1_parental_characteristics.do,13,IND,PNR,duplicates drop,,repair,0,key never duplicated,0,,"script, straight after load"
+jensen2025,train,code/clean_1_parental_characteristics.do,13,IND,PNR,duplicates,,reference,0,key never duplicated,0,,script
+jensen2025,train,code/clean_1_parental_characteristics.do,20,IND,PNR,duplicates drop,,repair,0,key never duplicated,0,,"script, straight after load"
+jensen2025,train,code/clean_1_parental_characteristics.do,20,IND,PNR,duplicates,,reference,0,key never duplicated,0,,script
+jensen2025,train,code/clean_1_parental_characteristics.do,27,IND,PNR,duplicates drop,,repair,0,key never duplicated,0,,"script, straight after load"
+jensen2025,train,code/clean_1_parental_characteristics.do,27,IND,PNR,duplicates,,reference,0,key never duplicated,0,,script
+jensen2025,train,code/clean_1_parental_characteristics.do,35,,YEAR,year branch,< 2010,reference,1,,2,18,script
+jensen2025,train,code/clean_1_parental_characteristics.do,70,,YEAR,year branch,> 1988,reference,1,,18,18,script
+jensen2025,train,code/clean_1_parental_characteristics.do,131,AKM,PNR,duplicates drop,,repair,0,key never duplicated,0,,"script, straight after load"
+jensen2025,train,code/clean_1_parental_characteristics.do,131,AKM,PNR,duplicates,,reference,0,key never duplicated,0,,script
+jensen2025,train,code/clean_1_parental_characteristics.do,163,,YEAR,year branch,> 1988,reference,1,,18,18,script
+jensen2025,train,code/clean_1_parental_characteristics.do,215,AKM,PNR,duplicates drop,,repair,0,key never duplicated,0,,"script, straight after load"
+jensen2025,train,code/clean_1_parental_characteristics.do,215,AKM,PNR,duplicates,,reference,0,key never duplicated,0,,script
+jensen2025,train,code/clean_1_parental_characteristics.do,291,,YEAR,year branch,>= 2000,reference,1,,18,18,script
+jensen2025,train,code/clean_3_crime_charges.do,73,,YEAR,year branch,>= 1995,reference,1,,18,18,script
+jensen2025,train,code/clean_4_cohabitation_with_parents.do,15,AKM,PNR,duplicates drop,,repair,0,key never duplicated,0,,script
+jensen2025,train,code/clean_4_cohabitation_with_parents.do,15,AKM,PNR,duplicates,,reference,0,key never duplicated,0,,script
+jensen2025,train,code/clean_4_cohabitation_with_parents.do,26,AKM,PNR,drop if missing,missing,repair,0,variable never missing,0,179764,script
+jensen2025,train,code/clean_7_children_marriage.do,8,BEF,ALDER,load compare <,18,reference,1,,38305,189764,script
+jensen2025,train,code/clean_7_children_marriage.do,10,BEF,PNR,drop if missing,missing,repair,0,variable never missing,0,189764,script
+jensen2025,train,code/clean_7_children_marriage.do,11,BEF,ALDER,drop if missing,missing,repair,0,variable never missing,0,189764,script
+jensen2025,train,code/clean_7_children_marriage.do,21,BEF,,duplicates drop,,repair,0,key never duplicated,0,,script
+jensen2025,train,code/clean_7_children_marriage.do,41,BEF,ALDER,keep compare <,40,restriction,1,,88792,189764,script
+jensen2025,train,code/clean_7_children_marriage.do,43,BEF,CIVST,generate compare ==,"""G""",reference,1,,70066,189764,script
+jensen2025,train,code/clean_7_children_marriage.do,43,BEF,CIVST,generate compare ==,"""P""",reference,0,code value never present,0,189764,script
+jensen2025,train,code/clean_8_final.do,29,AKM,PNR,duplicates drop,,repair,0,key never duplicated,0,,script
+jensen2025,train,code/clean_8_final.do,29,AKM,PNR,duplicates,,reference,0,key never duplicated,0,,script
+jensen2025,train,code/clean_8_final.do,40,BEF,CIVST,generate compare ==,"""G""",reference,1,,70066,189764,script
+jensen2025,train,code/clean_8_final.do,40,BEF,CIVST,generate compare ==,"""P""",reference,0,code value never present,0,189764,script
+jensen2025,train,code/clean_8_final.do,96,BEF,MOR_ID,replace if missing,missing,repair,1,,9599,189764,script
+jensen2025,train,code/clean_8_final.do,96,BEF,FAR_ID,replace if missing,missing,repair,1,,12403,189764,script
+jensen2025,train,code/clean_8_final.do,168,IDAN,CVRNR,drop if missing,missing,repair,0,variable never missing,0,117231,script
+jensen2025,train,code/clean_8_final.do,169,IDAN,CVRNR,drop compare ==,""" .""",restriction,0,code value never present,0,117231,script
+jensen2025,train,code/clean_8_final.do,170,IDAN,CVRNR,drop compare ==,""".""",restriction,0,code value never present,0,117231,script
+jensen2025,train,code/clean_8_final.do,171,IDAN,SMALT_LOEN_BELOEB,drop compare ==,0,restriction,1,,3627,117231,"script, through a rename"
+jensen2025,train,code/clean_8_final.do,171,IDAN,LOENTIMER,drop compare ==,0,restriction,1,,3627,117231,"script, through a rename"
+jensen2025,train,code/clean_8_final.do,172,IDAN,SMALT_LOEN_BELOEB,drop if missing,missing,repair,0,variable never missing,0,117231,"script, through a rename"
+jensen2025,train,code/clean_8_final.do,173,IDAN,LOENTIMER,drop if missing,missing,repair,0,variable never missing,0,117231,"script, through a rename"
+jensen2025,train,code/clean_8_final.do,174,AKM,PNR,drop if missing,missing,repair,0,variable never missing,0,179764,script
+jensen2025,train,code/clean_8_final.do,175,IDAN,DISCO_KODE,replace compare ==,"""999999""",reference,0,code value never present,0,117231,"script, through a rename"
+jensen2025,train,code/clean_8_final.do,178,IDAN,ARB_HOVED_BRA_DB07,replace compare ==,999999,repair,0,code value never present,0,117231,"script, through a rename"
+jensen2025,train,code/clean_8_final.do,179,IDAN,ARB_HOVED_BRA_DB07,replace compare ==,990000,repair,0,code value never present,0,117231,"script, through a rename"
+jensen2025,train,code/clean_8_final.do,180,IDAN,DISCO_KODE,replace compare ==,"""11000""",reference,0,code value never present,0,117231,"script, through a rename"
+jensen2025,train,code/clean_8_final.do,181,IDAN,DISCO_KODE,replace compare ==,"""21000""",reference,0,code value never present,0,117231,"script, through a rename"
+jensen2025,train,code/clean_8_final.do,182,IDAN,DISCO_KODE,replace compare ==,"""31000""",reference,0,code value never present,0,117231,"script, through a rename"
+jensen2025,train,code/clean_8_final.do,194,IDAN,LOENTIMER,drop compare <,7.4,restriction,1,,5507,117231,"script, through a rename"
+jensen2025,train,code/clean_8_final.do,195,IDAN,LOENTIMER,drop compare >,3500,restriction,0,code value never present,0,117231,"script, through a rename"
+jensen2025,train,code/clean_8_final.do,196,IDAN,SMALT_LOEN_BELOEB,drop compare <,1000,restriction,1,,5297,117231,"script, through a rename"
+jensen2025,train,code/clean_8_final.do,197,IDAN,SMALT_LOEN_BELOEB,drop compare >,10000000,restriction,0,code value never present,0,117231,"script, through a rename"
+kleven2019,train,data/Programs/0a--DataGeneration-1---children.sas,26,,YEAR,year branch,== 1980,reference,0,year branch never reached,0,18,script
+kleven2019,train,data/Programs/0a--DataGeneration-1---children.sas,31,,YEAR,year branch,> 1980,reference,1,,18,18,script
+kleven2019,train,data/Programs/0a--DataGeneration-1---children.sas,31,,YEAR,year branch,<= 1985,reference,0,year branch never reached,0,18,script
+kleven2019,train,data/Programs/0a--DataGeneration-1---children.sas,36,,YEAR,year branch,== 1986,reference,0,year branch never reached,0,18,script
+kleven2019,train,data/Programs/0a--DataGeneration-1---children.sas,37,BEF,ALDER,load compare =,0,reference,1,,1869,189764,script
+kleven2019,train,data/Programs/0a--DataGeneration-1---children.sas,37,BEF,ALDER,load compare <,50,reference,1,,114835,189764,script
+kleven2019,train,data/Programs/0a--DataGeneration-1---children.sas,41,,YEAR,year branch,> 1986,reference,1,,18,18,script
+kleven2019,train,data/Programs/0a--DataGeneration-1---children.sas,41,,YEAR,year branch,< 2015,reference,1,,7,18,script
+kleven2019,train,data/Programs/0a--DataGeneration-1---children.sas,42,BEF,ALDER,load compare =,0,reference,1,,1869,189764,script
+kleven2019,train,data/Programs/0a--DataGeneration-1---children.sas,42,BEF,ALDER,load compare <,3,reference,1,,5728,189764,script
+kleven2019,train,data/Programs/0a--DataGeneration-1---children.sas,46,,YEAR,year branch,== 2015,reference,1,,1,18,script
+kleven2019,train,data/Programs/0a--DataGeneration-1---children.sas,47,BEF,ALDER,load compare =,0,reference,1,,1869,189764,script
+kleven2019,train,data/Programs/0a--DataGeneration-1---children.sas,47,BEF,ALDER,load compare <,3,reference,1,,5728,189764,script
+kleven2019,train,data/Programs/0a--DataGeneration-1---children.sas,54,BEF,FOED_DAG,if if missing,missing,repair,0,variable never missing,0,189764,script
+kleven2019,train,data/Programs/0a--DataGeneration-1---children.sas,143,BEF,PNR,other compare =,"""Child ID""",reference,0,code value never present,0,189764,"package, several registers have it"
+kleven2019,train,data/Programs/0a--DataGeneration-1---children.sas,143,BEF,PNR,other compare =,"""Father ID""",reference,0,code value never present,0,189764,"script, through a rename"
+kleven2019,train,data/Programs/0a--DataGeneration-1---children.sas,143,BEF,PNR,other compare =,"""Morther ID""",reference,0,code value never present,0,189764,"script, through a rename"
+kleven2019,train,data/Programs/0b--DataGeneration-2---adults.sas,76,BEF,PNR,generate if missing,missing,reference,0,variable never missing,0,189764,"package, several registers have it"
+kleven2019,train,data/Programs/0b--DataGeneration-2---adults.sas,79,,YEAR,year branch,> 1980,reference,1,,18,18,script
+kleven2019,train,data/Programs/0b--DataGeneration-2---adults.sas,80,UDDA,PNR,nodupkey (duplicates drop),,repair,0,key never duplicated,0,,"script, straight after load"
+kleven2019,train,data/Programs/0b--DataGeneration-2---adults.sas,85,IDAP,PNR,nodupkey (duplicates drop),,repair,0,key never duplicated,0,,"script, work file named after the register"
+kleven2019,train,data/Programs/0b--DataGeneration-2---adults.sas,87,,YEAR,year branch,<= 1989,reference,0,year branch never reached,0,18,script
+kleven2019,train,data/Programs/0b--DataGeneration-2---adults.sas,91,,YEAR,year branch,>= 1990,reference,1,,18,18,script
+kleven2019,train,data/Programs/0b--DataGeneration-2---adults.sas,91,,YEAR,year branch,<= 1993,reference,0,year branch never reached,0,18,script
+kleven2019,train,data/Programs/0b--DataGeneration-2---adults.sas,95,,YEAR,year branch,>= 1994,reference,1,,18,18,script
+kleven2019,train,data/Programs/0b--DataGeneration-2---adults.sas,95,,YEAR,year branch,<= 1995,reference,0,year branch never reached,0,18,script
+kleven2019,train,data/Programs/0b--DataGeneration-2---adults.sas,99,,YEAR,year branch,>= 1996,reference,1,,18,18,script
+kleven2019,train,data/Programs/0b--DataGeneration-2---adults.sas,99,,YEAR,year branch,<= 2007,reference,0,year branch never reached,0,18,script
+kleven2019,train,data/Programs/0b--DataGeneration-2---adults.sas,103,,YEAR,year branch,>= 2008,reference,1,,18,18,script
+kleven2019,train,data/Programs/0b--DataGeneration-2---adults.sas,106,IND,PNR,nodupkey (duplicates drop),,repair,0,key never duplicated,0,,"script, straight after load"
+kleven2019,train,data/Programs/0b--DataGeneration-2---adults.sas,115,,YEAR,year branch,>= 1980,reference,1,,18,18,script
+kleven2019,train,data/Programs/0b--DataGeneration-2---adults.sas,115,,YEAR,year branch,<= 1985,reference,0,year branch never reached,0,18,script
+kleven2019,train,data/Programs/0b--DataGeneration-2---adults.sas,137,,YEAR,year branch,>= 1986,reference,1,,18,18,script
+kleven2019,train,data/Programs/0b--DataGeneration-2---adults.sas,137,,YEAR,year branch,<= 1991,reference,0,year branch never reached,0,18,script
+kleven2019,train,data/Programs/0b--DataGeneration-2---adults.sas,148,BEF,CIVST,if compare in,"""F""",reference,1,,18965,189764,script
+kleven2019,train,data/Programs/0b--DataGeneration-2---adults.sas,149,BEF,CIVST,if compare in,"""E""",reference,1,,11600,189764,script
+kleven2019,train,data/Programs/0b--DataGeneration-2---adults.sas,155,,YEAR,year branch,>= 1992,reference,1,,18,18,script
+kleven2019,train,data/Programs/0b--DataGeneration-2---adults.sas,155,,YEAR,year branch,<= 1995,reference,0,year branch never reached,0,18,script
+kleven2019,train,data/Programs/0b--DataGeneration-2---adults.sas,166,BEF,CIVST,if compare in,"""F""",reference,1,,18965,189764,script
+kleven2019,train,data/Programs/0b--DataGeneration-2---adults.sas,167,BEF,CIVST,if compare in,"""E""",reference,1,,11600,189764,script
+kleven2019,train,data/Programs/0b--DataGeneration-2---adults.sas,174,,YEAR,year branch,>= 1996,reference,1,,18,18,script
+kleven2019,train,data/Programs/0b--DataGeneration-2---adults.sas,174,,YEAR,year branch,<= 2007,reference,0,year branch never reached,0,18,script
+kleven2019,train,data/Programs/0b--DataGeneration-2---adults.sas,185,BEF,CIVST,if compare in,"""F""",reference,1,,18965,189764,script
+kleven2019,train,data/Programs/0b--DataGeneration-2---adults.sas,186,BEF,CIVST,if compare in,"""E""",reference,1,,11600,189764,script
+kleven2019,train,data/Programs/0b--DataGeneration-2---adults.sas,192,,YEAR,year branch,>= 2008,reference,1,,18,18,script
+kleven2019,train,data/Programs/0b--DataGeneration-2---adults.sas,203,BEF,CIVST,if compare in,"""F""",reference,1,,18965,189764,script
+kleven2019,train,data/Programs/0b--DataGeneration-2---adults.sas,204,BEF,CIVST,if compare in,"""E""",reference,1,,11600,189764,script
+kleven2019,train,data/Programs/0b--DataGeneration-2---adults.sas,209,BEF,ALDER,if compare <,10,reference,1,,20132,189764,script
+kleven2019,train,data/Programs/0b--DataGeneration-2---adults.sas,210,BEF,ALDER,if compare >,70,reference,1,,23368,189764,script
+kleven2019,train,data/Programs/0b--DataGeneration-2---adults.sas,232,BEF,OPR_LAND,if compare =,5100,reference,1,,178483,189764,script
+kleven2019,train,data/Programs/0b--DataGeneration-2---adults.sas,232,BEF,OPR_LAND,if compare <=,5199,reference,1,,184030,189764,script
+kleven2019,train,data/Programs/0b--DataGeneration-2---adults.sas,233,BEF,OPR_LAND,if compare in,5314,reference,1,,58,189764,script
+kleven2019,train,data/Programs/0b--DataGeneration-2---adults.sas,238,,YEAR,year branch,== 1980,reference,0,year branch never reached,0,18,script
+kleven2019,train,data/Programs/0b--DataGeneration-2---adults.sas,304,,YEAR,year branch,<= 1981,reference,0,year branch never reached,0,18,script
+kleven2019,train,data/Programs/0b--DataGeneration-2---adults.sas,378,,YEAR,year branch,>= 1980,reference,1,,18,18,script
+kleven2019,train,data/Programs/0b--DataGeneration-2---adults.sas,379,,YEAR,year branch,>= 1990,reference,1,,18,18,script
+kleven2019,train,data/Programs/0b--DataGeneration-2---adults.sas,380,,YEAR,year branch,>= 1992,reference,1,,18,18,script
+kleven2019,train,data/Programs/0b--DataGeneration-2---adults.sas,381,,YEAR,year branch,>= 2003,reference,1,,18,18,script
+kleven2019,train,data/Programs/0b--DataGeneration-2---adults.sas,383,,YEAR,year branch,>= 2008,reference,1,,18,18,script
+kleven2019,train,data/Programs/0c--DataGeneration-3---grandparents---export.sas,28,,YEAR,year branch,>= 1980,reference,1,,18,18,script
+kleven2019,train,data/Programs/0c--DataGeneration-3---grandparents---export.sas,51,,YEAR,year branch,>= 1980,reference,1,,18,18,script
+kleven2019,train,data/Programs/0c--DataGeneration-3---grandparents---export.sas,81,,YEAR,year branch,>= 1980,reference,1,,18,18,script
+kleven2019,train,data/Programs/13a--Sample-selection.do,58,,YEAR,year branch,== 1980,reference,0,year branch never reached,0,18,script

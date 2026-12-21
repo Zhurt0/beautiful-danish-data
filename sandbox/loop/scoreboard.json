@@ -1,0 +1,816 @@
+{
+ "town": "published (seed 20080101)",
+ "other_towns_for_small_town_test": 20,
+ "papers": {
+  "andersen2020": {
+   "split": "train",
+   "statements": 1803,
+   "statements_touching_a_register": 518,
+   "pass_rate_of_register_statements": 0.616,
+   "pass_rate_of_all_statements": 0.89,
+   "share_of_statements_before_the_first_failure_in_their_script": 0.074,
+   "scripts": 2,
+   "scripts_with_a_failure": 1,
+   "errors_by_class": {
+    "file not found": 180,
+    "variable not found": 19
+   },
+   "first_failures": [
+    {
+     "file": "1_Data.do",
+     "line": 180,
+     "error_class": "file not found",
+     "detail": "IND asked for 2007-2017, sandbox has 2008-2025",
+     "statements_before_it": 107,
+     "statements_in_file": 1777,
+     "resolved": "script"
+    }
+   ],
+   "conditions": 99,
+   "conditions_alive": 69,
+   "liveness": 0.697,
+   "dead_by_class": {
+    "key never duplicated": 21,
+    "variable never missing": 7,
+    "year branch never reached": 2
+   }
+  },
+  "bertheau2023": {
+   "split": "train",
+   "statements": 2824,
+   "statements_touching_a_register": 134,
+   "pass_rate_of_register_statements": 0.381,
+   "pass_rate_of_all_statements": 0.971,
+   "share_of_statements_before_the_first_failure_in_their_script": 0.78,
+   "scripts": 43,
+   "scripts_with_a_failure": 14,
+   "errors_by_class": {
+    "file not found": 21,
+    "variable not found": 62
+   },
+   "first_failures": [
+    {
+     "file": "NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/00-00SastoStata_IDAS.sas",
+     "line": 9,
+     "error_class": "file not found",
+     "detail": "IDAS asked for 1980-2017, sandbox has 2008-2023",
+     "statements_before_it": 4,
+     "statements_in_file": 11,
+     "resolved": "script"
+    },
+    {
+     "file": "NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/00-00SastoStata_INDdataset_SelfEmployed.sas",
+     "line": 30,
+     "error_class": "file not found",
+     "detail": "IND asked for 1980-2012, sandbox has 2008-2025",
+     "statements_before_it": 14,
+     "statements_in_file": 31,
+     "resolved": "script"
+    },
+    {
+     "file": "NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/00-00_1_SastoStata_IDAN.sas",
+     "line": 10,
+     "error_class": "file not found",
+     "detail": "IDAN asked for 1980-2018, sandbox has 2008-2024",
+     "statements_before_it": 4,
+     "statements_in_file": 18,
+     "resolved": "script"
+    },
+    {
+     "file": "NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/00-00_2_SastoStata_INDdataset.sas",
+     "line": 10,
+     "error_class": "variable not found",
+     "detail": "IND.ARBLHU",
+     "statements_before_it": 4,
+     "statements_in_file": 31,
+     "resolved": "script"
+    },
+    {
+     "file": "NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/00-Importdata_IDAN_IND_check.do",
+     "line": 6,
+     "error_class": "file not found",
+     "detail": "IDAN asked for 1980-2018, sandbox has 2008-2024",
+     "statements_before_it": 2,
+     "statements_in_file": 55,
+     "resolved": "script"
+    },
+    {
+     "file": "NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/00-Importdata_IDAP.do",
+     "line": 16,
+     "error_class": "file not found",
+     "detail": "IDAP asked for 1980-2017, sandbox has 2008-2024",
+     "statements_before_it": 11,
+     "statements_in_file": 58,
+     "resolved": "script"
+    },
+    {
+     "file": "NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/00-Importdata_IDAS_EstablishmentPanel.do",
+     "line": 20,
+     "error_class": "variable not found",
+     "detail": "IDAS.BRANCHE03",
+     "statements_before_it": 7,
+     "statements_in_file": 70,
+     "resolved": "package"
+    },
+    {
+     "file": "NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/01_aConstruction_Yearly_Panel_Worker.do",
+     "line": 24,
+     "error_class": "variable not found",
+     "detail": "IDAN.ANSDAGE",
+     "statements_before_it": 5,
+     "statements_in_file": 62,
+     "resolved": "script, through a rename"
+    },
+    {
+     "file": "NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/01_bConstruction_Yearly_Panel_Esta.do",
+     "line": 9,
+     "error_class": "variable not found",
+     "detail": "IDAS.EJERKO",
+     "statements_before_it": 3,
+     "statements_in_file": 24,
+     "resolved": "script"
+    },
+    {
+     "file": "NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/03_Merge_WorkerPanel_EstaPanel.do",
+     "line": 21,
+     "error_class": "variable not found",
+     "detail": "IDAP.KON",
+     "statements_before_it": 10,
+     "statements_in_file": 19,
+     "resolved": "package"
+    },
+    {
+     "file": "NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/06_a_Merge_Event_Study_with_AdditionalVar.do",
+     "line": 80,
+     "error_class": "file not found",
+     "detail": "IDAP asked for 1980-2017, sandbox has 2008-2024",
+     "statements_before_it": 41,
+     "statements_in_file": 62,
+     "resolved": "script"
+    },
+    {
+     "file": "NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/06_b_Final_dataset.do",
+     "line": 31,
+     "error_class": "variable not found",
+     "detail": "IDAP.ALDERNOV",
+     "statements_before_it": 13,
+     "statements_in_file": 144,
+     "resolved": "script"
+    },
+    {
+     "file": "NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/07_aDescriptive_Statistics.do",
+     "line": 68,
+     "error_class": "variable not found",
+     "detail": "IDAS.ENDNEDL",
+     "statements_before_it": 41,
+     "statements_in_file": 124,
+     "resolved": "script"
+    },
+    {
+     "file": "NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/09_aPrepareAKMdataset.do",
+     "line": 13,
+     "error_class": "variable not found",
+     "detail": "IDAP.ALDERNOV",
+     "statements_before_it": 3,
+     "statements_in_file": 73,
+     "resolved": "package"
+    }
+   ],
+   "conditions": 109,
+   "conditions_alive": 36,
+   "liveness": 0.33,
+   "dead_by_class": {
+    "year branch never reached": 63,
+    "variable never missing": 9,
+    "code value never present": 1
+   }
+  },
+  "humlum2025": {
+   "split": "train",
+   "statements": 3731,
+   "statements_touching_a_register": 865,
+   "pass_rate_of_register_statements": 0.709,
+   "pass_rate_of_all_statements": 0.932,
+   "share_of_statements_before_the_first_failure_in_their_script": 0.526,
+   "scripts": 71,
+   "scripts_with_a_failure": 26,
+   "errors_by_class": {
+    "variable not found": 176,
+    "file not found": 76
+   },
+   "first_failures": [
+    {
+     "file": "ChangingTracksReplication/build/code/0_baseline_sample/02_misc_controls/023_workerctrls.sas",
+     "line": 30,
+     "error_class": "variable not found",
+     "detail": "IND.OFFPENS",
+     "statements_before_it": 15,
+     "statements_in_file": 75,
+     "resolved": "package"
+    },
+    {
+     "file": "ChangingTracksReplication/build/code/0_baseline_sample/02_misc_controls/024_dream.sas",
+     "line": 5,
+     "error_class": "file not found",
+     "detail": "register DREAM is not in the sandbox",
+     "statements_before_it": 1,
+     "statements_in_file": 83,
+     "resolved": "script"
+    },
+    {
+     "file": "ChangingTracksReplication/build/code/0_baseline_sample/02_misc_controls/027_ind1997_2017.sas",
+     "line": 10,
+     "error_class": "file not found",
+     "detail": "IND asked for 1988-1993, sandbox has 2008-2025",
+     "statements_before_it": 3,
+     "statements_in_file": 57,
+     "resolved": "script"
+    },
+    {
+     "file": "ChangingTracksReplication/build/code/0_baseline_sample/02_misc_controls/029_combine_misc_controls.sas",
+     "line": 12,
+     "error_class": "file not found",
+     "detail": "IND asked for 1988, sandbox has 2008-2025",
+     "statements_before_it": 6,
+     "statements_in_file": 10,
+     "resolved": "script"
+    },
+    {
+     "file": "ChangingTracksReplication/build/code/0_baseline_sample/03_educ/031_udda.sas",
+     "line": 8,
+     "error_class": "file not found",
+     "detail": "UDDA asked for 1995-2007, sandbox has 2008-2025",
+     "statements_before_it": 3,
+     "statements_in_file": 127,
+     "resolved": "script"
+    },
+    {
+     "file": "ChangingTracksReplication/build/code/0_baseline_sample/03_educ/032_udda_udd.sas",
+     "line": 8,
+     "error_class": "file not found",
+     "detail": "UDDA asked for 1995-2007, sandbox has 2008-2025",
+     "statements_before_it": 3,
+     "statements_in_file": 33,
+     "resolved": "script"
+    },
+    {
+     "file": "ChangingTracksReplication/build/code/0_baseline_sample/03_educ/033_veuv.sas",
+     "line": 5,
+     "error_class": "file not found",
+     "detail": "register VEUV is not in the sandbox",
+     "statements_before_it": 0,
+     "statements_in_file": 24,
+     "resolved": "package"
+    },
+    {
+     "file": "ChangingTracksReplication/build/code/0_baseline_sample/03_educ/034_veuv_udd.sas",
+     "line": 4,
+     "error_class": "file not found",
+     "detail": "register VEUV is not in the sandbox",
+     "statements_before_it": 0,
+     "statements_in_file": 27,
+     "resolved": "package"
+    },
+    {
+     "file": "ChangingTracksReplication/build/code/0_baseline_sample/03_educ/035_educ_combine.sas",
+     "line": 10,
+     "error_class": "file not found",
+     "detail": "register VEUV is not in the sandbox",
+     "statements_before_it": 4,
+     "statements_in_file": 54,
+     "resolved": "script"
+    },
+    {
+     "file": "ChangingTracksReplication/build/code/0_baseline_sample/04_health/041_hospitaldata.sas",
+     "line": 13,
+     "error_class": "file not found",
+     "detail": "register LPR_ADM is not in the sandbox",
+     "statements_before_it": 3,
+     "statements_in_file": 65,
+     "resolved": "package"
+    },
+    {
+     "file": "ChangingTracksReplication/build/code/0_baseline_sample/04_health/043_combine_healthdata.sas",
+     "line": 11,
+     "error_class": "file not found",
+     "detail": "BEF asked for 1994-2017, sandbox has 2007-2025",
+     "statements_before_it": 3,
+     "statements_in_file": 45,
+     "resolved": "script"
+    },
+    {
+     "file": "ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/051_cons_iv.sas",
+     "line": 11,
+     "error_class": "file not found",
+     "detail": "UDDA asked for 1995-2007, sandbox has 2008-2025",
+     "statements_before_it": 3,
+     "statements_in_file": 260,
+     "resolved": "script"
+    },
+    {
+     "file": "ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/052_paed_iv.sas",
+     "line": 15,
+     "error_class": "variable not found",
+     "detail": "UDDA.IGINSTNR",
+     "statements_before_it": 7,
+     "statements_in_file": 180,
+     "resolved": "package"
+    },
+    {
+     "file": "ChangingTracksReplication/build/code/0_baseline_sample/05_traveltimes/053_vou_iv.sas",
+     "line": 14,
+     "error_class": "variable not found",
+     "detail": "UDDA.IGINSTNR",
+     "statements_before_it": 7,
+     "statements_in_file": 63,
+     "resolved": "package"
+    },
+    {
+     "file": "ChangingTracksReplication/build/code/0_baseline_sample/07_age16_controls/072_grades.sas",
+     "line": 4,
+     "error_class": "file not found",
+     "detail": "register UDFK is not in the sandbox",
+     "statements_before_it": 1,
+     "statements_in_file": 25,
+     "resolved": "script"
+    },
+    {
+     "file": "ChangingTracksReplication/build/code/1_match/4_add_var.do",
+     "line": 7,
+     "error_class": "variable not found",
+     "detail": "IND.REVAL",
+     "statements_before_it": 1,
+     "statements_in_file": 8,
+     "resolved": "package"
+    },
+    {
+     "file": "ChangingTracksReplication/build/code/2_misc_samples/1_mle/1_firmpanel.sas",
+     "line": 10,
+     "error_class": "file not found",
+     "detail": "register FIRM is not in the sandbox",
+     "statements_before_it": 3,
+     "statements_in_file": 34,
+     "resolved": "script"
+    },
+    {
+     "file": "ChangingTracksReplication/build/code/2_misc_samples/1_mle/6_match_mle.do",
+     "line": 25,
+     "error_class": "variable not found",
+     "detail": "IND.REVAL",
+     "statements_before_it": 10,
+     "statements_in_file": 23,
+     "resolved": "package"
+    },
+    {
+     "file": "ChangingTracksReplication/build/code/2_misc_samples/2_seq_match/3_eventpanel_seq.do",
+     "line": 47,
+     "error_class": "variable not found",
+     "detail": "IND.REVAL",
+     "statements_before_it": 22,
+     "statements_in_file": 33,
+     "resolved": "package"
+    },
+    {
+     "file": "ChangingTracksReplication/build/code/2_misc_samples/3_agoiea/3_match_agoiea.do",
+     "line": 21,
+     "error_class": "variable not found",
+     "detail": "IND.REVAL",
+     "statements_before_it": 10,
+     "statements_in_file": 23,
+     "resolved": "package"
+    },
+    {
+     "file": "ChangingTracksReplication/build/code/2_misc_samples/4_agoiea_accept/3_match_agoiea_accept.do",
+     "line": 22,
+     "error_class": "variable not found",
+     "detail": "IND.REVAL",
+     "statements_before_it": 10,
+     "statements_in_file": 22,
+     "resolved": "package"
+    },
+    {
+     "file": "ChangingTracksReplication/build/code/x_crosswalks/1_udda_udd.sas",
+     "line": 8,
+     "error_class": "file not found",
+     "detail": "UDDA asked for 1995-2007, sandbox has 2008-2025",
+     "statements_before_it": 3,
+     "statements_in_file": 33,
+     "resolved": "script"
+    },
+    {
+     "file": "ChangingTracksReplication/build/code/x_crosswalks/2_udda_disco_crosswalk.sas",
+     "line": 8,
+     "error_class": "file not found",
+     "detail": "UDDA asked for 1995-2007, sandbox has 2008-2025",
+     "statements_before_it": 3,
+     "statements_in_file": 159,
+     "resolved": "script"
+    },
+    {
+     "file": "ChangingTracksReplication/build/code/x_crosswalks/3_udda_sector_crosswalk.sas",
+     "line": 8,
+     "error_class": "file not found",
+     "detail": "UDDA asked for 1995-2007, sandbox has 2008-2025",
+     "statements_before_it": 3,
+     "statements_in_file": 166,
+     "resolved": "script"
+    },
+    {
+     "file": "ChangingTracksReplication/build/code/x_crosswalks/6_veuv_sector_crosswalk.sas",
+     "line": 5,
+     "error_class": "file not found",
+     "detail": "register VEUV is not in the sandbox",
+     "statements_before_it": 1,
+     "statements_in_file": 127,
+     "resolved": "script"
+    },
+    {
+     "file": "ChangingTracksReplication/build/code/x_crosswalks/7_veuv_udd_disco_crosswalk.sas",
+     "line": 5,
+     "error_class": "file not found",
+     "detail": "register VEUV is not in the sandbox",
+     "statements_before_it": 1,
+     "statements_in_file": 137,
+     "resolved": "script"
+    }
+   ],
+   "conditions": 25,
+   "conditions_alive": 16,
+   "liveness": 0.64,
+   "dead_by_class": {
+    "code value never present": 4,
+    "year branch never reached": 5
+   }
+  },
+  "jensen2025": {
+   "split": "train",
+   "statements": 682,
+   "statements_touching_a_register": 228,
+   "pass_rate_of_register_statements": 0.434,
+   "pass_rate_of_all_statements": 0.811,
+   "share_of_statements_before_the_first_failure_in_their_script": 0.138,
+   "scripts": 10,
+   "scripts_with_a_failure": 8,
+   "errors_by_class": {
+    "file not found": 62,
+    "variable not found": 67
+   },
+   "first_failures": [
+    {
+     "file": "code/clean_1_parental_characteristics.do",
+     "line": 11,
+     "error_class": "file not found",
+     "detail": "IND asked for 1980-2008, sandbox has 2008-2025",
+     "statements_before_it": 2,
+     "statements_in_file": 193,
+     "resolved": "script"
+    },
+    {
+     "file": "code/clean_2_prison_sentence.do",
+     "line": 9,
+     "error_class": "file not found",
+     "detail": "register KRAF is not in the sandbox",
+     "statements_before_it": 3,
+     "statements_in_file": 31,
+     "resolved": "script"
+    },
+    {
+     "file": "code/clean_3_crime_charges.do",
+     "line": 9,
+     "error_class": "file not found",
+     "detail": "register KRSI is not in the sandbox",
+     "statements_before_it": 3,
+     "statements_in_file": 68,
+     "resolved": "script"
+    },
+    {
+     "file": "code/clean_4_cohabitation_with_parents.do",
+     "line": 9,
+     "error_class": "variable not found",
+     "detail": "AKM.BESKST13",
+     "statements_before_it": 2,
+     "statements_in_file": 46,
+     "resolved": "script"
+    },
+    {
+     "file": "code/clean_5_foedreg_kode.do",
+     "line": 40,
+     "error_class": "file not found",
+     "detail": "BEF asked for 1986-2018, sandbox has 2007-2025",
+     "statements_before_it": 24,
+     "statements_in_file": 90,
+     "resolved": "script"
+    },
+    {
+     "file": "code/clean_6_immigration_year.do",
+     "line": 7,
+     "error_class": "file not found",
+     "detail": "register VNDS is not in the sandbox",
+     "statements_before_it": 1,
+     "statements_in_file": 19,
+     "resolved": "script"
+    },
+    {
+     "file": "code/clean_7_children_marriage.do",
+     "line": 38,
+     "error_class": "file not found",
+     "detail": "BEF asked for 1990-2017, sandbox has 2007-2025",
+     "statements_before_it": 19,
+     "statements_in_file": 29,
+     "resolved": "script"
+    },
+    {
+     "file": "code/clean_8_final.do",
+     "line": 12,
+     "error_class": "variable not found",
+     "detail": "AKM.BESKST13",
+     "statements_before_it": 2,
+     "statements_in_file": 168,
+     "resolved": "script"
+    }
+   ],
+   "conditions": 49,
+   "conditions_alive": 15,
+   "liveness": 0.306,
+   "dead_by_class": {
+    "key never duplicated": 15,
+    "variable never missing": 7,
+    "code value never present": 12
+   }
+  },
+  "kleven2019": {
+   "split": "train",
+   "statements": 996,
+   "statements_touching_a_register": 171,
+   "pass_rate_of_register_statements": 0.515,
+   "pass_rate_of_all_statements": 0.917,
+   "share_of_statements_before_the_first_failure_in_their_script": 0.208,
+   "scripts": 7,
+   "scripts_with_a_failure": 6,
+   "errors_by_class": {
+    "file not found": 69,
+    "variable not found": 14
+   },
+   "first_failures": [
+    {
+     "file": "data/Programs/0a--DataGeneration-1---children.sas",
+     "line": 27,
+     "error_class": "file not found",
+     "detail": "register FAIN is not in the sandbox",
+     "statements_before_it": 14,
+     "statements_in_file": 89,
+     "resolved": "script"
+    },
+    {
+     "file": "data/Programs/0b--DataGeneration-2---adults.sas",
+     "line": 80,
+     "error_class": "file not found",
+     "detail": "UDDA asked for 1980-2013, sandbox has 2008-2025",
+     "statements_before_it": 50,
+     "statements_in_file": 299,
+     "resolved": "script"
+    },
+    {
+     "file": "data/Programs/0c--DataGeneration-3---grandparents---export.sas",
+     "line": 31,
+     "error_class": "variable not found",
+     "detail": "IDAP.SATP79",
+     "statements_before_it": 20,
+     "statements_in_file": 122,
+     "resolved": "package"
+    },
+    {
+     "file": "data/Programs/13a--Sample-selection.do",
+     "line": 19,
+     "error_class": "file not found",
+     "detail": "register RAS is not in the sandbox",
+     "statements_before_it": 9,
+     "statements_in_file": 122,
+     "resolved": "package"
+    },
+    {
+     "file": "data/Programs/1a--Child-event---Baseline.do",
+     "line": 73,
+     "error_class": "variable not found",
+     "detail": "IDAP.ATPXX",
+     "statements_before_it": 37,
+     "statements_in_file": 101,
+     "resolved": "package"
+    },
+    {
+     "file": "data/Programs/1a--Data-generation.do",
+     "line": 16,
+     "error_class": "variable not found",
+     "detail": "IDAP.SATP79",
+     "statements_before_it": 4,
+     "statements_in_file": 190,
+     "resolved": "package"
+    }
+   ],
+   "conditions": 63,
+   "conditions_alive": 41,
+   "liveness": 0.651,
+   "dead_by_class": {
+    "year branch never reached": 14,
+    "variable never missing": 2,
+    "code value never present": 3,
+    "key never duplicated": 3
+   }
+  }
+ },
+ "dead_conditions_all_papers": {
+  "year branch never reached": {
+   "conditions": 84,
+   "papers": 4
+  },
+  "variable never missing": {
+   "conditions": 25,
+   "papers": 4
+  },
+  "code value never present": {
+   "conditions": 20,
+   "papers": 4
+  },
+  "key never duplicated": {
+   "conditions": 39,
+   "papers": 3
+  }
+ },
+ "largest_gaps": [
+  {
+   "error_class": "file not found",
+   "what": "register FAIN is not in the sandbox",
+   "papers": 2,
+   "which": "jensen2025 kleven2019",
+   "statements": 14
+  },
+  {
+   "error_class": "file not found",
+   "what": "register FIRM is not in the sandbox",
+   "papers": 2,
+   "which": "bertheau2023 humlum2025",
+   "statements": 5
+  },
+  {
+   "error_class": "variable not found",
+   "what": "IND.ERHVERVSINDK_GL",
+   "papers": 2,
+   "which": "jensen2025 kleven2019",
+   "statements": 4
+  },
+  {
+   "error_class": "file not found",
+   "what": "IND asked for 1980-2013, sandbox has 2008-2025",
+   "papers": 2,
+   "which": "jensen2025 kleven2019",
+   "statements": 4
+  },
+  {
+   "error_class": "file not found",
+   "what": "register REAL is not in the sandbox",
+   "papers": 1,
+   "which": "andersen2020",
+   "statements": 178
+  },
+  {
+   "error_class": "variable not found",
+   "what": "UDDA.IGINSTNR",
+   "papers": 1,
+   "which": "humlum2025",
+   "statements": 141
+  },
+  {
+   "error_class": "file not found",
+   "what": "register RAS is not in the sandbox",
+   "papers": 1,
+   "which": "kleven2019",
+   "statements": 46
+  },
+  {
+   "error_class": "file not found",
+   "what": "register VEUV is not in the sandbox",
+   "papers": 1,
+   "which": "humlum2025",
+   "statements": 35
+  },
+  {
+   "error_class": "file not found",
+   "what": "register KRAF is not in the sandbox",
+   "papers": 1,
+   "which": "jensen2025",
+   "statements": 21
+  },
+  {
+   "error_class": "variable not found",
+   "what": "BEF.FOEDREG_KODE",
+   "papers": 1,
+   "which": "jensen2025",
+   "statements": 20
+  },
+  {
+   "error_class": "variable not found",
+   "what": "AKM.BESKST",
+   "papers": 1,
+   "which": "jensen2025",
+   "statements": 16
+  },
+  {
+   "error_class": "variable not found",
+   "what": "IND.PERSONINDK",
+   "papers": 1,
+   "which": "andersen2020",
+   "statements": 15
+  },
+  {
+   "error_class": "variable not found",
+   "what": "IDAN.ANSDAGE",
+   "papers": 1,
+   "which": "bertheau2023",
+   "statements": 13
+  },
+  {
+   "error_class": "variable not found",
+   "what": "IND.REVAL",
+   "papers": 1,
+   "which": "humlum2025",
+   "statements": 13
+  },
+  {
+   "error_class": "variable not found",
+   "what": "AKM.DISCO_ALLE_INDK_13",
+   "papers": 1,
+   "which": "jensen2025",
+   "statements": 11
+  },
+  {
+   "error_class": "file not found",
+   "what": "register VNDS is not in the sandbox",
+   "papers": 1,
+   "which": "jensen2025",
+   "statements": 11
+  },
+  {
+   "error_class": "file not found",
+   "what": "register LPR_ADM is not in the sandbox",
+   "papers": 1,
+   "which": "humlum2025",
+   "statements": 9
+  },
+  {
+   "error_class": "variable not found",
+   "what": "IDAP.KON",
+   "papers": 1,
+   "which": "bertheau2023",
+   "statements": 8
+  },
+  {
+   "error_class": "variable not found",
+   "what": "IND.INDESTPI",
+   "papers": 1,
+   "which": "humlum2025",
+   "statements": 8
+  },
+  {
+   "error_class": "file not found",
+   "what": "register KRKO is not in the sandbox",
+   "papers": 1,
+   "which": "jensen2025",
+   "statements": 8
+  },
+  {
+   "error_class": "file not found",
+   "what": "UDDA asked for 1995-2007, sandbox has 2008-2025",
+   "papers": 1,
+   "which": "humlum2025",
+   "statements": 7
+  },
+  {
+   "error_class": "file not found",
+   "what": "IDAP asked for 1980-2017, sandbox has 2008-2024",
+   "papers": 1,
+   "which": "bertheau2023",
+   "statements": 6
+  },
+  {
+   "error_class": "file not found",
+   "what": "register UDFK is not in the sandbox",
+   "papers": 1,
+   "which": "humlum2025",
+   "statements": 6
+  },
+  {
+   "error_class": "variable not found",
+   "what": "IDAP.ALDERNOV",
+   "papers": 1,
+   "which": "bertheau2023",
+   "statements": 5
+  },
+  {
+   "error_class": "variable not found",
+   "what": "AKM.BESKST13",
+   "papers": 1,
+   "which": "jensen2025",
+   "statements": 5
+  }
+ ]
+}

@@ -1,0 +1,7 @@
+paper,step,what,rows_left,share_of_start
+kleven2019,0,"rows of the population files, loop years 2008 to 2013 (paper: 1980 to 2013; 0b lines 70, 199)",60123,1.0
+kleven2019,1,aged 10 to 70 (0b lines 209-210),46939,0.7807
+kleven2019,2,"has a child, and the first child has both a mother and a father on file (1aB lines 24, 28)",8305,0.1381
+kleven2019,3,event time not below -5 (1aB line 36),8231,0.1369
+kleven2019,4,event time not above 10 (1aB line 37),8231,0.1369
+kleven2019,5,"exactly 16 rows per person, one for each event time (1aB lines 40-43)",0,0.0

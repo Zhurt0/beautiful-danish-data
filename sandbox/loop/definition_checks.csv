@@ -1,0 +1,27 @@
+paper,variable,concept,computes,not_degenerate,within_bounds,coherent_over_time,near_published,stops_on,note,rows
+kleven2019,mother_link,mother_link,1,1,,,,,one year or no year: nothing to compare; no published statistic for this variable,1103
+kleven2019,father_link,father_link,1,1,,,,,one year or no year: nothing to compare; no published statistic for this variable,1103
+kleven2019,known_parents,known_parents,1,1,1,,,,100.0% inside the code's bounds; one year or no year: nothing to compare; no published statistic for this variable,1103
+kleven2019,child_birth_year,birth_year,1,1,,,,,one year or no year: nothing to compare; no published statistic for this variable,1103
+kleven2019,first_birth_year,first_birth_year,1,1,,,,,"one year or no year: nothing to compare; the published number is an estimate, not a descriptive statistic of this variable",1418
+kleven2019,n_children,n_children,1,1,1,,,,100.0% inside the code's bounds; one year or no year: nothing to compare; no published statistic for this variable,8420
+kleven2019,has_child,has_child,1,1,1,,,,100.0% inside the code's bounds; one year or no year: nothing to compare; no published statistic for this variable,8420
+kleven2019,age_at_first_birth,age_at_first_birth,1,1,,,,,one year or no year: nothing to compare; no published statistic for this variable,1418
+kleven2019,female,female,1,1,1,,,,100.0% inside the code's bounds; one year or no year: nothing to compare; no published statistic for this variable,8420
+kleven2019,age,age,1,1,1,1,,,100.0% inside the code's bounds; rises by one a year: holds for 100.0% of year-to-year steps; no published statistic for this variable,46939
+kleven2019,event_time,event_time,1,1,0,,,,99.1% inside the code's bounds,8491
+kleven2019,earnings_annual,earnings_annual,1,1,1,1,,,"100.0% inside the code's bounds; yearly median moves at most 5% between years; the published number is an estimate, not a descriptive statistic of this variable",46939
+kleven2019,hours_annual,hours_annual,0,,,,,"sandbox lacks: IDAP.PSTILL, IDAP.ATPXX: variables not in the sandbox file for 2008",,
+kleven2019,employed,employed,0,,,,,"sandbox lacks: IDAP.PSTILL, IDAP.ATPXX: variables not in the sandbox file for 2008",,
+kleven2019,wage_hourly,wage_hourly,0,,,,,"sandbox lacks: IDAP.PSTILL, IDAP.ATPXX: variables not in the sandbox file for 2008",,
+kleven2019,occupation,occupation,0,,,,,sandbox lacks: IDAP.PSTILL: variable not in the sandbox file for 2008,,
+kleven2019,occupation_level,occupation_rank,0,,,,,sandbox lacks: IDAP.PSTILL: variable not in the sandbox file for 2008,,
+kleven2019,employee_at_firm,employed_november,0,,,,,sandbox lacks: RAS: register not in the sandbox,,
+kleven2019,public_employee,public_sector,0,,,,,sandbox lacks: RAS: register not in the sandbox,,
+kleven2019,net_wealth,wealth_net,1,1,,1,,,yearly median moves at most 22% between years; no published statistic for this variable,46939
+kleven2019,student,student,1,1,1,1,,,100.0% inside the code's bounds; share moves at most 0.5 points between years; no published statistic for this variable,46939
+kleven2019,education_level,education_level,0,,,,,"sandbox lacks: format AUDD2015_L1L5_K, AUDD2015_L1L4_K, AUDD2015_L1L3_K (HFAUDD to education groups, Statistics Denmark's SAS format catalogue): not in the sandbox",,
+kleven2019,education_years,education_years,0,,,,,"sandbox lacks: format AUDD2015_L1L5_K, AUDD2015_L1L4_K, AUDD2015_L1L3_K (HFAUDD to education groups, Statistics Denmark's SAS format catalogue): not in the sandbox",,
+kleven2019,civil_status,civil_status,0,,,,,sandbox lacks: BEF.EFALLE: variable not in the sandbox file for 2007,,
+kleven2019,origin_region,origin_region,1,1,1,1,,,100.0% in the code's categories; constant within person for 100.0% of people; no published statistic for this variable,46939
+kleven2019,municipality,municipality,1,1,,1,,,distribution moves at most 0.02 (total variation) between years; no published statistic for this variable,46939

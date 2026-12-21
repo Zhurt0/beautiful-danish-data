@@ -1,0 +1,38 @@
+"""Build the town with other seeds, without touching the generator or the published files.
+
+A benchmark tests whether the generator contains a mechanism, and the generator can be run as often as needed. This
+copies sandbox/generate.py into a scratch folder with only the seed changed, links its inputs next to it, and runs it
+there, so that sandbox/out, the zip and data/sandbox.json of the published town are left alone.
+
+Run: python3 sandbox/loop/seeds.py <scratch folder> <seed> [<seed> ...]
+Each town ends up in <scratch folder>/seed_<seed>/sandbox/out/*.csv. Prints the time and peak memory of every build."""
+import os, re, resource, subprocess, sys, time
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+SB = os.path.dirname(HERE)
+
+
+def build(scratch, seed):
+    town = os.path.join(scratch, f"seed_{seed}")
+    for d in ("sandbox", "files/sandbox", "data"):
+        os.makedirs(os.path.join(town, d), exist_ok=True)
+    src = open(os.path.join(SB, "generate.py")).read()
+    new, n = re.subn(r'(VERSION, N0, SEED = "[^"]+", [\d_]+, )\d+', rf"\g<1>{seed}", src)
+    assert n == 1, "the seed line of generate.py was not found"
+    open(os.path.join(town, "sandbox", "generate.py"), "w").write(new)
+    for f in ("calibration.json", "classifications.json", "conformance.json", "README.md"):
+        link = os.path.join(town, "sandbox", f)
+        if not os.path.lexists(link):
+            os.symlink(os.path.join(SB, f), link)
+    t0 = time.time()
+    r = subprocess.run([sys.executable, os.path.join(town, "sandbox", "generate.py")], capture_output=True, text=True)
+    mem = resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss / 1024
+    ok = r.returncode == 0
+    print(f"seed {seed}: {'ok' if ok else 'FAILED'} in {time.time() - t0:.0f} s, peak memory of the largest build so far {mem:.0f} MB" + ("" if ok else " | " + r.stderr.strip().splitlines()[-1][:200]), flush=True)
+    return ok
+
+
+if __name__ == "__main__":
+    scratch = sys.argv[1]
+    done = [build(scratch, int(s)) for s in sys.argv[2:]]
+    print(sum(done), "of", len(done), "towns built")

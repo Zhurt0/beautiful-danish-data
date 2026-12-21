@@ -1,0 +1,84 @@
+paper,package,main_language,code_files,code_lines,stata_lines,sas_lines,r_lines,other_lines,raw_loads,files_with_raw_loads,registers_loaded,sandbox_registers,other_registers,sandbox_share_of_loads,first_year,last_year,raw_build
+agersnap2020,openicpsr-118585-V1.zip,stata,16,4037,3554,0,483,0,0,0,0,,,,,,no
+almar2026,dataverse-19.zip,stata,111,31814,31778,36,0,0,0,0,0,,,,,,no
+alstadsaeter2019,openicpsr-113205-V1.zip,stata,44,11690,11690,0,0,0,0,0,0,,,,,,no
+altindag2024,dataverse-07.zip,stata,28,3192,2789,0,403,0,11,6,6,DOD,DODSAARS DODSAASG FTBARN LPRMFRLF MFR,0.09,1996,2018,yes
+andersen2018restat,dataverse-23.zip,stata,5,4700,4700,0,0,0,7,1,6,BEF IND,FORMAND FORMBIL FORMEJER PENSFORM,0.43,2013,2015,yes
+andersen2020,openicpsr-118762-V1.zip,stata,6,13698,13498,0,0,200,8,1,3,BEF IND UDDA,,1.0,2017,2018,yes
+andersen2022,openicpsr-170401-V1.zip,stata,56,19647,14624,0,0,5023,22,5,8,BEF IND UDDA,BOL EJSA EJVK INDSLUT NBPF,0.27,1992,2017,yes
+andersen2023,openicpsr-170201-V1.zip,stata,19,7019,6715,304,0,0,14,10,5,BEF IDAP,BFL ILME REAL,0.36,2009,2009,yes
+andersen2024,openicpsr-196641-V1.zip,stata,38,6793,6793,0,0,0,16,10,3,BEF,BFL ILME,0.81,,,yes
+andersen2024restat,dataverse-08.zip,sas,8,5925,1745,4180,0,0,22,5,9,BEF IDAP IND,DMRB FAIK FORMAND FORMBIL FORMEJER INPI,0.5,2004,2011,yes
+andersen2026,DEA-Denmark-replication-kit-public.zip,python,47,16710,0,0,0,16710,0,0,0,,,,,,no
+andersen2026app,openicpsr-198861-V1.zip,stata,7,9684,9684,0,0,0,31,1,17,AKM BEF DOD IDAN IND UDDA,DODSAARS DODSAASG FAIN KRAF KRAN KRIN KRSI NBPF NBPT SSSY SYSI,0.48,1980,2020,yes
+anker2021,openicpsr-120621-V1.zip,stata,27,6638,6638,0,0,0,14,6,5,BEF UDDA,KRAN KRSI RAS,0.43,2003,2005,yes
+arendt2025,21168data.zip,stata,24,3254,3254,0,0,0,25,3,6,BEF IDAP IND UDDA,OPHG RAS,0.76,1997,2018,yes
+bagger2014,openicpsr-112823-V1.zip,,0,0,0,0,0,0,0,0,0,,,,,,no
+bargain2024,dataverse-09.zip,stata,29,5132,5132,0,0,0,22,8,6,BEF UDDA,CONESR DREAM KRSI RAS,0.36,,,yes
+bertheau2023,openicpsr-172381-V1.zip,stata,386,82920,80068,1570,300,982,18,9,4,IDAN IDAP IDAS IND,,1.0,1980,1980,yes
+bingley2019,dataverse-01.zip,stata,18,3082,3082,0,0,0,4,2,2,UDDA,FTDB,0.25,1980,2010,yes
+bjerrenielsen2024,openicpsr-189723-V1.zip,r,8,1676,261,0,847,568,0,0,0,,,,,,no
+bruze2024,dataverse-10.zip,stata,44,25421,15162,10259,0,0,0,0,0,,,,,,no
+butikofer2024,dataverse-25.zip,stata,2,2490,2490,0,0,0,0,0,0,,,,,,no
+buus2025,dataverse-13.zip,stata,64,5497,5365,0,0,132,3,2,2,,UHDI VARS,0.0,,,yes
+chan2025,dataverse-26.zip,stata,63,6421,6421,0,0,0,0,0,0,,,,,,no
+cosar2015,dataverse-22.zip,matlab,71,7415,1613,0,0,5802,0,0,0,,,,,,no
+crawley2023,openicpsr-150141-V1.zip,r,36,14569,2818,4456,6939,356,31,4,14,BEF IDAN IDAP IND,BOL DMRB FAIK FIDA FORMAND FORMBIL FORMEJER INPI LON LONN,0.45,2004,2017,yes
+cristea2016,openicpsr-114596-V1.zip,stata,5,1127,1127,0,0,0,0,0,0,,,,,,no
+dahl2024,dataverse-11.zip,stata,19,7296,7142,154,0,0,0,0,0,,,,,,no
+damm2014,openicpsr-112830-V1.zip,stata,25,2596,2278,318,0,0,2,2,1,BEF,,1.0,1985,1985,some
+daysal2022,dataverse-04.zip,sas,17,15013,3098,11915,0,0,108,6,7,LMDB UDDA,DAGI IEPE LPR_DIAG SHSS UDFK,0.93,1980,2013,yes
+daysal2026,openicpsr-237805-V1.zip,stata,25,5662,5662,0,0,0,1,1,1,,DAGI,0.0,,,some
+druedahl2022,dataverse-05.zip,matlab,75,6821,3177,0,0,3644,2,1,2,,EJER FTDB,0.0,1995,2012,some
+dustmann2021,2018027data.zip,stata,52,7315,7315,0,0,0,100,21,8,,BOL FAIN FTDB KRAF KRAN KRSI RAS SYIN,0.0,1980,2012,yes
+dustmann2024,openicpsr-183881-V1.zip,stata,47,7118,7118,0,0,0,57,19,11,BEF IDAN IND,DREAM FAIN KRAF KRAN KRSI OPHG RAS VNDS,0.26,1980,2018,yes
+dustmann2024app,openicpsr-195402-V1.zip,stata,29,4795,4795,0,0,0,37,12,11,BEF IND UDDA,DAGI FAIN KRAF KRAN KRSI RAS UDFK VNDS,0.14,1980,2020,yes
+epper2020,openicpsr-115221-V1.zip,stata,27,5088,3486,1210,392,0,0,0,0,,,,,,no
+eshaghnia2025,23082data.zip,r,47,10038,4621,0,5417,0,5,1,1,,UDFK,0.0,2002,2020,some
+faccini2026,openicpsr-226681-V1.zip,julia,621,70174,1940,4002,0,64232,22,5,10,BEF IDAP IND,BOL DMRB FAIK FORMAND FORMBIL FORMEJER INPI,0.45,2004,2017,yes
+fadlon2016,openicpsr-116338-V1.zip,stata,10,1307,894,413,0,0,0,0,0,,,,,,no
+fadlon2019,openicpsr-116204-V1.zip,sas,40,7672,3693,3979,0,0,5,2,1,LMDB,,1.0,,,some
+fadlon2021,openicpsr-118908-V2.zip,sas,52,10951,5063,5888,0,0,2,2,1,,LPR_ADM,0.0,1910,1910,some
+fadlon2026,openicpsr-236501-V1.zip,stata,54,5112,4034,1078,0,0,1,1,1,LMDB,,1.0,1995,1995,some
+foged2016,openicpsr-113642-V1.zip,stata,14,3034,1830,1204,0,0,0,0,0,,,,,,no
+foged2024,dataverse-12.zip,sas,19,11231,2834,8397,0,0,2,1,1,,OPHG,0.0,1997,1997,some
+frederiksen2026,dataverse-20.zip,stata,5,2327,2148,179,0,0,0,0,0,,,,,,no
+gruber2021,openicpsr-119157-V1.zip,stata,10,3117,3117,0,0,0,3,2,3,,BOL EJVK FAIN,0.0,1980,1980,yes
+hansen2025,dataverse-14.zip,stata,33,5999,5999,0,0,0,17,6,3,,DREAM MFR SSSY,0.0,2014,2020,yes
+harrison2020,dataverse-24.zip,stata,33,9034,9034,0,0,0,0,0,0,,,,,,no
+he2025,dataverse-15.zip,stata,19,4063,3069,0,0,994,0,0,0,,,,,,no
+heinesen2026,19100data.zip,stata,1,47,47,0,0,0,0,0,0,,,,,,no
+hjort2017,openicpsr-113639-V1.zip,stata,20,3407,3407,0,0,0,3,1,2,DOD,LPR_DIAG,0.33,1980,2013,yes
+humlum2025,openicpsr-213281-V1.zip,stata,292,24247,19964,4199,0,84,50,20,10,BEF IDAP IND UDDA,BC DREAM FIRM LPR_ADM UDFK VEUV,0.82,1988,2022,yes
+hummels2014,openicpsr-112824-V1.zip,stata,35,13638,6930,6708,0,0,19,2,6,IDAP,FIDA FIGT IEPE LON MOMS,0.16,2003,2003,yes
+hummels2025,dataverse-16.zip,stata,31,4349,2464,1885,0,0,19,6,7,LMDB,BFL FIDA FIKS LON LONN MOMS,0.37,1997,2001,yes
+jakobsen2020,replication-files.zip,stata,37,5711,4064,0,0,1647,2,1,2,BEF,FAIN,0.5,,,some
+jakobsen2026,openicpsr-244865-V1.zip,stata,87,30159,29985,0,174,0,2,1,2,BEF,FAIN,0.5,,,some
+jensen2014restat,dataverse-21.zip,stata,3,1882,1882,0,0,0,3,2,2,IND,SYHB,0.67,1980,1991,yes
+jensen2017,openicpsr-116170-V1.zip,stata,1,2279,2279,0,0,0,0,0,0,,,,,,no
+jensen2025,openicpsr-201304-V1.zip,stata,28,6493,6493,0,0,0,29,8,10,AKM BEF IDAN IND UDDA,FAIN KRAF KRKO KRSI VNDS,0.79,2018,2018,yes
+jensen2026aer,openicpsr-239029-V1.zip,stata,36,9172,9172,0,0,0,64,20,18,AKM BEF IDAN IDAP IDAS IND LMDB UDDA,BOERNFB BOERNSB DAGI DODSAARS DODSAASG FAIN LPR_ADM PSYK_ADM SSSY SYSI,0.7,1986,2019,yes
+johannesen2026,openicpsr-231843-V1.zip,r,12,1194,4,0,1190,0,0,0,0,,,,,,no
+kleven2014aej,openicpsr-114881-V1.zip,sas,16,40619,989,39630,0,0,2,1,1,,FAIN,0.0,,,some
+kleven2019,openicpsr-116366-V1.zip,stata,31,4531,3730,801,0,0,5,1,2,BEF,FAIN,0.6,,,yes
+kleven2021,openicpsr-120831-V1.zip,stata,33,4226,2777,1449,0,0,4,2,3,,ADOP FTBARN VNDS,0.0,2017,2018,yes
+kleven2025,openicpsr-223621-V1.zip,stata,92,11451,9428,1312,711,0,0,0,0,,,,,,no
+kreiner2016,openicpsr-114616-V1.zip,stata,22,2020,2020,0,0,0,1,1,1,,FAIN,0.0,2009,2009,some
+kreiner2019,openicpsr-116509-V1.zip,stata,3,1014,1014,0,0,0,0,0,0,,,,,,no
+kreiner2020restat,dataverse-02.zip,stata,31,2847,2847,0,0,0,5,5,2,BEF,UDFK,0.8,2002,2013,yes
+kristiansen2025,dataverse-17.zip,stata,46,7592,7110,482,0,0,3,1,1,LMDB,,1.0,1995,1995,some
+lethpetersen2010,openicpsr-116089-V1.zip,stata,1,53,53,0,0,0,0,0,0,,,,,,no
+lundborg2017,openicpsr-113020-V1.zip,stata,3,1867,1867,0,0,0,0,0,0,,,,,,no
+moscarini2012,openicpsr-112554-V1.zip,stata,20,2395,2395,0,0,0,0,0,0,,,,,,no
+munch2018,openicpsr-114665-V1.zip,,0,0,0,0,0,0,0,0,0,,,,,,no
+nielsen2010,openicpsr-114733-V1.zip,stata,5,541,541,0,0,0,0,0,0,,,,,,no
+olney2021,dataverse-03.zip,stata,7,6352,5580,772,0,0,0,0,0,,,,,,no
+renkin2024,openicpsr-188822-V1.zip,stata,57,15894,14306,0,368,1220,0,0,0,,,,,,no
+rossinslater2020,openicpsr-231483-V1.zip,stata,33,6218,6218,0,0,0,4,3,3,DOD,FTDB LPR_DIAG,0.25,1980,2013,yes
+serena2025,dataverse-18.zip,stata,33,14499,11182,3022,295,0,5,4,1,LMDB,,1.0,,,some
+stoyanov2012,openicpsr-113815-V1.zip,stata,1,533,533,0,0,0,0,0,0,,,,,,no
+taubinsky2026,code-replication-packet.zip,stata,52,5652,5652,0,0,0,7,3,3,BEF IND UDDA,,1.0,2019,2023,yes
+torslov2023,openicpsr-146321-V1.zip,stata,1,96,96,0,0,0,0,0,0,,,,,,no
+traiberman2019,openicpsr-231387-V1.zip,matlab,34,56990,4291,0,0,52699,0,0,0,,,,,,no
+utar2014,openicpsr-113907-V1.zip,stata,2,1669,1614,0,0,55,0,0,0,,,,,,no
+utar2018,dataverse-00.zip,stata,14,3933,2698,0,0,1235,0,0,0,,,,,,no
