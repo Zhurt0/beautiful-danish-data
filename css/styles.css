@@ -926,3 +926,17 @@ html[lang^="zh"] .sb-hero ~ .section .section-title, html[lang^="zh"] .sb-hero ~
 .sb-hero .dl .dl-btn:hover { background: var(--navy); }
 .sb-hero .sb-stats, .sb-town-read { font-family: var(--cbs); font-variant-numeric: tabular-nums; }
 .sb-hero::before { background: linear-gradient(rgba(73, 103, 170, 0.08) 1px, transparent 1px) 0 0 / 100% 56px, linear-gradient(90deg, rgba(73, 103, 170, 0.08) 1px, transparent 1px) 0 0 / 56px 100%; }
+
+/* CBS Serif is Heuristica (SIL Open Font License; licence in vendor/heuristica/OFL.txt). On the Datamark page it sets the
+   headings and the running text; CBS Sans (Inter) keeps the small text, tables, labels and buttons, as CBS's guide has it. */
+@font-face { font-family: "Heuristica"; src: url("../vendor/heuristica/Heuristica-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Heuristica"; src: url("../vendor/heuristica/Heuristica-Italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Heuristica"; src: url("../vendor/heuristica/Heuristica-Bold.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+.sb-hero, .sb-hero ~ .section { --cbs-serif: "Heuristica", "Utopia", Georgia, serif; }
+.sb-hero .hero-title { font-family: var(--cbs-serif); font-weight: 700; letter-spacing: 0.06em; }
+.sb-hero .hero-lead { font-family: var(--cbs-serif); font-size: 1.16rem; line-height: 1.55; }
+.sb-hero ~ .section .section-title, .sb-hero ~ .section h3.sb-h3, .sb-hero ~ .section .blurb, .sb-hero ~ .section .intro > p, .sb-hero ~ .section > .container > p:not(.note):not(.sb-jump):not(.sb-cap):not(.muted), .sb-hero ~ .section .sb-limits li { font-family: var(--cbs-serif); }
+.sb-hero ~ .section .section-title { font-weight: 700; letter-spacing: 0; }
+.sb-hero ~ .section .blurb, .sb-hero ~ .section > .container > p:not(.note):not(.sb-jump):not(.sb-cap):not(.muted), .sb-hero ~ .section .sb-limits li { font-size: 1.1rem; line-height: 1.55; }
+html[lang^="zh"] .sb-hero .hero-lead, html[lang^="zh"] .sb-hero ~ .section .blurb, html[lang^="zh"] .sb-hero ~ .section > .container > p, html[lang^="zh"] .sb-hero ~ .section .sb-limits li { font-family: var(--zh-sans); font-size: 1rem; line-height: 1.8; }
+html[lang^="zh"] .sb-hero ~ .section .section-title, html[lang^="zh"] .sb-hero ~ .section h3.sb-h3 { font-family: var(--zh-serif); }
