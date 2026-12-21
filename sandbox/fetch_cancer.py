@@ -33,6 +33,15 @@ HIDDEN = 2.5        # the reports print "1-4" for a count of 1 to 4
 NUMBER = r"(?:1-4|\d{1,3}(?: \d{3})*)"
 
 
+def within(code, spans):
+    """Is the code (C50, C570, D301) inside one of the ranges (C50, C00-C14, C570-C574)?"""
+    for s in spans:
+        lo, _, hi = s.partition("-")
+        if lo <= code[:len(lo)] <= (hi or lo):
+            return True
+    return False
+
+
 def group_of(label):
     for key, pat, _ in GROUPS:
         if re.search(pat, label, re.I):
@@ -107,6 +116,98 @@ def icd_groups(lines):
     return out
 
 
+# The primary sites of the reports' table "Incidens fordelt på primær lokalisation" (Bilag 2 of the 2016 report, Bilagstabel
+# 19 of the 2024 report): the name as the 2024 report prints it, a pattern that finds the row in both reports, and the
+# ICD-10 codes, transcribed by hand from Bilag 9 of the 2016 report ("Detaljeret gruppering anvendt i Cancerregisteret").
+# main() checks the transcription twice: every code stands in Bilag 9, and the sites of each group add up to the group.
+SITES = [
+    ("Læbe", r"Læbe$", ["C00"]), ("Tunge", r"Tunge$", ["C01-C02"]), ("Mundhule", r"Mundhule$", ["C03-C06"]), ("Spytkirtel", r"Spytkirtel$", ["C07-C08"]),
+    ("Tonsil og mundsvælg", r"Tonsil", ["C09-C10"]), ("Næsesvælg", r"Næsesvælg$", ["C11"]), ("Andre dele af svælg", r"Andre dele af svælg", ["C12-C13"]),
+    ("Anden og dårligt specificeret lokalisation i læbe, mundhule og svælg", r"Anden og dårligt.* læbe", ["C14"]),
+    ("Spiserør", r"Spiserør", ["C15"]), ("Mavesæk", r"Mavesæk", ["C16"]), ("Tyndtarm", r"Tyndtarm", ["C17"]), ("Tyktarm (inkl. colon-rectosigmoideum)", r"Tyktarm", ["C18-C19"]),
+    ("Endetarm", r"Endetarm$", ["C20"]), ("Endetarmsåbning", r"Endetarmsåbning", ["C21"]), ("Lever", r"Lever$", ["C22"]), ("Galdeblære og galdeveje", r"Galdeblære", ["C23-C24"]),
+    ("Bugspytkirtel", r"Bugspytkirtel", ["C25"]), ("Anden og dårligt specificeret lokalisation i fordøjelsesorganer", r"Anden og dårligt.* fordøjelsesorganer", ["C26"]),
+    ("Næsehule, mellemøre og bihuler", r"Næsehule", ["C30-C31"]), ("Strubehoved", r"Strubehoved", ["C32"]), ("Lunge, bronkier og luftrør", r"Lunge, bronkier", ["C33-C34"]),
+    ("Brissel", r"Brissel", ["C37"]), ("Hjerte og brysthule", r"Hjerte og brysthule", ["C380-C383", "C388"]), ("Lungehinde", r"Lungehinde", ["C384", "C450"]),
+    ("Anden og dårligt specificeret lokalisation i luftveje og respirationsorganer", r"Anden og dårligt.* luftveje", ["C39"]),
+    ("Knogler og ledbrusk", r"Knogler", ["C40-C41"]), ("Modermærke", r"Modermærke", ["C43"]), ("Anden hud", r"Anden hud", ["C44"]),
+    ("Mesoteliom, anden lokalisation", r"Mesoteliom", ["C451-C459"]), ("Kaposis sarkom", r"Kaposi", ["C46", "B210"]), ("Perifere nerver og autonome nervesystem", r"Perifere nerver", ["C47"]),
+    ("Bughinde og bindevæv i bughulens bagvæg", r"Bughinde", ["C48"]), ("Andet bindevæv", r"Andet bindevæv", ["C49"]), ("Bryst", r"Bryst$", ["C50"]),
+    ("Ydre kvindelige kønsorganer", r"Ydre kvindelige", ["C51"]), ("Skede", r"Skede", ["C52"]), ("Livmoderhals", r"Livmoderhals", ["C53"]), ("Livmoder", r"Livmoder$", ["C54-C55"]),
+    ("Æggestok", r"Æggestok", ["C56", "C570-C574"]), ("Moderkage", r"Moderkage", ["C58"]),
+    ("Anden og dårligt specificeret lokalisation i kvindelige kønsorganer", r"Anden og dårligt.* kvindelige", ["C577-C579"]),
+    ("Penis", r"Penis", ["C60"]), ("Prostata", r"Prostata", ["C61"]), ("Testikel", r"Testikel", ["C62"]),
+    ("Anden og dårligt specificeret lokalisation i mandlige kønsorganer", r"Anden og dårligt.* mandlige", ["C63"]),
+    ("Nyre", r"Nyre$", ["C64"]), ("Nyrebækken", r"Nyrebækken", ["C65", "D301", "D411"]), ("Urinleder", r"Urinleder", ["C66", "D302", "D412"]),
+    ("Urinblære", r"Urinblære", ["C67", "D090", "D095", "D303", "D414"]),
+    ("Anden og dårligt specificeret lokalisation i urinveje", r"Anden og dårligt.* urinveje", ["C68", "D091", "D096", "D304-D309", "D413", "D417-D419"]),
+    ("Øje", r"Øje", ["C69"]), ("Hjerne- og rygmarvshinder", r"Hjerne-? ?og rygmarvshinder", ["C70", "D32", "D42"]),
+    ("Hjerne", r"Hjerne$", ["C71", "C751-C753", "D330-D332", "D352-D354", "D430-D432", "D443-D445"]),
+    ("Rygmarv, kranienerver og centralnervesystem", r"Rygmarv", ["C72", "D333-D339", "D433-D439"]),
+    ("Skjoldbruskkirtel", r"Skjoldbruskkirtel", ["C73"]), ("Binyre", r"Binyre", ["C74"]), ("Andre endokrine kirtler", r"Andre endokrine", ["C750", "C754-C759"]),
+    ("Hodgkin malignt lymfom", r"Hodgkin", ["C81"]), ("Non-Hodgkin malignt lymfom", r"Non-Hodgkin", ["C82-C86", "C90"]), ("Ondartet myeloproliferativ sygdom", r"Ondartet myelo", ["C88"]),
+    ("Polycytaemia vera", r"Polycytaemia", ["D459"]), ("Morbus myeloproliferativus chronicus", r"Morbus", ["D471"]), ("Thrombocytaemia essentialis (haemorrhagica)", r"Thrombocytaemia", ["D473"]),
+    ("Hypereosinofilt syndrom", r"Hypereosinofilt", ["D475"]), ("Lymfatisk leukæmi", r"Lymfatisk leukæmi", ["C91"]), ("Myeloid leukæmi", r"Myeloid", ["C92"]),
+    ("Monocytleukæmi", r"Monocyt", ["C93"]), ("Anden leukæmi", r"Anden leukæmi", ["C94-C95"]), ("Anden og ikke spec. lymfatisk og bloddannende væv", r"Anden og ikke spec", ["C96"]),
+    ("Myelodysplastiske syndromer", r"Myelodysplastiske", ["D46"]), ("Primær og sekundær myelofibrose", r"Primær og sekundær", ["D474"]),
+    ("Metastaser og ikke specificeret kræft", r"Metastaser", ["C77-C79"]), ("Anden og dårlig specificeret kræft", r"Anden (kræft med dårligt|og dårlig specificeret kræft)", ["C76", "C80"]),
+]
+CELL = r"(?:1-4|\d{1,3}(?: \d{3})+|\d+|\.|-)"
+
+
+def site_table(lines, start, n):
+    """The table by primary site whose heading matches `start`: (site -> sex -> its n numbers, the TOTAL row by sex).
+    A row for men is followed by a row for women; the name stands on either or both, or on lines of its own around
+    them. '.' is no cases, '-' means the site is not this sex's, and a row that starts in a later year has no numbers
+    under the earlier years (they are 0)."""
+    i = next(k for k, l in enumerate(lines) if re.match(start, l.lstrip("\f")))
+    rows = []                                           # [name, {sex: numbers}]
+    for l in lines[i + 1:]:
+        l = l.strip("\f ")
+        if re.match(r"Bilagstabel 20|Bilag 3\b|Kilde:|Note:", l):
+            break
+        if not l or re.search(r"\d+ / \d+$", l) or re.match(r"Køn\b|Bilag 2 \(fortsat\)|\d{4}-\d{4}$", l):
+            continue                                    # blank, the foot of a page, the header with the years
+        m = re.fullmatch(rf"(.*?)(?:^|\s+)([MK])((?:\s+{CELL})*)", l)
+        label, sex, nums = (m.group(1).strip(), m.group(2), m.group(3)) if m else (l, None, "")
+        if sex == "M" or not rows:
+            if rows and "\n" in rows[-1][0] and (not label or label[0].islower()):    # the name began on a line of its own, above the men's row
+                rows[-1][0], _, tail = rows[-1][0].rpartition("\n")
+                label = (tail + " " + label).strip()
+            rows.append([label, {}])
+        elif label:
+            rows[-1][0] += ("\n" if sex is None and "K" in rows[-1][1] else " ") + label
+        if sex:
+            parts = re.split(r"\s{2,}", nums.strip()) if nums.strip() else []
+            if len(parts) > n or not all(re.fullmatch(CELL, c) for c in parts):
+                parts = nums.split()
+                if len(parts) == 2 * n:                 # a row of numbers above 999 printed with single spaces
+                    parts = [a + b for a, b in zip(parts[::2], parts[1::2])]
+            assert len(parts) <= n and sex not in rows[-1][1], (l, parts)
+            vals = [HIDDEN if c == "1-4" else 0 if c == "." else None if c == "-" else int(c.replace(" ", "")) for c in parts]
+            assert all(v is None for v in vals) or None not in vals, l
+            rows[-1][1][sex] = [0] * (n - len(vals)) + vals if vals and vals[0] is not None else None
+    out, total = {}, None
+    for label, d in rows:
+        label = re.sub(r"(?<=[a-zæøå])- (?=[a-zæøå])", "", re.sub(r"\s+", " ", label.replace("\n", " "))).strip().rstrip("*").strip()
+        assert sorted(d) == ["K", "M"], (label, d)
+        if label.lower() == "total":
+            total = d
+            continue
+        hit = [name for name, pat, _ in SITES if re.match(pat, label)]
+        assert len(hit) == 1 and hit[0] not in out, (start, label, hit)
+        out[hit[0]] = d
+    assert list(out) == [name for name, _, _ in SITES] and total, (start, [name for name, _, _ in SITES if name not in out])
+    return out, total
+
+
+def bilag9(lines):
+    """The text of Bilag 9 of the 2016 report, without spaces, to look the transcribed codes up in."""
+    i = next(k for k, l in enumerate(lines) if re.match(r"Bilag 9\s+Detaljeret gruppering", l.lstrip("\f")))
+    j = next(k for k, l in enumerate(lines) if k > i and "Udvalgte neoplasier og dysplasier" in l)
+    return re.sub(r"\s+", "", " ".join(l[:75] for l in lines[i:j]))      # the comments in the last column are cut off
+
+
 def iso(x):
     """The workbook's dates are dates in some cells and text (30-06-2018) in others; 2500 stands for 'still in use'."""
     if isinstance(x, (datetime.datetime, datetime.date)):
@@ -176,11 +277,12 @@ def main():
 
     groups = icd_groups(text[2024])
     assert groups == {k: r for k, _, r in GROUPS if r}, groups
-    counts, totals, ages = {}, {}, {}
+    counts, totals, ages, own = {}, {}, {}, {}           # own: (report, sex) -> its table by group and its Total row
     for sex, word, t16, t24, t_age in (("M", "mænd", 6, 3, 11), ("K", "kvinder", 7, 4, 12)):
         old, old_total = table(text[2016], rf"Tabel {t16}\s+Nye kræfttilfælde .*2007 - 2016, {word}", 10, sex)
         new, new_total = table(text[2024], rf"Bilagstabel {t24}\s+Nye kræfttilfælde for {word} .*2015 - 2024", 10, sex)
         age, age_total = table(text[2024], rf"Bilagstabel {t_age}\s+Antal nye tilfælde .* for {word} fordelt", 7, sex)
+        own[(2016, sex)], own[(2024, sex)] = (old, old_total), (new, new_total)
         adds_up(f"2016 report, {word}", old, old_total)
         adds_up(f"2024 report, {word}", new, new_total)
         adds_up(f"2024 report by age, {word}", {g: r[:6] for g, r in age.items()}, age_total[:6])
@@ -196,17 +298,49 @@ def main():
         ages[sex] = {g: age[g][:6] for g in sorted(age)}
         assert all(len(c) == 18 for c in counts[sex].values()) and all(sum(c[y] for c in counts[sex].values()) == t for y, t in totals[sex].items())
 
+    # ---- the same counts by primary site
+    b9 = bilag9(text[2016])
+    for name, _, spans in SITES:
+        for s in spans:
+            lo, _, hi = s.partition("-")
+            assert (lo + "-" + hi[1:] if hi else lo) in b9, (name, s)
+    site_group = {}
+    for sex in "MK":
+        for name, _, spans in SITES:
+            ends = [c for s in spans for c in s.split("-")]
+            gs = {next((k for k, _, r in GROUPS if r and k not in ONLY["K" if sex == "M" else "M"] and within(c, r)), "other") for c in ends}
+            assert len(gs) == 1, (name, gs)             # a site lies in one group
+            site_group[(sex, name)] = gs.pop()
+    sites = {name: {} for name, _, _ in SITES}
+    for year, start, first in ((2016, r"Bilag 2\s+Incidens 2007-2016", 2007), (2024, r"Bilagstabel 19\s", 2015)):
+        rows, total = site_table(text[year], start, 10)
+        for sex in "MK":
+            for k in range(10):
+                y = str(first + k)
+                col = {name: d[sex][k] for name, d in rows.items() if d[sex] is not None}
+                by_group, by_group_total = own[(year, sex)]
+                assert total[sex][k] == by_group_total[k], (year, sex, y)
+                for g, row in by_group.items():         # the sites of a group add up to the group in the table by group
+                    part = [n for name, n in col.items() if site_group[(sex, name)] == g]
+                    assert abs(sum(part) - row[k]) <= 1.5 * part.count(HIDDEN) + 1.5 * (row[k] == HIDDEN), (year, sex, y, g, sum(part), row[k])
+                for name, n in col.items():             # the later report wins where they overlap
+                    sites[name].setdefault(sex, {})[y] = n
+    assert all(len(years) == 18 for d in sites.values() for years in d.values())
+
     variables, codes, icd = workbook(os.path.join(folder, "dokumentation-af-cancerregisteret.xlsx"))
     keep = ("C_LATERAL", "C_TNM_T", "C_TNM_N", "C_TNM_M", "C_MAKROGRUNDLAG", "C_MIKROGRUNDLAG", "REPORTABLE_DIAGNOSES", "TNM_DIAGNOSES")
     out = {"retrieved": datetime.date.today().isoformat(), "sources": SOURCES, "table": "t_tumor",
            "note": "variables: name, years, type, content, remark, whether handed out. codes: code, text, valid from, valid to (2500-01-01: still in use). "
                    "icd10: the five-character codes of C_ICD10 with text and dates. new_cases: sex, group, year; from the 2016 report for 2007-2014 and the 2024 report for 2015-2024. "
-                   "A count of 2.5 stands for '1-4' in the report.",
+                   "A count of 2.5 stands for '1-4' in the report. sites: the reports' primary sites in the order of their table, each with its ICD-10 codes "
+                   "(Bilag 9 of the 2016 report) and its new cases by sex and year (Bilag 2 of the 2016 report, Bilagstabel 19 of the 2024 report); a sex that the site is not counted for is left out.",
            "variables": variables, "codes": {v: codes[v] for v in keep}, "icd10": icd,
-           "groups": {k: r for k, _, r in GROUPS}, "bands": BANDS, "new_cases": counts, "new_cases_total": totals, "new_cases_by_age_2024": ages}
+           "groups": {k: r for k, _, r in GROUPS}, "bands": BANDS, "new_cases": counts, "new_cases_total": totals, "new_cases_by_age_2024": ages,
+           "sites": [{"name": name, "icd10": spans, **sites[name]} for name, _, spans in SITES]}
     path = os.path.join(HERE, "cancer.json")
     json.dump(out, open(path, "w"), ensure_ascii=False, separators=(",", ":"))
     print("variables", len(variables), "| ICD-10 codes", len(icd), "| code lists", {v: len(codes[v]) for v in keep})
+    print("primary sites", len(SITES))
     print("new cases, men and women:", {y: (totals["M"][str(y)], totals["K"][str(y)]) for y in (2008, 2016, 2024)}, "| size", os.path.getsize(path) // 1024, "KB")
 
 

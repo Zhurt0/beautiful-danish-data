@@ -1,4 +1,4 @@
-# DST sandbox, version 0.7.1
+# DST sandbox, version 0.7.2
 
 A made-up population of 10,000 people, written out as files shaped like Statistics Denmark's research registers.
 Nobody in these files exists. The point is to let you write and test code against files with the real dataset names,
@@ -51,7 +51,7 @@ and rural. People settle so that each five-year age group is spread over the fiv
 table for the year, and people with more education and higher earnings potential lean towards the groups where
 education and incomes are higher. Regions (`REG`) are not steered directly, only through the municipalities. Employment
 at the end of November and unemployment follow the published rates of each group and each region.
-`files/sandbox/dst-sandbox-v0.7.1-dashboard.csv` holds the yearly rates shown on the page (unemployment, employment,
+`files/sandbox/dst-sandbox-v0.7.2-dashboard.csv` holds the yearly rates shown on the page (unemployment, employment,
 income, births, deaths, marriages, age and education), for the sandbox and for Denmark, by group and by region.
 
 ## How it is made
@@ -80,7 +80,7 @@ The cancer register (`T_TUMOR`) is not one of Statistics Denmark's registers: it
 Authority. `cancer_register.py` makes it from three public files of the authority, read by `fetch_cancer.py` into
 `cancer.json`: its documentation of the table `t_tumor` (variables, code lists and the ICD-10 codes in use, with the
 dates each code is valid) and its yearly reports "Nye kræfttilfælde i Danmark" for 2016 and 2024 (new cases by sex,
-group of cancers and year, 2007 to 2024, and by age for 2024).
+group of cancers and year, 2007 to 2024, by age for 2024, and by primary site, with each site's ICD-10 codes).
 
 Variable names, labels and codes follow Statistics Denmark's research variable lists and the TIMES documentation.
 The education codes are real codes; the sex and origin codes were checked against published replication code.
@@ -196,11 +196,13 @@ This is a check of names, types and values. No package's code has been run on th
   yearly instalment are set by hand.
 - `T_TUMOR`: how many tumours there are of each group of cancers follows the published numbers by sex and year, with
   the age pattern of 2024 in every year. Who gets one is set by hand: someone who dies within five years is six times
-  as likely to be the one diagnosed, so the cancer register and the death register hang together, but nothing else
-  about a person matters. Within a group every valid ICD-10 code is equally likely, apart from secondary cancers, which
-  are left out. So the groups' numbers are right and the sites inside a group are not: kidney cancer, for one, is far
-  too rare among the urinary cancers and cancer of the windpipe far too common among the lung cancers. The authority
-  publishes counts by site (Bilagstabel 19 of the 2024 report), which are not used yet. Stage and basis of diagnosis are shares set by hand. Morphology, laterality, sex, region and the
+  as likely to be the one diagnosed, so the cancer register and the death register hang together; beyond sex, age and
+  an earlier tumour of the same group (nobody has two), nothing else about a person matters. Inside a group the primary site (tongue, kidney, bladder: the 73 sites of the reports' table by
+  site) follows the published new cases by site, sex and year. Inside a site every valid ICD-10 code is equally
+  likely, so cancer of the windpipe is still far too common next to cancer of the lung, which the reports count as one
+  site. The reports also use the kind of tissue to decide what is counted (some urinary tumours, skin cancer without
+  basal cell cancer) and count a secondary cancer only when no primary tumour is reported; the sandbox goes by the
+  ICD-10 code alone, so a person can have a primary tumour and, separately, a secondary one. Stage and basis of diagnosis are shares set by hand. Morphology, laterality, sex, region and the
   authority's own groupings are left out because the documentation does not give enough to fill them in. Only the
   cancers the yearly report counts are there; the real table also holds basal cell skin cancer, carcinoma in situ and
   other tumours. The authority has announced a new data model for the register with new variable names; the sandbox
@@ -223,6 +225,10 @@ because that table showed papers use them most.
 
 ## Versions
 
+- 0.7.2: the cancer register (`T_TUMOR`) only. Inside a group of cancers the primary site now follows the authority's
+  published new cases by site, sex and year; before, every ICD-10 code of a group was equally likely, so kidney cancer
+  was almost absent among the urinary cancers. Two kinds of tumour that the reports count and the sandbox left out are
+  there now: secondary cancers (C77 to C79) and the blood diseases with D codes (D45 to D47). No other file changed.
 - 0.7.1: the industry of workplaces. Since 0.3 the classification file was not DB07 but its successor, DB25:
   Statistics Denmark's address for DB07 had come to show the 2025 edition. So `ARB_HOVED_BRA_DB07` and `NACE_DB07_13`
   carried DB25 codes (195 of the 738 are not DB07 codes), and because the two editions letter their sections
@@ -252,8 +258,8 @@ because that table showed papers use them most.
 python3 sandbox/fetch_calibration.py   # only to refresh the published tables
 python3 sandbox/fetch_more.py          # the same for the registers added in 0.7, and their code lists
 python3 sandbox/fetch_cancer.py <dir>  # the cancer register's documentation and published counts (needs openpyxl and pdftotext)
-python3 sandbox/generate.py            # writes sandbox/out/, files/sandbox/dst-sandbox-v0.7.1.zip and data/sandbox.json
-python3 sandbox/export_stata.py        # writes the Stata files and files/sandbox/dst-sandbox-v0.7.1-stata.zip (needs pandas)
+python3 sandbox/generate.py            # writes sandbox/out/, files/sandbox/dst-sandbox-v0.7.2.zip and data/sandbox.json
+python3 sandbox/export_stata.py        # writes the Stata files and files/sandbox/dst-sandbox-v0.7.2-stata.zip (needs pandas)
 ```
 
 Python 3.12 or later. `generate.py` needs only the standard library; the same seed gives the same files.

@@ -4,8 +4,9 @@ The register is read off lives that are already simulated, with random draws of 
 registers stay exactly as they were: nobody dies, moves or is born because of a tumour here.
 
 Variable names, types, the years each variable exists, code values and the ICD-10 codes in use come from the Danish
-Health Data Authority's documentation of the register (dokumentation-af-cancerregisteret.xlsx). The number of tumours
-follows the authority's yearly reports "Nye kræfttilfælde i Danmark" (2016 and 2024). Both are read into cancer.json by
+Health Data Authority's documentation of the register (dokumentation-af-cancerregisteret.xlsx). The number of tumours,
+by group of cancers and by primary site, follows the authority's yearly reports "Nye kræfttilfælde i Danmark" (2016 and
+2024). Both are read into cancer.json by
 fetch_cancer.py. Everything else is marked STYLISED, as in generate.py.
 
 Not here, although in the real table: basal cell skin cancer, carcinoma in situ of breast and cervix, cervical dysplasia
@@ -40,7 +41,7 @@ SCHEMA = {
         ("K_TUMORNR", lab("K_TUMORNR"), "Number of the tumour. Made up: a running number over the whole table, in order of the date of diagnosis. The documentation does not say whether the real number starts again for each person."),
         ("D_DIAGNOSEDATO", lab("D_DIAGNOSEDATO"), "Date of diagnosis. STYLISED: every day of the year is equally likely. The documentation gives the type as a number; here it is a date like the other dates in the sandbox."),
         ("C_ICD10", lab("C_ICD10"), "The diagnosis: ICD-10 code with a D in front, five characters (DC509 is breast cancer, not specified). Always a code the documentation lists as in use on the day of diagnosis. "
-                                    "How many tumours there are in each of the yearly report's groups of cancers follows the published numbers; STYLISED: within a group every code is equally likely."),
+                                    "How many tumours there are in each of the yearly report's groups of cancers follows the published numbers, and so does the primary site within the group (tongue, kidney, bladder ...); STYLISED: within a site every code is equally likely."),
         ("C_TNM_T", lab("C_TNM_T"), "Size or extent of the tumour, for the diagnoses the documentation says are staged with TNM; empty for the others (most brain tumours, lymphoma, leukaemia and more). "
                                     "AZCD13 to AZCD16 are T1 to T4 and AZCD19 is not known (Tx). AZCD10 (T0, no primary tumour found) is used for DC77 to DC80, AZCD11 (Ta) and AZCD12 (Tis) for the tumours that have not grown into the tissue, as the code list says. "
                                     "The texts of the codes changed on 1 July 2018 (T1 became cT1); the codes did not. The finer codes (T1a ...) and the codes for the stage found by the pathologist (AZCE.., from 1 July 2018) are not used. STYLISED shares."),
@@ -80,26 +81,51 @@ def within(code, spans):
     return False
 
 
-# The documentation's list of diagnoses calls DC51 to DC58 cancer of the female and DC60 to DC63 of the male genital organs.
-assert any(r[0] == "DC51*-58*" and "kvindelige" in r[1] for r in K["codes"]["REPORTABLE_DIAGNOSES"]) and any(r[0] == "DC60*-63*" and "mandlige" in r[1] for r in K["codes"]["REPORTABLE_DIAGNOSES"])
-NOT_IN = {1: ["C51-C58"], 2: ["C60-C63"]}
+# The reports' primary sites (K["sites"], in the order of their table): each ICD-10 code belongs to one site, and a site
+# to one group. The sites carry the published new cases by sex and year.
+SITE_OF = {}                                      # five-character code -> the number of its site
+for _c in sorted(ICD):
+    _k = [k for k, site in enumerate(K["sites"]) if within(_c, site["icd10"])]
+    assert len(_k) <= 1, (_c, _k)
+    if _k:
+        SITE_OF[_c] = _k[0]
 
 
 def group_of(code, sex):
     """The report's group for a diagnosis. Each sex has its own table: breast cancer is a group for women only (the
-    report's own heading says so), so a man's breast cancer is counted under 'other', as in the report's totals."""
+    report's own heading says so), so a man's breast cancer is counted under 'other', as in the report's totals.
+    'other' is every site the reports count that is in no group, for the sexes the site is counted for."""
     for g in K["new_cases"][SEX[sex]]:
         if g != "other" and within(code, K["groups"][g]):
             return g
-    return "other" if within(code, ["C00-C96"]) and not within(code, NOT_IN[sex]) else None
+    return "other" if code in SITE_OF and SEX[sex] in K["sites"][SITE_OF[code]] else None
 
 
-CODES = {s: defaultdict(list) for s in (1, 2)}   # sex -> group -> its five-character codes
+# A site's table says which sex it is counted for. One code lies in a site of both sexes and is a woman's by its own text.
+ONE_SEX = {"DC796": 2}
+assert all("æggestok" in t for c, t, _, _ in K["icd10"] if c in ONE_SEX)
+CODES = {s: defaultdict(list) for s in (1, 2)}    # sex -> group -> its five-character codes
+SITES = {s: defaultdict(dict) for s in (1, 2)}    # sex -> group -> site -> its codes
 for _c in sorted(ICD):
     for _s in (1, 2):
-        if group_of(_c, _s) and not within(_c, ["C77-C79"]):   # STYLISED: secondary cancers are left out of the even draw, where their many codes would crowd out the rest
-            CODES[_s][group_of(_c, _s)].append(_c)
+        _g = group_of(_c, _s)
+        if _g and ONE_SEX.get(_c, _s) == _s:
+            CODES[_s][_g].append(_c)
+            SITES[_s][_g].setdefault(SITE_OF[_c], []).append(_c)
 assert all(set(CODES[s]) == set(K["new_cases"][SEX[s]]) for s in (1, 2))
+assert all(len({g for g in SITES[s] if k in SITES[s][g]}) == 1 for s in (1, 2) for k in set(SITE_OF.values()) if SEX[s] in K["sites"][k]), "a site in two groups, or in none"
+LAST = max(int(t) for t in K["new_cases_total"]["M"])
+
+
+def site_shares(s, g, y, d):
+    """The sites of a group that have a code in use on day d, with the published new cases of that sex and year as
+    weights (the last year with a report for later years). (site, codes in use, weight)."""
+    out = []
+    for k, codes in SITES[s][g].items():
+        now = [c for c in codes if ICD[c][0] <= d <= ICD[c][1]]
+        if now:
+            out.append((k, now, K["sites"][k][SEX[s]][str(min(y, LAST))]))
+    return out
 
 # ---------- stage and basis of diagnosis: the codes ----------
 def span(p):
@@ -190,7 +216,9 @@ def tumours(G, files, rnd):
     someone who dies within five years of that day is six times as likely to be drawn as someone who does not. That
     makes the cancer register and the death register hang together without changing who dies. Deaths after 2025 are not
     known, so the pull weakens for diagnoses from 2021 on. A person can have a second tumour, but not two in the same
-    group. STYLISED as well: the code within the group (every code in use on the day is equally likely), the stage
+    group. The primary site within the group (kidney or bladder among the urinary cancers) follows the published new cases
+    by site, sex and year; the reports count a secondary cancer (C77 to C79) only when no primary tumour is reported,
+    which is not looked at here, so a person can have a primary tumour and a secondary one. STYLISED as well: the code within the site (every code in use on the day is equally likely), the stage
     (worse for those who die within two years) and the basis of the diagnosis."""
     Y0, Y1 = G.Y0, G.Y1
     born, sex, death = {}, {}, {r[0]: r[1] for r in files["DOD2025"]}
@@ -229,7 +257,10 @@ def tumours(G, files, rnd):
                         p = rnd.choices(who, weights=wts)[0]
                         had.add((p, g))
                         dead = death.get(p)
-                        code = rnd.choice([c for c in CODES[s][g] if ICD[c][0] <= d <= ICD[c][1]])
+                        shares = site_shares(s, g, y, d)
+                        if not any(w for _, _, w in shares):                     # no case of the group published for the year: any site
+                            shares = [(k, now, 1) for k, now, _ in shares]
+                        code = rnd.choice(rnd.choices(shares, weights=[w for _, _, w in shares])[0][1])
                         tnm = ["", "", ""]
                         spread = False
                         if staged(code, d):
@@ -243,6 +274,8 @@ def tumours(G, files, rnd):
                                 tnm = [fixed or rnd.choices(T, weights=T_SHARE[spread])[0], rnd.choices(N, weights=N_SHARE[spread])[0], mm]
                         makro = rnd.choices(MAKRO, weights=MAKRO_SHARE)[0]
                         wm = list(MIKRO_SHARE[spread])
+                        if tnm[0] == "AZCD10":
+                            wm[0] = 0                        # no sample from a primary tumour that was not found
                         if not spread and tnm[1] in ("", N[0]):
                             wm[1] = 0                        # no sample from a metastasis when the tumour has not spread
                         mikro = rnd.choices(MIKRO, weights=wm)[0]
@@ -286,11 +319,12 @@ def checks(G, files, rows):
         assert p in there[y] or (dead is not None and dead[:4] == d[:4] and dead >= d and p in there[y - 1]), f"{FILE}: {p} was not alive in the town on the day of diagnosis"
         assert r[c["C_STATUS"]] == ("90" if dead is not None else ""), f"{FILE}: C_STATUS disagrees with DOD"
         assert r[c["C_KOMMUNE"]] in {f"{int(t[p]):03d}" for t in (there[y], there[y - 1]) if p in t}, f"{FILE}: municipality is not one the person lived in that year"
+        assert not (r[c["C_TNM_T"]] == "AZCD10" and r[c["C_MIKROGRUNDLAG"]] == MIKRO[0]), f"{FILE}: a sample from a primary tumour that was not found"
         if r[c["C_MIKROGRUNDLAG"]] == MIKRO[1]:
             assert r[c["C_TNM_M"]] == M[1] or r[c["C_TNM_N"]] not in ("", N[0]), f"{FILE}: a sample from a metastasis of a tumour that has not spread"
         assert code in ICD and ICD[code][0] <= d <= ICD[code][1], f"{FILE}: {code} is not a code in use on {d}"
         g = group_of(code, s)
-        assert g in CODES[s], f"{FILE}: {code} for a person of sex {s}"
+        assert g in CODES[s] and code in CODES[s][g], f"{FILE}: {code} for a person of sex {s}"
         groups[(p, g)] += 1
         t, n, m = r[c["C_TNM_T"]], r[c["C_TNM_N"]], r[c["C_TNM_M"]]
         if staged(code, d):
@@ -302,5 +336,17 @@ def checks(G, files, rows):
         assert r[c["C_MAKROGRUNDLAG"]] in MAKRO and in_use("C_MAKROGRUNDLAG", r[c["C_MAKROGRUNDLAG"]], d), f"{FILE}: C_MAKROGRUNDLAG is not a code in use"
         assert r[c["C_MIKROGRUNDLAG"]] in MIKRO and in_use("C_MIKROGRUNDLAG", r[c["C_MIKROGRUNDLAG"]], d), f"{FILE}: C_MIKROGRUNDLAG is not a code in use"
     assert all(n == 1 for n in groups.values()), f"{FILE}: a person with two tumours in the same group"
+    # the sites inside a group: in three groups with several sites the shares lie near the published ones (all years together)
+    got = Counter()
+    for r in rows:
+        s = person[r[c["K_CPRNR"]]][1]
+        got[(s, group_of(r[c["C_ICD10"]], s), SITE_OF[r[c["C_ICD10"]]])] += 1
+    for s in (1, 2):
+        for g in ("urinary", "head_neck", "other"):
+            n = sum(v for (ss, gg, _), v in got.items() if (ss, gg) == (s, g))
+            tot = sum(sum(K["sites"][k][SEX[s]][str(min(y, LAST))] for y in range(G.Y0, G.Y1 + 1)) for k in SITES[s][g])
+            for k in SITES[s][g]:
+                share = sum(K["sites"][k][SEX[s]][str(min(y, LAST))] for y in range(G.Y0, G.Y1 + 1)) / tot
+                assert abs(got[(s, g, k)] - n * share) <= 5 * (n * share * (1 - share)) ** 0.5 + 3, f"{FILE}: {K['sites'][k]['name']} has {got[(s, g, k)]} tumours of {n} in its group where about {n * share:.0f} are expected"
     want = sum(expected(G, files).values())
     assert abs(len(rows) - want) <= 5 * want ** 0.5, f"{FILE}: {len(rows)} tumours where about {want:.0f} are expected"

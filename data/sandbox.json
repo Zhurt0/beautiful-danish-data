@@ -1,5 +1,5 @@
 {
- "version": "0.7.1",
+ "version": "0.7.2",
  "seed": 20080101,
  "start": 10000,
  "years": [
@@ -25,7 +25,7 @@
   "KRSI": 6835,
   "KRKO": 467,
   "REAL": 42307,
-  "T_TUMOR": 1397
+  "T_TUMOR": 1398
  },
  "n_files": 261,
  "tables": {
@@ -1807,7 +1807,7 @@
     [
      "C_ICD10",
      "ICD10 koden",
-     "The diagnosis: ICD-10 code with a D in front, five characters (DC509 is breast cancer, not specified). Always a code the documentation lists as in use on the day of diagnosis. How many tumours there are in each of the yearly report's groups of cancers follows the published numbers; STYLISED: within a group every code is equally likely."
+     "The diagnosis: ICD-10 code with a D in front, five characters (DC509 is breast cancer, not specified). Always a code the documentation lists as in use on the day of diagnosis. How many tumours there are in each of the yearly report's groups of cancers follows the published numbers, and so does the primary site within the group (tongue, kidney, bladder ...); STYLISED: within a site every code is equally likely."
     ],
     [
      "C_TNM_T",
