@@ -645,6 +645,14 @@ td.num, .sb-table th:nth-child(n+9) { text-align: right; font-variant-numeric: t
 .sb-reg { max-width: none; margin-bottom: 12px; }
 .sb-reg summary code { margin-right: 6px; }
 .sb-reg table td:first-child { white-space: nowrap; }
+.sb-stats.sb-code { grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 56rem; }
+.sb-stats.sb-code > div { justify-content: flex-end; }
+.sb-h3 { margin: 26px 0 8px; }
+.sb-bench { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 18px; margin: 0 0 18px; }
+.sb-bench figure { margin: 0; }
+.sb-bench img { display: block; width: 100%; height: auto; border: 1px solid var(--border-color); border-radius: 6px; background: #fff; }
+.sb-bench figcaption { font-size: 0.9rem; color: var(--secondary-color); margin-top: 7px; }
+@media (max-width: 760px) { .sb-bench { grid-template-columns: 1fr; } .sb-stats.sb-code { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .sb-limits { margin: 0 0 14px 1.2em; max-width: 72ch; }
 .sb-limits li { margin-bottom: 6px; }
 @media (max-width: 700px) { .sb-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); } }

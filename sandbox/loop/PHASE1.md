@@ -1,6 +1,6 @@
 # Phase 1 report: how far is the sandbox from five papers' code?
 
-21 December 2026. Branch `claude/sandbox-loop`. Measurement only: the generator, the data, the downloads and the site are unchanged, and nothing is planted.
+21 December 2026. Measurement only: the generator, the data and the downloads are unchanged, and nothing is planted. A short summary of this report was added to the sandbox page afterwards, at Rentian's request.
 
 ## In short
 

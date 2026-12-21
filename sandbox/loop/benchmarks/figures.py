@@ -49,9 +49,14 @@ def ref(ax, x=None, y=None, text=None):
         ax.axhline(y, color=SOFT, linewidth=1.3, linestyle=(0, (6, 4)), zorder=1)
 
 
+WEB = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(HERE))), "files", "sandbox")   # the site shows the published town
+
+
 def save(fig, name):
     path = os.path.join(HERE, "figures", name + ".png")
     fig.savefig(path, dpi=200)
+    if name.endswith("_published") and os.path.isdir(WEB):
+        fig.savefig(os.path.join(WEB, "benchmark-" + name[:-len("_published")].replace("_", "-") + ".png"), dpi=130)
     plt.close(fig)
     print("wrote", os.path.relpath(path, os.path.dirname(os.path.dirname(HERE))))
 

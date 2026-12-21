@@ -2090,6 +2090,25 @@ SB_LIMITS = [
 ]
 _SBU = ROOT / "sandbox" / "usage.json"
 SB_USAGE = json.loads(_SBU.read_text()) if _SBU.exists() else None
+# How the sandbox stands against real code (made by sandbox/loop): five papers' build code read line by line
+_SBL = ROOT / "sandbox" / "loop"
+SB_LOOP = None
+if (_SBL / "scoreboard.json").exists() and (_SBL / "definitions_summary.json").exists():
+    _b, _d = json.loads((_SBL / "scoreboard.json").read_text())["papers"], json.loads((_SBL / "definitions_summary.json").read_text())
+    _r = [round(100 * v["pass_rate_of_register_statements"]) for v in _b.values()]
+    SB_LOOP = {"papers": len(_b), "low": min(_r), "high": max(_r), "defs": _d["definitions"], "computes": _d["computes"],
+               "conditions": sum(v["conditions"] for v in _b.values()), "alive": sum(v["conditions_alive"] for v in _b.values())}
+SB_REPORT = "https://github.com/Zhurt0/beautiful-danish-data/blob/main/sandbox/loop/PHASE1.md"
+SB_BENCH = [
+    ("child-penalty", "Earnings of mothers and fathers around the birth of a first child",
+     "A first child. Mothers' earnings fall in the birth year and the next, which is the leave the simulation gives them, and then nearly return."),
+    ("firm-movers", "Wages of people who change workplace, by the pay level of the workplace left and joined",
+     "A new workplace. Moving to a better-paying workplace raises wages no more than moving to a worse-paying one."),
+    ("job-loss", "Earnings and prescriptions around the loss of a long-held job",
+     "A lost job. Earnings do not drop when the job is lost. The slow drift in this town is chance: averaged over 20 towns, earnings move by less than 5%."),
+    ("bunching", "Number of wage earners around the top-tax threshold",
+     "The top-tax threshold. Wage earners do not bunch at it."),
+]
 
 
 SB_NAME = "Datamark"   # the sandbox's own name, with a subtitle in English and in Danish
@@ -2242,7 +2261,7 @@ def build_sandbox():
     )
     out += nav("sandbox.html")
     L = S["lights"]
-    jump = "".join(f'<a href="#{i}">{e(l)}</a>' for i, l in (("fit", "Next to Denmark"), ("lives", "One person"), ("files", "The files"), ("usage", "What papers use"), ("limits", "Limits")))
+    jump = "".join(f'<a href="#{i}">{e(l)}</a>' for i, l in (("fit", "Next to Denmark"), ("lives", "One person"), ("files", "The files"), ("usage", "What papers use"), ("code", "Against real code"), ("limits", "Limits")) if i != "code" or SB_LOOP)
     out += f"""    <section class="hero sb-hero">
         <div class="container hero-grid">
             <div class="hero-text intro">
@@ -2384,6 +2403,28 @@ def build_sandbox():
         </div>
     </section>
 """
+    code = ""
+    if SB_LOOP:
+        K = SB_LOOP
+        ks = [(str(K["papers"]), "Papers checked"), (f"{K['low']}–{K['high']}%", "Register statements that would run"),
+              (f"{K['computes']} / {K['defs']}", "Derived variables that compute"), (f"{K['alive']} / {K['conditions']}", "Conditions that fire")]
+        kst = "".join(f"<div><dt>{e(l)}</dt><dd>{v}</dd></div>" for v, l in ks)
+        figs = "".join(f"""                <figure><a href="files/sandbox/benchmark-{k}.png"><img src="files/sandbox/benchmark-{k}.png" width="1170" height="754" loading="lazy" alt="{e(alt)}"></a><figcaption>{e(cap)}</figcaption></figure>
+""" for k, alt, cap in SB_BENCH)
+        code = f"""    <section class="section" id="code">
+        <div class="container">
+            <h2 class="section-title">Against real code</h2>
+            <p class="blurb">The test of a sandbox is whether code written for the real registers runs on it. The code that builds the data of {K['papers']} papers on this site was read line by line and checked against the files. It was read, not run: Stata and SAS are not available here.</p>
+            <dl class="stats sb-stats sb-code">{kst}</dl>
+            <p class="blurb">No script runs to its end yet. The usual first stop is a file from before {y0} or a variable under an older name. About half the conditions never fire, because the sandbox has no duplicates, no missing values and none of the odd codes that cleaning code is written for. The next versions work on these gaps.</p>
+            <h3 class="sb-h3">Four designs, nothing planted</h3>
+            <p class="blurb">Four well-known research designs were run on the town as it is. Apart from parental leave around a birth, no effect has been built in, so each should find nothing lasting. If your own code finds an effect, it is chance.</p>
+            <div class="sb-bench">
+{figs}            </div>
+            <p class="note">The reading of the code is imperfect: in a check of 101 sampled facts 94 were right, and about one in five of the cleaning steps in the code were missed. The <a href="{SB_REPORT}" target="_blank" rel="noopener">full report</a> has the tables and the same figures averaged over 20 towns built with other seeds.</p>
+        </div>
+    </section>
+"""
     tabs = ", ".join(S["tables"])
     got = date.fromisoformat(S["retrieved"])
     got = f"{got.day} {got:%B} {got.year}"
@@ -2397,7 +2438,7 @@ def build_sandbox():
             <p class="note">Both downloads also list the municipalities with their region and Statistics Denmark's group of municipalities (capital, metropolitan, provincial, commuter or rural). Merge it on <code>KOM</code> to split anything into urban and rural.</p>
         </div>
     </section>
-{usage}    <section class="section" id="limits">
+{usage}{code}    <section class="section" id="limits">
         <div class="container">
             <h2 class="section-title">What it does not do yet</h2>
             <ul class="sb-limits">
