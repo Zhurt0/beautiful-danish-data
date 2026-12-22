@@ -1,11 +1,22 @@
-"""The acceptance tests of the planted effect (sandbox/PLANTED_TESTS.md, tests 1 to 9). A failure stops the release.
+"""The acceptance tests of the planted effect (sandbox/PLANTED_TESTS.md, tests 1 to 9, and test 6b of
+sandbox/PLANTED_AMENDMENTS.md). A failure stops the release.
 
 The published seed is built twice in a scratch folder, through sandbox/loop/seeds.py so that sandbox/out, the zips and
 data/sandbox.json are left alone: once with the switch off (DATAMARK_PLANT=0, the null town) and once as planted.json says.
 
 Run: python3 sandbox/check_planted.py <scratch folder> [--reuse]      (two builds, about two minutes; --reuse keeps towns already there)
-While planted.json says "on": false only test 1 applies: the generator must still write the town of sandbox/null_md5.json."""
-import csv, hashlib, json, os, re, subprocess, sys
+While planted.json says "on": false only test 1 applies: the generator must still write the town of sandbox/null_md5.json.
+
+Test 6 failed as written on the published seed and is recorded so (Amendment 1); it is still run and printed here. Test 6b
+replaces it as the test of recovery that decides the release. It is run alone, one seed or several at a time:
+
+     python3 sandbox/check_planted.py <scratch folder> --6b <seed> [<seed> ...] [--planted <file>] [--reuse] [--keep]
+
+Only the four seeds fixed in sandbox/planted_amendments.json count, and the published seed may be run for the record (it was
+seen before 6b was written and does not count); any other seed is refused. --planted names a planted.json to build with
+(the calibrated one, while the committed one still says "on": false). Each seed is built twice (about two minutes); the
+towns of the four seeds are deleted afterwards unless --keep is given. Results go to sandbox/planted_6b_results.json."""
+import csv, hashlib, inspect, json, os, re, shutil, subprocess, sys
 from collections import defaultdict
 from multiprocessing import Pool
 
@@ -17,11 +28,15 @@ SAME = ("BEF", "UDDA", "DOD", "LMDB", "KRSI", "KRAF", "KRKO", "KRAN", "T_TUMOR",
 WEALTH = ("BANKAKT", "KURSAKT", "OBLAKT", "PANTAKT", "KOEJD", "BANKGAELD", "OBLGAELD", "PANTGAELD", "EJENDOMSVURDERING", "QAKTIVF_NY05", "QPASSIVN", "FORMREST_NY05", "INDESTPI")
 MEN_SAME = ("LOENMV_13", "PERINDKIALT_13", "SKATMVIALT_13", "DISPON_13")
 DOCS = ("planted_child_penalty.csv",)                                                                       # documentation that only the planted town has
+AMEND = json.load(open(os.path.join(HERE, "planted_amendments.json")))
+T6B = AMEND["amendments"][0]["test_6b"]
+SEEDS_6B = T6B["seeds"]                                                                                     # the four seeds on which test 6b is judged
+RESULTS_6B = os.path.join(HERE, "planted_6b_results.json")
 SEED = int(re.search(r'VERSION, N0, SEED = "[^"]+", [\d_]+, (\d+)', open(os.path.join(HERE, "generate.py")).read()).group(1))
 
 
 def _build(job):
-    scratch, kind, seed, reuse = job
+    scratch, kind, seed, reuse, planted = job
     import seeds
     town = os.path.join(scratch, kind, f"seed_{seed}")
     if reuse and os.path.exists(os.path.join(town, "data", "sandbox.json")):
@@ -31,14 +46,24 @@ def _build(job):
         os.environ["DATAMARK_PLANT"] = "0"
     else:
         os.environ.pop("DATAMARK_PLANT", None)
-    return seeds.build(os.path.join(scratch, kind), seed)
+    return seeds.build(os.path.join(scratch, kind), seed, planted=planted)
 
 
-def towns(scratch, seeds_, kinds=("null", "planted"), reuse=False):
-    """Build the towns asked for, at most four at a time. Returns {(kind, seed): built without an error}."""
-    jobs = [(scratch, k, s, reuse) for s in seeds_ for k in kinds]
+def results_6b():
+    return json.load(open(RESULTS_6B))["seeds"] if os.path.exists(RESULTS_6B) else {}
+
+
+def towns(scratch, seeds_, kinds=("null", "planted"), reuse=False, planted=None, for_6b=False):
+    """Build the towns asked for, at most four at a time. Returns {(kind, seed): built without an error}.
+    planted: a planted.json as a dictionary, used in place of sandbox/planted.json (seeds.build).
+    A planted town of one of the four seeds of test 6b is built by test 6b only, until 6b has a result for that seed:
+    nobody is to see such a town before the test has been run on it (PLANTED_AMENDMENTS.md, Amendment 1)."""
+    early = [s for s in seeds_ if s in SEEDS_6B and "planted" in kinds and not for_6b and str(s) not in results_6b()]
+    if early:
+        sys.exit(f"seeds {early} are kept unseen for test 6b (sandbox/PLANTED_AMENDMENTS.md): run  check_planted.py <scratch> --6b {' '.join(map(str, early))}  first")
+    jobs = [(scratch, k, s, reuse, planted) for s in seeds_ for k in kinds]
     with Pool(min(4, len(jobs))) as p:
-        return dict(zip([(k, s) for _, k, s, _ in jobs], p.map(_build, jobs)))
+        return dict(zip([(k, s) for _, k, s, _, _ in jobs], p.map(_build, jobs)))
 
 
 def out(scratch, kind, seed=SEED):
@@ -64,7 +89,102 @@ def g5(a):   # the age groups in which generate.py deals incomes
     return "80-00" if a >= 80 else f"{a // 5 * 5}-{a // 5 * 5 + 4}"
 
 
+def estimator_hash():
+    """The benchmark's event study and the planted value it reads from the key, as code: test 6b is judged with the functions
+    as they stood when it was written (the hash is in planted_amendments.json)."""
+    import designs
+    return hashlib.sha256("".join(inspect.getsource(getattr(designs, f)) for f in T6B["estimator"]["functions"]).encode()).hexdigest()
+
+
+def test_6b(scratch, seed, doc, reuse=False, keep=False):
+    """Test 6b on one seed (PLANTED_AMENDMENTS.md, Amendment 1): the benchmark's event study as it stands (child_penalty with
+    its own outcome and sample), planted town minus null town of the same seed, at event time 10, against the planted value
+    of that same sample from the answer key. Returns the result; writes it into sandbox/planted_6b_results.json."""
+    from sbdata import SB
+    from designs import child_penalty
+    kappa = [e for e in doc["effects"] if e["parameter"] == "kappa"][0]["value"]
+    counts = seed in SEEDS_6B
+    r = {"seed": seed, "counts": counts, "status": "one of the four seeds of test 6b" if counts else "the published seed: seen before test 6b was written; reported, does not count",
+         "kappa": kappa, "tolerance": T6B["tolerance"]}
+    built = towns(scratch, [seed], reuse=reuse, planted=doc, for_6b=True)
+    N, P = out(scratch, "null", seed), out(scratch, "planted", seed)
+    town = os.path.dirname(os.path.dirname(P))
+    same_code = estimator_hash() == T6B["estimator"]["sha256"]
+    if not all(built.values()):
+        r.update(passed=False, why="a town did not build: " + str({k: v for (k, _), v in built.items()}))
+    else:
+        used = [e for e in json.load(open(os.path.join(town, "sandbox", "planted.json")))["effects"] if e["parameter"] == "kappa"][0]["value"]
+        n, p = md5s(N), md5s(P)
+        bef = [f for f in n if f.startswith("BEF")]
+        keys = [f for f in os.listdir(os.path.join(town, "files", "sandbox")) if f.endswith("-answer-key.csv") and not f.startswith(".")]
+        # the pair must be a pair: same people and births, one town without the effect, one with this kappa and one answer key
+        pair_ok = used == kappa and all(n[f] == p.get(f) for f in bef) and "planted_child_penalty.csv" in p and "planted_child_penalty.csv" not in n and len(keys) == 1
+        if seed == SEED:
+            base = json.load(open(os.path.join(HERE, "null_md5.json")))["files"]
+            pair_ok = pair_ok and base == n
+        est = {"null": child_penalty(SB(N)), "planted": child_penalty(SB(P))}
+        t = est["planted"]["t"].index(T6B["event_time"])
+        truth = est["planted"].get("planted")
+        if truth is None or "planted" in est["null"] or not pair_ok:
+            r.update(passed=False, why=f"the two towns are not a null and a planted town of the same seed with kappa {kappa} (kappa in the planted town: {used}; {len(bef)} BEF files, {sum(n[f] != p.get(f) for f in bef)} differ; answer keys beside the planted town: {len(keys)})")
+        else:
+            paired = est["planted"]["penalty"][t] - est["null"]["penalty"][t]
+            key = truth["penalty"][t]
+            r.update(estimate_planted=est["planted"]["penalty"][t], estimate_null=est["null"]["penalty"][t], paired=paired, key=key, difference=paired - key,
+                     mothers=est["planted"]["women"]["n"][t], fathers=est["planted"]["men"]["n"][t], mothers_with_a_load=truth["mothers_with_a_load"][t],
+                     estimator_as_fixed=same_code, passed=bool(abs(paired - key) <= T6B["tolerance"] and same_code))
+            if not same_code:
+                r["why"] = "the functions of sandbox/loop/benchmarks/designs.py named in planted_amendments.json are not the ones test 6b was fixed with"
+    res = {"what": "Results of test 6b (sandbox/PLANTED_AMENDMENTS.md, Amendment 1), written by check_planted.py --6b; do not edit. The plant is released only if the test passes on each of the four seeds.",
+           "seeds_that_count": SEEDS_6B, "seeds": results_6b()}
+    res["seeds"][str(seed)] = r
+    json.dump(res, open(RESULTS_6B, "w"), indent=1)
+    if "paired" in r:
+        print(f"  test 6b, seed {seed} ({r['status']}): {'pass' if r['passed'] else 'FAIL'} | event study of ERHVERVSINDK_13, every first birth, parents aged 20 to 45, year {T6B['event_time']}: penalty {r['estimate_planted']:.4f} in the planted town, "
+              f"{r['estimate_null']:.4f} in the null town, paired {r['paired']:.4f}; the key says {r['key']:.4f} for this sample; difference {r['difference']:+.4f} (allowed {T6B['tolerance']}); {r['mothers']} mothers ({r['mothers_with_a_load']} with a load) "
+              f"and {r['fathers']} fathers at year {T6B['event_time']}; kappa {kappa}; estimator as fixed: {same_code}", flush=True)
+    else:
+        print(f"  test 6b, seed {seed}: FAIL | {r['why']}", flush=True)
+    if counts and not keep:
+        for kind in ("null", "planted"):
+            shutil.rmtree(os.path.join(scratch, kind, f"seed_{seed}"), ignore_errors=True)
+    return r
+
+
+def verdict_6b(kappa):
+    """Passed on each of the four seeds, with the kappa given? Returns (verdict, sentence)."""
+    got = results_6b()
+    run = [s for s in SEEDS_6B if str(s) in got and got[str(s)]["kappa"] == kappa]
+    ok = [s for s in run if got[str(s)]["passed"]]
+    if len(run) < len(SEEDS_6B):
+        return False, f"not run yet with kappa {kappa} on seeds {[s for s in SEEDS_6B if s not in run]}" + (f"; passed on {ok}, failed on {[s for s in run if s not in ok]}" if run else "")
+    return len(ok) == len(SEEDS_6B), f"seeds {SEEDS_6B}: passed on {ok}, failed on {[s for s in run if s not in ok]}" + ("" if len(ok) == len(SEEDS_6B) else ". The stop rule applies: the plant is not released")
+
+
+def main_6b():
+    scratch, args = sys.argv[1], sys.argv[2:]
+    seeds_ = []
+    for a in args[args.index("--6b") + 1:]:
+        if a.startswith("--"):
+            break
+        seeds_.append(int(a))
+    path = args[args.index("--planted") + 1] if "--planted" in args else os.path.join(HERE, "planted.json")
+    doc = json.load(open(path))
+    kappa = [e for e in doc["effects"] if e["parameter"] == "kappa"][0]["value"]
+    if not doc.get("on") or not kappa:
+        sys.exit(f"{path} plants nothing (on: {doc.get('on')}, kappa {kappa}): test 6b needs the planted town. Give the calibrated file with --planted.")
+    other = [s for s in seeds_ if s not in SEEDS_6B + [SEED]]
+    if other or not seeds_:
+        sys.exit(f"test 6b is judged on seeds {SEEDS_6B} only (the published seed {SEED} may be run for the record); refused: {other or 'no seed given'}")
+    rs = [test_6b(scratch, s, doc, "--reuse" in args, "--keep" in args) for s in seeds_]
+    ok, said = verdict_6b(kappa)
+    print(f"test 6b: {'PASS' if ok else 'not passed'} | {said}")
+    sys.exit(0 if all(r["passed"] for r in rs) else 1)
+
+
 def main():
+    if "--6b" in sys.argv:
+        main_6b()
     scratch, reuse = sys.argv[1], "--reuse" in sys.argv
     doc = json.load(open(os.path.join(HERE, "planted.json")))
     on = bool(doc.get("on"))
@@ -184,7 +304,7 @@ def main():
         sb = SB(folder)
         est[kind] = child_penalty(sb, sb.panel("IND", None, ["PNR", "LOENMV_13"]).rename(columns={"LOENMV_13": "Y"}), births=(b0, b1), ages=None)
     paired = est["planted"]["penalty"][15] - est["null"]["penalty"][15]
-    test(6, abs(paired - value) <= 0.03, f"event study of LOENMV_13, first births {b0} to {b1}, year {t10}: penalty {est['planted']['penalty'][15]:.4f} in the planted town, {est['null']['penalty'][15]:.4f} in the null town, "
+    test("6 (as written; recorded as FAILED on the published seed in PLANTED_AMENDMENTS.md, Amendment 1)", abs(paired - value) <= 0.03, f"event study of LOENMV_13, first births {b0} to {b1}, year {t10}: penalty {est['planted']['penalty'][15]:.4f} in the planted town, {est['null']['penalty'][15]:.4f} in the null town, "
                                          f"paired {paired:.4f}; the key says {value:.4f}; difference {paired - value:+.4f} (allowed 0.03); {est['planted']['women']['n'][15]} mothers and {est['planted']['men']['n'][15]} fathers at year {t10}")
 
     # 7. the constants file, no planted number in generate.py, every entry named in the README
@@ -216,8 +336,15 @@ def main():
     test(9, untouched and before, f"planted_tests.json was added in commit {added[-1][:7] if added else 'none'}; it, PLANTED_TESTS.md and null_md5.json are unchanged since: {untouched}; "
                                   f"kappa first has a value in {'commit ' + first[:7] if first else 'the working copy only (not committed yet)'}, after that commit: {before}")
 
-    failed = [n for n, ok in res if not ok]
-    print("all acceptance tests pass" if not failed else f"FAILED: tests {failed}")
+    # 6b. recovery on the benchmark's own sample, on four seeds nobody had seen planted (Amendment 1): run with --6b, read here
+    ok6b, said = verdict_6b(e["value"])
+    test("6b", ok6b, said + f" (results: {os.path.basename(RESULTS_6B)}; run with --6b)")
+
+    # Test 6 keeps its result as written and is listed apart: by the owner's decision of 22 December 2026 test 6b decides the release.
+    failed = [n for n, ok in res if not ok and not str(n).startswith("6 ")]
+    six = [ok for n, ok in res if str(n).startswith("6 ")][0]
+    print(f"test 6 as written: {'pass' if six else 'FAILED (Amendment 1); test 6b stands in its place'}")
+    print("all acceptance tests that decide the release pass" if not failed else f"FAILED: tests {failed}")
     json.dump({"tests": [{"test": n, "pass": ok} for n, ok in res], "key_value": value, "paired_estimate": paired}, open(os.path.join(scratch, "check_planted.json"), "w"), indent=1)
     sys.exit(1 if failed else 0)
 

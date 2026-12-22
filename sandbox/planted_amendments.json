@@ -1,0 +1,201 @@
+{
+ "what": "Amendments to the tests of the planted child penalty (planted_tests.json, PLANTED_TESTS.md, null_md5.json), which stay as committed in e91ea05 and are not edited. Each amendment is committed before the thing it fixes is run. Read by check_planted.py.",
+ "written_on": "2026-12-22",
+ "decided_by": "the owner, on 22 December 2026",
+ "amends": {
+  "files": [
+   "sandbox/planted_tests.json",
+   "sandbox/PLANTED_TESTS.md"
+  ],
+  "fixed_in_commit": "e91ea05d6776624e99502b5f8e7b5ed0b4eb813f",
+  "planting_code_in_commit": "fe40eb946907cc34376bea8bd656f92028d92bda"
+ },
+ "amendments": [
+  {
+   "id": 1,
+   "title": "Acceptance test 6 is recorded as failed as written; test 6b and its unseen seeds are fixed before it is run",
+   "test_6": {
+    "as_written": "6. Recovery: on the published seed, the paired estimate (planted minus null) of the earnings penalty at year 10, on the key's sample and LOENMV_13, is within 0.03 of the key's value (chosen). If it is not, the estimator and the key measure different things; do not publish until it is understood.",
+    "verdict": "FAILED",
+    "result_on_the_published_seed": {
+     "seed": 20080101,
+     "kappa": 0.252539,
+     "generator_version": "0.11.1",
+     "outcome": "IND.LOENMV_13",
+     "sample": "first births 2008 to 2015, no limit on the parents' age, event times -5 to 10",
+     "estimate_planted": 0.013,
+     "estimate_null": -0.1311,
+     "paired": 0.1441,
+     "key": 0.1933,
+     "difference": -0.0492,
+     "allowed": 0.03,
+     "mothers_at_year_10": 371,
+     "fathers_at_year_10": 379,
+     "standard_error_of_the_mothers_coefficient_at_year_10": 0.1003,
+     "computed_by": "the pass that wrote this amendment, on a pair of towns it built on the published seed with the committed generator (fe40eb9) and the calibrated planted.json of the builder; the builder and two reviewers report the same paired estimate and key value"
+    },
+    "reason": "On first births 2008 to 2015 every person-year of the sample from 2015 on lies at or after the birth (2,324 rows in 2016 to 2025, none before the birth). The age and year dummies of the event study are then estimated from parents who already carry the effect, and absorb part of it. The key compares each mother with herself without her load and has no such loss.",
+    "diagnostic": {
+     "what": "The exact per-mother gap (key wages minus wages, planted town) of the same sample put through the same regression, as a share of the mean key wage at year 10 (DKK 399,281)",
+     "event_time_dummies_only": 0.1933,
+     "with_the_age_and_year_dummies_of_the_event_study": 0.1529,
+     "reading": "With the effect known exactly for every mother, the benchmark's regression returns 0.1529 of the 0.1933 on this sample. The shortfall is the sample's, not the plant's."
+    }
+   },
+   "test_6b": {
+    "committed_before_it_was_run": true,
+    "statement": "Recovery on the benchmark's own sample: for each of the four seeds, the event study of the benchmark as it stands (child_penalty() of sandbox/loop/benchmarks/designs.py with its default arguments) is run on the planted town and on the null town of the same seed; the penalty at event time 10 in the planted town minus the penalty at event time 10 in the null town must lie within 0.03 of the planted value that the answer key gives for that same sample at event time 10. It must hold on each of the four seeds.",
+    "outcome": "IND.ERHVERVSINDK_13, in kroner, zeros and negative values included",
+    "sample": {
+     "parents": "every person of BEF (any year) who is the MOR_ID or the FAR_ID of at least one person of BEF",
+     "event": "the calendar year of the earliest FOED_DAG among those children (the first child seen in BEF); no limit on the year of the birth",
+     "age_at_birth": [
+      20,
+      45
+     ],
+     "age_at_birth_is": "event year minus the parent's year of birth, both ends included",
+     "rows": "the parent's IND person-years 2008 to 2025 at event times -5 to 10 (event time = year of the IND file minus event year); unbalanced"
+    },
+    "estimate": "Separately for men and for women: least squares of the outcome on a dummy for each event time (event time -1 left out), a dummy for each age (year minus year of birth) and for each year, and a constant. Counterfactual at an event time: the mean prediction of the women's regression without the event-time dummies. Penalty at event time t = (men's coefficient - women's coefficient) / women's counterfactual. Paired estimate = penalty at event time 10 in the planted town minus the same in the null town (DATAMARK_PLANT=0) of the same seed.",
+    "key_value": "Over the women of that same sample at event time 10 in the planted town: sum of gap / (sum of ERHVERVSINDK_13 + sum of gap), where gap = LOENMV_13_WITHOUT_HER_LOAD - LOENMV_13 from the answer key and 0 for a woman-year the key does not list. No regression. (designs.py: out['planted']['penalty'] at event time 10.)",
+    "event_time": 10,
+    "tolerance": 0.03,
+    "passes_on_a_seed_if": "absolute value of (paired estimate - key value) is at most 0.03, both towns built to the end, the BEF files of the two towns are identical, and the estimator is the one fixed here",
+    "required": "on each of the four seeds",
+    "stop_rule": "If test 6b fails on any one of the four seeds, the plant is not released.",
+    "kappa_as_calibrated": 0.252539,
+    "kappa_note": "Test 6b is run with the kappa that is to be released, the same on all four seeds. As calibrated it is 0.252539 (runs/scratch_plant/planted_calibrated.json; not committed yet). If kappa, the planting code of generate.py or the estimator is changed after 6b has been run on a seed, that result no longer stands and the seed has been seen: a new amendment with new unseen seeds is then needed.",
+    "estimator": {
+     "file": "sandbox/loop/benchmarks/designs.py",
+     "as_of_commit": "fe40eb946907cc34376bea8bd656f92028d92bda",
+     "functions": [
+      "child_penalty",
+      "answer_key",
+      "people",
+      "ols",
+      "dummies"
+     ],
+     "sha256": "cea2f451ca798409784028416c7652de5fa8f80b347b2754eff880e743b4ce3e",
+     "sha256_of": "the source text of the five functions, joined in this order (inspect.getsource)"
+    },
+    "seeds": [
+     4,
+     5,
+     6,
+     7
+    ],
+    "how_the_seeds_were_chosen": "From the 20 seeds known to build (1 3 4 5 6 7 8 11 12 14 16 17 18 19 21 23 24 25 26 27), leave out every seed on which a planted town has been built or looked at; take the four lowest numbers that remain.",
+    "seeds_seen": [
+     {
+      "seed": 20080101,
+      "by": "the builder (14 calibration builds and the provisional results), all three reviewers (folders honesty, purpose, code), the pass that worked in the folder verify, and the pass that wrote this amendment (to test the code of 6b)",
+      "source": "runs/scratch_plant/calibrate.log; runs/review/v012/code/plant.log, plant2.log, inst.log, cal.log; runs/review/v012/purpose/build.py; runs/review/v012/verify/plant.log, k1.log, k2.log"
+     },
+     {
+      "seed": 1,
+      "by": "the reviewer in the folder code and the pass in the folder verify",
+      "source": "runs/review/v012/code/plant_1.log; runs/review/v012/verify/plant_1.log; findings C-C1 and C-C2 quote its key value, hours and wage rate"
+     },
+     {
+      "seed": 3,
+      "by": "the reviewer in the folder code and the pass in the folder verify",
+      "source": "runs/review/v012/code/plant_3.log; runs/review/v012/verify/plant_3.log; finding C-C2 quotes its key value"
+     }
+    ],
+    "seeds_seen_how_established": "From the build logs and scripts in runs/scratch_plant and runs/review/v012, read on 22 December 2026. The folders runs/seeds and runs/seeds071 hold towns of earlier versions, built before any planting code existed.",
+    "seeds_still_unseen_and_not_used": [
+     8,
+     11,
+     12,
+     14,
+     16,
+     17,
+     18,
+     19,
+     21,
+     23,
+     24,
+     25,
+     26,
+     27
+    ],
+    "published_seed": {
+     "seed": 20080101,
+     "counts": false,
+     "status": "seen before this test was written; reported, does not count",
+     "estimate_planted": 0.13,
+     "estimate_null": -0.0639,
+     "paired": 0.1939,
+     "key": 0.1976,
+     "difference": -0.0037,
+     "mothers_at_year_10": 862,
+     "mothers_with_a_load_at_year_10": 770,
+     "fathers_at_year_10": 845,
+     "computed_by": "check_planted.py --6b 20080101, run by the pass that wrote this amendment; first seen by the builder and the reviewers before the test existed"
+    },
+    "run_with": "python3 sandbox/check_planted.py <scratch folder> --6b <seed> [<seed> ...] --planted <the calibrated planted.json>",
+    "results_file": "sandbox/planted_6b_results.json",
+    "guard": "check_planted.towns() refuses to build a planted town of seeds 4, 5, 6 or 7 for anything but test 6b until 6b has a result for that seed. measure_planted.py lists seeds 1, 3, 4, 5 and builds through towns(), so it stops at seeds 4 and 5 until 6b has been run on them."
+   }
+  },
+  {
+   "id": 2,
+   "title": "The planted and the null town are paired in IND only: rows 2 and 3 are printed with their noise",
+   "changes_a_band": false,
+   "changes_a_verdict_rule": false,
+   "claim_of_the_reviewers": "Findings C-C1 and B-P5: everything drawn in jobs() is redrawn for everybody, so 'planted minus null' is paired in wages but not in hours.",
+   "verified": true,
+   "verified_how": {
+    "in_the_code": "generate.py at fe40eb9: jobs() goes through everyone with wages in one loop and takes every draw from the one stream RJ (separations, the new workplace, days, a second job, and the noise of pay per hour in hourly()). The plant changes which women have wages and how much, so the number and order of the draws change, and from the first such woman on every later person gets other draws, men included. Hours are wages divided by that pay per hour (hours = amount / hourly(p, y)).",
+    "on_the_published_seed": {
+     "men_IND_man_years": 74048,
+     "of_them_with_another_LOENMV_13": 0,
+     "men_IDAN_man_years_in_both_towns": 48844,
+     "of_them_with_the_same_total_LOENTIMER": 11725,
+     "share_the_same": 0.24,
+     "computed_by": "the pass that wrote this amendment, on its own pair of towns (seed 20080101, kappa 0.252539)"
+    }
+   },
+   "consequence": "PLANTED_TESTS.md calls reading P 'same people and births'. That holds: BEF and the wages, total income, tax and disposable income of every man are identical. It does not hold for jobs: hours, workplaces and pay per hour are a new draw for everybody. The paired estimates of rows 2 (hours) and 3 (wage rate), and row 4 built from them, therefore carry noise that the pairing does not remove.",
+   "what_stays": "The bands of rows 2, 3 and 4, the reading of each row, the rule that rows 2 and 3 are judged on the published seed, and the named test.",
+   "from_now_on": [
+    "Rows 2 and 3 are each printed together with the fathers' coefficient for the same outcome: the men's event-time-10 coefficient of the same event study as a share of the men's counterfactual, planted town minus null town, same seed. The plant does not touch men, so this difference is noise from the redraw: the noise floor.",
+    "Rows 2 and 3 are each printed with the mean and the standard error (standard deviation over the seed pairs divided by the square root of their number) of the paired estimate over the seed pairs built.",
+    "The page says in words when a verdict cannot be told from noise."
+   ],
+   "cannot_be_told_from_noise_when": "the distance from the published seed's value to the nearer end of the band is smaller than the absolute value of the fathers' coefficient (planted minus null) for that outcome on the published seed",
+   "cannot_be_told_note": "This wording rule is chosen by the pass that wrote the amendment, after the published seed's values were seen; it changes no verdict, only what is said beside it. The owner may replace it.",
+   "published_seed_seen": {
+    "hours": {
+     "row": 2,
+     "paired": 0.0519,
+     "planted": 0.1125,
+     "null": 0.0606,
+     "band": [
+      0.049,
+      0.194
+     ],
+     "fathers_planted_minus_null": -0.0087,
+     "distance_to_the_nearer_band_end": 0.0029
+    },
+    "wage_rate": {
+     "row": 3,
+     "paired": 0.143,
+     "planted": 0.0398,
+     "null": -0.1032,
+     "band": [
+      0.046,
+      0.182
+     ],
+     "fathers_planted_minus_null": 0.0251,
+     "distance_to_the_nearer_band_end": 0.039
+    },
+    "wages_for_comparison": {
+     "fathers_planted_minus_null": 0.0
+    },
+    "computed_by": "the pass that wrote this amendment; the same numbers as findings A-M1 and C-C1"
+   },
+   "not_done_here": "measure_planted.py, PLANTED_RESULTS.md, the README and the page are not changed in this commit; the printing described here is still to be written."
+  }
+ ]
+}
