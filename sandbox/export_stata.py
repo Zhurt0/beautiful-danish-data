@@ -4,28 +4,38 @@ Reads sandbox/out/*.csv (made by generate.py) and writes one .dta per file: lowe
 the register and the year (bef2008.dta), text, numbers and dates stored as in generate.py, and Statistics Denmark's labels
 as variable labels. Each file is read back and compared with the CSV before it is zipped.
 
-Run: python3 sandbox/export_stata.py      (needs pandas)"""
-import datetime as _dt, json, os, re, sys, zipfile
+Run: python3 sandbox/export_stata.py      (needs pandas)
+
+The files are independent, so they are written by several processes at once (half the cores; --workers changes it, and
+--workers 1 needs the least memory). The result does not depend on the number of processes.
+
+A build outside the repository: --src (folder of CSVs), --out (folder for the .dta files), --zip (the zip) and --meta (the
+sandbox.json of that build: types, labels, version), or DATAMARK_STATA_SRC, _OUT, _ZIP, _META and _WORKERS in the
+environment. The number of files and the size of the zip are noted in sandbox.json only for the repository's own folders
+or when --meta is given."""
+import argparse, datetime as _dt, json, os, re, shutil, zipfile
+from concurrent.futures import ProcessPoolExecutor
 from datetime import datetime
+from multiprocessing import get_context
 
 import pandas as pd
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-sys.path.insert(0, HERE)
-S = json.load(open(os.path.join(ROOT, "data", "sandbox.json")))
-TYPES = S["types"]
 STAMP = datetime(2026, 1, 1)
-LABEL = {(reg, v[0]): v[1] for reg, d in S["schema"].items() for v in d["vars"]}
+S, TYPES, LABEL = {}, {}, {}   # filled by load(), in the main process and in each worker
+
+
+def load(meta):
+    S.update(json.load(open(meta)))
+    TYPES.update(S["types"])
+    LABEL.update({(reg, v[0]): v[1] for reg, d in S["schema"].items() for v in d["vars"]})
 
 
 def stata_name(name):
     """BEF200812 -> bef2008, IDAN2008 -> idan2008: register and year, as most code builds the file name."""
     m = re.fullmatch(r"([A-Z_]+)(\d{4})(\d{2})?", name)
     return m.group(1).lower() + m.group(2)
-
-
-EARLY = set()   # date variables written as numbers of days (see frame)
 
 
 def as_dates(path, names, which):
@@ -39,6 +49,8 @@ def as_dates(path, names, which):
 
 
 def frame(path):
+    """The CSV as a data frame, and the names of its date variables that are written as numbers of days."""
+    early = set()
     df = pd.read_csv(path, dtype=str, keep_default_na=False)
     for c in df.columns:
         k = TYPES[c]
@@ -46,9 +58,9 @@ def frame(path):
             df[c] = df[c].astype(str)
         elif k == "date" and (df[c].str[:4].where(df[c] != "", "9999") < "1700").any():
             # a date before 1678 does not fit pandas' dates (ANM_SLUTDATO has 1599-12-31): days since 1 January 1960,
-            # as Stata counts them, and main() gives the variable its %td format in the file afterwards
+            # as Stata counts them, and export() gives the variable its %td format in the file afterwards
             df[c] = df[c].map(lambda v: (_dt.date.fromisoformat(v) - _dt.date(1960, 1, 1)).days if v else None).astype("float64")
-            EARLY.add(c.lower())
+            early.add(c.lower())
         elif k == "date":
             df[c] = pd.to_datetime(df[c].where(df[c] != "", None), format="%Y-%m-%d")
         else:
@@ -57,37 +69,62 @@ def frame(path):
                 df[c] = x.astype("float64")
             else:
                 df[c] = pd.to_numeric(x.astype("int64"), downcast="integer")
-    return df
+    return df, early
+
+
+def export(job):
+    """One register file: CSV in, .dta out, read back and compared. Runs in a worker; returns the name of the file."""
+    src, out, f = job
+    name = f[:-4]
+    df, early = frame(os.path.join(src, f))
+    n_rows, cols = len(df), list(df.columns)
+    dates = {c.lower(): "td" for c in cols if TYPES[c] == "date" and c.lower() not in early}
+    reg = re.match(r"[A-Z_]+", name).group(0)
+    labels = {c.lower(): LABEL[(reg, c)][:80] for c in cols}
+    df.columns = [c.lower() for c in cols]
+    target = os.path.join(out, stata_name(name) + ".dta")
+    df.to_stata(target, write_index=False, version=118, convert_dates=dates, variable_labels=labels, data_label=f"DST sandbox {S['version']}: made-up data", time_stamp=STAMP)   # fixed stamp: the same input gives the same files
+    if early:
+        as_dates(target, [c.lower() for c in cols], early)
+    back = pd.read_stata(target, convert_dates=not early)   # read it back: same shape, same names, same first and last person
+    assert len(back) == n_rows and list(back.columns) == [c.lower() for c in cols], f
+    first = back.iloc[0, 0], back.iloc[-1, 0]
+    assert (str(first[0]), str(first[1])) == (str(df.iloc[0, 0]), str(df.iloc[-1, 0])), f
+    return os.path.basename(target)
+
+
+def options():
+    env = os.environ.get
+    p = argparse.ArgumentParser(description="Write the sandbox's CSVs as Stata files and zip them.")
+    p.add_argument("--src", default=env("DATAMARK_STATA_SRC"), help="folder of CSVs (sandbox/out)")
+    p.add_argument("--out", default=env("DATAMARK_STATA_OUT"), help="folder for the .dta files (sandbox/out_stata); .dta files already there are removed")
+    p.add_argument("--zip", default=env("DATAMARK_STATA_ZIP"), help="the zip (files/sandbox/dst-sandbox-v<version>-stata.zip)")
+    p.add_argument("--meta", default=env("DATAMARK_STATA_META"), help="the build's sandbox.json (data/sandbox.json)")
+    p.add_argument("--workers", type=int, default=int(env("DATAMARK_STATA_WORKERS") or max(1, (os.cpu_count() or 2) // 2)), help="processes at once (half the cores)")
+    o = p.parse_args()
+    if o.workers < 1:
+        p.error("--workers must be 1 or more")
+    if (o.src or o.out) and not (o.src and o.out and o.zip):
+        p.error("give --src, --out and --zip together, so that a build elsewhere does not overwrite the repository's files")
+    return o
 
 
 def main():
-    out = os.path.join(HERE, "out_stata")
+    o = options()
+    note = bool(o.meta) or not (o.src or o.out or o.zip)   # a build elsewhere leaves the repository's sandbox.json alone
+    meta = o.meta or os.path.join(ROOT, "data", "sandbox.json")
+    load(meta)
+    src = o.src or os.path.join(HERE, "out")
+    out = o.out or os.path.join(HERE, "out_stata")
+    zpath = o.zip or os.path.join(ROOT, "files", "sandbox", f"dst-sandbox-v{S['version']}-stata.zip")
+    files = [f for f in sorted(os.listdir(src)) if re.fullmatch(r"[A-Z_]+\d{4,6}\.csv", f)]
     os.makedirs(out, exist_ok=True)
     for f in os.listdir(out):
-        if not f.startswith("."):    # on an exFAT drive macOS keeps a ._ file beside each file and removes it with the file
+        if f.endswith(".dta") and not f.startswith("."):    # on an exFAT drive macOS keeps a ._ file beside each file and removes it with the file
             os.remove(os.path.join(out, f))
-    src = os.path.join(HERE, "out")
-    done = []
-    for f in sorted(os.listdir(src)):
-        name = f[:-4]
-        if not re.fullmatch(r"[A-Z_]+\d{4,6}", name):
-            continue
-        df = frame(os.path.join(src, f))
-        n_rows, cols = len(df), list(df.columns)
-        dates = {c.lower(): "td" for c in cols if TYPES[c] == "date" and c.lower() not in EARLY}
-        reg = re.match(r"[A-Z_]+", name).group(0)
-        labels = {c.lower(): LABEL[(reg, c)][:80] for c in cols}
-        df.columns = [c.lower() for c in cols]
-        target = os.path.join(out, stata_name(name) + ".dta")
-        df.to_stata(target, write_index=False, version=118, convert_dates=dates, variable_labels=labels, data_label=f"DST sandbox {S['version']}: made-up data", time_stamp=STAMP)   # fixed stamp: the same input gives the same files
-        early = EARLY & {c.lower() for c in cols}
-        if early:
-            as_dates(target, [c.lower() for c in cols], early)
-        back = pd.read_stata(target, convert_dates=not early)   # read it back: same shape, same names, same first and last person
-        assert len(back) == n_rows and list(back.columns) == [c.lower() for c in cols], f
-        first = back.iloc[0, 0], back.iloc[-1, 0]
-        assert (str(first[0]), str(first[1])) == (str(df.iloc[0, 0]), str(df.iloc[-1, 0])), f
-        done.append(os.path.basename(target))
+    # map() returns the names in the order of the sorted list, whichever process finishes first: the zip's order is fixed
+    with ProcessPoolExecutor(o.workers, mp_context=get_context("spawn"), initializer=load, initargs=(meta,)) as pool:
+        done = list(pool.map(export, [(src, out, f) for f in files]))
     # the list of municipalities, with region and Statistics Denmark's group (1 capital ... 5 rural), to merge on kom
     kom = pd.read_csv(os.path.join(src, "kom.csv"), dtype=str, keep_default_na=False)
     kom.columns = [c.lower() for c in kom.columns]
@@ -112,13 +149,18 @@ Variable names are in lower case. Text, numbers and dates are stored the way pub
 dates are Stata daily dates (%td). Variable labels are Statistics Denmark's. The CSV download has the same content,
 with the official dataset names (BEF200812) and upper-case variable names, and lists every variable in variables.csv.
 """
-    zpath = os.path.join(ROOT, "files", "sandbox", f"dst-sandbox-v{S['version']}-stata.zip")
     with zipfile.ZipFile(zpath, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
         z.writestr(zipfile.ZipInfo(f"dst-sandbox-v{S['version']}-stata/README.txt", date_time=(2026, 1, 1, 0, 0, 0)), readme, zipfile.ZIP_DEFLATED, 9)
         for name in done:
-            z.writestr(zipfile.ZipInfo(f"dst-sandbox-v{S['version']}-stata/{name}", date_time=(2026, 1, 1, 0, 0, 0)), open(os.path.join(out, name), "rb").read(), zipfile.ZIP_DEFLATED, 9)
+            path = os.path.join(out, name)
+            info = zipfile.ZipInfo(f"dst-sandbox-v{S['version']}-stata/{name}", date_time=(2026, 1, 1, 0, 0, 0))
+            info.compress_type, info._compresslevel, info.file_size = zipfile.ZIP_DEFLATED, 9, os.path.getsize(path)
+            with open(path, "rb") as r, z.open(info, "w") as w:    # from disk, a megabyte at a time
+                shutil.copyfileobj(r, w, 1 << 20)
     S["stata"] = {"files": len(done) - 1, "zip_mb": round(os.path.getsize(zpath) / 1e6, 1)}   # register files, without the list of municipalities
-    json.dump(S, open(os.path.join(ROOT, "data", "sandbox.json"), "w"), ensure_ascii=False, indent=1)
+    if note:
+        with open(meta, "w") as w:
+            json.dump(S, w, ensure_ascii=False, indent=1)
     print("Stata files:", len(done), "| zip", S["stata"]["zip_mb"], "MB |", done[0], "...", done[-1])
 
 
