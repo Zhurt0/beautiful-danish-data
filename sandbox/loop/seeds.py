@@ -20,7 +20,7 @@ def build(scratch, seed):
     new, n = re.subn(r'(VERSION, N0, SEED = "[^"]+", [\d_]+, )\d+', rf"\g<1>{seed}", src)
     assert n == 1, "the seed line of generate.py was not found"
     open(os.path.join(town, "sandbox", "generate.py"), "w").write(new)
-    for f in ("calibration.json", "classifications.json", "conformance.json", "README.md", "more_registers.py", "calibration_more.json", "more_codes.json", "dst_variables.json", "cancer_register.py", "cancer.json", "grades_register.py", "grades.json"):
+    for f in ("calibration.json", "classifications.json", "conformance.json", "README.md", "more_registers.py", "calibration_more.json", "more_codes.json", "dst_variables.json", "cancer_register.py", "cancer.json", "grades_register.py", "grades.json", "pensions_register.py", "pensions.json"):
         link = os.path.join(town, "sandbox", f)
         if not os.path.lexists(link):
             os.symlink(os.path.join(SB, f), link)

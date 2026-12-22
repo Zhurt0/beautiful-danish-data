@@ -105,6 +105,7 @@ version 0.7 ras2008.dta, bfl2008.dta, firm2008.dta, krsi2008.dta, kraf2008.dta, 
 t_tumor{S['years'][1]}.dta (the cancer register, one file for all years).
 From version 0.9 kran2008.dta (reported offences; no end date is 31dec1599, as in the real register).
 From version 0.10 udfk2026.dta (school grades, one file for all school years; the real file is udfk202607).
+From version 0.11 pensform2014.dta to pensform2025.dta (pension wealth, one row per scheme; the real register starts in 2014).
 kom.dta lists the municipalities with their region and Statistics Denmark's group of municipalities (komgrp: 1 capital,
 2 metropolitan, 3 provincial, 4 commuter, 5 rural); merge it on kom to split anything into urban and rural.
 Variable names are in lower case. Text, numbers and dates are stored the way published replication code treats them;

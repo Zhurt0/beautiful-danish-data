@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teaching | Beautiful Danish Data</title>
+    <meta name="description" content="Classroom exercises that rebuild well-known papers on Danish register data with Datamark, a made-up town in files shaped like the research registers of Statistics Denmark. The first exercise is the child penalty.">
+    <meta name="author" content="Rentian Zhu">
+    <link rel="canonical" href="https://zhurt0.github.io/beautiful-danish-data/teaching.html">
+    <link rel="alternate" hreflang="en" href="https://zhurt0.github.io/beautiful-danish-data/teaching.html">
+    <link rel="alternate" hreflang="zh-Hans" href="https://zhurt0.github.io/beautiful-danish-data/zh/teaching.html">
+    <link rel="alternate" hreflang="x-default" href="https://zhurt0.github.io/beautiful-danish-data/teaching.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Beautiful Danish Data">
+    <meta property="og:title" content="Teaching | Beautiful Danish Data">
+    <meta property="og:description" content="Classroom exercises that rebuild well-known papers on Danish register data with Datamark, a made-up town in files shaped like the research registers of Statistics Denmark. The first exercise is the child penalty.">
+    <meta property="og:url" content="https://zhurt0.github.io/beautiful-danish-data/teaching.html">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="css/styles.css?v=c31af399">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <div class="container head-row">
+            <div class="brand">
+                <p class="eyebrow"><a href="https://zhurt0.github.io/rentianzhu/">Rentian Zhu</a> &rsaquo; Useful links</p>
+                <h1><a href="index.html">Beautiful Danish Data</a> <span class="beta" title="Beta version: the list is still being checked and extended">Beta</span></h1>
+                <p class="tagline">A field guide to economics published with Danish administrative data</p>
+            </div>
+            <div class="head-right">
+                <p class="lang-switch"><span class="cur">EN</span><a href="zh/teaching.html" lang="zh-Hans" hreflang="zh-Hans">中文</a></p>
+                <nav aria-label="Pages">
+                    <ul><li><a href="index.html">Summary</a></li><li><a href="sandbox.html">Sandbox</a></li><li><a href="teaching.html" class="active">Teaching</a></li><li class="more"><details><summary>Registers</summary><ul><li><a href="lifecycle.html">Life course</a></li><li><a href="survey.html">Survey</a></li><li><a href="variables.html">Variables</a></li><li><a href="samples.html">Data & samples</a></li></ul></details></li><li class="more"><details><summary>Economists</summary><ul><li><a href="papers.html">Papers</a></li><li><a href="network.html">Author network</a></li><li><a href="schools.html">Places and fields</a></li><li><a href="publication.html">Publication analysis</a></li><li><a href="ideas.html">Ideas to work on</a></li></ul></details></li></ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+    <script>document.addEventListener('click', function (ev) { document.querySelectorAll('nav details[open]').forEach(function (d) { if (!d.contains(ev.target)) d.removeAttribute('open'); }); });</script>
+    <section class="section intro">
+        <div class="container">
+            <h2 class="section-title">Teaching</h2>
+            <p>This part of the site is for the classroom. Each exercise takes one well-known paper on Danish register data and asks students to rebuild its main result with their own code. They do this on <a href="sandbox.html">Datamark</a>, the made-up town of this site, because the real registers can only be opened at Statistics Denmark. It is for teachers of applied economics, and for students who want to learn how register data are used before they have access to them.</p>
+            <p class="note">Datamark is a made-up town. Nobody in it exists. What you find in it is not evidence about Denmark. The exercise teaches the method; the paper tells you the result.</p>
+        </div>
+    </section>
+    <section class="section idea" id="child-penalty">
+        <div class="container">
+            <h3 class="idea-title"><span class="idea-n">1</span>The child penalty</h3>
+            <p>When people have their first child, what happens to the earnings of mothers and of fathers, and does the gap between them close again? In Denmark it does not: the paper finds that ten years after the first child, children have put women 19.4 percent behind men in earnings (p. 189, and Figure 1 on p. 190). This is the effect of children as the paper estimates it, not the plain difference in pay between women and men.</p>
+            <div class="selection">
+                <dl>
+                    <div><dt>Paper</dt><dd translate="no"><a href="papers.html#kleven2019">Kleven, Landais and Søgaard (2019)</a>, &ldquo;Children and Gender Inequality: Evidence from Denmark&rdquo;, <em>American Economic Journal: Applied Economics</em> 11(4): 181&ndash;209. <a href="https://doi.org/10.1257/app.20180010" target="_blank" rel="noopener">doi:10.1257/app.20180010</a></dd></div>
+                    <div><dt>Method</dt><dd>An event study. For each parent, years are counted from the birth of the first child: year 0 is the year of the birth, year &minus;1 the year before. Earnings in each of these years are compared with year &minus;1, for mothers and for fathers apart, after taking out what age and the calendar year explain (equation 1, pp. 187&ndash;188). The child penalty is the gap that opens between fathers and mothers, as a share of what mothers would have earned without the child (equation 2, p. 188).</dd></div><div><dt>Registers used</dt><dd><code>BEF</code>, the population register: who is whose child, dates of birth, sex. <code>IND</code>, the income register: wages of the year before tax (<code>LOENMV_13</code>).</dd></div><div><dt>Not as in the paper</dt><dd>The paper has all of Denmark and keeps only parents who are seen in every year from 5 before the birth to 10 after (p. 187). A town of 10,000 people is too small for that rule, so the exercise uses every year it has for each parent. The handout lists the other differences.</dd></div><div><dt>What to expect</dt><dd>Not the paper&rsquo;s result, unless the version of Datamark you use says that this result was put into it. A box in the handout says what its version shows and gives numbers to check your code against.</dd></div><div><dt>Time</dt><dd>90 minutes in class, and half a page of writing as homework.</dd></div><div><dt>You need</dt><dd>Stata, a first course in regression, and the Datamark download.</dd></div>
+                </dl>
+            </div>
+            <p class="dl"><a class="dl-btn" href="files/teaching/child-penalty/handout.pdf" download>Handout</a><a class="dl-btn" href="files/teaching/child-penalty/student.do" download>Stata file to complete</a><a class="dl-btn" href="files/sandbox/dst-sandbox-v0.11-stata.zip" download>The data: Datamark for Stata</a></p>
+            <p class="muted">The data are the same files as on the Sandbox page: version 0.11, 65.4 MB. The check numbers in the handout are for version 0.11; on another version your numbers will differ.</p>
+        </div>
+    </section>
+    <section class="section" id="course">
+        <div class="container">
+            <h2 class="section-title">How to use this in a course</h2>
+            <p class="blurb">An exercise fills one session of 90 minutes: about 60 for the code and 20 for the discussion. Students get a handout, a Stata file that loads the data and leaves four steps for them to write, and the Datamark download. The file stops with a message at the first step that is not finished or not right. They hand in their code file, which must run from the raw files to the figure, the figure, and half a page on what they found, how sure they are, and where their steps differ from the paper.</p>
+            <p class="blurb">Run the exercise yourself before class, on the version of Datamark your students will download. Solutions and notes for teachers are not published here.</p>
+        </div>
+    </section>
+    <section class="section" id="honest">
+        <div class="container">
+            <h2 class="section-title">What Datamark can and cannot show</h2>
+            <p class="blurb">Datamark is made up. Its people, their children, their jobs and their wages are written by a computer program that was given published tables of Statistics Denmark. No data about real people were used.</p>
+            <p class="blurb">An effect is in Datamark only if the program put it there. The <a href="sandbox.html">Sandbox page</a> says what the current version holds. Finding such an effect is a good sign for your code, not proof that it is right. It tells you nothing about Denmark: for that, read the paper.</p>
+            <p class="blurb">The town is also small. With 10,000 people an estimate moves a lot by chance, and an effect can be hard to see even when it is there. Saying how sure you are is part of every exercise.</p>
+        </div>
+    </section>
+    <footer>
+        <div class="container">
+            <p>Maintained by <a href="https://zhurt0.github.io/rentianzhu/">Rentian Zhu</a>, Copenhagen Business School. Summaries are my own reading of each paper. Corrections and additions are welcome as pull requests on <a href="https://github.com/Zhurt0/beautiful-danish-data" target="_blank" rel="noopener">GitHub</a>.</p>
+        </div>
+    </footer>
+</body>
+</html>

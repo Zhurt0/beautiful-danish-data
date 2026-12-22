@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>教学 | Beautiful Danish Data</title>
+    <meta name="description" content="课堂练习：用 Datamark 复现基于丹麦登记数据的知名论文。Datamark 是一个虚构的小镇，文件结构与丹麦统计局的研究用登记数据一致。第一个练习是生育惩罚。">
+    <meta name="author" content="Rentian Zhu">
+    <link rel="canonical" href="https://zhurt0.github.io/beautiful-danish-data/zh/teaching.html">
+    <link rel="alternate" hreflang="en" href="https://zhurt0.github.io/beautiful-danish-data/teaching.html">
+    <link rel="alternate" hreflang="zh-Hans" href="https://zhurt0.github.io/beautiful-danish-data/zh/teaching.html">
+    <link rel="alternate" hreflang="x-default" href="https://zhurt0.github.io/beautiful-danish-data/teaching.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Beautiful Danish Data">
+    <meta property="og:locale" content="zh_CN">
+    <meta property="og:title" content="教学 | Beautiful Danish Data">
+    <meta property="og:description" content="课堂练习：用 Datamark 复现基于丹麦登记数据的知名论文。Datamark 是一个虚构的小镇，文件结构与丹麦统计局的研究用登记数据一致。第一个练习是生育惩罚。">
+    <meta property="og:url" content="https://zhurt0.github.io/beautiful-danish-data/zh/teaching.html">
+    <link rel="stylesheet" href="../css/styles.css?v=c31af399">
+</head>
+<body>
+    <header>
+        <div class="container head-row">
+            <div class="brand">
+                <p class="eyebrow"><a href="https://zhurt0.github.io/rentianzhu/">Rentian Zhu</a> &rsaquo; 实用链接</p>
+                <h1><a href="index.html">Beautiful Danish Data</a> <span class="beta" title="测试版：清单仍在核对和扩充">测试版</span></h1>
+                <p class="tagline">用丹麦行政登记数据做出来的经济学研究：一份指南</p>
+            </div>
+            <div class="head-right">
+                <p class="lang-switch"><a href="../teaching.html" lang="en" hreflang="en">EN</a><span class="cur">中文</span></p>
+                <nav aria-label="Pages">
+                    <ul><li><a href="index.html">概览</a></li><li><a href="sandbox.html">沙盒</a></li><li><a href="teaching.html" class="active">教学</a></li><li class="more"><details><summary>登记数据</summary><ul><li><a href="lifecycle.html">生命历程</a></li><li><a href="survey.html">调查</a></li><li><a href="variables.html">变量</a></li><li><a href="samples.html">数据与样本</a></li></ul></details></li><li class="more"><details><summary>经济学家</summary><ul><li><a href="papers.html">论文</a></li><li><a href="network.html">作者网络</a></li><li><a href="schools.html">地点与领域</a></li><li><a href="publication.html">发表分析</a></li><li><a href="ideas.html">研究选题</a></li></ul></details></li></ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+    <script>document.addEventListener('click', function (ev) { document.querySelectorAll('nav details[open]').forEach(function (d) { if (!d.contains(ev.target)) d.removeAttribute('open'); }); });</script>
+    <section class="section intro">
+        <div class="container">
+            <h2 class="section-title">教学</h2>
+            <p>网站的这一部分是为课堂准备的。每个练习选一篇基于丹麦登记数据的知名论文，请学生自己写代码，把论文的主要结果重新做出来。练习在本站的虚构小镇 <a href="sandbox.html">Datamark</a> 上完成，因为真实的登记库只能在丹麦统计局打开。它面向讲授应用经济学的教师，也面向还没有数据权限、想先学会怎么用登记数据的学生。</p>
+            <p class="note">Datamark 是一个虚构的小镇，里面的人都不存在。在这里得到的结果不是关于丹麦的证据。练习教的是方法；结果请看论文。</p>
+        </div>
+    </section>
+    <section class="section idea" id="child-penalty">
+        <div class="container">
+            <h3 class="idea-title"><span class="idea-n">1</span>生育惩罚</h3>
+            <p>人们有了第一个孩子之后，母亲和父亲的劳动收入各发生什么变化？两者之间的差距还会合上吗？在丹麦不会：论文发现，第一个孩子出生十年后，孩子使女性的劳动收入比男性落后 19.4%（第 189 页，以及第 190 页的图 1）。这是论文估计出的“孩子的影响”，不是男女收入的直接差距。</p>
+            <div class="selection">
+                <dl>
+                    <div><dt>论文</dt><dd translate="no"><a href="papers.html#kleven2019">Kleven, Landais and Søgaard (2019)</a>, &ldquo;Children and Gender Inequality: Evidence from Denmark&rdquo;, <em>American Economic Journal: Applied Economics</em> 11(4): 181&ndash;209. <a href="https://doi.org/10.1257/app.20180010" target="_blank" rel="noopener">doi:10.1257/app.20180010</a></dd></div>
+                    <div><dt>方法</dt><dd>事件研究法。对每位家长，以第一个孩子出生的那一年为起点来数年份：出生当年是第 0 年，前一年是第 &minus;1 年。先扣除年龄和日历年份能解释的部分，再把这些年份的劳动收入逐年与第 &minus;1 年相比，母亲和父亲分开做（公式 1，第 187&ndash;188 页）。生育惩罚就是父亲与母亲之间拉开的差距，表示为它占母亲在没有孩子时本应挣到的收入的比例（公式 2，第 188 页）。</dd></div><div><dt>所用登记库</dt><dd><code>BEF</code>，人口登记库：谁是谁的孩子、出生日期、性别。<code>IND</code>，收入登记库：当年的税前工资（<code>LOENMV_13</code>）。</dd></div><div><dt>与论文不同之处</dt><dd>论文用的是全丹麦的数据，并且只保留从孩子出生前 5 年到出生后 10 年每一年都能观察到的家长（第 187 页）。一个 10,000 人的小镇太小，用不了这条规则，所以练习使用每位家长现有的全部年份。其余差别列在讲义里。</dd></div><div><dt>会看到什么</dt><dd>不会是论文的结果，除非你所用的 Datamark 版本写明已把这一结果放了进去。讲义里有一个方框，说明它对应的版本会显示什么，并给出用来核对代码的数字。</dd></div><div><dt>用时</dt><dd>课堂上 90 分钟，另有半页文字作为课后作业。</dd></div><div><dt>需要准备</dt><dd>Stata，学过一门入门的回归课程，以及下载好的 Datamark。</dd></div>
+                </dl>
+            </div>
+            <p class="dl"><a class="dl-btn" href="../files/teaching/child-penalty/handout.pdf" download>讲义</a><a class="dl-btn" href="../files/teaching/child-penalty/student.do" download>待完成的 Stata 文件</a><a class="dl-btn" href="../files/sandbox/dst-sandbox-v0.11-stata.zip" download>数据：Datamark（Stata 格式）</a></p>
+            <p class="muted">数据与沙盒页上的文件相同：0.11 版，65.4 MB。讲义里的核对数字对应 0.11 版；换一个版本，你的数字会不一样。</p>
+        </div>
+    </section>
+    <section class="section" id="course">
+        <div class="container">
+            <h2 class="section-title">怎样用在课程里</h2>
+            <p class="blurb">一个练习占一次 90 分钟的课：大约 60 分钟写代码，20 分钟讨论。学生拿到一份讲义、一个 Stata 文件（它读入数据，留下四步由学生自己写），以及 Datamark 的下载文件。文件运行到第一个没写完或写得不对的步骤就会停下，并给出提示。要交的是：自己的代码文件（必须能从原始文件一直运行到出图）、那张图，以及半页文字，写明发现了什么、有多大把握、自己的步骤在哪些地方与论文不同。</p>
+            <p class="blurb">上课前请自己先把练习做一遍，用的是学生将要下载的那一版 Datamark。参考答案和教师说明不在本站公布。</p>
+        </div>
+    </section>
+    <section class="section" id="honest">
+        <div class="container">
+            <h2 class="section-title">Datamark 能说明什么，不能说明什么</h2>
+            <p class="blurb">Datamark 是虚构的。里面的人、他们的孩子、工作和工资，都由一个计算机程序写出来，程序拿到的只有丹麦统计局公布的表格。没有用到任何真实个人的数据。</p>
+            <p class="blurb">Datamark 里的效应，只有程序放进去的才会有。<a href="sandbox.html">沙盒页</a>写明当前版本里有什么。找到这样的效应，对你的代码是个好迹象，但不能证明代码没错。它不能说明丹麦的任何情况：想了解丹麦，请读论文。</p>
+            <p class="blurb">小镇也很小。只有 10,000 人，估计值会因为偶然而有很大波动，即使效应确实存在，也可能不容易看出来。说明自己有多大把握，是每个练习的一部分。</p>
+        </div>
+    </section>
+    <footer>
+        <div class="container">
+            <p>由哥本哈根商学院的 <a href="https://zhurt0.github.io/rentianzhu/">Rentian Zhu（朱任天）</a> 维护。摘要是我本人对每篇论文的理解；欢迎在 <a href="https://github.com/Zhurt0/beautiful-danish-data" target="_blank" rel="noopener">GitHub</a> 上提交 pull request 更正或补充。中文版说明：论文标题、作者、期刊、数据集名称和变量定义保留原文；摘要等内容译自英文版，如有出入以英文版为准。</p>
+        </div>
+    </footer>
+</body>
+</html>

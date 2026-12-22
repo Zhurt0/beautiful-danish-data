@@ -1,5 +1,5 @@
 {
- "version": "0.10",
+ "version": "0.11",
  "seed": 20080101,
  "start": 10000,
  "years": [
@@ -7,7 +7,7 @@
   2025
  ],
  "people_ever": 11752,
- "zip_mb": 58.1,
+ "zip_mb": 64.6,
  "rows": {
   "BEF": 189764,
   "UDDA": 146759,
@@ -27,9 +27,10 @@
   "KRKO": 467,
   "REAL": 42307,
   "T_TUMOR": 1398,
-  "UDFK": 56089
+  "UDFK": 56089,
+  "PENSFORM": 320995
  },
- "n_files": 280,
+ "n_files": 292,
  "tables": {
   "FOLK1A": {
    "title": "Population at the first day of the quarter",
@@ -498,7 +499,18 @@
   "PRIVATISTER": "text",
   "KLASSETYPE": "text",
   "KLBETEGN": "text",
-  "INSTNR": "text"
+  "INSTNR": "text",
+  "INDKAAR": "number",
+  "PF_KTRAKNR_DST": "text",
+  "SSKTYPKOD": "text",
+  "CPSSKATKOD": "text",
+  "PENSDEPOTBLB": "number",
+  "ANDAKKRGUBLB": "number",
+  "ANDKOLBONUSBLB": "number",
+  "ANDSAEBONUSBLB": "number",
+  "PF_BONUS_DST": "number",
+  "PF_FORMUE": "number",
+  "PF_FORMUEX": "number"
  },
  "by_year": [
   {
@@ -2218,6 +2230,73 @@
      "INSTNR",
      "Institutionsnummer",
      "Number of the school, six characters. STYLISED and made up like IGINSTNR in UDDA: the municipality the pupil lives in on 31 December of the school year, 1 for the level, and one of two schools."
+    ]
+   ]
+  },
+  "PENSFORM": {
+   "title": "Pensionsformuer",
+   "what": "Pension wealth: one row per pension scheme of a person at a provider on 31 December; a person may have several rows. One file per year from 2014, the first year of the real register. Rows that share PF_KTRAKNR_DST are one contract; within a year's file PNR, PF_KTRAKNR_DST and CPSSKATKOD together identify a row here, and across files the year is needed too. The order of the columns is the sandbox's own, not Statistics Denmark's: refer to variables by name",
+   "files": "PENSFORM2014 ... PENSFORM2025",
+   "vars": [
+    [
+     "PNR",
+     "Personnummer",
+     "Person identifier. Everybody here is in BEF of the same year; of the real register's people one in eight (2014) to one in six (2025) is not in the population, so do not expect a full match there."
+    ],
+    [
+     "INDKAAR",
+     "Indberetningsår",
+     "The year the report is for, meaning the end of that year. Here the same in every row of a file (not verified for the real files)."
+    ],
+    [
+     "PF_KTRAKNR_DST",
+     "PF_KTRAKNR_DST",
+     "Contract number, unique across providers, as text. It replaced the older contract number in 2022 (KTRAKNR on the documentation page; the register's history and four papers' code say KONTRAKTNR); the old names are not in the file. Not verified: that KTRAKNR and KONTRAKTNR are the same variable. Made up: 99 and ten digits. STYLISED: a person has one contract at each type of company, and its number stays the same from year to year, except that every year so many contracts at pension funds, insurance companies and banks get a new number that 6 per cent of all numbers are new against the year before (9 per cent in 2025), which are the documented shares; which contracts those are is drawn at random, and their rows and amounts carry on. Not verified: the type and the form of the real numbers."
+    ],
+    [
+     "SSKTYPKOD",
+     "Selskabstype",
+     "Type of company, one letter. The value set: A ATP; D Lønmodtagernes Dyrtidsfond; F Firmapensionskasse; K Pensions- og firmapensionskasser inkl. tværgående; L Livsforsikringsselskab; P Pengeinstitut/Dyrtidsfond; T Kunstig kode for tjenestemandspensioner (2014 only). Here only A, D, K, L and P, for the published table's ATP, LD, pension funds, insurance companies and banks, matched by name. Not verified: whether LD's rows are D or P in the real files, and whether the published pension funds are K, F or both. The three papers whose code tests this variable, written for older data, test A, F, L, P and T and never K or D: run here, such code leaves out K and D (about 18 per cent of the wealth after tax) and finds no F or T."
+    ],
+    [
+     "CPSSKATKOD",
+     "Skattekode",
+     "Tax code of the scheme, two characters as text. 33, 44, 45, 81 and 82 are taxed already. Here 01 (pension paid for life), 02 and 07 (paid in instalments: insurance, bank), 03 and 08 (lump sum, not yet taxed: insurance, bank), 44 and 33 (lump sum, taxed: pension fund or insurance company, bank) and 82 (LD, taxed). 45 and 81 never occur here, so a test for them selects nothing. STYLISED: which code a kind of pension has; the published table has four kinds, the value set 26 codes, and no page links them. Not verified: 01 for ATP and 08 for money in LD that is not yet taxed."
+    ],
+    [
+     "PENSDEPOTBLB",
+     "Pensionsdepot",
+     "The amount saved in the scheme in whole kroner, without bonuses and provisions. 0 for ATP, as documented."
+    ],
+    [
+     "ANDAKKRGUBLB",
+     "Andel i akkumuleret værdiregulering",
+     "Share of accumulated value adjustment, whole kroner. Given per contract and repeated on every row of the contract: count it once per PF_KTRAKNR_DST and year, not once per row. STYLISED: half of the contracts at pension funds and insurance companies have bonuses, none at banks or LD; a contract's bonuses are a fixed share of its value, worked out from the published 29.3 per cent of all pension wealth in 2020 and used for every year (the files come out at about 29 per cent in 2020 and 22 per cent in 2025); half of a contract's bonuses are here. Not verified: that contracts at pension funds (K) have bonus amounts; three papers' code, written for older data, has none for the types F, P and T."
+    ],
+    [
+     "ANDKOLBONUSBLB",
+     "Andel i kollektiv bonus",
+     "Share of collective bonus, whole kroner, per contract and repeated on every row like ANDAKKRGUBLB. STYLISED: four tenths of a contract's bonuses. Not verified: the whole value of ATP is put here, because PENSDEPOTBLB is 0 for ATP and the documentation does not say which amount holds it."
+    ],
+    [
+     "ANDSAEBONUSBLB",
+     "Andel i særlig bonus",
+     "Share of special bonus, whole kroner, per contract and repeated on every row like ANDAKKRGUBLB. STYLISED: one tenth of a contract's bonuses."
+    ],
+    [
+     "PF_BONUS_DST",
+     "DSTs fordeling af bonusser og hensættelser på ordninger",
+     "The three bonus amounts of the contract shared out over its rows in proportion to PENSDEPOTBLB, as documented. Unlike the three, it can be summed over rows."
+    ],
+    [
+     "PF_FORMUE",
+     "Samlet pensionsformue før skat",
+     "Pension wealth of the scheme before tax: PENSDEPOTBLB + PF_BONUS_DST, as documented. For each kind of pension and type of company the average follows the published table for the year and the five-year age group, and so does the number of people who have it, except where keeping a scheme comes first. STYLISED: a scheme is kept from year to year: nobody under 60 loses one, nobody loses ATP, everybody who has earned wages has ATP, and nobody enters LD after 2014; from the age of 60 a scheme ends when the table has fewer people. Who gets a scheme and how much follow the wages the person has earned so far and their private pension income; people who are being paid a private pension come first for the schemes that pay out. No row is above ten times the average of its cell. Not verified: whether people who never earned wages have ATP; about half of them do here."
+    ],
+    [
+     "PF_FORMUEX",
+     "Samlet pensionsformue efter skat",
+     "Pension wealth of the scheme after tax: PF_FORMUE if CPSSKATKOD is 33, 44, 45, 81 or 82, otherwise 60 per cent of it, as documented. Rounded to whole kroner here."
     ]
    ]
   }
@@ -8272,7 +8351,7 @@
   }
  },
  "stata": {
-  "files": 280,
-  "zip_mb": 59.1
+  "files": 292,
+  "zip_mb": 65.4
  }
 }

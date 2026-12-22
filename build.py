@@ -2079,6 +2079,8 @@ def home_hero():
 # ---------- Sandbox: a made-up population in files shaped like the registers (made by sandbox/generate.py) ----------
 _SB = ROOT / "data" / "sandbox.json"
 SANDBOX = json.loads(_SB.read_text()) if _SB.exists() else None
+if SANDBOX:   # the Teaching page links to the Datamark download, so it exists only with the sandbox
+    NAV_MAIN.append(("teaching.html", "Teaching"))
 SB_CODE = "https://github.com/Zhurt0/beautiful-danish-data/tree/main/sandbox"
 SB_COUNT = {8: "Eight", 9: "Nine", 10: "Ten", 11: "Eleven", 12: "Twelve", 13: "Thirteen", 14: "Fourteen", 15: "Fifteen", 16: "Sixteen", 17: "Seventeen", 18: "Eighteen", 19: "Nineteen", 20: "Twenty"}
 SB_LIMITS = [
@@ -2432,6 +2434,8 @@ def build_sandbox():
                  "never": "; ".join(f"<code>{v}</code> " + ", ".join(xs) for v, xs in vals.items())},
                 {"mixed": "、".join(codes[:-1]) + " 和 " + codes[-1] if len(codes) > 1 else "".join(codes),
                  "never": "；".join(f"<code>{v}</code> 的 " + "、".join(xs) for v, xs in vals.items())}) + "</p>\n"
+        old_names = ('            <p class="muted">For <code>PENSFORM</code> the share counts today\'s names only: four of the six papers also name <code>kontraktnr</code>, which Statistics Denmark replaced by <code>PF_KTRAKNR_DST</code> in 2022, so only one paper\'s code for this register runs here as written.</p>\n'
+                     if "PENSFORM" in S["schema"] and "PENSFORM" in U["registers"] else "")
         usage = f"""    <section class="section" id="usage">
         <div class="container">
             <h2 class="section-title">What the papers use</h2>
@@ -2442,7 +2446,7 @@ def build_sandbox():
                 <tbody>{rows_u}</tbody>
             </table>
             </div>
-        </div>
+{old_names}        </div>
     </section>
 """
     code = ""
@@ -2492,6 +2496,85 @@ def build_sandbox():
                 <p class="note">{sb_src}</p>
                 <p class="note">The cancer register follows the Danish Health Data Authority's documentation of its table and its yearly reports of new cancer cases.</p>
             </details>
+        </div>
+    </section>
+"""
+    out += FOOTER
+    return out
+
+
+# ---------- Teaching: classroom exercises on Datamark ----------
+TEACH_DIR = "files/teaching/"
+TEACH_DESC = "Classroom exercises that rebuild well-known papers on Danish register data with Datamark, a made-up town in files shaped like the research registers of Statistics Denmark. The first exercise is the child penalty."
+TEACH_WARNING = "Datamark is a made-up town. Nobody in it exists. What you find in it is not evidence about Denmark. The exercise teaches the method; the paper tells you the result."
+# One entry per exercise. Text fields are HTML and are written to the page as they are; each is one key in data/zh.json (keep apostrophes out of them).
+# "files" are looked for in files/teaching/<key>/ and a button is shown only for a file that is there.
+# "box" is the version of Datamark that the check numbers in the handout belong to.
+TEACHING = [
+    {
+        "key": "child-penalty",
+        "title": "The child penalty",
+        "question": "When people have their first child, what happens to the earnings of mothers and of fathers, and does the gap between them close again? In Denmark it does not: the paper finds that ten years after the first child, children have put women 19.4 percent behind men in earnings (p. 189, and Figure 1 on p. 190). This is the effect of children as the paper estimates it, not the plain difference in pay between women and men.",
+        "paper": '<a href="papers.html#kleven2019">Kleven, Landais and Søgaard (2019)</a>, &ldquo;Children and Gender Inequality: Evidence from Denmark&rdquo;, <em>American Economic Journal: Applied Economics</em> 11(4): 181&ndash;209. <a href="https://doi.org/10.1257/app.20180010" target="_blank" rel="noopener">doi:10.1257/app.20180010</a>',
+        "rows": [
+            ("Method", "An event study. For each parent, years are counted from the birth of the first child: year 0 is the year of the birth, year &minus;1 the year before. Earnings in each of these years are compared with year &minus;1, for mothers and for fathers apart, after taking out what age and the calendar year explain (equation 1, pp. 187&ndash;188). The child penalty is the gap that opens between fathers and mothers, as a share of what mothers would have earned without the child (equation 2, p. 188)."),
+            ("Registers used", "<code>BEF</code>, the population register: who is whose child, dates of birth, sex. <code>IND</code>, the income register: wages of the year before tax (<code>LOENMV_13</code>)."),
+            ("Not as in the paper", "The paper has all of Denmark and keeps only parents who are seen in every year from 5 before the birth to 10 after (p. 187). A town of 10,000 people is too small for that rule, so the exercise uses every year it has for each parent. The handout lists the other differences."),
+            ("What to expect", "Not the paper&rsquo;s result, unless the version of Datamark you use says that this result was put into it. A box in the handout says what its version shows and gives numbers to check your code against."),
+            ("Time", "90 minutes in class, and half a page of writing as homework."),
+            ("You need", "Stata, a first course in regression, and the Datamark download."),
+        ],
+        "files": [("handout.pdf", "Handout"), ("student.do", "Stata file to complete")],
+        "box": "0.11",
+    },
+]
+
+
+def build_teaching():
+    S = SANDBOX
+    out = head("Teaching | Beautiful Danish Data", TEACH_DESC, "teaching.html")
+    out += nav("teaching.html")
+    out += f"""    <section class="section intro">
+        <div class="container">
+            <h2 class="section-title">Teaching</h2>
+            <p>This part of the site is for the classroom. Each exercise takes one well-known paper on Danish register data and asks students to rebuild its main result with their own code. They do this on <a href="sandbox.html">Datamark</a>, the made-up town of this site, because the real registers can only be opened at Statistics Denmark. It is for teachers of applied economics, and for students who want to learn how register data are used before they have access to them.</p>
+            <p class="note">{TEACH_WARNING}</p>
+        </div>
+    </section>
+"""
+    data = f'<a class="dl-btn" href="files/sandbox/dst-sandbox-v{S["version"]}-stata.zip" download>The data: Datamark for Stata</a>'
+    for n, x in enumerate(TEACHING, 1):
+        rows = "".join(f"<div><dt>{label}</dt><dd>{text}</dd></div>" for label, text in x["rows"])
+        files = "".join(f'<a class="dl-btn" href="{TEACH_DIR}{x["key"]}/{name}" download>{label}</a>'
+                        for name, label in x["files"] if (ROOT / TEACH_DIR / x["key"] / name).exists())
+        out += f"""    <section class="section idea" id="{x['key']}">
+        <div class="container">
+            <h3 class="idea-title"><span class="idea-n">{n}</span>{x['title']}</h3>
+            <p>{x['question']}</p>
+            <div class="selection">
+                <dl>
+                    <div><dt>Paper</dt><dd translate="no">{x['paper']}</dd></div>
+                    {rows}
+                </dl>
+            </div>
+            <p class="dl">{files}{data}</p>
+            <p class="muted">The data are the same files as on the Sandbox page: version {S['version']}, {S['stata']['zip_mb']} MB. The check numbers in the handout are for version {x['box']}; on another version your numbers will differ.</p>
+        </div>
+    </section>
+"""
+    out += """    <section class="section" id="course">
+        <div class="container">
+            <h2 class="section-title">How to use this in a course</h2>
+            <p class="blurb">An exercise fills one session of 90 minutes: about 60 for the code and 20 for the discussion. Students get a handout, a Stata file that loads the data and leaves four steps for them to write, and the Datamark download. The file stops with a message at the first step that is not finished or not right. They hand in their code file, which must run from the raw files to the figure, the figure, and half a page on what they found, how sure they are, and where their steps differ from the paper.</p>
+            <p class="blurb">Run the exercise yourself before class, on the version of Datamark your students will download. Solutions and notes for teachers are not published here.</p>
+        </div>
+    </section>
+    <section class="section" id="honest">
+        <div class="container">
+            <h2 class="section-title">What Datamark can and cannot show</h2>
+            <p class="blurb">Datamark is made up. Its people, their children, their jobs and their wages are written by a computer program that was given published tables of Statistics Denmark. No data about real people were used.</p>
+            <p class="blurb">An effect is in Datamark only if the program put it there. The <a href="sandbox.html">Sandbox page</a> says what the current version holds. Finding such an effect is a good sign for your code, not proof that it is right. It tells you nothing about Denmark: for that, read the paper.</p>
+            <p class="blurb">The town is also small. With 10,000 people an estimate moves a lot by chance, and an effect can be hard to see even when it is there. Saying how sure you are is part of every exercise.</p>
         </div>
     </section>
 """
@@ -2990,6 +3073,7 @@ if __name__ == "__main__":
         built["publication.html"] = build_publication()
     if SANDBOX:
         built["sandbox.html"] = build_sandbox()
+        built["teaching.html"] = build_teaching()
     # "Papers per researcher" (build_productivity) is not published for now
     variables_workbook()
     for old, new in REDIRECTS.items():   # pages that were merged into others keep working as links

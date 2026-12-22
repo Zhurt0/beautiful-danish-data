@@ -1,4 +1,4 @@
-# DST sandbox, version 0.10
+# DST sandbox, version 0.11
 
 A made-up population of 10,000 people, written out as files shaped like Statistics Denmark's research registers.
 Nobody in these files exists. The point is to let you write and test code against files with the real dataset names,
@@ -29,6 +29,7 @@ Do not use the sandbox to learn about Denmark. Results from it mean nothing.
 | `REAL2012.csv` ... `REAL2025.csv` | Mortgage-credit loans | one per borrower and loan |
 | `T_TUMOR2025.csv` | The cancer register: tumours diagnosed 2008 to 2025 | one per tumour |
 | `UDFK202607.csv` | Grades in primary and lower secondary school, school years 2007/2008 to 2024/2025 | one per pupil, school year, exam and kind of assessment |
+| `PENSFORM2014.csv` ... `PENSFORM2025.csv` | Pension wealth on 31 December, people aged 18 or more | one per pension scheme of a person at a provider |
 | `variables.csv` | Every variable, Statistics Denmark's label and what the sandbox puts there | |
 | `hfaudd_levels.csv`, `kom.csv` | Level of each education code; municipality names, regions and groups of municipalities | |
 
@@ -38,10 +39,14 @@ Comma-separated, one header row, dates as `YYYY-MM-DD`, empty field for missing.
 Every register comes as one file per year, as at Statistics Denmark. What differs is what a row covers: a person or
 a firm for the year (`BEF`, `IND`, `AKM`, `IDAP`, `UDDA`, `FIRM`), a job or a loan for the year (`IDAN`, `REAL`), a
 person's status at the end of November (`RAS`), a job in one calendar month (`BFL`), or a dated event (`LMDB`, `DOD`,
-`KRSI`, `KRAF`, `KRAN`, `T_TUMOR`), or a grade (`UDFK`). In the real registers `BEF` also comes quarterly; the sandbox writes only the file for
+`KRSI`, `KRAF`, `KRAN`, `T_TUMOR`), a grade (`UDFK`), or a pension scheme at the end of the year (`PENSFORM`). In the real registers `BEF` also comes quarterly; the sandbox writes only the file for
 December. `DOD`, `T_TUMOR` and `UDFK` are one file for all years. `UDFK202607` is the name of the real file at the end of 2026;
 it changes with every delivery, so write it in one place in the code (in Stata the file is `udfk2026.dta`). The real cancer table is `t_tumor`, with no year in its name.
-`RAS`, `BFL`, `KRSI`, `KRAF`, `KRKO`, `REAL`, `T_TUMOR` and `UDFK` have more than one row per person in a file.
+`RAS`, `BFL`, `KRSI`, `KRAF`, `KRKO`, `REAL`, `T_TUMOR`, `UDFK` and `PENSFORM` have more than one row per person in a file.
+`PENSFORM` starts in 2014, the first year of the real register; there is no file for 2008 to 2013. Its three bonus
+amounts (`ANDAKKRGUBLB`, `ANDKOLBONUSBLB`, `ANDSAEBONUSBLB`) are given per contract and repeated on every row of the
+contract, as in the real register: count them once per `PF_KTRAKNR_DST` and year, or use `PF_BONUS_DST` and `PF_FORMUE`, which can be summed.
+`PNR`, `PF_KTRAKNR_DST` and `CPSSKATKOD` identify a row within one year's file; when the files are stacked the year (`INDKAAR`) is needed too.
 
 The Stata download holds the same content as `.dta` files, shaped the way most replication code expects: variable
 names in lower case, one file per register and year named `bef2008.dta`, `ind2008.dta` and so on, dates as Stata
@@ -55,7 +60,7 @@ and rural. People settle so that each five-year age group is spread over the fiv
 table for the year, and people with more education and higher earnings potential lean towards the groups where
 education and incomes are higher. Regions (`REG`) are not steered directly, only through the municipalities. Employment
 at the end of November and unemployment follow the published rates of each group and each region.
-`files/sandbox/dst-sandbox-v0.10-dashboard.csv` holds the yearly rates shown on the page (unemployment, employment,
+`files/sandbox/dst-sandbox-v0.11-dashboard.csv` holds the yearly rates shown on the page (unemployment, employment,
 income, births, deaths, marriages, age and education), for the sandbox and for Denmark, by group and by region.
 
 ## How it is made
@@ -91,6 +96,14 @@ sets on Statistics Denmark's documentation pages, the mean grade of each exam fr
 Children and Education, the shares of the seven grades in Danish and mathematics (2010/2011 to 2014/2015), the
 difference between boys and girls (2017/2018), and StatBank table STATUSU7 (18-year-olds by their average in Danish and
 mathematics).
+
+Pension wealth (`PENSFORM`) is made by `pensions_register.py` from what `fetch_pensions.py` puts in `pensions.json`: the
+value sets of the tax code and the type of company and the rules for the amounts on Statistics Denmark's documentation
+pages (among them that bonuses were 29.3 per cent of all pension wealth in 2020, and that 6 per cent of the contract
+numbers are new in a usual year and 9 per cent in 2025), the number of rows of the real files
+from its list of datasets, and StatBank tables PENFOR20 (people with each kind of pension at each type of company and
+its sum, by age), PENFOR11 (the population, and the average, median and quartiles of a person's total), PENFOR12, LABY15
+and LIGEII8. Only PENFOR20 and the population of PENFOR11 are built on; the others are there to compare with.
 
 Variable names, labels and codes follow Statistics Denmark's research variable lists and the TIMES documentation.
 The education codes are real codes; the sex and origin codes were checked against published replication code.
@@ -225,6 +238,77 @@ This is a check of names, types and values. No package's code has been run on th
   candidates, `FAGKODE`, teacher's assessments in grade 8 and school years before 2007/2008 are not there. Everybody
   finishes grade 9 in the year they turn 16, the year in which `UDDA` also dates grade 10 (`HFAUDD` 1010), which is a year
   too early there.
+- `PENSFORM`: for each kind of pension (paid for life, in instalments, lump sum taxed or not yet taxed) at each type
+  of company, the average follows the published table for the year and the five-year age group, and so does the number
+  of people who have it, except where keeping a scheme comes first (below). Over the years 2014 to 2025 a person's total
+  is then 2 to 6 per cent above the published average, its upper quartile 2 to 10 per cent above, its median 0 to 4 per
+  cent above and its lower quartile 12 to 27 per cent below the published ones. Documented and kept: `PENSDEPOTBLB` is 0
+  for ATP, the three bonus amounts are per contract and repeated on its rows, `PF_BONUS_DST` shares them out by
+  `PENSDEPOTBLB`, `PF_FORMUE` is the sum, `PF_FORMUEX` takes 40 per cent off the schemes not yet taxed, and 6 per cent
+  of the contract numbers are new against the year before (9 per cent in 2025).
+  Set by hand, over time: having a scheme is kept from year to year. Nobody under 60 loses one, nobody loses ATP,
+  everybody who has earned wages has ATP, and nobody enters LD after 2014, so that 1 to 2 percentage points more adults
+  have ATP than published. From the age of 60 a scheme ends when the published table has fewer people in the age group;
+  that still happens in steps: 12 per cent of the schemes of people aged 60 or more end in the year the person enters a
+  new five-year age group, 3 per cent in other years, and nothing is paid out in `IND` when one ends. A scheme taken up
+  after 2014 at a pension fund, insurance company or bank by somebody who is not being paid a pension starts at a fifth
+  of its weight and reaches the full weight in its fifth year. A contract number stays, except that each year enough
+  contracts at pension funds, insurance companies and banks get a new one, drawn at random, to reach the documented
+  share of new numbers; the rows and amounts of such a contract carry on. Over the twelve years about half of these
+  contracts change number at least once, so follow a person or a person and type of company over time, not a contract
+  number alone. The set of tax codes inside a contract changes from one year to the next in about 5 per cent of the
+  contracts at pension funds and insurance companies (a scheme is added, or ends after 60) and in 11 per cent in LD.
+  Set by hand, in a year: who in an age group gets a scheme and how much (by the wages earned so far, counted at 12 per
+  cent, and private pension income taken to run to the age of 90, with a draw the person keeps; nothing later than the
+  year counts; before 2008 a person is taken to have earned the average of their wages in the sandbox so far at ages 25
+  to 59); that inside an age group the amount follows the person's age along the line between the published averages of
+  neighbouring groups; that no row is above ten times or below a twentieth of the published average of its cell, and
+  none below 1,000 kroner unless that average is; which tax code a kind of pension gets (eight of the 26 codes; no page
+  links the published kinds to the codes; 01 for ATP and 08 for untaxed money in LD are not verified; 45 and 81 never
+  occur, so a test for them selects nothing); that a person has one contract at each type of company; that half of the
+  contracts at pension funds and insurance companies have bonuses, at a share worked out from the published 29.3 per
+  cent of 2020 and used in every year (the files have 29.1 per cent in 2020 and 22.1 per cent in 2025), split five,
+  four and one tenths over the three amounts, and that ATP's whole value sits in `ANDKOLBONUSBLB`; the made-up contract
+  numbers. The difference between men and women comes only from their simulated wages.
+  The type of company: the value set of `SSKTYPKOD` is A ATP, D Lønmodtagernes Dyrtidsfond, F Firmapensionskasse,
+  K Pensions- og firmapensionskasser inkl. tværgående, L Livsforsikringsselskab, P Pengeinstitut/Dyrtidsfond and
+  T Kunstig kode for tjenestemandspensioner. The sandbox writes A, D, K, L and P for the five types of company of the
+  published table, matched by name. Not verified: whether LD's rows are D or P in the real files, and whether the
+  published pension funds are K, F or both. The programs of the three papers that test this variable (written for older
+  data) test A, F, L, P and T and never K or D; run on the sandbox they leave out K and D, about 18 per cent of the
+  wealth after tax, and find no F or T. So code that lists letters is not validated by running here. The same programs
+  have no bonus amounts for F, P and T, while here half of the contracts under K have them: not verified either.
+  `IND` and `PENSFORM`: people who are being paid a private pension (`PRIVAT_PENSION_13`) come first for the schemes that
+  pay out, and nobody aged 70 or more holds a pension for life at a pension fund or insurance company without being
+  paid one. But the published numbers of people with such schemes are smaller than the number of people `IND` pays: in
+  a year 20 to 27 per cent of the people with private pension income have no row at a pension fund, insurance company
+  or bank, most of them aged 75 or more. Not verified: whether people who never earned wages have ATP; here about half
+  of them under 60 do.
+  A person's total can jump from one year to the next by more than a million kroner without any change of scheme (169
+  times for people under 60 in the first version checked), because the amount follows the age group's published average
+  and not what the person paid in: do not read a change as saving. A scheme of a person over 60 can end and come back
+  under a new number, and LD schemes change tax code between years. Read the files with the codes as text (in pandas
+  `dtype=str` for `CPSSKATKOD`, or the leading zero of `01` is lost).
+  Not there: people under 18 and people who are not in the population (one in eight of the real register's people in
+  2014, one in six in 2025), so in the sandbox every `PENSFORM` person is in `BEF` of the same year, while at Statistics
+  Denmark many are not: do not assert a full match. Also not there: civil servants' pensions, company type F, a second
+  contract at the same type of company (the real files have about 3.7 rows per person, 4.0 in 2014; the sandbox about
+  3.4), and ten of the real file's 22 variables: `GARANYDELSBLB` (the yearly guaranteed benefit; four papers' code reads
+  it, and one, andersen2018restat, adds it to the wealth; no published figure says who has one or how large),
+  `PENSTYPKOD`, `PRAEMFRITAKOD`, `RETTEKOD`, `CPRTYPE`, `CPRTJEK`, `VERSION` (no published distribution or no documented
+  values), `PENSIONSALDER`, `MINPENSALDERANT` and `GENKOEBKOD` (documented as poor, empty or set to missing). Names that
+  are no longer in the register are not in the sandbox either: `FAMILIE_ID` (left in 2016), the contract number as
+  `KONTRAKTNR` (the register's history) or `KTRAKNR` (the documentation page, which says `PF_KTRAKNR_DST` replaced it in
+  August 2022; that the two old names are one variable is not verified), `SENR` (in the register for part of 2022) and
+  `FREKVENS` (removed in 2024). Four of the six papers that use the register name `kontraktnr`, and one program stops on
+  `garanydelsblb`, so of the six only one paper's `PENSFORM` code runs here as written; with `pf_ktraknr_dst` renamed
+  and `garanydelsblb` dropped the rest runs. The share for `PENSFORM` in the table on the page counts today's names only.
+  The order of the columns is the sandbox's own, not that of Statistics Denmark's list: refer to variables by name.
+  Statistics Denmark's pages give no types; the tax code, the type of company and the contract number are text here, the
+  first two as three papers' code tests them. `conformance.json`, the comparison with how papers' code treats each
+  variable, was not made again for this register and covers `PNR` only: made again, it stops the generator on a variable
+  of another register (`IDAP.KON`). Read for `PENSFORM` alone it agrees with the files: three papers compare `SSKTYPKOD`
+  and `CPSSKATKOD` with text, and nothing in the papers' code decides the type of its other variables.
 - `T_TUMOR`: how many tumours there are of each group of cancers follows the published numbers by sex and year, with
   the age pattern of 2024 in every year. Who gets one is set by hand: someone who dies within five years is six times
   as likely to be the one diagnosed, so the cancer register and the death register hang together; beyond sex, age and
@@ -257,6 +341,7 @@ for and does not find (`sandbox/loop/gaps.csv`), where the variable is in Statis
 
 ## Versions
 
+- 0.11: one more register, `PENSFORM` (pension wealth, one file per year from 2014). Nothing in the other files changed.
 - 0.10: one more register, `UDFK` (school grades). Nothing in the other files changed.
 - 0.9: one more register and 17 more variables; one correction. No other value of 0.8 changed, except the case numbers.
   The register is `KRAN`, reported offences: one row per police report, with the case number (`JOURNR`) of the
@@ -318,8 +403,10 @@ for and does not find (`sandbox/loop/gaps.csv`), where the variable is in Statis
 python3 sandbox/fetch_calibration.py   # only to refresh the published tables
 python3 sandbox/fetch_more.py          # the same for the registers added in 0.7, and their code lists
 python3 sandbox/fetch_cancer.py <dir>  # the cancer register's documentation and published counts (needs openpyxl and pdftotext)
-python3 sandbox/generate.py            # writes sandbox/out/, files/sandbox/dst-sandbox-v0.10.zip and data/sandbox.json
-python3 sandbox/export_stata.py        # writes the Stata files and files/sandbox/dst-sandbox-v0.10-stata.zip (needs pandas)
+python3 sandbox/fetch_grades.py        # the school grades: value sets and published means
+python3 sandbox/fetch_pensions.py      # pension wealth: value sets, the rules for the amounts and the published tables
+python3 sandbox/generate.py            # writes sandbox/out/, files/sandbox/dst-sandbox-v0.11.zip and data/sandbox.json
+python3 sandbox/export_stata.py        # writes the Stata files and files/sandbox/dst-sandbox-v0.11-stata.zip (needs pandas)
 ```
 
 Python 3.12 or later. `generate.py` needs only the standard library; the same seed gives the same files.
