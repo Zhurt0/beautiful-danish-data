@@ -1,0 +1,162 @@
+[
+ {
+  "paper": "alstadsaeter2019",
+  "result": "Share of personal taxes evaded: about 3% on average in Scandinavia, close to 30% in the top 0.01% of the wealth distribution (about 25% of it through offshore accounts).",
+  "value": "0.30 (top 0.01%); 0.03 (average)",
+  "source": "CEBI working paper 03/17 in the papers repository, PDF p. 2 (abstract), pp. 4-5. Not the typeset article.",
+  "design": "Descriptive: leaked customer files of HSBC Switzerland and Mossack Fonseca, tax-amnesty participants and stratified random audits, each matched to population wealth records of Norway, Sweden and Denmark; evasion rates by wealth group.",
+  "class": "not testable",
+  "criterion": null,
+  "sample_estimate": "1 person in the top 0.01% (computed)"
+ },
+ {
+  "paper": "arendt2025",
+  "result": "The 2007 tightening of permanent-residency rules lowered refugees' annual employment by 0.090 full-time equivalents (s.e. 0.025), about 30% of the mean of 0.31.",
+  "value": "-0.090 (s.e. 0.025)",
+  "source": "Accepted manuscript in the papers repository, Table 2 column 1 (PDF p. 41), text PDF p. 15.",
+  "design": "Difference in differences: refugees given temporary residency in January-October 2004 (treated) against January-October 2003 (control), before and after year 3 since residency; individual fixed effects.",
+  "class": "not testable",
+  "criterion": null,
+  "sample_estimate": "about 1 (rough, scaled from the paper's 767)"
+ },
+ {
+  "paper": "bagger2014",
+  "result": "Model-based decomposition of wage growth: among highly educated workers human capital accounts for about half of accumulated wage growth at all experience levels; the rest is job search.",
+  "value": "about 0.5 (share of wage growth, high education)",
+  "source": "cemmap working paper CWP12/14 in the papers repository, PDF p. 7; data PDF pp. 15-16. Not the typeset article.",
+  "design": "Structural equilibrium search model estimated by indirect inference on matched employer-employee data, 1985-2003, by education group.",
+  "class": "not testable",
+  "criterion": null,
+  "sample_estimate": "not counted: no test defined"
+ },
+ {
+  "paper": "bingley2019",
+  "result": "Headline (model): father's earnings account for most of the brother correlation once life-cycle effects are modelled. The one number a town can check is the paper's own benchmark with the earlier literature's method: brother correlation of permanent earnings 0.189 (s.e. 0.0034), with an intergenerational elasticity of 0.076 (s.e. 0.0015).",
+  "value": "0.189 (s.e. 0.0034; 95% interval 0.183 to 0.196)",
+  "source": "2013 working paper (DISCE no. 6) in the papers repository, Table 7 first panel (PDF p. 45), text PDF p. 28; sample PDF pp. 19-21. Not the typeset article.",
+  "design": "Minimum-distance model of earnings dynamics on father / first son / second son triplets, earnings 1980-2011, by birth cohort. Table 7 instead applies a mixed model (REML) to person averages of residual log earnings.",
+  "class": "testable in part",
+  "criterion": "Sample: men with both FAR_ID and MOR_ID; the first two sons of the same father and mother; pair dropped if born less than 1 year or more than 15 years apart; each brother has at least 5 consecutive years of LOENMV_13 > 0 at ages 25 to 51 within 2008-2025. Outcome: log LOENMV_13, the top and bottom 0.5% of each year dropped, residual from a pooled regression on year dummies and a quadratic in age, then the person's mean residual. Estimator: brother correlation = family variance / (family + individual variance) from a mixed model with a family random effect, REML. Pass: positive and between 0.095 and 0.378 (half to double the paper's 0.189; chosen). The paper's own interval (0.183 to 0.196) is reported beside it but is not the criterion: the town's standard error is about 0.077 (rough: (1 - 0.19^2) / sqrt(158)), eleven times the interval's half-width. The elasticity 0.076 is reported, not scored.",
+  "sample_estimate": "158 brother pairs (computed; 749 pairs before the earnings rule)"
+ },
+ {
+  "paper": "bjerrenielsen2024",
+  "result": "Households defy reassignment to schools with lower socioeconomic status, the more so the more resourceful they are. No number read: the repository has no PDF of this paper, and the abstract (the only text I could read) contains none.",
+  "value": null,
+  "source": "Abstract as listed on IDEAS/RePEc for AEJ: Economic Policy 16(1): 190-227; README of openicpsr-189723-V1.zip. The article itself was not read.",
+  "design": "Difference in differences and boundary discontinuity around changes of school attendance boundaries; then a policy simulation.",
+  "class": "not testable",
+  "criterion": null,
+  "sample_estimate": "not counted: no test defined"
+ },
+ {
+  "paper": "bruze2024",
+  "result": "Being granted debt relief raises annual earned income by 46,800 DKK, 26.0% of the mean of denied applicants over 16 years of follow-up (instrumental variables).",
+  "value": "+46,800 DKK a year (26.0%)",
+  "source": "IZA DP 17047 in the papers repository, section 4.4 on Table 2 (PDF p. 27). Not the typeset article; the standard error was not read.",
+  "design": "Instrumental variables: applicants are assigned quasi-randomly to court trustees with different admission rates; event studies of granted against denied applicants.",
+  "class": "not testable",
+  "criterion": null,
+  "sample_estimate": "about 10 applicants a year (rough, from the paper's rate; no such file in the town)"
+ },
+ {
+  "paper": "cosar2015",
+  "result": "The market share of Danish turbine producers falls by about 30 percent at the Danish-German border.",
+  "value": "about -0.30",
+  "source": "Koç University-TÜSİAD working paper 1228 (2012) in the papers repository, PDF p. 5. Not the typeset article.",
+  "design": "Structural oligopoly model with border and distance costs, estimated on every wind turbine installed in Denmark and Germany in 1995-1996.",
+  "class": "not testable",
+  "criterion": null,
+  "sample_estimate": "none"
+ },
+ {
+  "paper": "foged2016",
+  "result": "A one percentage point rise in the employment share of refugee-country immigrants raises the wages of low-skilled natives by 1 to 1.8 percent.",
+  "value": "+0.010 to +0.018 log points per percentage point",
+  "source": "IZA DP 8961 in the papers repository, PDF p. 25 (on Tables 6 and 7). Not the typeset article.",
+  "design": "Instrument from the refugee dispersal policy of 1986-1998 across 97 municipalities; cohorts of low-skilled natives followed 1991-2008 from their 1994 municipality.",
+  "class": "not testable",
+  "criterion": null,
+  "sample_estimate": "about 100 residents per municipality code (rough: 10,013 / 99)"
+ },
+ {
+  "paper": "he2025",
+  "result": "Manager fixed effects explain 31% of the between-firm variance of wages. Read from 2019 conference slides of an earlier version with another title ('Mergers and Managers'); the repository has no PDF and I found no open copy of the article, so this is not the published number.",
+  "value": "0.31 (slides of an earlier version, not the article)",
+  "source": "Slides dated 21 June 2019, slide 5 of 23; data 1995-2011, about 100,000 managers, more than 3,000 acquisitions (slides 2-4). readme.pdf and table1.do in dataverse-15.zip.",
+  "design": "Two-step fixed effects: worker and establishment-year effects, then manager and establishment effects identified by managers who move; event studies around manager changes and acquisitions.",
+  "class": "not testable",
+  "criterion": null,
+  "sample_estimate": "184 firms, 165 top managers, 72 of them in two or more firms (computed)"
+ },
+ {
+  "paper": "heinesen2026",
+  "result": "The average annual earnings payoff to completing a field of study instead of the next-best field is about 2,200 USD in Denmark (about 22,000 USD in Norway); the two countries' payoffs correlate at 0.65.",
+  "value": "about 2,200 USD a year (Denmark); correlation 0.65",
+  "source": "arXiv version 3 (October 2022) in the papers repository, PDF p. 4 and p. 29; data PDF pp. 21-23. Not the typeset article.",
+  "design": "Fuzzy regression discontinuity at admission cutoffs, one instrument per field, conditioning on the applicant's next-best field from the ranked application.",
+  "class": "not testable",
+  "criterion": null,
+  "sample_estimate": "not counted: no test defined"
+ },
+ {
+  "paper": "jakobsen2020",
+  "result": "The 1989 cut of the wealth tax raised taxable wealth by about 30% after 8 years for the very wealthy (those bound by the tax ceiling against those not).",
+  "value": "about +0.30 after 8 years",
+  "source": "CEBI working paper 04/18 in the papers repository, PDF pp. 4-5. Not the typeset article.",
+  "design": "Difference in differences inside the top 1% around the 1989 reform (ceiling-bound against unbound; couples against singles between the 98th and 99th percentile), then a calibrated life-cycle model.",
+  "class": "not testable",
+  "criterion": null,
+  "sample_estimate": "about 100 people in the top 1% (rough)"
+ },
+ {
+  "paper": "jensen2026aer",
+  "result": "Five years after a sudden first parental death earnings are 2% lower for sons and 3% lower for daughters than for matched controls; averaged over the five years after, 1.5% and 2%.",
+  "value": "-0.02 (sons), -0.03 (daughters) at year 5",
+  "source": "Accepted manuscript (29 December 2025) in the papers repository, PDF p. 1 and p. 15 (Figure 1); sample PDF pp. 10-11, design PDF pp. 12-14. Confidence intervals are drawn in the figure, not printed.",
+  "design": "Matched-control difference in differences and event study, five years either side of the first parental death; deaths 1985-2014 from sudden causes; children aged 25 to 50 with two known parents; 206,286 treated (Table 1).",
+  "class": "not testable",
+  "criterion": null,
+  "sample_estimate": "300 sons and 304 daughters, first parental death of any cause 2013-2020 (computed); 631 and 653 for deaths 2009-2024 without the full window"
+ },
+ {
+  "paper": "johannesen2026",
+  "result": "Among singles aged 65 or more with low income, 20.6% hold liquid wealth between 50% and 100% of the asset-test threshold of the old-age check, against 11.6% of low-income singles aged 60 to 64 (too young for the check) and 11.2% of singles 65+ with higher income. Excess: 9.0 percentage points.",
+  "value": "0.206 against 0.116: difference 0.090",
+  "source": "Accepted manuscript (11 April 2025) in the papers repository, Table 1 panel B1 (PDF p. 18), text PDF p. 9; sample and variables PDF pp. 6-7. No standard error is given.",
+  "design": "Comparison of wealth densities below a notch: eligible by age and income against two ineligible groups, 2014-2018 pooled; then cohorts followed from 60-64 to 70-74, the reforms of 2003 and 2010, and monthly bank data.",
+  "class": "testable now",
+  "criterion": "Follow the package's sample code (SubPackageA). Years y = 2014 to 2018. Age = y - birth year - 1; born before 1960; age 60 or more. Single: E_FAELLE_ID empty in BEF of year y and of year y-1. Income = PERINDKIALT_13 - OFF_OVERFORSEL_13 in IND of year y; low income: below 66,494 (2014), 67,464 (2015), 68,360 (2016), 69,852 (2017), 71,420 (2018) DKK. Liquid wealth = BANKAKT + KURSAKT + OBLAKT + PANTAKT in IND of year y-1 (the code carries wealth forward one year). Threshold T = 80,343 (2014), 81,515 (2015), 82,600 (2016), 84,300 (2017), 86,000 (2018) DKK, all from the package's public file NominalValuesExport.csv. Statistic: share of person-years with 0.5 T <= liquid wealth < T among age 65+ minus the same share among age 60-64, both low income. Estimator: difference of two proportions, standard error clustered by person. Pass: positive and between 0.045 and 0.180 (half to double the paper's 0.090; chosen, the paper gives no interval). Reported beside it, not scored: the two shares themselves and the comparison with singles 65+ whose income is 150 to 200% of the limit (149 people).",
+  "sample_estimate": "636 people (2,305 person-years) aged 65+ and 177 people (414 person-years) aged 60-64, low income (computed). Standard error of the difference about 0.029 at the paper's shares (rough, people taken as independent)"
+ },
+ {
+  "paper": "kleven2014aej",
+  "result": "Elasticity of labor income with respect to the net-of-tax rate: around 0.05 for wage earners and 0.10 for the self-employed.",
+  "value": "0.05 (wage earners)",
+  "source": "LSE working paper PEP 13 (2011) in the papers repository, PDF p. 2 (abstract) and p. 7. Not the typeset article; standard errors not read.",
+  "design": "Panel regressions of income changes on changes in marginal net-of-tax rates created by the reforms of 1987, 1994, 1999 and 2004, full population 1980-2005, with instruments from pre-reform income.",
+  "class": "not testable",
+  "criterion": null,
+  "sample_estimate": "not counted: no test defined"
+ },
+ {
+  "paper": "serena2025",
+  "result": "Sixty percent public coverage of psychotherapy for people aged 18 to 37 with depression or anxiety (2008 reform) lowered suicide attempts by 0.027 percentage points, a twenty percent reduction; no effect on employment or disability pension. Read from the 2021 working paper, an earlier version with another title; the repository has no PDF.",
+  "value": "-0.027 percentage points (-20%) (2021 working paper, not the article)",
+  "source": "CEBI working paper 05/21 'Revisiting Offsets of Psychotherapy Coverage' (fetched from econ.ku.dk, not in the repository), PDF p. 5 and p. 24; ReadmeFile.pdf of dataverse-18.zip for the registers.",
+  "design": "Regression discontinuity at the upper age limit (38th birthday) and difference in differences of ages 18-37 against 38-50 around 2008; data 1995-2019.",
+  "class": "not testable",
+  "criterion": null,
+  "sample_estimate": "not counted: no test defined"
+ },
+ {
+  "paper": "taubinsky2026",
+  "result": "A regression of the 12-month inflation forecast (percentage points) on the recent change in log household income gives -0.655 (s.e. 0.139), against 0.008 (s.e. 0.022) for realised inflation; 35,050 survey responses, 2012-2019. Read from the December 2024 draft; the repository has no PDF.",
+  "value": "-0.655 (s.e. 0.139) (December 2024 draft, not the article)",
+  "source": "Draft of 15 December 2024 (fetched from the AEA 2025 conference site, not in the repository), Table 1 columns 1 and 3 (PDF p. 33); README.md of code-replication-packet.zip.",
+  "design": "Tests of rational expectations: survey forecasts and realised inflation regressed on household income changes from the registers; Statistics Denmark's Consumer Expectations Survey linked to registers; emergency-room visits as shocks.",
+  "class": "not testable",
+  "criterion": null,
+  "sample_estimate": "none"
+ }
+]
