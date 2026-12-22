@@ -1,4 +1,5 @@
-"""Four research designs run on a sandbox town as it is. Nothing is planted: the question is what the town shows by itself.
+"""Four research designs run on a sandbox town as it is. One effect is planted from version 0.12 (the child penalty,
+sandbox/planted.json); the three other designs ask what the town shows by itself.
 
   child_penalty   earnings around the birth of a first child, mothers and fathers (Kleven, Landais and Søgaard 2019)
   firm_movers     wages of people who change workplace, by the pay level of the workplace left and joined (Card, Heining and Kline 2013)
@@ -45,19 +46,27 @@ def people(sb):
 
 
 # ---------------------------------------------------------------------------------------------------------------------
-def child_penalty(sb):
+def child_penalty(sb, outcome=None, births=None, ages=(20, 45)):
+    """The event study around the first child. As the benchmark runs it: earnings (ERHVERVSINDK_13), every first birth,
+    parents aged 20 to 45 at the birth. The tests of the planted effect (sandbox/measure_planted.py) call it with another
+    outcome (a frame with PNR, YEAR and Y; rows that are missing are left out), with first births in given years only
+    (births = (first year, last year)) or without the limit on age (ages = None)."""
     ppl = people(sb)
     born = ppl.FOED_DAG.dt.year
     first = pd.concat([ppl[ppl.MOR_ID != ""].groupby("MOR_ID").FOED_DAG.min(), ppl[ppl.FAR_ID != ""].groupby("FAR_ID").FOED_DAG.min()]).dt.year
     first = first[~first.index.duplicated() & first.index.isin(ppl.index)]
-    d = sb.panel("IND", None, ["PNR", "ERHVERVSINDK_13"])
+    d = sb.panel("IND", None, ["PNR", "ERHVERVSINDK_13"]).rename(columns={"ERHVERVSINDK_13": "Y"}) if outcome is None else outcome[["PNR", "YEAR", "Y"]]
     d = d[d.PNR.isin(first.index)].copy()
     d["E"] = d.PNR.map(first)
     d["t"] = d.YEAR - d.E
     d["age"] = d.YEAR - d.PNR.map(born)
     d["sex"] = d.PNR.map(ppl.KOEN)
     d["age_birth"] = d.E - d.PNR.map(born)
-    d = d[(d.t >= -5) & (d.t <= 10) & (d.age_birth >= 20) & (d.age_birth <= 45)]
+    d = d[(d.t >= -5) & (d.t <= 10)]
+    if ages is not None:
+        d = d[(d.age_birth >= ages[0]) & (d.age_birth <= ages[1])]
+    if births is not None:
+        d = d[(d.E >= births[0]) & (d.E <= births[1])]
     ts = list(range(-5, 11))
     out = {"t": ts, "parents": int(d.PNR.nunique()), "first_births": {int(k): int(v) for k, v in d.drop_duplicates("PNR").E.value_counts().sort_index().items()}}
     part = {}
@@ -65,7 +74,7 @@ def child_penalty(sb):
         g = d[d.sex == sex]
         ev = dummies(g.t, drop=-1)
         X = np.column_stack([ev.to_numpy(), dummies(g.age).iloc[:, 1:].to_numpy(), dummies(g.YEAR).iloc[:, 1:].to_numpy(), np.ones(len(g))])
-        y = g.ERHVERVSINDK_13.to_numpy(float)
+        y = g.Y.to_numpy(float)
         beta, se = ols(X, y, g.PNR.to_numpy())
         k = ev.shape[1]
         base = X[:, k:] @ beta[k:]                                   # what the model predicts without the child
@@ -81,7 +90,26 @@ def child_penalty(sb):
     out["penalty"] = pen
     out["penalty_years_5_to_10"] = float(np.mean(pen[10:16]))
     out["penalty_year_10"] = float(pen[15])
+    if outcome is None:
+        key = answer_key(sb)
+        if key is not None:
+            # What is planted, for this sample and this outcome: among the mothers at each year, the earnings they would have
+            # without their own load (the answer key beside the downloads), against the earnings they have. No regression.
+            m = d[d.sex == 2].merge(key, on=["PNR", "YEAR"], how="left")
+            m["gap"] = (m.LOENMV_13_WITHOUT_HER_LOAD - m.LOENMV_13).fillna(0)
+            g = m.groupby("t")
+            out["planted"] = {"penalty": [float(g.gap.sum().get(t, 0.0) / (g.Y.sum().get(t, np.nan) + g.gap.sum().get(t, 0.0))) for t in ts], "mothers_with_a_load": [int((m[m.t == t].gap != 0).sum()) for t in ts]}
+            out["planted"]["penalty_years_5_to_10"] = float(np.mean(out["planted"]["penalty"][10:16]))
     return out
+
+
+def answer_key(sb):
+    """The answer key of the planted effect, if the town has one: files/sandbox/dst-sandbox-v<version>-answer-key.csv beside the town's folders."""
+    import glob
+    found = sorted(glob.glob(os.path.join(sb.folder, "..", "..", "files", "sandbox", "dst-sandbox-v*-answer-key.csv")))
+    if not found or not os.path.exists(os.path.join(sb.folder, "planted_child_penalty.csv")):
+        return None
+    return pd.read_csv(found[-1], dtype={"PNR": str})[["PNR", "YEAR", "LOENMV_13", "LOENMV_13_WITHOUT_HER_LOAD"]]
 
 
 # ---------------------------------------------------------------------------------------------------------------------

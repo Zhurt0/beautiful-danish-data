@@ -9,8 +9,17 @@ fetch_calibration.py). Where no table is used the parameter is marked STYLISED h
 Output: sandbox/out/*.csv, files/sandbox/dst-sandbox-v<version>.zip and data/sandbox.json (for the page). The files carry
 the dataset and variable names of Statistics Denmark's research registers (BEF, UDDA, IND, IDAN, IDAS, IDAP, AKM, LMDB, DOD).
 
+PLANTED: from version 0.12 one effect is built in on purpose, the child penalty of Kleven, Landais and Søgaard (2019).
+Each child lowers a mother's effective earnings potential (ind() and hourly()); the size is calibrated so that the town
+reproduces the paper's long-run penalty in earnings. Every planted number and its source is in planted.json, none is
+written here, and the run stops if an entry has no source. DATAMARK_PLANT=0 in the environment switches it off: the old
+expressions run and the files are those of version 0.11.1 (null_md5.json). With the effect on, the run also writes the
+answer key (files/sandbox/dst-sandbox-v<version>-answer-key.csv, beside the downloads) and planted_child_penalty.csv.
+STYLISED in it: that the effect enters through earnings potential, that it is a step per child and the same for every
+mother, and that it never fades (the paper shows twenty years).
+
 Run: python3 sandbox/generate.py      (standard library only; the same seed gives the same files)"""
-import csv, datetime, io, json, math, os, random, re, sys, zipfile
+import bisect, csv, datetime, io, json, math, os, random, re, sys, zipfile
 from collections import Counter, defaultdict
 from statistics import NormalDist
 
@@ -35,6 +44,31 @@ RN = random.Random(SEED + 7)   # who is without a job at the end of November (ve
 RI = random.Random(SEED + 16)  # institutions of education (version 0.8); 10 to 15 are the registers of version 0.7
 RS = random.Random(SEED + 8)   # status of people who live on transfers: apart from the job draws from 0.6, so a change in unemployment no longer reshuffles jobs
 K = json.load(open(os.path.join(HERE, "classifications.json")))
+
+
+def load_planted():
+    """The effects built into the town on purpose (planted.json), each with the published result it comes from.
+
+    An entry without a citation, a DOI, a page, who read it, a status or a value stops the run: nothing is planted
+    without its source, and no planted number is written in this file. The effects are off when planted.json says
+    "on": false or when the environment has DATAMARK_PLANT=0; the town is then the one of version 0.11.1, file for file
+    (sandbox/null_md5.json, checked by check_planted.py)."""
+    doc = json.load(open(os.path.join(HERE, "planted.json")))
+    for e in doc["effects"]:
+        need = ("id", "citation", "doi", "statistic", "page", "read_by", "read_on", "status", "parameter", "value") + (("target", "sample") if e.get("status") == "calibrated" else ())
+        gone = [k for k in need if e.get(k) is None or e.get(k) == ""]
+        if gone or e["status"] not in ("calibrated", "form"):
+            sys.exit(f"planted.json: the entry {e.get('id')!r} lacks {', '.join(gone) or 'a status of calibrated or form'}; nothing is planted without its source")
+    on = bool(doc.get("on")) and os.environ.get("DATAMARK_PLANT", "1") != "0"
+    return on, {e["parameter"]: e for e in doc["effects"]}
+
+
+PLANT, PLANTED = load_planted()
+if PLANT:   # the child penalty (Kleven, Landais and Søgaard 2019): the three numbers below are read from planted.json
+    KAPPA = PLANTED["kappa"]["value"]                  # what each child takes from a mother's effective earnings potential: calibrated
+    LOAD_SEX = PLANTED["load_sex"]["value"]            # who carries it: the paper's form
+    LOAD_MAX = PLANTED["load_max_children"]["value"]   # the number of children counted at most: the paper's form
+KEY, KEYCHECK = [], Counter()   # the answer key: a row per mother and year; and how many people without a load were checked against it
 ND = NormalDist()
 date, days = datetime.date, datetime.timedelta
 SX = {1: "M", 2: "K"}  # StatBank letters for men and women
@@ -311,7 +345,7 @@ def new_fam():
 
 class P:
     __slots__ = ("pnr", "sex", "born", "died", "mor", "far", "mom", "dad", "kids", "kom", "bop", "civ", "civd", "partner", "spouse", "aegte",
-                 "home", "fam", "ie", "land", "ez", "level", "path", "perm", "emp", "tr", "se", "own", "cap", "pens", "n", "w", "stb", "hfk", "debt", "inc", "job", "occ", "freg", "inst", "occl", "nonemp", "selfw", "med", "drug", "k0", "led", "ledn", "bfl")
+                 "home", "fam", "ie", "land", "ez", "level", "path", "perm", "emp", "tr", "se", "own", "cap", "pens", "n", "w", "stb", "hfk", "debt", "inc", "job", "occ", "freg", "inst", "occl", "nonemp", "selfw", "med", "drug", "k0", "led", "ledn", "bfl", "w0", "ld")
 
     def __init__(s, sex, born):
         s.pnr, s.sex, s.born, s.died = new_pnr(sex), sex, born, None
@@ -323,6 +357,7 @@ class P:
         s.perm = 0.55 * s.ez + 0.835 * R.gauss(0, 1)
         s.emp, s.tr, s.se, s.own, s.cap, s.pens = (R.gauss(0, 1) for _ in range(6))
         s.w = 0.5   # had wages last year: 1 yes, 0 no, 0.5 not known yet
+        s.w0, s.ld = 0.5, 0   # planted effect: the same without her own load (the answer key), and this year's load (her children, counted to a maximum)
         s.stb = s.hfk = s.debt = None   # citizenship, source of education and a taste for borrowing, drawn when first needed
         s.inc = s.job = s.occ = s.occl = s.nonemp = s.selfw = None   # this year's incomes, workplace, occupation, status without work
         s.freg, s.inst = None, {}   # where the birth was registered (FOEDREG_KODE); the institution of each education in progress
@@ -1018,6 +1053,8 @@ def ind(y, living):
         leave = (1.0 if y in baby else 0.5 if baby else 0) if p.sex == 2 else (0.3 if y in baby else 0)
         teen = 0.35 * (p.age(y) - 17) if p.age(y) < 20 else 0                        # a 15-year-old earns less than a 19-year-old
         p.n = [R.gauss(0, 1) for _ in range(7)] + [stud, leave, teen]
+        if PLANT:
+            p.ld = min(sum(1 for k in p.kids if k.born.year <= y), LOAD_MAX) if p.sex == LOAD_SEX else 0
     pt = lambda p: 0.6 if p.partner is not None else 0
     # who has each income, and who has more of it: students earn little and get grants, a birth means leave (STYLISED)
     has = {"LOENMV_13": lambda p: 0.6 * p.perm + 0.8 * p.emp - 0.3 * p.n[7] + p.n[9] + 1.4 * (p.w - 0.5), "NETOVSKUD_13": lambda p: p.se,
@@ -1030,6 +1067,15 @@ def ind(y, living):
            "PRIVAT_PENSION_13": lambda p: 0.7 * p.perm + 0.7 * p.pens,
            "FORMUEINDK_BRUTTO": lambda p: p.cap + 0.3 * p.perm + 0.3 * p.n[3], "LEJEV_EGEN_BOLIG": lambda p: 0.6 * p.own + 0.5 * p.perm + 0.4 * p.n[4],
            "RENTUDGPR": lambda p: 0.5 * p.own + 0.4 * p.perm + 0.5 * p.n[6]}
+    if PLANT:
+        # PLANTED (planted.json): a mother's effective earnings potential is lower by KAPPA for each child. It stands in for
+        # p.perm in the two wage scores here and in hourly(), nowhere else; p.perm itself is never changed. hw and aw are the two
+        # scores above as functions of the potential (e) and of last year's work (w), so that the answer key can ask what a
+        # person's wages would be without her own load. STYLISED: a step per child that never fades and is the same for every mother.
+        hw = lambda p, e, w: 0.6 * e + 0.8 * p.emp - 0.3 * p.n[7] + p.n[9] + 1.4 * (w - 0.5)
+        aw = lambda p, e: 0.85 * e + 0.3 * p.tr + 0.2 * p.emp - 1.6 * p.n[7] - 0.9 * p.n[8] + p.n[9]
+        has["LOENMV_13"] = lambda p: hw(p, p.perm - KAPPA * p.ld, p.w)
+        amt["LOENMV_13"] = lambda p: aw(p, p.perm - KAPPA * p.ld)
     cells = defaultdict(list)
     for p in living:
         if p.age(y) >= 15:
@@ -1050,6 +1096,19 @@ def ind(y, living):
             chosen = sorted(sorted(L, key=has[var], reverse=True)[:k], key=amt[var])
             for r, p in enumerate(chosen):
                 v[p.pnr][var] = round(q((r + 0.5) / k))
+            if PLANT and var == "LOENMV_13":
+                # The answer key: the wages each person would have with her own load removed and everyone else as they are.
+                # Her place among the others in the two sorted lists, then the same published quantile. For a person without
+                # a load this is the wage already dealt, which checks() verifies for every one of them.
+                hs = {p.pnr: has[var](p) for p in L}
+                am = {p.pnr: amt[var](p) for p in chosen}
+                hsort, asort, last = sorted(hs.values()), sorted(am.values()), min(chosen, key=lambda p: hs[p.pnr])
+                for p in L:
+                    h0 = hw(p, p.perm, p.w0)
+                    if len(L) - bisect.bisect_right(hsort, h0) - (hs[p.pnr] > h0) >= k:   # k others would still come before her
+                        continue
+                    a0, out = aw(p, p.perm), am.get(p.pnr, am[last.pnr])                # she takes her own place, or that of the last person chosen
+                    v[p.pnr]["key"] = round(q((bisect.bisect_left(asort, a0) - (out < a0) + 0.5) / k))
         tot = {}
         for p in L:
             x = v[p.pnr]
@@ -1064,6 +1123,14 @@ def ind(y, living):
             x["SKATMVIALT_13"] = round(rate * max(0, tot[p.pnr] - allow))
             x["DISPON_13"] = x["PERINDKIALT_13"] + x["LEJEV_EGEN_BOLIG"] - x["RENTUDGPR"] - x["SKATMVIALT_13"]
             p.w = 1 if x["LOENMV_13"] > 0 else 0   # people who worked last year mostly work this year
+            if PLANT:
+                key = x.pop("key", 0)
+                p.w0 = 1 if key > 0 else 0
+                if p.ld:
+                    KEY.append([p.pnr, y, p.ld, min(k.born.year for k in p.kids), x["LOENMV_13"], key, x["NETOVSKUD_13"]])
+                else:
+                    KEYCHECK["men" if p.sex == 1 else "women without a load"] += 1
+                    KEYCHECK["differ"] += key != x["LOENMV_13"] or p.w0 != p.w
             done.append((p.pnr, x))
             p.inc = x
     held = wealth(y, living, {k for k, x in done if x["LEJEV_EGEN_BOLIG"] > 0}, {k for k, x in done if x["RENTUDGPR"] > 0})
@@ -1251,6 +1318,8 @@ def hourly(p, y):
         avg = lambda q: sum(c["115"]["mean_with"] * c["115"]["people_with"] for s_ in "MK" for c in C["income"][str(q)][s_].values() if c.get("115", {}).get("mean_with")) / \
             sum(c["115"]["people_with"] for s_ in "MK" for c in C["income"][str(q)][s_].values() if c.get("115", {}).get("mean_with"))
         v *= avg(y) / avg(2013)
+    if PLANT:   # PLANTED (planted.json): pay per hour follows the effective potential, as the two wage scores in ind() do
+        return 0.66 * v * math.exp(0.2 * (p.perm - KAPPA * p.ld) + 0.1 * RJ.gauss(0, 1))
     return 0.66 * v * math.exp(0.2 * p.perm + 0.1 * RJ.gauss(0, 1))   # STYLISED: pay per paid hour is about two thirds of earnings per hour worked
 
 
@@ -1644,6 +1713,8 @@ def main():
     GRA.after(sys.modules[__name__], files, MORE.rng(sys.modules[__name__], "grades", 18))
     PEN.after(sys.modules[__name__], files, MORE.rng(sys.modules[__name__], "pensions", 19))
     checks(files)
+    if PLANT:   # the answer key must be the wage already dealt for every man and every woman without a load
+        assert KEYCHECK["men"] and KEYCHECK["women without a load"] and not KEYCHECK["differ"], f"answer key: {dict(KEYCHECK)}"
     MORE.checks(sys.modules[__name__], files, BIG)
     CAN.checks(sys.modules[__name__], files, files[f"T_TUMOR{Y1}"])
     GRA.checks(sys.modules[__name__], files)
@@ -1685,6 +1756,13 @@ def main():
     w.writerows([k, C["kom"][k][0], C["kom"][k][2], GRP.get(k, ""), C["groups"].get(GRP.get(k), "")] for k in KOMS)
     texts["kom.csv"] = buf.getvalue()
     texts["README.md"] = open(os.path.join(HERE, "README.md")).read()
+    truth = planted_truth() if PLANT else None
+    if PLANT:   # documentation, not a register: what the planted effect is in this town, by years since the first child
+        buf = io.StringIO()
+        w = csv.writer(buf, lineterminator="\n")
+        w.writerow(["years_since_first_child", "mothers", "mean_wages", "mean_wages_without_her_load", "earnings_penalty", "with_wages", "with_wages_without_her_load", "participation_penalty"])
+        w.writerows([r["t"], r["mothers"], r["mean_wages"], r["mean_key"], r["penalty"], r["with_wages"], r["with_key"], r["participation"]] for r in truth["by_event_time"])
+        texts["planted_child_penalty.csv"] = buf.getvalue()
     for name, t in texts.items():
         open(os.path.join(out, name), "w").write(t)
     zpath = os.path.join(ROOT, "files", "sandbox", f"dst-sandbox-v{VERSION}.zip")
@@ -1692,7 +1770,34 @@ def main():
     with zipfile.ZipFile(zpath, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
         for name in sorted(texts):   # fixed dates so that the same run gives the same zip
             z.writestr(zipfile.ZipInfo(f"dst-sandbox-v{VERSION}/{name}", date_time=(2026, 1, 1, 0, 0, 0)), texts[name], zipfile.ZIP_DEFLATED, 9)
-    summary(files, living, zpath, conf)
+    if PLANT:   # the answer key per mother and year: beside the downloads, never inside the register files
+        with open(os.path.join(ROOT, "files", "sandbox", f"dst-sandbox-v{VERSION}-answer-key.csv"), "w") as fh:
+            w = csv.writer(fh, lineterminator="\n")
+            w.writerow(["PNR", "YEAR", "CHILDREN", "FIRST_BIRTH", "LOENMV_13", "LOENMV_13_WITHOUT_HER_LOAD"])
+            w.writerows(r[:6] for r in sorted(KEY))
+    summary(files, living, zpath, conf, truth)
+
+
+def planted_truth():
+    """What the planted effect is in this town, read off the answer key (exact for the seed; no regression).
+
+    The calibrated number: among the mothers of the sample named in planted.json (first births in the years given, seen the
+    given number of years later), the sum of (wages without her own load - wages) over the sum of wages without her own load."""
+    e = PLANTED["kappa"]
+    t10, (b0, b1) = e["sample"]["event_time"], e["sample"]["first_births"]
+    pen = lambda rows: round(sum(r[5] - r[4] for r in rows) / sum(r[5] for r in rows), 4) if sum(r[5] for r in rows) else None
+    part = lambda rows: round(1 - sum(r[4] > 0 for r in rows) / sum(r[5] > 0 for r in rows), 4) if sum(r[5] > 0 for r in rows) else None
+    sample = [r for r in KEY if b0 <= r[3] <= b1]
+    by_t = []
+    for t in range(0, t10 + 1):
+        rows = [r for r in sample if r[1] - r[3] == t]
+        by_t.append({"t": t, "mothers": len(rows), "mean_wages": round(sum(r[4] for r in rows) / len(rows)), "mean_key": round(sum(r[5] for r in rows) / len(rows)), "penalty": pen(rows),
+                     "with_wages": sum(r[4] > 0 for r in rows), "with_key": sum(r[5] > 0 for r in rows), "participation": part(rows)})
+    at = [r for r in sample if r[1] - r[3] == t10]
+    kids = [{"children": n, "mothers": len(rows), "penalty": pen(rows)} for n in sorted({r[2] for r in at}) for rows in [[r for r in at if r[2] == n]]]
+    return {"id": e["id"], "parameter": "kappa", "value": KAPPA, "target": e["target"], "reached": pen(at), "event_time": t10, "first_births": [b0, b1], "mothers": len(at),
+            "participation": part(at), "mean_children": round(sum(r[2] for r in at) / len(at), 2), "by_event_time": by_t, "by_children": kids,
+            "key_file": f"dst-sandbox-v{VERSION}-answer-key.csv", "key_rows": len(KEY), "checked": dict(KEYCHECK)}
 
 
 def conformance(files):
@@ -1836,7 +1941,7 @@ def firm_side(files):
     return {"industry": industry, "size": size, "turnover": turnover}
 
 
-def summary(files, living, zpath, conf=None):
+def summary(files, living, zpath, conf=None, truth=None):
     """Numbers for the page, and the comparison with the published tables printed to the screen."""
     S = {"version": VERSION, "seed": SEED, "start": N0, "years": [Y0, Y1], "people_ever": len(ALL), "zip_mb": round(os.path.getsize(zpath) / 1e6, 1),
          "rows": {k: sum(len(v) for n, v in files.items() if n.startswith(k)) + sum(n_ for n, (_, n_) in BIG.items() if n.startswith(k)) for k in SCHEMA},
@@ -1947,6 +2052,8 @@ def summary(files, living, zpath, conf=None):
         pyr[str(y + 1)] = {"sandbox": {str(s): [round(100 * sbc[(s, g)] / len(rows), 2) for g in range(20)] for s in (1, 2)},
                            "denmark": {str(s): [round(100 * dkc[(s, g)] / tot_d, 2) for g in range(20)] for s in (1, 2)}}
     S["pyramid"] = pyr
+    if PLANT:
+        S["planted"] = {"effects": list(PLANTED.values()), "truth": truth}
     json.dump(S, open(os.path.join(ROOT, "data", "sandbox.json"), "w"), ensure_ascii=False, indent=1)
     print(f"people ever: {len(ALL):,} | living at the end: {len(living):,} | files: {len(files)} | zip: {S['zip_mb']} MB | rows: {S['rows']}")
     for r in S["by_year"][::4] + [S["by_year"][-1]]:
@@ -1955,6 +2062,10 @@ def summary(files, living, zpath, conf=None):
         print(f"   {f['what']:<52} {f['when']:<16} sandbox {f['sandbox']:>7} | Denmark {f['denmark']:>7} {f['unit']}")
     print("   lives picked:", [l["why"] for l in pick])
     print("   against replication code:", conf)
+    if PLANT:
+        print(f"   planted: kappa {KAPPA} | earnings penalty on the answer key at year {truth['event_time']}: {truth['reached']} (target {truth['target']}, {truth['mothers']} mothers) | participation {truth['participation']} | by children {truth['by_children']}")
+    else:
+        print("   planted: nothing (the switch is off)")
 
 
 if __name__ == "__main__":

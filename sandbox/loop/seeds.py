@@ -5,14 +5,17 @@ copies sandbox/generate.py into a scratch folder with only the seed changed, lin
 there, so that sandbox/out, the zip and data/sandbox.json of the published town are left alone.
 
 Run: python3 sandbox/loop/seeds.py <scratch folder> <seed> [<seed> ...]
+With DATAMARK_PLANT=0 in the environment the towns are built without the planted effects (sandbox/planted.json).
 Each town ends up in <scratch folder>/seed_<seed>/sandbox/out/*.csv. Prints the time and peak memory of every build."""
-import os, re, resource, subprocess, sys, time
+import json, os, re, resource, subprocess, sys, time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SB = os.path.dirname(HERE)
 
 
-def build(scratch, seed):
+def build(scratch, seed, planted=None):
+    """planted: None links sandbox/planted.json like the other inputs; a dictionary is written in its place (calibrate_planted.py).
+    The environment passes through, so DATAMARK_PLANT=0 builds the town without the planted effects."""
     town = os.path.join(scratch, f"seed_{seed}")
     for d in ("sandbox", "files/sandbox", "data"):
         os.makedirs(os.path.join(town, d), exist_ok=True)
@@ -20,9 +23,13 @@ def build(scratch, seed):
     new, n = re.subn(r'(VERSION, N0, SEED = "[^"]+", [\d_]+, )\d+', rf"\g<1>{seed}", src)
     assert n == 1, "the seed line of generate.py was not found"
     open(os.path.join(town, "sandbox", "generate.py"), "w").write(new)
-    for f in ("calibration.json", "classifications.json", "conformance.json", "README.md", "more_registers.py", "calibration_more.json", "more_codes.json", "dst_variables.json", "cancer_register.py", "cancer.json", "grades_register.py", "grades.json", "pensions_register.py", "pensions.json"):
+    for f in ("calibration.json", "classifications.json", "conformance.json", "README.md", "more_registers.py", "calibration_more.json", "more_codes.json", "dst_variables.json", "cancer_register.py", "cancer.json", "grades_register.py", "grades.json", "pensions_register.py", "pensions.json", "planted.json"):
         link = os.path.join(town, "sandbox", f)
-        if not os.path.lexists(link):
+        if f == "planted.json" and planted is not None:
+            if os.path.lexists(link):
+                os.remove(link)
+            json.dump(planted, open(link, "w"))
+        elif not os.path.lexists(link):
             os.symlink(os.path.join(SB, f), link)
     t0 = time.time()
     r = subprocess.run([sys.executable, os.path.join(town, "sandbox", "generate.py")], capture_output=True, text=True)
