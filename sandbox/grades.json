@@ -1,0 +1,1090 @@
+{
+"retrieved": "2026-12-22",
+"times": "https://www.dst.dk/da/Statistik/dokumentation/Times/uddannelsesdata/karakterer--fag-i-grundskolen/",
+"codes": {
+"FAGDISCIPLIN": [
+[
+"Fagspecifik",
+"Fagspecifik"
+],
+[
+"Mundtlig",
+"Mundtlig"
+],
+[
+"Skriftlig",
+"Skriftlig"
+],
+[
+"Med hjælpemidler",
+"Med hjælpemidler"
+],
+[
+"Læsning",
+"Læsning"
+],
+[
+"Uden hjælpemidler",
+"Uden hjælpemidler"
+],
+[
+"Retskrivning",
+"Retskrivning"
+],
+[
+"Praktisk/mundtlig",
+"Praktisk/mundtlig"
+],
+[
+"Orden",
+"Orden"
+]
+],
+"GRUNDSKOLEFAG": [
+[
+"Fri selvvalgt opgave",
+"Fri selvvalgt opgave"
+],
+[
+"Humanistisk udtræksfag jf. lov om velfærdsaftale",
+"Humanistisk udtræksfag jf. lov om velfærdsaftale"
+],
+[
+"Frivillig selvvalgt opgave",
+"Frivillig selvvalgt opgave"
+],
+[
+"Frivillig projektopgave (naturfag)",
+"Frivillig projektopgave (naturfag)"
+],
+[
+"Spansk",
+"Spansk"
+],
+[
+"Biologi/fysik/kemi",
+"Biologi/fysik/kemi"
+],
+[
+"Engelsk",
+"Engelsk"
+],
+[
+"Sløjd",
+"Sløjd"
+],
+[
+"Naturfaglig udtræksfag jf. lov om velfærdsaftale",
+"Naturfaglig udtræksfag jf. lov om velfærdsaftale"
+],
+[
+"Idræt",
+"Idræt"
+],
+[
+"OBL",
+"OBL"
+],
+[
+"Matematik",
+"Matematik"
+],
+[
+"Obligatorisk projektopgave",
+"Obligatorisk projektopgave"
+],
+[
+"Kristendomskundskab",
+"Kristendomskundskab"
+],
+[
+"Tysk 3. fremmedsprog",
+"Tysk 3. fremmedsprog"
+],
+[
+"Musik",
+"Musik"
+],
+[
+"Fysik/kemi",
+"Fysik/kemi"
+],
+[
+"Fransk 2. fremmedsprog",
+"Fransk 2. fremmedsprog"
+],
+[
+"Biologi",
+"Biologi"
+],
+[
+"Sundhed og sociale forhold",
+"Sundhed og sociale forhold"
+],
+[
+"Fællesprøve i naturfag jf. lov om velfærdsaftale",
+"Fællesprøve i naturfag jf. lov om velfærdsaftale"
+],
+[
+"Madkundskab",
+"Madkundskab"
+],
+[
+"Tysk 2. fremmedsprog",
+"Tysk 2. fremmedsprog"
+],
+[
+"Naturfag",
+"Naturfag"
+],
+[
+"Håndarbejde",
+"Håndarbejde"
+],
+[
+"Praktisk/musisk valgfag jf. lov om velfærdsaftale",
+"Praktisk/musisk valgfag jf. lov om velfærdsaftale"
+],
+[
+"Fællesprøve i samfundsfag, historie og kristendomskundskab",
+"Fællesprøve i samfundsfag, historie og kristendomskundskab"
+],
+[
+"Fransk 3. fremmedsprog",
+"Fransk 3. fremmedsprog"
+],
+[
+"Iværksætter",
+"Iværksætter"
+],
+[
+"Fællesprøve i fysik/kemi, biologi og geografi",
+"Fællesprøve i fysik/kemi, biologi og geografi"
+],
+[
+"Billedkunst",
+"Billedkunst"
+],
+[
+"Fællesprøve i samfundsfag og historie",
+"Fællesprøve i samfundsfag og historie"
+],
+[
+"Historie",
+"Historie"
+],
+[
+"Dansk",
+"Dansk"
+],
+[
+"Medier",
+"Medier"
+],
+[
+"Obligatorisk selvvalgt opgave",
+"Obligatorisk selvvalgt opgave"
+],
+[
+"Tysk",
+"Tysk"
+],
+[
+"Håndværk og design",
+"Håndværk og design"
+],
+[
+"Geografi",
+"Geografi"
+],
+[
+"Latin",
+"Latin"
+],
+[
+"Fransk",
+"Fransk"
+],
+[
+"Samfundsfag",
+"Samfundsfag"
+],
+[
+"Metal og motorværksted",
+"Metal og motorværksted"
+]
+],
+"GRUNDSKOLEKARAKTER": [
+[
+"12",
+"12"
+],
+[
+"2",
+"2"
+],
+[
+"4",
+"4"
+],
+[
+"-3",
+"-3"
+],
+[
+"0",
+"0"
+],
+[
+"7",
+"7"
+],
+[
+"10",
+"10"
+]
+],
+"GRUNDSKOLENIVEAU": [
+[
+"Uopl",
+"Uopl"
+],
+[
+"FP9",
+"FP9"
+],
+[
+"FP10",
+"FP10"
+],
+[
+"FP8",
+"FP8"
+]
+],
+"KLASSETYPE": [
+[
+"Kommunal ungdomsskole, heltidsundervisning",
+"Kommunal ungdomsskole, heltidsundervisning"
+],
+[
+"Specialklasser",
+"Specialklasser"
+],
+[
+"Modtagelsesklasser",
+"Modtagelsesklasser"
+],
+[
+"Normalklasser - ikke fuldt årgangsopdelte",
+"Normalklasser - ikke fuldt årgangsopdelte"
+],
+[
+"EUD10, erhvervsrettet 10. klasseforløb",
+"EUD10, erhvervsrettet 10. klasseforløb"
+],
+[
+"Uoplyst",
+"Uoplyst"
+],
+[
+"20/20-ordning, kombineret 10.kl. EUD grundforløb",
+"20/20-ordning, kombineret 10.kl. EUD grundforløb"
+],
+[
+"Privatister",
+"Privatister"
+],
+[
+"Klasser for ældre tosprogede elever",
+"Klasser for ældre tosprogede elever"
+],
+[
+"Normalklasser - fuldt årgangsopdelte",
+"Normalklasser - fuldt årgangsopdelte"
+]
+],
+"KLTRIN": [
+[
+"09",
+"09"
+],
+[
+"08",
+"08"
+],
+[
+"10",
+"10"
+]
+],
+"OPR_KARAKTER": [
+[
+"9",
+"9"
+],
+[
+"12",
+"12"
+],
+[
+"2",
+"2"
+],
+[
+"11",
+"11"
+],
+[
+"4",
+"4"
+],
+[
+"13",
+"13"
+],
+[
+"-3",
+"-3"
+],
+[
+"0",
+"0"
+],
+[
+"7",
+"7"
+],
+[
+"10",
+"10"
+],
+[
+"6",
+"6"
+],
+[
+"8",
+"8"
+],
+[
+"5",
+"5"
+],
+[
+"3",
+"3"
+]
+],
+"PRIVATISTER": [
+[
+"N",
+"N"
+],
+[
+"J",
+"J"
+],
+[
+"Uoplyst",
+"Uoplyst"
+]
+],
+"PROEVEART": [
+[
+"Uoplyst",
+"Uoplyst"
+],
+[
+"Semester",
+"Semester"
+],
+[
+"Syge",
+"Syge"
+],
+[
+"Ordinær",
+"Ordinær"
+]
+],
+"PROEVEFORM": [
+[
+"Prøvefag 2002-2006",
+"Prøvefag 2002-2006"
+],
+[
+"Prøvefag til udtræk",
+"Prøvefag til udtræk"
+],
+[
+"Standpunkt",
+"Standpunkt"
+],
+[
+"Bundne prøvefag",
+"Bundne prøvefag"
+],
+[
+"Obligatoriske prøvefag",
+"Obligatoriske prøvefag"
+],
+[
+"Tilbudsfag",
+"Tilbudsfag"
+],
+[
+"8. kl. prøvefag",
+"8. kl. prøvefag"
+],
+[
+"Vurderinger og evalueringer",
+"Vurderinger og evalueringer"
+],
+[
+"Frivillige prøvefag",
+"Frivillige prøvefag"
+]
+],
+"SKALA": [
+[
+"0",
+"Merit uden karakter"
+],
+[
+"13",
+"13-skalaen"
+],
+[
+"7",
+"7-trins skalaen"
+],
+[
+"2",
+"Bestået/Ikke bestået"
+]
+],
+"SKOLEAAR": [
+[
+"2008/2009",
+"2008/2009"
+],
+[
+"2001/2002",
+"2001/2002"
+],
+[
+"2002/2003",
+"2002/2003"
+],
+[
+"2016/2017",
+"2016/2017"
+],
+[
+"2003/2004",
+"2003/2004"
+],
+[
+"2018/2019",
+"2018/2019"
+],
+[
+"2006/2007",
+"2006/2007"
+],
+[
+"2013/2014",
+"2013/2014"
+],
+[
+"2004/2005",
+"2004/2005"
+],
+[
+"2009/2010",
+"2009/2010"
+],
+[
+"2020/2021",
+"2020/2021"
+],
+[
+"2017/2018",
+"2017/2018"
+],
+[
+"2010/2011",
+"2010/2011"
+],
+[
+"2012/2013",
+"2012/2013"
+],
+[
+"2022/2023",
+"2022/2023"
+],
+[
+"2005/2006",
+"2005/2006"
+],
+[
+"2019/2020",
+"2019/2020"
+],
+[
+"2015/2016",
+"2015/2016"
+],
+[
+"2014/2015",
+"2014/2015"
+],
+[
+"2024/2025",
+"2024/2025"
+],
+[
+"2025/2026",
+"2025/2026"
+],
+[
+"2021/2022",
+"2021/2022"
+],
+[
+"2023/2024",
+"2023/2024"
+],
+[
+"2011/2012",
+"2011/2012"
+],
+[
+"2007/2008",
+"2007/2008"
+]
+]
+},
+"sources": {
+"2011-2015": "https://stil.dk/media/zn2i23jc/151109-notat-om-grundskolekarakterne.pdf",
+"2016-2018": "https://uvm.dk/media/y2ppzb1z/190920-resultatnotat-grundskolekarakterer.pdf",
+"2019-2024": "https://uvm.dk/aktuelt/nyheder/2024/september/240919resultatet-fra-proeverne-i-grundskolen-i-skoleaaret-2023-2024-er-nu-offentliggjort/",
+"physics 2016": "https://uvm.dk/media/uewjfw0p/241211-slutevaluering-af-den-faelles-proeve-i-fysik-kemi-biologi-og-geografi.pdf",
+"sex": "https://web.archive.org/web/20230812011144/https://www.uvm.dk/-/media/filer/uvm/stat/pdf18/181025-tabelnotat-karakterer-fra-folkeskolens-afgangseksamen-2017-2018.pdf",
+"rules": {
+"749/2009": "https://www.retsinformation.dk/api/pdf/126049",
+"918/2010 (last with a mark for neatness, in force to July 2012)": "https://www.retsinformation.dk/api/pdf/132895",
+"756/2012": "https://www.retsinformation.dk/api/pdf/142723",
+"402/2022 (pandemic)": "https://www.retsinformation.dk/api/pdf/230058"
+},
+"spread": "https://www.statistikbanken.dk/STATUSU7"
+},
+"fixed": {
+"Dansk|Læsning": {
+"2011": 6.0,
+"2012": 6.5,
+"2013": 6.5,
+"2014": 6.4,
+"2015": 6.4,
+"2016": 6.8,
+"2017": 6.5,
+"2018": 6.0,
+"2019": 6.1,
+"2020": 6.9,
+"2021": 7.1,
+"2022": 6.9,
+"2023": 5.6,
+"2024": 5.5
+},
+"Dansk|Mundtlig": {
+"2011": 7.3,
+"2012": 7.4,
+"2013": 7.6,
+"2014": 7.7,
+"2015": 7.9,
+"2016": 8.0,
+"2017": 8.0,
+"2018": 7.9,
+"2019": 8.0,
+"2020": 7.6,
+"2021": 8.6,
+"2022": 8.6,
+"2023": 8.0,
+"2024": 8.0
+},
+"Dansk|Retskrivning": {
+"2011": 6.2,
+"2012": 6.5,
+"2013": 6.5,
+"2014": 6.2,
+"2015": 7.2,
+"2016": 7.1,
+"2017": 7.1,
+"2018": 6.7,
+"2019": 6.8,
+"2020": 7.1,
+"2021": 7.4,
+"2022": 7.2,
+"2023": 6.2,
+"2024": 6.1
+},
+"Dansk|Skriftlig": {
+"2011": 6.3,
+"2012": 6.3,
+"2013": 6.4,
+"2014": 6.6,
+"2015": 6.6,
+"2016": 6.5,
+"2017": 6.4,
+"2018": 6.3,
+"2019": 6.5,
+"2020": 7.2,
+"2021": 7.8,
+"2022": 7.7,
+"2023": 6.5,
+"2024": 6.6
+},
+"Engelsk|Mundtlig": {
+"2011": 7.2,
+"2012": 7.4,
+"2013": 7.6,
+"2014": 7.7,
+"2015": 7.8,
+"2016": 7.9,
+"2017": 7.9,
+"2018": 8.0,
+"2019": 8.0,
+"2020": 7.9,
+"2021": 8.7,
+"2022": 8.7,
+"2023": 8.3,
+"2024": 8.3
+},
+"Fysik/kemi|Praktisk/mundtlig": {
+"2011": 6.1,
+"2012": 6.3,
+"2013": 6.4,
+"2014": 6.6,
+"2015": 6.8,
+"2016": 6.8
+},
+"Matematik|Med hjælpemidler": {
+"2011": 6.0,
+"2012": 6.3,
+"2013": 6.2,
+"2014": 6.3,
+"2015": 7.0,
+"2016": 6.8,
+"2017": 6.7,
+"2018": 7.0,
+"2019": 7.1,
+"2020": 7.5,
+"2021": 7.9,
+"2022": 7.7,
+"2023": 6.5,
+"2024": 6.4
+},
+"Matematik|Uden hjælpemidler": {
+"2011": 6.7,
+"2012": 7.0,
+"2013": 7.1,
+"2014": 6.8,
+"2015": 7.3,
+"2016": 7.1,
+"2017": 7.0,
+"2018": 7.0,
+"2019": 7.0,
+"2020": 7.5,
+"2021": 7.8,
+"2022": 7.7,
+"2023": 6.6,
+"2024": 6.4
+},
+"Fællesprøve i fysik/kemi, biologi og geografi|Praktisk/mundtlig": {
+"2017": 7.4,
+"2018": 7.4,
+"2019": 7.5,
+"2020": 7.3,
+"2021": 7.2,
+"2022": 7.1,
+"2023": 7.3,
+"2024": 7.4
+}
+},
+"drawn": {
+"Biologi|Skriftlig": {
+"2016": 6.7,
+"2017": 6.7,
+"2018": 6.0,
+"2019": 6.1
+},
+"Fysik/kemi|Skriftlig": {
+"2016": 6.9,
+"2017": 6.4,
+"2018": 5.8,
+"2019": 5.9
+},
+"Geografi|Skriftlig": {
+"2016": 6.4,
+"2017": 6.5,
+"2018": 5.6,
+"2019": 5.7
+},
+"Idræt|Praktisk/mundtlig": {
+"2016": 7.8,
+"2017": 7.8,
+"2018": 7.7,
+"2019": 7.8
+},
+"Matematik|Mundtlig": {
+"2016": 7.2,
+"2017": 7.2,
+"2018": 7.3,
+"2019": 7.2
+},
+"Engelsk|Skriftlig": {
+"2016": 7.2,
+"2017": 7.3,
+"2018": 7.3,
+"2019": 7.3
+},
+"Fransk|Mundtlig": {
+"2016": 6.9,
+"2017": 7.1,
+"2018": 6.3,
+"2019": 6.3
+},
+"Fransk|Skriftlig": {
+"2016": 6.5,
+"2017": 6.8,
+"2018": 6.1,
+"2019": 6.3
+},
+"Historie|Mundtlig": {
+"2016": 7.8,
+"2017": 7.8,
+"2018": 7.7,
+"2019": 7.8
+},
+"Kristendomskundskab|Mundtlig": {
+"2016": 7.8,
+"2017": 7.9,
+"2018": 7.8,
+"2019": 7.9
+},
+"Samfundsfag|Mundtlig": {
+"2016": 7.9,
+"2017": 7.8,
+"2018": 7.8,
+"2019": 7.8
+},
+"Tysk|Mundtlig": {
+"2016": 6.1,
+"2017": 6.0,
+"2018": 6.0,
+"2019": 6.3
+},
+"Tysk|Skriftlig": {
+"2016": 7.8,
+"2017": 7.1,
+"2018": 6.5,
+"2019": 7.3
+}
+},
+"grade8": {
+"Billedkunst": {
+"2021": 7.5,
+"2022": 7.8,
+"2023": 8.3,
+"2024": 8.4
+},
+"Håndværk og design": {
+"2021": 6.6,
+"2022": 6.9,
+"2023": 7.8,
+"2024": 8.0
+},
+"Madkundskab": {
+"2021": 7.3,
+"2022": 7.5,
+"2023": 8.1,
+"2024": 8.3
+},
+"Musik": {
+"2021": 7.5,
+"2022": 7.9,
+"2023": 8.8,
+"2024": 8.8
+}
+},
+"shape": {
+"Dansk": [
+[
+0.0,
+2.1,
+11.7,
+27.6,
+32.5,
+17.5,
+7.2
+],
+[
+0.0,
+1.9,
+10.1,
+27.1,
+33.1,
+17.8,
+8.6
+],
+[
+0.0,
+2.2,
+10.7,
+24.6,
+29.2,
+20.2,
+11.6
+],
+[
+0.0,
+2.3,
+10.4,
+24.3,
+29.9,
+20.4,
+11.3
+],
+[
+0.0,
+1.5,
+8.7,
+24.3,
+31.0,
+19.1,
+14.0
+]
+],
+"Matematik": [
+[
+0.2,
+7.2,
+10.4,
+21.2,
+30.9,
+20.1,
+8.6
+],
+[
+0.1,
+4.8,
+9.8,
+21.4,
+31.7,
+21.0,
+9.9
+],
+[
+0.0,
+3.7,
+9.5,
+22.5,
+32.7,
+20.6,
+9.5
+],
+[
+0.1,
+4.5,
+10.6,
+22.3,
+30.7,
+20.6,
+9.6
+],
+[
+0.1,
+2.5,
+9.2,
+19.6,
+31.0,
+22.8,
+13.4
+]
+]
+},
+"sex": {
+"Matematik": [
+7.1,
+6.9
+],
+"Dansk skriftlig": [
+5.8,
+7.0
+],
+"Dansk mundtlig": [
+7.0,
+8.9
+],
+"Engelsk mundtlig": [
+7.9,
+8.2
+],
+"Fællesprøve": [
+6.8,
+8.0
+],
+"I alt": [
+7.0,
+7.7
+]
+},
+"spread": {
+"2011": {
+"20": 2163,
+"99": 6082,
+"21": 17914,
+"22": 36842,
+"00": 71415,
+"23": 8414
+},
+"2012": {
+"22": 35882,
+"00": 71836,
+"23": 10446,
+"20": 2191,
+"99": 5868,
+"21": 17449
+},
+"2013": {
+"20": 2161,
+"99": 5879,
+"21": 18234,
+"22": 36844,
+"00": 74327,
+"23": 11209
+},
+"2014": {
+"22": 35138,
+"00": 70971,
+"23": 11502,
+"20": 1954,
+"99": 5524,
+"21": 16853
+},
+"2015": {
+"20": 2079,
+"99": 5612,
+"21": 16049,
+"22": 34603,
+"00": 72454,
+"23": 14111
+},
+"2016": {
+"22": 33622,
+"00": 69885,
+"23": 14001,
+"20": 1764,
+"99": 5449,
+"21": 15049
+},
+"2017": {
+"20": 1427,
+"99": 5723,
+"21": 14077,
+"22": 33330,
+"00": 70306,
+"23": 15749
+},
+"2008": {
+"22": 38042,
+"00": 67166,
+"23": 4011,
+"20": 1803,
+"99": 6345,
+"21": 16965
+},
+"2009": {
+"20": 1885,
+"99": 6412,
+"21": 15559,
+"22": 38527,
+"00": 68256,
+"23": 5873
+},
+"2010": {
+"00": 70607,
+"23": 8785,
+"20": 1950,
+"99": 6260,
+"21": 16787,
+"22": 36825
+},
+"2020": {
+"20": 1530,
+"99": 4556,
+"21": 13185,
+"22": 34252,
+"00": 67899,
+"23": 14376
+},
+"2021": {
+"22": 34886,
+"00": 68469,
+"23": 15095,
+"20": 1373,
+"99": 4696,
+"21": 12419
+},
+"2022": {
+"20": 1136,
+"99": 5115,
+"21": 10924,
+"22": 32680,
+"00": 69453,
+"23": 19598
+},
+"2023": {
+"22": 31344,
+"00": 70129,
+"23": 22538,
+"20": 856,
+"99": 5461,
+"21": 9930
+},
+"2024": {
+"20": 1148,
+"99": 5884,
+"21": 10977,
+"22": 32299,
+"00": 71230,
+"23": 20922
+},
+"2025": {
+"22": 34375,
+"00": 70734,
+"23": 13843,
+"20": 1770,
+"99": 6369,
+"21": 14377
+},
+"2018": {
+"20": 1547,
+"99": 5487,
+"21": 13337,
+"22": 34127,
+"00": 70102,
+"23": 15604
+},
+"2019": {
+"22": 34269,
+"00": 69503,
+"23": 15092,
+"20": 1638,
+"99": 5090,
+"21": 13414
+}
+}
+}

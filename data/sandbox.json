@@ -1,5 +1,5 @@
 {
- "version": "0.9",
+ "version": "0.10",
  "seed": 20080101,
  "start": 10000,
  "years": [
@@ -7,7 +7,7 @@
   2025
  ],
  "people_ever": 11752,
- "zip_mb": 57.8,
+ "zip_mb": 58.1,
  "rows": {
   "BEF": 189764,
   "UDDA": 146759,
@@ -26,9 +26,10 @@
   "KRAN": 16024,
   "KRKO": 467,
   "REAL": 42307,
-  "T_TUMOR": 1398
+  "T_TUMOR": 1398,
+  "UDFK": 56089
  },
- "n_files": 279,
+ "n_files": 280,
  "tables": {
   "FOLK1A": {
    "title": "Population at the first day of the quarter",
@@ -482,7 +483,22 @@
   "C_KOMMUNE": "text",
   "C_STATUS": "text",
   "V_DIAGAAR": "text",
-  "V_DIAGMD": "text"
+  "V_DIAGMD": "text",
+  "SKOLEAAR": "text",
+  "KLTRIN": "text",
+  "GRUNDSKOLEFAG": "text",
+  "FAGDISCIPLIN": "text",
+  "PROEVEFORM": "text",
+  "GRUNDSKOLENIVEAU": "text",
+  "GRUNDSKOLEKARAKTER": "number",
+  "OPR_KARAKTER": "number",
+  "SKALA": "number",
+  "KARAKTERAARSAG": "text",
+  "PROEVEART": "text",
+  "PRIVATISTER": "text",
+  "KLASSETYPE": "text",
+  "KLBETEGN": "text",
+  "INSTNR": "text"
  },
  "by_year": [
   {
@@ -2115,6 +2131,93 @@
      "V_DIAGMD",
      "Diagnosemåned",
      "Month of diagnosis, text of two digits (01 to 12). The documentation says text, and not whether January is 1 or 01."
+    ]
+   ]
+  },
+  "UDFK": {
+   "title": "Grundskolekarakterer",
+   "what": "Grades in primary and lower secondary school: one row per pupil, school year, subject, part of the subject and kind of assessment. One file for all years, school years 2007/2008 to 2024/2025. The real file starts in 2001/2002 and gets a new name with every delivery",
+   "files": "UDFK202607",
+   "vars": [
+    [
+     "PNR",
+     "Personnummer",
+     "Person identifier."
+    ],
+    [
+     "SKOLEAAR",
+     "Skoleår",
+     "School year, as text: 2014/2015. The exams are in the summer it ends. The first school year in the file is the first one with the seven-point scale."
+    ],
+    [
+     "KLTRIN",
+     "Klassetrin",
+     "Class year, as text with a leading zero: 09, or 08 for the exam in a practical or musical subject from 2020/2021. The real register also has 10. STYLISED: everybody finishes grade 9 in the year they turn 16. UDDA dates grade 10 (HFAUDD 1010) in the same year, a year too early."
+    ],
+    [
+     "GRUNDSKOLEFAG",
+     "Grundskolefag",
+     "Subject, as text: Dansk, Matematik, Engelsk and so on, in the words of Statistics Denmark's value set."
+    ],
+    [
+     "FAGDISCIPLIN",
+     "Fagdiciplin",
+     "Part of the subject, as text, in the words of the value set: in Danish Læsning, Retskrivning, Skriftlig, Mundtlig and, to 2011/2012, Orden (neatness, which the ministry leaves out of its averages); in mathematics Uden hjælpemidler, Med hjælpemidler and Mundtlig, for all years. Code written on older deliveries tests for Matematiske færdigheder and Matematisk problemløsning, which the present value set does not have. Not verified: Praktisk/mundtlig for the joint science exam and the practical subjects, and Fagspecifik for a teacher's only grade in a subject."
+    ],
+    [
+     "PROEVEFORM",
+     "Prøveform",
+     "Kind of assessment, as text: Bundne prøvefag (fixed exams), Prøvefag til udtræk (exams chosen by draw), Standpunkt (the teacher's assessment), 8. kl. prøvefag. Choose one before taking an average: a pupil has both an exam grade and a teacher's grade in most subjects. In 2019/2020 all exams were cancelled and the exam grade is the teacher's; in 2020/2021 and 2021/2022 the exam grade is never below the teacher's, so the teachers' grades are lower on average."
+    ],
+    [
+     "GRUNDSKOLENIVEAU",
+     "Niveauet for karakteren",
+     "Level of the exam: FP9 or FP8; Uopl for teacher's assessments, as documented. The real register also has FP10."
+    ],
+    [
+     "GRUNDSKOLEKARAKTER",
+     "Grundskolekarakter",
+     "Grade on the seven-point scale: -3, 0, 2, 4, 7, 10, 12; empty when there is no grade (see KARAKTERAARSAG). The mean of each fixed exam follows the published means for 2010/2011 to 2023/2024. STYLISED: 2007/2008 to 2009/2010 have the means of 2010/2011, moved by the change in pupils' average in Danish and mathematics (STATUSU7); 2024/2025 has those of 2023/2024; exams by draw have the nearest of the means published for 2015/2016 to 2018/2019; neatness has the mean of spelling; a teacher's assessment has the mean of the exam. The shares of the seven grades around the mean are those published for Danish and mathematics; other subjects borrow one of the two."
+    ],
+    [
+     "OPR_KARAKTER",
+     "Oprindelig karakter",
+     "The grade as it was given. Equal to GRUNDSKOLEKARAKTER here, because every year in the file uses the seven-point scale; before 2007/2008 the real register has grades on the 13-point scale."
+    ],
+    [
+     "SKALA",
+     "Karakterskala",
+     "Scale of OPR_KARAKTER. Always 7 (the seven-point scale) here."
+    ],
+    [
+     "KARAKTERAARSAG",
+     "Angiver årsag for udeblivelse ved prøve",
+     "Why there is no grade: N there is a grade; S sick; U absent; D exempt, reason unknown; D15 exempt because of a disability. The real register has more codes, some of them for teacher's assessments, which always have a grade here. STYLISED: 1 in 100 exams has no grade, so that about 9 in 10 pupils have every compulsory exam, as published for 2019."
+    ],
+    [
+     "PROEVEART",
+     "Prøveart",
+     "Exam session: Ordinær for every exam here. STYLISED: Uoplyst for teacher's assessments, which have no session; the documentation does not say what they have."
+    ],
+    [
+     "PRIVATISTER",
+     "Privatist",
+     "Private candidate. Always N here."
+    ],
+    [
+     "KLASSETYPE",
+     "Klassetype",
+     "Type of class, as text. Here Normalklasser - fuldt årgangsopdelte, and Specialklasser for 2 in 100 pupils, in classes of their own (STYLISED). The published means leave special classes out."
+    ],
+    [
+     "KLBETEGN",
+     "Klassebetegnelse",
+     "Name of the class, which the school chooses; the label is from the documentation page, because the variable list has none. STYLISED: 9.a, 9.b, or 9.s for a special class (8.a and so on in grade 8)."
+    ],
+    [
+     "INSTNR",
+     "Institutionsnummer",
+     "Number of the school, six characters. STYLISED and made up like IGINSTNR in UDDA: the municipality the pupil lives in on 31 December of the school year, 1 for the level, and one of two schools."
     ]
    ]
   }
@@ -8169,7 +8272,7 @@
   }
  },
  "stata": {
-  "files": 279,
-  "zip_mb": 58.8
+  "files": 280,
+  "zip_mb": 59.1
  }
 }

@@ -17,11 +17,12 @@ from statistics import NormalDist
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import more_registers as MORE   # the registers added in version 0.7
 import cancer_register as CAN   # and the cancer register
+import grades_register as GRA   # and the register of school grades
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 C = json.load(open(os.path.join(HERE, "calibration.json")))
-VERSION, N0, SEED = "0.9", 10_000, 20080101
+VERSION, N0, SEED = "0.10", 10_000, 20080101
 Y0, Y1 = C["years"]
 R = random.Random(SEED)
 RX = random.Random(SEED + 2)   # everything added after version 0.1 draws from here, so the people, events and incomes of 0.1 stay the same
@@ -197,7 +198,8 @@ SCHEMA = {
 # collects that evidence and the run stops if a type here disagrees with it, unless the variable is listed as MIXED.
 SCHEMA.update(MORE.SCHEMA)
 SCHEMA.update(CAN.SCHEMA)
-TEXT = MORE.TEXT | CAN.TEXT | {"PNR", "DISCO08_LOEN_INDK", "FOEDREG_KODE", "IGINSTNR", "BESKST13", "MOR_ID", "FAR_ID", "AEGTE_ID", "E_FAELLE_ID", "CIVST", "ARBNR", "CVRNR", "LBNR", "TYPE_2008", "DISCO_KODE", "DISCO08_ALLE_INDK_13",
+SCHEMA.update(GRA.SCHEMA)
+TEXT = MORE.TEXT | CAN.TEXT | GRA.TEXT | {"PNR", "DISCO08_LOEN_INDK", "FOEDREG_KODE", "IGINSTNR", "BESKST13", "MOR_ID", "FAR_ID", "AEGTE_ID", "E_FAELLE_ID", "CIVST", "ARBNR", "CVRNR", "LBNR", "TYPE_2008", "DISCO_KODE", "DISCO08_ALLE_INDK_13",
         "ATC", "ATC1", "ATC2", "ATC3", "ATC4"}
 DATES = MORE.DATES | CAN.DATES | {"FOED_DAG", "ALM_VFRA", "ERH_VFRA", "BOP_VFRA", "CIV_VFRA", "HF_VFRA", "IG_VFRA", "DODDATO", "EKSD"}
 MIXED = {"KOM": "number here; about as many papers treat it as text", "FAMILIE_ID": "number here; some papers destring it",
@@ -1505,7 +1507,7 @@ def checks(files):
     seen_dead = {r[0]: r[1] for r in files["DOD2025"]}
     sex = {}
     for name, rows in files.items():
-        assert name.startswith(("IDAN", "T_TUMOR") + MORE.MANY_ROWS) or len({r[0] for r in rows}) == len(rows), f"{name}: a person or workplace appears twice"
+        assert name.startswith(("IDAN", "T_TUMOR", "UDFK") + MORE.MANY_ROWS) or len({r[0] for r in rows}) == len(rows), f"{name}: a person or workplace appears twice"
         if name.startswith("BEF"):
             y = int(name[3:7])
             ids = {r[0]: r for r in rows}
@@ -1634,9 +1636,11 @@ def main():
     files[f"DOD{Y1}"] = sorted([p.pnr, p.died.isoformat()] for p in ALL if p.died is not None)
     MORE.after(sys.modules[__name__], files, BIG)
     CAN.after(sys.modules[__name__], files, MORE.rng(sys.modules[__name__], "cancer", 15))
+    GRA.after(sys.modules[__name__], files, MORE.rng(sys.modules[__name__], "grades", 18))
     checks(files)
     MORE.checks(sys.modules[__name__], files, BIG)
     CAN.checks(sys.modules[__name__], files, files[f"T_TUMOR{Y1}"])
+    GRA.checks(sys.modules[__name__], files)
     for name in files:                                            # the occupation codes of 2010 are not in the files before
         if name.startswith("AKM") and int(name[3:7]) < 2010:
             files[name] = [[r[0], r[1], r[3], r[4]] for r in files[name]]

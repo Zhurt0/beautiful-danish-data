@@ -1,4 +1,4 @@
-# DST sandbox, version 0.9
+# DST sandbox, version 0.10
 
 A made-up population of 10,000 people, written out as files shaped like Statistics Denmark's research registers.
 Nobody in these files exists. The point is to let you write and test code against files with the real dataset names,
@@ -28,6 +28,7 @@ Do not use the sandbox to learn about Denmark. Results from it mean nothing.
 | `KRKO200812.csv` ... `KRKO202512.csv` | Further charges decided with a main case | one per further charge |
 | `REAL2012.csv` ... `REAL2025.csv` | Mortgage-credit loans | one per borrower and loan |
 | `T_TUMOR2025.csv` | The cancer register: tumours diagnosed 2008 to 2025 | one per tumour |
+| `UDFK202607.csv` | Grades in primary and lower secondary school, school years 2007/2008 to 2024/2025 | one per pupil, school year, exam and kind of assessment |
 | `variables.csv` | Every variable, Statistics Denmark's label and what the sandbox puts there | |
 | `hfaudd_levels.csv`, `kom.csv` | Level of each education code; municipality names, regions and groups of municipalities | |
 
@@ -37,9 +38,10 @@ Comma-separated, one header row, dates as `YYYY-MM-DD`, empty field for missing.
 Every register comes as one file per year, as at Statistics Denmark. What differs is what a row covers: a person or
 a firm for the year (`BEF`, `IND`, `AKM`, `IDAP`, `UDDA`, `FIRM`), a job or a loan for the year (`IDAN`, `REAL`), a
 person's status at the end of November (`RAS`), a job in one calendar month (`BFL`), or a dated event (`LMDB`, `DOD`,
-`KRSI`, `KRAF`, `KRAN`, `T_TUMOR`). In the real registers `BEF` also comes quarterly; the sandbox writes only the file for
-December. `DOD` and `T_TUMOR` are one file for all years; the real cancer table is `t_tumor`, with no year in its name.
-`RAS`, `BFL`, `KRSI`, `KRAF`, `KRKO`, `REAL` and `T_TUMOR` have more than one row per person in a file.
+`KRSI`, `KRAF`, `KRAN`, `T_TUMOR`), or a grade (`UDFK`). In the real registers `BEF` also comes quarterly; the sandbox writes only the file for
+December. `DOD`, `T_TUMOR` and `UDFK` are one file for all years. `UDFK202607` is the name of the real file at the end of 2026;
+it changes with every delivery, so write it in one place in the code (in Stata the file is `udfk2026.dta`). The real cancer table is `t_tumor`, with no year in its name.
+`RAS`, `BFL`, `KRSI`, `KRAF`, `KRKO`, `REAL`, `T_TUMOR` and `UDFK` have more than one row per person in a file.
 
 The Stata download holds the same content as `.dta` files, shaped the way most replication code expects: variable
 names in lower case, one file per register and year named `bef2008.dta`, `ind2008.dta` and so on, dates as Stata
@@ -53,7 +55,7 @@ and rural. People settle so that each five-year age group is spread over the fiv
 table for the year, and people with more education and higher earnings potential lean towards the groups where
 education and incomes are higher. Regions (`REG`) are not steered directly, only through the municipalities. Employment
 at the end of November and unemployment follow the published rates of each group and each region.
-`files/sandbox/dst-sandbox-v0.9-dashboard.csv` holds the yearly rates shown on the page (unemployment, employment,
+`files/sandbox/dst-sandbox-v0.10-dashboard.csv` holds the yearly rates shown on the page (unemployment, employment,
 income, births, deaths, marriages, age and education), for the sandbox and for Denmark, by group and by region.
 
 ## How it is made
@@ -83,6 +85,12 @@ Authority. `cancer_register.py` makes it from three public files of the authorit
 `cancer.json`: its documentation of the table `t_tumor` (variables, code lists and the ICD-10 codes in use, with the
 dates each code is valid) and its yearly reports "Nye kræfttilfælde i Danmark" for 2016 and 2024 (new cases by sex,
 group of cancers and year, 2007 to 2024, by age for 2024, and by primary site, with each site's ICD-10 codes).
+
+The school grades (`UDFK`) are made by `grades_register.py` from what `fetch_grades.py` puts in `grades.json`: the value
+sets on Statistics Denmark's documentation pages, the mean grade of each exam from the notes of the Ministry of
+Children and Education, the shares of the seven grades in Danish and mathematics (2010/2011 to 2014/2015), the
+difference between boys and girls (2017/2018), and StatBank table STATUSU7 (18-year-olds by their average in Danish and
+mathematics).
 
 Variable names, labels and codes follow Statistics Denmark's research variable lists and the TIMES documentation.
 The education codes are real codes; the sex and origin codes were checked against published replication code.
@@ -208,6 +216,15 @@ This is a check of names, types and values. No package's code has been run on th
   do: about three in ten borrowers have a new loan number each year. The real register's change of source and of loan
   numbers between 2018 and 2019 is not there. Interest rates, fees, the 8% yearly chance of refinancing and the 3%
   yearly instalment are set by hand.
+- `UDFK`: the mean of every fixed exam follows the published one, and the spread of pupils' averages in Danish and
+  mathematics comes close to the published groups. Which exams and teacher's assessments a year has follows the
+  executive orders on the exams, also for the pandemic: in 2019/2020 the exam grade is the teacher's grade, and in the
+  two years after it is never below it. How far a pupil's grades hang together, and how strongly they hang together with
+  the education the person ends up with, are set by hand. The difference between boys and girls is that of 2018 in every
+  year. Nothing else about a pupil matters: not the parents, the school or the municipality. Grade 10, resits, private
+  candidates, `FAGKODE`, teacher's assessments in grade 8 and school years before 2007/2008 are not there. Everybody
+  finishes grade 9 in the year they turn 16, the year in which `UDDA` also dates grade 10 (`HFAUDD` 1010), which is a year
+  too early there.
 - `T_TUMOR`: how many tumours there are of each group of cancers follows the published numbers by sex and year, with
   the age pattern of 2024 in every year. Who gets one is set by hand: someone who dies within five years is six times
   as likely to be the one diagnosed, so the cancer register and the death register hang together; beyond sex, age and
@@ -240,6 +257,7 @@ for and does not find (`sandbox/loop/gaps.csv`), where the variable is in Statis
 
 ## Versions
 
+- 0.10: one more register, `UDFK` (school grades). Nothing in the other files changed.
 - 0.9: one more register and 17 more variables; one correction. No other value of 0.8 changed, except the case numbers.
   The register is `KRAN`, reported offences: one row per police report, with the case number (`JOURNR`) of the
   charges in `KRSI` that came from it. The number of reports of each kind of offence follows the published numbers
@@ -300,8 +318,8 @@ for and does not find (`sandbox/loop/gaps.csv`), where the variable is in Statis
 python3 sandbox/fetch_calibration.py   # only to refresh the published tables
 python3 sandbox/fetch_more.py          # the same for the registers added in 0.7, and their code lists
 python3 sandbox/fetch_cancer.py <dir>  # the cancer register's documentation and published counts (needs openpyxl and pdftotext)
-python3 sandbox/generate.py            # writes sandbox/out/, files/sandbox/dst-sandbox-v0.9.zip and data/sandbox.json
-python3 sandbox/export_stata.py        # writes the Stata files and files/sandbox/dst-sandbox-v0.9-stata.zip (needs pandas)
+python3 sandbox/generate.py            # writes sandbox/out/, files/sandbox/dst-sandbox-v0.10.zip and data/sandbox.json
+python3 sandbox/export_stata.py        # writes the Stata files and files/sandbox/dst-sandbox-v0.10-stata.zip (needs pandas)
 ```
 
 Python 3.12 or later. `generate.py` needs only the standard library; the same seed gives the same files.
