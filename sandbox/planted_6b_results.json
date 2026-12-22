@@ -1,0 +1,79 @@
+{
+ "what": "Results of test 6b (sandbox/PLANTED_AMENDMENTS.md, Amendment 1), written by check_planted.py --6b; do not edit. The plant is released only if the test passes on each of the four seeds.",
+ "seeds_that_count": [
+  4,
+  5,
+  6,
+  7
+ ],
+ "seeds": {
+  "4": {
+   "seed": 4,
+   "counts": true,
+   "status": "one of the four seeds of test 6b",
+   "kappa": 0.252539,
+   "tolerance": 0.03,
+   "estimate_planted": 0.30534615561313344,
+   "estimate_null": 0.14983375505573113,
+   "paired": 0.1555124005574023,
+   "key": 0.2027141295019119,
+   "difference": -0.04720172894450958,
+   "mothers": 842,
+   "fathers": 846,
+   "mothers_with_a_load": 745,
+   "estimator_as_fixed": true,
+   "passed": false
+  },
+  "5": {
+   "seed": 5,
+   "counts": true,
+   "status": "one of the four seeds of test 6b",
+   "kappa": 0.252539,
+   "tolerance": 0.03,
+   "estimate_planted": 0.112575485549931,
+   "estimate_null": -0.085065483324686,
+   "paired": 0.19764096887461702,
+   "key": 0.2005787710984971,
+   "difference": -0.0029378022238800705,
+   "mothers": 874,
+   "fathers": 870,
+   "mothers_with_a_load": 783,
+   "estimator_as_fixed": true,
+   "passed": true
+  },
+  "6": {
+   "seed": 6,
+   "counts": true,
+   "status": "one of the four seeds of test 6b",
+   "kappa": 0.252539,
+   "tolerance": 0.03,
+   "estimate_planted": 0.22631296254887326,
+   "estimate_null": 0.041032607846468186,
+   "paired": 0.18528035470240506,
+   "key": 0.20910961907635178,
+   "difference": -0.023829264373946724,
+   "mothers": 873,
+   "fathers": 889,
+   "mothers_with_a_load": 783,
+   "estimator_as_fixed": true,
+   "passed": true
+  },
+  "7": {
+   "seed": 7,
+   "counts": true,
+   "status": "one of the four seeds of test 6b",
+   "kappa": 0.252539,
+   "tolerance": 0.03,
+   "estimate_planted": 0.2475175727473407,
+   "estimate_null": 0.07842394703451887,
+   "paired": 0.16909362571282183,
+   "key": 0.20046755248310066,
+   "difference": -0.03137392677027884,
+   "mothers": 858,
+   "fathers": 831,
+   "mothers_with_a_load": 756,
+   "estimator_as_fixed": true,
+   "passed": false
+  }
+ }
+}
