@@ -1,5 +1,5 @@
 {
- "version": "0.8",
+ "version": "0.9",
  "seed": 20080101,
  "start": 10000,
  "years": [
@@ -7,7 +7,7 @@
   2025
  ],
  "people_ever": 11752,
- "zip_mb": 55.9,
+ "zip_mb": 57.8,
  "rows": {
   "BEF": 189764,
   "UDDA": 146759,
@@ -23,11 +23,12 @@
   "FIRM": 10897,
   "KRAF": 6564,
   "KRSI": 6835,
+  "KRAN": 16024,
   "KRKO": 467,
   "REAL": 42307,
   "T_TUMOR": 1398
  },
- "n_files": 261,
+ "n_files": 279,
  "tables": {
   "FOLK1A": {
    "title": "Population at the first day of the quarter",
@@ -232,6 +233,12 @@
    "unit": "m DKK",
    "updated": "2026-11-26",
    "used_for": "mortgage loans on owner-occupied homes: fixed or variable rate, with or without instalments (December, from 2013)"
+  },
+  "STRAF20": {
+   "title": "Reported criminal offences and charges",
+   "unit": "Number",
+   "updated": "2026-02-19",
+   "used_for": "reported offences, and those with a charge, by kind of offence"
   }
  },
  "retrieved": "2026-12-21",
@@ -295,6 +302,10 @@
   "UDD": "number",
   "IG_VFRA": "date",
   "IGINSTNR": "text",
+  "ALMAUDD": "number",
+  "ALM_VFRA": "date",
+  "ERHAUDD": "number",
+  "ERH_VFRA": "date",
   "LOENMV_13": "number",
   "NETOVSKUD_13": "number",
   "ERHVERVSINDK_13": "number",
@@ -325,11 +336,20 @@
   "DISPON_NY": "number",
   "PERSONINDK": "number",
   "INDESTPI": "number",
+  "RESUINK_13": "number",
+  "BRUTTO": "number",
+  "PERINDKIALT": "number",
+  "ERHVERVSINDK_GL": "number",
+  "NETOVSKUD_GL": "number",
+  "OVERFORSINDK": "number",
+  "QRENTUD2": "number",
   "DAGPENGE_KONTANT_13": "number",
   "OFFPENS_EFTERLON_13": "number",
   "OVRIG_OVERFORSEL_13": "number",
   "QEFTLON": "number",
   "STIP": "number",
+  "QPENSIALT": "number",
+  "ANDOVERFORSEL": "number",
   "ARBNR": "text",
   "CVRNR": "text",
   "LBNR": "text",
@@ -350,10 +370,13 @@
   "KON": "number",
   "ALDERNOV": "number",
   "SAMLET_SMALT_LOEN_BELOEB": "number",
+  "PSOC_STATUS_KODE": "number",
+  "SSOC_STATUS_KODE": "number",
   "SOCIO13": "number",
   "DISCO08_ALLE_INDK_13": "text",
   "NACE_DB07_13": "number",
   "BESKST13": "text",
+  "DISCO08_LOEN_INDK": "text",
   "EKSD": "date",
   "ATC": "text",
   "ATC1": "text",
@@ -417,6 +440,12 @@
   "SIG_GER7": "number",
   "SIG_SIGTALD": "number",
   "SIG_KONFANT": "number",
+  "ANM_GER7": "number",
+  "ANM_KOMKOD": "number",
+  "ANM_REGDATO": "date",
+  "ANM_SIGTDATO": "date",
+  "ANM_STARTDTO": "date",
+  "ANM_SLUTDATO": "date",
   "KON_KONFJOUR": "text",
   "KON_GER7": "number",
   "KON_AFGTYPKO": "number",
@@ -904,6 +933,26 @@
      "IGINSTNR",
      "Institutionsnummer, igangværende uddannelse",
      "Number of the institution of the education in progress, six characters; empty if none. STYLISED: made-up institutions, not numbers of the real institution register. The first three characters are the municipality the student lives in when the education is first seen, the fourth is the level of the education and the last two are one of two institutions; the number stays the same until the education ends."
+    ],
+    [
+     "ALMAUDD",
+     "Højest fuldførte almen uddannelse",
+     "Code of the highest completed general education: school and upper secondary school (the main groups 10 and 20 of the education classification; the sandbox has none in group 35)."
+    ],
+    [
+     "ALM_VFRA",
+     "Tidspunkt for opnået almenuddannelse",
+     "Date that education was obtained."
+    ],
+    [
+     "ERHAUDD",
+     "Højest fuldførte erhvervskompetencegivende uddannelse",
+     "Code of the highest completed education that qualifies for an occupation (the main groups 30 to 80); empty if none. The real variable also looks at the kind of qualification, which the sandbox does not have."
+    ],
+    [
+     "ERH_VFRA",
+     "Tidspunkt for opnået erhvervskompetancegivende uddannelse",
+     "Date that education was obtained; empty if none."
     ]
    ]
   },
@@ -1068,6 +1117,41 @@
      "Bank deposits, bonds and mortgage deeds together: BANKAKT + OBLAKT + PANTAKT, as documented from 2013."
     ],
     [
+     "RESUINK_13",
+     "Restindkomst inkl. børnebidrag",
+     "Residual income: PERINDKIALT_13 less earnings, public transfers, private pensions and gross capital income, as documented. Always 0 here, because the sandbox's total has no other income."
+    ],
+    [
+     "BRUTTO",
+     "Skattepligtig bruttoindkomst før fradrag",
+     "Old gross income, up to 2013 only. Equal to PERINDKIALT_13 here; the real variable leaves out share income and tax-free income, which the sandbox does not separate."
+    ],
+    [
+     "PERINDKIALT",
+     "Personindkomst i alt ekskl. beregnet lejeværdi af egen bolig og før fradrag af renteudgifter",
+     "Old total income, up to 2013 only. Equal to PERINDKIALT_13 here; in the real register the two differ by business interest, the green cheque and repaid benefits."
+    ],
+    [
+     "ERHVERVSINDK_GL",
+     "Erhvervsindkomst, løn og nettooverskud af selvstændig virksomhed",
+     "Old earnings, up to 2013 only: LOENMV + NETOVSKUD_GL, as documented. Equal to ERHVERVSINDK_13 here."
+    ],
+    [
+     "NETOVSKUD_GL",
+     "Nettooverskud af selvstændig virksomhed før kapitalindtægter og udgifter",
+     "Old profit from self-employment, up to 2013 only. Equal to NETOVSKUD_13 here: the sandbox has no capital income or interest in a business."
+    ],
+    [
+     "OVERFORSINDK",
+     "Samlede overførselsindkomster",
+     "Old transfers, up to 2013 only: public transfers and private pensions together. Here OFF_OVERFORSEL_13 + PRIVAT_PENSION_13, the documented sum without the items the sandbox lacks."
+    ],
+    [
+     "QRENTUD2",
+     "Samlede fradragsberettigede renteudgifter inkl. virksomhedsrenter",
+     "Old interest paid, with interest in a business, up to 2013 only. Equal to RENTUDGPR here."
+    ],
+    [
      "DAGPENGE_KONTANT_13",
      "Dagpenge og kontanthjælp mv. ialt",
      "Unemployment benefits, cash benefits, sickness and leave benefits. One of the three parts of OFF_OVERFORSEL_13. STYLISED: a person's public transfers are all of one part: public pensions for people whose status in AKM is 321, 322 or 323 and for others aged 65 or more, other transfers for people in education (310), and this part for everyone else."
@@ -1091,6 +1175,16 @@
      "STIP",
      "Stipendier fra Statens Uddannelsesstøtte - SU",
      "Student grants. STYLISED: equal to OVRIG_OVERFORSEL_13."
+    ],
+    [
+     "QPENSIALT",
+     "Alle pensionsindkomster",
+     "Old pensions of every kind, up to 2013 only. Here OFFPENS_EFTERLON_13 + PRIVAT_PENSION_13, as documented."
+    ],
+    [
+     "ANDOVERFORSEL",
+     "Andre overførsler",
+     "Old other transfers, up to 2013 only. Equal to OVRIG_OVERFORSEL_13 here (the real one is without the green cheque from 2010)."
     ]
    ]
   },
@@ -1163,6 +1257,11 @@
      "BRED_TIMELOEN",
      "Timeløn (bredt lønbeløb)",
      "Hourly wage: BREDT_LOEN_BELOEB divided by LOENTIMER, as documented; the broad wage itself is STYLISED."
+    ],
+    [
+     "KOM",
+     "Kommunekode",
+     "Municipality the person lives in (not the workplace's: that is KOM in IDAS). Here the person's municipality at the end of the year, or the last one for someone who died."
     ]
    ]
   },
@@ -1252,6 +1351,16 @@
      "SAMLET_SMALT_LOEN_BELOEB",
      "Samlet smal løn i året",
      "The person's wages in the year. Here the sum of SMALT_LOEN_BELOEB over the person's jobs in IDAN; the documentation gives only the label."
+    ],
+    [
+     "PSOC_STATUS_KODE",
+     "Socioøkonomisk status i det primære job",
+     "Status in the main job at the end of November: SOC_STATUS_KODE of the person's main row in RAS (PRIMAER_STATUS_KODE 1). Empty for children born in December, who are not in RAS."
+    ],
+    [
+     "SSOC_STATUS_KODE",
+     "Socioøkonomisk status i det sekundære job",
+     "Main and further status together: 110 employee, also self-employed; 130 self-employed, also employee; 139 employee in two jobs; 900 no further status. Worked out from the person's rows in RAS (131 to 136 with a row 111; 110 with a row 137; 131 to 136 with a row 137); 120 (assisting spouse) does not occur. STYLISED: 110 goes before 139 for the few with both. Empty for children born in December."
     ]
    ]
   },
@@ -1272,8 +1381,8 @@
     ],
     [
      "DISCO08_ALLE_INDK_13",
-     "Fagkode for væsentligste beskæftigelse i året",
-     "Occupation of the main job, four-digit DISCO-08 code."
+     "Fagkode for væsentligste beskæftigelse i året- fra 2010 (AKM)",
+     "Occupation of the main job, four-digit DISCO-08 code. In the files from 2010, as in the real register; before that the real register has DISCO_ALLE_INDK_13 with the codes of the older classification, which the sandbox does not have."
     ],
     [
      "NACE_DB07_13",
@@ -1284,6 +1393,11 @@
      "BESKST13",
      "Kode for personens væsentligste indkomst-kilde (INDKOMST/AKM)",
      "Main source of income in the year, two characters: 01 self-employed, 04 employee, 07 pensioner, 08 other, 09 early retirement, 10 unemployed for at least half the year (ARLEDGR_NETTO 500 or more), 11 recipient of sickness, leave or other benefits, 12 cash benefits. The real variable also has 02, 03, 05, 06 and 99. STYLISED: 10 goes by the unemployment, the rest is read off SOCIO13 (114 is 01; 131 to 139 are 04; 321 and 322 are 07; 323 is 09; 220 is 11; 330 is 12); people in education, others and children under 15 get 08."
+    ],
+    [
+     "DISCO08_LOEN_INDK",
+     "Fagkode for væsentligste lønmodtagerbeskæftigelse i året. (AKM)",
+     "Occupation of the main job as an employee, four-digit DISCO-08 code, from 2010. Here the occupation of the main job in IDAN, whatever the main status of the year is, so a pensioner or a self-employed person with a job has one too; DISCO08_ALLE_INDK_13 is empty for them."
     ]
    ]
   },
@@ -1738,6 +1852,48 @@
      "SIG_KONFANT",
      "Antal afsluttede bisigtelser (konfererede sager)",
      "Number of further charges decided together with this one."
+    ]
+   ]
+  },
+  "KRAN": {
+   "title": "Kriminalstatistik anmeldelser",
+   "what": "Reported offences: one row per police report, with or without a charge, in the file of the year it was registered. No person identifier. One file per year",
+   "files": "KRAN200812 ... KRAN202512",
+   "vars": [
+    [
+     "JOURNR",
+     "Politiets sagsnummer (Journalnummer)",
+     "Case number. A charge in KRSI and a decision in KRAF carry the number of their report; the last two digits are the year of the report. Traffic offences are not reported offences, so their charges have no row here; nor have charges whose report was registered before 2008."
+    ],
+    [
+     "ANM_GER7",
+     "Gerningskode syvcifret, DS",
+     "The offence, seven digits, as AFG_GER7 in KRAF; from 2020 the first four digits followed by 000, as in the real register."
+    ],
+    [
+     "ANM_KOMKOD",
+     "Gerningssted. Kommune-kode.",
+     "Municipality where the offence took place. STYLISED: the municipality of the person charged, or, without a charge, of a person drawn at random."
+    ],
+    [
+     "ANM_REGDATO",
+     "Registrerings-dato.",
+     "Date the report was registered. STYLISED: up to two weeks after the offence when somebody is charged; without a charge up to ten days, and much longer for the few offences that began in an earlier year."
+    ],
+    [
+     "ANM_SIGTDATO",
+     "Sigtelses-dato",
+     "Date of the charge; empty when nobody is charged by the end of January after the year of the report, when the real file is drawn, even if a later charge is in KRSI. The real register also marks a charge in ANM_UNGKRIM, which the sandbox does not have. How many reports of each kind of offence there are follows the published numbers, scaled to the sandbox; how many of them have a charge follows from the decisions the sandbox already has, not from the published share."
+    ],
+    [
+     "ANM_STARTDTO",
+     "GERNINGSSTARTDATO",
+     "First date of the offence, on or before the registration. For reports without a charge in the year of the report in about 95 of 100 and in the year before in 4, as documented; STYLISED within the year."
+    ],
+    [
+     "ANM_SLUTDATO",
+     "GERNINGSSLUTDATO",
+     "Last date of the offence. As in the real register, 1599-12-31 stands for no end date: about 48 in 100 reports have it, 21 the first date and 31 a later one, close to the documented shares. STYLISED: which reports; one with a charge never has a later date, because KRSI has the same first and last date."
     ]
    ]
   },
@@ -8013,7 +8169,7 @@
   }
  },
  "stata": {
-  "files": 261,
-  "zip_mb": 56.6
+  "files": 279,
+  "zip_mb": 58.8
  }
 }

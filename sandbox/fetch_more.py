@@ -33,6 +33,17 @@ def value_set(page):
     return out
 
 
+def reports(note):
+    """STRAF20: reported offences and reported offences with a charge, by kind of offence (the four-digit groups) and year."""
+    i = note("STRAF20", "reported offences, and those with a charge, by kind of offence")
+    off = [v["id"] for v in next(x for x in i["variables"] if x["id"] == "OVERTRÆD")["values"] if len(v["id"]) == 4]
+    out = {}
+    for r in data("STRAF20", **{"OVERTRÆD": off, "ANMSIGT": ["ANM", "SIG"], "Tid": YEARS}):
+        if r["n"]:
+            out.setdefault(r["TID"], {}).setdefault(r["OVERTRÆD"], {})[r["ANMSIGT"]] = int(r["n"])
+    return out
+
+
 def main():
     today = datetime.date.today().isoformat()
     K = {"retrieved": today, "source": TIMES, "variables": {}}
@@ -91,6 +102,7 @@ def main():
         if r["n"]:
             by_dec.setdefault(r["TID"], {}).setdefault(r["OVERTRÆD"], {})[r["AFGØRELSE"]] = int(r["n"])
     C["decisions_age"], C["decisions_kind"] = by_age, by_dec
+    C["reports"] = reports(note)
 
     # mortgage loans to households on owner-occupied homes, by fixed or variable rate and with or without instalments (from 2013)
     i = note("DNRUDDKS", "mortgage loans on owner-occupied homes: fixed or variable rate, with or without instalments (December, from 2013)")

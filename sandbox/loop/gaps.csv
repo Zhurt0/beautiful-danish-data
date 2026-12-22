@@ -1,6 +1,5 @@
 error_class,what,papers,which,statements
 file not found,register FAIN is not in the sandbox,2,jensen2025 kleven2019,17
-variable not found,IND.ERHVERVSINDK_GL,2,jensen2025 kleven2019,6
 file not found,register VEUV is not in the sandbox,1,humlum2025,49
 variable not found,AKM.BESKST,1,jensen2025,16
 variable not found,IND.REVAL,1,humlum2025,15
@@ -15,13 +14,13 @@ file not found,"UDDA asked for 1995-2007, sandbox has 2008-2025",1,humlum2025,7
 variable not found,IDAP.SATP79,1,kleven2019,6
 variable not found,IDAS.BRANCHE1,1,bertheau2023,5
 variable not found,IDAN.JOBLON,1,bertheau2023,4
-variable not found,IND.PERINDKIALT,1,bertheau2023,4
 variable not found,IDAP.SLON,1,bertheau2023,4
 variable not found,IDAS.EJERKO,1,bertheau2023,4
 variable not found,IND.OFFPENS,1,humlum2025,4
 variable not found,IND.ADAGPAGN,1,humlum2025,4
 variable not found,AKM.OMFANG,1,jensen2025,4
 variable not found,RAS.ARBGNR,1,kleven2019,4
+variable not found,IND.ARBLHU,1,bertheau2023,3
 variable not found,IDAP.LONIND,1,bertheau2023,3
 variable not found,IDAP.LEDIGHED_BRUTTO,1,bertheau2023,3
 variable not found,REAL.RBTYPE,1,andersen2020,3
@@ -35,7 +34,6 @@ variable not found,RAS.BRANCHE_KODE,1,kleven2019,3
 file not found,"IDAS asked for 1980-2017, sandbox has 2008-2023",1,bertheau2023,2
 file not found,"IND asked for 1980-2012, sandbox has 2008-2025",1,bertheau2023,2
 file not found,"IDAN asked for 1980-2018, sandbox has 2008-2024",1,bertheau2023,2
-variable not found,IND.ARBLHU,1,bertheau2023,2
 variable not found,IDAN.ARBGNR,1,bertheau2023,2
 variable not found,IDAP.ERHVER79,1,bertheau2023,2
 variable not found,IDAP.LEDDEL,1,bertheau2023,2

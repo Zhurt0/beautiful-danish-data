@@ -117,6 +117,17 @@ SCHEMA = {
         ("SIG_SIGTALD", lab("KRSI", "SIG_SIGTALD"), "Age on the day of the charge."),
         ("SIG_KONFANT", lab("KRSI", "SIG_KONFANT"), "Number of further charges decided together with this one."),
     ]),
+    "KRAN": ("Kriminalstatistik anmeldelser",
+             "Reported offences: one row per police report, with or without a charge, in the file of the year it was registered. No person identifier. One file per year",
+             "KRAN200812 ... KRAN202512", [
+        ("JOURNR", lab("KRAN", "JOURNR"), "Case number. A charge in KRSI and a decision in KRAF carry the number of their report; the last two digits are the year of the report. Traffic offences are not reported offences, so their charges have no row here; nor have charges whose report was registered before 2008."),
+        ("ANM_GER7", lab("KRAN", "ANM_GER7"), "The offence, seven digits, as AFG_GER7 in KRAF; from 2020 the first four digits followed by 000, as in the real register."),
+        ("ANM_KOMKOD", lab("KRAN", "ANM_KOMKOD"), "Municipality where the offence took place. STYLISED: the municipality of the person charged, or, without a charge, of a person drawn at random."),
+        ("ANM_REGDATO", lab("KRAN", "ANM_REGDATO"), "Date the report was registered. STYLISED: up to two weeks after the offence when somebody is charged; without a charge up to ten days, and much longer for the few offences that began in an earlier year."),
+        ("ANM_SIGTDATO", lab("KRAN", "ANM_SIGTDATO"), "Date of the charge; empty when nobody is charged by the end of January after the year of the report, when the real file is drawn, even if a later charge is in KRSI. The real register also marks a charge in ANM_UNGKRIM, which the sandbox does not have. How many reports of each kind of offence there are follows the published numbers, scaled to the sandbox; how many of them have a charge follows from the decisions the sandbox already has, not from the published share."),
+        ("ANM_STARTDTO", lab("KRAN", "ANM_STARTDTO"), "First date of the offence, on or before the registration. For reports without a charge in the year of the report in about 95 of 100 and in the year before in 4, as documented; STYLISED within the year."),
+        ("ANM_SLUTDATO", lab("KRAN", "ANM_SLUTDATO"), "Last date of the offence. As in the real register, 1599-12-31 stands for no end date: about 48 in 100 reports have it, 21 the first date and 31 a later one, close to the documented shares. STYLISED: which reports; one with a charge never has a later date, because KRSI has the same first and last date."),
+    ]),
     "KRKO": ("Kriminalstatistik konfererede sager",
              "Further charges decided together with a main case: one row per further charge. One file per year",
              "KRKO200812 ... KRKO202512", [
@@ -155,7 +166,7 @@ SCHEMA = {
 # and AFSTART, AFSLUT and RLOFTUDL are numbers of the form DDMMYYYY that the code turns into text before date() reads them.
 TEXT = {"AJO_ARBNR_SENR", "AJO_CVR_NR_FRA_PROD_JOB", "VMO_DISCO_KODE", "JOURNR", "KON_KONFJOUR", "LAANNR", "EJENDOM", "AFMULIG", "GF_GR019_DB07", "EJDNR",
         "AFG_UBSTRFKO", "AFG_BSTRFKOD"}
-DATES = {"AJO_JOB_START_DATO", "AJO_JOB_SLUT_DATO", "AFG_AFGOEDTO", "SIG_SIGTDTO", "SIG_GER1DTO", "SIG_GER2DTO", "LAANDATO"}
+DATES = {"ANM_REGDATO", "ANM_SIGTDATO", "ANM_STARTDTO", "ANM_SLUTDATO", "AJO_JOB_START_DATO", "AJO_JOB_SLUT_DATO", "AFG_AFGOEDTO", "SIG_SIGTDTO", "SIG_GER1DTO", "SIG_GER2DTO", "LAANDATO"}
 MANY_ROWS = ("RAS", "BFL", "KRAF", "KRSI", "KRKO", "REAL")   # registers where a person has several rows in a file
 LAST = {"RAS": 2024, "BFL": 2025, "FIRM": 2022}                # the last file of each, where it is before the last simulated year
 FIRST = {"REAL": 2012}
@@ -421,7 +432,7 @@ def crime(G, files, rnd):
     and a decision in the last two years makes the next one twice as likely. Sentence lengths, fines, the time
     from offence to charge to decision, and the further charges (one in five criminal-code decisions has one to three)
     are stylised too."""
-    lean, last, serial = {}, {}, Counter()
+    lean, last, serial, full = {}, {}, Counter(), {}      # full: case number -> (kind of offence, seven-digit code), for the reports
     kraf, krsi, krko = defaultdict(list), defaultdict(list), defaultdict(list)
     born = {p.pnr: p.born for p in G.ALL}
 
@@ -477,6 +488,7 @@ def crime(G, files, rnd):
                     fine = round(G.math.exp(rnd.gauss(7.6 if off[0] == "2" else 8.0, 0.7)), -2) if typ[0] == "2" or typ in FINED else 0
                     extra = rnd.choice((1, 1, 2, 3)) if off[0] == "1" and rnd.random() < 0.2 else 0
                     j = journr(y)
+                    full[j] = (off, d7)
                     kraf[y].append([pnr, j, d.isoformat(), code(off, d7, y), int(typ), TYPKO.get(typ, ""), age_on(pnr, d), ub, "2" if ub else "0", be, "2" if be else "0", int(fine), extra, 1])
                     sig = max(fifteen, d - timedelta(days=rnd.randint(20, 400)))
                     done = max(fifteen, sig - timedelta(days=rnd.randint(0, 120)))
@@ -484,15 +496,78 @@ def crime(G, files, rnd):
                     for _ in range(extra):
                         kj = journr(y)
                         k7 = rnd.choice(_ger7[off])
+                        full[kj] = (off, k7)
                         krko[y].append([pnr, j, kj, code(off, k7, y), TYPKO.get(typ, "")])
                         ksig = max(fifteen, sig - timedelta(days=rnd.randint(0, 60)))
                         kdone = max(fifteen, ksig - timedelta(days=rnd.randint(0, 120)))
                         krsi[ksig.year].append([pnr, kj, ksig.isoformat(), kdone.isoformat(), kdone.isoformat(), code(off, k7, ksig.year), age_on(pnr, ksig), 0])
                     last[pnr] = y
+    new = reports(G, files, krsi, full, code, rng(G, "kran", 17))   # case numbers with the year of the report, for all four files
     for y in range(G.Y0, G.Y1 + 1):
+        for r in kraf[y]:
+            r[1] = new[r[1]]
+        for r in krsi[y]:
+            r[1] = new[r[1]]
+        for r in krko[y]:
+            r[1], r[2] = new[r[1]], new[r[2]]
         files[f"KRAF{y}12"] = sorted(kraf[y], key=lambda r: (r[0], r[2], r[1]))
         files[f"KRSI{y}12"] = sorted(krsi[y], key=lambda r: (r[0], r[2], r[1]))
         files[f"KRKO{y}12"] = sorted(krko[y], key=lambda r: (r[0], r[1], r[2]))
+
+
+NO_END = "1599-12-31"      # the real register's value for an offence without an end date
+
+
+def reports(G, files, krsi, full, code, rnd):
+    """KRAN: one row per reported offence. Every charge for an offence that is not a traffic offence gets the report it
+    came from, with the same case number. Reports without a charge are added until each kind of offence has the published
+    number of reports of the year (STRAF20), scaled by the sandbox's people against Denmark's; where the charges alone
+    are more than that, no report is added and none is taken away.
+    Returns the case number of every charge: its last two digits are the year the case was made, which is the year of
+    the report, or of the charge for a traffic offence.
+    STYLISED: the dates around the offence, the municipality, and which reports have no end date."""
+    serial, new = Counter(), {}
+
+    def number(yy):
+        serial[yy] += 1
+        return f"9900XXXXX{serial[yy]:05d}{yy % 100:02d}"
+
+    there = {y: {r[0]: r[4] for r in files[f"BEF{y}12"]} for y in range(G.Y0 - 1, G.Y1 + 1)}
+    kran, have = defaultdict(list), Counter()
+    for y in sorted(krsi):
+        for r in krsi[y]:                                   # [person, case, date of charge, first and last date of offence, ...]
+            off, d7 = full[r[1]]
+            start, sig = date.fromisoformat(r[3]), date.fromisoformat(r[2])
+            reg = sig if off[0] == "2" else start + timedelta(days=rnd.randint(0, min(14, (sig - start).days)))
+            new[r[1]] = number(reg.year)
+            if off[0] == "2" or reg.year < G.Y0:
+                continue
+            kom = next(there[t][r[0]] for t in (reg.year, reg.year - 1, sig.year, sig.year - 1, G.Y1) + tuple(range(G.Y0 - 1, G.Y1)) if r[0] in there.get(t, ()))
+            kran[reg.year].append([new[r[1]], code(off, d7, reg.year), kom, reg.isoformat(), r[2] if sig <= date(reg.year + 1, 1, 31) else "",
+                                   r[3], NO_END if rnd.random() < 0.48 else r[4]])
+            have[(reg.year, off)] += 1
+    for y in range(G.Y0, G.Y1 + 1):
+        people = sorted(there[y])
+        for off, want in sorted(expected(G, files, y).items()):
+            if not _ger7.get(off) and y < 2020:             # no seven-digit code in the list; from 2020 four digits are enough
+                continue
+            mean = max(0.0, want - have[(y, off)])
+            for _ in range(int(mean) + (rnd.random() < mean - int(mean))):
+                reg = date(y, 1, 1) + timedelta(days=rnd.randrange(365))
+                u, v = rnd.random(), rnd.random()
+                later = v >= 0.61                           # with the charged reports, 31 in 100 have a later end
+                start = (reg - timedelta(days=min(rnd.randint(int(later), 10), (reg - date(y, 1, 1)).days)) if u < 0.95
+                         else date(y - 1, 12, 31) - timedelta(days=rnd.randrange(120)) if u < 0.99 else date(y - 2, 12, 31) - timedelta(days=rnd.randrange(365)))
+                end = NO_END if v < 0.48 else (start + timedelta(days=rnd.randint(1, min(30, (reg - start).days))) if later and reg > start else start).isoformat()
+                kran[y].append([number(y), code(off, rnd.choice(_ger7[off]) if _ger7.get(off) else 0, y), there[y][rnd.choice(people)], reg.isoformat(), "", start.isoformat(), end])
+        files[f"KRAN{y}12"] = sorted(kran[y], key=lambda r: (r[3], r[0]))
+    return new
+
+
+def expected(G, files, y):
+    """Reported offences of a year by kind of offence: the published number (STRAF20), scaled to the sandbox's people."""
+    scale = len(files[f"BEF{y}12"]) / sum(G.pop(y, s, a) for s in (1, 2) for a in range(126))
+    return {off: n["ANM"] * scale for off, n in M["reports"][str(y)].items() if n.get("ANM")}
 
 
 # ---------- REAL: mortgage loans ----------
@@ -596,6 +671,25 @@ def after(G, files, big):
 
 def checks(G, files, big):
     """What must hold between the new files and the old ones; the run stops if one fails."""
+    seen, charged = set(), {}
+    for name, rows in files.items():
+        if name.startswith("KRSI"):
+            charged.update({r[1]: r for r in rows})
+    for name, rows in files.items():
+        if name.startswith("KRAN"):
+            y, n, c = int(name[4:8]), Counter(), Counter()
+            for r in rows:
+                k = charged.get(r[0])
+                assert r[0] not in seen and len(r[0]) == 16 and r[0][-2:] == f"{y % 100:02d}", f"{name}: a case number twice, not 16 characters or of another year"
+                seen.add(r[0])
+                assert r[3][:4] == str(y) and r[5] <= r[3] and (r[6] == NO_END or r[5] <= r[6] <= r[3]), f"{name}: dates out of order"
+                assert r[4] == (k[2] if k and k[2] <= f"{y + 1}-01-31" else "") and (not k or r[3] <= k[2]), f"{name}: the date of the charge is not the one in KRSI"
+                assert not k or (r[5] == k[3] and r[6] in (NO_END, k[4])), f"{name}: the dates of the offence are not those in KRSI"
+                assert str(r[1])[0] in "13" and len(str(r[1])) == 7 and (y < 2020 or r[1] % 1000 == 0), f"{name}: an offence code that is not a reported offence, or not cut to four digits from 2020"
+                n[str(r[1])[:4]] += 1
+                c[str(r[1])[:4]] += k is not None
+            for off, want in expected(G, files, y).items():
+                assert not (_ger7.get(off) or y >= 2020) or max(c[off], int(want)) <= n[off] <= max(c[off], int(want) + 1), f"{name}: {n[off]} reports of offence {off} where about {want:.1f} are expected"
     for name, rows in files.items():
         if name.startswith("RAS"):
             y = name[3:7]

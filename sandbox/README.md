@@ -1,4 +1,4 @@
-# DST sandbox, version 0.8
+# DST sandbox, version 0.9
 
 A made-up population of 10,000 people, written out as files shaped like Statistics Denmark's research registers.
 Nobody in these files exists. The point is to let you write and test code against files with the real dataset names,
@@ -23,6 +23,7 @@ Do not use the sandbox to learn about Denmark. Results from it mean nothing.
 | `BFL200812.csv` ... `BFL202512.csv` | Employee jobs month by month | one per job and calendar month |
 | `FIRM2008.csv` ... `FIRM2022.csv` | Firms | one per firm |
 | `KRSI200812.csv` ... `KRSI202512.csv` | Charges | one per charge |
+| `KRAN200812.csv` ... `KRAN202512.csv` | Reported offences, with or without a charge; no person identifier | one per police report |
 | `KRAF200812.csv` ... `KRAF202512.csv` | Decisions in criminal cases | one per decision |
 | `KRKO200812.csv` ... `KRKO202512.csv` | Further charges decided with a main case | one per further charge |
 | `REAL2012.csv` ... `REAL2025.csv` | Mortgage-credit loans | one per borrower and loan |
@@ -30,12 +31,13 @@ Do not use the sandbox to learn about Denmark. Results from it mean nothing.
 | `variables.csv` | Every variable, Statistics Denmark's label and what the sandbox puts there | |
 | `hfaudd_levels.csv`, `kom.csv` | Level of each education code; municipality names, regions and groups of municipalities | |
 
-Comma-separated, one header row, dates as `YYYY-MM-DD`, empty field for missing. `PNR` links everything.
+`KRAN` has no person in it: a row is a police report, and `JOURNR` links it to `KRSI` and `KRAF`.
+Comma-separated, one header row, dates as `YYYY-MM-DD`, empty field for missing. `PNR` links everything else.
 
 Every register comes as one file per year, as at Statistics Denmark. What differs is what a row covers: a person or
 a firm for the year (`BEF`, `IND`, `AKM`, `IDAP`, `UDDA`, `FIRM`), a job or a loan for the year (`IDAN`, `REAL`), a
 person's status at the end of November (`RAS`), a job in one calendar month (`BFL`), or a dated event (`LMDB`, `DOD`,
-`KRSI`, `KRAF`, `T_TUMOR`). In the real registers `BEF` also comes quarterly; the sandbox writes only the file for
+`KRSI`, `KRAF`, `KRAN`, `T_TUMOR`). In the real registers `BEF` also comes quarterly; the sandbox writes only the file for
 December. `DOD` and `T_TUMOR` are one file for all years; the real cancer table is `t_tumor`, with no year in its name.
 `RAS`, `BFL`, `KRSI`, `KRAF`, `KRKO`, `REAL` and `T_TUMOR` have more than one row per person in a file.
 
@@ -51,7 +53,7 @@ and rural. People settle so that each five-year age group is spread over the fiv
 table for the year, and people with more education and higher earnings potential lean towards the groups where
 education and incomes are higher. Regions (`REG`) are not steered directly, only through the municipalities. Employment
 at the end of November and unemployment follow the published rates of each group and each region.
-`files/sandbox/dst-sandbox-v0.8-dashboard.csv` holds the yearly rates shown on the page (unemployment, employment,
+`files/sandbox/dst-sandbox-v0.9-dashboard.csv` holds the yearly rates shown on the page (unemployment, employment,
 income, births, deaths, marriages, age and education), for the sandbox and for Denmark, by group and by region.
 
 ## How it is made
@@ -134,13 +136,20 @@ This is a check of names, types and values. No package's code has been run on th
 - The parts of the public transfers (`DAGPENGE_KONTANT_13`, `OFFPENS_EFTERLON_13`, `OVRIG_OVERFORSEL_13`) add up to
   `OFF_OVERFORSEL_13`, but a person has only one of them, chosen by status and age; in the real register a pensioner
   can have housing benefit and a wage earner child benefit. `BESKST13` has 8 of the real variable's 13 values.
+- `KRAN` has the share of reports with a charge that follows from the sandbox's decisions (about one in five), not
+  the published one (about one in three). It is lower still in 2025, because charges decided after 2025 are not in the
+  sandbox. For some rare offences the charges alone are more than the published number of reports, scaled; they all
+  stay. `ANM_UNGKRIM`, the real register's second sign of a charge, and `ANM_GER9`, `ANM_KORINHK`, the times of day and
+  the weekdays are left out.
+- The old income names are equal to the new ones wherever the difference lies in items the sandbox does not have
+  (business interest, the green cheque, share income, tax-free income); `RESUINK_13` is always 0.
 - Institutions of education (`IGINSTNR`) and places of birth registration (`FOEDREG_KODE`) are made up: there is no
   institution register and there are no parishes. An institution has the students of one level in one municipality.
 - The published wealth table starts in 2014. Wealth in 2008 to 2013 is the 2014 distribution scaled by average
   disposable income. Real estate follows published market values, not the public valuation of the real `KOEJD`.
 - A few hundred people have imputed rent but no property, or the reverse, because the income and wealth tables count
   home owners differently and the sandbox matches each table.
-- Old income names equal the `_13` variables. Nobody changes citizenship. The code of an education in progress is the
+- Nobody changes citizenship. The code of an education in progress is the
   code the finished education will get.
 - The following have no published table behind them and are set by hand: how many young adults live with their
   parents and when they leave; when couples move in together and move apart; that births are more likely in couples
@@ -231,6 +240,21 @@ for and does not find (`sandbox/loop/gaps.csv`), where the variable is in Statis
 
 ## Versions
 
+- 0.9: one more register and 17 more variables; one correction. No other value of 0.8 changed, except the case numbers.
+  The register is `KRAN`, reported offences: one row per police report, with the case number (`JOURNR`) of the
+  charges in `KRSI` that came from it. The number of reports of each kind of offence follows the published numbers
+  (StatBank table STRAF20), scaled to the sandbox. An offence without an end date has `ANM_SLUTDATO` 1599-12-31, as in
+  the real register.
+  The variables: in `IND` the old names that end in 2013 (`BRUTTO`, `PERINDKIALT`, `ERHVERVSINDK_GL`, `NETOVSKUD_GL`,
+  `OVERFORSINDK`, `QRENTUD2`, `QPENSIALT`, `ANDOVERFORSEL`), by the documented relation to the new names with the
+  items the sandbox lacks left out, and `RESUINK_13`; in `IDAN` the person's municipality (`KOM`); in `IDAP` the
+  status in the main and in a further job (`PSOC_STATUS_KODE`, `SSOC_STATUS_KODE`), read off `RAS`; in `UDDA` the
+  highest general and the highest vocationally qualifying education with their dates (`ALMAUDD`, `ALM_VFRA`,
+  `ERHAUDD`, `ERH_VFRA`); in `AKM` the occupation of the main job as an employee (`DISCO08_LOEN_INDK`).
+  The correction: `DISCO08_ALLE_INDK_13` in `AKM` is in the files from 2010 only, as in the real register; the files
+  for 2008 and 2009 no longer have it.
+  The case numbers (`JOURNR`, `KON_KONFJOUR`) in `KRSI`, `KRAF` and `KRKO` are new: their last two digits are now the
+  year the case was made, as in the real register, and no longer the year of the decision.
 - 0.8: 16 more variables in registers that were already there. No value that was in 0.7.2 changed, and no register
   was added. Thirteen are variables that papers' code asks for; `BRED_TIMELOEN`, `OFFPENS_EFTERLON_13` and
   `OVRIG_OVERFORSEL_13` come along with them. Sums the documentation gives: `PERSONINDK` and `INDESTPI` (`IND`),
@@ -276,8 +300,8 @@ for and does not find (`sandbox/loop/gaps.csv`), where the variable is in Statis
 python3 sandbox/fetch_calibration.py   # only to refresh the published tables
 python3 sandbox/fetch_more.py          # the same for the registers added in 0.7, and their code lists
 python3 sandbox/fetch_cancer.py <dir>  # the cancer register's documentation and published counts (needs openpyxl and pdftotext)
-python3 sandbox/generate.py            # writes sandbox/out/, files/sandbox/dst-sandbox-v0.8.zip and data/sandbox.json
-python3 sandbox/export_stata.py        # writes the Stata files and files/sandbox/dst-sandbox-v0.8-stata.zip (needs pandas)
+python3 sandbox/generate.py            # writes sandbox/out/, files/sandbox/dst-sandbox-v0.9.zip and data/sandbox.json
+python3 sandbox/export_stata.py        # writes the Stata files and files/sandbox/dst-sandbox-v0.9-stata.zip (needs pandas)
 ```
 
 Python 3.12 or later. `generate.py` needs only the standard library; the same seed gives the same files.

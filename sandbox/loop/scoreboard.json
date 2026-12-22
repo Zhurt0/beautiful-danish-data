@@ -1,6 +1,6 @@
 {
  "town": "published (seed 20080101)",
- "other_towns_for_small_town_test": 4,
+ "other_towns_for_small_town_test": 3,
  "papers": {
   "andersen2020": {
    "split": "train",
@@ -52,14 +52,14 @@
    "split": "train",
    "statements": 2824,
    "statements_touching_a_register": 108,
-   "pass_rate_of_register_statements": 0.481,
-   "pass_rate_of_all_statements": 0.98,
-   "share_of_statements_before_the_first_failure_in_their_script": 0.855,
+   "pass_rate_of_register_statements": 0.509,
+   "pass_rate_of_all_statements": 0.981,
+   "share_of_statements_before_the_first_failure_in_their_script": 0.894,
    "scripts": 43,
-   "scripts_with_a_failure": 11,
+   "scripts_with_a_failure": 10,
    "errors_by_class": {
     "file not found": 8,
-    "variable not found": 48
+    "variable not found": 45
    },
    "first_failures": [
     {
@@ -147,19 +147,10 @@
      "file": "NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/06_a_Merge_Event_Study_with_AdditionalVar.do",
      "line": 87,
      "error_class": "variable not found",
-     "detail": "IND.PERINDKIALT",
+     "detail": "IND.ARBLHU",
      "statements_before_it": 46,
      "statements_in_file": 62,
      "resolved": "script"
-    },
-    {
-     "file": "NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/06_b_Final_dataset.do",
-     "line": 76,
-     "error_class": "variable not found",
-     "detail": "IND.PERINDKIALT",
-     "statements_before_it": 32,
-     "statements_in_file": 144,
-     "resolved": "script, through a rename"
     }
    ],
    "conditions": 107,
@@ -427,14 +418,14 @@
    "split": "train",
    "statements": 682,
    "statements_touching_a_register": 223,
-   "pass_rate_of_register_statements": 0.691,
-   "pass_rate_of_all_statements": 0.899,
+   "pass_rate_of_register_statements": 0.704,
+   "pass_rate_of_all_statements": 0.903,
    "share_of_statements_before_the_first_failure_in_their_script": 0.138,
    "scripts": 10,
    "scripts_with_a_failure": 8,
    "errors_by_class": {
     "file not found": 31,
-    "variable not found": 35,
+    "variable not found": 32,
     "type mismatch": 3
    },
    "first_failures": [
@@ -536,14 +527,14 @@
    "split": "train",
    "statements": 996,
    "statements_touching_a_register": 133,
-   "pass_rate_of_register_statements": 0.474,
-   "pass_rate_of_all_statements": 0.93,
+   "pass_rate_of_register_statements": 0.496,
+   "pass_rate_of_all_statements": 0.933,
    "share_of_statements_before_the_first_failure_in_their_script": 0.208,
    "scripts": 7,
    "scripts_with_a_failure": 6,
    "errors_by_class": {
     "file not found": 33,
-    "variable not found": 37
+    "variable not found": 34
    },
    "first_failures": [
     {
@@ -664,13 +655,6 @@
    "statements": 17
   },
   {
-   "error_class": "variable not found",
-   "what": "IND.ERHVERVSINDK_GL",
-   "papers": 2,
-   "which": "jensen2025 kleven2019",
-   "statements": 6
-  },
-  {
    "error_class": "file not found",
    "what": "register VEUV is not in the sandbox",
    "papers": 1,
@@ -770,13 +754,6 @@
   },
   {
    "error_class": "variable not found",
-   "what": "IND.PERINDKIALT",
-   "papers": 1,
-   "which": "bertheau2023",
-   "statements": 4
-  },
-  {
-   "error_class": "variable not found",
    "what": "IDAP.SLON",
    "papers": 1,
    "which": "bertheau2023",
@@ -819,6 +796,13 @@
   },
   {
    "error_class": "variable not found",
+   "what": "IND.ARBLHU",
+   "papers": 1,
+   "which": "bertheau2023",
+   "statements": 3
+  },
+  {
+   "error_class": "variable not found",
    "what": "IDAP.LONIND",
    "papers": 1,
    "which": "bertheau2023",
@@ -829,6 +813,13 @@
    "what": "IDAP.LEDIGHED_BRUTTO",
    "papers": 1,
    "which": "bertheau2023",
+   "statements": 3
+  },
+  {
+   "error_class": "variable not found",
+   "what": "REAL.RBTYPE",
+   "papers": 1,
+   "which": "andersen2020",
    "statements": 3
   }
  ]

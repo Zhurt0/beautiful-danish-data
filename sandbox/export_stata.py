@@ -5,7 +5,7 @@ the register and the year (bef2008.dta), text, numbers and dates stored as in ge
 as variable labels. Each file is read back and compared with the CSV before it is zipped.
 
 Run: python3 sandbox/export_stata.py      (needs pandas)"""
-import json, os, re, sys, zipfile
+import datetime as _dt, json, os, re, sys, zipfile
 from datetime import datetime
 
 import pandas as pd
@@ -25,12 +25,30 @@ def stata_name(name):
     return m.group(1).lower() + m.group(2)
 
 
+EARLY = set()   # date variables written as numbers of days (see frame)
+
+
+def as_dates(path, names, which):
+    """Set the display format of the variables `which` to %td in a Stata file of version 118 (formats are 57 bytes each)."""
+    raw = bytearray(open(path, "rb").read())
+    at = raw.index(b"<formats>") + len(b"<formats>")
+    for i, n in enumerate(names):
+        if n in which:
+            raw[at + 57 * i: at + 57 * (i + 1)] = b"%td".ljust(57, b"\0")
+    open(path, "wb").write(raw)
+
+
 def frame(path):
     df = pd.read_csv(path, dtype=str, keep_default_na=False)
     for c in df.columns:
         k = TYPES[c]
         if k == "text":
             df[c] = df[c].astype(str)
+        elif k == "date" and (df[c].str[:4].where(df[c] != "", "9999") < "1700").any():
+            # a date before 1678 does not fit pandas' dates (ANM_SLUTDATO has 1599-12-31): days since 1 January 1960,
+            # as Stata counts them, and main() gives the variable its %td format in the file afterwards
+            df[c] = df[c].map(lambda v: (_dt.date.fromisoformat(v) - _dt.date(1960, 1, 1)).days if v else None).astype("float64")
+            EARLY.add(c.lower())
         elif k == "date":
             df[c] = pd.to_datetime(df[c].where(df[c] != "", None), format="%Y-%m-%d")
         else:
@@ -55,13 +73,16 @@ def main():
             continue
         df = frame(os.path.join(src, f))
         n_rows, cols = len(df), list(df.columns)
-        dates = {c.lower(): "td" for c in cols if TYPES[c] == "date"}
+        dates = {c.lower(): "td" for c in cols if TYPES[c] == "date" and c.lower() not in EARLY}
         reg = re.match(r"[A-Z_]+", name).group(0)
         labels = {c.lower(): LABEL[(reg, c)][:80] for c in cols}
         df.columns = [c.lower() for c in cols]
         target = os.path.join(out, stata_name(name) + ".dta")
         df.to_stata(target, write_index=False, version=118, convert_dates=dates, variable_labels=labels, data_label=f"DST sandbox {S['version']}: made-up data", time_stamp=STAMP)   # fixed stamp: the same input gives the same files
-        back = pd.read_stata(target)   # read it back: same shape, same names, same first and last person
+        early = EARLY & {c.lower() for c in cols}
+        if early:
+            as_dates(target, [c.lower() for c in cols], early)
+        back = pd.read_stata(target, convert_dates=not early)   # read it back: same shape, same names, same first and last person
         assert len(back) == n_rows and list(back.columns) == [c.lower() for c in cols], f
         first = back.iloc[0, 0], back.iloc[-1, 0]
         assert (str(first[0]), str(first[1])) == (str(df.iloc[0, 0]), str(df.iloc[-1, 0])), f
@@ -81,6 +102,7 @@ One file per register and year, named the way most replication code builds the n
 udda2008.dta, idan2008.dta, idas2008.dta, idap2008.dta, akm2008.dta, lmdb2008.dta, dod{S['years'][1]}.dta, and from
 version 0.7 ras2008.dta, bfl2008.dta, firm2008.dta, krsi2008.dta, kraf2008.dta, krko2008.dta, real2012.dta and
 t_tumor{S['years'][1]}.dta (the cancer register, one file for all years).
+From version 0.9 kran2008.dta (reported offences; no end date is 31dec1599, as in the real register).
 kom.dta lists the municipalities with their region and Statistics Denmark's group of municipalities (komgrp: 1 capital,
 2 metropolitan, 3 provincial, 4 commuter, 5 rural); merge it on kom to split anything into urban and rural.
 Variable names are in lower case. Text, numbers and dates are stored the way published replication code treats them;

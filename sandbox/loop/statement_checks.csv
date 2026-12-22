@@ -30,7 +30,7 @@ bertheau2023,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Progr
 bertheau2023,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/00-Importdata_IDAN_IND_check.do,84,merge,1,0,file not found,"IND asked for 1980-2018, sandbox has 2008-2025",script
 bertheau2023,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/00-Importdata_IDAN_IND_check.do,90,replace,1,1,,,
 bertheau2023,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/00-Importdata_IDAN_IND_check.do,91,replace,1,1,,,
-bertheau2023,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/00-Importdata_IDAN_IND_check.do,92,replace,1,0,variable not found,IND.PERINDKIALT,script
+bertheau2023,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/00-Importdata_IDAN_IND_check.do,92,replace,1,1,,,
 bertheau2023,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/00-Importdata_IDAN_IND_check.do,94,drop,1,1,,,
 bertheau2023,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/00-Importdata_IDAP.do,16,load,1,0,file not found,"IDAP asked for 1980-2007, sandbox has 2008-2024",script
 bertheau2023,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/00-Importdata_IDAP.do,17,type conversion,1,0,variable not found,IDAP.LEDFULD,script
@@ -82,7 +82,7 @@ bertheau2023,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Progr
 bertheau2023,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/03_Merge_WorkerPanel_EstaPanel.do,9,merge,1,1,,,
 bertheau2023,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/03_Merge_WorkerPanel_EstaPanel.do,21,other,1,1,,,
 bertheau2023,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/06_a_Merge_Event_Study_with_AdditionalVar.do,80,merge,1,1,,,
-bertheau2023,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/06_a_Merge_Event_Study_with_AdditionalVar.do,87,merge,1,0,variable not found,IND.PERINDKIALT,script
+bertheau2023,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/06_a_Merge_Event_Study_with_AdditionalVar.do,87,merge,1,0,variable not found,IND.ARBLHU,script
 bertheau2023,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/06_a_Merge_Event_Study_with_AdditionalVar.do,100,merge,1,1,,,
 bertheau2023,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/06_b_Final_dataset.do,31,other,1,1,,,
 bertheau2023,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/06_b_Final_dataset.do,48,other,1,1,,,
@@ -92,7 +92,7 @@ bertheau2023,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Progr
 bertheau2023,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/06_b_Final_dataset.do,69,rename,1,1,,,
 bertheau2023,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/06_b_Final_dataset.do,72,replace,1,1,,,
 bertheau2023,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/06_b_Final_dataset.do,73,replace,1,1,,,
-bertheau2023,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/06_b_Final_dataset.do,76,rename,1,0,variable not found,IND.PERINDKIALT,"script, through a rename"
+bertheau2023,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/06_b_Final_dataset.do,76,rename,1,1,,,
 bertheau2023,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/06_b_Final_dataset.do,88,generate,1,1,,,
 bertheau2023,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/06_b_Final_dataset.do,96,replace,1,1,,,
 bertheau2023,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/06_b_Final_dataset.do,97,replace,1,1,,,
@@ -101,7 +101,7 @@ bertheau2023,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Progr
 bertheau2023,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/06_b_Final_dataset.do,214,replace,1,1,,,
 bertheau2023,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/06_b_Final_dataset.do,236,replace,1,1,,,
 bertheau2023,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/06_b_Final_dataset.do,255,replace,1,1,,,
-bertheau2023,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/06_b_Final_dataset.do,264,other,1,0,variable not found,IND.PERINDKIALT,"script, through a rename"
+bertheau2023,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/06_b_Final_dataset.do,264,other,1,1,,,
 bertheau2023,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/07_aDescriptive_Statistics.do,68,type conversion,1,1,,,
 bertheau2023,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/07_aDescriptive_Statistics.do,71,other,1,1,,,
 bertheau2023,NEW REPLICATION PACKAGE/01 - country-level runs/DENMARK_CODES/Programs_AERi/09_aPrepareAKMdataset.do,13,load,1,1,,,
@@ -839,15 +839,15 @@ humlum2025,ChangingTracksReplication/build/code/x_crosswalks/7_veuv_udd_disco_cr
 humlum2025,ChangingTracksReplication/build/code/x_crosswalks/7_veuv_udd_disco_crosswalk.sas,60,other,1,0,file not found,register VEUV is not in the sandbox,script
 jensen2025,code/clean_1_parental_characteristics.do,11,load,1,0,file not found,"IND asked for 1980-2008, sandbox has 2008-2025",script
 jensen2025,code/clean_1_parental_characteristics.do,13,duplicates,1,1,,,
-jensen2025,code/clean_1_parental_characteristics.do,18,load,1,0,variable not found,IND.ERHVERVSINDK_GL,script
+jensen2025,code/clean_1_parental_characteristics.do,18,load,1,1,,,
 jensen2025,code/clean_1_parental_characteristics.do,20,duplicates,1,1,,,
 jensen2025,code/clean_1_parental_characteristics.do,25,load,1,1,,,
 jensen2025,code/clean_1_parental_characteristics.do,27,duplicates,1,1,,,
 jensen2025,code/clean_1_parental_characteristics.do,34,merge,1,1,,,
 jensen2025,code/clean_1_parental_characteristics.do,38,drop,1,1,,,
-jensen2025,code/clean_1_parental_characteristics.do,40,generate,1,0,variable not found,IND.ERHVERVSINDK_GL,script
+jensen2025,code/clean_1_parental_characteristics.do,40,generate,1,1,,,
 jensen2025,code/clean_1_parental_characteristics.do,48,other,1,1,,,
-jensen2025,code/clean_1_parental_characteristics.do,71,drop,1,0,variable not found,IND.ERHVERVSINDK_GL,script
+jensen2025,code/clean_1_parental_characteristics.do,71,drop,1,1,,,
 jensen2025,code/clean_1_parental_characteristics.do,72,generate,1,1,,,
 jensen2025,code/clean_1_parental_characteristics.do,73,generate,1,1,,,
 jensen2025,code/clean_1_parental_characteristics.do,93,load,1,0,file not found,"AKM asked for 1980-1990, sandbox has 2008-2025",script
@@ -1130,7 +1130,7 @@ kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,167,if,1,1,,,
 kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,175,merge,1,0,file not found,"BEF asked for 1996-2007, sandbox has 2007-2025",script
 kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,185,if,1,1,,,
 kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,186,if,1,1,,,
-kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,193,merge,1,0,variable not found,IND.ERHVERVSINDK_GL,script
+kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,193,merge,1,1,,,
 kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,203,if,1,1,,,
 kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,204,if,1,1,,,
 kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,220,rename,1,0,file not found,register FAIN is not in the sandbox,"script, through a rename"
@@ -1153,7 +1153,7 @@ kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,295,if,1,1,,,
 kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,298,generate,1,1,,,
 kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,299,generate,1,1,,,
 kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,300,generate,1,1,,,
-kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,301,generate,1,0,variable not found,IND.ERHVERVSINDK_GL,script
+kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,301,generate,1,1,,,
 kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,304,if,1,0,variable not found,IDAP.ATPXX,script
 kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,305,generate,1,0,variable not found,IDAP.ATPXX,script
 kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,306,generate,1,0,variable not found,IDAP.ATPXX,script
@@ -1162,7 +1162,7 @@ kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,310,if,1,0,variable n
 kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,310,if,1,0,variable not found,IDAP.PSTILL,script
 kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,316,if,1,0,variable not found,IDAP.PSTILL,script
 kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,316,if,1,0,variable not found,IDAP.PSTILL,script
-kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,318,drop,1,0,variable not found,IND.ERHVERVSINDK_GL,script
+kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,318,drop,1,1,,,
 kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,324,load,1,1,,,
 kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,334,proc,1,1,,,
 kleven2019,data/Programs/0b--DataGeneration-2---adults.sas,334,by,1,1,,,
