@@ -23,7 +23,7 @@ import pensions_register as PEN # and the register of pension wealth
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 C = json.load(open(os.path.join(HERE, "calibration.json")))
-VERSION, N0, SEED = "0.11", 10_000, 20080101
+VERSION, N0, SEED = "0.11.1", 10_000, 20080101
 Y0, Y1 = C["years"]
 R = random.Random(SEED)
 RX = random.Random(SEED + 2)   # everything added after version 0.1 draws from here, so the people, events and incomes of 0.1 stay the same
@@ -219,7 +219,7 @@ def in_file(v, y):
 WEALTH = {"BANKAKT": ["FGB1"], "KURSAKT": ["FGB3", "FGB4"], "OBLAKT": ["FGB2"], "PANTAKT": ["FGB5"], "KOEJD": ["FGA1", "FGA3", "FGA4"],
           "BANKGAELD": ["FGD2", "FGE"], "OBLGAELD": ["FGD1"], "PANTGAELD": ["FGD3"]}
 # STYLISED: years an education takes, used for the start date of an education in progress
-DUR = {"H20": 3, "H30": 3, "H40": 2, "H50": 4, "H60": 3, "H70": 2, "H80": 3}
+DUR = {"H10": 1, "H20": 3, "H30": 3, "H40": 2, "H50": 4, "H60": 3, "H70": 2, "H80": 3}
 # income variable -> income type in StatBank table INDKP201
 INC = {"LOENMV_13": "115", "NETOVSKUD_13": "120", "OFF_OVERFORSEL_13": "130", "PRIVAT_PENSION_13": "205", "FORMUEINDK_BRUTTO": "225",
        "LEJEV_EGEN_BOLIG": "245", "RENTUDGPR": "250"}
@@ -472,6 +472,9 @@ def set_education(p):
         nd = date(p.born.year + a, 6, R.randint(15, 30))
         d = nd if d is None or nd > d else date(d.year + 1, 6, R.randint(15, 30))
         code = EDU[s][field][0] if s in ("H60", "H70") else R.choice(EDU[s])[0]
+        if code == "1010":   # grade 10 comes a year after grade 9: the first step is always grade 9, which the grades register (UDFK) reads
+            path.append((d, "1009", s))
+            d = d.replace(year=d.year + 1)
         path.append((d, code, s))
     p.path = path
 
@@ -1010,7 +1013,7 @@ def ind(y, living):
         p.tr = 0.8 * p.tr + 0.6 * R.gauss(0, 1)
         p.se = 0.93 * p.se + 0.37 * R.gauss(0, 1)
         p.own = 0.97 * p.own + 0.243 * R.gauss(0, 1)
-        stud = 1 if p.path and p.path[-1][0].year > y and p.age(y) >= 16 else 0   # still on the way to the final education
+        stud = 1 if p.path and p.path[-1][2] != "H10" and p.path[-1][0].year > y and p.age(y) >= 16 else 0   # still on the way to a final education after school; a year in grade 10 does not count
         baby = [k.born.year for k in p.kids if k.born.year in (y, y - 1)]            # a child born this year or last
         leave = (1.0 if y in baby else 0.5 if baby else 0) if p.sex == 2 else (0.3 if y in baby else 0)
         teen = 0.35 * (p.age(y) - 17) if p.age(y) < 20 else 0                        # a 15-year-old earns less than a 19-year-old

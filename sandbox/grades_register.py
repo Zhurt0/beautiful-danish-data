@@ -29,7 +29,7 @@ SCHEMA = {
              FILE, [
         ("PNR", lab("PNR"), "Person identifier."),
         ("SKOLEAAR", lab("SKOLEAAR"), "School year, as text: 2014/2015. The exams are in the summer it ends. The first school year in the file is the first one with the seven-point scale."),
-        ("KLTRIN", lab("KLTRIN"), "Class year, as text with a leading zero: 09, or 08 for the exam in a practical or musical subject from 2020/2021. The real register also has 10. STYLISED: everybody finishes grade 9 in the year they turn 16. UDDA dates grade 10 (HFAUDD 1010) in the same year, a year too early."),
+        ("KLTRIN", lab("KLTRIN"), "Class year, as text with a leading zero: 09, or 08 for the exam in a practical or musical subject from 2020/2021. The real register also has 10. STYLISED: everybody finishes grade 9 in the year they turn 16. UDDA dates grade 10 (HFAUDD 1010) a year later."),
         ("GRUNDSKOLEFAG", lab("GRUNDSKOLEFAG"), "Subject, as text: Dansk, Matematik, Engelsk and so on, in the words of Statistics Denmark's value set."),
         ("FAGDISCIPLIN", lab("FAGDISCIPLIN"), "Part of the subject, as text, in the words of the value set: in Danish Læsning, Retskrivning, Skriftlig, Mundtlig and, to 2011/2012, Orden (neatness, which the ministry leaves out of its averages); in mathematics Uden hjælpemidler, Med hjælpemidler and Mundtlig, for all years. "
                       "Code written on older deliveries tests for Matematiske færdigheder and Matematisk problemløsning, which the present value set does not have. Not verified: Praktisk/mundtlig for the joint science exam and the practical subjects, and Fagspecifik for a teacher's only grade in a subject."),

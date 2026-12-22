@@ -1,5 +1,5 @@
 {
- "version": "0.11",
+ "version": "0.11.1",
  "seed": 20080101,
  "start": 10000,
  "years": [
@@ -2164,7 +2164,7 @@
     [
      "KLTRIN",
      "Klassetrin",
-     "Class year, as text with a leading zero: 09, or 08 for the exam in a practical or musical subject from 2020/2021. The real register also has 10. STYLISED: everybody finishes grade 9 in the year they turn 16. UDDA dates grade 10 (HFAUDD 1010) in the same year, a year too early."
+     "Class year, as text with a leading zero: 09, or 08 for the exam in a practical or musical subject from 2020/2021. The real register also has 10. STYLISED: everybody finishes grade 9 in the year they turn 16. UDDA dates grade 10 (HFAUDD 1010) a year later."
     ],
     [
      "GRUNDSKOLEFAG",
@@ -6595,7 +6595,7 @@
      "PLADS": 3,
      "ANTPERSF": 3,
      "ANTBOERNF": 1,
-     "HFAUDD": "1010",
+     "HFAUDD": "1009",
      "LOENMV_13": 0,
      "OFF_OVERFORSEL_13": 0,
      "DISPON_13": -30
@@ -6619,6 +6619,11 @@
    "edu": [
     [
      "2024-06-25",
+     "1009",
+     "9. klasse"
+    ],
+    [
+     "2025-06-25",
      "1010",
      "10. klasse"
     ]

@@ -1,4 +1,4 @@
-# DST sandbox, version 0.11
+# DST sandbox, version 0.11.1
 
 A made-up population of 10,000 people, written out as files shaped like Statistics Denmark's research registers.
 Nobody in these files exists. The point is to let you write and test code against files with the real dataset names,
@@ -60,7 +60,7 @@ and rural. People settle so that each five-year age group is spread over the fiv
 table for the year, and people with more education and higher earnings potential lean towards the groups where
 education and incomes are higher. Regions (`REG`) are not steered directly, only through the municipalities. Employment
 at the end of November and unemployment follow the published rates of each group and each region.
-`files/sandbox/dst-sandbox-v0.11-dashboard.csv` holds the yearly rates shown on the page (unemployment, employment,
+`files/sandbox/dst-sandbox-v0.11.1-dashboard.csv` holds the yearly rates shown on the page (unemployment, employment,
 income, births, deaths, marriages, age and education), for the sandbox and for Denmark, by group and by region.
 
 ## How it is made
@@ -172,6 +172,11 @@ This is a check of names, types and values. No package's code has been run on th
   home owners differently and the sandbox matches each table.
 - Nobody changes citizenship. The code of an education in progress is the
   code the finished education will get.
+- School: everybody finishes grade 9 (`HFAUDD` 1009) in June of the year they turn 16. Those who take grade 10 (1010)
+  finish it a year later to the day, and on 30 September in between `UDDA` shows grade 9 as completed and grade 10 in
+  progress. Their next education does not move with it: it begins in the September after grade 10 and ends when it
+  would have ended anyway, so some of them finish upper secondary school in two years. In the incomes a year in
+  grade 10 does not count as being a student.
 - The following have no published table behind them and are set by hand: how many young adults live with their
   parents and when they leave; when couples move in together and move apart; that births are more likely in couples
   and second children more likely than fourth; how strongly schooling and earnings run in families; the typical age
@@ -236,8 +241,7 @@ This is a check of names, types and values. No package's code has been run on th
   the education the person ends up with, are set by hand. The difference between boys and girls is that of 2018 in every
   year. Nothing else about a pupil matters: not the parents, the school or the municipality. Grade 10, resits, private
   candidates, `FAGKODE`, teacher's assessments in grade 8 and school years before 2007/2008 are not there. Everybody
-  finishes grade 9 in the year they turn 16, the year in which `UDDA` also dates grade 10 (`HFAUDD` 1010), which is a year
-  too early there.
+  finishes grade 9 in the year they turn 16; `UDDA` dates grade 10 (`HFAUDD` 1010) a year later.
 - `PENSFORM`: for each kind of pension (paid for life, in instalments, lump sum taxed or not yet taxed) at each type
   of company, the average follows the published table for the year and the five-year age group, and so does the number
   of people who have it, except where keeping a scheme comes first (below). Over the years 2014 to 2025 a person's total
@@ -341,6 +345,11 @@ for and does not find (`sandbox/loop/gaps.csv`), where the variable is in Statis
 
 ## Versions
 
+- 0.11.1: one correction. `UDDA` dated grade 10 (`HFAUDD` 1010) in the year a person turns 16, the year of the grade 9
+  exams in `UDFK`. Now grade 9 (1009) is completed in that year and grade 10 a year later: `HF_VFRA` and `ALM_VFRA` of
+  grade 10 are a year later, and on 30 September of the year in between the row shows 1009 with 1010 in progress
+  (`UDD`, `IG_VFRA`, `IGINSTNR`). The made-up institution numbers of other educations in progress changed with it.
+  Only the `UDDA` files changed.
 - 0.11: one more register, `PENSFORM` (pension wealth, one file per year from 2014). Nothing in the other files changed.
 - 0.10: one more register, `UDFK` (school grades). Nothing in the other files changed.
 - 0.9: one more register and 17 more variables; one correction. No other value of 0.8 changed, except the case numbers.
@@ -405,8 +414,8 @@ python3 sandbox/fetch_more.py          # the same for the registers added in 0.7
 python3 sandbox/fetch_cancer.py <dir>  # the cancer register's documentation and published counts (needs openpyxl and pdftotext)
 python3 sandbox/fetch_grades.py        # the school grades: value sets and published means
 python3 sandbox/fetch_pensions.py      # pension wealth: value sets, the rules for the amounts and the published tables
-python3 sandbox/generate.py            # writes sandbox/out/, files/sandbox/dst-sandbox-v0.11.zip and data/sandbox.json
-python3 sandbox/export_stata.py        # writes the Stata files and files/sandbox/dst-sandbox-v0.11-stata.zip (needs pandas)
+python3 sandbox/generate.py            # writes sandbox/out/, files/sandbox/dst-sandbox-v0.11.1.zip and data/sandbox.json
+python3 sandbox/export_stata.py        # writes the Stata files and files/sandbox/dst-sandbox-v0.11.1-stata.zip (needs pandas)
 ```
 
 Python 3.12 or later. `generate.py` needs only the standard library; the same seed gives the same files.
