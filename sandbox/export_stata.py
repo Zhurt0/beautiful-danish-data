@@ -64,7 +64,8 @@ def main():
     out = os.path.join(HERE, "out_stata")
     os.makedirs(out, exist_ok=True)
     for f in os.listdir(out):
-        os.remove(os.path.join(out, f))
+        if not f.startswith("."):    # on an exFAT drive macOS keeps a ._ file beside each file and removes it with the file
+            os.remove(os.path.join(out, f))
     src = os.path.join(HERE, "out")
     done = []
     for f in sorted(os.listdir(src)):

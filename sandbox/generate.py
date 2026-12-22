@@ -1648,7 +1648,8 @@ def main():
     out = os.path.join(HERE, "out")
     os.makedirs(out, exist_ok=True)
     for f in os.listdir(out):
-        os.remove(os.path.join(out, f))
+        if not f.startswith("."):    # on an exFAT drive macOS keeps a ._ file beside each file and removes it with the file
+            os.remove(os.path.join(out, f))
     header = lambda name: [v[0] for v in SCHEMA[name_of(name)[0]][3] if in_file(v, name_of(name)[1])]
     texts = {}
     for name, rows in files.items():
