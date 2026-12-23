@@ -1,6 +1,7 @@
 """Is the sandbox spread over Denmark as the real population is? The measures, their bands, and the check.
 
     python3 sandbox/geo_check.py [folder of CSVs] [--out result.json]     the check (default folder: sandbox/out)
+    python3 sandbox/geo_check.py --release                                 the check on a finished build of the full version, for the page: sandbox/geo_release.json
     python3 sandbox/geo_check.py --freeze                                  wrote geo_tests.json and GEO_TESTS.md, once
 
 THE CHECK reads the BEF, IDAN and IDAS files of 2008, 2016 and 2025 (jobs: the last year that has both files), computes
@@ -289,8 +290,7 @@ def show(res, T):
 # ------------------------------------------------------------------ --freeze: the published side, the noise, the bands
 
 def fetch(S):
-    """Three small tables that geography.json does not hold year by year. Run with a Python whose certificates work
-    (/opt/anaconda3/bin/python3)."""
+    """Three small tables that geography.json does not hold year by year. Run with a Python that has CA certificates."""
     import datetime, numpy as np
     sys.path.insert(0, HERE)
     import fetch_calibration, time
@@ -630,6 +630,10 @@ def main():
     try:
         T = json.load(open(TESTS, encoding="utf-8")); S = setup()
         res = check(folder, T, S); show(res, T)
+        if "--release" in sys.argv:
+            about = json.load(open(os.path.join(os.path.dirname(HERE), "data", "sandbox.json"), encoding="utf-8"))
+            res = {"build": {k: about[k] for k in ("version", "size", "start", "seed", "label", "is_planted")}, **res, "folder": "sandbox/out"}
+            out = os.path.join(HERE, "geo_release.json")
         out = out or os.path.join(os.path.dirname(os.path.abspath(folder)), "geo_check_result.json")
         json.dump(res, open(out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
         print(f"results written to {out}")

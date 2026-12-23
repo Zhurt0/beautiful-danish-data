@@ -1,3 +1,4 @@
+[Edited on 23 December 2026 before release: local folders are replaced by <scratch>, and the folder of the repository is left out. Nothing else was changed.]
 seed 20080101: ok in 774 s, peak memory of the largest build so far 5.54 GB
   structure 2, seed 20080101: holds | 144 files of BEF, UDDA, DOD, LMDB, KRSI, KRAF, KRKO, KRAN, T_TUMOR, UDFK, REAL: 144 byte-identical to the null population; IND files whose wealth columns are identical: 18 of 18
   structure 3, seed 20080101: holds | file list the same: True (295 files; the planted population adds ['planted_child_penalty.csv']); 148 files changed, headers differ in 0; IND files with another list of PNR: 0; variables.csv, stored types and the comparison with replication code the same: True. Not checked at this size: the kinds of value column by column (test 3 of the closed registration did)
@@ -6,7 +7,7 @@ seed 20080101: ok in 774 s, peak memory of the largest build so far 5.54 GB
   structure 5 (the value), seed 20080101: DOES NOT HOLD | value on the key at year 10 over 3720 mothers: 0.2049, target 0.194 (within 0.005: False). Judged at the calibrated kappa only; at the kappa of the development builds it is printed and means nothing
   structure 7, seed 20080101: DOES NOT HOLD | 3 entries complete: True; planted numbers found as literals in generate.py: none; KAPPA, LOAD_SEX and LOAD_MAX are read from planted.json only: True; entry ids missing from sandbox/README.md: ['kleven2019_child_penalty', 'kleven2019_women_only', 'kleven2019_per_child']
   T, seed 20080101 (development): T = +0.00191, bootstrap s.e. 0.00269 (500 draws) | women's coefficient at year 10: null -2,399, planted -72,830, change 70,431 kr.; the key's gaps through the same regression 69,745 kr.; counterfactual 359,884 | 8706 women (7825 with a load) | kappa 0.2525, key value 0.2049 | described, not tested: paired 0.1934, key's plain ratio 0.1981
-  another build is running; waiting a minute: 8110 /bin/zsh -c source /Users/<user>/.claude/shell-snapshots/snapshot-zsh-gncwahzjfwvs.sh 2>/dev/null || true && \builtin s
+  another build is running; waiting a minute: 8110 /bin/zsh -c source <scratch>/snapshot-zsh-gncwahzjfwvs.sh 2>/dev/null || true && \builtin s
 seed 1: ok in 814 s, peak memory of the largest build so far 5.54 GB
 seed 1: ok in 829 s, peak memory of the largest build so far 5.54 GB
   structure 2, seed 1: holds | 144 files of BEF, UDDA, DOD, LMDB, KRSI, KRAF, KRKO, KRAN, T_TUMOR, UDFK, REAL: 144 byte-identical to the null population; IND files whose wealth columns are identical: 18 of 18
@@ -25,4 +26,4 @@ seed 3: ok in 790 s, peak memory of the largest build so far 5.54 GB
   structure 5 (the value), seed 3: DOES NOT HOLD | value on the key at year 10 over 3691 mothers: 0.2088, target 0.194 (within 0.005: False). Judged at the calibrated kappa only; at the kappa of the development builds it is printed and means nothing
   structure 7, seed 3: DOES NOT HOLD | 3 entries complete: True; planted numbers found as literals in generate.py: none; KAPPA, LOAD_SEX and LOAD_MAX are read from planted.json only: True; entry ids missing from sandbox/README.md: ['kleven2019_child_penalty', 'kleven2019_women_only', 'kleven2019_per_child']
   T, seed 3 (development): T = +0.00287, bootstrap s.e. 0.00300 (500 draws) | women's coefficient at year 10: null -8,798, planted -79,252, change 70,454 kr.; the key's gaps through the same regression 69,407 kr.; counterfactual 364,615 | 8740 women (7834 with a load) | kappa 0.2525, key value 0.2088 | described, not tested: paired 0.1897, key's plain ratio 0.2009
-tolerance: |mean T| 0.003611 + 3 x mean bootstrap s.e. 0.002816 = 0.012059; cap 0.02; tolerance 0.012059 -> /Volumes/TOSHIBA EXT/Datamark/beautiful-danish-data/sandbox/planted_100k/tolerance.json
+tolerance: |mean T| 0.003611 + 3 x mean bootstrap s.e. 0.002816 = 0.012059; cap 0.02; tolerance 0.012059 -> sandbox/planted_100k/tolerance.json

@@ -1,3 +1,4 @@
+[Edited on 23 December 2026 before release: local folders are replaced by <scratch>, and the folder of the repository is left out. Nothing else was changed.]
 === seed 4 Wed Dec 23 13:42:55 CET 2026
 seed 4: ok in 804 s, peak memory of the largest build so far 4.74 GB
 seed 4: ok in 834 s, peak memory of the largest build so far 4.79 GB
@@ -9,7 +10,7 @@ seed 4: ok in 834 s, peak memory of the largest build so far 4.79 GB
   structure 7, seed 4: DOES NOT HOLD | 3 entries complete: True; planted numbers found as literals in generate.py: none; KAPPA, LOAD_SEX and LOAD_MAX are read from planted.json only: True; entry ids missing from sandbox/README.md: ['kleven2019_child_penalty', 'kleven2019_women_only', 'kleven2019_per_child']
   T, seed 4 (judgment): T = -0.00018, bootstrap s.e. 0.00273 (500 draws) | women's coefficient at year 10: null -13,474, planted -78,345, change 64,871 kr.; the key's gaps through the same regression 64,936 kr.; counterfactual 365,083 | 8766 women (7811 with a load) | kappa 0.2329, key value 0.1946 | described, not tested: paired 0.1753, key's plain ratio 0.1878 | tolerance 0.01206: pass
 judgment: not complete: judged so far [4]
-untargeted extract written: /Volumes/TOSHIBA EXT/Datamark/runs/scratch_plant100k/extracts/untargeted_seed_4_100000.json
+untargeted extract written: <scratch>/extracts/untargeted_seed_4_100000.json
 === seed 5 Wed Dec 23 14:17:21 CET 2026
 seed 5: ok in 770 s, peak memory of the largest build so far 4.67 GB
 seed 5: ok in 866 s, peak memory of the largest build so far 4.75 GB
@@ -21,7 +22,7 @@ seed 5: ok in 866 s, peak memory of the largest build so far 4.75 GB
   structure 7, seed 5: DOES NOT HOLD | 3 entries complete: True; planted numbers found as literals in generate.py: none; KAPPA, LOAD_SEX and LOAD_MAX are read from planted.json only: True; entry ids missing from sandbox/README.md: ['kleven2019_child_penalty', 'kleven2019_women_only', 'kleven2019_per_child']
   T, seed 5 (judgment): T = +0.00049, bootstrap s.e. 0.00257 (500 draws) | women's coefficient at year 10: null -6,732, planted -71,774, change 65,042 kr.; the key's gaps through the same regression 64,865 kr.; counterfactual 358,834 | 8683 women (7771 with a load) | kappa 0.2329, key value 0.1978 | described, not tested: paired 0.1825, key's plain ratio 0.1905 | tolerance 0.01206: pass
 judgment: not complete: judged so far [4, 5]
-untargeted extract written: /Volumes/TOSHIBA EXT/Datamark/runs/scratch_plant100k/extracts/untargeted_seed_5_100000.json
+untargeted extract written: <scratch>/extracts/untargeted_seed_5_100000.json
 === seed 6 Wed Dec 23 14:51:54 CET 2026
 seed 6: ok in 780 s, peak memory of the largest build so far 4.46 GB
 seed 6: ok in 830 s, peak memory of the largest build so far 4.89 GB
@@ -33,7 +34,7 @@ seed 6: ok in 830 s, peak memory of the largest build so far 4.89 GB
   structure 7, seed 6: DOES NOT HOLD | 3 entries complete: True; planted numbers found as literals in generate.py: none; KAPPA, LOAD_SEX and LOAD_MAX are read from planted.json only: True; entry ids missing from sandbox/README.md: ['kleven2019_child_penalty', 'kleven2019_women_only', 'kleven2019_per_child']
   T, seed 6 (judgment): T = +0.00238, bootstrap s.e. 0.00286 (500 draws) | women's coefficient at year 10: null -7,914, planted -74,038, change 66,124 kr.; the key's gaps through the same regression 65,271 kr.; counterfactual 358,928 | 8743 women (7832 with a load) | kappa 0.2329, key value 0.2011 | described, not tested: paired 0.1835, key's plain ratio 0.1895 | tolerance 0.01206: pass
 judgment: not complete: judged so far [4, 5, 6]
-untargeted extract written: /Volumes/TOSHIBA EXT/Datamark/runs/scratch_plant100k/extracts/untargeted_seed_6_100000.json
+untargeted extract written: <scratch>/extracts/untargeted_seed_6_100000.json
 === seed 7 Wed Dec 23 15:25:37 CET 2026
 seed 7: ok in 892 s, peak memory of the largest build so far 4.43 GB
 seed 7: ok in 774 s, peak memory of the largest build so far 5.01 GB
@@ -45,5 +46,5 @@ seed 7: ok in 774 s, peak memory of the largest build so far 5.01 GB
   structure 7, seed 7: DOES NOT HOLD | 3 entries complete: True; planted numbers found as literals in generate.py: none; KAPPA, LOAD_SEX and LOAD_MAX are read from planted.json only: True; entry ids missing from sandbox/README.md: ['kleven2019_child_penalty', 'kleven2019_women_only', 'kleven2019_per_child']
   T, seed 7 (judgment): T = +0.00165, bootstrap s.e. 0.00264 (500 draws) | women's coefficient at year 10: null -12,140, planted -77,783, change 65,644 kr.; the key's gaps through the same regression 65,040 kr.; counterfactual 365,325 | 8738 women (7821 with a load) | kappa 0.2329, key value 0.1958 | described, not tested: paired 0.1750, key's plain ratio 0.1874 | tolerance 0.01206: pass
 judgment: PASSED on all four judgment seeds
-untargeted extract written: /Volumes/TOSHIBA EXT/Datamark/runs/scratch_plant100k/extracts/untargeted_seed_7_100000.json
+untargeted extract written: <scratch>/extracts/untargeted_seed_7_100000.json
 === ALL DONE Wed Dec 23 16:00:38 CET 2026

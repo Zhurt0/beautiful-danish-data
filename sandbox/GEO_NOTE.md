@@ -1,5 +1,7 @@
 # The new geography and the planted child penalty
 
+**Since this was written:** the registration at 100,000 was judged and passed (`planted_100k/JUDGMENT.md`), and Datamark 1.0.0 carries the planted child penalty (`planted.json`, `"on": true`, at 100,000 people only). The rest of this note is left as it was.
+
 Written on 23 December 2026, with the commit "Geography: people placed by municipality and age, commuting and moves
 from published tables". Until the new registration `sandbox/check_planted.py` looked for this file and ran nothing while
 it was here. Since the new registration (point 3 below) the script no longer depends on this file: run without

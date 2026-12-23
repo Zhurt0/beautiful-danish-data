@@ -26,7 +26,8 @@ All content lives in JSON files under `data/`. The HTML pages are generated from
 - `data/surveys.json`: one object per survey with its owner, documents (and a `mirror` record for copies on this site) and the papers that use it.
 - `data/network.json`: authors (`name`, `papers`, `primary` and all `institutions` as listed on these papers in OpenAlex, colour `group`) and co-author `links` with the joint papers. Research networks such as NBER, CEPR, IZA and CESifo are dropped from affiliations.
 - `data/variables.json`: registers under `individual` and `firm`, each with a short description, a list of `[variable, meaning]` pairs and the ids of papers that use it.
-- `sandbox/`: Datamark, the DST sandbox, a made-up population of 10,000 people written out as files shaped like the research registers. `sandbox/generate.py` and `sandbox/export_stata.py` make `files/sandbox/dst-sandbox-v0.7.1-stata.zip` and `data/sandbox.json` (read by `sandbox.html`); see `sandbox/README.md`.
+- `sandbox/`: Datamark, made-up people written out as files shaped like the research registers. Datamark 1.0 has 100,000 people and one effect planted on purpose, a child penalty after Kleven, Landais and Søgaard (2019); Datamark quick has 10,000 other people and nothing planted. Nothing in either is evidence about Denmark. The files are assets of the [release v1.0.0](https://github.com/Zhurt0/beautiful-danish-data/releases/tag/v1.0.0), not of the repository. `sandbox/README.md` says what is in them and how they are made.
+- `data/sandbox.json` and `data/datamark-manifest.json`: the numbers and the list of downloads that `sandbox.html` and `teaching.html` show, both left by a build of Datamark 1.0. `build.py` stops if they are not of one version.
 - `teaching.html`: classroom exercises on Datamark. The cards are the list `TEACHING` in `build.py`; the files students download are in `files/teaching/`.
 
 After editing, regenerate the pages and commit everything:

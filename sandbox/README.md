@@ -1,18 +1,88 @@
-# Datamark, version 0.12.0-dev (a development build, not released)
+# Datamark 1.0
 
 Datamark is 100,000 made-up people, spread over all 98 Danish municipalities in proportion to the real population and
 living through 2008 to 2025, written out as files shaped like Statistics Denmark's research registers. Nobody in these
 files exists. The point is to let you write and test code against files with the real dataset names, variable names and
 codes before you sit at the research machine.
 
-There are two sizes, the full version of 100,000 and a quick version of 10,000 for a fast first run. File names,
-variables and codes are the same; the people are others, so never combine the two. The files that come with this text
-are a build of 10,000 people. (Names, proposed and not confirmed: Datamark 1.0 for the full version, Datamark quick
-for the quick one. Where the downloads will be is not decided: DRAFT, to be written here.)
+| | Datamark 1.0 | Datamark quick |
+|---|---|---|
+| Version | 1.0.0 | 1.0.0 |
+| People at the start | 100,000 | 10,000 |
+| Planted on purpose | a child penalty, from one paper (see "What is planted") | nothing |
+| In file names | `100k` | `10k` |
+| Data label in Stata | `Datamark 1.0.0, 100k, made-up: child penalty PLANTED (Kleven et al. 2019)` | `Datamark quick 1.0.0, 10k, made-up: nothing planted` |
+
+File names inside the downloads, variables and codes are the same in both; the people are others, so never combine the two.
+
+## Downloads
+
+The files are in the release `v1.0.0` on GitHub. An address is `https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.0.0/` followed by the name of the file:
+
+- `datamark-v1.0.0-<size>-<group>-<format>.zip`, with size `100k` or `10k`, format `stata` or `csv`, and group
+  `population` (`BEF`, `DOD`, and the lists), `income` (`IND`), `jobs` (`IDAN`, `IDAP`, `IDAS`, `RAS`, `AKM`, `FIRM`),
+  `payroll` (`BFL`), `education` (`UDDA`, `UDFK`), `wealth` (`PENSFORM`, `REAL`), `health` (`LMDB`, `T_TUMOR`), `crime`
+  (`KRAN`, `KRSI`, `KRAF`, `KRKO`), or `all`. Every group needs `population` to add age, sex, municipality or family.
+- `datamark-v1.0.0-100k-answer-key.csv` and `datamark-v1.0.0-100k-planted_child_penalty.csv`: the answer to the planted
+  effect, per mother and year and summed up. They are in no zip.
+- `datamark-v1.0.0-<size>-dashboard.csv`: the yearly rates behind the charts of the page.
+- `manifest.json`: what is in every zip, with sizes and checksums, for a script or an agent (`package.py` describes it).
+  `SHA256SUMS`: check with `shasum -a 256 -c SHA256SUMS`.
+
+## What is planted
+
+One effect is built into Datamark 1.0 on purpose: the child penalty in earnings of Kleven, Landais and Søgaard (2019),
+"Children and Gender Inequality: Evidence from Denmark", *American Economic Journal: Applied Economics* 11(4): 181-209,
+https://doi.org/10.1257/app.20180010. The people of Datamark are made up, so finding it says something about your code and
+nothing about Denmark. Datamark quick has nothing planted. No other paper's result is planted in either.
+
+The numbers come from `planted.json`, which has three entries:
+
+| Entry | What it says | From the paper | Value here |
+|---|---|---|---|
+| `kleven2019_child_penalty` | each child lowers what a mother can earn (her earnings potential) | long-run penalty 0.194, Figure 1 panel A, p. 190 | 0.2329, set so that the answer key gives 0.1933 |
+| `kleven2019_women_only` | only mothers carry it | male earnings are "essentially unaffected", p. 189 | women |
+| `kleven2019_per_child` | it grows with the number of children | "7-10 percentage points per child", p. 191 | counted up to four children |
+
+**What it does to the wages.** Wages are redistributed among women, within cells of sex and age in each year; the total
+of wages is unchanged, and no man's wage changes. What mothers lose, other women of the same age gain: at year 10
+mothers earn 4.9 percent less than in the same population without the plant, and women in the year before a first birth
+9.6 percent more. The 0.1933 is not a loss against that population. It is the gap between what a mother earns and what
+she would earn if she alone had no load.
+
+**What an event study reads.** The event study of `loop/benchmarks/designs.py` gives a penalty of 0.197 at year 10, with a
+standard error of 0.022. That is not proof that the method recovers 0.194: without the plant the same event study reads 0.015
+here (and 0.017 on average over seven populations), and the plant moves it by 0.182, less than the key's 0.1933. The two offsets
+nearly cancel. Over seven planted populations the reading is 0.173 to 0.209. The paper's own sample, parents seen in all
+sixteen years, does not work on 18 years of files.
+
+**What was not aimed at.** One number was tuned, the long-run penalty in earnings. These results of the same paper were
+not, and the bands were fixed before the first planted population of this size was built. Six pass and three miss:
+
+| Result | Paper | Band | Datamark 1.0 | |
+|---|---|---|---|---|
+| Participation penalty, year 10 | 0.130, Figure 1C, p. 190 | 0.065 to 0.260 | 0.066 | pass |
+| Hours penalty among those working, year 10 | 0.097, Figure 1B, p. 190 | 0.049 to 0.194 | 0.070 | pass |
+| Wage-rate penalty among those working, year 10 | 0.091, Figure 1D, p. 190 | 0.046 to 0.182 | 0.081 | pass |
+| The three margins summed, over the total | 1.64 (our sum of Figure 1, panels B to D, over panel A), Figure 1, p. 190; footnote 7, p. 189 | sum / total between 1.3 and 2.0 | 1.121 | **miss** |
+| Flat from year 3: change to years 8 to 10 (mean of seven populations) | "very stable from around event time three", p. 189 | difference within 0.05 | 0.002 | pass |
+| Mothers' drop in the birth year | "almost 30 percent", p. 189 | 0.20 to 0.40 | 0.494 | **miss** |
+| Fathers' drop in the birth year | "no visible change", p. 189 | within 0.05 of zero | 0.137 | **miss** |
+| Step per child at year 10 | "7-10 percentage points per child", p. 191 | 0.07 to 0.10 | 0.096 | pass |
+| Fathers in year 10 | "essentially unaffected", p. 189 | within 2 standard errors of zero | -0.005 | pass |
+
+The first passes by two mothers of 3,360. The three misses were expected: the drop in the birth year is mostly the leave
+that the generator gives every parent, fathers included, with values set by hand.
+
+**The tests that failed.** Two tests at 10,000 people, called 6 and 6b, asked whether an event study finds the planted
+number. Both failed and stay failed. The test at 100,000 that passed, on four populations nobody had seen planted, was
+designed after them and asks a narrower question: whether the data carry the key's gaps through one regression. It is no
+verdict on the two. Everything is on record: `PLANTED_TESTS.md`, `PLANTED_AMENDMENTS.md`, `planted_6b_results.json`, and in
+`planted_100k/` `REGISTRATION.md`, `JUDGMENT.md` and `RESULTS.md`.
 
 The text below calls it the sandbox. Do not use it to learn about Denmark. Results from it mean nothing.
 
-## What is in the zip
+## What is in the files
 
 | Files | Register | Rows |
 |---|---|---|
@@ -60,6 +130,11 @@ daily dates, and text or numbers as described under "Checked against real code".
 
 ## Spread over Denmark
 
+The numbers in this section and in "Where it does not" were measured before the release, on the same people with nothing
+planted. The plant leaves the population, moves and education as they were, but it changes which women work and what they
+earn, so numbers about jobs, workplaces and incomes differ a little in Datamark 1.0. `geo_release.json` has the check of the
+spread on the release files.
+
 `kom.csv` (`kom.dta`) gives each municipality's group in Statistics Denmark's classification of municipalities
 (`KOMGRP`: 1 capital, 2 metropolitan, 3 provincial, 4 commuter, 5 rural). Merge it on `KOM` to split anything into urban
 and rural. People with more education and higher earnings potential lean towards the groups where education and incomes
@@ -70,7 +145,7 @@ income in the rural group is 4.6 thousand kr. below the published one on average
 within 2.6 thousand kr. and 1.8 points on average (`GEO_RESULTS.md`, "Education and income by group").
 Employment at the end of November and unemployment follow the published rates of each group and each region.
 
-From the development version 0.12.0 people are placed municipality by municipality (`where.py`): each of the 98
+People are placed municipality by municipality (`where.py`): each of the 98
 municipalities gets its published share of every five-year age band in every year (FOLK1A), a household that moves
 goes where the published moves from its municipality go, for its age band (FLY66), all moves between municipalities
 together follow the published rate by sex and age (FLY), and immigrants and descendants live where the published ones
@@ -128,13 +203,13 @@ Where each of these comes from, and every number set by hand, is under "Where it
 
 ### Yearly rates
 
-`files/sandbox/dst-sandbox-v0.12.0-dev-dashboard.csv` holds the yearly rates shown on the page (unemployment, employment,
+`datamark-v1.0.0-<size>-dashboard.csv` holds the yearly rates shown on the page (unemployment, employment,
 income, births, deaths, marriages, age and education), for the sandbox and for Denmark, by group and by region.
 
 ## How it is made
 
 `generate.py` starts from Denmark's population on 1 January 2008 by sex, age and marital status, scaled to the size of
-the build (here 10,000 people), and then simulates each year to 2025. People die, are born, move in together, marry, divorce, leave their
+the build, and then simulates each year to 2025. People die, are born, move in together, marry, divorce, leave their
 parents' home, move between municipalities, finish school, earn incomes, hold jobs and are out of work.
 
 The rates come from published StatBank tables only, downloaded by `fetch_calibration.py` into `calibration.json`:
@@ -186,8 +261,8 @@ packages and records, for every sandbox variable, whether the code compares it w
 `destring` or `tostring` it, or applies date functions to it, and which code values it tests for. `generate.py` stops if
 the way it stores a variable disagrees with that evidence.
 
-- 50 sandbox variables are handled in the code in a way that shows their type; 48 are stored that way here.
-  `FAMILIE_ID` and `UDD` are treated as text by some papers and as numbers by others; they are numbers here.
+- 92 sandbox variables are handled in the code in a way that shows their type; 86 are stored that way here. The other six
+  (`FAMILIE_ID`, `GF_NACE_DB07`, `HOVEDKNT`, `RESTOBL`, `TERMINER`, `UDD`) are treated both ways by different papers.
 - Identifiers (`PNR`, `MOR_ID`, `FAR_ID`, `CVRNR`, `ARBNR`, `LBNR`) are text, as are `CIVST`, `TYPE_2008`, occupation and
   ATC codes. Municipality, country, education and industry codes are numbers, so an industry code has no leading zero.
 - 769 of the 800 Stata files in the packages write variable names in lower case, and most build file names from the
@@ -302,7 +377,7 @@ This is a check of names, types and values. No package's code has been run on th
   live, so changing one number there changes who lives with whom and, through the random draws that follow, who dies
   and what everyone earns: in a build of 10,000, after the scale of a shortage was changed from 0.5 to 0.6, 116 of 1,835
   deaths and 2,358 of 8,187 wages of 2008 were the same (`loop/geo_streams.py` repeats the test). The numbers are
-  therefore frozen before a null registration of the planted effect; a change is a new population.
+  therefore frozen; a change is a new population, for which the planted effect would have to be calibrated again.
 - Set by hand in where people live (`where.py`, each marked STYLISED there): two strengths, 1.2 and 6.5, for how
   much education and income differ between the groups of municipalities (unchanged from version 0.5; how the result
   compares with the published tables is said under "Spread over Denmark"); a
@@ -478,16 +553,17 @@ for and does not find (`sandbox/loop/gaps.csv`), where the variable is in Statis
 
 ## Versions
 
-- 0.12.0-dev (development, not released): the new geography described under "Spread over Denmark". Every file changed.
-  After a review of the first build (23 December 2026) every file changed again: somebody who moves home keeps the job
-  only with the chance the home-to-work table gives; a resident always finds a job in the home municipality when the
+- 1.0.0: two sizes, Datamark 1.0 (100,000 people) and Datamark quick (10,000), as assets of a GitHub release and by
+  group of registers. A child penalty is planted in Datamark 1.0 ("What is planted"). The new geography described under
+  "Spread over Denmark". Every file changed: do not combine these files with those of 0.11.1. Compared with earlier versions somebody who
+  moves home keeps the job only with the chance the home-to-work table gives; a resident always finds a job in the home municipality when the
   table sends them there; workplaces of 100 or more are spread over the municipalities by themselves; relatives start
   near each other; every member of a household counts against the published moves of his or her own age;
   `BOP_VFRA` of a child is never before `FOED_DAG` (in the files of 0.11.1 it was for 104 children, an older fault);
   no workplace has more main November jobs than places.
   Also: a property number (`EJDNR` in `REAL`) no longer belongs to two loans; the cancer register finds the person of a
-  tumour by trial instead of a walk through everyone, with the same chances; the size is set with `DATAMARK_N`. With
-  the planted effect switched off the files are no longer those of 0.11.1 (`GEO_NOTE.md`).
+  tumour by trial instead of a walk through everyone, with the same chances; the size is set with `DATAMARK_N`.
+  The development version between the two was 0.12.0-dev; some reports in this folder carry that number.
 
 - 0.11.1: one correction. `UDDA` dated grade 10 (`HFAUDD` 1010) in the year a person turns 16, the year of the grade 9
   exams in `UDFK`. Now grade 9 (1009) is completed in that year and grade 10 a year later: `HF_VFRA` and `ALM_VFRA` of
@@ -558,13 +634,39 @@ python3 sandbox/fetch_more.py          # the same for the registers added in 0.7
 python3 sandbox/fetch_cancer.py <dir>  # the cancer register's documentation and published counts (needs openpyxl and pdftotext)
 python3 sandbox/fetch_grades.py        # the school grades: value sets and published means
 python3 sandbox/fetch_pensions.py      # pension wealth: value sets, the rules for the amounts and the published tables
-python3 sandbox/generate.py            # writes sandbox/out/, files/sandbox/dst-sandbox-v0.12.0-dev.zip and data/sandbox.json
-python3 sandbox/export_stata.py        # writes the Stata files and files/sandbox/dst-sandbox-v0.12.0-dev-stata.zip (needs pandas)
 ```
 
-Without a setting `generate.py` makes the quick version. `DATAMARK_N=100000` makes the full one, in a copy of the
-folder and not in the repository, where it would replace the quick files; it took 15 minutes and 5.1 GiB of memory
-on the machine where it was built. The page of the site shows the full version, so `data/sandbox.json` must be the one of a full
-build when `build.py` runs.
+**Datamark 1.0** (100,000 people, the child penalty planted; it took 15 minutes and 5.1 GiB of memory on the machine
+where it was measured):
+
+```
+python3 sandbox/generate.py                        # sandbox/out/, data/sandbox.json
+```
+
+**Datamark quick** (10,000 people, nothing planted):
+
+```
+DATAMARK_N=10000 python3 sandbox/generate.py       # sandbox/out-10k/, data/sandbox-10k.json
+```
+
+The first line a run prints says how many people and whether anything is planted. The effect is planted only in a build
+of 100,000, the size it was calibrated at. `DATAMARK_PLANT=0` leaves it out there and `DATAMARK_PLANT=1` plants it at
+another size, where nobody has judged it; in the repository the program refuses both, and any other size, so that a
+release build is not overwritten: use a copy without `.git`, where every build goes to `sandbox/out/`.
+
+The Stata files and the downloads (pandas needed for the first two):
+
+```
+python3 sandbox/export_stata.py                    # sandbox/out_stata/
+DATAMARK_N=10000 python3 sandbox/export_stata.py   # sandbox/out_stata-10k/
+U=https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.0.0
+python3 sandbox/package.py sandbox/out sandbox/out_stata <empty folder> --all --base-url $U
+python3 sandbox/package.py sandbox/out-10k sandbox/out_stata-10k <the same folder> --meta data/sandbox-10k.json --all --add --base-url $U
+```
+
+The page needs four things from these builds, and `build.py` stops if they are not of one version:
+`data/sandbox.json` (after `export_stata.py`), a copy of the manifest (`python3 sandbox/package.py --page-copy <folder>/manifest.json`
+writes `data/datamark-manifest.json`), the check of the spread over Denmark (`geo_check.py --release` writes
+`geo_release.json`), and the four figures (`loop/benchmarks/run.py --published`, then `loop/benchmarks/figures.py`).
 
 Python 3.12 or later. `generate.py` needs only the standard library; the same seed gives the same files.

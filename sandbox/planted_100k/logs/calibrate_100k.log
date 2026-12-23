@@ -1,3 +1,4 @@
+[Edited on 23 December 2026 before release: local folders are replaced by <scratch>, and the folder of the repository is left out. Nothing else was changed.]
 kappa 0.2525: 0.2049 (from dev_T.json, not built again)
 kappa 0.2525: 0.2049 (kept from before)
 seed 20080101: ok in 815 s, peak memory of the largest build so far 4.77 GB
@@ -10,5 +11,5 @@ kappa 0.2394: 0.1964 (target 0.194, 3720 mothers)
 seed 20080101: ok in 763 s, peak memory of the largest build so far 5.26 GB
 kappa 0.2329: 0.1933 (target 0.194, 3720 mothers)
 closest: {'kappa': 0.2329, 'reached': 0.1933, 'mothers': 3720, 'built': True, 'seconds': 763} | builds: 4 | stopped: within 0.002 of the target
-written to /Volumes/TOSHIBA EXT/Datamark/beautiful-danish-data/sandbox/planted_100k/planted_calibrated.json: {'kappa': 0.2329, 'reached': 0.1933, 'mothers': 3720, 'built': True, 'seconds': 763}
-written to /Volumes/TOSHIBA EXT/Datamark/beautiful-danish-data/sandbox/planted_100k/calibration.json
+written to sandbox/planted_100k/planted_calibrated.json: {'kappa': 0.2329, 'reached': 0.1933, 'mothers': 3720, 'built': True, 'seconds': 763}
+written to sandbox/planted_100k/calibration.json

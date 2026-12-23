@@ -1,3 +1,4 @@
+[Edited on 23 December 2026 before release: local folders are replaced by <scratch>, and the folder of the repository is left out. Nothing else was changed.]
 === seed 20080101 Wed Dec 23 16:00:58 CET 2026
 seed 20080101: ok in 829 s, peak memory of the largest build so far 4.55 GB
 seed 20080101: ok in 814 s, peak memory of the largest build so far 5.13 GB
@@ -74,7 +75,7 @@ seed 20080101: ok in 814 s, peak memory of the largest build so far 5.13 GB
   }
  }
 }
-untargeted extract written: /Volumes/TOSHIBA EXT/Datamark/runs/scratch_plant100k/extracts/untargeted_seed_20080101_100000.json
+untargeted extract written: <scratch>/extracts/untargeted_seed_20080101_100000.json
 === seed 1 Wed Dec 23 16:35:17 CET 2026
 seed 1: ok in 793 s, peak memory of the largest build so far 5.49 GB
 seed 1: ok in 869 s, peak memory of the largest build so far 5.49 GB
@@ -145,7 +146,7 @@ seed 1: ok in 869 s, peak memory of the largest build so far 5.49 GB
   }
  }
 }
-untargeted extract written: /Volumes/TOSHIBA EXT/Datamark/runs/scratch_plant100k/extracts/untargeted_seed_1_100000.json
+untargeted extract written: <scratch>/extracts/untargeted_seed_1_100000.json
 === seed 3 Wed Dec 23 17:10:51 CET 2026
 seed 3: ok in 759 s, peak memory of the largest build so far 4.97 GB
 seed 3: ok in 807 s, peak memory of the largest build so far 5.00 GB
@@ -216,5 +217,5 @@ seed 3: ok in 807 s, peak memory of the largest build so far 5.00 GB
   }
  }
 }
-untargeted extract written: /Volumes/TOSHIBA EXT/Datamark/runs/scratch_plant100k/extracts/untargeted_seed_3_100000.json
+untargeted extract written: <scratch>/extracts/untargeted_seed_3_100000.json
 === ALL DONE Wed Dec 23 17:42:49 CET 2026
