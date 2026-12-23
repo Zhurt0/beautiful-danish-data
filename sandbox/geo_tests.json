@@ -1,0 +1,5822 @@
+{
+ "what": "The measures by which the new geography of the sandbox is judged, each with its published value and its pass band for 100,000 people, fixed before any of the new geography was built. Written once by sandbox/geo_check.py --freeze; read by sandbox/geo_check.py. Bands are not moved after a run; a miss is printed in the README with its number.",
+ "fixed_on": "2026-12-23",
+ "generator_commit_when_fixed": "a682119",
+ "size": 100000,
+ "years": [
+  2008,
+  2016,
+  2025
+ ],
+ "years_note": "People: BEF on 31 December of the year against the published 1 January of the next year. Jobs: the year itself; the last comparison uses the last of 2023, 2024, 2025 that has both IDAN and IDAS, and a published value and band are given for each of them. Moves: the year itself.",
+ "rule": {
+  "band": "published value plus or minus (3 x noise_sd + allowance); for 'at_most' measures: at most noise + allowance; for correlations ('at_least'): at least 1 - 2 x (1 - noise)",
+  "noise": "sampling noise at 100,000 people, from the size of the cell ('cell': the people, jobs or movers the value rests on at 100,000) or from a simulation; for 'at_most' and 'at_least' measures 'noise' is the 99th or 1st percentile of the simulated value",
+  "allowance": "hand-set (STYLISED): 10% of the published value for every level; see 'stylised' for the others",
+  "other_sizes": "the script also prints a verdict with the noise part multiplied by sqrt(100000 / people) (correlations: 1 - noise multiplied by 100000 / people); it decides nothing",
+  "kinds": {
+   "within": "tested, two-sided",
+   "at_most": "tested, upper bound",
+   "at_least": "tested, lower bound",
+   "report": "printed, not tested"
+  },
+  "expected": {
+   "pass": "meant to pass",
+   "open": "may miss, for the reason given",
+   "miss": "said in advance to miss, for the reason given"
+  }
+ },
+ "stylised": {
+  "K_SD": 3,
+  "REL": 0.1,
+  "WRONG_ADD": 0.5,
+  "MISS_ADD": 0.1,
+  "CORR_TIMES": 2,
+  "OUTSIDE_MAX": 2,
+  "JOBS_CORR": 0.98,
+  "BIG_PEOPLE": 500,
+  "MID_90": 92,
+  "SIMS": 400,
+  "SEED": 20261223,
+  "also_by_hand": "the choice of the measures, of the years 2008, 2016 and 2025, of the five largest municipalities, of the age groups 18 to 29 and 67 or more, and of percentiles 1 and 99"
+ },
+ "sources": {
+  "sandbox/geography.json": {
+   "FOLK1A": {
+    "title": "Population at the first day of the quarter",
+    "unit": "Number",
+    "updated": "2026-11-10T08:00:00",
+    "fetched": "2026-12-23",
+    "address": "https://www.statbank.dk/FOLK1A",
+    "api": "https://api.statbank.dk/v1/data",
+    "used_for": "people by municipality and five-year age band on 1 January; names and regions of the municipalities"
+   },
+   "PEND100": {
+    "title": "Employed (end November)",
+    "unit": "Number",
+    "updated": "2026-11-26T08:00:00",
+    "fetched": "2026-12-23",
+    "address": "https://www.statbank.dk/PEND100",
+    "api": "https://api.statbank.dk/v1/data",
+    "used_for": "employed people at the end of November by municipality of residence and of the workplace"
+   },
+   "FOLK1C": {
+    "title": "Population at the first day of the quarter",
+    "unit": "Number",
+    "updated": "2026-11-10T08:00:00",
+    "fetched": "2026-12-23",
+    "address": "https://www.statbank.dk/FOLK1C",
+    "api": "https://api.statbank.dk/v1/data",
+    "used_for": "people of Danish origin, immigrants and descendants by municipality on 1 January"
+   }
+  },
+  "sandbox/calibration.json": {
+   "ERHV3A": {
+    "title": "Workplaces and job",
+    "unit": "Number",
+    "updated": "2026-11-26",
+    "used_for": "workplaces and jobs by size of workplace (2018 onwards, all years pooled)"
+   }
+  },
+  "fetched_by_freeze": {
+   "FOLK1A": {
+    "title": "Population at the first day of the quarter",
+    "unit": "Number",
+    "updated": "2026-11-10T08:00:00",
+    "fetched": "2026-12-23",
+    "address": "https://www.statbank.dk/FOLK1A",
+    "api": "https://api.statbank.dk/v1/data",
+    "used_for": "people by single year of age on 1 January 2009, 2017 and 2026 in the country, the five regions and the five largest municipalities"
+   },
+   "BEV107": {
+    "title": "Summary vital statistics",
+    "unit": "Number",
+    "updated": "2026-02-12T08:00:00",
+    "fetched": "2026-12-23",
+    "address": "https://www.statbank.dk/BEV107",
+    "api": "https://api.statbank.dk/v1/data",
+    "used_for": "moves into every municipality from another one, by year (B05, internal migration into)"
+   },
+   "FLY55": {
+    "title": "Internal migration between regions",
+    "unit": "Number",
+    "updated": "2026-02-17T08:00:00",
+    "fetched": "2026-12-23",
+    "address": "https://www.statbank.dk/FLY55",
+    "api": "https://api.statbank.dk/v1/data",
+    "used_for": "moves from one region to another, by year"
+   }
+  },
+  "fetched_values": {
+   "FOLK1A_single_ages": "used for the shares aged 18 to 29 and 67 or more; the totals were checked against geography.json",
+   "BEV107_B05_moves_into_the_98_municipalities": {
+    "2008": 274227,
+    "2016": 320968,
+    "2025": 332555
+   },
+   "FLY55_moves_between_regions": {
+    "2016": 111928,
+    "2008": 98943,
+    "2025": 111520
+   }
+  }
+ },
+ "measured_on_the_generator": {
+  "where": "sandbox/out at commit a682119: the published 10,000 files, old geography",
+  "people": {
+   "2008": 10020,
+   "2016": 9983,
+   "2025": 9883
+  },
+  "main_jobs_with_a_workplace": {
+   "2008": 5077,
+   "2016": 4846,
+   "2023": 5247
+  },
+  "job_year": 2023,
+  "movers": {
+   "2008": 619,
+   "2016": 640,
+   "2025": 665
+  },
+  "main_jobs_expected_at_100000": {
+   "2008": 50669,
+   "2016": 48543,
+   "2025": 53091
+  },
+  "design_effects": {
+   "people": {
+    "2008": 2.7197604790419163,
+    "2016": 2.517379545226886,
+    "2025": 2.407467368208034
+   },
+   "movers": {
+    "2008": 2.250403877221325,
+    "2016": 2.078125,
+    "2025": 2.0345864661654134
+   },
+   "young": {
+    "2008": 1.325349216219144,
+    "2016": 1.3524622570991667,
+    "2025": 1.3303350103873954
+   },
+   "old": {
+    "2008": 1.591194506442058,
+    "2016": 1.622009527790506,
+    "2025": 1.665900547167873
+   },
+   "origin": {
+    "2008": 1.1549158846345615,
+    "2016": 1.2062369138277147,
+    "2025": 1.2033209391665798
+   },
+   "mean_age": {
+    "2008": 1.7390089986744584,
+    "2016": 1.768129619489563,
+    "2025": 1.8127118369947242
+   }
+  },
+  "share_of_immigrants_and_descendants": {
+   "2008": 6.158,
+   "2016": 5.99,
+   "2025": 5.565
+  },
+  "simulated_households": {
+   "2008": 50005,
+   "2016": 53764,
+   "2025": 55604
+  }
+ },
+ "areas": {
+  "five_largest_municipalities_on_1_January_2008": {
+   "101": "Copenhagen",
+   "751": "Aarhus",
+   "851": "Aalborg",
+   "461": "Odense",
+   "561": "Esbjerg"
+  },
+  "regions": {
+   "084": "Hovedstaden",
+   "085": "Sjælland",
+   "083": "Syddanmark",
+   "082": "Midtjylland",
+   "081": "Nordjylland"
+  },
+  "groups": {
+   "1": {
+    "name": "Capital",
+    "municipalities": 24
+   },
+   "2": {
+    "name": "Metropolitan",
+    "municipalities": 3
+   },
+   "3": {
+    "name": "Provincial",
+    "municipalities": 16
+   },
+   "4": {
+    "name": "Commuter",
+    "municipalities": 24
+   },
+   "5": {
+    "name": "Rural",
+    "municipalities": 31
+   }
+  }
+ },
+ "measures": [
+  {
+   "id": "pop_corr",
+   "group": "Where people live: the 98 municipalities (BEF on 31 December against FOLK1A on the next 1 January)",
+   "what": "Correlation of the 98 municipalities' shares of the population",
+   "unit": "correlation",
+   "kind": "at_least",
+   "decimals": 4,
+   "expected": "pass",
+   "why_expected": "",
+   "rests_on": "Noise simulated: the sandbox's own households of that year (repeated to make 100,000 people) placed whole and at random by the published shares, 400 times; the 1st percentile of the correlation is the noise figure. Allowance: 1 minus the correlation may be 2 times that (STYLISED).",
+   "plan_proposed": null,
+   "years": {
+    "2008": {
+     "published": null,
+     "noise": 0.998516,
+     "short": 0.002968,
+     "band": [
+      0.997032,
+      null
+     ]
+    },
+    "2016": {
+     "published": null,
+     "noise": 0.99881,
+     "short": 0.00238,
+     "band": [
+      0.99762,
+      null
+     ]
+    },
+    "2025": {
+     "published": null,
+     "noise": 0.99895,
+     "short": 0.0021,
+     "band": [
+      0.9979,
+      null
+     ]
+    }
+   }
+  },
+  {
+   "id": "pop_wrong",
+   "group": "Where people live: the 98 municipalities (BEF on 31 December against FOLK1A on the next 1 January)",
+   "what": "People in the wrong municipality (half the sum of the 98 absolute misses of the shares)",
+   "unit": "% of people",
+   "kind": "at_most",
+   "decimals": 2,
+   "expected": "pass",
+   "why_expected": "",
+   "rests_on": "Noise simulated: the sandbox's own households of that year (repeated to make 100,000 people) placed whole and at random by the published shares, 400 times; the 99th percentile is the noise figure (the mean is in the JSON). A rule that fills the municipality furthest below its size does better than chance, so this is generous. Allowance 0.5 points (STYLISED).",
+   "plan_proposed": "at most 2.5% in each year",
+   "years": {
+    "2008": {
+     "published": 0.0,
+     "noise": 2.275813,
+     "allowance": 0.5,
+     "noise_mean": 1.8897,
+     "band": [
+      null,
+      2.775813
+     ]
+    },
+    "2016": {
+     "published": 0.0,
+     "noise": 2.127215,
+     "allowance": 0.5,
+     "noise_mean": 1.8078,
+     "band": [
+      null,
+      2.627215
+     ]
+    },
+    "2025": {
+     "published": 0.0,
+     "noise": 2.136151,
+     "allowance": 0.5,
+     "noise_mean": 1.7645,
+     "band": [
+      null,
+      2.636151
+     ]
+    }
+   }
+  },
+  {
+   "id": "pop_largest_miss",
+   "group": "Where people live: the 98 municipalities (BEF on 31 December against FOLK1A on the next 1 January)",
+   "what": "Largest miss of one municipality's share",
+   "unit": "points",
+   "kind": "at_most",
+   "decimals": 2,
+   "expected": "pass",
+   "why_expected": "",
+   "rests_on": "Noise simulated: the sandbox's own households of that year (repeated to make 100,000 people) placed whole and at random by the published shares, 400 times; the 99th percentile of the largest miss. Allowance 0.1 points (STYLISED). The six largest misses are printed.",
+   "plan_proposed": null,
+   "years": {
+    "2008": {
+     "published": 0.0,
+     "noise": 0.375821,
+     "allowance": 0.1,
+     "band": [
+      null,
+      0.475821
+     ]
+    },
+    "2016": {
+     "published": 0.0,
+     "noise": 0.367517,
+     "allowance": 0.1,
+     "band": [
+      null,
+      0.467517
+     ]
+    },
+    "2025": {
+     "published": 0.0,
+     "noise": 0.35616,
+     "allowance": 0.1,
+     "band": [
+      null,
+      0.45616
+     ]
+    }
+   }
+  },
+  {
+   "id": "pop_empty",
+   "group": "Where people live: the 98 municipalities (BEF on 31 December against FOLK1A on the next 1 January)",
+   "what": "Municipalities with nobody",
+   "unit": "municipalities",
+   "kind": "at_most",
+   "decimals": 0,
+   "expected": "pass",
+   "why_expected": "",
+   "rests_on": "No noise allowed: the smallest municipality (Læsø) expects the number of people given in the JSON as fewest_expected, and a rule that fills shortages cannot leave it empty. The three smallest counts are printed.",
+   "plan_proposed": "none empty in any year; the fewest at least 20",
+   "scales": false,
+   "years": {
+    "2008": {
+     "published": 0.0,
+     "noise": 0.0,
+     "allowance": 0.0,
+     "fewest_expected": 36.2,
+     "band": [
+      null,
+      0.0
+     ]
+    },
+    "2016": {
+     "published": 0.0,
+     "noise": 0.0,
+     "allowance": 0.0,
+     "fewest_expected": 31.2,
+     "band": [
+      null,
+      0.0
+     ]
+    },
+    "2025": {
+     "published": 0.0,
+     "noise": 0.0,
+     "allowance": 0.0,
+     "fewest_expected": 27.9,
+     "band": [
+      null,
+      0.0
+     ]
+    }
+   }
+  },
+  {
+   "id": "pop_outside",
+   "group": "Where people live: the 98 municipalities (BEF on 31 December against FOLK1A on the next 1 January)",
+   "what": "Municipalities outside their own band (3 sd of noise + a tenth of their expected people)",
+   "unit": "municipalities",
+   "kind": "at_most",
+   "decimals": 0,
+   "expected": "pass",
+   "why_expected": "",
+   "rests_on": "Each municipality's own band is 3 x sqrt(deff x expected x (1 - share)) + 10% of expected, where expected is its published share of the people in the files and deff is the people-weighted mean household size measured in the same files (whole households are placed). By chance alone about 0.3 of 98 would be outside 3 sd. Allowance: 2 municipalities (STYLISED). The band of each municipality follows the size of the files, so this count needs no rescaling.",
+   "plan_proposed": null,
+   "scales": false,
+   "years": {
+    "2008": {
+     "published": 0.0,
+     "noise": 0.0,
+     "allowance": 2.0,
+     "band": [
+      null,
+      2.0
+     ]
+    },
+    "2016": {
+     "published": 0.0,
+     "noise": 0.0,
+     "allowance": 2.0,
+     "band": [
+      null,
+      2.0
+     ]
+    },
+    "2025": {
+     "published": 0.0,
+     "noise": 0.0,
+     "allowance": 2.0,
+     "band": [
+      null,
+      2.0
+     ]
+    }
+   }
+  },
+  {
+   "id": "age_young_dk",
+   "group": "Ages inside the areas (BEF on 31 December against FOLK1A on the next 1 January)",
+   "what": "Denmark as a whole, share aged 18 to 29",
+   "unit": "% of people",
+   "kind": "report",
+   "decimals": 1,
+   "expected": "pass",
+   "why_expected": "",
+   "rests_on": "Reported, not tested: it is not about the map. It shows how far the whole sandbox has drifted from the country's ages (nobody immigrates), which every area inherits.",
+   "plan_proposed": null,
+   "years": {
+    "2008": {
+     "published": 13.87363
+    },
+    "2016": {
+     "published": 15.797161
+    },
+    "2025": {
+     "published": 15.421049
+    }
+   }
+  },
+  {
+   "id": "age_young_k101",
+   "group": "Ages inside the areas (BEF on 31 December against FOLK1A on the next 1 January)",
+   "what": "Copenhagen, share aged 18 to 29",
+   "unit": "% of the area's people",
+   "kind": "within",
+   "decimals": 1,
+   "expected": "pass",
+   "why_expected": "",
+   "rests_on": "Noise: sqrt(deff x p(1-p) / people of the area at 100,000), p the published share, deff measured on the 10,000 files (how alike the people of one household are in this respect). Allowance: 10% of the published share (STYLISED); it also has to hold the drift of the whole sandbox's ages.",
+   "plan_proposed": "Copenhagen: within 3 points",
+   "years": {
+    "2008": {
+     "published": 24.428722,
+     "noise_sd": 0.509938,
+     "allowance": 2.442872,
+     "cell": 9409.192476,
+     "band": [
+      20.456036,
+      28.401408
+     ]
+    },
+    "2016": {
+     "published": 26.428883,
+     "noise_sd": 0.50092,
+     "allowance": 2.642888,
+     "cell": 10480.316302,
+     "band": [
+      22.283235,
+      30.574531
+     ]
+    },
+    "2025": {
+     "published": 24.907773,
+     "noise_sd": 0.472444,
+     "allowance": 2.490777,
+     "cell": 11147.834599,
+     "band": [
+      20.999664,
+      28.815882
+     ]
+    }
+   }
+  },
+  {
+   "id": "age_young_k751",
+   "group": "Ages inside the areas (BEF on 31 December against FOLK1A on the next 1 January)",
+   "what": "Aarhus, share aged 18 to 29",
+   "unit": "% of the area's people",
+   "kind": "within",
+   "decimals": 1,
+   "expected": "pass",
+   "why_expected": "",
+   "rests_on": "Noise: sqrt(deff x p(1-p) / people of the area at 100,000), p the published share, deff measured on the 10,000 files (how alike the people of one household are in this respect). Allowance: 10% of the published share (STYLISED); it also has to hold the drift of the whole sandbox's ages.",
+   "plan_proposed": null,
+   "years": {
+    "2008": {
+     "published": 23.216729,
+     "noise_sd": 0.655965,
+     "allowance": 2.321673,
+     "cell": 5490.809429,
+     "band": [
+      18.927161,
+      27.506297
+     ]
+    },
+    "2016": {
+     "published": 26.425746,
+     "noise_sd": 0.671055,
+     "allowance": 2.642575,
+     "cell": 5839.311941,
+     "band": [
+      21.770006,
+      31.081486
+     ]
+    },
+    "2025": {
+     "published": 27.459754,
+     "noise_sd": 0.649624,
+     "allowance": 2.745975,
+     "cell": 6279.318053,
+     "band": [
+      22.764907,
+      32.154601
+     ]
+    }
+   }
+  },
+  {
+   "id": "age_young_k851",
+   "group": "Ages inside the areas (BEF on 31 December against FOLK1A on the next 1 January)",
+   "what": "Aalborg, share aged 18 to 29",
+   "unit": "% of the area's people",
+   "kind": "within",
+   "decimals": 1,
+   "expected": "pass",
+   "why_expected": "",
+   "rests_on": "Noise: sqrt(deff x p(1-p) / people of the area at 100,000), p the published share, deff measured on the 10,000 files (how alike the people of one household are in this respect). Allowance: 10% of the published share (STYLISED); it also has to hold the drift of the whole sandbox's ages.",
+   "plan_proposed": null,
+   "years": {
+    "2008": {
+     "published": 18.629898,
+     "noise_sd": 0.751071,
+     "allowance": 1.86299,
+     "cell": 3561.592385,
+     "band": [
+      14.513695,
+      22.746101
+     ]
+    },
+    "2016": {
+     "published": 22.616155,
+     "noise_sd": 0.801269,
+     "allowance": 2.261615,
+     "cell": 3686.700155,
+     "band": [
+      17.950733,
+      27.281577
+     ]
+    },
+    "2025": {
+     "published": 21.54066,
+     "noise_sd": 0.774183,
+     "allowance": 2.154066,
+     "cell": 3751.266905,
+     "band": [
+      17.064045,
+      26.017275
+     ]
+    }
+   }
+  },
+  {
+   "id": "age_young_k461",
+   "group": "Ages inside the areas (BEF on 31 December against FOLK1A on the next 1 January)",
+   "what": "Odense, share aged 18 to 29",
+   "unit": "% of the area's people",
+   "kind": "within",
+   "decimals": 1,
+   "expected": "pass",
+   "why_expected": "",
+   "rests_on": "Noise: sqrt(deff x p(1-p) / people of the area at 100,000), p the published share, deff measured on the 10,000 files (how alike the people of one household are in this respect). Allowance: 10% of the published share (STYLISED); it also has to hold the drift of the whole sandbox's ages.",
+   "plan_proposed": null,
+   "years": {
+    "2008": {
+     "published": 18.492622,
+     "noise_sd": 0.765412,
+     "allowance": 1.849262,
+     "cell": 3409.851116,
+     "band": [
+      14.347124,
+      22.63812
+     ]
+    },
+    "2016": {
+     "published": 22.60038,
+     "noise_sd": 0.823472,
+     "allowance": 2.260038,
+     "cell": 3488.846417,
+     "band": [
+      17.869926,
+      27.330834
+     ]
+    },
+    "2025": {
+     "published": 21.990167,
+     "noise_sd": 0.803166,
+     "allowance": 2.199017,
+     "cell": 3537.758042,
+     "band": [
+      17.381652,
+      26.598682
+     ]
+    }
+   }
+  },
+  {
+   "id": "age_young_k561",
+   "group": "Ages inside the areas (BEF on 31 December against FOLK1A on the next 1 January)",
+   "what": "Esbjerg, share aged 18 to 29",
+   "unit": "% of the area's people",
+   "kind": "within",
+   "decimals": 1,
+   "expected": "pass",
+   "why_expected": "",
+   "rests_on": "Noise: sqrt(deff x p(1-p) / people of the area at 100,000), p the published share, deff measured on the 10,000 files (how alike the people of one household are in this respect). Allowance: 10% of the published share (STYLISED); it also has to hold the drift of the whole sandbox's ages.",
+   "plan_proposed": null,
+   "years": {
+    "2008": {
+     "published": 14.13587,
+     "noise_sd": 0.879587,
+     "allowance": 1.413587,
+     "cell": 2079.252743,
+     "band": [
+      10.083522,
+      18.188218
+     ]
+    },
+    "2016": {
+     "published": 15.631767,
+     "noise_sd": 0.940566,
+     "allowance": 1.563177,
+     "cell": 2016.198122,
+     "band": [
+      11.246892,
+      20.016642
+     ]
+    },
+    "2025": {
+     "published": 13.928158,
+     "noise_sd": 0.914336,
+     "allowance": 1.392816,
+     "cell": 1907.672229,
+     "band": [
+      9.792334,
+      18.063982
+     ]
+    }
+   }
+  },
+  {
+   "id": "age_young_r084",
+   "group": "Ages inside the areas (BEF on 31 December against FOLK1A on the next 1 January)",
+   "what": "Region Hovedstaden, share aged 18 to 29",
+   "unit": "% of the area's people",
+   "kind": "within",
+   "decimals": 1,
+   "expected": "pass",
+   "why_expected": "",
+   "rests_on": "Noise: sqrt(deff x p(1-p) / people of the area at 100,000), p the published share, deff measured on the 10,000 files (how alike the people of one household are in this respect). Allowance: 10% of the published share (STYLISED); it also has to hold the drift of the whole sandbox's ages.",
+   "plan_proposed": null,
+   "years": {
+    "2008": {
+     "published": 15.610379,
+     "noise_sd": 0.240605,
+     "allowance": 1.561038,
+     "cell": 30159.352827,
+     "band": [
+      13.327526,
+      17.893232
+     ]
+    },
+    "2016": {
+     "published": 17.739688,
+     "noise_sd": 0.250551,
+     "allowance": 1.773969,
+     "cell": 31438.913659,
+     "band": [
+      15.214066,
+      20.26531
+     ]
+    },
+    "2025": {
+     "published": 17.442479,
+     "noise_sd": 0.24348,
+     "allowance": 1.744248,
+     "cell": 32314.603691,
+     "band": [
+      14.967791,
+      19.917167
+     ]
+    }
+   }
+  },
+  {
+   "id": "age_young_r085",
+   "group": "Ages inside the areas (BEF on 31 December against FOLK1A on the next 1 January)",
+   "what": "Region Sjælland, share aged 18 to 29",
+   "unit": "% of the area's people",
+   "kind": "within",
+   "decimals": 1,
+   "expected": "pass",
+   "why_expected": "",
+   "rests_on": "Noise: sqrt(deff x p(1-p) / people of the area at 100,000), p the published share, deff measured on the 10,000 files (how alike the people of one household are in this respect). Allowance: 10% of the published share (STYLISED); it also has to hold the drift of the whole sandbox's ages.",
+   "plan_proposed": null,
+   "years": {
+    "2008": {
+     "published": 10.820187,
+     "noise_sd": 0.292959,
+     "allowance": 1.082019,
+     "cell": 14901.090567,
+     "band": [
+      8.859291,
+      12.781083
+     ]
+    },
+    "2016": {
+     "published": 12.465873,
+     "noise_sd": 0.319221,
+     "allowance": 1.246587,
+     "cell": 14482.479577,
+     "band": [
+      10.261623,
+      14.670123
+     ]
+    },
+    "2025": {
+     "published": 12.027125,
+     "noise_sd": 0.314386,
+     "allowance": 1.202712,
+     "cell": 14241.149008,
+     "band": [
+      9.881255,
+      14.172995
+     ]
+    }
+   }
+  },
+  {
+   "id": "age_young_r083",
+   "group": "Ages inside the areas (BEF on 31 December against FOLK1A on the next 1 January)",
+   "what": "Region Syddanmark, share aged 18 to 29",
+   "unit": "% of the area's people",
+   "kind": "within",
+   "decimals": 1,
+   "expected": "pass",
+   "why_expected": "",
+   "rests_on": "Noise: sqrt(deff x p(1-p) / people of the area at 100,000), p the published share, deff measured on the 10,000 files (how alike the people of one household are in this respect). Allowance: 10% of the published share (STYLISED); it also has to hold the drift of the whole sandbox's ages.",
+   "plan_proposed": null,
+   "years": {
+    "2008": {
+     "published": 12.821725,
+     "noise_sd": 0.26088,
+     "allowance": 1.282172,
+     "cell": 21767.187924,
+     "band": [
+      10.756913,
+      14.886537
+     ]
+    },
+    "2016": {
+     "published": 14.461923,
+     "noise_sd": 0.281096,
+     "allowance": 1.446192,
+     "cell": 21173.933335,
+     "band": [
+      12.172443,
+      16.751403
+     ]
+    },
+    "2025": {
+     "published": 13.741706,
+     "noise_sd": 0.276378,
+     "allowance": 1.374171,
+     "cell": 20644.124623,
+     "band": [
+      11.538401,
+      15.945011
+     ]
+    }
+   }
+  },
+  {
+   "id": "age_young_r082",
+   "group": "Ages inside the areas (BEF on 31 December against FOLK1A on the next 1 January)",
+   "what": "Region Midtjylland, share aged 18 to 29",
+   "unit": "% of the area's people",
+   "kind": "within",
+   "decimals": 1,
+   "expected": "pass",
+   "why_expected": "",
+   "rests_on": "Noise: sqrt(deff x p(1-p) / people of the area at 100,000), p the published share, deff measured on the 10,000 files (how alike the people of one household are in this respect). Allowance: 10% of the published share (STYLISED); it also has to hold the drift of the whole sandbox's ages.",
+   "plan_proposed": null,
+   "years": {
+    "2008": {
+     "published": 14.691456,
+     "noise_sd": 0.270871,
+     "allowance": 1.469146,
+     "cell": 22639.296507,
+     "band": [
+      12.409697,
+      16.973215
+     ]
+    },
+    "2016": {
+     "published": 16.506843,
+     "noise_sd": 0.286631,
+     "allowance": 1.650684,
+     "cell": 22687.825802,
+     "band": [
+      13.996266,
+      19.01742
+     ]
+    },
+    "2025": {
+     "published": 16.400737,
+     "noise_sd": 0.281876,
+     "allowance": 1.640074,
+     "cell": 22956.74176,
+     "band": [
+      13.915035,
+      18.886439
+     ]
+    }
+   }
+  },
+  {
+   "id": "age_young_r081",
+   "group": "Ages inside the areas (BEF on 31 December against FOLK1A on the next 1 January)",
+   "what": "Region Nordjylland, share aged 18 to 29",
+   "unit": "% of the area's people",
+   "kind": "within",
+   "decimals": 1,
+   "expected": "pass",
+   "why_expected": "",
+   "rests_on": "Noise: sqrt(deff x p(1-p) / people of the area at 100,000), p the published share, deff measured on the 10,000 files (how alike the people of one household are in this respect). Allowance: 10% of the published share (STYLISED); it also has to hold the drift of the whole sandbox's ages.",
+   "plan_proposed": null,
+   "years": {
+    "2008": {
+     "published": 13.636512,
+     "noise_sd": 0.38495,
+     "allowance": 1.363651,
+     "cell": 10533.072176,
+     "band": [
+      11.118011,
+      16.155013
+     ]
+    },
+    "2016": {
+     "published": 15.7331,
+     "noise_sd": 0.418928,
+     "allowance": 1.57331,
+     "cell": 10216.847627,
+     "band": [
+      12.903006,
+      18.563194
+     ]
+    },
+    "2025": {
+     "published": 14.932374,
+     "noise_sd": 0.414338,
+     "allowance": 1.493237,
+     "cell": 9843.380918,
+     "band": [
+      12.196123,
+      17.668625
+     ]
+    }
+   }
+  },
+  {
+   "id": "age_old_dk",
+   "group": "Ages inside the areas (BEF on 31 December against FOLK1A on the next 1 January)",
+   "what": "Denmark as a whole, share aged 67 or more",
+   "unit": "% of people",
+   "kind": "report",
+   "decimals": 1,
+   "expected": "pass",
+   "why_expected": "",
+   "rests_on": "Reported, not tested: it is not about the map. It shows how far the whole sandbox has drifted from the country's ages (nobody immigrates), which every area inherits.",
+   "plan_proposed": null,
+   "years": {
+    "2008": {
+     "published": 13.591558
+    },
+    "2016": {
+     "published": 16.791092
+    },
+    "2025": {
+     "published": 18.805675
+    }
+   }
+  },
+  {
+   "id": "age_old_k101",
+   "group": "Ages inside the areas (BEF on 31 December against FOLK1A on the next 1 January)",
+   "what": "Copenhagen, share aged 67 or more",
+   "unit": "% of the area's people",
+   "kind": "within",
+   "decimals": 1,
+   "expected": "open",
+   "why_expected": "2025 may miss: the sandbox as a whole has more old people than Denmark by then (nobody immigrates), measured 20.1% against 18.8% aged 67 or more in the 10,000 files.",
+   "rests_on": "Noise: sqrt(deff x p(1-p) / people of the area at 100,000), p the published share, deff measured on the 10,000 files (how alike the people of one household are in this respect). Allowance: 10% of the published share (STYLISED); it also has to hold the drift of the whole sandbox's ages.",
+   "plan_proposed": null,
+   "years": {
+    "2008": {
+     "published": 9.054253,
+     "noise_sd": 0.373167,
+     "allowance": 0.905425,
+     "cell": 9409.192476,
+     "band": [
+      7.029327,
+      11.079179
+     ]
+    },
+    "2016": {
+     "published": 8.872147,
+     "noise_sd": 0.353736,
+     "allowance": 0.887215,
+     "cell": 10480.316302,
+     "band": [
+      6.923724,
+      10.82057
+     ]
+    },
+    "2025": {
+     "published": 9.564338,
+     "noise_sd": 0.359523,
+     "allowance": 0.956434,
+     "cell": 11147.834599,
+     "band": [
+      7.529335,
+      11.599341
+     ]
+    }
+   }
+  },
+  {
+   "id": "age_old_k751",
+   "group": "Ages inside the areas (BEF on 31 December against FOLK1A on the next 1 January)",
+   "what": "Aarhus, share aged 67 or more",
+   "unit": "% of the area's people",
+   "kind": "within",
+   "decimals": 1,
+   "expected": "open",
+   "why_expected": "2025 may miss: the sandbox as a whole has more old people than Denmark by then (nobody immigrates), measured 20.1% against 18.8% aged 67 or more in the 10,000 files.",
+   "rests_on": "Noise: sqrt(deff x p(1-p) / people of the area at 100,000), p the published share, deff measured on the 10,000 files (how alike the people of one household are in this respect). Allowance: 10% of the published share (STYLISED); it also has to hold the drift of the whole sandbox's ages.",
+   "plan_proposed": null,
+   "years": {
+    "2008": {
+     "published": 10.676827,
+     "noise_sd": 0.52571,
+     "allowance": 1.067683,
+     "cell": 5490.809429,
+     "band": [
+      8.032014,
+      13.32164
+     ]
+    },
+    "2016": {
+     "published": 12.453975,
+     "noise_sd": 0.550324,
+     "allowance": 1.245397,
+     "cell": 5839.311941,
+     "band": [
+      9.557606,
+      15.350344
+     ]
+    },
+    "2025": {
+     "published": 13.708072,
+     "noise_sd": 0.560198,
+     "allowance": 1.370807,
+     "cell": 6279.318053,
+     "band": [
+      10.656671,
+      16.759473
+     ]
+    }
+   }
+  },
+  {
+   "id": "age_old_k851",
+   "group": "Ages inside the areas (BEF on 31 December against FOLK1A on the next 1 January)",
+   "what": "Aalborg, share aged 67 or more",
+   "unit": "% of the area's people",
+   "kind": "within",
+   "decimals": 1,
+   "expected": "open",
+   "why_expected": "2025 may miss: the sandbox as a whole has more old people than Denmark by then (nobody immigrates), measured 20.1% against 18.8% aged 67 or more in the 10,000 files.",
+   "rests_on": "Noise: sqrt(deff x p(1-p) / people of the area at 100,000), p the published share, deff measured on the 10,000 files (how alike the people of one household are in this respect). Allowance: 10% of the published share (STYLISED); it also has to hold the drift of the whole sandbox's ages.",
+   "plan_proposed": null,
+   "years": {
+    "2008": {
+     "published": 13.300593,
+     "noise_sd": 0.717766,
+     "allowance": 1.330059,
+     "cell": 3561.592385,
+     "band": [
+      9.817236,
+      16.78395
+     ]
+    },
+    "2016": {
+     "published": 15.437606,
+     "noise_sd": 0.757856,
+     "allowance": 1.543761,
+     "cell": 3686.700155,
+     "band": [
+      11.620277,
+      19.254935
+     ]
+    },
+    "2025": {
+     "published": 16.771445,
+     "noise_sd": 0.78733,
+     "allowance": 1.677144,
+     "cell": 3751.266905,
+     "band": [
+      12.732311,
+      20.810579
+     ]
+    }
+   }
+  },
+  {
+   "id": "age_old_k461",
+   "group": "Ages inside the areas (BEF on 31 December against FOLK1A on the next 1 January)",
+   "what": "Odense, share aged 67 or more",
+   "unit": "% of the area's people",
+   "kind": "within",
+   "decimals": 1,
+   "expected": "open",
+   "why_expected": "2025 may miss: the sandbox as a whole has more old people than Denmark by then (nobody immigrates), measured 20.1% against 18.8% aged 67 or more in the 10,000 files.",
+   "rests_on": "Noise: sqrt(deff x p(1-p) / people of the area at 100,000), p the published share, deff measured on the 10,000 files (how alike the people of one household are in this respect). Allowance: 10% of the published share (STYLISED); it also has to hold the drift of the whole sandbox's ages.",
+   "plan_proposed": null,
+   "years": {
+    "2008": {
+     "published": 12.891571,
+     "noise_sd": 0.723897,
+     "allowance": 1.289157,
+     "cell": 3409.851116,
+     "band": [
+      9.430723,
+      16.352419
+     ]
+    },
+    "2016": {
+     "published": 14.85269,
+     "noise_sd": 0.766785,
+     "allowance": 1.485269,
+     "cell": 3488.846417,
+     "band": [
+      11.067066,
+      18.638314
+     ]
+    },
+    "2025": {
+     "published": 16.17269,
+     "noise_sd": 0.798996,
+     "allowance": 1.617269,
+     "cell": 3537.758042,
+     "band": [
+      12.158433,
+      20.186947
+     ]
+    }
+   }
+  },
+  {
+   "id": "age_old_k561",
+   "group": "Ages inside the areas (BEF on 31 December against FOLK1A on the next 1 January)",
+   "what": "Esbjerg, share aged 67 or more",
+   "unit": "% of the area's people",
+   "kind": "within",
+   "decimals": 1,
+   "expected": "open",
+   "why_expected": "2025 may miss: the sandbox as a whole has more old people than Denmark by then (nobody immigrates), measured 20.1% against 18.8% aged 67 or more in the 10,000 files.",
+   "rests_on": "Noise: sqrt(deff x p(1-p) / people of the area at 100,000), p the published share, deff measured on the 10,000 files (how alike the people of one household are in this respect). Allowance: 10% of the published share (STYLISED); it also has to hold the drift of the whole sandbox's ages.",
+   "plan_proposed": null,
+   "years": {
+    "2008": {
+     "published": 13.20651,
+     "noise_sd": 0.936582,
+     "allowance": 1.320651,
+     "cell": 2079.252743,
+     "band": [
+      9.076113,
+      17.336907
+     ]
+    },
+    "2016": {
+     "published": 17.106251,
+     "noise_sd": 1.068067,
+     "allowance": 1.710625,
+     "cell": 2016.198122,
+     "band": [
+      12.191425,
+      22.021077
+     ]
+    },
+    "2025": {
+     "published": 20.610368,
+     "noise_sd": 1.195356,
+     "allowance": 2.061037,
+     "cell": 1907.672229,
+     "band": [
+      14.963263,
+      26.257473
+     ]
+    }
+   }
+  },
+  {
+   "id": "age_old_r084",
+   "group": "Ages inside the areas (BEF on 31 December against FOLK1A on the next 1 January)",
+   "what": "Region Hovedstaden, share aged 67 or more",
+   "unit": "% of the area's people",
+   "kind": "within",
+   "decimals": 1,
+   "expected": "open",
+   "why_expected": "2025 may miss: the sandbox as a whole has more old people than Denmark by then (nobody immigrates), measured 20.1% against 18.8% aged 67 or more in the 10,000 files.",
+   "rests_on": "Noise: sqrt(deff x p(1-p) / people of the area at 100,000), p the published share, deff measured on the 10,000 files (how alike the people of one household are in this respect). Allowance: 10% of the published share (STYLISED); it also has to hold the drift of the whole sandbox's ages.",
+   "plan_proposed": null,
+   "years": {
+    "2008": {
+     "published": 12.797161,
+     "noise_sd": 0.242646,
+     "allowance": 1.279716,
+     "cell": 30159.352827,
+     "band": [
+      10.789507,
+      14.804815
+     ]
+    },
+    "2016": {
+     "published": 14.798935,
+     "noise_sd": 0.255053,
+     "allowance": 1.479894,
+     "cell": 31438.913659,
+     "band": [
+      12.553882,
+      17.043988
+     ]
+    },
+    "2025": {
+     "published": 15.733648,
+     "noise_sd": 0.261437,
+     "allowance": 1.573365,
+     "cell": 32314.603691,
+     "band": [
+      13.375972,
+      18.091324
+     ]
+    }
+   }
+  },
+  {
+   "id": "age_old_r085",
+   "group": "Ages inside the areas (BEF on 31 December against FOLK1A on the next 1 January)",
+   "what": "Region Sjælland, share aged 67 or more",
+   "unit": "% of the area's people",
+   "kind": "within",
+   "decimals": 1,
+   "expected": "open",
+   "why_expected": "2025 may miss: the sandbox as a whole has more old people than Denmark by then (nobody immigrates), measured 20.1% against 18.8% aged 67 or more in the 10,000 files.",
+   "rests_on": "Noise: sqrt(deff x p(1-p) / people of the area at 100,000), p the published share, deff measured on the 10,000 files (how alike the people of one household are in this respect). Allowance: 10% of the published share (STYLISED); it also has to hold the drift of the whole sandbox's ages.",
+   "plan_proposed": null,
+   "years": {
+    "2008": {
+     "published": 14.373542,
+     "noise_sd": 0.362525,
+     "allowance": 1.437354,
+     "cell": 14901.090567,
+     "band": [
+      11.848613,
+      16.898471
+     ]
+    },
+    "2016": {
+     "published": 19.188929,
+     "noise_sd": 0.416741,
+     "allowance": 1.918893,
+     "cell": 14482.479577,
+     "band": [
+      16.019813,
+      22.358045
+     ]
+    },
+    "2025": {
+     "published": 21.809295,
+     "noise_sd": 0.446633,
+     "allowance": 2.18093,
+     "cell": 14241.149008,
+     "band": [
+      18.288466,
+      25.330124
+     ]
+    }
+   }
+  },
+  {
+   "id": "age_old_r083",
+   "group": "Ages inside the areas (BEF on 31 December against FOLK1A on the next 1 January)",
+   "what": "Region Syddanmark, share aged 67 or more",
+   "unit": "% of the area's people",
+   "kind": "within",
+   "decimals": 1,
+   "expected": "open",
+   "why_expected": "2025 may miss: the sandbox as a whole has more old people than Denmark by then (nobody immigrates), measured 20.1% against 18.8% aged 67 or more in the 10,000 files.",
+   "rests_on": "Noise: sqrt(deff x p(1-p) / people of the area at 100,000), p the published share, deff measured on the 10,000 files (how alike the people of one household are in this respect). Allowance: 10% of the published share (STYLISED); it also has to hold the drift of the whole sandbox's ages.",
+   "plan_proposed": null,
+   "years": {
+    "2008": {
+     "published": 14.464431,
+     "noise_sd": 0.300735,
+     "allowance": 1.446443,
+     "cell": 21767.187924,
+     "band": [
+      12.115783,
+      16.813079
+     ]
+    },
+    "2016": {
+     "published": 18.135692,
+     "noise_sd": 0.337241,
+     "allowance": 1.813569,
+     "cell": 21173.933335,
+     "band": [
+      15.3104,
+      20.960984
+     ]
+    },
+    "2025": {
+     "published": 20.813095,
+     "noise_sd": 0.364688,
+     "allowance": 2.081309,
+     "cell": 20644.124623,
+     "band": [
+      17.637722,
+      23.988468
+     ]
+    }
+   }
+  },
+  {
+   "id": "age_old_r082",
+   "group": "Ages inside the areas (BEF on 31 December against FOLK1A on the next 1 January)",
+   "what": "Region Midtjylland, share aged 67 or more",
+   "unit": "% of the area's people",
+   "kind": "within",
+   "decimals": 1,
+   "expected": "open",
+   "why_expected": "2025 may miss: the sandbox as a whole has more old people than Denmark by then (nobody immigrates), measured 20.1% against 18.8% aged 67 or more in the 10,000 files.",
+   "rests_on": "Noise: sqrt(deff x p(1-p) / people of the area at 100,000), p the published share, deff measured on the 10,000 files (how alike the people of one household are in this respect). Allowance: 10% of the published share (STYLISED); it also has to hold the drift of the whole sandbox's ages.",
+   "plan_proposed": null,
+   "years": {
+    "2008": {
+     "published": 12.784156,
+     "noise_sd": 0.279939,
+     "allowance": 1.278416,
+     "cell": 22639.296507,
+     "band": [
+      10.665923,
+      14.902389
+     ]
+    },
+    "2016": {
+     "published": 16.108914,
+     "noise_sd": 0.310829,
+     "allowance": 1.610891,
+     "cell": 22687.825802,
+     "band": [
+      13.565536,
+      18.652292
+     ]
+    },
+    "2025": {
+     "published": 18.489569,
+     "noise_sd": 0.330704,
+     "allowance": 1.848957,
+     "cell": 22956.74176,
+     "band": [
+      15.6485,
+      21.330638
+     ]
+    }
+   }
+  },
+  {
+   "id": "age_old_r081",
+   "group": "Ages inside the areas (BEF on 31 December against FOLK1A on the next 1 January)",
+   "what": "Region Nordjylland, share aged 67 or more",
+   "unit": "% of the area's people",
+   "kind": "within",
+   "decimals": 1,
+   "expected": "open",
+   "why_expected": "2025 may miss: the sandbox as a whole has more old people than Denmark by then (nobody immigrates), measured 20.1% against 18.8% aged 67 or more in the 10,000 files.",
+   "rests_on": "Noise: sqrt(deff x p(1-p) / people of the area at 100,000), p the published share, deff measured on the 10,000 files (how alike the people of one household are in this respect). Allowance: 10% of the published share (STYLISED); it also has to hold the drift of the whole sandbox's ages.",
+   "plan_proposed": null,
+   "years": {
+    "2008": {
+     "published": 14.691438,
+     "noise_sd": 0.435124,
+     "allowance": 1.469144,
+     "cell": 10533.072176,
+     "band": [
+      11.916922,
+      17.465954
+     ]
+    },
+    "2016": {
+     "published": 18.250573,
+     "noise_sd": 0.486686,
+     "allowance": 1.825057,
+     "cell": 10216.847627,
+     "band": [
+      14.965458,
+      21.535688
+     ]
+    },
+    "2025": {
+     "published": 21.07234,
+     "noise_sd": 0.530546,
+     "allowance": 2.107234,
+     "cell": 9843.380918,
+     "band": [
+      17.373468,
+      24.771212
+     ]
+    }
+   }
+  },
+  {
+   "id": "age_mean_corr",
+   "group": "Ages inside the areas (BEF on 31 December against FOLK1A on the next 1 January)",
+   "what": "Correlation of the mean age over the municipalities expecting 500 people or more",
+   "unit": "correlation",
+   "kind": "at_least",
+   "decimals": 3,
+   "expected": "pass",
+   "why_expected": "",
+   "rests_on": "Over the municipalities whose published size gives 500 people or more at 100,000 (STYLISED; their number is in the JSON): in a smaller one the mean age of so few people is mostly noise. The mean age is computed from the five-year bands on both sides (the middle of the band; 92 for 90 or more, STYLISED). Noise simulated: every municipality's expected people at 100,000, divided by the design effect of the mean age measured on the 10,000 files if it is above 1, drawn from its published bands, 400 times; the 1st percentile. Allowance: 1 minus the correlation may be 2 times that (STYLISED).",
+   "plan_proposed": "at least 0.8, over all 98",
+   "years": {
+    "2008": {
+     "published": null,
+     "noise": 0.773156,
+     "municipalities": 77,
+     "short": 0.453688,
+     "band": [
+      0.546312,
+      null
+     ]
+    },
+    "2016": {
+     "published": null,
+     "noise": 0.856212,
+     "municipalities": 76,
+     "short": 0.287576,
+     "band": [
+      0.712424,
+      null
+     ]
+    },
+    "2025": {
+     "published": null,
+     "noise": 0.892057,
+     "municipalities": 76,
+     "short": 0.215886,
+     "band": [
+      0.784114,
+      null
+     ]
+    }
+   }
+  },
+  {
+   "id": "work_outside_kom",
+   "group": "Where people work (main November job in IDAN, workplace in IDAS; against PEND100 of the same year; last year: the last with both files)",
+   "what": "Share working outside the home municipality",
+   "unit": "% of main jobs",
+   "kind": "within",
+   "decimals": 1,
+   "expected": "open",
+   "why_expected": "May miss in the later years: people keep their job when they move home, so the share can drift up after 2008.",
+   "rests_on": "Noise: sqrt(p(1-p) / main jobs at 100,000); the jobs per person are those of the 10,000 files. Allowance: 10% of the published share (STYLISED). Both sides: people living and working in the 98 municipalities. The published table counts everyone employed, the sandbox measure the employees with a main job in November (the self-employed have no workplace in IDAS).",
+   "plan_proposed": "within 5 points",
+   "job": true,
+   "years": {
+    "2008": {
+     "published": 39.080667,
+     "noise_sd": 0.216765,
+     "allowance": 3.908067,
+     "cell": 50668.662675,
+     "band": [
+      34.522305,
+      43.639029
+     ]
+    },
+    "2016": {
+     "published": 43.11841,
+     "noise_sd": 0.224779,
+     "allowance": 4.311841,
+     "cell": 48542.522288,
+     "band": [
+      38.132232,
+      48.104588
+     ]
+    },
+    "2023": {
+     "published": 44.740572,
+     "noise_sd": 0.215796,
+     "allowance": 4.474057,
+     "cell": 53091.16665,
+     "band": [
+      39.619127,
+      49.862017
+     ]
+    },
+    "2024": {
+     "published": 45.082965,
+     "noise_sd": 0.215948,
+     "allowance": 4.508296,
+     "cell": 53091.16665,
+     "band": [
+      39.926825,
+      50.239105
+     ]
+    },
+    "2025": {
+     "published": 45.363913,
+     "noise_sd": 0.216065,
+     "allowance": 4.536391,
+     "cell": 53091.16665,
+     "band": [
+      40.179327,
+      50.548499
+     ]
+    }
+   }
+  },
+  {
+   "id": "work_outside_region",
+   "group": "Where people work (main November job in IDAN, workplace in IDAS; against PEND100 of the same year; last year: the last with both files)",
+   "what": "Share working across a region border",
+   "unit": "% of main jobs",
+   "kind": "within",
+   "decimals": 1,
+   "expected": "open",
+   "why_expected": "May miss in the later years for the same reason, and more easily: 35% of the published moves between municipalities cross a region border (2016) and the job stays behind.",
+   "rests_on": "Noise as above. Allowance: 10% of the published share (STYLISED), which is tighter than the plan's proposal. Both sides: people living and working in the 98 municipalities. The published table counts everyone employed, the sandbox measure the employees with a main job in November (the self-employed have no workplace in IDAS).",
+   "plan_proposed": "within 3 points",
+   "job": true,
+   "years": {
+    "2008": {
+     "published": 8.034085,
+     "noise_sd": 0.120757,
+     "allowance": 0.803409,
+     "cell": 50668.662675,
+     "band": [
+      6.868405,
+      9.199765
+     ]
+    },
+    "2016": {
+     "published": 9.162473,
+     "noise_sd": 0.130942,
+     "allowance": 0.916247,
+     "cell": 48542.522288,
+     "band": [
+      7.8534,
+      10.471546
+     ]
+    },
+    "2023": {
+     "published": 9.841409,
+     "noise_sd": 0.129277,
+     "allowance": 0.984141,
+     "cell": 53091.16665,
+     "band": [
+      8.469437,
+      11.213381
+     ]
+    },
+    "2024": {
+     "published": 9.936912,
+     "noise_sd": 0.129834,
+     "allowance": 0.993691,
+     "cell": 53091.16665,
+     "band": [
+      8.553719,
+      11.320105
+     ]
+    },
+    "2025": {
+     "published": 10.057131,
+     "noise_sd": 0.13053,
+     "allowance": 1.005713,
+     "cell": 53091.16665,
+     "band": [
+      8.659828,
+      11.454434
+     ]
+    }
+   }
+  },
+  {
+   "id": "work_ratio_k101",
+   "group": "Where people work (main November job in IDAN, workplace in IDAS; against PEND100 of the same year; last year: the last with both files)",
+   "what": "Copenhagen, jobs located there per employed resident",
+   "unit": "ratio",
+   "kind": "within",
+   "decimals": 2,
+   "expected": "pass",
+   "why_expected": "",
+   "rests_on": "Noise: ratio x sqrt(1/jobs there + 1/employed residents) at 100,000, as if each job were placed alone. Jobs come in whole workplaces, which is lumpier; a rule that puts each new workplace where jobs are most short has to keep that inside the allowance. Allowance: 10% of the published ratio (STYLISED).",
+   "plan_proposed": "Copenhagen: within 0.15",
+   "job": true,
+   "years": {
+    "2008": {
+     "published": 1.240959,
+     "noise_sd": 0.023468,
+     "allowance": 0.124096,
+     "cell": 5049.337911,
+     "band": [
+      1.046459,
+      1.435459
+     ]
+    },
+    "2016": {
+     "published": 1.191229,
+     "noise_sd": 0.021519,
+     "allowance": 0.119123,
+     "cell": 5637.067919,
+     "band": [
+      1.007549,
+      1.374909
+     ]
+    },
+    "2023": {
+     "published": 1.168592,
+     "noise_sd": 0.01951,
+     "allowance": 0.116859,
+     "cell": 6657.784502,
+     "band": [
+      0.993203,
+      1.343981
+     ]
+    },
+    "2024": {
+     "published": 1.177697,
+     "noise_sd": 0.019574,
+     "allowance": 0.11777,
+     "cell": 6693.53334,
+     "band": [
+      1.001205,
+      1.354189
+     ]
+    },
+    "2025": {
+     "published": 1.183699,
+     "noise_sd": 0.019645,
+     "allowance": 0.11837,
+     "cell": 6698.017149,
+     "band": [
+      1.006394,
+      1.361004
+     ]
+    }
+   }
+  },
+  {
+   "id": "work_ratio_k751",
+   "group": "Where people work (main November job in IDAN, workplace in IDAS; against PEND100 of the same year; last year: the last with both files)",
+   "what": "Aarhus, jobs located there per employed resident",
+   "unit": "ratio",
+   "kind": "within",
+   "decimals": 2,
+   "expected": "pass",
+   "why_expected": "",
+   "rests_on": "Noise: ratio x sqrt(1/jobs there + 1/employed residents) at 100,000, as if each job were placed alone. Jobs come in whole workplaces, which is lumpier; a rule that puts each new workplace where jobs are most short has to keep that inside the allowance. Allowance: 10% of the published ratio (STYLISED).",
+   "plan_proposed": null,
+   "job": true,
+   "years": {
+    "2008": {
+     "published": 1.15237,
+     "noise_sd": 0.029682,
+     "allowance": 0.115237,
+     "cell": 2815.2669,
+     "band": [
+      0.948087,
+      1.356653
+     ]
+    },
+    "2016": {
+     "published": 1.156555,
+     "noise_sd": 0.029309,
+     "allowance": 0.115655,
+     "cell": 2903.43959,
+     "band": [
+      0.952973,
+      1.360137
+     ]
+    },
+    "2023": {
+     "published": 1.147251,
+     "noise_sd": 0.026943,
+     "allowance": 0.114725,
+     "cell": 3393.58369,
+     "band": [
+      0.951697,
+      1.342805
+     ]
+    },
+    "2024": {
+     "published": 1.139843,
+     "noise_sd": 0.026636,
+     "allowance": 0.113984,
+     "cell": 3437.757554,
+     "band": [
+      0.945951,
+      1.333735
+     ]
+    },
+    "2025": {
+     "published": 1.136354,
+     "noise_sd": 0.026388,
+     "allowance": 0.113635,
+     "cell": 3486.3645,
+     "band": [
+      0.943555,
+      1.329153
+     ]
+    }
+   }
+  },
+  {
+   "id": "work_ratio_k851",
+   "group": "Where people work (main November job in IDAN, workplace in IDAS; against PEND100 of the same year; last year: the last with both files)",
+   "what": "Aalborg, jobs located there per employed resident",
+   "unit": "ratio",
+   "kind": "within",
+   "decimals": 2,
+   "expected": "pass",
+   "why_expected": "",
+   "rests_on": "Noise: ratio x sqrt(1/jobs there + 1/employed residents) at 100,000, as if each job were placed alone. Jobs come in whole workplaces, which is lumpier; a rule that puts each new workplace where jobs are most short has to keep that inside the allowance. Allowance: 10% of the published ratio (STYLISED).",
+   "plan_proposed": null,
+   "job": true,
+   "years": {
+    "2008": {
+     "published": 1.088263,
+     "noise_sd": 0.035843,
+     "allowance": 0.108826,
+     "cell": 1768.885777,
+     "band": [
+      0.871908,
+      1.304618
+     ]
+    },
+    "2016": {
+     "published": 1.08953,
+     "noise_sd": 0.03598,
+     "allowance": 0.108953,
+     "cell": 1758.583587,
+     "band": [
+      0.872637,
+      1.306423
+     ]
+    },
+    "2023": {
+     "published": 1.04988,
+     "noise_sd": 0.032824,
+     "allowance": 0.104988,
+     "cell": 1997.489134,
+     "band": [
+      0.84642,
+      1.25334
+     ]
+    },
+    "2024": {
+     "published": 1.049865,
+     "noise_sd": 0.032763,
+     "allowance": 0.104986,
+     "cell": 2004.869512,
+     "band": [
+      0.84659,
+      1.25314
+     ]
+    },
+    "2025": {
+     "published": 1.054084,
+     "noise_sd": 0.032795,
+     "allowance": 0.105408,
+     "cell": 2013.109936,
+     "band": [
+      0.850291,
+      1.257877
+     ]
+    }
+   }
+  },
+  {
+   "id": "work_ratio_k461",
+   "group": "Where people work (main November job in IDAN, workplace in IDAS; against PEND100 of the same year; last year: the last with both files)",
+   "what": "Odense, jobs located there per employed resident",
+   "unit": "ratio",
+   "kind": "within",
+   "decimals": 2,
+   "expected": "pass",
+   "why_expected": "",
+   "rests_on": "Noise: ratio x sqrt(1/jobs there + 1/employed residents) at 100,000, as if each job were placed alone. Jobs come in whole workplaces, which is lumpier; a rule that puts each new workplace where jobs are most short has to keep that inside the allowance. Allowance: 10% of the published ratio (STYLISED).",
+   "plan_proposed": null,
+   "job": true,
+   "years": {
+    "2008": {
+     "published": 1.093465,
+     "noise_sd": 0.037121,
+     "allowance": 0.109346,
+     "cell": 1661.266165,
+     "band": [
+      0.872756,
+      1.314174
+     ]
+    },
+    "2016": {
+     "published": 1.094634,
+     "noise_sd": 0.037886,
+     "allowance": 0.109463,
+     "cell": 1597.408561,
+     "band": [
+      0.871513,
+      1.317755
+     ]
+    },
+    "2023": {
+     "published": 1.083235,
+     "noise_sd": 0.035267,
+     "allowance": 0.108324,
+     "cell": 1814.316334,
+     "band": [
+      0.86911,
+      1.29736
+     ]
+    },
+    "2024": {
+     "published": 1.07362,
+     "noise_sd": 0.034916,
+     "allowance": 0.107362,
+     "cell": 1826.110461,
+     "band": [
+      0.86151,
+      1.28573
+     ]
+    },
+    "2025": {
+     "published": 1.058491,
+     "noise_sd": 0.034391,
+     "allowance": 0.105849,
+     "cell": 1842.222881,
+     "band": [
+      0.849469,
+      1.267513
+     ]
+    }
+   }
+  },
+  {
+   "id": "work_ratio_k561",
+   "group": "Where people work (main November job in IDAN, workplace in IDAS; against PEND100 of the same year; last year: the last with both files)",
+   "what": "Esbjerg, jobs located there per employed resident",
+   "unit": "ratio",
+   "kind": "within",
+   "decimals": 2,
+   "expected": "pass",
+   "why_expected": "",
+   "rests_on": "Noise: ratio x sqrt(1/jobs there + 1/employed residents) at 100,000, as if each job were placed alone. Jobs come in whole workplaces, which is lumpier; a rule that puts each new workplace where jobs are most short has to keep that inside the allowance. Allowance: 10% of the published ratio (STYLISED).",
+   "plan_proposed": null,
+   "job": true,
+   "years": {
+    "2008": {
+     "published": 1.070741,
+     "noise_sd": 0.046055,
+     "allowance": 0.107074,
+     "cell": 1045.345633,
+     "band": [
+      0.825502,
+      1.31598
+     ]
+    },
+    "2016": {
+     "published": 1.086629,
+     "noise_sd": 0.048592,
+     "allowance": 0.108663,
+     "cell": 960.28684,
+     "band": [
+      0.83219,
+      1.341068
+     ]
+    },
+    "2023": {
+     "published": 1.074264,
+     "noise_sd": 0.046958,
+     "allowance": 0.107426,
+     "cell": 1010.526064,
+     "band": [
+      0.825964,
+      1.322564
+     ]
+    },
+    "2024": {
+     "published": 1.072294,
+     "noise_sd": 0.046997,
+     "allowance": 0.107229,
+     "cell": 1006.047592,
+     "band": [
+      0.824074,
+      1.320514
+     ]
+    },
+    "2025": {
+     "published": 1.062358,
+     "noise_sd": 0.046888,
+     "allowance": 0.106236,
+     "cell": 996.566972,
+     "band": [
+      0.815458,
+      1.309258
+     ]
+    }
+   }
+  },
+  {
+   "id": "work_jobs_corr",
+   "group": "Where people work (main November job in IDAN, workplace in IDAS; against PEND100 of the same year; last year: the last with both files)",
+   "what": "Correlation over the 98 municipalities of jobs by municipality of the workplace",
+   "unit": "correlation",
+   "kind": "at_least",
+   "decimals": 4,
+   "expected": "pass",
+   "why_expected": "",
+   "rests_on": "Noise simulated: the main jobs expected at 100,000, each drawn alone from the published home-to-work table, 400 times; the 1st percentile is in the JSON and is very close to 1. Jobs come in whole workplaces, which single jobs do not show, so here the allowance is not 2 times the noise but a floor set by hand: at least 0.98 (STYLISED; the plan's proposal).",
+   "plan_proposed": "at least 0.98",
+   "job": true,
+   "years": {
+    "2008": {
+     "published": null,
+     "noise": 0.99931,
+     "floor": 0.98,
+     "short": 0.02,
+     "band": [
+      0.98,
+      null
+     ]
+    },
+    "2016": {
+     "published": null,
+     "noise": 0.999387,
+     "floor": 0.98,
+     "short": 0.02,
+     "band": [
+      0.98,
+      null
+     ]
+    },
+    "2023": {
+     "published": null,
+     "noise": 0.999506,
+     "floor": 0.98,
+     "short": 0.02,
+     "band": [
+      0.98,
+      null
+     ]
+    },
+    "2024": {
+     "published": null,
+     "noise": 0.999455,
+     "floor": 0.98,
+     "short": 0.02,
+     "band": [
+      0.98,
+      null
+     ]
+    },
+    "2025": {
+     "published": null,
+     "noise": 0.999501,
+     "floor": 0.98,
+     "short": 0.02,
+     "band": [
+      0.98,
+      null
+     ]
+    }
+   }
+  },
+  {
+   "id": "work_pairs_corr",
+   "group": "Where people work (main November job in IDAN, workplace in IDAS; against PEND100 of the same year; last year: the last with both files)",
+   "what": "Correlation of the 9,506 home-to-work flows between different municipalities",
+   "unit": "correlation",
+   "kind": "at_least",
+   "decimals": 3,
+   "expected": "open",
+   "why_expected": "May miss: the band is made from single jobs, and jobs come in whole workplaces; a workplace is chosen by its free places inside the published row; the job stays when the home moves.",
+   "rests_on": "Noise simulated: the main jobs expected at 100,000, each drawn alone from the published home-to-work table, 400 times; the 1st percentile. Allowance: 1 minus the correlation may be 2 times that (STYLISED). The correlation is carried by the few large flows around Copenhagen and Aarhus.",
+   "plan_proposed": null,
+   "job": true,
+   "years": {
+    "2008": {
+     "published": null,
+     "noise": 0.988363,
+     "short": 0.023274,
+     "band": [
+      0.976726,
+      null
+     ]
+    },
+    "2016": {
+     "published": null,
+     "noise": 0.988645,
+     "short": 0.02271,
+     "band": [
+      0.97729,
+      null
+     ]
+    },
+    "2023": {
+     "published": null,
+     "noise": 0.989995,
+     "short": 0.02001,
+     "band": [
+      0.97999,
+      null
+     ]
+    },
+    "2024": {
+     "published": null,
+     "noise": 0.989908,
+     "short": 0.020184,
+     "band": [
+      0.979816,
+      null
+     ]
+    },
+    "2025": {
+     "published": null,
+     "noise": 0.989931,
+     "short": 0.020138,
+     "band": [
+      0.979862,
+      null
+     ]
+    }
+   }
+  },
+  {
+   "id": "work_pairs_filled",
+   "group": "Where people work (main November job in IDAN, workplace in IDAS; against PEND100 of the same year; last year: the last with both files)",
+   "what": "Pairs of different municipalities with at least one commuter, of 9,506",
+   "unit": "pairs",
+   "kind": "within",
+   "decimals": 0,
+   "expected": "miss",
+   "why_expected": "Said in advance: it must miss. The sandbox's 48,543 main jobs (2016, at 100,000) cannot fill the pairs that 2,799,157 employed people fill: by chance alone the sandbox fills the number given in the JSON as expected_at_100000_by_chance, far below the published count. Pair flows are not to be used.",
+   "rests_on": "Published: the pairs that are not empty in PEND100. Noise: the standard deviation of the simulated count (simulated: the main jobs expected at 100,000, each drawn alone from the published home-to-work table, 400 times). Allowance: 10% of the published count (STYLISED).",
+   "plan_proposed": null,
+   "job": true,
+   "scales": false,
+   "years": {
+    "2008": {
+     "published": 8159.0,
+     "noise_sd": 26.950199,
+     "allowance": 815.9,
+     "expected_at_100000_by_chance": 2608.6,
+     "cell": 50668.662675,
+     "band": [
+      7262.249403,
+      9055.750597
+     ]
+    },
+    "2016": {
+     "published": 8245.0,
+     "noise_sd": 27.871351,
+     "allowance": 824.5,
+     "expected_at_100000_by_chance": 2740.0,
+     "cell": 48542.522288,
+     "band": [
+      7336.885947,
+      9153.114053
+     ]
+    },
+    "2023": {
+     "published": 8426.0,
+     "noise_sd": 29.776709,
+     "allowance": 842.6,
+     "expected_at_100000_by_chance": 2938.8,
+     "cell": 53091.16665,
+     "band": [
+      7494.069873,
+      9357.930127
+     ]
+    },
+    "2024": {
+     "published": 8427.0,
+     "noise_sd": 29.201372,
+     "allowance": 842.7,
+     "expected_at_100000_by_chance": 2946.6,
+     "cell": 53091.16665,
+     "band": [
+      7496.695884,
+      9357.304116
+     ]
+    },
+    "2025": {
+     "published": 8426.0,
+     "noise_sd": 28.618567,
+     "allowance": 842.6,
+     "expected_at_100000_by_chance": 2967.3,
+     "cell": 53091.16665,
+     "band": [
+      7497.544299,
+      9354.455701
+     ]
+    }
+   }
+  },
+  {
+   "id": "work_large",
+   "group": "Where people work (main November job in IDAN, workplace in IDAS; against PEND100 of the same year; last year: the last with both files)",
+   "what": "Share of main November jobs at workplaces of 100 or more",
+   "unit": "% of main jobs",
+   "kind": "within",
+   "decimals": 1,
+   "expected": "pass",
+   "why_expected": "",
+   "rests_on": "Published: jobs by size of workplace, ERHV3A, 2018 onwards pooled (sandbox/calibration.json, workplace_size), the same value for every year. Noise: sqrt(p(1-p) / main jobs at 100,000), as if each job were placed alone; the published mean size of a workplace of 100 or more is 270 jobs, so the number of such workplaces is small and the allowance has to hold that. Allowance: 10% of the published share (STYLISED). Not about the map; it is here because the new geography lifts the cap on the size of a workplace.",
+   "plan_proposed": "within 2 points",
+   "job": true,
+   "years": {
+    "2008": {
+     "published": 36.014096,
+     "noise_sd": 0.21326,
+     "allowance": 3.60141,
+     "cell": 50668.662675,
+     "band": [
+      31.772906,
+      40.255286
+     ]
+    },
+    "2016": {
+     "published": 36.014096,
+     "noise_sd": 0.21788,
+     "allowance": 3.60141,
+     "cell": 48542.522288,
+     "band": [
+      31.759046,
+      40.269146
+     ]
+    },
+    "2023": {
+     "published": 36.014096,
+     "noise_sd": 0.208337,
+     "allowance": 3.60141,
+     "cell": 53091.16665,
+     "band": [
+      31.787675,
+      40.240517
+     ]
+    },
+    "2024": {
+     "published": 36.014096,
+     "noise_sd": 0.208337,
+     "allowance": 3.60141,
+     "cell": 53091.16665,
+     "band": [
+      31.787675,
+      40.240517
+     ]
+    },
+    "2025": {
+     "published": 36.014096,
+     "noise_sd": 0.208337,
+     "allowance": 3.60141,
+     "cell": 53091.16665,
+     "band": [
+      31.787675,
+      40.240517
+     ]
+    }
+   }
+  },
+  {
+   "id": "move_rate",
+   "group": "Moves between municipalities (people in another municipality on 31 December than a year before; against BEV107 and FLY55 of the year)",
+   "what": "People who moved to another municipality, per 100 people",
+   "unit": "per 100 people",
+   "kind": "within",
+   "decimals": 2,
+   "expected": "pass",
+   "why_expected": "",
+   "rests_on": "Noise: sqrt(deff x movers at 100,000) with deff the people-weighted mean size of the groups that moved together, measured on the 10,000 files. Allowance: 10% of the published rate (STYLISED). Published: moves into a municipality from another one in the year (BEV107, B05) per 100 people on 1 January (FOLK1A). The published number counts moves, the sandbox measure people: someone who moves twice in a year, or moves and dies, is counted differently.",
+   "plan_proposed": "within 0.5",
+   "years": {
+    "2008": {
+     "published": 5.008077,
+     "noise_sd": 0.106161,
+     "allowance": 0.500808,
+     "cell": 5008.0766,
+     "band": [
+      4.188786,
+      5.827368
+     ]
+    },
+    "2016": {
+     "published": 5.623953,
+     "noise_sd": 0.108108,
+     "allowance": 0.562395,
+     "cell": 5623.953069,
+     "band": [
+      4.737234,
+      6.510672
+     ]
+    },
+    "2025": {
+     "published": 5.549387,
+     "noise_sd": 0.106258,
+     "allowance": 0.554939,
+     "cell": 5549.386882,
+     "band": [
+      4.675674,
+      6.4231
+     ]
+    }
+   }
+  },
+  {
+   "id": "move_region",
+   "group": "Moves between municipalities (people in another municipality on 31 December than a year before; against BEV107 and FLY55 of the year)",
+   "what": "… of whom across a region border",
+   "unit": "% of movers",
+   "kind": "within",
+   "decimals": 1,
+   "expected": "pass",
+   "why_expected": "",
+   "rests_on": "Published: moves from region to region (FLY55) over all moves between municipalities (BEV107). Noise: sqrt(deff x q(1-q) / movers at 100,000), deff as above. Allowance: 10% of the published share (STYLISED).",
+   "plan_proposed": "within 8 points",
+   "years": {
+    "2008": {
+     "published": 36.080692,
+     "noise_sd": 1.018001,
+     "allowance": 3.608069,
+     "cell": 5008.0766,
+     "band": [
+      29.41862,
+      42.742764
+     ]
+    },
+    "2016": {
+     "published": 34.872012,
+     "noise_sd": 0.916088,
+     "allowance": 3.487201,
+     "cell": 5623.953069,
+     "band": [
+      28.636547,
+      41.107477
+     ]
+    },
+    "2025": {
+     "published": 33.534303,
+     "noise_sd": 0.90398,
+     "allowance": 3.35343,
+     "cell": 5549.386882,
+     "band": [
+      27.468933,
+      39.599673
+     ]
+    }
+   }
+  },
+  {
+   "id": "origin_level",
+   "group": "Immigrants and descendants (IE_TYPE 2 and 3 in BEF on 31 December against FOLK1C on the next 1 January)",
+   "what": "Denmark as a whole, share of immigrants and descendants",
+   "unit": "% of people",
+   "kind": "within",
+   "decimals": 1,
+   "expected": "miss",
+   "why_expected": "Said in advance: it must miss in 2016 and 2025, and by more each year. Nobody immigrates or emigrates in the sandbox, so the share cannot rise as the published one does (9.5% in 2008, 16.8% in 2025); in the 10,000 files it starts low as well (6.2%). Where the immigrants there are live is tested by the next rows, which are set against the sandbox's own level.",
+   "rests_on": "Noise: sqrt(deff x p(1-p) / 100,000), deff measured on the 10,000 files (a household is mostly of one origin). Allowance: 10% of the published share (STYLISED).",
+   "plan_proposed": "the level is reported, not tested",
+   "years": {
+    "2008": {
+     "published": 9.544531,
+     "noise_sd": 0.099855,
+     "allowance": 0.954453,
+     "cell": 100000.0,
+     "band": [
+      8.290513,
+      10.798549
+     ]
+    },
+    "2016": {
+     "published": 12.899789,
+     "noise_sd": 0.116417,
+     "allowance": 1.289979,
+     "cell": 100000.0,
+     "band": [
+      11.260559,
+      14.539019
+     ]
+    },
+    "2025": {
+     "published": 16.779091,
+     "noise_sd": 0.129626,
+     "allowance": 1.677909,
+     "cell": 100000.0,
+     "band": [
+      14.712304,
+      18.845878
+     ]
+    }
+   }
+  },
+  {
+   "id": "origin_rel_g1",
+   "group": "Immigrants and descendants (IE_TYPE 2 and 3 in BEF on 31 December against FOLK1C on the next 1 January)",
+   "what": "Capital municipalities, share of immigrants and descendants as a multiple of the whole country's",
+   "unit": "ratio",
+   "kind": "within",
+   "decimals": 2,
+   "expected": "pass",
+   "why_expected": "",
+   "rests_on": "Sandbox: the group's share over the sandbox's own national share; published: the same from FOLK1C. Noise: ratio x sqrt(deff x (1-p) / (people of the group at 100,000 x p)), p the share the group would have at the sandbox's own level in the 10,000 files. Allowance: 10% of the published ratio (STYLISED).",
+   "plan_proposed": null,
+   "years": {
+    "2008": {
+     "published": 1.697921,
+     "noise_sd": 0.033209,
+     "allowance": 0.169792,
+     "cell": 25856.54526,
+     "band": [
+      1.428502,
+      1.96734
+     ]
+    },
+    "2016": {
+     "published": 1.568136,
+     "noise_sd": 0.032375,
+     "allowance": 0.156814,
+     "cell": 27297.205573,
+     "band": [
+      1.314197,
+      1.822075
+     ]
+    },
+    "2025": {
+     "published": 1.534872,
+     "noise_sd": 0.032754,
+     "allowance": 0.153487,
+     "cell": 28292.322427,
+     "band": [
+      1.283123,
+      1.786621
+     ]
+    }
+   }
+  },
+  {
+   "id": "origin_raw_g1",
+   "group": "Immigrants and descendants (IE_TYPE 2 and 3 in BEF on 31 December against FOLK1C on the next 1 January)",
+   "what": "Capital municipalities, share of immigrants and descendants",
+   "unit": "% of the group's people",
+   "kind": "report",
+   "decimals": 1,
+   "expected": "pass",
+   "why_expected": "",
+   "rests_on": "Reported, not tested: it carries the national level, which must miss.",
+   "plan_proposed": null,
+   "years": {
+    "2008": {
+     "published": 16.205863
+    },
+    "2016": {
+     "published": 20.228621
+    },
+    "2025": {
+     "published": 25.753758
+    }
+   }
+  },
+  {
+   "id": "origin_rel_g2",
+   "group": "Immigrants and descendants (IE_TYPE 2 and 3 in BEF on 31 December against FOLK1C on the next 1 January)",
+   "what": "Metropolitan municipalities, share of immigrants and descendants as a multiple of the whole country's",
+   "unit": "ratio",
+   "kind": "within",
+   "decimals": 2,
+   "expected": "pass",
+   "why_expected": "",
+   "rests_on": "Sandbox: the group's share over the sandbox's own national share; published: the same from FOLK1C. Noise: ratio x sqrt(deff x (1-p) / (people of the group at 100,000 x p)), p the share the group would have at the sandbox's own level in the 10,000 files. Allowance: 10% of the published ratio (STYLISED).",
+   "plan_proposed": null,
+   "years": {
+    "2008": {
+     "published": 1.245447,
+     "noise_sd": 0.041601,
+     "allowance": 0.124545,
+     "cell": 12462.252931,
+     "band": [
+      0.996099,
+      1.494795
+     ]
+    },
+    "2016": {
+     "published": 1.128964,
+     "noise_sd": 0.040356,
+     "allowance": 0.112896,
+     "cell": 13014.858513,
+     "band": [
+      0.895,
+      1.362928
+     ]
+    },
+    "2025": {
+     "published": 1.013125,
+     "noise_sd": 0.039032,
+     "allowance": 0.101313,
+     "cell": 13568.343,
+     "band": [
+      0.794716,
+      1.231534
+     ]
+    }
+   }
+  },
+  {
+   "id": "origin_raw_g2",
+   "group": "Immigrants and descendants (IE_TYPE 2 and 3 in BEF on 31 December against FOLK1C on the next 1 January)",
+   "what": "Metropolitan municipalities, share of immigrants and descendants",
+   "unit": "% of the group's people",
+   "kind": "report",
+   "decimals": 1,
+   "expected": "pass",
+   "why_expected": "",
+   "rests_on": "Reported, not tested: it carries the national level, which must miss.",
+   "plan_proposed": null,
+   "years": {
+    "2008": {
+     "published": 11.887211
+    },
+    "2016": {
+     "published": 14.563396
+    },
+    "2025": {
+     "published": 16.999322
+    }
+   }
+  },
+  {
+   "id": "origin_rel_g3",
+   "group": "Immigrants and descendants (IE_TYPE 2 and 3 in BEF on 31 December against FOLK1C on the next 1 January)",
+   "what": "Provincial municipalities, share of immigrants and descendants as a multiple of the whole country's",
+   "unit": "ratio",
+   "kind": "within",
+   "decimals": 2,
+   "expected": "pass",
+   "why_expected": "",
+   "rests_on": "Sandbox: the group's share over the sandbox's own national share; published: the same from FOLK1C. Noise: ratio x sqrt(deff x (1-p) / (people of the group at 100,000 x p)), p the share the group would have at the sandbox's own level in the 10,000 files. Allowance: 10% of the published ratio (STYLISED).",
+   "plan_proposed": null,
+   "years": {
+    "2008": {
+     "published": 0.785096,
+     "noise_sd": 0.024734,
+     "allowance": 0.07851,
+     "cell": 22906.798782,
+     "band": [
+      0.632384,
+      0.937808
+     ]
+    },
+    "2016": {
+     "published": 0.816146,
+     "noise_sd": 0.026143,
+     "allowance": 0.081615,
+     "cell": 22870.528265,
+     "band": [
+      0.656102,
+      0.97619
+     ]
+    },
+    "2025": {
+     "published": 0.807942,
+     "noise_sd": 0.026996,
+     "allowance": 0.080794,
+     "cell": 22893.062514,
+     "band": [
+      0.64616,
+      0.969724
+     ]
+    }
+   }
+  },
+  {
+   "id": "origin_raw_g3",
+   "group": "Immigrants and descendants (IE_TYPE 2 and 3 in BEF on 31 December against FOLK1C on the next 1 January)",
+   "what": "Provincial municipalities, share of immigrants and descendants",
+   "unit": "% of the group's people",
+   "kind": "report",
+   "decimals": 1,
+   "expected": "pass",
+   "why_expected": "",
+   "rests_on": "Reported, not tested: it carries the national level, which must miss.",
+   "plan_proposed": null,
+   "years": {
+    "2008": {
+     "published": 7.493376
+    },
+    "2016": {
+     "published": 10.528113
+    },
+    "2025": {
+     "published": 13.556528
+    }
+   }
+  },
+  {
+   "id": "origin_rel_g4",
+   "group": "Immigrants and descendants (IE_TYPE 2 and 3 in BEF on 31 December against FOLK1C on the next 1 January)",
+   "what": "Commuter municipalities, share of immigrants and descendants as a multiple of the whole country's",
+   "unit": "ratio",
+   "kind": "within",
+   "decimals": 2,
+   "expected": "pass",
+   "why_expected": "",
+   "rests_on": "Sandbox: the group's share over the sandbox's own national share; published: the same from FOLK1C. Noise: ratio x sqrt(deff x (1-p) / (people of the group at 100,000 x p)), p the share the group would have at the sandbox's own level in the 10,000 files. Allowance: 10% of the published ratio (STYLISED).",
+   "plan_proposed": null,
+   "years": {
+    "2008": {
+     "published": 0.571046,
+     "noise_sd": 0.024999,
+     "allowance": 0.057105,
+     "cell": 16535.570654,
+     "band": [
+      0.438944,
+      0.703148
+     ]
+    },
+    "2016": {
+     "published": 0.642156,
+     "noise_sd": 0.027766,
+     "allowance": 0.064216,
+     "cell": 16127.775871,
+     "band": [
+      0.494642,
+      0.78967
+     ]
+    },
+    "2025": {
+     "published": 0.673218,
+     "noise_sd": 0.029548,
+     "allowance": 0.067322,
+     "cell": 16048.26545,
+     "band": [
+      0.517252,
+      0.829184
+     ]
+    }
+   }
+  },
+  {
+   "id": "origin_raw_g4",
+   "group": "Immigrants and descendants (IE_TYPE 2 and 3 in BEF on 31 December against FOLK1C on the next 1 January)",
+   "what": "Commuter municipalities, share of immigrants and descendants",
+   "unit": "% of the group's people",
+   "kind": "report",
+   "decimals": 1,
+   "expected": "pass",
+   "why_expected": "",
+   "rests_on": "Reported, not tested: it carries the national level, which must miss.",
+   "plan_proposed": null,
+   "years": {
+    "2008": {
+     "published": 5.450362
+    },
+    "2016": {
+     "published": 8.283682
+    },
+    "2025": {
+     "published": 11.29598
+    }
+   }
+  },
+  {
+   "id": "origin_rel_g5",
+   "group": "Immigrants and descendants (IE_TYPE 2 and 3 in BEF on 31 December against FOLK1C on the next 1 January)",
+   "what": "Rural municipalities, share of immigrants and descendants as a multiple of the whole country's",
+   "unit": "ratio",
+   "kind": "within",
+   "decimals": 2,
+   "expected": "pass",
+   "why_expected": "",
+   "rests_on": "Sandbox: the group's share over the sandbox's own national share; published: the same from FOLK1C. Noise: ratio x sqrt(deff x (1-p) / (people of the group at 100,000 x p)), p the share the group would have at the sandbox's own level in the 10,000 files. Allowance: 10% of the published ratio (STYLISED).",
+   "plan_proposed": null,
+   "years": {
+    "2008": {
+     "published": 0.591305,
+     "noise_sd": 0.021921,
+     "allowance": 0.059131,
+     "cell": 22238.832374,
+     "band": [
+      0.466411,
+      0.716199
+     ]
+    },
+    "2016": {
+     "published": 0.651472,
+     "noise_sd": 0.024684,
+     "allowance": 0.065147,
+     "cell": 20689.631779,
+     "band": [
+      0.512273,
+      0.790671
+     ]
+    },
+    "2025": {
+     "published": 0.704669,
+     "noise_sd": 0.027614,
+     "allowance": 0.070467,
+     "cell": 19198.006609,
+     "band": [
+      0.55136,
+      0.857978
+     ]
+    }
+   }
+  },
+  {
+   "id": "origin_raw_g5",
+   "group": "Immigrants and descendants (IE_TYPE 2 and 3 in BEF on 31 December against FOLK1C on the next 1 January)",
+   "what": "Rural municipalities, share of immigrants and descendants",
+   "unit": "% of the group's people",
+   "kind": "report",
+   "decimals": 1,
+   "expected": "pass",
+   "why_expected": "",
+   "rests_on": "Reported, not tested: it carries the national level, which must miss.",
+   "plan_proposed": null,
+   "years": {
+    "2008": {
+     "published": 5.64373
+    },
+    "2016": {
+     "published": 8.403853
+    },
+    "2025": {
+     "published": 11.823703
+    }
+   }
+  },
+  {
+   "id": "origin_corr",
+   "group": "Immigrants and descendants (IE_TYPE 2 and 3 in BEF on 31 December against FOLK1C on the next 1 January)",
+   "what": "Correlation of that share over the municipalities expecting 500 people or more",
+   "unit": "correlation",
+   "kind": "at_least",
+   "decimals": 3,
+   "expected": "pass",
+   "why_expected": "",
+   "rests_on": "Over the municipalities whose published size gives 500 people or more at 100,000 (STYLISED; their number is in the JSON). Noise simulated: each one's expected people divided by the design effect, drawn with its published share scaled to the sandbox's own level, 400 times; the 1st percentile. Allowance: 1 minus the correlation may be 2 times that (STYLISED).",
+   "plan_proposed": "at least 0.7",
+   "years": {
+    "2008": {
+     "published": null,
+     "noise": 0.952559,
+     "municipalities": 77,
+     "short": 0.094882,
+     "band": [
+      0.905118,
+      null
+     ]
+    },
+    "2016": {
+     "published": null,
+     "noise": 0.923735,
+     "municipalities": 76,
+     "short": 0.15253,
+     "band": [
+      0.84747,
+      null
+     ]
+    },
+    "2025": {
+     "published": null,
+     "noise": 0.918818,
+     "municipalities": 76,
+     "short": 0.162364,
+     "band": [
+      0.837636,
+      null
+     ]
+    }
+   }
+  }
+ ],
+ "before": {
+  "what": "NOT A TEST. The same script on the published 10,000 files with the old geography (sandbox/out), run when the bands were fixed, to record where the sandbox stood and to see that the script works. 'verdict' is against the bands for 100,000; 'verdict_at_this_size' has the noise part rescaled to 10,000.",
+  "people": {
+   "2008": 10020,
+   "2016": 9983,
+   "2025": 9883
+  },
+  "main_jobs": {
+   "2008": 5077,
+   "2016": 4846,
+   "2023": 5247
+  },
+  "job_year": 2023,
+  "summary": {
+   "pass": 67,
+   "miss": 71,
+   "not measured": 0
+  },
+  "rows": [
+   {
+    "id": "pop_corr",
+    "what": "Correlation of the 98 municipalities' shares of the population",
+    "unit": "correlation",
+    "year": 2008,
+    "data_year": 2008,
+    "sandbox": 0.9901822716267648,
+    "published": null,
+    "kind": "at_least",
+    "expected": "pass",
+    "band": [
+     0.997032,
+     null
+    ],
+    "verdict": "miss",
+    "band_at_this_size": [
+     0.9703792415169661,
+     null
+    ],
+    "verdict_at_this_size": "pass"
+   },
+   {
+    "id": "pop_corr",
+    "what": "Correlation of the 98 municipalities' shares of the population",
+    "unit": "correlation",
+    "year": 2016,
+    "data_year": 2016,
+    "sandbox": 0.9902809531849242,
+    "published": null,
+    "kind": "at_least",
+    "expected": "pass",
+    "band": [
+     0.99762,
+     null
+    ],
+    "verdict": "miss",
+    "band_at_this_size": [
+     0.9761594711008714,
+     null
+    ],
+    "verdict_at_this_size": "pass"
+   },
+   {
+    "id": "pop_corr",
+    "what": "Correlation of the 98 municipalities' shares of the population",
+    "unit": "correlation",
+    "year": 2025,
+    "data_year": 2025,
+    "sandbox": 0.9883434521176159,
+    "published": null,
+    "kind": "at_least",
+    "expected": "pass",
+    "band": [
+     0.9979,
+     null
+    ],
+    "verdict": "miss",
+    "band_at_this_size": [
+     0.9787513912779521,
+     null
+    ],
+    "verdict_at_this_size": "pass"
+   },
+   {
+    "id": "pop_wrong",
+    "what": "People in the wrong municipality (half the sum of the 98 absolute misses of the shares)",
+    "unit": "% of people",
+    "year": 2008,
+    "data_year": 2008,
+    "sandbox": 5.849840357985944,
+    "published": 0.0,
+    "kind": "at_most",
+    "expected": "pass",
+    "band": [
+     null,
+     2.775813
+    ],
+    "verdict": "miss",
+    "band_at_this_size": [
+     null,
+     7.68956663318062
+    ],
+    "verdict_at_this_size": "pass"
+   },
+   {
+    "id": "pop_wrong",
+    "what": "People in the wrong municipality (half the sum of the 98 absolute misses of the shares)",
+    "unit": "% of people",
+    "year": 2016,
+    "data_year": 2016,
+    "sandbox": 6.044983717848061,
+    "published": 0.0,
+    "kind": "at_most",
+    "expected": "pass",
+    "band": [
+     null,
+     2.627215
+    ],
+    "verdict": "miss",
+    "band_at_this_size": [
+     null,
+     7.232569591237915
+    ],
+    "verdict_at_this_size": "pass"
+   },
+   {
+    "id": "pop_wrong",
+    "what": "People in the wrong municipality (half the sum of the 98 absolute misses of the shares)",
+    "unit": "% of people",
+    "year": 2025,
+    "data_year": 2025,
+    "sandbox": 6.771262188915997,
+    "published": 0.0,
+    "kind": "at_most",
+    "expected": "pass",
+    "band": [
+     null,
+     2.636151
+    ],
+    "verdict": "miss",
+    "band_at_this_size": [
+     null,
+     7.294970116859339
+    ],
+    "verdict_at_this_size": "pass"
+   },
+   {
+    "id": "pop_largest_miss",
+    "what": "Largest miss of one municipality's share",
+    "unit": "points",
+    "year": 2008,
+    "data_year": 2008,
+    "sandbox": 0.6174806087285906,
+    "published": 0.0,
+    "kind": "at_most",
+    "expected": "pass",
+    "band": [
+     null,
+     0.475821
+    ],
+    "verdict": "miss",
+    "band_at_this_size": [
+     null,
+     1.2872636818792116
+    ],
+    "verdict_at_this_size": "pass"
+   },
+   {
+    "id": "pop_largest_miss",
+    "what": "Largest miss of one municipality's share",
+    "unit": "points",
+    "year": 2016,
+    "data_year": 2016,
+    "sandbox": 0.8339174234792011,
+    "published": 0.0,
+    "kind": "at_most",
+    "expected": "pass",
+    "band": [
+     null,
+     0.467517
+    ],
+    "verdict": "miss",
+    "band_at_this_size": [
+     null,
+     1.2631799223223723
+    ],
+    "verdict_at_this_size": "pass"
+   },
+   {
+    "id": "pop_largest_miss",
+    "what": "Largest miss of one municipality's share",
+    "unit": "points",
+    "year": 2025,
+    "data_year": 2025,
+    "sandbox": 1.5353687481422837,
+    "published": 0.0,
+    "kind": "at_most",
+    "expected": "pass",
+    "band": [
+     null,
+     0.45616
+    ],
+    "verdict": "miss",
+    "band_at_this_size": [
+     null,
+     1.2329239163432841
+    ],
+    "verdict_at_this_size": "miss"
+   },
+   {
+    "id": "pop_empty",
+    "what": "Municipalities with nobody",
+    "unit": "municipalities",
+    "year": 2008,
+    "data_year": 2008,
+    "sandbox": 1.0,
+    "published": 0.0,
+    "kind": "at_most",
+    "expected": "pass",
+    "band": [
+     null,
+     0.0
+    ],
+    "verdict": "miss",
+    "band_at_this_size": [
+     null,
+     0.0
+    ],
+    "verdict_at_this_size": "miss"
+   },
+   {
+    "id": "pop_empty",
+    "what": "Municipalities with nobody",
+    "unit": "municipalities",
+    "year": 2016,
+    "data_year": 2016,
+    "sandbox": 1.0,
+    "published": 0.0,
+    "kind": "at_most",
+    "expected": "pass",
+    "band": [
+     null,
+     0.0
+    ],
+    "verdict": "miss",
+    "band_at_this_size": [
+     null,
+     0.0
+    ],
+    "verdict_at_this_size": "miss"
+   },
+   {
+    "id": "pop_empty",
+    "what": "Municipalities with nobody",
+    "unit": "municipalities",
+    "year": 2025,
+    "data_year": 2025,
+    "sandbox": 0.0,
+    "published": 0.0,
+    "kind": "at_most",
+    "expected": "pass",
+    "band": [
+     null,
+     0.0
+    ],
+    "verdict": "pass",
+    "band_at_this_size": [
+     null,
+     0.0
+    ],
+    "verdict_at_this_size": "pass"
+   },
+   {
+    "id": "pop_outside",
+    "what": "Municipalities outside their own band (3 sd of noise + a tenth of their expected people)",
+    "unit": "municipalities",
+    "year": 2008,
+    "data_year": 2008,
+    "sandbox": 0.0,
+    "published": 0.0,
+    "kind": "at_most",
+    "expected": "pass",
+    "band": [
+     null,
+     2.0
+    ],
+    "verdict": "pass",
+    "band_at_this_size": [
+     null,
+     2.0
+    ],
+    "verdict_at_this_size": "pass"
+   },
+   {
+    "id": "pop_outside",
+    "what": "Municipalities outside their own band (3 sd of noise + a tenth of their expected people)",
+    "unit": "municipalities",
+    "year": 2016,
+    "data_year": 2016,
+    "sandbox": 0.0,
+    "published": 0.0,
+    "kind": "at_most",
+    "expected": "pass",
+    "band": [
+     null,
+     2.0
+    ],
+    "verdict": "pass",
+    "band_at_this_size": [
+     null,
+     2.0
+    ],
+    "verdict_at_this_size": "pass"
+   },
+   {
+    "id": "pop_outside",
+    "what": "Municipalities outside their own band (3 sd of noise + a tenth of their expected people)",
+    "unit": "municipalities",
+    "year": 2025,
+    "data_year": 2025,
+    "sandbox": 0.0,
+    "published": 0.0,
+    "kind": "at_most",
+    "expected": "pass",
+    "band": [
+     null,
+     2.0
+    ],
+    "verdict": "pass",
+    "band_at_this_size": [
+     null,
+     2.0
+    ],
+    "verdict_at_this_size": "pass"
+   },
+   {
+    "id": "age_young_dk",
+    "what": "Denmark as a whole, share aged 18 to 29",
+    "unit": "% of people",
+    "year": 2008,
+    "data_year": 2008,
+    "sandbox": 13.662674650698603,
+    "published": 13.87363,
+    "kind": "report",
+    "expected": "pass",
+    "verdict": "reported"
+   },
+   {
+    "id": "age_young_dk",
+    "what": "Denmark as a whole, share aged 18 to 29",
+    "unit": "% of people",
+    "year": 2016,
+    "data_year": 2016,
+    "sandbox": 14.835219873785435,
+    "published": 15.797161,
+    "kind": "report",
+    "expected": "pass",
+    "verdict": "reported"
+   },
+   {
+    "id": "age_young_dk",
+    "what": "Denmark as a whole, share aged 18 to 29",
+    "unit": "% of people",
+    "year": 2025,
+    "data_year": 2025,
+    "sandbox": 14.621066477790146,
+    "published": 15.421049,
+    "kind": "report",
+    "expected": "pass",
+    "verdict": "reported"
+   },
+   {
+    "id": "age_young_k101",
+    "what": "Copenhagen, share aged 18 to 29",
+    "unit": "% of the area's people",
+    "year": 2008,
+    "data_year": 2008,
+    "sandbox": 14.473684210526317,
+    "published": 24.428722,
+    "kind": "within",
+    "expected": "pass",
+    "band": [
+     20.456036,
+     28.401408
+    ],
+    "verdict": "miss",
+    "band_at_this_size": [
+     17.152983815751746,
+     31.704460184248255
+    ],
+    "verdict_at_this_size": "miss"
+   },
+   {
+    "id": "age_young_k101",
+    "what": "Copenhagen, share aged 18 to 29",
+    "unit": "% of the area's people",
+    "year": 2016,
+    "data_year": 2016,
+    "sandbox": 17.653167185877468,
+    "published": 26.428883,
+    "kind": "within",
+    "expected": "pass",
+    "band": [
+     22.283235,
+     30.574531
+    ],
+    "verdict": "miss",
+    "band_at_this_size": [
+     19.029806143241895,
+     33.827959856758106
+    ],
+    "verdict_at_this_size": "miss"
+   },
+   {
+    "id": "age_young_k101",
+    "what": "Copenhagen, share aged 18 to 29",
+    "unit": "% of the area's people",
+    "year": 2025,
+    "data_year": 2025,
+    "sandbox": 16.63157894736842,
+    "published": 24.907773,
+    "kind": "within",
+    "expected": "pass",
+    "band": [
+     20.999664,
+     28.815882
+    ],
+    "verdict": "miss",
+    "band_at_this_size": [
+     17.90854665083485,
+     31.906999349165147
+    ],
+    "verdict_at_this_size": "miss"
+   },
+   {
+    "id": "age_young_k751",
+    "what": "Aarhus, share aged 18 to 29",
+    "unit": "% of the area's people",
+    "year": 2008,
+    "data_year": 2008,
+    "sandbox": 21.755027422303474,
+    "published": 23.216729,
+    "kind": "within",
+    "expected": "pass",
+    "band": [
+     18.927161,
+     27.506297
+    ],
+    "verdict": "pass",
+    "band_at_this_size": [
+     14.67823931532381,
+     31.755218684676194
+    ],
+    "verdict_at_this_size": "pass"
+   },
+   {
+    "id": "age_young_k751",
+    "what": "Aarhus, share aged 18 to 29",
+    "unit": "% of the area's people",
+    "year": 2016,
+    "data_year": 2016,
+    "sandbox": 22.508038585209004,
+    "published": 26.425746,
+    "kind": "within",
+    "expected": "pass",
+    "band": [
+     21.770006,
+     31.081486
+    ],
+    "verdict": "pass",
+    "band_at_this_size": [
+     17.411566126423764,
+     35.439925873576236
+    ],
+    "verdict_at_this_size": "pass"
+   },
+   {
+    "id": "age_young_k751",
+    "what": "Aarhus, share aged 18 to 29",
+    "unit": "% of the area's people",
+    "year": 2025,
+    "data_year": 2025,
+    "sandbox": 22.366288492706644,
+    "published": 27.459754,
+    "kind": "within",
+    "expected": "pass",
+    "band": [
+     22.764907,
+     32.154601
+    ],
+    "verdict": "miss",
+    "band_at_this_size": [
+     18.514532316790856,
+     36.404975683209145
+    ],
+    "verdict_at_this_size": "pass"
+   },
+   {
+    "id": "age_young_k851",
+    "what": "Aalborg, share aged 18 to 29",
+    "unit": "% of the area's people",
+    "year": 2008,
+    "data_year": 2008,
+    "sandbox": 23.389830508474578,
+    "published": 18.629898,
+    "kind": "within",
+    "expected": "pass",
+    "band": [
+     14.513695,
+     22.746101
+    ],
+    "verdict": "miss",
+    "band_at_this_size": [
+     9.648737481486922,
+     27.61105851851308
+    ],
+    "verdict_at_this_size": "pass"
+   },
+   {
+    "id": "age_young_k851",
+    "what": "Aalborg, share aged 18 to 29",
+    "unit": "% of the area's people",
+    "year": 2016,
+    "data_year": 2016,
+    "sandbox": 25.0814332247557,
+    "published": 22.616155,
+    "kind": "within",
+    "expected": "pass",
+    "band": [
+     17.950733,
+     27.281577
+    ],
+    "verdict": "pass",
+    "band_at_this_size": [
+     12.746565295325183,
+     32.485744704674815
+    ],
+    "verdict_at_this_size": "pass"
+   },
+   {
+    "id": "age_young_k851",
+    "what": "Aalborg, share aged 18 to 29",
+    "unit": "% of the area's people",
+    "year": 2025,
+    "data_year": 2025,
+    "sandbox": 23.03030303030303,
+    "published": 21.54066,
+    "kind": "within",
+    "expected": "pass",
+    "band": [
+     17.064045,
+     26.017275
+    ],
+    "verdict": "pass",
+    "band_at_this_size": [
+     11.998702858436719,
+     31.08261714156328
+    ],
+    "verdict_at_this_size": "pass"
+   },
+   {
+    "id": "age_young_k461",
+    "what": "Odense, share aged 18 to 29",
+    "unit": "% of the area's people",
+    "year": 2008,
+    "data_year": 2008,
+    "sandbox": 19.298245614035086,
+    "published": 18.492622,
+    "kind": "within",
+    "expected": "pass",
+    "band": [
+     14.347124,
+     22.63812
+    ],
+    "verdict": "pass",
+    "band_at_this_size": [
+     9.389274656648796,
+     27.595969343351207
+    ],
+    "verdict_at_this_size": "pass"
+   },
+   {
+    "id": "age_young_k461",
+    "what": "Odense, share aged 18 to 29",
+    "unit": "% of the area's people",
+    "year": 2016,
+    "data_year": 2016,
+    "sandbox": 23.513513513513516,
+    "published": 22.60038,
+    "kind": "within",
+    "expected": "pass",
+    "band": [
+     17.869926,
+     27.330834
+    ],
+    "verdict": "pass",
+    "band_at_this_size": [
+     12.521551873328457,
+     32.67920812667155
+    ],
+    "verdict_at_this_size": "pass"
+   },
+   {
+    "id": "age_young_k461",
+    "what": "Odense, share aged 18 to 29",
+    "unit": "% of the area's people",
+    "year": 2025,
+    "data_year": 2025,
+    "sandbox": 22.702702702702705,
+    "published": 21.990167,
+    "kind": "within",
+    "expected": "pass",
+    "band": [
+     17.381652,
+     26.598682
+    ],
+    "verdict": "pass",
+    "band_at_this_size": [
+     12.126679226804496,
+     31.8536547731955
+    ],
+    "verdict_at_this_size": "pass"
+   },
+   {
+    "id": "age_young_k561",
+    "what": "Esbjerg, share aged 18 to 29",
+    "unit": "% of the area's people",
+    "year": 2008,
+    "data_year": 2008,
+    "sandbox": 10.9375,
+    "published": 14.13587,
+    "kind": "within",
+    "expected": "pass",
+    "band": [
+     10.083522,
+     18.188218
+    ],
+    "verdict": "pass",
+    "band_at_this_size": [
+     4.386120038219605,
+     23.885619961780396
+    ],
+    "verdict_at_this_size": "pass"
+   },
+   {
+    "id": "age_young_k561",
+    "what": "Esbjerg, share aged 18 to 29",
+    "unit": "% of the area's people",
+    "year": 2016,
+    "data_year": 2016,
+    "sandbox": 16.113744075829384,
+    "published": 15.631767,
+    "kind": "within",
+    "expected": "pass",
+    "band": [
+     11.246892,
+     20.016642
+    ],
+    "verdict": "pass",
+    "band_at_this_size": [
+     5.138003223178266,
+     26.125530776821734
+    ],
+    "verdict_at_this_size": "pass"
+   },
+   {
+    "id": "age_young_k561",
+    "what": "Esbjerg, share aged 18 to 29",
+    "unit": "% of the area's people",
+    "year": 2025,
+    "data_year": 2025,
+    "sandbox": 16.41025641025641,
+    "published": 13.928158,
+    "kind": "within",
+    "expected": "pass",
+    "band": [
+     9.792334,
+     18.063982
+    ],
+    "verdict": "pass",
+    "band_at_this_size": [
+     3.8099956221895805,
+     24.046320377810417
+    ],
+    "verdict_at_this_size": "pass"
+   },
+   {
+    "id": "age_young_r084",
+    "what": "Region Hovedstaden, share aged 18 to 29",
+    "unit": "% of the area's people",
+    "year": 2008,
+    "data_year": 2008,
+    "sandbox": 14.977549711353433,
+    "published": 15.610379,
+    "kind": "within",
+    "expected": "pass",
+    "band": [
+     13.327526,
+     17.893232
+    ],
+    "verdict": "pass",
+    "band_at_this_size": [
+     11.769040712002141,
+     19.45171728799786
+    ],
+    "verdict_at_this_size": "pass"
+   },
+   {
+    "id": "age_young_r084",
+    "what": "Region Hovedstaden, share aged 18 to 29",
+    "unit": "% of the area's people",
+    "year": 2016,
+    "data_year": 2016,
+    "sandbox": 16.476043276661514,
+    "published": 17.739688,
+    "kind": "within",
+    "expected": "pass",
+    "band": [
+     15.214066,
+     20.26531
+    ],
+    "verdict": "pass",
+    "band_at_this_size": [
+     13.586760535076262,
+     21.89261546492374
+    ],
+    "verdict_at_this_size": "pass"
+   },
+   {
+    "id": "age_young_r084",
+    "what": "Region Hovedstaden, share aged 18 to 29",
+    "unit": "% of the area's people",
+    "year": 2025,
+    "data_year": 2025,
+    "sandbox": 15.589236003711724,
+    "published": 17.442479,
+    "kind": "within",
+    "expected": "pass",
+    "band": [
+     14.967791,
+     19.917167
+    ],
+    "verdict": "pass",
+    "band_at_this_size": [
+     13.374744517930736,
+     21.51021348206926
+    ],
+    "verdict_at_this_size": "pass"
+   },
+   {
+    "id": "age_young_r085",
+    "what": "Region Sjælland, share aged 18 to 29",
+    "unit": "% of the area's people",
+    "year": 2008,
+    "data_year": 2008,
+    "sandbox": 11.095890410958905,
+    "published": 10.820187,
+    "kind": "within",
+    "expected": "pass",
+    "band": [
+     8.859291,
+     12.781083
+    ],
+    "verdict": "pass",
+    "band_at_this_size": [
+     6.961689988023672,
+     14.67868401197633
+    ],
+    "verdict_at_this_size": "pass"
+   },
+   {
+    "id": "age_young_r085",
+    "what": "Region Sjælland, share aged 18 to 29",
+    "unit": "% of the area's people",
+    "year": 2016,
+    "data_year": 2016,
+    "sandbox": 10.985915492957748,
+    "published": 12.465873,
+    "kind": "within",
+    "expected": "pass",
+    "band": [
+     10.261623,
+     14.670123
+    ],
+    "verdict": "pass",
+    "band_at_this_size": [
+     8.188312265584967,
+     16.743433734415035
+    ],
+    "verdict_at_this_size": "pass"
+   },
+   {
+    "id": "age_young_r085",
+    "what": "Region Sjælland, share aged 18 to 29",
+    "unit": "% of the area's people",
+    "year": 2025,
+    "data_year": 2025,
+    "sandbox": 11.903012490815577,
+    "published": 12.027125,
+    "kind": "within",
+    "expected": "pass",
+    "band": [
+     9.881255,
+     14.172995
+    ],
+    "verdict": "pass",
+    "band_at_this_size": [
+     7.824283128339793,
+     16.229966871660206
+    ],
+    "verdict_at_this_size": "pass"
+   },
+   {
+    "id": "age_young_r083",
+    "what": "Region Syddanmark, share aged 18 to 29",
+    "unit": "% of the area's people",
+    "year": 2008,
+    "data_year": 2008,
+    "sandbox": 12.44131455399061,
+    "published": 12.821725,
+    "kind": "within",
+    "expected": "pass",
+    "band": [
+     10.756913,
+     14.886537
+    ],
+    "verdict": "pass",
+    "band_at_this_size": [
+     9.067099230822796,
+     16.576350769177203
+    ],
+    "verdict_at_this_size": "pass"
+   },
+   {
+    "id": "age_young_r083",
+    "what": "Region Syddanmark, share aged 18 to 29",
+    "unit": "% of the area's people",
+    "year": 2016,
+    "data_year": 2016,
+    "sandbox": 14.744801512287333,
+    "published": 14.461923,
+    "kind": "within",
+    "expected": "pass",
+    "band": [
+     12.172443,
+     16.751403
+    ],
+    "verdict": "pass",
+    "band_at_this_size": [
+     10.346750598180796,
+     18.577095401819207
+    ],
+    "verdict_at_this_size": "pass"
+   },
+   {
+    "id": "age_young_r083",
+    "what": "Region Syddanmark, share aged 18 to 29",
+    "unit": "% of the area's people",
+    "year": 2025,
+    "data_year": 2025,
+    "sandbox": 14.75095785440613,
+    "published": 13.741706,
+    "kind": "within",
+    "expected": "pass",
+    "band": [
+     11.538401,
+     15.945011
+    ],
+    "verdict": "pass",
+    "band_at_this_size": [
+     9.730108735249965,
+     17.753303264750038
+    ],
+    "verdict_at_this_size": "pass"
+   },
+   {
+    "id": "age_young_r082",
+    "what": "Region Midtjylland, share aged 18 to 29",
+    "unit": "% of the area's people",
+    "year": 2008,
+    "data_year": 2008,
+    "sandbox": 14.5368782161235,
+    "published": 14.691456,
+    "kind": "within",
+    "expected": "pass",
+    "band": [
+     12.409697,
+     16.973215
+    ],
+    "verdict": "pass",
+    "band_at_this_size": [
+     10.655167923525,
+     18.727744076475002
+    ],
+    "verdict_at_this_size": "pass"
+   },
+   {
+    "id": "age_young_r082",
+    "what": "Region Midtjylland, share aged 18 to 29",
+    "unit": "% of the area's people",
+    "year": 2016,
+    "data_year": 2016,
+    "sandbox": 14.931927975406238,
+    "published": 16.506843,
+    "kind": "within",
+    "expected": "pass",
+    "band": [
+     13.996266,
+     19.01742
+    ],
+    "verdict": "pass",
+    "band_at_this_size": [
+     12.134624287468194,
+     20.879061712531808
+    ],
+    "verdict_at_this_size": "pass"
+   },
+   {
+    "id": "age_young_r082",
+    "what": "Region Midtjylland, share aged 18 to 29",
+    "unit": "% of the area's people",
+    "year": 2025,
+    "data_year": 2025,
+    "sandbox": 14.316892186817984,
+    "published": 16.400737,
+    "kind": "within",
+    "expected": "pass",
+    "band": [
+     13.915035,
+     18.886439
+    ],
+    "verdict": "pass",
+    "band_at_this_size": [
+     12.07077029579532,
+     20.73070370420468
+    ],
+    "verdict_at_this_size": "pass"
+   },
+   {
+    "id": "age_young_r081",
+    "what": "Region Nordjylland, share aged 18 to 29",
+    "unit": "% of the area's people",
+    "year": 2008,
+    "data_year": 2008,
+    "sandbox": 13.877551020408163,
+    "published": 13.636512,
+    "kind": "within",
+    "expected": "pass",
+    "band": [
+     11.118011,
+     16.155013
+    ],
+    "verdict": "pass",
+    "band_at_this_size": [
+     8.6245511316898,
+     18.6484728683102
+    ],
+    "verdict_at_this_size": "pass"
+   },
+   {
+    "id": "age_young_r081",
+    "what": "Region Nordjylland, share aged 18 to 29",
+    "unit": "% of the area's people",
+    "year": 2016,
+    "data_year": 2016,
+    "sandbox": 14.973262032085561,
+    "published": 15.7331,
+    "kind": "within",
+    "expected": "pass",
+    "band": [
+     12.903006,
+     18.563194
+    ],
+    "verdict": "pass",
+    "band_at_this_size": [
+     10.182107564912643,
+     21.28409243508736
+    ],
+    "verdict_at_this_size": "pass"
+   },
+   {
+    "id": "age_young_r081",
+    "what": "Region Nordjylland, share aged 18 to 29",
+    "unit": "% of the area's people",
+    "year": 2025,
+    "data_year": 2025,
+    "sandbox": 15.714285714285714,
+    "published": 14.932374,
+    "kind": "within",
+    "expected": "pass",
+    "band": [
+     12.196123,
+     17.668625
+    ],
+    "verdict": "pass",
+    "band_at_this_size": [
+     9.485182909283662,
+     20.379565090716337
+    ],
+    "verdict_at_this_size": "pass"
+   },
+   {
+    "id": "age_old_dk",
+    "what": "Denmark as a whole, share aged 67 or more",
+    "unit": "% of people",
+    "year": 2008,
+    "data_year": 2008,
+    "sandbox": 13.642714570858283,
+    "published": 13.591558,
+    "kind": "report",
+    "expected": "pass",
+    "verdict": "reported"
+   },
+   {
+    "id": "age_old_dk",
+    "what": "Denmark as a whole, share aged 67 or more",
+    "unit": "% of people",
+    "year": 2016,
+    "data_year": 2016,
+    "sandbox": 16.97886406891716,
+    "published": 16.791092,
+    "kind": "report",
+    "expected": "pass",
+    "verdict": "reported"
+   },
+   {
+    "id": "age_old_dk",
+    "what": "Denmark as a whole, share aged 67 or more",
+    "unit": "% of people",
+    "year": 2025,
+    "data_year": 2025,
+    "sandbox": 20.145704745522615,
+    "published": 18.805675,
+    "kind": "report",
+    "expected": "pass",
+    "verdict": "reported"
+   },
+   {
+    "id": "age_old_k101",
+    "what": "Copenhagen, share aged 67 or more",
+    "unit": "% of the area's people",
+    "year": 2008,
+    "data_year": 2008,
+    "sandbox": 11.842105263157894,
+    "published": 9.054253,
+    "kind": "within",
+    "expected": "open",
+    "band": [
+     7.029327,
+     11.079179
+    ],
+    "verdict": "miss",
+    "band_at_this_size": [
+     4.612189868742142,
+     13.496316131257856
+    ],
+    "verdict_at_this_size": "pass"
+   },
+   {
+    "id": "age_old_k101",
+    "what": "Copenhagen, share aged 67 or more",
+    "unit": "% of the area's people",
+    "year": 2016,
+    "data_year": 2016,
+    "sandbox": 14.018691588785046,
+    "published": 8.872147,
+    "kind": "within",
+    "expected": "open",
+    "band": [
+     6.923724,
+     10.82057
+    ],
+    "verdict": "miss",
+    "band_at_this_size": [
+     4.626241547564113,
+     13.118052452435887
+    ],
+    "verdict_at_this_size": "miss"
+   },
+   {
+    "id": "age_old_k101",
+    "what": "Copenhagen, share aged 67 or more",
+    "unit": "% of the area's people",
+    "year": 2025,
+    "data_year": 2025,
+    "sandbox": 18.736842105263158,
+    "published": 9.564338,
+    "kind": "within",
+    "expected": "open",
+    "band": [
+     7.529335,
+     11.599341
+    ],
+    "verdict": "miss",
+    "band_at_this_size": [
+     5.177039738077101,
+     13.951636261922896
+    ],
+    "verdict_at_this_size": "miss"
+   },
+   {
+    "id": "age_old_k751",
+    "what": "Aarhus, share aged 67 or more",
+    "unit": "% of the area's people",
+    "year": 2008,
+    "data_year": 2008,
+    "sandbox": 12.065813528336381,
+    "published": 10.676827,
+    "kind": "within",
+    "expected": "open",
+    "band": [
+     8.032014,
+     13.32164
+    ],
+    "verdict": "pass",
+    "band_at_this_size": [
+     4.626800888246903,
+     16.726853111753094
+    ],
+    "verdict_at_this_size": "pass"
+   },
+   {
+    "id": "age_old_k751",
+    "what": "Aarhus, share aged 67 or more",
+    "unit": "% of the area's people",
+    "year": 2016,
+    "data_year": 2016,
+    "sandbox": 14.790996784565916,
+    "published": 12.453975,
+    "kind": "within",
+    "expected": "open",
+    "band": [
+     9.557606,
+     15.350344
+    ],
+    "verdict": "pass",
+    "band_at_this_size": [
+     5.983302753640208,
+     18.92464724635979
+    ],
+    "verdict_at_this_size": "pass"
+   },
+   {
+    "id": "age_old_k751",
+    "what": "Aarhus, share aged 67 or more",
+    "unit": "% of the area's people",
+    "year": 2025,
+    "data_year": 2025,
+    "sandbox": 15.39708265802269,
+    "published": 13.708072,
+    "kind": "within",
+    "expected": "open",
+    "band": [
+     10.656671,
+     16.759473
+    ],
+    "verdict": "pass",
+    "band_at_this_size": [
+     6.991394783628074,
+     20.424749216371925
+    ],
+    "verdict_at_this_size": "pass"
+   },
+   {
+    "id": "age_old_k851",
+    "what": "Aalborg, share aged 67 or more",
+    "unit": "% of the area's people",
+    "year": 2008,
+    "data_year": 2008,
+    "sandbox": 12.54237288135593,
+    "published": 13.300593,
+    "kind": "within",
+    "expected": "open",
+    "band": [
+     9.817236,
+     16.78395
+    ],
+    "verdict": "pass",
+    "band_at_this_size": [
+     5.168006968080169,
+     21.433179031919828
+    ],
+    "verdict_at_this_size": "pass"
+   },
+   {
+    "id": "age_old_k851",
+    "what": "Aalborg, share aged 67 or more",
+    "unit": "% of the area's people",
+    "year": 2016,
+    "data_year": 2016,
+    "sandbox": 15.63517915309446,
+    "published": 15.437606,
+    "kind": "within",
+    "expected": "open",
+    "band": [
+     11.620277,
+     19.254935
+    ],
+    "verdict": "pass",
+    "band_at_this_size": [
+     6.698072696583749,
+     24.177139303416254
+    ],
+    "verdict_at_this_size": "pass"
+   },
+   {
+    "id": "age_old_k851",
+    "what": "Aalborg, share aged 67 or more",
+    "unit": "% of the area's people",
+    "year": 2025,
+    "data_year": 2025,
+    "sandbox": 13.636363636363635,
+    "published": 16.771445,
+    "kind": "within",
+    "expected": "open",
+    "band": [
+     12.732311,
+     20.810579
+    ],
+    "verdict": "pass",
+    "band_at_this_size": [
+     7.580950367801906,
+     25.961939632198096
+    ],
+    "verdict_at_this_size": "pass"
+   },
+   {
+    "id": "age_old_k461",
+    "what": "Odense, share aged 67 or more",
+    "unit": "% of the area's people",
+    "year": 2008,
+    "data_year": 2008,
+    "sandbox": 11.11111111111111,
+    "published": 12.891571,
+    "kind": "within",
+    "expected": "open",
+    "band": [
+     9.430723,
+     16.352419
+    ],
+    "verdict": "pass",
+    "band_at_this_size": [
+     4.741781271749193,
+     21.041360728250808
+    ],
+    "verdict_at_this_size": "pass"
+   },
+   {
+    "id": "age_old_k461",
+    "what": "Odense, share aged 67 or more",
+    "unit": "% of the area's people",
+    "year": 2016,
+    "data_year": 2016,
+    "sandbox": 9.72972972972973,
+    "published": 14.85269,
+    "kind": "within",
+    "expected": "open",
+    "band": [
+     11.067066,
+     18.638314
+    ],
+    "verdict": "miss",
+    "band_at_this_size": [
+     6.086868671226419,
+     23.618511328773582
+    ],
+    "verdict_at_this_size": "pass"
+   },
+   {
+    "id": "age_old_k461",
+    "what": "Odense, share aged 67 or more",
+    "unit": "% of the area's people",
+    "year": 2025,
+    "data_year": 2025,
+    "sandbox": 15.135135135135137,
+    "published": 16.17269,
+    "kind": "within",
+    "expected": "open",
+    "band": [
+     12.158433,
+     20.186947
+    ],
+    "verdict": "pass",
+    "band_at_this_size": [
+     6.930743797653143,
+     25.414636202346855
+    ],
+    "verdict_at_this_size": "pass"
+   },
+   {
+    "id": "age_old_k561",
+    "what": "Esbjerg, share aged 67 or more",
+    "unit": "% of the area's people",
+    "year": 2008,
+    "data_year": 2008,
+    "sandbox": 14.583333333333334,
+    "published": 13.20651,
+    "kind": "within",
+    "expected": "open",
+    "band": [
+     9.076113,
+     17.336907
+    ],
+    "verdict": "pass",
+    "band_at_this_size": [
+     3.0095338848377633,
+     23.403486115162238
+    ],
+    "verdict_at_this_size": "pass"
+   },
+   {
+    "id": "age_old_k561",
+    "what": "Esbjerg, share aged 67 or more",
+    "unit": "% of the area's people",
+    "year": 2016,
+    "data_year": 2016,
+    "sandbox": 14.691943127962084,
+    "published": 17.106251,
+    "kind": "within",
+    "expected": "open",
+    "band": [
+     12.191425,
+     22.021077
+    ],
+    "verdict": "pass",
+    "band_at_this_size": [
+     5.254429074999884,
+     28.958072925000117
+    ],
+    "verdict_at_this_size": "pass"
+   },
+   {
+    "id": "age_old_k561",
+    "what": "Esbjerg, share aged 67 or more",
+    "unit": "% of the area's people",
+    "year": 2025,
+    "data_year": 2025,
+    "sandbox": 14.871794871794872,
+    "published": 20.610368,
+    "kind": "within",
+    "expected": "open",
+    "band": [
+     14.963263,
+     26.257473
+    ],
+    "verdict": "miss",
+    "band_at_this_size": [
+     7.142260574255033,
+     34.07847542574497
+    ],
+    "verdict_at_this_size": "pass"
+   },
+   {
+    "id": "age_old_r084",
+    "what": "Region Hovedstaden, share aged 67 or more",
+    "unit": "% of the area's people",
+    "year": 2008,
+    "data_year": 2008,
+    "sandbox": 12.604233483001925,
+    "published": 12.797161,
+    "kind": "within",
+    "expected": "open",
+    "band": [
+     10.789507,
+     14.804815
+    ],
+    "verdict": "pass",
+    "band_at_this_size": [
+     9.217801419519425,
+     16.376520580480573
+    ],
+    "verdict_at_this_size": "pass"
+   },
+   {
+    "id": "age_old_r084",
+    "what": "Region Hovedstaden, share aged 67 or more",
+    "unit": "% of the area's people",
+    "year": 2016,
+    "data_year": 2016,
+    "sandbox": 14.528593508500773,
+    "published": 14.798935,
+    "kind": "within",
+    "expected": "open",
+    "band": [
+     12.553882,
+     17.043988
+    ],
+    "verdict": "pass",
+    "band_at_this_size": [
+     10.89733646338193,
+     18.70053353661807
+    ],
+    "verdict_at_this_size": "pass"
+   },
+   {
+    "id": "age_old_r084",
+    "what": "Region Hovedstaden, share aged 67 or more",
+    "unit": "% of the area's people",
+    "year": 2025,
+    "data_year": 2025,
+    "sandbox": 16.640890813485925,
+    "published": 15.733648,
+    "kind": "within",
+    "expected": "open",
+    "band": [
+     13.375972,
+     18.091324
+    ],
+    "verdict": "pass",
+    "band_at_this_size": [
+     11.66543604989017,
+     19.80185995010983
+    ],
+    "verdict_at_this_size": "pass"
+   },
+   {
+    "id": "age_old_r085",
+    "what": "Region Sjælland, share aged 67 or more",
+    "unit": "% of the area's people",
+    "year": 2008,
+    "data_year": 2008,
+    "sandbox": 13.835616438356164,
+    "published": 14.373542,
+    "kind": "within",
+    "expected": "open",
+    "band": [
+     11.848613,
+     16.898471
+    ],
+    "verdict": "pass",
+    "band_at_this_size": [
+     9.50040793763046,
+     19.24667606236954
+    ],
+    "verdict_at_this_size": "pass"
+   },
+   {
+    "id": "age_old_r085",
+    "what": "Region Sjælland, share aged 67 or more",
+    "unit": "% of the area's people",
+    "year": 2016,
+    "data_year": 2016,
+    "sandbox": 18.028169014084508,
+    "published": 19.188929,
+    "kind": "within",
+    "expected": "open",
+    "band": [
+     16.019813,
+     22.358045
+    ],
+    "verdict": "pass",
+    "band_at_this_size": [
+     13.313118926706405,
+     25.064739073293598
+    ],
+    "verdict_at_this_size": "pass"
+   },
+   {
+    "id": "age_old_r085",
+    "what": "Region Sjælland, share aged 67 or more",
+    "unit": "% of the area's people",
+    "year": 2025,
+    "data_year": 2025,
+    "sandbox": 24.981631153563555,
+    "published": 21.809295,
+    "kind": "within",
+    "expected": "open",
+    "band": [
+     18.288466,
+     25.330124
+    ],
+    "verdict": "pass",
+    "band_at_this_size": [
+     15.366225448718412,
+     28.252364551281588
+    ],
+    "verdict_at_this_size": "pass"
+   },
+   {
+    "id": "age_old_r083",
+    "what": "Region Syddanmark, share aged 67 or more",
+    "unit": "% of the area's people",
+    "year": 2008,
+    "data_year": 2008,
+    "sandbox": 14.835680751173708,
+    "published": 14.464431,
+    "kind": "within",
+    "expected": "open",
+    "band": [
+     12.115783,
+     16.813079
+    ],
+    "verdict": "pass",
+    "band_at_this_size": [
+     10.1678140339102,
+     18.761047966089798
+    ],
+    "verdict_at_this_size": "pass"
+   },
+   {
+    "id": "age_old_r083",
+    "what": "Region Syddanmark, share aged 67 or more",
+    "unit": "% of the area's people",
+    "year": 2016,
+    "data_year": 2016,
+    "sandbox": 16.446124763705104,
+    "published": 18.135692,
+    "kind": "within",
+    "expected": "open",
+    "band": [
+     15.3104,
+     20.960984
+    ],
+    "verdict": "pass",
+    "band_at_this_size": [
+     13.120051039922622,
+     23.151332960077376
+    ],
+    "verdict_at_this_size": "pass"
+   },
+   {
+    "id": "age_old_r083",
+    "what": "Region Syddanmark, share aged 67 or more",
+    "unit": "% of the area's people",
+    "year": 2025,
+    "data_year": 2025,
+    "sandbox": 20.450191570881227,
+    "published": 20.813095,
+    "kind": "within",
+    "expected": "open",
+    "band": [
+     17.637722,
+     23.988468
+    ],
+    "verdict": "pass",
+    "band_at_this_size": [
+     15.251633058596703,
+     26.3745569414033
+    ],
+    "verdict_at_this_size": "pass"
+   },
+   {
+    "id": "age_old_r082",
+    "what": "Region Midtjylland, share aged 67 or more",
+    "unit": "% of the area's people",
+    "year": 2008,
+    "data_year": 2008,
+    "sandbox": 12.993138936535162,
+    "published": 12.784156,
+    "kind": "within",
+    "expected": "open",
+    "band": [
+     10.665923,
+     14.902389
+    ],
+    "verdict": "pass",
+    "band_at_this_size": [
+     8.852657219834033,
+     16.715654780165966
+    ],
+    "verdict_at_this_size": "pass"
+   },
+   {
+    "id": "age_old_r082",
+    "what": "Region Midtjylland, share aged 67 or more",
+    "unit": "% of the area's people",
+    "year": 2016,
+    "data_year": 2016,
+    "sandbox": 18.620992534036013,
+    "published": 16.108914,
+    "kind": "within",
+    "expected": "open",
+    "band": [
+     13.565536,
+     18.652292
+    ],
+    "verdict": "pass",
+    "band_at_this_size": [
+     11.546730525837926,
+     20.67109747416207
+    ],
+    "verdict_at_this_size": "pass"
+   },
+   {
+    "id": "age_old_r082",
+    "what": "Region Midtjylland, share aged 67 or more",
+    "unit": "% of the area's people",
+    "year": 2025,
+    "data_year": 2025,
+    "sandbox": 20.95154954168485,
+    "published": 18.489569,
+    "kind": "within",
+    "expected": "open",
+    "band": [
+     15.6485,
+     21.330638
+    ],
+    "verdict": "pass",
+    "band_at_this_size": [
+     13.484762346779064,
+     23.494375653220935
+    ],
+    "verdict_at_this_size": "pass"
+   },
+   {
+    "id": "age_old_r081",
+    "what": "Region Nordjylland, share aged 67 or more",
+    "unit": "% of the area's people",
+    "year": 2008,
+    "data_year": 2008,
+    "sandbox": 15.612244897959185,
+    "published": 14.691438,
+    "kind": "within",
+    "expected": "open",
+    "band": [
+     11.916922,
+     17.465954
+    ],
+    "verdict": "pass",
+    "band_at_this_size": [
+     9.098467053283265,
+     20.284408946716734
+    ],
+    "verdict_at_this_size": "pass"
+   },
+   {
+    "id": "age_old_r081",
+    "what": "Region Nordjylland, share aged 67 or more",
+    "unit": "% of the area's people",
+    "year": 2016,
+    "data_year": 2016,
+    "sandbox": 21.06951871657754,
+    "published": 18.250573,
+    "kind": "within",
+    "expected": "open",
+    "band": [
+     14.965458,
+     21.535688
+    ],
+    "verdict": "pass",
+    "band_at_this_size": [
+     11.804477650682394,
+     24.696668349317605
+    ],
+    "verdict_at_this_size": "pass"
+   },
+   {
+    "id": "age_old_r081",
+    "what": "Region Nordjylland, share aged 67 or more",
+    "unit": "% of the area's people",
+    "year": 2025,
+    "data_year": 2025,
+    "sandbox": 22.63736263736264,
+    "published": 21.07234,
+    "kind": "within",
+    "expected": "open",
+    "band": [
+     17.373468,
+     24.771212
+    ],
+    "verdict": "pass",
+    "band_at_this_size": [
+     13.902199563677023,
+     28.242480436322978
+    ],
+    "verdict_at_this_size": "pass"
+   },
+   {
+    "id": "age_mean_corr",
+    "what": "Correlation of the mean age over the municipalities expecting 500 people or more",
+    "unit": "correlation",
+    "year": 2008,
+    "data_year": 2008,
+    "sandbox": 0.16762920600505365,
+    "published": null,
+    "kind": "at_least",
+    "expected": "pass",
+    "band": [
+     0.546312,
+     null
+    ],
+    "verdict": "miss",
+    "band_at_this_size": [
+     -1.0,
+     null
+    ],
+    "verdict_at_this_size": "pass"
+   },
+   {
+    "id": "age_mean_corr",
+    "what": "Correlation of the mean age over the municipalities expecting 500 people or more",
+    "unit": "correlation",
+    "year": 2016,
+    "data_year": 2016,
+    "sandbox": 0.26960015046505675,
+    "published": null,
+    "kind": "at_least",
+    "expected": "pass",
+    "band": [
+     0.712424,
+     null
+    ],
+    "verdict": "miss",
+    "band_at_this_size": [
+     -1.0,
+     null
+    ],
+    "verdict_at_this_size": "pass"
+   },
+   {
+    "id": "age_mean_corr",
+    "what": "Correlation of the mean age over the municipalities expecting 500 people or more",
+    "unit": "correlation",
+    "year": 2025,
+    "data_year": 2025,
+    "sandbox": 0.4408654740489263,
+    "published": null,
+    "kind": "at_least",
+    "expected": "pass",
+    "band": [
+     0.784114,
+     null
+    ],
+    "verdict": "miss",
+    "band_at_this_size": [
+     -1.0,
+     null
+    ],
+    "verdict_at_this_size": "pass"
+   },
+   {
+    "id": "work_outside_kom",
+    "what": "Share working outside the home municipality",
+    "unit": "% of main jobs",
+    "year": 2008,
+    "data_year": 2008,
+    "sandbox": 84.49871971636793,
+    "published": 39.080667,
+    "kind": "within",
+    "expected": "open",
+    "band": [
+     34.522305,
+     43.639029
+    ],
+    "verdict": "miss",
+    "band_at_this_size": [
+     33.118239982843846,
+     45.04309401715615
+    ],
+    "verdict_at_this_size": "miss"
+   },
+   {
+    "id": "work_outside_kom",
+    "what": "Share working outside the home municipality",
+    "unit": "% of main jobs",
+    "year": 2016,
+    "data_year": 2016,
+    "sandbox": 87.59801898472968,
+    "published": 43.11841,
+    "kind": "within",
+    "expected": "open",
+    "band": [
+     38.132232,
+     48.104588
+    ],
+    "verdict": "miss",
+    "band_at_this_size": [
+     36.672313280457494,
+     49.5645067195425
+    ],
+    "verdict_at_this_size": "miss"
+   },
+   {
+    "id": "work_outside_kom",
+    "what": "Share working outside the home municipality",
+    "unit": "% of main jobs",
+    "year": 2025,
+    "data_year": 2023,
+    "sandbox": 89.136649514008,
+    "published": 44.740572,
+    "kind": "within",
+    "expected": "open",
+    "band": [
+     39.619127,
+     49.862017
+    ],
+    "verdict": "miss",
+    "band_at_this_size": [
+     38.207212022816584,
+     51.273931977183416
+    ],
+    "verdict_at_this_size": "miss"
+   },
+   {
+    "id": "work_outside_region",
+    "what": "Share working across a region border",
+    "unit": "% of main jobs",
+    "year": 2008,
+    "data_year": 2008,
+    "sandbox": 43.962970258026395,
+    "published": 8.034085,
+    "kind": "within",
+    "expected": "open",
+    "band": [
+     6.868405,
+     9.199765
+    ],
+    "verdict": "miss",
+    "band_at_this_size": [
+     6.086218395720133,
+     9.981951604279866
+    ],
+    "verdict_at_this_size": "miss"
+   },
+   {
+    "id": "work_outside_region",
+    "what": "Share working across a region border",
+    "unit": "% of main jobs",
+    "year": 2016,
+    "data_year": 2016,
+    "sandbox": 51.17622781675609,
+    "published": 9.162473,
+    "kind": "within",
+    "expected": "open",
+    "band": [
+     7.8534,
+     10.471546
+    ],
+    "verdict": "miss",
+    "band_at_this_size": [
+     7.00294387654392,
+     11.32200212345608
+    ],
+    "verdict_at_this_size": "miss"
+   },
+   {
+    "id": "work_outside_region",
+    "what": "Share working across a region border",
+    "unit": "% of main jobs",
+    "year": 2025,
+    "data_year": 2023,
+    "sandbox": 52.887364208118925,
+    "published": 9.841409,
+    "kind": "within",
+    "expected": "open",
+    "band": [
+     8.469437,
+     11.213381
+    ],
+    "verdict": "miss",
+    "band_at_this_size": [
+     7.623600503932693,
+     12.059217496067308
+    ],
+    "verdict_at_this_size": "miss"
+   },
+   {
+    "id": "work_ratio_k101",
+    "what": "Copenhagen, jobs located there per employed resident",
+    "unit": "ratio",
+    "year": 2008,
+    "data_year": 2008,
+    "sandbox": 0.564,
+    "published": 1.240959,
+    "kind": "within",
+    "expected": "pass",
+    "band": [
+     1.046459,
+     1.435459
+    ],
+    "verdict": "miss",
+    "band_at_this_size": [
+     0.8944483072100174,
+     1.5874696927899823
+    ],
+    "verdict_at_this_size": "miss"
+   },
+   {
+    "id": "work_ratio_k101",
+    "what": "Copenhagen, jobs located there per employed resident",
+    "unit": "ratio",
+    "year": 2016,
+    "data_year": 2016,
+    "sandbox": 0.5492125984251969,
+    "published": 1.191229,
+    "kind": "within",
+    "expected": "pass",
+    "band": [
+     1.007549,
+     1.374909
+    ],
+    "verdict": "miss",
+    "band_at_this_size": [
+     0.8677850944490586,
+     1.5146729055509416
+    ],
+    "verdict_at_this_size": "miss"
+   },
+   {
+    "id": "work_ratio_k101",
+    "what": "Copenhagen, jobs located there per employed resident",
+    "unit": "ratio",
+    "year": 2025,
+    "data_year": 2023,
+    "sandbox": 0.5485714285714286,
+    "published": 1.168592,
+    "kind": "within",
+    "expected": "pass",
+    "band": [
+     0.993203,
+     1.343981
+    ],
+    "verdict": "miss",
+    "band_at_this_size": [
+     0.865552528235702,
+     1.4716314717642982
+    ],
+    "verdict_at_this_size": "miss"
+   },
+   {
+    "id": "work_ratio_k751",
+    "what": "Aarhus, jobs located there per employed resident",
+    "unit": "ratio",
+    "year": 2008,
+    "data_year": 2008,
+    "sandbox": 1.2147887323943662,
+    "published": 1.15237,
+    "kind": "within",
+    "expected": "pass",
+    "band": [
+     0.948087,
+     1.356653
+    ],
+    "verdict": "pass",
+    "band_at_this_size": [
+     0.7558259899696497,
+     1.5489140100303502
+    ],
+    "verdict_at_this_size": "pass"
+   },
+   {
+    "id": "work_ratio_k751",
+    "what": "Aarhus, jobs located there per employed resident",
+    "unit": "ratio",
+    "year": 2016,
+    "data_year": 2016,
+    "sandbox": 1.1453287197231834,
+    "published": 1.156555,
+    "kind": "within",
+    "expected": "pass",
+    "band": [
+     0.952973,
+     1.360137
+    ],
+    "verdict": "pass",
+    "band_at_this_size": [
+     0.7626137682609533,
+     1.5504962317390467
+    ],
+    "verdict_at_this_size": "pass"
+   },
+   {
+    "id": "work_ratio_k751",
+    "what": "Aarhus, jobs located there per employed resident",
+    "unit": "ratio",
+    "year": 2025,
+    "data_year": 2023,
+    "sandbox": 0.7041420118343196,
+    "published": 1.147251,
+    "kind": "within",
+    "expected": "pass",
+    "band": [
+     0.951697,
+     1.342805
+    ],
+    "verdict": "miss",
+    "band_at_this_size": [
+     0.7754137267685554,
+     1.5190882732314446
+    ],
+    "verdict_at_this_size": "miss"
+   },
+   {
+    "id": "work_ratio_k851",
+    "what": "Aalborg, jobs located there per employed resident",
+    "unit": "ratio",
+    "year": 2008,
+    "data_year": 2008,
+    "sandbox": 0.5714285714285714,
+    "published": 1.088263,
+    "kind": "within",
+    "expected": "pass",
+    "band": [
+     0.871908,
+     1.304618
+    ],
+    "verdict": "miss",
+    "band_at_this_size": [
+     0.6397399728280492,
+     1.5367860271719507
+    ],
+    "verdict_at_this_size": "miss"
+   },
+   {
+    "id": "work_ratio_k851",
+    "what": "Aalborg, jobs located there per employed resident",
+    "unit": "ratio",
+    "year": 2016,
+    "data_year": 2016,
+    "sandbox": 0.524390243902439,
+    "published": 1.08953,
+    "kind": "within",
+    "expected": "pass",
+    "band": [
+     0.872637,
+     1.306423
+    ],
+    "verdict": "miss",
+    "band_at_this_size": [
+     0.6389502431003823,
+     1.5401097568996178
+    ],
+    "verdict_at_this_size": "miss"
+   },
+   {
+    "id": "work_ratio_k851",
+    "what": "Aalborg, jobs located there per employed resident",
+    "unit": "ratio",
+    "year": 2025,
+    "data_year": 2023,
+    "sandbox": 0.39664804469273746,
+    "published": 1.04988,
+    "kind": "within",
+    "expected": "pass",
+    "band": [
+     0.84642,
+     1.25334
+    ],
+    "verdict": "miss",
+    "band_at_this_size": [
+     0.6316583862023925,
+     1.4681016137976073
+    ],
+    "verdict_at_this_size": "miss"
+   },
+   {
+    "id": "work_ratio_k461",
+    "what": "Odense, jobs located there per employed resident",
+    "unit": "ratio",
+    "year": 2008,
+    "data_year": 2008,
+    "sandbox": 1.1756756756756757,
+    "published": 1.093465,
+    "kind": "within",
+    "expected": "pass",
+    "band": [
+     0.872756,
+     1.314174
+    ],
+    "verdict": "pass",
+    "band_at_this_size": [
+     0.6323099062955113,
+     1.5546200937044885
+    ],
+    "verdict_at_this_size": "pass"
+   },
+   {
+    "id": "work_ratio_k461",
+    "what": "Odense, jobs located there per employed resident",
+    "unit": "ratio",
+    "year": 2016,
+    "data_year": 2016,
+    "sandbox": 0.8516483516483516,
+    "published": 1.094634,
+    "kind": "within",
+    "expected": "pass",
+    "band": [
+     0.871513,
+     1.317755
+    ],
+    "verdict": "miss",
+    "band_at_this_size": [
+     0.6254469501973619,
+     1.5638210498026384
+    ],
+    "verdict_at_this_size": "pass"
+   },
+   {
+    "id": "work_ratio_k461",
+    "what": "Odense, jobs located there per employed resident",
+    "unit": "ratio",
+    "year": 2025,
+    "data_year": 2023,
+    "sandbox": 0.783068783068783,
+    "published": 1.083235,
+    "kind": "within",
+    "expected": "pass",
+    "band": [
+     0.86911,
+     1.29736
+    ],
+    "verdict": "miss",
+    "band_at_this_size": [
+     0.6383642702351869,
+     1.528105729764813
+    ],
+    "verdict_at_this_size": "pass"
+   },
+   {
+    "id": "work_ratio_k561",
+    "what": "Esbjerg, jobs located there per employed resident",
+    "unit": "ratio",
+    "year": 2008,
+    "data_year": 2008,
+    "sandbox": 0.8924731182795699,
+    "published": 1.070741,
+    "kind": "within",
+    "expected": "pass",
+    "band": [
+     0.825502,
+     1.31598
+    ],
+    "verdict": "pass",
+    "band_at_this_size": [
+     0.5271871688919958,
+     1.614294831108004
+    ],
+    "verdict_at_this_size": "pass"
+   },
+   {
+    "id": "work_ratio_k561",
+    "what": "Esbjerg, jobs located there per employed resident",
+    "unit": "ratio",
+    "year": 2016,
+    "data_year": 2016,
+    "sandbox": 0.3888888888888889,
+    "published": 1.086629,
+    "kind": "within",
+    "expected": "pass",
+    "band": [
+     0.83219,
+     1.341068
+    ],
+    "verdict": "miss",
+    "band_at_this_size": [
+     0.5165894749509108,
+     1.6566685250490893
+    ],
+    "verdict_at_this_size": "miss"
+   },
+   {
+    "id": "work_ratio_k561",
+    "what": "Esbjerg, jobs located there per employed resident",
+    "unit": "ratio",
+    "year": 2025,
+    "data_year": 2023,
+    "sandbox": 0.44329896907216493,
+    "published": 1.074264,
+    "kind": "within",
+    "expected": "pass",
+    "band": [
+     0.825964,
+     1.322564
+    ],
+    "verdict": "miss",
+    "band_at_this_size": [
+     0.5187261295177904,
+     1.62980187048221
+    ],
+    "verdict_at_this_size": "miss"
+   },
+   {
+    "id": "work_jobs_corr",
+    "what": "Correlation over the 98 municipalities of jobs by municipality of the workplace",
+    "unit": "correlation",
+    "year": 2008,
+    "data_year": 2008,
+    "sandbox": 0.38609424176116636,
+    "published": null,
+    "kind": "at_least",
+    "expected": "pass",
+    "band": [
+     0.98,
+     null
+    ],
+    "verdict": "miss",
+    "band_at_this_size": [
+     0.8003992015968063,
+     null
+    ],
+    "verdict_at_this_size": "miss"
+   },
+   {
+    "id": "work_jobs_corr",
+    "what": "Correlation over the 98 municipalities of jobs by municipality of the workplace",
+    "unit": "correlation",
+    "year": 2016,
+    "data_year": 2016,
+    "sandbox": 0.38126744888297215,
+    "published": null,
+    "kind": "at_least",
+    "expected": "pass",
+    "band": [
+     0.98,
+     null
+    ],
+    "verdict": "miss",
+    "band_at_this_size": [
+     0.7996594210157267,
+     null
+    ],
+    "verdict_at_this_size": "miss"
+   },
+   {
+    "id": "work_jobs_corr",
+    "what": "Correlation over the 98 municipalities of jobs by municipality of the workplace",
+    "unit": "correlation",
+    "year": 2025,
+    "data_year": 2023,
+    "sandbox": 0.3471306144359927,
+    "published": null,
+    "kind": "at_least",
+    "expected": "pass",
+    "band": [
+     0.98,
+     null
+    ],
+    "verdict": "miss",
+    "band_at_this_size": [
+     0.7976322978852575,
+     null
+    ],
+    "verdict_at_this_size": "miss"
+   },
+   {
+    "id": "work_pairs_corr",
+    "what": "Correlation of the 9,506 home-to-work flows between different municipalities",
+    "unit": "correlation",
+    "year": 2008,
+    "data_year": 2008,
+    "sandbox": 0.2170294064212315,
+    "published": null,
+    "kind": "at_least",
+    "expected": "open",
+    "band": [
+     0.976726,
+     null
+    ],
+    "verdict": "miss",
+    "band_at_this_size": [
+     0.7677245508982036,
+     null
+    ],
+    "verdict_at_this_size": "miss"
+   },
+   {
+    "id": "work_pairs_corr",
+    "what": "Correlation of the 9,506 home-to-work flows between different municipalities",
+    "unit": "correlation",
+    "year": 2016,
+    "data_year": 2016,
+    "sandbox": 0.21639606717853213,
+    "published": null,
+    "kind": "at_least",
+    "expected": "open",
+    "band": [
+     0.97729,
+     null
+    ],
+    "verdict": "miss",
+    "band_at_this_size": [
+     0.7725132725633577,
+     null
+    ],
+    "verdict_at_this_size": "miss"
+   },
+   {
+    "id": "work_pairs_corr",
+    "what": "Correlation of the 9,506 home-to-work flows between different municipalities",
+    "unit": "correlation",
+    "year": 2025,
+    "data_year": 2023,
+    "sandbox": 0.1927952935577127,
+    "published": null,
+    "kind": "at_least",
+    "expected": "open",
+    "band": [
+     0.97999,
+     null
+    ],
+    "verdict": "miss",
+    "band_at_this_size": [
+     0.7975311140342002,
+     null
+    ],
+    "verdict_at_this_size": "miss"
+   },
+   {
+    "id": "work_pairs_filled",
+    "what": "Pairs of different municipalities with at least one commuter, of 9,506",
+    "unit": "pairs",
+    "year": 2008,
+    "data_year": 2008,
+    "sandbox": 1979.0,
+    "published": 8159.0,
+    "kind": "within",
+    "expected": "miss",
+    "band": [
+     7262.249403,
+     9055.750597
+    ],
+    "verdict": "miss",
+    "band_at_this_size": [
+     7087.683252462336,
+     9230.316747537663
+    ],
+    "verdict_at_this_size": "miss"
+   },
+   {
+    "id": "work_pairs_filled",
+    "what": "Pairs of different municipalities with at least one commuter, of 9,506",
+    "unit": "pairs",
+    "year": 2016,
+    "data_year": 2016,
+    "sandbox": 1925.0,
+    "published": 8245.0,
+    "kind": "within",
+    "expected": "miss",
+    "band": [
+     7336.885947,
+     9153.114053
+    ],
+    "verdict": "miss",
+    "band_at_this_size": [
+     7155.86411193605,
+     9334.13588806395
+    ],
+    "verdict_at_this_size": "miss"
+   },
+   {
+    "id": "work_pairs_filled",
+    "what": "Pairs of different municipalities with at least one commuter, of 9,506",
+    "unit": "pairs",
+    "year": 2025,
+    "data_year": 2023,
+    "sandbox": 2104.0,
+    "published": 8426.0,
+    "kind": "within",
+    "expected": "miss",
+    "band": [
+     7494.069873,
+     9357.930127
+    ],
+    "verdict": "miss",
+    "band_at_this_size": [
+     7299.246144069286,
+     9552.753855930714
+    ],
+    "verdict_at_this_size": "miss"
+   },
+   {
+    "id": "work_large",
+    "what": "Share of main November jobs at workplaces of 100 or more",
+    "unit": "% of main jobs",
+    "year": 2008,
+    "data_year": 2008,
+    "sandbox": 35.23734488871381,
+    "published": 36.014096,
+    "kind": "within",
+    "expected": "pass",
+    "band": [
+     31.772906,
+     40.255286
+    ],
+    "verdict": "pass",
+    "band_at_this_size": [
+     30.391544130884967,
+     41.63664786911504
+    ],
+    "verdict_at_this_size": "pass"
+   },
+   {
+    "id": "work_large",
+    "what": "Share of main November jobs at workplaces of 100 or more",
+    "unit": "% of main jobs",
+    "year": 2016,
+    "data_year": 2016,
+    "sandbox": 35.390012381345436,
+    "published": 36.014096,
+    "kind": "within",
+    "expected": "pass",
+    "band": [
+     31.759046,
+     40.269146
+    ],
+    "verdict": "pass",
+    "band_at_this_size": [
+     30.343935644433333,
+     41.684256355566674
+    ],
+    "verdict_at_this_size": "pass"
+   },
+   {
+    "id": "work_large",
+    "what": "Share of main November jobs at workplaces of 100 or more",
+    "unit": "% of main jobs",
+    "year": 2025,
+    "data_year": 2023,
+    "sandbox": 32.60910996760054,
+    "published": 36.014096,
+    "kind": "within",
+    "expected": "pass",
+    "band": [
+     31.787675,
+     40.240517
+    ],
+    "verdict": "pass",
+    "band_at_this_size": [
+     30.424562937675113,
+     41.60362906232489
+    ],
+    "verdict_at_this_size": "pass"
+   },
+   {
+    "id": "move_rate",
+    "what": "People who moved to another municipality, per 100 people",
+    "unit": "per 100 people",
+    "year": 2008,
+    "data_year": 2008,
+    "sandbox": 6.257581884350991,
+    "published": 5.008077,
+    "kind": "within",
+    "expected": "pass",
+    "band": [
+     4.188786,
+     5.827368
+    ],
+    "verdict": "miss",
+    "band_at_this_size": [
+     3.501142947448554,
+     6.515011052551446
+    ],
+    "verdict_at_this_size": "pass"
+   },
+   {
+    "id": "move_rate",
+    "what": "People who moved to another municipality, per 100 people",
+    "unit": "per 100 people",
+    "year": 2016,
+    "data_year": 2016,
+    "sandbox": 6.462035541195476,
+    "published": 5.623953,
+    "kind": "within",
+    "expected": "pass",
+    "band": [
+     4.737234,
+     6.510672
+    ],
+    "verdict": "pass",
+    "band_at_this_size": [
+     4.035082584910954,
+     7.212823415089046
+    ],
+    "verdict_at_this_size": "pass"
+   },
+   {
+    "id": "move_rate",
+    "what": "People who moved to another municipality, per 100 people",
+    "unit": "per 100 people",
+    "year": 2025,
+    "data_year": 2025,
+    "sandbox": 6.785714285714286,
+    "published": 5.549387,
+    "kind": "within",
+    "expected": "pass",
+    "band": [
+     4.675674,
+     6.4231
+    ],
+    "verdict": "miss",
+    "band_at_this_size": [
+     3.9804467407108772,
+     7.118327259289123
+    ],
+    "verdict_at_this_size": "pass"
+   },
+   {
+    "id": "move_region",
+    "what": "… of whom across a region border",
+    "unit": "% of movers",
+    "year": 2008,
+    "data_year": 2008,
+    "sandbox": 78.02907915993538,
+    "published": 36.080692,
+    "kind": "within",
+    "expected": "pass",
+    "band": [
+     29.41862,
+     42.742764
+    ],
+    "verdict": "miss",
+    "band_at_this_size": [
+     22.82466068216742,
+     49.33672331783258
+    ],
+    "verdict_at_this_size": "miss"
+   },
+   {
+    "id": "move_region",
+    "what": "… of whom across a region border",
+    "unit": "% of movers",
+    "year": 2016,
+    "data_year": 2016,
+    "sandbox": 79.6875,
+    "published": 34.872012,
+    "kind": "within",
+    "expected": "pass",
+    "band": [
+     28.636547,
+     41.107477
+    ],
+    "verdict": "miss",
+    "band_at_this_size": [
+     22.686640558792185,
+     47.05738344120781
+    ],
+    "verdict_at_this_size": "miss"
+   },
+   {
+    "id": "move_region",
+    "what": "… of whom across a region border",
+    "unit": "% of movers",
+    "year": 2025,
+    "data_year": 2025,
+    "sandbox": 76.84210526315789,
+    "published": 33.534303,
+    "kind": "within",
+    "expected": "pass",
+    "band": [
+     27.468933,
+     39.599673
+    ],
+    "verdict": "miss",
+    "band_at_this_size": [
+     21.554352094541763,
+     45.51425390545824
+    ],
+    "verdict_at_this_size": "miss"
+   },
+   {
+    "id": "origin_level",
+    "what": "Denmark as a whole, share of immigrants and descendants",
+    "unit": "% of people",
+    "year": 2008,
+    "data_year": 2008,
+    "sandbox": 6.157684630738523,
+    "published": 9.544531,
+    "kind": "within",
+    "expected": "miss",
+    "band": [
+     8.290513,
+     10.798549
+    ],
+    "verdict": "miss",
+    "band_at_this_size": [
+     7.643716181841498,
+     11.4453458181585
+    ],
+    "verdict_at_this_size": "miss"
+   },
+   {
+    "id": "origin_level",
+    "what": "Denmark as a whole, share of immigrants and descendants",
+    "unit": "% of people",
+    "year": 2016,
+    "data_year": 2016,
+    "sandbox": 5.990183311629771,
+    "published": 12.899789,
+    "kind": "within",
+    "expected": "miss",
+    "band": [
+     11.260559,
+     14.539019
+    ],
+    "verdict": "miss",
+    "band_at_this_size": [
+     10.504441401946004,
+     15.295136598053997
+    ],
+    "verdict_at_this_size": "miss"
+   },
+   {
+    "id": "origin_level",
+    "what": "Denmark as a whole, share of immigrants and descendants",
+    "unit": "% of people",
+    "year": 2025,
+    "data_year": 2025,
+    "sandbox": 5.565111808155419,
+    "published": 16.779091,
+    "kind": "within",
+    "expected": "miss",
+    "band": [
+     14.712304,
+     18.845878
+    ],
+    "verdict": "miss",
+    "band_at_this_size": [
+     13.864184058794521,
+     19.69399794120548
+    ],
+    "verdict_at_this_size": "miss"
+   },
+   {
+    "id": "origin_rel_g1",
+    "what": "Capital municipalities, share of immigrants and descendants as a multiple of the whole country's",
+    "unit": "ratio",
+    "year": 2008,
+    "data_year": 2008,
+    "sandbox": 1.1703864733714775,
+    "published": 1.697921,
+    "kind": "within",
+    "expected": "pass",
+    "band": [
+     1.428502,
+     1.96734
+    ],
+    "verdict": "miss",
+    "band_at_this_size": [
+     1.2133953400007444,
+     2.1824466599992554
+    ],
+    "verdict_at_this_size": "miss"
+   },
+   {
+    "id": "origin_rel_g1",
+    "what": "Capital municipalities, share of immigrants and descendants as a multiple of the whole country's",
+    "unit": "ratio",
+    "year": 2016,
+    "data_year": 2016,
+    "sandbox": 1.057645956885322,
+    "published": 1.568136,
+    "kind": "within",
+    "expected": "pass",
+    "band": [
+     1.314197,
+     1.822075
+    ],
+    "verdict": "miss",
+    "band_at_this_size": [
+     1.1039243831399352,
+     2.032347616860065
+    ],
+    "verdict_at_this_size": "miss"
+   },
+   {
+    "id": "origin_rel_g1",
+    "what": "Capital municipalities, share of immigrants and descendants as a multiple of the whole country's",
+    "unit": "ratio",
+    "year": 2025,
+    "data_year": 2025,
+    "sandbox": 1.0614921053477826,
+    "published": 1.534872,
+    "kind": "within",
+    "expected": "pass",
+    "band": [
+     1.283123,
+     1.786621
+    ],
+    "verdict": "miss",
+    "band_at_this_size": [
+     1.068819383794576,
+     2.000924616205424
+    ],
+    "verdict_at_this_size": "miss"
+   },
+   {
+    "id": "origin_raw_g1",
+    "what": "Capital municipalities, share of immigrants and descendants",
+    "unit": "% of the group's people",
+    "year": 2008,
+    "data_year": 2008,
+    "sandbox": 7.206870799103809,
+    "published": 16.205863,
+    "kind": "report",
+    "expected": "pass",
+    "verdict": "reported"
+   },
+   {
+    "id": "origin_raw_g1",
+    "what": "Capital municipalities, share of immigrants and descendants",
+    "unit": "% of the group's people",
+    "year": 2016,
+    "data_year": 2016,
+    "sandbox": 6.3354931605471565,
+    "published": 20.228621,
+    "kind": "report",
+    "expected": "pass",
+    "verdict": "reported"
+   },
+   {
+    "id": "origin_raw_g1",
+    "what": "Capital municipalities, share of immigrants and descendants",
+    "unit": "% of the group's people",
+    "year": 2025,
+    "data_year": 2025,
+    "sandbox": 5.907322249734701,
+    "published": 25.753758,
+    "kind": "report",
+    "expected": "pass",
+    "verdict": "reported"
+   },
+   {
+    "id": "origin_rel_g2",
+    "what": "Metropolitan municipalities, share of immigrants and descendants as a multiple of the whole country's",
+    "unit": "ratio",
+    "year": 2008,
+    "data_year": 2008,
+    "sandbox": 1.1110046432169607,
+    "published": 1.245447,
+    "kind": "within",
+    "expected": "pass",
+    "band": [
+     0.996099,
+     1.494795
+    ],
+    "verdict": "pass",
+    "band_at_this_size": [
+     0.7266343319091503,
+     1.7642596680908498
+    ],
+    "verdict_at_this_size": "pass"
+   },
+   {
+    "id": "origin_rel_g2",
+    "what": "Metropolitan municipalities, share of immigrants and descendants as a multiple of the whole country's",
+    "unit": "ratio",
+    "year": 2016,
+    "data_year": 2016,
+    "sandbox": 0.9767070630611145,
+    "published": 1.128964,
+    "kind": "within",
+    "expected": "pass",
+    "band": [
+     0.895,
+     1.362928
+    ],
+    "verdict": "pass",
+    "band_at_this_size": [
+     0.6328915296986943,
+     1.6250364703013058
+    ],
+    "verdict_at_this_size": "pass"
+   },
+   {
+    "id": "origin_rel_g2",
+    "what": "Metropolitan municipalities, share of immigrants and descendants as a multiple of the whole country's",
+    "unit": "ratio",
+    "year": 2025,
+    "data_year": 2025,
+    "sandbox": 0.8049934423966314,
+    "published": 1.013125,
+    "kind": "within",
+    "expected": "pass",
+    "band": [
+     0.794716,
+     1.231534
+    ],
+    "verdict": "pass",
+    "band_at_this_size": [
+     0.5393365425984582,
+     1.486913457401542
+    ],
+    "verdict_at_this_size": "pass"
+   },
+   {
+    "id": "origin_raw_g2",
+    "what": "Metropolitan municipalities, share of immigrants and descendants",
+    "unit": "% of the group's people",
+    "year": 2008,
+    "data_year": 2008,
+    "sandbox": 6.841216216216216,
+    "published": 11.887211,
+    "kind": "report",
+    "expected": "pass",
+    "verdict": "reported"
+   },
+   {
+    "id": "origin_raw_g2",
+    "what": "Metropolitan municipalities, share of immigrants and descendants",
+    "unit": "% of the group's people",
+    "year": 2016,
+    "data_year": 2016,
+    "sandbox": 5.850654349499615,
+    "published": 14.563396,
+    "kind": "report",
+    "expected": "pass",
+    "verdict": "reported"
+   },
+   {
+    "id": "origin_raw_g2",
+    "what": "Metropolitan municipalities, share of immigrants and descendants",
+    "unit": "% of the group's people",
+    "year": 2025,
+    "data_year": 2025,
+    "sandbox": 4.479878511769172,
+    "published": 16.999322,
+    "kind": "report",
+    "expected": "pass",
+    "verdict": "reported"
+   },
+   {
+    "id": "origin_rel_g3",
+    "what": "Provincial municipalities, share of immigrants and descendants as a multiple of the whole country's",
+    "unit": "ratio",
+    "year": 2008,
+    "data_year": 2008,
+    "sandbox": 0.8640489234729616,
+    "published": 0.785096,
+    "kind": "within",
+    "expected": "pass",
+    "band": [
+     0.632384,
+     0.937808
+    ],
+    "verdict": "pass",
+    "band_at_this_size": [
+     0.4721729690017289,
+     1.0980190309982711
+    ],
+    "verdict_at_this_size": "pass"
+   },
+   {
+    "id": "origin_rel_g3",
+    "what": "Provincial municipalities, share of immigrants and descendants as a multiple of the whole country's",
+    "unit": "ratio",
+    "year": 2016,
+    "data_year": 2016,
+    "sandbox": 0.9733239183615584,
+    "published": 0.816146,
+    "kind": "within",
+    "expected": "pass",
+    "band": [
+     0.656102,
+     0.97619
+    ],
+    "verdict": "pass",
+    "band_at_this_size": [
+     0.48630564409041943,
+     1.1459863559095806
+    ],
+    "verdict_at_this_size": "pass"
+   },
+   {
+    "id": "origin_rel_g3",
+    "what": "Provincial municipalities, share of immigrants and descendants as a multiple of the whole country's",
+    "unit": "ratio",
+    "year": 2025,
+    "data_year": 2025,
+    "sandbox": 1.0645385705608421,
+    "published": 0.807942,
+    "kind": "within",
+    "expected": "pass",
+    "band": [
+     0.64616,
+     0.969724
+    ],
+    "verdict": "miss",
+    "band_at_this_size": [
+     0.469529957163045,
+     1.146354042836955
+    ],
+    "verdict_at_this_size": "pass"
+   },
+   {
+    "id": "origin_raw_g3",
+    "what": "Provincial municipalities, share of immigrants and descendants",
+    "unit": "% of the group's people",
+    "year": 2008,
+    "data_year": 2008,
+    "sandbox": 5.320540776275622,
+    "published": 7.493376,
+    "kind": "report",
+    "expected": "pass",
+    "verdict": "reported"
+   },
+   {
+    "id": "origin_raw_g3",
+    "what": "Provincial municipalities, share of immigrants and descendants",
+    "unit": "% of the group's people",
+    "year": 2016,
+    "data_year": 2016,
+    "sandbox": 5.830388692579505,
+    "published": 10.528113,
+    "kind": "report",
+    "expected": "pass",
+    "verdict": "reported"
+   },
+   {
+    "id": "origin_raw_g3",
+    "what": "Provincial municipalities, share of immigrants and descendants",
+    "unit": "% of the group's people",
+    "year": 2025,
+    "data_year": 2025,
+    "sandbox": 5.924276169265033,
+    "published": 13.556528,
+    "kind": "report",
+    "expected": "pass",
+    "verdict": "reported"
+   },
+   {
+    "id": "origin_rel_g4",
+    "what": "Commuter municipalities, share of immigrants and descendants as a multiple of the whole country's",
+    "unit": "ratio",
+    "year": 2008,
+    "data_year": 2008,
+    "sandbox": 1.0162372851020671,
+    "published": 0.571046,
+    "kind": "within",
+    "expected": "pass",
+    "band": [
+     0.438944,
+     0.703148
+    ],
+    "verdict": "miss",
+    "band_at_this_size": [
+     0.2770164685078928,
+     0.8650755314921073
+    ],
+    "verdict_at_this_size": "miss"
+   },
+   {
+    "id": "origin_rel_g4",
+    "what": "Commuter municipalities, share of immigrants and descendants as a multiple of the whole country's",
+    "unit": "ratio",
+    "year": 2016,
+    "data_year": 2016,
+    "sandbox": 0.9895093268191613,
+    "published": 0.642156,
+    "kind": "within",
+    "expected": "pass",
+    "band": [
+     0.494642,
+     0.78967
+    ],
+    "verdict": "miss",
+    "band_at_this_size": [
+     0.3143044098923071,
+     0.9700075901076928
+    ],
+    "verdict_at_this_size": "miss"
+   },
+   {
+    "id": "origin_rel_g4",
+    "what": "Commuter municipalities, share of immigrants and descendants as a multiple of the whole country's",
+    "unit": "ratio",
+    "year": 2025,
+    "data_year": 2025,
+    "sandbox": 1.006081912878788,
+    "published": 0.673218,
+    "kind": "within",
+    "expected": "pass",
+    "band": [
+     0.517252,
+     0.829184
+    ],
+    "verdict": "miss",
+    "band_at_this_size": [
+     0.3239246735165822,
+     1.0225113264834178
+    ],
+    "verdict_at_this_size": "pass"
+   },
+   {
+    "id": "origin_raw_g4",
+    "what": "Commuter municipalities, share of immigrants and descendants",
+    "unit": "% of the group's people",
+    "year": 2008,
+    "data_year": 2008,
+    "sandbox": 6.257668711656442,
+    "published": 5.450362,
+    "kind": "report",
+    "expected": "pass",
+    "verdict": "reported"
+   },
+   {
+    "id": "origin_raw_g4",
+    "what": "Commuter municipalities, share of immigrants and descendants",
+    "unit": "% of the group's people",
+    "year": 2016,
+    "data_year": 2016,
+    "sandbox": 5.927342256214149,
+    "published": 8.283682,
+    "kind": "report",
+    "expected": "pass",
+    "verdict": "reported"
+   },
+   {
+    "id": "origin_raw_g4",
+    "what": "Commuter municipalities, share of immigrants and descendants",
+    "unit": "% of the group's people",
+    "year": 2025,
+    "data_year": 2025,
+    "sandbox": 5.598958333333334,
+    "published": 11.29598,
+    "kind": "report",
+    "expected": "pass",
+    "verdict": "reported"
+   },
+   {
+    "id": "origin_rel_g5",
+    "what": "Rural municipalities, share of immigrants and descendants as a multiple of the whole country's",
+    "unit": "ratio",
+    "year": 2008,
+    "data_year": 2008,
+    "sandbox": 0.8646731859071279,
+    "published": 0.591305,
+    "kind": "within",
+    "expected": "pass",
+    "band": [
+     0.466411,
+     0.716199
+    ],
+    "verdict": "miss",
+    "band_at_this_size": [
+     0.3244207836778078,
+     0.8581892163221921
+    ],
+    "verdict_at_this_size": "miss"
+   },
+   {
+    "id": "origin_rel_g5",
+    "what": "Rural municipalities, share of immigrants and descendants as a multiple of the whole country's",
+    "unit": "ratio",
+    "year": 2016,
+    "data_year": 2016,
+    "sandbox": 0.9744194751116037,
+    "published": 0.651472,
+    "kind": "within",
+    "expected": "pass",
+    "band": [
+     0.512273,
+     0.790671
+    ],
+    "verdict": "miss",
+    "band_at_this_size": [
+     0.3519527135266769,
+     0.9509912864733232
+    ],
+    "verdict_at_this_size": "miss"
+   },
+   {
+    "id": "origin_rel_g5",
+    "what": "Rural municipalities, share of immigrants and descendants as a multiple of the whole country's",
+    "unit": "ratio",
+    "year": 2025,
+    "data_year": 2025,
+    "sandbox": 0.9636131488531896,
+    "published": 0.704669,
+    "kind": "within",
+    "expected": "pass",
+    "band": [
+     0.55136,
+     0.857978
+    ],
+    "verdict": "miss",
+    "band_at_this_size": [
+     0.3706864927063389,
+     1.038651507293661
+    ],
+    "verdict_at_this_size": "pass"
+   },
+   {
+    "id": "origin_raw_g5",
+    "what": "Rural municipalities, share of immigrants and descendants",
+    "unit": "% of the group's people",
+    "year": 2008,
+    "data_year": 2008,
+    "sandbox": 5.324384787472035,
+    "published": 5.64373,
+    "kind": "report",
+    "expected": "pass",
+    "verdict": "reported"
+   },
+   {
+    "id": "origin_raw_g5",
+    "what": "Rural municipalities, share of immigrants and descendants",
+    "unit": "% of the group's people",
+    "year": 2016,
+    "data_year": 2016,
+    "sandbox": 5.836951278340569,
+    "published": 8.403853,
+    "kind": "report",
+    "expected": "pass",
+    "verdict": "reported"
+   },
+   {
+    "id": "origin_raw_g5",
+    "what": "Rural municipalities, share of immigrants and descendants",
+    "unit": "% of the group's people",
+    "year": 2025,
+    "data_year": 2025,
+    "sandbox": 5.362614913176711,
+    "published": 11.823703,
+    "kind": "report",
+    "expected": "pass",
+    "verdict": "reported"
+   },
+   {
+    "id": "origin_corr",
+    "what": "Correlation of that share over the municipalities expecting 500 people or more",
+    "unit": "correlation",
+    "year": 2008,
+    "data_year": 2008,
+    "sandbox": 0.0974562243277481,
+    "published": null,
+    "kind": "at_least",
+    "expected": "pass",
+    "band": [
+     0.905118,
+     null
+    ],
+    "verdict": "miss",
+    "band_at_this_size": [
+     0.053073852295409174,
+     null
+    ],
+    "verdict_at_this_size": "pass"
+   },
+   {
+    "id": "origin_corr",
+    "what": "Correlation of that share over the municipalities expecting 500 people or more",
+    "unit": "correlation",
+    "year": 2016,
+    "data_year": 2016,
+    "sandbox": -0.007739307581302586,
+    "published": null,
+    "kind": "at_least",
+    "expected": "pass",
+    "band": [
+     0.84747,
+     null
+    ],
+    "verdict": "miss",
+    "band_at_this_size": [
+     -0.5278974256235602,
+     null
+    ],
+    "verdict_at_this_size": "pass"
+   },
+   {
+    "id": "origin_corr",
+    "what": "Correlation of that share over the municipalities expecting 500 people or more",
+    "unit": "correlation",
+    "year": 2025,
+    "data_year": 2025,
+    "sandbox": -0.018953239811467595,
+    "published": null,
+    "kind": "at_least",
+    "expected": "pass",
+    "band": [
+     0.837636,
+     null
+    ],
+    "verdict": "miss",
+    "band_at_this_size": [
+     -0.6428614793079024,
+     null
+    ],
+    "verdict_at_this_size": "pass"
+   }
+  ],
+  "notes": {
+   "pop_largest_miss 2008": "Aalborg 2.94 against 3.56; Skanderborg 1.54 against 1.03; Ballerup 1.23 against 0.86; Vejle 1.56 against 1.92; Holstebro 0.72 against 1.04; Copenhagen 9.10 against 9.41",
+   "pop_outside 2008": "none",
+   "pop_fewest 2008": "Læsø 0; Fanø 2; Samsø 4",
+   "pop_largest_miss 2016": "Copenhagen 9.65 against 10.48; Aalborg 3.08 against 3.69; Faaborg-Midtfyn 1.31 against 0.89; Aarhus 6.23 against 5.84; Holstebro 0.63 against 1.01; Vejen 0.43 against 0.74",
+   "pop_outside 2016": "none",
+   "pop_fewest 2016": "Læsø 0; Fanø 1; Samsø 4",
+   "pop_largest_miss 2025": "Copenhagen 9.61 against 11.15; Gentofte 1.69 against 1.25; Aabenraa 1.39 against 0.97; Aalborg 3.34 against 3.75; Fredericia 1.29 against 0.88; Halsnæs 0.19 against 0.53",
+   "pop_outside 2025": "none",
+   "pop_fewest 2025": "Læsø 1; Fanø 3; Samsø 3"
+  }
+ }
+}
