@@ -13,7 +13,7 @@ TWO REGISTRATIONS (see check_planted.py):
         each). The search is the one of sandbox/planted_100k/AMENDMENT_1.md (amendment_1.json, read here): bisection
         between 0.2 and 0.2525, values of four decimals, stopped within 0.002 of the target, after 8 builds, or when the
         bracket cannot be halved; the upper end is not built again at the registered size (its value on the key is in
-        dev_T.json). Every step is kept in <scratch folder>/calibrate/steps.json as it is built, so a search that was
+        dev_T.json). Every step is kept in <scratch folder>/calibrate/steps_<people>.json as it is built, with the size, seed, target, sample and generator it was built from (steps made from anything else are refused), so a search that was
         interrupted goes on where it stopped. --write puts the value, the value reached and the steps into
         sandbox/planted_100k/planted_calibrated.json, a whole planted.json with "on": true, and the record of the
         search into sandbox/planted_100k/calibration.json; sandbox/planted.json is NOT touched (it stays "on": false
@@ -23,8 +23,8 @@ TWO REGISTRATIONS (see check_planted.py):
         the registration at 10,000 people. It is CLOSED: the script says so and runs nothing. The value found there was
         0.252539 (runs/scratch_plant/calibrate_steps.json) and is not carried over.
 
---write-steps writes from the steps of a search already run (<scratch folder>/calibrate/steps.json), without building."""
-import datetime, json, os, re, sys, time
+--write-steps writes from the steps of a search already run (<scratch folder>/calibrate/steps_<people>.json, or the steps.json of the search run on 23 December 2026), without building."""
+import datetime, hashlib, json, os, re, sys, time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "loop"))
@@ -49,7 +49,9 @@ def reached(scratch, doc, kappa, seed):
     os.environ.pop("DATAMARK_PLANT", None)
     CP.wait_for_other_builds()
     t0 = time.time()
-    assert seeds.build(scratch, seed, planted=trial), "the town did not build"
+    built = seeds.build(scratch, seed, planted=trial)   # outside an assert: python -O drops asserts, and the build with them
+    if not built:
+        sys.exit("the town did not build")
     SECONDS[kappa] = round(time.time() - t0)
     return json.load(open(os.path.join(scratch, f"seed_{seed}", "data", "sandbox.json")))["planted"]["truth"]
 
@@ -72,7 +74,7 @@ def write(path, doc, entry, steps, version, seed, stopped=None):
     if not CP.REGISTERED_SIZE:
         doc["CODE_TEST"] = f"built at {CP.PEOPLE:,} people to test the code; this is NOT the calibration of the registration at {CP.REG['size']:,}"
     else:
-        doc["what"] = "The calibrated planted.json of sandbox/planted_100k/REGISTRATION.md: sandbox/planted.json with the switch on and kappa as found by calibrate_planted.py --registration 100k on the published seed at 100,000 people. Written by that script; do not edit. sandbox/planted.json itself stays as it is until the owner releases. | " + doc["what"]
+        doc["what"] = CP.earlier_tests()["words"] + " | The calibrated planted.json of sandbox/planted_100k/REGISTRATION.md: sandbox/planted.json with the switch on and kappa as found by calibrate_planted.py --registration 100k on the published seed at 100,000 people. Written by that script; do not edit. sandbox/planted.json itself stays as it is until the owner releases. | " + doc["what"]
     json.dump(doc, open(path, "w"), ensure_ascii=False, indent=1)
     open(path, "a").write("\n")
     print(f"written to {path}:", best)
@@ -91,6 +93,7 @@ def write(path, doc, entry, steps, version, seed, stopped=None):
            "precision": {"kappa_is_given_to_decimals": DECIMALS, "the_key_is_printed_by_the_generator_to_decimals": 4,
                          "steps_next_to_the_kept_one": near, "change_of_the_key_per_0.0001_of_kappa_between_them": None if slope is None else round(slope * 0.0001, 6),
                          "words": "kappa is one of the values that was built, so the value reached is the answer key of that very population and not an interpolation. Finer digits of kappa would claim more than the search found: it stopped at the first step inside the stop distance, and the key moves in small jumps."},
+           "earlier_tests": CP.earlier_tests(),
            "not_looked_at": "T, an event study or any judgment seed. No judgment seed was built. The search read one number per build: planted.truth.reached in data/sandbox.json of the published seed.",
            "steps_in_the_order_built": full}
     if not CP.REGISTERED_SIZE:
@@ -119,8 +122,27 @@ if __name__ == "__main__":
     doc = json.load(open(os.path.join(HERE, "planted.json")))
     entry = [e for e in doc["effects"] if e["parameter"] == "kappa"][0]
     version, seed = re.search(r'VERSION, N0, SEED = "([^"]+)", [\d_]+, (\d+)', open(os.path.join(HERE, "generate.py")).read()).groups()
-    sfile = os.path.join(scratch, "steps.json")
-    kept = json.load(open(sfile)) if os.path.exists(sfile) else {"steps": [], "stopped": None}
+    # The steps of a search are kept per size, with what they were built from; steps of another size, seed, target, sample,
+    # generator or planted.json are never taken over (review of 23 December 2026: the file used to be steps.json for every size).
+    made_from = {"people": CP.PEOPLE, "seed": int(seed), "target": entry["target"], "sample": entry["sample"],
+                 "generator_files_sha256": hashlib.sha256(json.dumps({f: CP._sha(os.path.join(HERE, f)) for f in sorted(CP.REG["generator"]["files"])}, sort_keys=True).encode()).hexdigest(),
+                 "planted_json_without_kappa_sha256": hashlib.sha256(json.dumps([{k: v for k, v in e.items() if not (e["parameter"] == "kappa" and k in ("value", "value_reached", "calibration"))} for e in doc["effects"]], sort_keys=True, ensure_ascii=False).encode()).hexdigest()}
+    sfile = os.path.join(scratch, f"steps_{CP.PEOPLE}.json")
+    old_file = os.path.join(scratch, "steps.json")   # the name before the review; the search at 100,000 that was run is in such a file
+    if not os.path.exists(sfile) and os.path.exists(old_file):
+        old = json.load(open(old_file))
+        if "--write-steps" in sys.argv and "made_from" not in old:
+            print(f"{old_file} was written before steps carried what they were built from: taken for --write-steps only, as the search that was run", flush=True)
+            kept = old
+        else:
+            sys.exit(f"{old_file} does not say what its steps were built from (size, seed, generator): it is not taken over. Move it away to search anew.")
+    else:
+        kept = json.load(open(sfile)) if os.path.exists(sfile) else {"steps": [], "stopped": None, "made_from": made_from}
+        if kept.get("made_from") != made_from:
+            sys.exit(f"{sfile} holds steps built from something else than this search (size, seed, target, sample, generator or planted.json): {kept.get('made_from')} against {made_from}. They are not taken over.")
+        bad = [s for s in kept["steps"] if s.get("built") is True and (s.get("truth", {}).get("target") != entry["target"] or s.get("truth", {}).get("reached") != s["reached"])]
+        if bad:
+            sys.exit(f"steps kept in {sfile} do not carry the key of their own build: {[s['kappa'] for s in bad]}")
     if "--write-steps" in sys.argv:   # the search was already run without --write: take its steps from the scratch folder
         write(path, doc, entry, kept["steps"], version, seed, kept["stopped"])
         sys.exit()
@@ -134,7 +156,7 @@ if __name__ == "__main__":
             return old[0]["reached"]
         t = reached(scratch, doc, kappa, int(seed))
         steps.append({"kappa": kappa, "reached": t["reached"], "mothers": t["mothers"], "built": True, "seconds": SECONDS.get(kappa), "truth": t})
-        json.dump({"steps": steps, "stopped": None}, open(sfile, "w"), indent=1)
+        json.dump({"steps": steps, "stopped": None, "made_from": made_from}, open(sfile, "w"), indent=1)
         print(f"kappa {kappa}: {t['reached']} (target {target}, {t['mothers']} mothers)", flush=True)
         return t["reached"]
 
@@ -146,7 +168,8 @@ if __name__ == "__main__":
         steps.append({"kappa": HIGH, "reached": d["key_value_reached"]["reached"], "mothers": d["key_value_reached"]["mothers"], "built": f"not built again: the planted population of the published seed at this kappa was built for the development T on {d['date']}; value from sandbox/planted_100k/{known['file']}"})
         print(f"kappa {HIGH}: {steps[-1]['reached']} (from {known['file']}, not built again)", flush=True)
     lo, hi, stopped = LOW, HIGH, None
-    assert step(hi) > target, "the upper end of the bracket does not reach the target"
+    if not step(hi) > target:   # a build may happen inside step(): not in an assert
+        sys.exit("the upper end of the bracket does not reach the target")
     if abs(step(lo) - target) <= CLOSE:
         stopped = f"within {CLOSE} of the target"
     elif step(lo) > target:   # the lower end is above the target as well: the bracket becomes 0.0 (where the penalty is 0 by construction) to the lower end
@@ -162,7 +185,7 @@ if __name__ == "__main__":
             if abs(r - target) <= CLOSE:
                 stopped = f"within {CLOSE} of the target"
             lo, hi = (mid, hi) if r < target else (lo, mid)
-    json.dump({"steps": steps, "stopped": stopped}, open(sfile, "w"), indent=1)
+    json.dump({"steps": steps, "stopped": stopped, "made_from": made_from}, open(sfile, "w"), indent=1)
     print("closest:", {k: v for k, v in min(steps, key=lambda s: abs(s["reached"] - target)).items() if k != "truth"}, "| builds:", builds(), "| stopped:", stopped)
     if "--write" in sys.argv:
         write(path, doc, entry, steps, version, seed, stopped)

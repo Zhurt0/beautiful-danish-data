@@ -744,5 +744,253 @@
   "Rows 2 and 3 are measured among those working, so they carry selection: the mothers pushed out of work are those with low potential.",
   "The plan's expectation, written before any run and not a result: participation low but possibly in band, hours in band, wage rate uncertain because of the cap, row 4 a miss (the town's margins multiply nearly exactly), row 5 a pass, rows 6 and 7 misses."
  ],
- "not_released": "sandbox/planted.json says on: false, kappa 0.0; VERSION and the download files are unchanged. Releasing is the owner's step."
+ "not_released": "sandbox/planted.json says on: false, kappa 0.0; VERSION and the download files are unchanged. Releasing is the owner's step.",
+ "earlier_tests": {
+  "words": "Tests 6 and 6b failed at 10,000 people and stay failed. This is a second registration of the same planted effect, designed after them and with their diagnosis in hand (sandbox/planted_100k/REGISTRATION.md, sections 1 and 7). The statistic T that passed here asks a narrower question than those tests did and was built to be free of what made them fail; it is no verdict on them.",
+  "designed_after": "two failed recovery tests at 10,000 people (test 6 and test 6b) and with their diagnosis in hand; see 'closed_records'",
+  "tests_6_and_6b_by_the_registration": "Not carried over. They failed at 10,000 people and stay recorded as failed. Their place is taken by T; their quantities are printed at this size as a description, with no tolerance and no verdict.",
+  "closed_records": [
+   "sandbox/PLANTED_TESTS.md",
+   "sandbox/planted_tests.json",
+   "sandbox/null_md5.json",
+   "sandbox/PLANTED_AMENDMENTS.md",
+   "sandbox/planted_amendments.json",
+   "sandbox/planted_6b_results.json",
+   "sandbox/GEO_NOTE.md"
+  ]
+ },
+ "corrections_after_review": {
+  "date": "2026-12-23",
+  "what": "Added after a review (a second AI pass and Codex). Every point was reproduced from the stored extracts first. No number that was in this file changed; no script mistake that changes a reported number was found. Old and new words: RESULTS.md, 'Corrections after review'.",
+  "the_plant_moves_wages_among_women": {
+   "words": "Check 4 holds: the sorted wages of every cell of sex, age group and year equal the null population's, so the sum of wages is unchanged and what mothers lose other women of the same cell gain. The key's value (0.1933) is the gap against what a mother would earn if she alone had no load; it is not a loss against the population without the plant.",
+   "source": "T_rows_calibrated_seed_20080101_100000.csv.gz: the women of the event-study sample, published seed, kappa 0.2329; mean ERHVERVSINDK_13 in kroner; gap = the key's LOENMV_13_WITHOUT_HER_LOAD - LOENMV_13",
+   "woman_years": 122832,
+   "earnings_of_the_sample_planted_over_null_minus_1": -0.0203,
+   "by_event_time": [
+    {
+     "event_time": -5,
+     "women": 5446,
+     "mean_null": 132626.46,
+     "mean_planted": 141588.34,
+     "planted_minus_null": 8961.87,
+     "percent": 6.76,
+     "keys_mean_gap": 0.0
+    },
+    {
+     "event_time": -4,
+     "women": 5878,
+     "mean_null": 148851.45,
+     "mean_planted": 160432.65,
+     "planted_minus_null": 11581.2,
+     "percent": 7.78,
+     "keys_mean_gap": 0.0
+    },
+    {
+     "event_time": -3,
+     "women": 6325,
+     "mean_null": 167623.65,
+     "mean_planted": 181555.78,
+     "planted_minus_null": 13932.13,
+     "percent": 8.31,
+     "keys_mean_gap": 0.0
+    },
+    {
+     "event_time": -2,
+     "women": 6838,
+     "mean_null": 185880.25,
+     "mean_planted": 202445.45,
+     "planted_minus_null": 16565.2,
+     "percent": 8.91,
+     "keys_mean_gap": 0.0
+    },
+    {
+     "event_time": -1,
+     "women": 7304,
+     "mean_null": 205035.54,
+     "mean_planted": 224667.93,
+     "planted_minus_null": 19632.39,
+     "percent": 9.58,
+     "keys_mean_gap": 0.0
+    },
+    {
+     "event_time": 0,
+     "women": 7818,
+     "mean_null": 122561.58,
+     "mean_planted": 123211.28,
+     "planted_minus_null": 649.7,
+     "percent": 0.53,
+     "keys_mean_gap": 20434.65
+    },
+    {
+     "event_time": 1,
+     "women": 7881,
+     "mean_null": 170386.98,
+     "mean_planted": 166355.51,
+     "planted_minus_null": -4031.48,
+     "percent": -2.37,
+     "keys_mean_gap": 29189.08
+    },
+    {
+     "event_time": 2,
+     "women": 8017,
+     "mean_null": 216184.18,
+     "mean_planted": 208202.28,
+     "planted_minus_null": -7981.9,
+     "percent": -3.69,
+     "keys_mean_gap": 36584.05
+    },
+    {
+     "event_time": 3,
+     "women": 8115,
+     "mean_null": 235476.35,
+     "mean_planted": 224662.2,
+     "planted_minus_null": -10814.15,
+     "percent": -4.59,
+     "keys_mean_gap": 41719.73
+    },
+    {
+     "event_time": 4,
+     "women": 8219,
+     "mean_null": 248259.54,
+     "mean_planted": 235863.56,
+     "planted_minus_null": -12395.99,
+     "percent": -4.99,
+     "keys_mean_gap": 46986.47
+    },
+    {
+     "event_time": 5,
+     "women": 8253,
+     "mean_null": 261425.2,
+     "mean_planted": 247426.05,
+     "planted_minus_null": -13999.15,
+     "percent": -5.35,
+     "keys_mean_gap": 51601.52
+    },
+    {
+     "event_time": 6,
+     "women": 8352,
+     "mean_null": 271171.67,
+     "mean_planted": 256381.96,
+     "planted_minus_null": -14789.71,
+     "percent": -5.45,
+     "keys_mean_gap": 56443.26
+    },
+    {
+     "event_time": 7,
+     "women": 8462,
+     "mean_null": 280628.87,
+     "mean_planted": 265746.29,
+     "planted_minus_null": -14882.58,
+     "percent": -5.3,
+     "keys_mean_gap": 59124.85
+    },
+    {
+     "event_time": 8,
+     "women": 8563,
+     "mean_null": 289783.61,
+     "mean_planted": 274818.04,
+     "planted_minus_null": -14965.57,
+     "percent": -5.16,
+     "keys_mean_gap": 61577.51
+    },
+    {
+     "event_time": 9,
+     "women": 8655,
+     "mean_null": 296408.83,
+     "mean_planted": 281863.17,
+     "planted_minus_null": -14545.66,
+     "percent": -4.91,
+     "keys_mean_gap": 63640.23
+    },
+    {
+     "event_time": 10,
+     "women": 8706,
+     "mean_null": 302775.5,
+     "mean_planted": 288026.11,
+     "planted_minus_null": -14749.39,
+     "percent": -4.87,
+     "keys_mean_gap": 65833.5
+    }
+   ]
+  },
+  "the_null_penalty_is_systematic": {
+   "event_study_penalty_year_10_switch_off_by_seed": {
+    "20080101": 0.015,
+    "1": 0.0301,
+    "3": 0.023,
+    "4": 0.0176,
+    "5": -0.0092,
+    "6": 0.0053,
+    "7": 0.0335
+   },
+   "mean": 0.0165,
+   "sd": 0.0148,
+   "se_of_the_mean": 0.0056,
+   "t": 2.95,
+   "fathers_long_run_mean": 0.0099,
+   "fathers_long_run_se_of_the_mean": 0.0036,
+   "paired_mean": 0.179,
+   "key_mean": 0.1967,
+   "key_minus_paired": 0.0177,
+   "planted_reading_mean": 0.1955,
+   "words": "The reading of 0.197 on the published seed is close to 0.194 because two offsets of opposite sign nearly cancel (+0.017 from the null penalty, -0.018 from paired against key). It is not evidence that the event study recovers 0.194."
+  },
+  "what_the_test_could_catch": {
+   "tolerance": 0.012059341395154646,
+   "in_bootstrap_se_of_T_judgment_seeds": 4.46,
+   "mean_bootstrap_se_judgment_seeds": 0.0027014,
+   "as_share_of_gap_over_counterfactual_judgment_seeds": [
+    0.0678,
+    0.0667,
+    0.0663,
+    0.0677
+   ],
+   "T_seven_pairs_at_kappa_0.2329": {
+    "mean": 0.002403,
+    "se_of_the_mean": 0.000911,
+    "t": 2.64
+   },
+   "T_four_judgment_seeds": {
+    "mean": 0.001086,
+    "se_of_the_mean": 0.000573
+   },
+   "same_quantity_at_10000": "-0.0049, 'Not explained' (runs/research/recovery/VERDICT.md; not recomputed here)",
+   "words": "A plant that carried the gaps 6 percent wrong would have passed. The tolerance is a chosen rule of thumb: its formula adds the offset seen on the development seeds to three standard errors. The excess in T is small, statistically distinct from zero over seven pairs, unexplained, and of the opposite sign to 10,000 people."
+  },
+  "row_1": "pass by two mothers of 3,360: 3,139 with wages; 3,141 would still pass, 3,142 would miss; a miss on seed 4 (0.0627)",
+  "row_4": "0.318 and 1.64 are this project's arithmetic on Figure 1 (p. 190); the paper prints neither; footnote 7 (p. 189) says only that the three do not sum up to the total (registration_note_1.json)",
+  "row_6": {
+   "mothers_birth_year_planted": 0.4938,
+   "mothers_birth_year_null": 0.4468,
+   "the_plant_adds": 0.047,
+   "the_plant_adds_other_seeds": [
+    0.046,
+    0.0469
+   ],
+   "was_wrong": "RESULTS.md set 0.494 against 0.259, the null population's combined penalty at event time 0, and concluded that the drop is the generator's leave and not the plant. The like quantity is 0.447; the plant adds 0.047."
+  },
+  "kappa_search": "Amendment 1's search (0.2 to 0.2525, stop 0.002), written after the development builds were seen; the value is 0.0007 from the target and would not have met the registered stop of 0.0005",
+  "T_and_6b_side_by_side": {
+   "T_judgment_seeds": [
+    -0.00018,
+    0.00238
+   ],
+   "T_all_seven": [
+    -0.00018,
+    0.00724
+   ],
+   "paired_minus_keys_plain_ratio_judgment_seeds": [
+    -0.01256,
+    -0.00608
+   ],
+   "paired_minus_keys_plain_ratio_all_seven": [
+    -0.01256,
+    -0.00442
+   ],
+   "words": "T is a narrower claim than tests 6 and 6b and easier to meet. Test 6b allowed 0.03 at 10,000 people; no verdict is drawn from that here, and the old tests stay failed."
+  },
+  "order_of_builds": "git proves the order of commits; that no planted population of 100,000 preceded the registration and that each judgment seed was built once rests on logs/ and on file times outside git",
+  "for_the_readme_entry": "wages are redistributed among women within cells of sex and age; the total of wages is unchanged; mothers at year 10 earn about 5 percent less than in the population without the plant, and women before a first birth about 10 percent more; 0.193 is the gap against what a mother would earn if she alone had no load"
+ }
 }

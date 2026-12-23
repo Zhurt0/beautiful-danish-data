@@ -1,0 +1,220 @@
+=== seed 20080101 Wed Dec 23 16:00:58 CET 2026
+seed 20080101: ok in 829 s, peak memory of the largest build so far 4.55 GB
+seed 20080101: ok in 814 s, peak memory of the largest build so far 5.13 GB
+{
+ "seed": 20080101,
+ "people": 100000,
+ "kappa": 0.2329,
+ "kind": "development seed at the calibrated kappa: described, not a test",
+ "estimator_as_registered": true,
+ "generator_files_that_differ_from_the_registration": [],
+ "null_files_equal_null_md5": true,
+ "null_files": {
+  "built": 295,
+  "in_null_md5": 295,
+  "differ": []
+ },
+ "version": "0.12.0-dev",
+ "key_value_reached": {
+  "reached": 0.1933,
+  "target": 0.194,
+  "mothers": 3720,
+  "event_time": 10,
+  "first_births": [
+   2008,
+   2015
+  ]
+ },
+ "key_checked": {
+  "men": 742848,
+  "differ": 0,
+  "women without a load": 258585
+ },
+ "T": 0.002100261662134984,
+ "T_bootstrap_se": 0.0025905623106669516,
+ "bootstrap_draws": 500,
+ "bootstrap_mean": 0.002009712471229288,
+ "womens_coefficient_null": -2399.251959857531,
+ "womens_coefficient_planted": -67781.48767575785,
+ "coefficient_of_the_keys_gaps": 64634.94665956474,
+ "counterfactual_planted": 355807.5975999735,
+ "counterfactual_null": 305174.7504666498,
+ "mens_coefficient": 2165.3375783348456,
+ "change_in_womens_coefficient_over_coefficient_of_gaps": 1.011561687522875,
+ "women_at_event_time": 8706,
+ "women_with_a_load_at_event_time": 7793,
+ "men_at_event_time": 8621,
+ "women_in_the_sample": 12928,
+ "woman_years_in_the_sample": 122832,
+ "rebuilt_rows_differ_by_at_most_kroner": 1.568114385008812e-07,
+ "structure": {
+  "2": {
+   "holds": true,
+   "words": "144 files of BEF, UDDA, DOD, LMDB, KRSI, KRAF, KRKO, KRAN, T_TUMOR, UDFK, REAL: 144 byte-identical to the null population; IND files whose wealth columns are identical: 18 of 18"
+  },
+  "3": {
+   "holds": true,
+   "words": "file list the same: True (295 files; the planted population adds ['planted_child_penalty.csv']); 148 files changed, headers differ in 0; IND files with another list of PNR: 0; variables.csv, stored types and the comparison with replication code the same: True. Not checked at this size: the kinds of value column by column (test 3 of the closed registration did)"
+  },
+  "4": {
+   "holds": true,
+   "words": "504 cells of sex, age group and year: the sorted wages differ from the null population's in 0; 742,848 man-years: LOENMV_13, PERINDKIALT_13, SKATMVIALT_13, DISPON_13 differ in 0"
+  },
+  "5 (the key is exact)": {
+   "holds": true,
+   "words": "the key lists 504,542 mother-years, all women with a load of 1 or more and the wages of IND: True; the generator compared key and wages for 742,848 man-years and 258,585 years of women without a load (1,001,433 person-years of IND are not in the key) and found 0 that differ"
+  },
+  "5 (the value)": {
+   "holds": true,
+   "words": "value on the key at year 10 over 3720 mothers: 0.1933, target 0.194 (within 0.005: True). Judged at the calibrated kappa only; at the kappa of the development builds it is printed and means nothing"
+  },
+  "7": {
+   "holds": false,
+   "words": "3 entries complete: True; planted numbers found as literals in generate.py: none; KAPPA, LOAD_SEX and LOAD_MAX are read from planted.json only: True; entry ids missing from sandbox/README.md: ['kleven2019_child_penalty', 'kleven2019_women_only', 'kleven2019_per_child']"
+  }
+ }
+}
+untargeted extract written: /Volumes/TOSHIBA EXT/Datamark/runs/scratch_plant100k/extracts/untargeted_seed_20080101_100000.json
+=== seed 1 Wed Dec 23 16:35:17 CET 2026
+seed 1: ok in 793 s, peak memory of the largest build so far 5.49 GB
+seed 1: ok in 869 s, peak memory of the largest build so far 5.49 GB
+{
+ "seed": 1,
+ "people": 100000,
+ "kappa": 0.2329,
+ "kind": "development seed at the calibrated kappa: described, not a test",
+ "estimator_as_registered": true,
+ "generator_files_that_differ_from_the_registration": [],
+ "version": "0.12.0-dev",
+ "key_value_reached": {
+  "reached": 0.1982,
+  "target": 0.194,
+  "mothers": 3644,
+  "event_time": 10,
+  "first_births": [
+   2008,
+   2015
+  ]
+ },
+ "key_checked": {
+  "men": 742263,
+  "differ": 0,
+  "women without a load": 259271
+ },
+ "T": 0.007238262626252465,
+ "T_bootstrap_se": 0.002777196163963378,
+ "bootstrap_draws": 500,
+ "bootstrap_mean": 0.007365422138529725,
+ "womens_coefficient_null": -13951.681814201409,
+ "womens_coefficient_planted": -80200.66135128401,
+ "coefficient_of_the_keys_gaps": 63609.82517360337,
+ "counterfactual_planted": 364611.5787381463,
+ "counterfactual_null": 313400.00385574705,
+ "mens_coefficient": -4533.842662211508,
+ "change_in_womens_coefficient_over_coefficient_of_gaps": 1.0414897282971063,
+ "women_at_event_time": 8679,
+ "women_with_a_load_at_event_time": 7723,
+ "men_at_event_time": 8642,
+ "women_in_the_sample": 12944,
+ "woman_years_in_the_sample": 123449,
+ "rebuilt_rows_differ_by_at_most_kroner": 7.462222129106522e-08,
+ "structure": {
+  "2": {
+   "holds": true,
+   "words": "144 files of BEF, UDDA, DOD, LMDB, KRSI, KRAF, KRKO, KRAN, T_TUMOR, UDFK, REAL: 144 byte-identical to the null population; IND files whose wealth columns are identical: 18 of 18"
+  },
+  "3": {
+   "holds": true,
+   "words": "file list the same: True (295 files; the planted population adds ['planted_child_penalty.csv']); 148 files changed, headers differ in 0; IND files with another list of PNR: 0; variables.csv, stored types and the comparison with replication code the same: True. Not checked at this size: the kinds of value column by column (test 3 of the closed registration did)"
+  },
+  "4": {
+   "holds": true,
+   "words": "504 cells of sex, age group and year: the sorted wages differ from the null population's in 0; 742,263 man-years: LOENMV_13, PERINDKIALT_13, SKATMVIALT_13, DISPON_13 differ in 0"
+  },
+  "5 (the key is exact)": {
+   "holds": true,
+   "words": "the key lists 504,039 mother-years, all women with a load of 1 or more and the wages of IND: True; the generator compared key and wages for 742,263 man-years and 259,271 years of women without a load (1,001,534 person-years of IND are not in the key) and found 0 that differ"
+  },
+  "5 (the value)": {
+   "holds": true,
+   "words": "value on the key at year 10 over 3644 mothers: 0.1982, target 0.194 (within 0.005: True). Judged at the calibrated kappa only; at the kappa of the development builds it is printed and means nothing"
+  },
+  "7": {
+   "holds": false,
+   "words": "3 entries complete: True; planted numbers found as literals in generate.py: none; KAPPA, LOAD_SEX and LOAD_MAX are read from planted.json only: True; entry ids missing from sandbox/README.md: ['kleven2019_child_penalty', 'kleven2019_women_only', 'kleven2019_per_child']"
+  }
+ }
+}
+untargeted extract written: /Volumes/TOSHIBA EXT/Datamark/runs/scratch_plant100k/extracts/untargeted_seed_1_100000.json
+=== seed 3 Wed Dec 23 17:10:51 CET 2026
+seed 3: ok in 759 s, peak memory of the largest build so far 4.97 GB
+seed 3: ok in 807 s, peak memory of the largest build so far 5.00 GB
+{
+ "seed": 3,
+ "people": 100000,
+ "kappa": 0.2329,
+ "kind": "development seed at the calibrated kappa: described, not a test",
+ "estimator_as_registered": true,
+ "generator_files_that_differ_from_the_registration": [],
+ "version": "0.12.0-dev",
+ "key_value_reached": {
+  "reached": 0.1961,
+  "target": 0.194,
+  "mothers": 3691,
+  "event_time": 10,
+  "first_births": [
+   2008,
+   2015
+  ]
+ },
+ "key_checked": {
+  "men": 744025,
+  "differ": 0,
+  "women without a load": 257723
+ },
+ "T": 0.0031390266169491394,
+ "T_bootstrap_se": 0.0029379503453257423,
+ "bootstrap_draws": 500,
+ "bootstrap_mean": 0.0028928075447198598,
+ "womens_coefficient_null": -8798.435847758548,
+ "womens_coefficient_planted": -74071.26444990654,
+ "coefficient_of_the_keys_gaps": 64140.957373119425,
+ "counterfactual_planted": 360580.32223015756,
+ "counterfactual_null": 309447.98607652937,
+ "mens_coefficient": -1668.7531400085427,
+ "change_in_womens_coefficient_over_coefficient_of_gaps": 1.0176466219929376,
+ "women_at_event_time": 8740,
+ "women_with_a_load_at_event_time": 7801,
+ "men_at_event_time": 8605,
+ "women_in_the_sample": 13049,
+ "woman_years_in_the_sample": 124318,
+ "rebuilt_rows_differ_by_at_most_kroner": 1.0553048923611641e-07,
+ "structure": {
+  "2": {
+   "holds": true,
+   "words": "144 files of BEF, UDDA, DOD, LMDB, KRSI, KRAF, KRKO, KRAN, T_TUMOR, UDFK, REAL: 144 byte-identical to the null population; IND files whose wealth columns are identical: 18 of 18"
+  },
+  "3": {
+   "holds": true,
+   "words": "file list the same: True (295 files; the planted population adds ['planted_child_penalty.csv']); 148 files changed, headers differ in 0; IND files with another list of PNR: 0; variables.csv, stored types and the comparison with replication code the same: True. Not checked at this size: the kinds of value column by column (test 3 of the closed registration did)"
+  },
+  "4": {
+   "holds": true,
+   "words": "504 cells of sex, age group and year: the sorted wages differ from the null population's in 0; 744,025 man-years: LOENMV_13, PERINDKIALT_13, SKATMVIALT_13, DISPON_13 differ in 0"
+  },
+  "5 (the key is exact)": {
+   "holds": true,
+   "words": "the key lists 505,425 mother-years, all women with a load of 1 or more and the wages of IND: True; the generator compared key and wages for 744,025 man-years and 257,723 years of women without a load (1,001,748 person-years of IND are not in the key) and found 0 that differ"
+  },
+  "5 (the value)": {
+   "holds": true,
+   "words": "value on the key at year 10 over 3691 mothers: 0.1961, target 0.194 (within 0.005: True). Judged at the calibrated kappa only; at the kappa of the development builds it is printed and means nothing"
+  },
+  "7": {
+   "holds": false,
+   "words": "3 entries complete: True; planted numbers found as literals in generate.py: none; KAPPA, LOAD_SEX and LOAD_MAX are read from planted.json only: True; entry ids missing from sandbox/README.md: ['kleven2019_child_penalty', 'kleven2019_women_only', 'kleven2019_per_child']"
+  }
+ }
+}
+untargeted extract written: /Volumes/TOSHIBA EXT/Datamark/runs/scratch_plant100k/extracts/untargeted_seed_3_100000.json
+=== ALL DONE Wed Dec 23 17:42:49 CET 2026

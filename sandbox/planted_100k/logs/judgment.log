@@ -1,0 +1,49 @@
+=== seed 4 Wed Dec 23 13:42:55 CET 2026
+seed 4: ok in 804 s, peak memory of the largest build so far 4.74 GB
+seed 4: ok in 834 s, peak memory of the largest build so far 4.79 GB
+  structure 2, seed 4: holds | 144 files of BEF, UDDA, DOD, LMDB, KRSI, KRAF, KRKO, KRAN, T_TUMOR, UDFK, REAL: 144 byte-identical to the null population; IND files whose wealth columns are identical: 18 of 18
+  structure 3, seed 4: holds | file list the same: True (295 files; the planted population adds ['planted_child_penalty.csv']); 148 files changed, headers differ in 0; IND files with another list of PNR: 0; variables.csv, stored types and the comparison with replication code the same: True. Not checked at this size: the kinds of value column by column (test 3 of the closed registration did)
+  structure 4, seed 4: holds | 504 cells of sex, age group and year: the sorted wages differ from the null population's in 0; 743,363 man-years: LOENMV_13, PERINDKIALT_13, SKATMVIALT_13, DISPON_13 differ in 0
+  structure 5 (the key is exact), seed 4: holds | the key lists 504,436 mother-years, all women with a load of 1 or more and the wages of IND: True; the generator compared key and wages for 743,363 man-years and 258,758 years of women without a load (1,002,121 person-years of IND are not in the key) and found 0 that differ
+  structure 5 (the value), seed 4: holds | value on the key at year 10 over 3695 mothers: 0.1946, target 0.194 (within 0.005: True). Judged at the calibrated kappa only; at the kappa of the development builds it is printed and means nothing
+  structure 7, seed 4: DOES NOT HOLD | 3 entries complete: True; planted numbers found as literals in generate.py: none; KAPPA, LOAD_SEX and LOAD_MAX are read from planted.json only: True; entry ids missing from sandbox/README.md: ['kleven2019_child_penalty', 'kleven2019_women_only', 'kleven2019_per_child']
+  T, seed 4 (judgment): T = -0.00018, bootstrap s.e. 0.00273 (500 draws) | women's coefficient at year 10: null -13,474, planted -78,345, change 64,871 kr.; the key's gaps through the same regression 64,936 kr.; counterfactual 365,083 | 8766 women (7811 with a load) | kappa 0.2329, key value 0.1946 | described, not tested: paired 0.1753, key's plain ratio 0.1878 | tolerance 0.01206: pass
+judgment: not complete: judged so far [4]
+untargeted extract written: /Volumes/TOSHIBA EXT/Datamark/runs/scratch_plant100k/extracts/untargeted_seed_4_100000.json
+=== seed 5 Wed Dec 23 14:17:21 CET 2026
+seed 5: ok in 770 s, peak memory of the largest build so far 4.67 GB
+seed 5: ok in 866 s, peak memory of the largest build so far 4.75 GB
+  structure 2, seed 5: holds | 144 files of BEF, UDDA, DOD, LMDB, KRSI, KRAF, KRKO, KRAN, T_TUMOR, UDFK, REAL: 144 byte-identical to the null population; IND files whose wealth columns are identical: 18 of 18
+  structure 3, seed 5: holds | file list the same: True (295 files; the planted population adds ['planted_child_penalty.csv']); 148 files changed, headers differ in 0; IND files with another list of PNR: 0; variables.csv, stored types and the comparison with replication code the same: True. Not checked at this size: the kinds of value column by column (test 3 of the closed registration did)
+  structure 4, seed 5: holds | 504 cells of sex, age group and year: the sorted wages differ from the null population's in 0; 744,334 man-years: LOENMV_13, PERINDKIALT_13, SKATMVIALT_13, DISPON_13 differ in 0
+  structure 5 (the key is exact), seed 5: holds | the key lists 504,607 mother-years, all women with a load of 1 or more and the wages of IND: True; the generator compared key and wages for 744,334 man-years and 258,780 years of women without a load (1,003,114 person-years of IND are not in the key) and found 0 that differ
+  structure 5 (the value), seed 5: holds | value on the key at year 10 over 3727 mothers: 0.1978, target 0.194 (within 0.005: True). Judged at the calibrated kappa only; at the kappa of the development builds it is printed and means nothing
+  structure 7, seed 5: DOES NOT HOLD | 3 entries complete: True; planted numbers found as literals in generate.py: none; KAPPA, LOAD_SEX and LOAD_MAX are read from planted.json only: True; entry ids missing from sandbox/README.md: ['kleven2019_child_penalty', 'kleven2019_women_only', 'kleven2019_per_child']
+  T, seed 5 (judgment): T = +0.00049, bootstrap s.e. 0.00257 (500 draws) | women's coefficient at year 10: null -6,732, planted -71,774, change 65,042 kr.; the key's gaps through the same regression 64,865 kr.; counterfactual 358,834 | 8683 women (7771 with a load) | kappa 0.2329, key value 0.1978 | described, not tested: paired 0.1825, key's plain ratio 0.1905 | tolerance 0.01206: pass
+judgment: not complete: judged so far [4, 5]
+untargeted extract written: /Volumes/TOSHIBA EXT/Datamark/runs/scratch_plant100k/extracts/untargeted_seed_5_100000.json
+=== seed 6 Wed Dec 23 14:51:54 CET 2026
+seed 6: ok in 780 s, peak memory of the largest build so far 4.46 GB
+seed 6: ok in 830 s, peak memory of the largest build so far 4.89 GB
+  structure 2, seed 6: holds | 144 files of BEF, UDDA, DOD, LMDB, KRSI, KRAF, KRKO, KRAN, T_TUMOR, UDFK, REAL: 144 byte-identical to the null population; IND files whose wealth columns are identical: 18 of 18
+  structure 3, seed 6: holds | file list the same: True (295 files; the planted population adds ['planted_child_penalty.csv']); 148 files changed, headers differ in 0; IND files with another list of PNR: 0; variables.csv, stored types and the comparison with replication code the same: True. Not checked at this size: the kinds of value column by column (test 3 of the closed registration did)
+  structure 4, seed 6: holds | 504 cells of sex, age group and year: the sorted wages differ from the null population's in 0; 743,313 man-years: LOENMV_13, PERINDKIALT_13, SKATMVIALT_13, DISPON_13 differ in 0
+  structure 5 (the key is exact), seed 6: holds | the key lists 503,432 mother-years, all women with a load of 1 or more and the wages of IND: True; the generator compared key and wages for 743,313 man-years and 259,814 years of women without a load (1,003,127 person-years of IND are not in the key) and found 0 that differ
+  structure 5 (the value), seed 6: DOES NOT HOLD | value on the key at year 10 over 3679 mothers: 0.2011, target 0.194 (within 0.005: False). Judged at the calibrated kappa only; at the kappa of the development builds it is printed and means nothing
+  structure 7, seed 6: DOES NOT HOLD | 3 entries complete: True; planted numbers found as literals in generate.py: none; KAPPA, LOAD_SEX and LOAD_MAX are read from planted.json only: True; entry ids missing from sandbox/README.md: ['kleven2019_child_penalty', 'kleven2019_women_only', 'kleven2019_per_child']
+  T, seed 6 (judgment): T = +0.00238, bootstrap s.e. 0.00286 (500 draws) | women's coefficient at year 10: null -7,914, planted -74,038, change 66,124 kr.; the key's gaps through the same regression 65,271 kr.; counterfactual 358,928 | 8743 women (7832 with a load) | kappa 0.2329, key value 0.2011 | described, not tested: paired 0.1835, key's plain ratio 0.1895 | tolerance 0.01206: pass
+judgment: not complete: judged so far [4, 5, 6]
+untargeted extract written: /Volumes/TOSHIBA EXT/Datamark/runs/scratch_plant100k/extracts/untargeted_seed_6_100000.json
+=== seed 7 Wed Dec 23 15:25:37 CET 2026
+seed 7: ok in 892 s, peak memory of the largest build so far 4.43 GB
+seed 7: ok in 774 s, peak memory of the largest build so far 5.01 GB
+  structure 2, seed 7: holds | 144 files of BEF, UDDA, DOD, LMDB, KRSI, KRAF, KRKO, KRAN, T_TUMOR, UDFK, REAL: 144 byte-identical to the null population; IND files whose wealth columns are identical: 18 of 18
+  structure 3, seed 7: holds | file list the same: True (295 files; the planted population adds ['planted_child_penalty.csv']); 148 files changed, headers differ in 0; IND files with another list of PNR: 0; variables.csv, stored types and the comparison with replication code the same: True. Not checked at this size: the kinds of value column by column (test 3 of the closed registration did)
+  structure 4, seed 7: holds | 504 cells of sex, age group and year: the sorted wages differ from the null population's in 0; 743,663 man-years: LOENMV_13, PERINDKIALT_13, SKATMVIALT_13, DISPON_13 differ in 0
+  structure 5 (the key is exact), seed 7: holds | the key lists 504,249 mother-years, all women with a load of 1 or more and the wages of IND: True; the generator compared key and wages for 743,663 man-years and 258,480 years of women without a load (1,002,143 person-years of IND are not in the key) and found 0 that differ
+  structure 5 (the value), seed 7: holds | value on the key at year 10 over 3759 mothers: 0.1958, target 0.194 (within 0.005: True). Judged at the calibrated kappa only; at the kappa of the development builds it is printed and means nothing
+  structure 7, seed 7: DOES NOT HOLD | 3 entries complete: True; planted numbers found as literals in generate.py: none; KAPPA, LOAD_SEX and LOAD_MAX are read from planted.json only: True; entry ids missing from sandbox/README.md: ['kleven2019_child_penalty', 'kleven2019_women_only', 'kleven2019_per_child']
+  T, seed 7 (judgment): T = +0.00165, bootstrap s.e. 0.00264 (500 draws) | women's coefficient at year 10: null -12,140, planted -77,783, change 65,644 kr.; the key's gaps through the same regression 65,040 kr.; counterfactual 365,325 | 8738 women (7821 with a load) | kappa 0.2329, key value 0.1958 | described, not tested: paired 0.1750, key's plain ratio 0.1874 | tolerance 0.01206: pass
+judgment: PASSED on all four judgment seeds
+untargeted extract written: /Volumes/TOSHIBA EXT/Datamark/runs/scratch_plant100k/extracts/untargeted_seed_7_100000.json
+=== ALL DONE Wed Dec 23 16:00:38 CET 2026

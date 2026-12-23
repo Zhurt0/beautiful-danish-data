@@ -61,6 +61,21 @@
   "change_of_the_key_per_0.0001_of_kappa_between_them": 6.3e-05,
   "words": "kappa is one of the values that was built, so the value reached is the answer key of that very population and not an interpolation. Finer digits of kappa would claim more than the search found: it stopped at the first step inside the stop distance, and the key moves in small jumps."
  },
+ "earlier_tests": {
+  "words": "Tests 6 and 6b failed at 10,000 people and stay failed. This is a second registration of the same planted effect, designed after them and with their diagnosis in hand (sandbox/planted_100k/REGISTRATION.md, sections 1 and 7). The statistic T that passed here asks a narrower question than those tests did and was built to be free of what made them fail; it is no verdict on them.",
+  "designed_after": "two failed recovery tests at 10,000 people (test 6 and test 6b) and with their diagnosis in hand; see 'closed_records'",
+  "tests_6_and_6b_by_the_registration": "Not carried over. They failed at 10,000 people and stay recorded as failed. Their place is taken by T; their quantities are printed at this size as a description, with no tolerance and no verdict.",
+  "closed_records": [
+   "sandbox/PLANTED_TESTS.md",
+   "sandbox/planted_tests.json",
+   "sandbox/null_md5.json",
+   "sandbox/PLANTED_AMENDMENTS.md",
+   "sandbox/planted_amendments.json",
+   "sandbox/planted_6b_results.json",
+   "sandbox/GEO_NOTE.md"
+  ]
+ },
+ "search_is_not_the_registered_one": "The registration (section 3) said bisection in 0.0 to 0.4, stopped within 0.0005 of the target or after 14 builds. This search is the one of AMENDMENT_1.md (0.2 to 0.2525, stop within 0.002, at most 8 builds), written after the development builds had been seen (the key's value and T at kappa 0.2525) and committed before any calibration build. The value reached is 0.0007 from the target: inside the registered acceptance of 0.005, but it would not have ended the registered search. Added after the review of 23 December 2026; no value in this file changed.",
  "not_looked_at": "T, an event study or any judgment seed. No judgment seed was built. The search read one number per build: planted.truth.reached in data/sandbox.json of the published seed.",
  "steps_in_the_order_built": [
   {

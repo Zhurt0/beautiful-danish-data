@@ -420,6 +420,25 @@ def estimator_hash_100k():
     return hashlib.sha256("".join(inspect.getsource(getattr(designs, f)) for f in REG["estimator"]["functions"]).encode()).hexdigest()
 
 
+def earlier_tests():
+    """What every file that shows the plant at 100,000 must also say (REGISTRATION.md section 7): the two failed tests at
+    10,000 and that this is a second registration. The words of the registration itself are carried along unchanged."""
+    return {"words": "Tests 6 and 6b failed at 10,000 people and stay failed. This is a second registration of the same planted effect, designed after them and with their diagnosis in hand (sandbox/planted_100k/REGISTRATION.md, sections 1 and 7). "
+                     "The statistic T that passed here asks a narrower question than those tests did and was built to be free of what made them fail; it is no verdict on them.",
+            "designed_after": REG["designed_after"], "tests_6_and_6b_by_the_registration": REG["acceptance_tests_carried_over"]["6_and_6b"],
+            "closed_records": REG["closed_records"]}
+
+
+def registration_notes():
+    """Dated notes beside the frozen registration.json (registration_note_*.json): corrections of WORDS only (what the paper
+    prints and where). They never carry a band, a seed, a tolerance or a number that is judged."""
+    notes = []
+    for f in sorted(os.listdir(REGDIR)):
+        if f.startswith("registration_note_") and f.endswith(".json"):
+            notes.append(dict(json.load(open(os.path.join(REGDIR, f))), file=f))
+    return notes
+
+
 def results_file(name):
     """Results of the registered size go into sandbox/planted_100k; those of another size are a test of the code and stay in scratch."""
     return os.path.join(REGDIR, name) if REGISTERED_SIZE else os.path.join(sys.argv[1], name.replace(".json", f"_codetest_{PEOPLE}.json"))
@@ -457,9 +476,10 @@ def judgment_allowed(doc):
     git = lambda *a: subprocess.run(["git", "-C", ROOT] + list(a), capture_output=True, text=True).stdout
     if git("status", "--porcelain", "--", "sandbox/planted_100k/registration.json", "sandbox/planted_100k/REGISTRATION.md", "sandbox/planted_100k/tolerance.json", "sandbox/planted_100k/planted_calibrated.json", "sandbox/planted_100k/null_md5.json").strip():
         return "the registration, the tolerance, the calibrated planted.json and the null md5 must be committed and unchanged before a judgment seed is built"
-    kappa = lambda d: [e for e in d["effects"] if e["parameter"] == "kappa"][0]["value"]
-    if doc is None or kappa(doc) != kappa(json.load(open(cal))):
-        return "the judgment is run with the kappa of planted_100k/planted_calibrated.json and no other"
+    if doc is None or doc != json.load(open(cal)):   # the whole file, not kappa alone: sex, the cap on the load, the sample and every other entry too (review of 23 December 2026)
+        return "the judgment is run with planted_100k/planted_calibrated.json itself, every entry of it, and no other planted.json"
+    if estimator_hash_100k() != REG["estimator"]["sha256"]:
+        return "the event study of designs.py is not the registered one"
     if generator_as_registered():
         return f"the generator is not the registered one: {generator_as_registered()}"
     return None
@@ -662,6 +682,15 @@ def T_on_seed(scratch, seed, doc, reuse=False, keep=False, judgment=False):
         sys.exit(f"seed {seed} has been judged already (planted_100k/judgment_T.json): a judgment seed is built and judged once")
     r = {"seed": seed, "people": PEOPLE, "kappa": kappa, "date": datetime.date.today().isoformat(), "kind": "judgment" if judgment else "development",
          "estimator_as_registered": estimator_hash_100k() == REG["estimator"]["sha256"], "generator_files_that_differ_from_the_registration": generator_as_registered()}
+    if judgment and REGISTERED_SIZE:
+        # every attempt is written down BEFORE anything is built, so that a judgment that was interrupted cannot be run again
+        # unseen: a second attempt on a seed is refused here and is for the owner to decide, in a dated amendment.
+        ap = os.path.join(REGDIR, "judgment_attempts.json")
+        att = json.load(open(ap)) if os.path.exists(ap) else {"what": "Every attempt at a judgment seed, written by check_planted.py before the build starts (added after the review of 23 December 2026; the judgment of seeds 4 to 7 was run before this file existed, and its order rests on logs/judgment.log). A seed listed here without a result in judgment_T.json was interrupted: it is not run again without a dated amendment.", "attempts": []}
+        if any(a["seed"] == seed for a in att["attempts"]):
+            sys.exit(f"seed {seed} has an attempt on record (planted_100k/judgment_attempts.json) and no result: it was interrupted. A judgment seed is built once; what happens now is for a dated amendment, not for a second run.")
+        att["attempts"].append({"seed": seed, "started": datetime.datetime.now().isoformat(timespec="seconds"), "kappa": kappa, "planted_json_sha256": hashlib.sha256(json.dumps(doc, sort_keys=True, ensure_ascii=False).encode()).hexdigest()})
+        json.dump(att, open(ap, "w"), indent=1)
     ok_null = build_one(scratch, "null", seed, reuse=reuse)
     if not ok_null:
         r.update(built=False, why="the null population did not build (the generator's checks stopped it). For a judgment seed the registration's replacement rule applies; no planted population of this seed was built.")
@@ -674,6 +703,7 @@ def T_on_seed(scratch, seed, doc, reuse=False, keep=False, judgment=False):
         about = json.load(open(os.path.join(town, "data", "sandbox.json")))
         n, p = md5s(N), md5s(P)
         bef = [f for f in n if f.startswith("BEF")]
+        assert json.load(open(os.path.join(town, "sandbox", "planted.json"))) == doc, "the planted population in the scratch folder was built with another planted.json than the one given"
         assert used == kappa and about["start"] == PEOPLE and all(n[f] == p.get(f) for f in bef) and "planted_child_penalty.csv" in p and "planted_child_penalty.csv" not in n, "not a null and a planted population of this seed, size and kappa"
         if seed == REG["published_seed"] and REGISTERED_SIZE:
             base = json.load(open(os.path.join(REGDIR, "null_md5.json")))["files"]

@@ -6,6 +6,23 @@
  "target": 0.194,
  "judged": true,
  "not_judged_because": "",
+ "earlier_tests": {
+  "words": "Tests 6 and 6b failed at 10,000 people and stay failed. This is a second registration of the same planted effect, designed after them and with their diagnosis in hand (sandbox/planted_100k/REGISTRATION.md, sections 1 and 7). The statistic T that passed here asks a narrower question than those tests did and was built to be free of what made them fail; it is no verdict on them.",
+  "designed_after": "two failed recovery tests at 10,000 people (test 6 and test 6b) and with their diagnosis in hand; see 'closed_records'",
+  "tests_6_and_6b_by_the_registration": "Not carried over. They failed at 10,000 people and stay recorded as failed. Their place is taken by T; their quantities are printed at this size as a description, with no tolerance and no verdict.",
+  "closed_records": [
+   "sandbox/PLANTED_TESTS.md",
+   "sandbox/planted_tests.json",
+   "sandbox/null_md5.json",
+   "sandbox/PLANTED_AMENDMENTS.md",
+   "sandbox/planted_amendments.json",
+   "sandbox/planted_6b_results.json",
+   "sandbox/GEO_NOTE.md"
+  ]
+ },
+ "registration_notes": [
+  "registration_note_1.json"
+ ],
  "published_seed": 20080101,
  "other_seeds": [
   1,
@@ -102,8 +119,8 @@
    "id": 4,
    "result": "The three margins sum to more than the total",
    "paper_value": 1.6391752577319587,
-   "paper_text": "0.318 against 0.194",
-   "paper_page": "footnote 7, p. 189",
+   "paper_text": "0.097 + 0.130 + 0.091 = 0.318, our sum of Figure 1 panels B to D, against 0.194 in panel A; the paper says only that the three do not sum up to the total",
+   "paper_page": "Figure 1, p. 190; footnote 7, p. 189",
    "measured": "from rows 1 to 3",
    "pass_band": "sum / total between 1.3 and 2.0",
    "scored": true,
@@ -114,7 +131,12 @@
     1.0911,
     1.1467
    ],
-   "note": "(0.0658 + 0.0703 + 0.0806) / 0.1933; the paper: 0.318 / 0.194 = 1.64"
+   "note": "(0.0658 + 0.0703 + 0.0806) / 0.1933; from the paper's figures: (0.097 + 0.130 + 0.091) / 0.194 = 0.318 / 0.194 = 1.64, our sum and our ratio of Figure 1, panels A to D (p. 190); the paper prints neither 0.318 nor the ratio, and its footnote 7 (p. 189) says only that the three penalties do not sum up to the overall one",
+   "as_registered": {
+    "paper_text": "0.318 against 0.194",
+    "paper_page": "footnote 7, p. 189"
+   },
+   "corrected_by": "registration_note_1.json"
   },
   {
    "id": 5,

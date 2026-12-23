@@ -204,5 +204,66 @@
   "Check 5 (the value) belongs to the published seed. On the judgment seeds the key's value at year 10 with the same kappa is 0.1946, 0.1978, 0.2011 and 0.1958; seed 6 lies 0.0071 from the target of 0.194, outside the 0.005 that is asked of the published seed only.",
   "The quantities of the closed tests 6 and 6b are in described_not_tested for each seed: printed, never judged."
  ],
- "how": "For each seed in turn: one null and one planted build at 100,000 people through check_planted.py (which refuses a second planted build of a judgment seed before its judgment and a second judgment), T and the structure checks, a small extract for the untargeted table (runs/scratch_plant100k/extracts), then both builds deleted. Log: runs/scratch_plant100k/judgment/judgment.log."
+ "how": "For each seed in turn: one null and one planted build at 100,000 people through check_planted.py (which refuses a second planted build of a judgment seed before its judgment and a second judgment), T and the structure checks, a small extract for the untargeted table (runs/scratch_plant100k/extracts), then both builds deleted. Log: runs/scratch_plant100k/judgment/judgment.log.",
+ "earlier_tests": {
+  "words": "Tests 6 and 6b failed at 10,000 people and stay failed. This is a second registration of the same planted effect, designed after them and with their diagnosis in hand (sandbox/planted_100k/REGISTRATION.md, sections 1 and 7). The statistic T that passed here asks a narrower question than those tests did and was built to be free of what made them fail; it is no verdict on them.",
+  "designed_after": "two failed recovery tests at 10,000 people (test 6 and test 6b) and with their diagnosis in hand; see 'closed_records'",
+  "tests_6_and_6b_by_the_registration": "Not carried over. They failed at 10,000 people and stay recorded as failed. Their place is taken by T; their quantities are printed at this size as a description, with no tolerance and no verdict.",
+  "closed_records": [
+   "sandbox/PLANTED_TESTS.md",
+   "sandbox/planted_tests.json",
+   "sandbox/null_md5.json",
+   "sandbox/PLANTED_AMENDMENTS.md",
+   "sandbox/planted_amendments.json",
+   "sandbox/planted_6b_results.json",
+   "sandbox/GEO_NOTE.md"
+  ]
+ },
+ "corrections_after_review": {
+  "date": "2026-12-23",
+  "what": "Added after a review (a second AI pass and Codex). Every point was reproduced from the stored extracts first. No number that was in this file changed; no script mistake that changes a reported number was found. Old and new words: RESULTS.md, 'Corrections after review'.",
+  "what_the_test_could_catch": {
+   "tolerance": 0.012059341395154646,
+   "in_bootstrap_se_of_T_judgment_seeds": 4.46,
+   "mean_bootstrap_se_judgment_seeds": 0.0027014,
+   "as_share_of_gap_over_counterfactual_judgment_seeds": [
+    0.0678,
+    0.0667,
+    0.0663,
+    0.0677
+   ],
+   "T_seven_pairs_at_kappa_0.2329": {
+    "mean": 0.002403,
+    "se_of_the_mean": 0.000911,
+    "t": 2.64
+   },
+   "T_four_judgment_seeds": {
+    "mean": 0.001086,
+    "se_of_the_mean": 0.000573
+   },
+   "same_quantity_at_10000": "-0.0049, 'Not explained' (runs/research/recovery/VERDICT.md; not recomputed here)",
+   "words": "A plant that carried the gaps 6 percent wrong would have passed. The tolerance is a chosen rule of thumb: its formula adds the offset seen on the development seeds to three standard errors. The excess in T is small, statistically distinct from zero over seven pairs, unexplained, and of the opposite sign to 10,000 people."
+  },
+  "kappa_search": "Amendment 1's search (0.2 to 0.2525, stop 0.002), written after the development builds were seen; the value is 0.0007 from the target and would not have met the registered stop of 0.0005",
+  "T_and_6b_side_by_side": {
+   "T_judgment_seeds": [
+    -0.00018,
+    0.00238
+   ],
+   "T_all_seven": [
+    -0.00018,
+    0.00724
+   ],
+   "paired_minus_keys_plain_ratio_judgment_seeds": [
+    -0.01256,
+    -0.00608
+   ],
+   "paired_minus_keys_plain_ratio_all_seven": [
+    -0.01256,
+    -0.00442
+   ],
+   "words": "T is a narrower claim than tests 6 and 6b and easier to meet. Test 6b allowed 0.03 at 10,000 people; no verdict is drawn from that here, and the old tests stay failed."
+  },
+  "order_of_builds": "git proves the order of commits; that no planted population of 100,000 preceded the registration and that each judgment seed was built once rests on logs/ and on file times outside git"
+ }
 }

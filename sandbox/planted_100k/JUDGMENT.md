@@ -1,6 +1,6 @@
 # The planted child penalty at 100,000 people: the judgment
 
-Run on 23 December 2026, as registered in `REGISTRATION.md` (section 7), by an AI assistant working for the owner. The same for machines: `judgment.json` (a summary) and `judgment_T.json` (everything `check_planted.py` wrote, with the words of every structure check).
+Run on 23 December 2026, as registered in `REGISTRATION.md` (section 7), by an AI assistant working for the owner. One thing was not as registered, and it concerns `kappa` only: the search that found it (see "What was run"). Words were added the same day after a review; they are listed at the end. No number here changed. The same for machines: `judgment.json` (a summary) and `judgment_T.json` (everything `check_planted.py` wrote, with the words of every structure check).
 
 ## Verdict
 
@@ -11,6 +11,7 @@ The largest |T| is 0.0024 (seed 6), a fifth of the tolerance and less than one b
 ## What was run
 
 - `kappa` 0.2329, the calibrated value (`planted_calibrated.json`), the same on all four seeds. It was set on the answer key of the published seed alone.
+- **`kappa` was found by the search of `AMENDMENT_1.md`, not by the registered one**: bracket 0.2 to 0.2525 and a stop within 0.002 of the target, where the registration said 0.0 to 0.4 and 0.0005. The amendment was written after the development builds had been seen (the key's value and T at 0.2525) and committed before any calibration build. The key's value, 0.1933, is 0.0007 from the target: inside the registered acceptance of 0.005, but it would not have met the registered stop. Nothing was recalibrated after the judgment seeds were seen.
 - Tolerance 0.012059, from `tolerance.json`, committed before the calibration and not recomputed.
 - For each seed in turn: one null build and one planted build of 100,000 people, T with 500 bootstrap draws, the structure checks, then both builds deleted. Each judgment seed was built with the plant on once.
 - Command, once per seed: `check_planted.py <scratch> --registration 100k --T <seed> --planted sandbox/planted_100k/planted_calibrated.json --judgment --keep`. `--keep` left the pair in place for a few minutes so that the numbers of the untargeted table could be taken from it before it was deleted; those numbers were not read before the verdict.
@@ -60,9 +61,19 @@ The paired event-study penalty lies 0.006 to 0.013 below the key's plain ratio o
 ## What this does and does not say
 
 - It says the planted data carry the key's gaps through the benchmark's own estimator, on four populations that had not been built with the plant on.
-- It does not say the event study's penalty equals the key's value or the paper's 0.194. On a single population the event study reads 0.17 to 0.21 at year 10 (column "Event study, planted"), because the null population's own chance penalty (-0.009 to +0.034) is added to it.
+- It does not say the event study's penalty equals the key's value or the paper's 0.194. On a single population the event study reads 0.17 to 0.21 at year 10 (column "Event study, planted"), because the penalty the event study reads with the switch off (-0.009 to +0.034) is added to it. That penalty is not chance: over the seven seeds built it averages +0.017 (standard error 0.006).
+- **How much the test could have caught.** The tolerance of 0.01206 is 4.5 bootstrap standard errors of T (0.0027 on average on these seeds) and 6.6 to 6.8 percent of the planted gap as T sees it (a(gaps) / c(planted): 0.178, 0.181, 0.182, 0.178). A plant that carried the gaps 6 percent wrong would have passed.
+- **The tolerance is a chosen rule of thumb.** Its formula, fixed before the judgment, adds the mean T of the development seeds (0.0036) to three standard errors (3 x 0.0028), so an offset of the size already seen is tolerated by construction.
+- **T has a small excess that is not explained.** Over the seven pairs at `kappa` 0.2329 (three development, four judgment) T is +0.0021, +0.0072, +0.0031, -0.0002, +0.0005, +0.0024, +0.0017: mean +0.0024, standard error of the mean 0.0009, 2.6 standard errors from zero. On the four judgment seeds alone: mean +0.0011, standard error 0.0006. At 10,000 people the same quantity was -0.0049, also unexplained (`runs/research/recovery/VERDICT.md`): the opposite sign.
+- **T is a narrower claim than the tests that failed, and easier to meet.** It was designed after them so that what sank them cancels. The quantity of test 6b on these four seeds, paired minus the key's plain ratio, is -0.0126 to -0.0061 (table above); the old test allowed 0.03. No verdict is drawn from that: the registration forbids running 6b as a test at this size, and tests 6 and 6b stay failed.
+- **The plant moves wages among women; it removes none.** The key's value is a gap against what a mother would earn if she alone had no load, not a loss against the null population (`RESULTS.md`, "What the plant does to earnings").
+- **What proves the order.** Git proves the order of the commits. That each judgment seed was built with the plant on once, and only after the tolerance and the calibration were committed, rests on `logs/judgment.log` (seed 4 started 13:42:55, after the calibration commit of 13:41:35; no restart) and on file times in the scratch folder, which are outside git and could be changed.
 - This is the second registration of the same effect, designed after two failed tests and with their diagnosis in hand (`REGISTRATION.md`, section 1).
 
 ## Not done here
 
 The untargeted table, and checks 1 to 5 and 7 on the published seed at the calibrated `kappa`. Nothing is released: `sandbox/planted.json` still says `"on": false`.
+
+## Added after review, 23 December 2026
+
+Reproduced from the stored extracts before writing: the tolerance (0.0036112 + 3 x 0.0028161 = 0.0120593), T on all seven pairs (equal to the stored values to seven decimals), the bootstrap standard error of seed 6 (0.0028595), the null penalties and their mean. Changed in this file: the first paragraph, the second bullet of "What was run", and "What this does and does not say" (the words "chance penalty" replaced; six bullets added). The verdict, the tolerance, `kappa` and every number in the tables are as they were. Full list: `RESULTS.md`, "Corrections after review".

@@ -1,0 +1,154 @@
+{
+ "what": "sha256 of every small extract in runs/scratch_plant100k/extracts/ (outside the repository): the numbers taken from the pairs of populations before they were deleted. measure_planted.py --extracts reads an extract only if its sha256 is the one here.",
+ "made_on": "2026-12-23",
+ "honest_limit": "Made AFTER the judgment and the results, on a reviewer's finding. It pins the files against a later change; it does not prove where they came from or when they were made. The times are the files' own last-changed times on the drive, which can be changed.",
+ "folder": "runs/scratch_plant100k/extracts",
+ "count": 29,
+ "files": {
+  "T_rows_calibrated_seed_1_100000.csv.gz": {
+   "sha256": "c85c1ac788f3d23a2a6c99f89c1bb12332c2fcd6f066ed4bd762406eaf3cebf1",
+   "bytes": 1819564,
+   "last_changed": "2026-12-23T17:06:00"
+  },
+  "T_rows_calibrated_seed_20080101_100000.csv.gz": {
+   "sha256": "55ef34afaa4e5ad51cc9be3edc2a029a02f9a0071da1f7abf1a9b7890109e147",
+   "bytes": 1811953,
+   "last_changed": "2026-12-23T16:31:09"
+  },
+  "T_rows_calibrated_seed_3_100000.csv.gz": {
+   "sha256": "0d62e88d925dbfa9993f6e386944b64e6d6ec2aebcb4e43cb1e010e8a656d995",
+   "bytes": 1830848,
+   "last_changed": "2026-12-23T17:39:26"
+  },
+  "T_rows_seed_1_100000.csv.gz": {
+   "sha256": "683a5e645d5216b7ad2f544e29950015ce3f84a0ccc6249bf2bbccdc6c50c7d4",
+   "bytes": 1822597,
+   "last_changed": "2026-12-23T11:59:00"
+  },
+  "T_rows_seed_20080101_100000.csv.gz": {
+   "sha256": "047b292028cea98eda7b8554c1882b36250628c84ff3acd67e78116674527a56",
+   "bytes": 1815233,
+   "last_changed": "2026-12-23T11:25:29"
+  },
+  "T_rows_seed_3_100000.csv.gz": {
+   "sha256": "c90b9b20af57adc250224381d31bb1d8e5787583449ec683b4ee890decbe0866",
+   "bytes": 1834033,
+   "last_changed": "2026-12-23T12:31:12"
+  },
+  "T_rows_seed_4_100000.csv.gz": {
+   "sha256": "c095f4cf98f6eefb2bc7a8dbbcc0d8acbc8d6fb23db08baba80b6a5b4bd9e182",
+   "bytes": 1826330,
+   "last_changed": "2026-12-23T14:13:11"
+  },
+  "T_rows_seed_5_100000.csv.gz": {
+   "sha256": "2258b07da9a9543d7d3e9e8d14a2cc28af5542be64280935a78a915fefa1ee16",
+   "bytes": 1825000,
+   "last_changed": "2026-12-23T14:47:34"
+  },
+  "T_rows_seed_6_100000.csv.gz": {
+   "sha256": "9f1bf92e769a936a0ca55b3eca67fc783b3a4e40e9f8419ddc6341ee0c1f3d5e",
+   "bytes": 1816322,
+   "last_changed": "2026-12-23T15:21:29"
+  },
+  "T_rows_seed_7_100000.csv.gz": {
+   "sha256": "91857c8482321bf1fee2cabf6fad370810c806e2b02cecac3be039298a922570",
+   "bytes": 1828240,
+   "last_changed": "2026-12-23T15:56:35"
+  },
+  "calibrate_steps_100k.json": {
+   "sha256": "586c03f382705d3b15ecf3a779cd384c0931f3a1545438b594e151c2c1340e88",
+   "bytes": 13456,
+   "last_changed": "2026-12-23T13:41:28"
+  },
+  "calibrated_T_seed_1.json": {
+   "sha256": "5412b24e646b011f00f25a9f034f1a262674b960c1c5b70fb4c7380411758ddf",
+   "bytes": 3465,
+   "last_changed": "2026-12-23T17:08:48"
+  },
+  "calibrated_T_seed_20080101.json": {
+   "sha256": "234d1a59f2830328fdff4373448b783008fdfb31f4f625d66a30c01e7cc3d181",
+   "bytes": 3581,
+   "last_changed": "2026-12-23T16:33:51"
+  },
+  "calibrated_T_seed_3.json": {
+   "sha256": "c3f1e4a631bc9acdd4f27db19d8131eb2b691152345ef92b24990f2b2c36a651",
+   "bytes": 3472,
+   "last_changed": "2026-12-23T17:41:43"
+  },
+  "sandbox_json_calibrated_kappa_0.2329_seed_20080101.json": {
+   "sha256": "0bf7040f2eb5e6842b326b54ef5ca15915e296e395334ecb702e13a421119d1d",
+   "bytes": 410442,
+   "last_changed": "2026-12-23T13:41:28"
+  },
+  "sandbox_json_calibrated_planted_seed_1.json": {
+   "sha256": "7639eb76cb46001a1d4d276c2c3e5a92f5aa4a48d4a1e41c6126724f09b4433c",
+   "bytes": 411528,
+   "last_changed": "2026-12-23T17:10:34"
+  },
+  "sandbox_json_calibrated_planted_seed_20080101.json": {
+   "sha256": "eb6a39ad6f6b98393f2090544c6b71e01e881f17ee83c792230c866a50550c0b",
+   "bytes": 412175,
+   "last_changed": "2026-12-23T16:35:15"
+  },
+  "sandbox_json_calibrated_planted_seed_3.json": {
+   "sha256": "8b97941091ca0ee7ff750df68da1e5443bfd9d0cede54ef95b8c04d9ccc56be3",
+   "bytes": 410871,
+   "last_changed": "2026-12-23T17:42:45"
+  },
+  "sandbox_json_judgment_planted_seed_4.json": {
+   "sha256": "35e71784373e57ebe76f7505ab91dba05661895c395d60c31fb71752e666f9f0",
+   "bytes": 412024,
+   "last_changed": "2026-12-23T14:17:19"
+  },
+  "sandbox_json_judgment_planted_seed_5.json": {
+   "sha256": "23ddfc1beeb596f788b9198413ecc9e299b6ffae466407bf443404ff89ba36b5",
+   "bytes": 412265,
+   "last_changed": "2026-12-23T14:51:51"
+  },
+  "sandbox_json_judgment_planted_seed_6.json": {
+   "sha256": "a3ee733eb7e35796c1b763f1ac364f34af9cff67f7780a1e051fbf84c1129191",
+   "bytes": 411630,
+   "last_changed": "2026-12-23T15:25:32"
+  },
+  "sandbox_json_judgment_planted_seed_7.json": {
+   "sha256": "8976f91559e47daeb16b40d0961ae201004adcfe90bba5459f310bd98ea18b43",
+   "bytes": 412170,
+   "last_changed": "2026-12-23T16:00:35"
+  },
+  "untargeted_seed_1_100000.json": {
+   "sha256": "163f8ec240b7445dc4952321562676f6626bb991177b6caaa2f0a07ea84a5a1b",
+   "bytes": 12634,
+   "last_changed": "2026-12-23T17:10:33"
+  },
+  "untargeted_seed_20080101_100000.json": {
+   "sha256": "f534395a40d7b73a152ba658e83516fb6e5bab8eccc21766e2a576ec4bf8eb5b",
+   "bytes": 12646,
+   "last_changed": "2026-12-23T16:35:14"
+  },
+  "untargeted_seed_3_100000.json": {
+   "sha256": "0e4c2480dc22e9b59897f95d61084987a0ca01fff78a2db87e89f08a0481ea94",
+   "bytes": 12644,
+   "last_changed": "2026-12-23T17:42:45"
+  },
+  "untargeted_seed_4_100000.json": {
+   "sha256": "4a0af659ca7f01d01733e5df4945b4bf37e1c6f4bcf2e763590f4628f7ef6028",
+   "bytes": 12644,
+   "last_changed": "2026-12-23T14:17:19"
+  },
+  "untargeted_seed_5_100000.json": {
+   "sha256": "836921dea205a6132553c9806e8de21f7809ac1fcb2447c5d55b218dfeedec5f",
+   "bytes": 12639,
+   "last_changed": "2026-12-23T14:51:50"
+  },
+  "untargeted_seed_6_100000.json": {
+   "sha256": "a3164742be53a834c1013d6ae64e97233f9579817e884f5312359e57cf7199c3",
+   "bytes": 12667,
+   "last_changed": "2026-12-23T15:25:31"
+  },
+  "untargeted_seed_7_100000.json": {
+   "sha256": "2cff400f5320e4b242605720c1323765761e73171f9a179b3995e9cfa8965b73",
+   "bytes": 12643,
+   "last_changed": "2026-12-23T16:00:35"
+  }
+ }
+}

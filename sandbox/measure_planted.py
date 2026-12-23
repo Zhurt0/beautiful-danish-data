@@ -131,11 +131,40 @@ def main_100k():
     judged_seeds = [s for s in REG["judgment_seeds"] if str(s) in done]
     more = [s for s in REG["development_seeds"] if s != SEED] + (judged_seeds if len(judged_seeds) == len(REG["judgment_seeds"]) else [])
     waiting = [s for s in REG["judgment_seeds"] if s not in more]
+    if CP.REGISTERED_SIZE and (CP.generator_as_registered() or CP.estimator_hash_100k() != REG["estimator"]["sha256"]):
+        sys.exit(f"the generator or the event study is not the registered one, so nothing is measured under this registration: {CP.generator_as_registered() or 'designs.py'}")
+    # Extracts are numbers taken from pairs that no longer exist. They are taken only if their sha256 is the one pinned in
+    # planted_100k/extracts_sha256.json, and if the record of the pair they came from (judgment_T.json for a judgment seed,
+    # calibrated_T_seed_<seed>.json beside the extract for the others) says: this seed, size and kappa, the registered
+    # estimator, the registered generator. (Review of 23 December 2026: before, seed, size and kappa were all that was asked.)
+    pins = json.load(open(os.path.join(CP.REGDIR, "extracts_sha256.json")))["files"] if CP.REGISTERED_SIZE and os.path.exists(os.path.join(CP.REGDIR, "extracts_sha256.json")) else None
+
+    def pinned(f):
+        name = os.path.basename(f)
+        if pins is None or name not in pins or CP._sha(f) != pins[name]["sha256"]:
+            sys.exit(f"the extract {name} is not the file pinned in planted_100k/extracts_sha256.json: it is not read")
+
+    def pair_record(s, kept):
+        if s in REG["judgment_seeds"]:
+            rec = done.get(str(s))
+        else:
+            f = os.path.join(os.path.dirname(kept), f"calibrated_T_seed_{s}.json")
+            if not os.path.exists(f):
+                sys.exit(f"no record of the pair of seed {s} beside its extract ({os.path.basename(f)})")
+            pinned(f)
+            rec = json.load(open(f))
+        ok = rec and rec.get("built", True) and rec["seed"] == s and rec["people"] == CP.PEOPLE and rec["kappa"] == entry["value"] and rec["estimator_as_registered"] and not rec["generator_files_that_differ_from_the_registration"]
+        if not ok:
+            sys.exit(f"the record of the pair of seed {s} does not say this seed, size and kappa with the registered estimator and generator: its extract is not read")
+
     R = {}
     extracts = CP._arg("--extracts")   # a folder of numbers taken from pairs that were built, measured with one() and balanced() and deleted (untargeted_seed_<seed>_<people>.json)
     for s in [SEED] + more:
         kept = extracts and os.path.join(extracts, f"untargeted_seed_{s}_{CP.PEOPLE}.json")
         if kept and os.path.exists(kept):
+            if CP.REGISTERED_SIZE:
+                pinned(kept)
+                pair_record(s, kept)
             R[s] = json.load(open(kept))
             assert R[s]["seed"] == s and R[s]["kappa"] == entry["value"] and R[s]["people"] == CP.PEOPLE, f"the extract of seed {s} is of another seed, kappa or size"
             print(f"seed {s}: read from {kept}", flush=True)
@@ -157,10 +186,15 @@ def main_100k():
     vals = {1: ("participation", pub["participation"]), 2: ("hours", pub["hours"]), 3: ("rate", pub["rate"]), 5: ("flat", float(np.mean([R[s]["flat"] for s in all_seeds]))),
             6: ("mothers_birth_year", pub["mothers_birth_year"]), 7: ("fathers_birth_year", pub["fathers_birth_year"]), 8: ("step", pub["step"]), 9: ("fathers_long_run", pub["fathers_long_run"])}
     rows = []
+    notes = CP.registration_notes()
+    reworded = {int(i): dict(w, note_file=n["file"]) for n in notes for i, w in n.get("row_wording", {}).items()}   # words about the paper corrected in a dated note; bands and readings stay those of registration.json
     for t in U["rows"]:
         row = {k: t[k] for k in ("id", "result", "paper_value", "paper_text", "paper_page", "measured", "pass_band", "scored", "counts_as")}
         row.update(value=None, passed=None, other_seeds=None, note="")
         i = t["id"]
+        if i in reworded:
+            row["as_registered"] = {k: row[k] for k in ("paper_text", "paper_page")}
+            row.update({k: reworded[i][k] for k in ("paper_text", "paper_page")}, corrected_by=reworded[i]["note_file"])
         if i in vals:
             k, v = vals[i]
             row["value"], row["other_seeds"] = round(v, 4), spread(k)
@@ -188,7 +222,8 @@ def main_100k():
             v = (pub["participation"] + pub["hours"] + pub["rate"]) / total
             row["value"], row["passed"] = round(v, 4), bool(t["band_low"] <= v <= t["band_high"])
             row["other_seeds"] = [round(f(((r["participation"] + r["hours"] + r["rate"]) / r["key"]) for r in rest), 4) for f in (min, max)] if rest else None
-            row["note"] = f"({pub['participation']:.4f} + {pub['hours']:.4f} + {pub['rate']:.4f}) / {total:.4f}; the paper: 0.318 / 0.194 = 1.64"
+            row["note"] = (f"({pub['participation']:.4f} + {pub['hours']:.4f} + {pub['rate']:.4f}) / {total:.4f}; from the paper's figures: (0.097 + 0.130 + 0.091) / 0.194 = 0.318 / 0.194 = 1.64, "
+                           "our sum and our ratio of Figure 1, panels A to D (p. 190); the paper prints neither 0.318 nor the ratio, and its footnote 7 (p. 189) says only that the three penalties do not sum up to the overall one")
         else:
             row["note"] = {10: "not measured", 11: "absent: the population has no mechanism for it", 12: "cannot appear: the effect is a step per child, and the population has 18 years"}[i]
         if not judged_kappa:
@@ -202,6 +237,7 @@ def main_100k():
     why = "" if judged_kappa else (f"CODE TEST at {CP.PEOPLE:,} people: no row is judged" if not CP.REGISTERED_SIZE else f"kappa {entry['value']} is not the calibrated kappa of planted_100k/planted_calibrated.json: every row is printed, none is judged")
     res = {"what": "The results of the planted paper that were not aimed at, under sandbox/planted_100k/registration.json; written by measure_planted.py --registration 100k; do not edit.",
            "made_on": datetime.date.today().isoformat(), "people": CP.PEOPLE, "kappa": entry["value"], "target": entry["target"], "judged": bool(judged_kappa), "not_judged_because": why,
+           "earlier_tests": CP.earlier_tests(), "registration_notes": [n["file"] for n in notes],
            "published_seed": SEED, "other_seeds": more, "judgment_seeds_not_in_yet": waiting,
            "calibrated": {"value_on_the_answer_key": round(total, 4), "mothers": pub["mothers"], "other_seeds": spread("key")},
            "named_test": {"rows": U["named_test"]["rows"], "passes_if": U["named_test"]["passes_if"], "right_sign": sum(r["value"] > 0 for r in named), "in_band": sum(bool(r["passed"]) for r in named),
@@ -220,7 +256,7 @@ def main_100k():
     text = "\n".join(lines) + "\n\n" + ("" if nt["passed"] is None else f"The named test (rows 1 to 3: all three of the right sign and at least two in their band): **{'pass' if nt['passed'] else 'miss'}** ({nt['right_sign']} of the right sign, {nt['in_band']} in band).\n\n") + \
         "\n".join(f"- Row {r['id']}: {r['note']}." for r in rows + [extra] if r["note"]) + "\n"
     head = f"# The planted child penalty at {CP.PEOPLE:,} people: what the population shows\n\nWritten by `measure_planted.py --registration 100k` on {res['made_on']}; do not edit. Rows and bands: `registration.json`, fixed before any planted population of this size existed. " + (f"**{why}.** " if why else "") + \
-           f"Published seed {SEED}; other seeds {more}" + (f"; judgment seeds not in yet: {waiting}" if waiting else "") + f".\n\nAimed at: the earnings penalty at year 10, {entry['target']}. On the answer key of the published seed with kappa {entry['value']}: {total:.4f} ({pub['mothers']} mothers).\n\nNot aimed at:\n\n"
+           f"Published seed {SEED}; other seeds {more}" + (f"; judgment seeds not in yet: {waiting}" if waiting else "") + f".\n\n**{res['earlier_tests']['words']}**" + ("".join(f" Words about the paper in row {i} are those of `{w['note_file']}`, a dated correction beside the registration; the registration's own are kept in `untargeted_results.json`." for i, w in sorted(reworded.items()))) + f"\n\nAimed at: the earnings penalty at year 10, {entry['target']}. On the answer key of the published seed with kappa {entry['value']}: {total:.4f} ({pub['mothers']} mothers).\n\nNot aimed at:\n\n"
     open(target.replace("untargeted_results", "UNTARGETED_RESULTS").replace(".json", ".md"), "w").write(head + text + "\nLimits:\n\n" + "\n".join("- " + x for x in res["limits"]) + "\n")
     print(head + text)
 
