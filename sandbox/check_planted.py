@@ -428,7 +428,7 @@ def results_file(name):
 def wait_for_other_builds():
     """Only one build at a time on the machine from 50,000 people: wait while another generate.py runs."""
     while PEOPLE >= 50_000:
-        r = subprocess.run(["pgrep", "-fl", "generate.py"], capture_output=True, text=True).stdout.strip()
+        r = subprocess.run(["pgrep", "-fl", r"[Pp]ython[^ ]* /.*/sandbox/generate\.py$"], capture_output=True, text=True).stdout.strip()   # a Python running generate.py, not a shell that only names it
         if not r:
             return
         print("  another build is running; waiting a minute:", r.splitlines()[0][:120], flush=True)

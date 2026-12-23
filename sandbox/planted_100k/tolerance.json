@@ -1,0 +1,42 @@
+{
+ "what": "The tolerance of the recovery statistic T, from the formula fixed in sandbox/planted_100k/registration.json before any planted population of 100,000 people was built. Written by check_planted.py --registration 100k --tolerance; do not edit.",
+ "formula": "tolerance = min( |mean of T over the three development seeds| + 3 * (mean of the three bootstrap standard errors of T) , 0.02 ), with T and its standard error computed as registered on each development seed at 100,000 people with kappa 0.2525",
+ "date": "2026-12-23",
+ "people": 100000,
+ "kappa_of_the_development_builds": 0.2525,
+ "inputs": [
+  {
+   "seed": 20080101,
+   "T": 0.0019060633392687734,
+   "T_bootstrap_se": 0.0026864851525526027,
+   "bootstrap_draws": 500,
+   "women_at_event_time": 8706,
+   "key_value_reached": 0.2049
+  },
+  {
+   "seed": 1,
+   "T": 0.006057240909434391,
+   "T_bootstrap_se": 0.002764289686076054,
+   "bootstrap_draws": 500,
+   "women_at_event_time": 8679,
+   "key_value_reached": 0.2115
+  },
+  {
+   "seed": 3,
+   "T": 0.002870257906425478,
+   "T_bootstrap_se": 0.0029973791714831073,
+   "bootstrap_draws": 500,
+   "women_at_event_time": 8740,
+   "key_value_reached": 0.2088
+  }
+ ],
+ "mean_T": 0.003611187385042881,
+ "absolute_mean_T": 0.003611187385042881,
+ "mean_bootstrap_se": 0.0028160513367039217,
+ "multiplier": 3,
+ "before_the_cap": 0.012059341395154646,
+ "cap": 0.02,
+ "cap_binds": false,
+ "tolerance": 0.012059341395154646,
+ "judged": "|T| at most 0.012059341395154646 on each of the judgment seeds [4, 5, 6, 7]"
+}
