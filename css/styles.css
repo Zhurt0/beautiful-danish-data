@@ -738,6 +738,7 @@ html[lang^="zh"] .sb-card, html[lang^="zh"] .sb-card h3 { font-family: var(--zh-
 .dl-btn { display: inline-block; font-family: var(--sans); font-size: 0.86rem; font-weight: 700; color: #fff; background: var(--navy); border-radius: 999px; padding: 8px 18px; }
 .dl-btn:hover { background: var(--blue); color: #fff; }
 .dl-btn::before { content: "\2193\00a0"; }
+.dl-draft { display: inline-block; font-family: var(--sans); font-size: 0.86rem; color: var(--secondary-color); border: 1px dashed var(--border-color); border-radius: 4px; padding: 6px 12px; }
 
 /* Life course: a person walks down a road; the stops are the stages of a life */
 .life-intro { padding-bottom: 6px; }

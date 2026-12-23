@@ -2018,7 +2018,7 @@ EXPLORE_JS = """            <script>
 
 def thumb_datamark():
     """The sandbox's people as points of light on a sunflower spiral, the oldest in the middle: a still of the picture on its
-    page, with one point for about every eight people and gaps where they have died."""
+    page, with 1,400 points whatever the size and gaps where people have died."""
     L = SANDBOX["lights"]
     n, m, W, H, R = len(L["born"]), 1400, 420, 250, 112
     golden = math.pi * (3 - math.sqrt(5))
@@ -2083,8 +2083,21 @@ if SANDBOX:   # the Teaching page links to the Datamark download, so it exists o
     NAV_MAIN.append(("teaching.html", "Teaching"))
 SB_CODE = "https://github.com/Zhurt0/beautiful-danish-data/tree/main/sandbox"
 SB_COUNT = {8: "Eight", 9: "Nine", 10: "Ten", 11: "Eleven", 12: "Twelve", 13: "Thirteen", 14: "Fourteen", 15: "Fifteen", 16: "Sixteen", 17: "Seventeen", 18: "Eighteen", 19: "Nineteen", 20: "Twenty"}
+# ---- DRAFT: what the owner has still to confirm, all in this one place ----
+# The names of the two sizes (English, Chinese). They are proposed, not confirmed. Everywhere else the text says "the full version" and "the quick version".
+DM_FULL, DM_QUICK = ("Datamark 1.0", "Datamark 1.0"), ("Datamark quick", "Datamark 快速版")
+DM_FULL_N, DM_QUICK_N = 100_000, 10_000
+# Where the downloads will live is not decided. While an address is None the page prints a marked placeholder and no link.
+DM_LINKS = {"full": None, "quick": None, "dashboard": None}
+if SANDBOX and SANDBOX["start"] != DM_FULL_N:
+    raise SystemExit(f"data/sandbox.json describes a build of {SANDBOX['start']:,} people; the pages describe the full version of {DM_FULL_N:,}. Put the sandbox.json of a full build there.")
+# How the spread over Denmark came out (sandbox/geo_check.py on the full build), and the people of the municipalities on
+# 31 December 2008, counted from BEF200812 of the same build. Count these again when the build changes.
+_GEO = ROOT / "sandbox" / "geo_results.json"
+SB_GEO = json.loads(_GEO.read_text())["full"] if _GEO.exists() else None
+SB_SMALL = {"largest": 9384, "median": 790, "under100": 3, "under500": 21, "Læsø": 38, "Fanø": 60, "Samsø": 76}
+SB_GEO_REPORT = "https://github.com/Zhurt0/beautiful-danish-data/blob/main/sandbox/GEO_RESULTS.md"
 SB_LIMITS = [
-    "Nobody immigrates or emigrates, so the sandbox grows older than Denmark.",
     "{n} registers so far. Hospital visits and housing are not there yet, and firm accounts only in outline.",
     "Unemployment is laid over incomes that were drawn first. The totals follow the published tables, but benefit amounts are not modelled.",
     "The files start in 2008. Many papers use earlier years, and registers that ended before then, such as FAIN.",
@@ -2107,7 +2120,7 @@ SB_BENCH = [
     ("firm-movers", "Wages of people who change workplace, by the pay level of the workplace left and joined",
      "A new workplace. Moving to a better-paying workplace raises wages no more than moving to a worse-paying one."),
     ("job-loss", "Earnings and prescriptions around the loss of a long-held job",
-     "A lost job. Earnings do not drop when the job is lost. The slow drift in this town is chance: averaged over 20 towns, earnings move by less than 5%."),
+     "A lost job. Earnings do not drop when the job is lost. The slow drift is chance: averaged over 20 populations built with other seeds, earnings move by less than 5%."),
     ("bunching", "Number of wage earners around the top-tax threshold",
      "The top-tax threshold. Wage earners do not bunch at it."),
 ]
@@ -2115,23 +2128,23 @@ SB_BENCH = [
 
 SB_NAME = "Datamark"   # the sandbox's own name, with a subtitle in English and in Danish
 SB_SUB, SB_SUB_DA = "The parallel universe of DST's registers", "DST-registrenes parallelunivers"
-# The picture at the top: every person a point of light on a sunflower spiral, in order of birth, so the oldest sit in the
-# middle and each year's newborns form the rim. The years play once; a click plays them again.
+# The picture at the top: one person in ten a point of light on a sunflower spiral, in order of birth, so the oldest sit in
+# the middle and each year's newborns form the rim; with every person of the full version the disc would be solid. The
+# number under it counts everybody (data-n). The years play once; a click plays them again.
 SB_LIGHTS_JS = """    <script>
     (function () {
         var c = document.getElementById('sb-lights');
         if (!c || !c.getContext) return;
         var born = c.getAttribute('data-born'), gone = c.getAttribute('data-gone'), n = born.length, y0 = +c.getAttribute('data-y0');
         var year = document.getElementById('sb-lights-year'), count = document.getElementById('sb-lights-n');
-        var ctx = c.getContext('2d'), last = 0, timer = null, golden = Math.PI * (3 - Math.sqrt(5));
-        for (var i = 0; i < n; i++) last = Math.max(last, parseInt(born[i], 36));
+        var people = c.getAttribute('data-n').split(','), last = people.length - 1;
+        var ctx = c.getContext('2d'), timer = null, golden = Math.PI * (3 - Math.sqrt(5));
         function draw(t) {
-            var size = c.width, mid = size / 2, R = mid - 16, alive = 0;
+            var size = c.width, mid = size / 2, R = mid - 16;
             ctx.clearRect(0, 0, size, size);
             for (var i = 0; i < n; i++) {
                 var b = parseInt(born[i], 36), g = parseInt(gone[i], 36);
                 if (b > t || (g && g <= t)) continue;
-                alive++;
                 var r = R * Math.sqrt((i + 0.5) / n), a = i * golden, fresh = b === t && t > 0;
                 ctx.globalAlpha = fresh ? 1 : 0.35 + 0.5 * ((i * 7919) % 97) / 96;
                 ctx.fillStyle = fresh ? '#E66A57' : i % 5 ? '#4967AA' : '#242E70';
@@ -2140,7 +2153,7 @@ SB_LIGHTS_JS = """    <script>
                 ctx.fill();
             }
             year.textContent = y0 + t;
-            count.textContent = alive.toLocaleString('en-US');
+            count.textContent = (+people[t]).toLocaleString('en-US');
         }
         function play() {
             var t = 0;
@@ -2255,7 +2268,7 @@ SB_SIZE = {"1": "1 job", "2-4": "2 to 4", "5-9": "5 to 9", "10-19": "10 to 19", 
 
 
 def sb_firms(S):
-    """Three cards of bars for the firm side of the town: a bar for the sandbox and a tick for Denmark on the same scale,
+    """Three cards of bars for the firm side: a bar for the sandbox and a tick for Denmark on the same scale,
     with both numbers written out, so every row can be read without the colours."""
     F = S["firms"]
 
@@ -2275,10 +2288,43 @@ def sb_firms(S):
     return f"""    <section class="section" id="firms">
         <div class="container">
             <h2 class="section-title">Jobs, workplaces and firms</h2>
-            <p class="blurb">The firm side of the town: every job links a person to a workplace and a firm, in <code>IDAN</code>, <code>IDAS</code>, <code>FIRM</code> and, month by month, <code>BFL</code>. A bar is the sandbox, counted from its own files; the tick is Denmark, from Statistics Denmark's published tables.</p>
+            <p class="blurb">Every job links a person to a workplace and a firm, in <code>IDAN</code>, <code>IDAS</code>, <code>FIRM</code> and, month by month, <code>BFL</code>. A bar is the sandbox, counted from its own files; the tick is Denmark, from Statistics Denmark's published tables.</p>
             <div class="sb-grid">
 {cards}            </div>
-            <p class="note">Firms in a town of {S['start']:,} people are small, and small firms sell less per employee, so turnover per full-time employee lies below Denmark's in manufacturing and trade. Jobs by industry are main jobs at the end of November. Public sector, education and health are left out of the turnover chart, because the published turnover covers only the private firms there, and finance has no published turnover. Denmark's numbers are from StatBank tables LBESK20 (employees by industry), ERHV3A (jobs by size of workplace, all its years together) and GF3 (firms' turnover and full-time employees).</p>
+            <p class="note">Turnover per full-time employee lies below Denmark's. One reason is size: firms with 100 or more full-time employees have 36% of all full-time employees here and 61% in Denmark (2021), and in manufacturing and transport such firms sell more per employee. Jobs by industry are main jobs at the end of November. Public sector, education and health are left out of the turnover chart, because the published turnover covers only the private firms there, and finance has no published turnover. Denmark's numbers are from StatBank tables LBESK20 (employees by industry), ERHV3A (jobs by size of workplace, all its years together) and GF3 (firms' turnover and full-time employees).</p>
+        </div>
+    </section>
+"""
+
+
+def dm_link(key):
+    """A download, or the placeholder that stands where it will be while DM_LINKS has no address for it."""
+    what = {"full": DM_FULL, "quick": DM_QUICK, "dashboard": ("The numbers behind the charts", "图表背后的数字")}[key]
+    if DM_LINKS[key]:
+        label = zh_dyn("{what} for Stata", {"what": what[0]}, {"what": what[1]}) if key != "dashboard" else what[0]
+        return f'<a class="dl-btn" href="{DM_LINKS[key]}">{label}</a>'
+    return '<span class="dl-draft">' + zh_dyn("[Draft: download to come: {what}]", {"what": what[0]}, {"what": what[1]}) + "</span>"
+
+
+def sb_places():
+    """How the people are spread over the 98 municipalities, what the smallest ones hold, and what is not as in Denmark."""
+    if not SB_GEO:
+        return ""
+    v = {(r["id"], r["year"]): r for r in SB_GEO["rows"]}   # the jobs of "2025" are those of November 2023, the last year of IDAS
+    n, t = SB_SMALL, SB_GEO["summary"]
+    out_, pairs, o0, o1 = v["work_outside_kom", 2025], v["work_pairs_filled", 2025], v["origin_level", 2008], v["origin_level", 2025]
+    return f"""    <section class="section" id="places">
+        <div class="container">
+            <h2 class="section-title">Spread over Denmark</h2>
+            <p class="blurb">One made-up person stands for about 55 residents. Every municipality gets its published share of people of each age, and people move and travel to work between municipalities as the published tables say: in {out_['data_year']}, {out_['sandbox']:.1f}% of those with a job worked outside the municipality they live in, against {out_['published']:.1f}% in Denmark. Of {sum(t.values())} values tested against limits fixed before the first build, {t['pass']} pass and {t['miss']} miss; the misses are the first two points below. <a href="{SB_GEO_REPORT}" target="_blank" rel="noopener">All the results</a> are on GitHub.</p>
+            <p class="blurb">Some municipalities have very few people. At the end of 2008 Copenhagen has {n['largest']:,} and the median municipality {n['median']}; {n['under500']} have fewer than 500 and {n['under100']} fewer than 100: Læsø {n['Læsø']}, Fanø {n['Fanø']} and Samsø {n['Samsø']}. Use the small ones to test that your code runs. A number computed for one of them means nothing. In the quick version they are ten times smaller, and Læsø is empty in 2020 and 2021.</p>
+            <h3 class="sb-h3">What will not be as in Denmark</h3>
+            <ul class="sb-limits">
+                <li>Flows between two municipalities. Most pairs of a home and a work municipality are empty: {pairs['sandbox']:,.0f} of 9,506 have a commuter in {pairs['data_year']}, against {pairs['published']:,.0f} in Denmark.</li>
+                <li>Migration. Nobody immigrates or emigrates, so the population does not grow and grows older than Denmark&#x27;s. Immigrants and descendants fall from {o0['sandbox']:.1f}% in 2008 to {o1['sandbox']:.1f}% in 2025, while in Denmark they rise from {o0['published']:.1f}% to {o1['published']:.1f}%.</li>
+                <li>Local character. The industry of a workplace is drawn for the whole country, and every municipality has two made-up institutions at each level of education, whatever its size.</li>
+                <li>Families and places. A move does not take account of relatives, so families drift apart over the years. There are no addresses and no parishes.</li>
+            </ul>
         </div>
     </section>
 """
@@ -2287,42 +2333,50 @@ def sb_firms(S):
 def build_sandbox():
     S = SANDBOX
     y0, y1 = S["years"]
-    sb_note = zh_dyn('The sandbox has only {start} people, so its lines jump from year to year, most in the smaller areas. Nobody moves in from abroad, so it grows older than Denmark, with fewer births and more deaths per 1,000 people in the later years. Employment is a job at the end of November or a firm of one\'s own. Unemployment is full-time unemployment, with people in activation counted, over the people in work and the unemployed. Both lines end in 2024, where the job file <code>IDAN</code> and the unemployment file <code>IDAP</code> end, as the real ones do. <a href="files/sandbox/dst-sandbox-v{version}-dashboard.csv" download>The numbers behind the charts</a>.',
-                     {"start": f"{S['start']:,}", "version": S["version"]})
+    sb_note = ('Births, deaths and marriages jump more from year to year than in Denmark, most in the smaller areas. Nobody moves in from abroad, so the sandbox grows older than Denmark, with fewer births and more deaths per 1,000 people in the later years. '
+               'Employment is a job at the end of November or a firm of one\'s own. Unemployment is full-time unemployment, with people in activation counted, over the people in work and the unemployed. Both lines end in 2024, where the job file <code>IDAN</code> and the unemployment file <code>IDAP</code> end, as the real ones do.')
     n_years = y1 - y0 + 1
     ev = {k: sum(r[k] for r in S["by_year"]) for k in S["by_year"][0] if k != "year"}
     rows_all = sum(S["rows"].values())
     stats = [(f"{S['start']:,}", "People at the start"), (f"{S['people_ever']:,}", "People in all"), (str(n_years), "Years"), (str(S["n_files"]), "Files"), (f"{rows_all:,}", "Rows")]
     st = "".join(f"<div><dt>{e(l)}</dt><dd>{v}</dd></div>" for v, l in stats)
+    sizes = zh_dyn("There are two sizes: {full}, with {n_full} people, and {quick}, with {n_quick}, for a fast first run. The files have the same names and variables, but the people are others: never combine the two.",
+                   {"full": DM_FULL[0], "n_full": f"{DM_FULL_N:,}", "quick": DM_QUICK[0], "n_quick": f"{DM_QUICK_N:,}"}, {"full": DM_FULL[1], "quick": DM_QUICK[1]})
+    ver = zh_dyn('Version {version}: {files} Stata files, {mb} MB. The <a href="{code}" target="_blank" rel="noopener">code that makes them</a> is on GitHub.',
+                 {"version": S["version"], "files": S["n_files"], "mb": S["stata"]["zip_mb"], "code": SB_CODE})
     out = head(
         f"{SB_NAME} | Beautiful Danish Data",
-        f"{SB_NAME}, the parallel universe of DST's registers: a made-up population of 10,000 people in files shaped like Statistics Denmark's research registers, for writing the first version of code that will then run on the real data.",
+        f"{SB_NAME}, the parallel universe of DST's registers: {S['start']:,} made-up people spread over all 98 Danish municipalities, in files shaped like Statistics Denmark's research registers, for writing the first version of code that will then run on the real data.",
         "sandbox.html",
     )
     out += nav("sandbox.html")
     L = S["lights"]
-    jump = "".join(f'<a href="#{i}">{e(l)}</a>' for i, l in (("fit", "Next to Denmark"), ("firms", "Jobs and firms"), ("lives", "One person"), ("files", "The files"), ("usage", "What papers use"), ("code", "Against real code"), ("limits", "Limits")) if i != "code" or SB_LOOP)
+    one_in = 10
+    born, gone = L["born"][::one_in], L["gone"][::one_in]
+    counts = ",".join(str(x) for x in [S["start"]] + [r["population"] for r in S["by_year"]])
+    jump = "".join(f'<a href="#{i}">{e(l)}</a>' for i, l in (("fit", "Next to Denmark"), ("places", "Municipalities"), ("firms", "Jobs and firms"), ("lives", "One person"), ("files", "The files"), ("usage", "What papers use"), ("code", "Against real code"), ("limits", "Limits")) if i != "code" or SB_LOOP)
     out += f"""    <section class="hero sb-hero">
         <div class="container hero-grid">
             <div class="hero-text intro">
                 <h2 class="hero-title sb-name" translate="no"><em>{SB_NAME[:4]}</em>{SB_NAME[4:]}</h2>
                 <p class="sb-sub">{e(SB_SUB)}</p>
-                <p class="hero-lead">Datamark is where the first version of your code gets written. The real registers can only be opened on Statistics Denmark's research machines, so this is a made-up town of {S['start']:,} people living through {y0} to {y1}, written out in files with the real dataset names, variable names and codes. Write and test your code here, on your own or with an AI assistant, then take the code to the research machine and run it on the real data.</p>
-                <p class="dl"><a class="dl-btn" href="files/sandbox/dst-sandbox-v{S['version']}-stata.zip" download>Download for Stata</a></p>
-                <p class="muted sb-ver">Version {S['version']}: {S['n_files']} Stata files, {S['stata']['zip_mb']} MB. The <a href="{SB_CODE}" target="_blank" rel="noopener">code that makes them</a> is on GitHub.</p>
+                <p class="hero-lead">Datamark is where the first version of your code gets written. The real registers can only be opened on Statistics Denmark's research machines, so Datamark is {S['start']:,} made-up people, spread over all 98 Danish municipalities in proportion to the real population and living through {y0} to {y1}, written out in files with the real dataset names, variable names and codes. Write and test your code here, on your own or with an AI assistant, then take the code to the research machine and run it on the real data.</p>
+                <p class="dl">{dm_link("full")} {dm_link("quick")}</p>
+                <p class="muted sb-ver">{sizes}</p>
+                <p class="muted sb-ver">{ver}</p>
                 <dl class="stats sb-stats">{st}</dl>
                 <p class="note">Nobody in these files exists, and results from them say nothing about Denmark. The simulation runs on published StatBank tables only; no microdata were used.</p>
             </div>
             <div class="sb-town">
-                <canvas id="sb-lights" width="1400" height="1400" role="img" aria-label="The people of the sandbox as points of light, year by year" title="Play again" data-born="{L['born']}" data-gone="{L['gone']}" data-y0="{y0 - 1}"></canvas>
+                <canvas id="sb-lights" width="1400" height="1400" role="img" aria-label="The people of the sandbox as points of light, year by year" title="Play again" data-born="{born}" data-gone="{gone}" data-n="{counts}" data-y0="{y0 - 1}"></canvas>
                 <p class="sb-town-read"><b id="sb-lights-year">{y1}</b> <span id="sb-lights-n">{S['by_year'][-1]['population']:,}</span> people</p>
-                <p class="sb-town-cap">Each light is one person: the oldest in the middle, newborns at the rim. A light goes out when the person dies.</p>
+                <p class="sb-town-cap">Each light is a person, and one person in {one_in} is shown: the oldest in the middle, newborns at the rim. A light goes out when the person dies.</p>
             </div>
         </div>
     </section>
     <section class="section sb-after">
         <div class="container">
-            <p class="sb-sum">Over the {n_years} years the town sees {ev['births']:,} births, {ev['deaths']:,} deaths, {ev['weddings']:,} weddings, {ev['divorces']:,} divorces and {ev['moves']:,} moves between municipalities, and people change workplace {ev['job_changes']:,} times and redeem {ev['prescriptions']:,} prescriptions.</p>
+            <p class="sb-sum">Over the {n_years} years there are {ev['births']:,} births, {ev['deaths']:,} deaths, {ev['weddings']:,} weddings, {ev['divorces']:,} divorces and {ev['moves']:,} moves between municipalities, and people change workplace {ev['job_changes']:,} times and redeem {ev['prescriptions']:,} prescriptions.</p>
             <p class="sb-jump">{jump}</p>
         </div>
     </section>
@@ -2334,9 +2388,10 @@ def build_sandbox():
             <h2 class="section-title">How close to Denmark</h2>
             <p class="blurb">Each chart shows the sandbox, counted from its own files, next to Denmark, from Statistics Denmark's published tables. Pick a type of municipality (Statistics Denmark's five groups, from urban to rural) or a region to split the country.</p>
 {sb_dashboard(S)}            <p class="note">{sb_note}</p>
+            <p>{dm_link("dashboard")}</p>
             <details class="defs sb-more">
                 <summary>More comparisons</summary>
-                <p class="muted">The town starts as a scaled copy of Denmark on 1 January {y0} and then runs on its own. Incomes are in thousand kroner.</p>
+                <p class="muted">The population starts as a scaled copy of Denmark on 1 January {y0} and then runs on its own. Incomes are in thousand kroner.</p>
                 <div class="table-wrap">
                 <table class="sb-fit">
                     <thead><tr><th>Measure</th><th>When</th><th>Sandbox</th><th>Denmark</th></tr></thead>
@@ -2375,7 +2430,7 @@ def build_sandbox():
                 </div>
             </div>
 """
-    out += sb_firms(S)
+    out += sb_places() + sb_firms(S)
     out += f"""    <section class="section" id="lives">
         <div class="container">
             <h2 class="section-title">Follow one person</h2>
@@ -2460,14 +2515,14 @@ def build_sandbox():
         code = f"""    <section class="section" id="code">
         <div class="container">
             <h2 class="section-title">Against real code</h2>
-            <p class="blurb">The test of a sandbox is whether code written for the real registers runs on it. The code that builds the data of {K['papers']} papers on this site was read line by line and checked against the files. It was read, not run: Stata and SAS are not available here.</p>
+            <p class="blurb">The test of a sandbox is whether code written for the real registers runs on it. The code that builds the data of {K['papers']} papers on this site was read line by line and checked against the files. It was read, not run. These checks, and the four designs below, were made on earlier versions with 10,000 people (0.9 and 0.7.1) and have not been made again for this one.</p>
             <dl class="stats sb-stats sb-code">{kst}</dl>
             <p class="blurb">No script runs to its end yet. The usual first stop is a file from before {y0} or a variable under an older name. About half the conditions never fire, because the sandbox has no duplicates, no missing values and none of the odd codes that cleaning code is written for. The next versions work on these gaps.</p>
             <h3 class="sb-h3">Four designs, nothing planted</h3>
-            <p class="blurb">Four well-known research designs were run on the town as it is. Apart from parental leave around a birth, no effect has been built in, so each should find nothing lasting. If your own code finds an effect, it is chance.</p>
+            <p class="blurb">Four well-known research designs were run on the made-up people as they are. Apart from parental leave around a birth, no effect has been built in, so each should find nothing lasting. If your own code finds an effect, it is chance.</p>
             <div class="sb-bench">
 {figs}            </div>
-            <p class="note">The reading of the code is imperfect: in a check of 101 sampled facts 94 were right, and about one in five of the cleaning steps in the code were missed. The <a href="{SB_REPORT}" target="_blank" rel="noopener">full report</a> has the tables and the same figures averaged over 20 towns built with other seeds.</p>
+            <p class="note">The reading of the code is imperfect: in a check of 101 sampled facts 94 were right, and about one in five of the cleaning steps in the code were missed. The <a href="{SB_REPORT}" target="_blank" rel="noopener">full report</a> has the tables and the same figures averaged over 20 populations built with other seeds.</p>
         </div>
     </section>
 """
@@ -2505,8 +2560,8 @@ def build_sandbox():
 
 # ---------- Teaching: classroom exercises on Datamark ----------
 TEACH_DIR = "files/teaching/"
-TEACH_DESC = "Classroom exercises that rebuild well-known papers on Danish register data with Datamark, a made-up town in files shaped like the research registers of Statistics Denmark. The first exercise is the child penalty."
-TEACH_WARNING = "Datamark is a made-up town. Nobody in it exists. What you find in it is not evidence about Denmark. The exercise teaches the method; the paper tells you the result."
+TEACH_DESC = "Classroom exercises that rebuild well-known papers on Danish register data with Datamark, a made-up population in files shaped like the research registers of Statistics Denmark. The first exercise is the child penalty."
+TEACH_WARNING = "Datamark is made up. Nobody in it exists. What you find in it is not evidence about Denmark. The exercise teaches the method; the paper tells you the result."
 # One entry per exercise. Text fields are HTML and are written to the page as they are; each is one key in data/zh.json (keep apostrophes out of them).
 # "files" are looked for in files/teaching/<key>/ and a button is shown only for a file that is there.
 # "box" is the version of Datamark that the check numbers in the handout belong to.
@@ -2519,7 +2574,7 @@ TEACHING = [
         "rows": [
             ("Method", "An event study. For each parent, years are counted from the birth of the first child: year 0 is the year of the birth, year &minus;1 the year before. Earnings in each of these years are compared with year &minus;1, for mothers and for fathers apart, after taking out what age and the calendar year explain (equation 1, pp. 187&ndash;188). The child penalty is the gap that opens between fathers and mothers, as a share of what mothers would have earned without the child (equation 2, p. 188)."),
             ("Registers used", "<code>BEF</code>, the population register: who is whose child, dates of birth, sex. <code>IND</code>, the income register: wages of the year before tax (<code>LOENMV_13</code>)."),
-            ("Not as in the paper", "The paper has all of Denmark and keeps only parents who are seen in every year from 5 before the birth to 10 after (p. 187). A town of 10,000 people is too small for that rule, so the exercise uses every year it has for each parent. The handout lists the other differences."),
+            ("Not as in the paper", "The paper has all of Denmark and keeps only parents who are seen in every year from 5 before the birth to 10 after (p. 187). The exercise was written for a version of 10,000 people, too few for that rule, so it uses every year it has for each parent. The handout lists the other differences."),
             ("What to expect", "Not the paper&rsquo;s result, unless the version of Datamark you use says that this result was put into it. A box in the handout says what its version shows and gives numbers to check your code against."),
             ("Time", "90 minutes in class, and half a page of writing as homework."),
             ("You need", "Stata, a first course in regression, and the Datamark download."),
@@ -2537,12 +2592,12 @@ def build_teaching():
     out += f"""    <section class="section intro">
         <div class="container">
             <h2 class="section-title">Teaching</h2>
-            <p>This part of the site is for the classroom. Each exercise takes one well-known paper on Danish register data and asks students to rebuild its main result with their own code. They do this on <a href="sandbox.html">Datamark</a>, the made-up town of this site, because the real registers can only be opened at Statistics Denmark. It is for teachers of applied economics, and for students who want to learn how register data are used before they have access to them.</p>
+            <p>This part of the site is for the classroom. Each exercise takes one well-known paper on Danish register data and asks students to rebuild its main result with their own code. They do this on <a href="sandbox.html">Datamark</a>, the made-up population of this site, because the real registers can only be opened at Statistics Denmark. It is for teachers of applied economics, and for students who want to learn how register data are used before they have access to them.</p>
             <p class="note">{TEACH_WARNING}</p>
         </div>
     </section>
 """
-    data = f'<a class="dl-btn" href="files/sandbox/dst-sandbox-v{S["version"]}-stata.zip" download>The data: Datamark for Stata</a>'
+    data = dm_link("full") + " " + dm_link("quick")
     for n, x in enumerate(TEACHING, 1):
         rows = "".join(f"<div><dt>{label}</dt><dd>{text}</dd></div>" for label, text in x["rows"])
         files = "".join(f'<a class="dl-btn" href="{TEACH_DIR}{x["key"]}/{name}" download>{label}</a>'
@@ -2558,11 +2613,11 @@ def build_teaching():
                 </dl>
             </div>
             <p class="dl">{files}{data}</p>
-            <p class="muted">The data are the same files as on the Sandbox page: version {S['version']}, {S['stata']['zip_mb']} MB. The check numbers in the handout are for version {x['box']}; on another version your numbers will differ.</p>
+            <p class="muted">The data are the same files as on the Sandbox page. The check numbers in the handout are for version {x['box']}, with 10,000 people; on any other version or size your numbers will differ.</p>
         </div>
     </section>
 """
-    out += """    <section class="section" id="course">
+    out += f"""    <section class="section" id="course">
         <div class="container">
             <h2 class="section-title">How to use this in a course</h2>
             <p class="blurb">An exercise fills one session of 90 minutes: about 60 for the code and 20 for the discussion. Students get a handout, a Stata file that loads the data and leaves four steps for them to write, and the Datamark download. The file stops with a message at the first step that is not finished or not right. They hand in their code file, which must run from the raw files to the figure, the figure, and half a page on what they found, how sure they are, and where their steps differ from the paper.</p>
@@ -2574,7 +2629,7 @@ def build_teaching():
             <h2 class="section-title">What Datamark can and cannot show</h2>
             <p class="blurb">Datamark is made up. Its people, their children, their jobs and their wages are written by a computer program that was given published tables of Statistics Denmark. No data about real people were used.</p>
             <p class="blurb">An effect is in Datamark only if the program put it there. The <a href="sandbox.html">Sandbox page</a> says what the current version holds. Finding such an effect is a good sign for your code, not proof that it is right. It tells you nothing about Denmark: for that, read the paper.</p>
-            <p class="blurb">The town is also small. With 10,000 people an estimate moves a lot by chance, and an effect can be hard to see even when it is there. Saying how sure you are is part of every exercise.</p>
+            <p class="blurb">Datamark is also much smaller than Denmark. An estimate moves by chance, most of all in the quick version of {DM_QUICK_N:,} people, and an effect can be hard to see even when it is there. Saying how sure you are is part of every exercise.</p>
         </div>
     </section>
 """

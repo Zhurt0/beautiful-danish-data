@@ -1,10 +1,16 @@
-# DST sandbox, version 0.12.0-dev (a development build, not released)
+# Datamark, version 0.12.0-dev (a development build, not released)
 
-A made-up population of 10,000 people, written out as files shaped like Statistics Denmark's research registers.
-Nobody in these files exists. The point is to let you write and test code against files with the real dataset names,
-variable names and codes before you sit at the research machine.
+Datamark is 100,000 made-up people, spread over all 98 Danish municipalities in proportion to the real population and
+living through 2008 to 2025, written out as files shaped like Statistics Denmark's research registers. Nobody in these
+files exists. The point is to let you write and test code against files with the real dataset names, variable names and
+codes before you sit at the research machine.
 
-Do not use the sandbox to learn about Denmark. Results from it mean nothing.
+There are two sizes, the full version of 100,000 and a quick version of 10,000 for a fast first run. File names,
+variables and codes are the same; the people are others, so never combine the two. The files that come with this text
+are a build of 10,000 people. (Names, proposed and not confirmed: Datamark 1.0 for the full version, Datamark quick
+for the quick one. Where the downloads will be is not decided: DRAFT, to be written here.)
+
+The text below calls it the sandbox. Do not use it to learn about Denmark. Results from it mean nothing.
 
 ## What is in the zip
 
@@ -52,7 +58,7 @@ The Stata download holds the same content as `.dta` files, shaped the way most r
 names in lower case, one file per register and year named `bef2008.dta`, `ind2008.dta` and so on, dates as Stata
 daily dates, and text or numbers as described under "Checked against real code".
 
-## Urban and rural
+## Spread over Denmark
 
 `kom.csv` (`kom.dta`) gives each municipality's group in Statistics Denmark's classification of municipalities
 (`KOMGRP`: 1 capital, 2 metropolitan, 3 provincial, 4 commuter, 5 rural). Merge it on `KOM` to split anything into urban
@@ -93,13 +99,42 @@ worked outside the home municipality in 2016 and 2023 against 43.1% and 44.7% in
 region border against 9.2% and 9.8%, and the correlation of the flows between municipalities was 0.976 and 0.974
 against floors of 0.977 and 0.980). Those builds were never published. After the review the same six are 41.8% and
 44.4%, 8.7% and 9.7%, 0.9901 and 0.9900.
+### Municipalities with very few people
+
+Every one of the 98 municipalities has people in every year of the full version. At the end of 2008 Copenhagen has
+9,384 and the median municipality 790; 21 have fewer than 500 and three fewer than 100 (Læsø 38, Fanø 60, Samsø 76).
+At the end of 2025 it is 22 and four (Læsø 28, Fanø 54, Samsø 63, Ærø 95), and Læsø has 25 people at its lowest, in
+2024. Use the small ones to test that your code runs on them; a number computed for one of them means nothing. In the
+quick version Læsø, Fanø and Samsø have fewer than ten people each, and Læsø has nobody at the end of 2020 and 2021.
+Christiansø, which belongs to no municipality, has nobody.
+
+### What will not be as in Denmark
+
+- **Scale.** One made-up person stands for about 55 residents (5,475,791 on 1 January 2008, FOLK1A). A small
+  municipality is not a labour market, and whole households move, so small places jump from year to year.
+- **Pairs of municipalities.** Most of the 9,506 pairs of a home and a work municipality are empty in any year. The share
+  who work outside their municipality or region can be used (44.4% and 9.7% in 2023, against 44.7% and 9.8%); the flow
+  between two municipalities cannot.
+- **Migration.** Nobody immigrates or emigrates. Denmark grew by 10% from 2008 to 2026 (FOLK1A); the sandbox does not grow
+  (99,351 people at the end of 2025), and it grows older faster. Immigrants and descendants fall from 6.9% to 6.2%,
+  while in Denmark they rise from 9.5% to 16.8%; only where they live is steered.
+- **Industries have no map.** The industry of a workplace is drawn for the whole country.
+- **Parishes and addresses** do not exist. `FOEDREG_KODE` holds a municipality, and everyone born before 2008 was "born"
+  where they lived at the start.
+- **Education.** Two made-up institutions per municipality and level, whatever the size of the municipality.
+- **Moves** do not follow a job or the family: many keep the job, and relatives drift apart over the years.
+
+Where each of these comes from, and every number set by hand, is under "Where it does not".
+
+### Yearly rates
+
 `files/sandbox/dst-sandbox-v0.12.0-dev-dashboard.csv` holds the yearly rates shown on the page (unemployment, employment,
 income, births, deaths, marriages, age and education), for the sandbox and for Denmark, by group and by region.
 
 ## How it is made
 
-`generate.py` starts from Denmark's population on 1 January 2008 by sex, age and marital status, scaled to 10,000
-people, and then simulates each year to 2025. People die, are born, move in together, marry, divorce, leave their
+`generate.py` starts from Denmark's population on 1 January 2008 by sex, age and marital status, scaled to the size of
+the build (here 10,000 people), and then simulates each year to 2025. People die, are born, move in together, marry, divorce, leave their
 parents' home, move between municipalities, finish school, earn incomes, hold jobs and are out of work.
 
 The rates come from published StatBank tables only, downloaded by `fetch_calibration.py` into `calibration.json`:
@@ -201,7 +236,7 @@ This is a check of names, types and values. No package's code has been run on th
   institution register and there are no parishes. An institution has the students of one level in one municipality.
 - The published wealth table starts in 2014. Wealth in 2008 to 2013 is the 2014 distribution scaled by average
   disposable income. Real estate follows published market values, not the public valuation of the real `KOEJD`.
-- A few hundred people have imputed rent but no property, or the reverse, because the income and wealth tables count
+- Some people have imputed rent but no property, or the reverse (3,628 and 1,786 people in 2025 in the full version), because the income and wealth tables count
   home owners differently and the sandbox matches each table.
 - Nobody changes citizenship. The code of an education in progress is the
   code the finished education will get.
@@ -236,8 +271,8 @@ This is a check of names, types and values. No package's code has been run on th
   is not opened, and its jobs go to smaller workplaces. At 100,000 people 34.3% of the main November jobs of 2023 are
   at workplaces of 100 or more (Denmark 36.0%), 62 of the 98 municipalities have one, and in the four municipalities
   with the most jobs the share is 43.7%. One workplace has more than half of a municipality's jobs only on Fanø and
-  Læsø (14 and 13 jobs in 2023); in the first build with the new geography that was so in 20 municipalities. THE SIZE OF A
-  WORKPLACE BY MUNICIPALITY IS NOT USABLE BELOW ABOUT 100,000 PEOPLE: at 10,000 only two municipalities can hold a
+  Læsø (14 and 13 jobs in 2023); in the first build with the new geography that was so in 20 municipalities. Do not use the
+  size of a workplace by municipality in the quick version: at 10,000 only two municipalities can hold a
   workplace of 100 by these rules, 8.1% of jobs are at such workplaces (3 workplaces), there are 7.3 jobs per
   workplace against 10.4 in Denmark, and in 33 small municipalities one workplace has more than half of the jobs.
   Set by hand: the third and the half; a workplace of 100 or more is opened when half a published average one is
@@ -270,7 +305,7 @@ This is a check of names, types and values. No package's code has been run on th
   therefore frozen before a null registration of the planted effect; a change is a new population.
 - Set by hand in where people live (`where.py`, each marked STYLISED there): two strengths, 1.2 and 6.5, for how
   much education and income differ between the groups of municipalities (unchanged from version 0.5; how the result
-  compares with the published tables is said under "Urban and rural"); a
+  compares with the published tables is said under "Spread over Denmark"); a
   municipality that is short of people of a household's ages is more likely to be chosen, by e for every "scale" it is
   short, a scale being 0.5 times the square root of the people the cell should have and at least 1 person, and no
   shortage counts for more than 3 scales; a move draws its region first, and the first scale of a region's shortage
@@ -287,6 +322,12 @@ This is a check of names, types and values. No package's code has been run on th
   digit is 0 and family numbers that start with 1; a larger build gives 1 to 9 and 2 to 9. The two sizes are different
   people: never combine them. Workplace, firm, pension contract, loan, property and case numbers are not kept apart in
   this way and can occur in both.
+- Set by hand in the check of the geography (`geo_check.py`; they decide what passes, not what the files hold): a band
+  allows 3 standard deviations of noise and a tenth of the published value; half a point for people in the wrong
+  municipality and a tenth of a point for the largest miss; a correlation may fall short of 1 by twice what noise
+  gives, and the one for jobs by municipality must be at least 0.98; two municipalities may lie outside their own band;
+  the correlations of ages and of origin use municipalities that expect 500 people or more; people of 90 or more
+  count as 92 in a mean age; the noise is simulated 400 times. The measures and the years were also chosen by hand.
 - Set by hand in the jobs part: the kind of work that goes with each education level, how often people change
   workplace, how often workplaces close, the share with a second job, the ratio of pay per paid hour to earnings per
   hour worked, the status of people under 60 who live on transfers, and when a larger workplace belongs to an
@@ -381,7 +422,7 @@ This is a check of names, types and values. No package's code has been run on th
   or bank, most of them aged 75 or more. Not verified: whether people who never earned wages have ATP; here about half
   of them under 60 do.
   A person's total can jump from one year to the next by more than a million kroner without any change of scheme (169
-  times for people under 60 in the first version checked), because the amount follows the age group's published average
+  times for people under 60 in the first version checked, of 10,000), because the amount follows the age group's published average
   and not what the person paid in: do not read a change as saving. A scheme of a person over 60 can end and come back
   under a new number, and LD schemes change tax code between years. Read the files with the codes as text (in pandas
   `dtype=str` for `CPSSKATKOD`, or the leading zero of `01` is lost).
@@ -437,7 +478,7 @@ for and does not find (`sandbox/loop/gaps.csv`), where the variable is in Statis
 
 ## Versions
 
-- 0.12.0-dev (development, not released): the new geography described under "Urban and rural". Every file changed.
+- 0.12.0-dev (development, not released): the new geography described under "Spread over Denmark". Every file changed.
   After a review of the first build (23 December 2026) every file changed again: somebody who moves home keeps the job
   only with the chance the home-to-work table gives; a resident always finds a job in the home municipality when the
   table sends them there; workplaces of 100 or more are spread over the municipalities by themselves; relatives start
@@ -520,5 +561,10 @@ python3 sandbox/fetch_pensions.py      # pension wealth: value sets, the rules f
 python3 sandbox/generate.py            # writes sandbox/out/, files/sandbox/dst-sandbox-v0.12.0-dev.zip and data/sandbox.json
 python3 sandbox/export_stata.py        # writes the Stata files and files/sandbox/dst-sandbox-v0.12.0-dev-stata.zip (needs pandas)
 ```
+
+Without a setting `generate.py` makes the quick version. `DATAMARK_N=100000` makes the full one, in a copy of the
+folder and not in the repository, where it would replace the quick files; it took 15 minutes and 5.1 GiB of memory
+on the machine where it was built. The page of the site shows the full version, so `data/sandbox.json` must be the one of a full
+build when `build.py` runs.
 
 Python 3.12 or later. `generate.py` needs only the standard library; the same seed gives the same files.
