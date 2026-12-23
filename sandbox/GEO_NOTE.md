@@ -1,8 +1,9 @@
 # The new geography and the planted child penalty
 
 Written on 23 December 2026, with the commit "Geography: people placed by municipality and age, commuting and moves
-from published tables". `sandbox/check_planted.py` looks for this file: while it is here, the script says what is
-written below and runs nothing.
+from published tables". Until the new registration `sandbox/check_planted.py` looked for this file and ran nothing while
+it was here. Since the new registration (point 3 below) the script no longer depends on this file: run without
+`--registration` it says that the registration at 10,000 people is closed and runs nothing.
 
 ## What changed
 
@@ -23,18 +24,26 @@ That changes every register file, at every size, on purpose.
    its results (`planted_6b_results.json`) stay as they are and are not edited: test 6 failed as written, test 6b
    failed on two of its four seeds, and the plant is not released. Nothing in this commit changes that record, and
    none of those tests can be judged on the new files. To run them again, check out `5e6f0d9`.
-3. **A new registration must be committed at 100,000 people before any planted build.** New files, not edits of the
-   old ones: the tests and their bands, the md5 of the files with the switch off at that size, the generator's
-   commit, the seeds, and what is expected to miss, all committed before the first build with the effect on. The value
-   of `kappa` found at 10,000 is not carried over. Until then `planted.json` stays `"on": false`.
+3. **The new registration at 100,000 people is committed** (23 December 2026, commit "Planted child penalty: new
+   registration at 100,000, before any planted build at that size"): `sandbox/planted_100k/REGISTRATION.md` and
+   `registration.json`, with the md5 of the 295 files with the switch off at that size (`planted_100k/null_md5.json`),
+   the generator's commit (`623fcd0`) and the sha256 of its files, the development and judgment seeds, the recovery
+   statistic, the formula of its tolerance, the stop rule and the untargeted rows. It was written before any planted
+   population of 100,000 people was built, after the two failed tests at 10,000 and with their diagnosis in hand, and
+   says so. The value of `kappa` found at 10,000 is not carried over. `planted.json` stays `"on": false`; the
+   calibrated file of the new registration will be `planted_100k/planted_calibrated.json`.
+4. **The three scripts say which registration they are run for.** With `--registration 100k`, `check_planted.py`,
+   `calibrate_planted.py` and `measure_planted.py` work at 100,000 people under the new registration, one build at a
+   time. Without it they are the registration at 10,000: each says that it is closed and runs nothing. A planted
+   population of a judgment seed (4, 5, 6, 7) is built by the judgment only, once, after the tolerance is committed.
 
 ## What was not done here
 
 - No tag marks `5e6f0d9`; the plan (`runs/research/scale/PLAN.md`, section 2) proposes one, `planted-0.11.1`.
 - `VERSION` in `generate.py` is `0.12.0-dev`: a development build. The released files in `files/sandbox` are those
   of 0.11.1 and were not replaced. The name and number of the release are the owner's to confirm.
-- `calibrate_planted.py` and `measure_planted.py` were not changed; they build planted towns and must not be run
-  before the new registration.
+- `calibrate_planted.py` and `measure_planted.py` were not changed in that commit. They were changed with the new
+  registration (point 4 above).
 
 ## After the review (23 December 2026, commit "Geography: fixes after review")
 

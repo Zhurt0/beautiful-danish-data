@@ -1,0 +1,374 @@
+{
+ "what": "The registration of the planted child penalty at 100,000 people, for machines. The same content in words: REGISTRATION.md beside this file. check_planted.py, calibrate_planted.py and measure_planted.py read their rules from here (--registration 100k). Fixed before any planted population of 100,000 people was built; not edited afterwards. What changes later is written in a dated amendment beside it, committed before the thing it changes is run.",
+ "fixed_on": "2026-12-23",
+ "designed_after": "two failed recovery tests at 10,000 people (test 6 and test 6b) and with their diagnosis in hand; see 'closed_records'",
+ "closed_records": [
+  "sandbox/PLANTED_TESTS.md",
+  "sandbox/planted_tests.json",
+  "sandbox/null_md5.json",
+  "sandbox/PLANTED_AMENDMENTS.md",
+  "sandbox/planted_amendments.json",
+  "sandbox/planted_6b_results.json",
+  "sandbox/GEO_NOTE.md"
+ ],
+ "size": 100000,
+ "published_seed": 20080101,
+ "generator": {
+  "commit": "623fcd005561131d3bc241871e5b38b56602c0a9",
+  "commit_subject": "Words for 100,000 people spread over Denmark (draft, not published)",
+  "version": "0.12.0-dev",
+  "files": {
+   "generate.py": "674199c92577ada1d024a750002ff84053ab4ab62ece621dd4b9beb75b8686d2",
+   "calibration.json": "42146c9b7fb9fc82ae1ee7dd0f9dc2d9d7f274bddf2f4ffc82fb8c1caeabd600",
+   "classifications.json": "98fd55798d6c00e23c9d182f6039fbd5285a4a12e769a3fc1f01b146e4c1e7ea",
+   "conformance.json": "95c47abe119e7d841f7c489340756a9bcb41329606b203615b3d0ed4aed506ca",
+   "more_registers.py": "6ba8bfbc33fbc3e998bf59e67c85b1a17a8c7eeff561d491bd6b6d135dfc7b51",
+   "calibration_more.json": "92d033dfb4b45fe5daf68704b71a992c72517b0961df4da56badd00de88cf879",
+   "more_codes.json": "d12e08fd036e827f3550bc34df2f3a26b5a04926b96b092380c83fdf05691e41",
+   "dst_variables.json": "fbdfef87088728735fdbe34fcbf27153abc5a8465a2f3b527e19ff7355ee81e5",
+   "cancer_register.py": "98c619d2c23c12ef73d3868985d5106b28fdbb4da20f4b11f4a882261f4c190e",
+   "cancer.json": "dd44ae651af24568dd9d7f07f5e45affa3ef392a3db87ab14d79d3ad80c05e32",
+   "grades_register.py": "1f3bc1a1bf31bb64b2b73b4d16f3e15b7f723a8cf43fed1798d7e4e783e2482b",
+   "grades.json": "76d9a3fe32e5ea92d771373e371d02e14c525a9b25d495a3d4b7a33dab4b8698",
+   "pensions_register.py": "daa7709e88736f343dc79fe1a3f3708147daaaea8ec2b4e4c376fd6370130502",
+   "pensions.json": "d97d512df3b6267cbfa7163dd7703d9b84ac6c8dc3e56b3cf16fd122ce1d6755",
+   "where.py": "f83990fc40ebde13e5f1861c7f943c919b414ebc1d53058e8941b9132b20d1fe",
+   "work_geo.py": "0efc6b02c1ff962930402d9f9807d424d97476ab724732fed64e49084422a9b6",
+   "geography.json": "69bc70bc290aa7dbac152eb697388b67b722af6ca7dcc1a740df826c9bf7ea65",
+   "loop/seeds.py": "4af38d59ece4e5364865f8fe946548f00b5d35cfe798855a5491837a586dee9b",
+   "loop/sbdata.py": "528bc2ca9e4aa97c412b072f2f5687ca0a4de9155e487e79978108517004261d"
+  },
+  "files_are": "sha256 of generate.py, of every input that sandbox/loop/seeds.py links beside it (without README.md, which is copied into the output as documentation, and planted.json, which carries the switch and kappa), and of the two scripts through which populations are built and read. If one of them changes, nothing is measured under this registration."
+ },
+ "paper": {
+  "id": "kleven2019",
+  "citation": "Kleven, Landais and Søgaard (2019), Children and Gender Inequality: Evidence from Denmark, AEJ: Applied Economics 11(4): 181-209",
+  "pages": "journal pages of the article"
+ },
+ "mechanism": "Unchanged from the plan (runs/research/calibrated_plan.md, section 3) and from the code of commit fe40eb9 as it stands in the registered generate.py: load = min(number of her children born up to the year, 4) for women and 0 for men; effective potential = perm - kappa * load, used in place of perm in exactly three places (who has wages, the earnings rank, pay per hour); perm itself is never changed.",
+ "calibrated": {
+  "parameter": "kappa",
+  "the_only_calibrated_number": true,
+  "target": 0.194,
+  "page": "Figure 1 panel A, p. 190; equation (2), p. 188",
+  "target_is_set_on": "the answer key of the published seed: sum of (wages without her own load - wages) / sum of wages without her own load, over mothers at event time 10 with first births 2008 to 2015 (planted.json, 'sample'); no regression",
+  "how": "bisection by calibrate_planted.py --registration 100k on the published seed, bracket 0.0 to 0.4, stopped within 0.0005 of the target or after 14 builds, the step closest to the target kept; accepted if the value on the key is within 0.005 of the target (test 5 of the closed registration)",
+  "not_carried_over": "the value found at 10,000 people (0.252539)",
+  "never": "kappa is never set, moved or chosen by looking at T, at an event study, or at any judgment seed"
+ },
+ "estimator": {
+  "file": "sandbox/loop/benchmarks/designs.py",
+  "as_of_commit": "623fcd005561131d3bc241871e5b38b56602c0a9",
+  "functions": [
+   "child_penalty",
+   "answer_key",
+   "people",
+   "ols",
+   "dummies"
+  ],
+  "sha256": "cea2f451ca798409784028416c7652de5fa8f80b347b2754eff880e743b4ce3e",
+  "sha256_of": "the source text of the five functions, joined in this order (inspect.getsource)",
+  "same_as_test_6b": true
+ },
+ "T": {
+  "event_time": 10,
+  "outcome": "ERHVERVSINDK_13 of IND, in kroner, zeros and negative values included",
+  "sample": "child_penalty() with its default arguments: a parent is any person of BEF who is the MOR_ID or FAR_ID of at least one person of BEF; the event year is the calendar year of the earliest FOED_DAG among those children, no limit on the year of the birth; kept: parents aged 20 to 45 at the birth (event year minus the parent's year of birth, both ends included) and their IND person-years of 2008 to 2025 at event times -5 to 10; unbalanced",
+  "regression": "women only: least squares of the outcome on a dummy for each event time (-1 left out), for each age (first left out), for each year (first left out) and a constant",
+  "formula": "T = [a(null) - a(planted) - a(gaps)] / c(planted), all at event time 10, where a(.) is the women's event-time coefficient of child_penalty() run on (null) the null population, (planted) the planted population of the same seed, (gaps) the key's exact gaps: for every person-year of IND, LOENMV_13_WITHOUT_HER_LOAD - LOENMV_13 from the answer key, and 0 where the key lists nothing. child_penalty() cannot be run on the gaps alone (it divides by the men's counterfactual, and men have no gap), so it is run on the planted population with the outcome ERHVERVSINDK_13 + gap, and a(gaps) is that coefficient minus a(planted); least squares is linear in the outcome, so this is the regression on the gaps, and the code checks it against a regression on the gaps alone to a hundredth of a krone. In one line: T = [a(null) - a(planted earnings with every mother's own load removed)] / c(planted). c(planted) is the women's counterfactual of child_penalty() on the planted population: the mean, over the women's rows at event time 10, of the regression's prediction without the event-time dummies",
+  "sign": "T below zero: the planted data moved the women's coefficient by less than the key's gaps do through the same regression",
+  "bootstrap": {
+   "draws": 500,
+   "unit": "a woman of the sample (PNR): women are drawn with replacement, as many as there are, and every row of a woman is weighted by the number of times she is drawn; a(null), a(planted), a(gaps) and c(planted) are recomputed by weighted least squares on the same rows and T from them",
+   "standard_error": "the standard deviation (ddof 1) of T over the draws",
+   "rng_first": 20261223,
+   "rng": "numpy.random.default_rng([20261223, seed])"
+  }
+ },
+ "development_seeds": [
+  20080101,
+  1,
+  3
+ ],
+ "development_seeds_rule": "anything may be looked at on them, at any kappa; nothing seen on them is a test",
+ "judgment_seeds": [
+  4,
+  5,
+  6,
+  7
+ ],
+ "judgment_seeds_rule": "the four lowest numbers from 4 upward whose starting population passes the generator's checks at 100,000 people (sandbox/planted_100k/seed_start.py; the null start only). No planted population of them is built at this size before the judgment, and then once.",
+ "tolerance_rule": {
+  "formula": "tolerance = min( |mean of T over the three development seeds| + 3 * (mean of the three bootstrap standard errors of T) , 0.02 ), with T and its standard error computed as registered on each development seed at 100,000 people with kappa 0.2525",
+  "multiplier": 3,
+  "cap": 0.02,
+  "development_kappa": 0.2525,
+  "cap_is": "the tolerance the verdict on the 10,000 tests gave as its example for 850 mothers (runs/research/recovery/VERDICT.md, option c); a test at ten times the size is not to be looser than that",
+  "written_to": "sandbox/planted_100k/tolerance.json, once, with every input; committed before calibration results are used and before any judgment seed is built with the plant on"
+ },
+ "judgment": {
+  "statistic": "T as registered, on each judgment seed, at the calibrated kappa, the same on all four",
+  "passes_if": "|T| at most the tolerance on each of the four judgment seeds, the structure checks 2, 3, 4 and 5 (the key is exact) hold on each pair, and the estimator and generator are the registered ones",
+  "structure_checks_that_count_on_a_judgment_pair": [
+   "2",
+   "3",
+   "4",
+   "5 (the key is exact)"
+  ],
+  "stop_rule": "If any one of the four fails, the plant is not released at this size and there is no further recovery test for this version of the generator.",
+  "a_planted_build_that_stops": "counts as a failure of that seed",
+  "a_null_build_that_stops": "the seed is replaced by the next lowest number from 8 upward whose starting population and null build pass; decided from null builds only, written in a dated amendment before any planted build of the replacement"
+ },
+ "acceptance_tests_carried_over": {
+  "from": "sandbox/PLANTED_TESTS.md, 'Acceptance tests'",
+  "these_stop_the_release": true,
+  "1": "Switch off: every CSV of the published seed at 100,000 people has the md5 in planted_100k/null_md5.json.",
+  "2": "Switch on: BEF, UDDA, DOD, LMDB, KRSI, KRAF, KRKO, KRAN, T_TUMOR, UDFK and REAL are byte-identical to the null population; so is every wealth column of IND.",
+  "3": "Same file list, same headers in the same order as the null population; same PNR list in every IND file; stored types and the comparison with replication code unchanged. (The kinds of value column by column are not compared at this size.)",
+  "4": "In every sex and age cell and year the sorted list of LOENMV_13 equals the null population's. Every man's LOENMV_13, total income, tax and DISPON_13 equals the null population's.",
+  "5": "Answer key: key wages equal actual wages for every man and every woman with load 0; at the calibrated kappa the value at year 10 is within 0.005 of the target.",
+  "6_and_6b": "Not carried over. They failed at 10,000 people and stay recorded as failed. Their place is taken by T; their quantities are printed at this size as a description, with no tolerance and no verdict.",
+  "7": "planted.json is complete for every entry; no planted literal in generate.py; every entry id appears in the README.",
+  "8": "Both populations build to the end, so the generator's own checks pass.",
+  "9": "This registration was committed before any planted population of 100,000 people was built and before kappa has a value at this size (visible in git log).",
+  "where": "2 to 5 and 7 are computed on every pair built by check_planted.py --registration 100k --T and stored with its result. All of them must hold on the published seed's pair at the calibrated kappa before a release; 2, 3, 4 and the exactness of the key (5 without its value) must hold on every judgment pair. The value of test 5 belongs to the published seed, and test 7 to the state of the repository at release (on 23 December 2026 the README does not name the entries, because nothing is planted in what is published)."
+ },
+ "untargeted": {
+  "carried_over_from": "sandbox/planted_tests.json, rows 1 to 12, with the same paper values and the same bands",
+  "rules": [
+   "Results are printed whether they pass or miss, and never stop the build.",
+   "A term added later to repair a miss moves that result from this table to the table of calibrated numbers.",
+   "The bands are not changed after the first planted run.",
+   "A penalty is positive when mothers (or fathers) are lower. A band includes its two ends."
+  ],
+  "measured_codes": {
+   "K": "on the answer key (exact for the seed)",
+   "P": "the benchmark's event study on the planted town minus the same on the null town, same people and births, outcome and sample as stated; reported for the published seed, with the spread over four seed pairs"
+  },
+  "named_test": {
+   "rows": [
+    1,
+    2,
+    3
+   ],
+   "passes_if": "all three have the right sign and at least two lie in their band",
+   "bands": "half to double the paper's value"
+  },
+  "kappa": "the calibrated kappa of 100,000 people; the development builds at kappa 0.2525 are for the tolerance only and no row is judged on them",
+  "rows": [
+   {
+    "id": 1,
+    "result": "Participation penalty, year 10 (any wages in the year)",
+    "paper_value": 0.13,
+    "paper_text": null,
+    "paper_page": "Figure 1C, p. 190",
+    "measured": "K",
+    "how": "On the answer key: mothers at event time 10, first births 2008 to 2015.",
+    "pass_band": "0.065 to 0.260",
+    "band_low": 0.065,
+    "band_high": 0.26,
+    "scored": true,
+    "counts_as": "the named test",
+    "reading": "The plan gives the key's formula for earnings only. Reading: (mothers with wages on the key - mothers with wages in the town) / mothers with wages on the key, where 'with wages' is LOENMV_13 > 0 in the year, on the same mothers and year as the calibrated number.",
+    "reading_at_100000": "As written. On the answer key of the published seed's planted population at the calibrated kappa."
+   },
+   {
+    "id": 2,
+    "result": "Hours penalty among those working, year 10 (IDAN.LOENTIMER, all jobs)",
+    "paper_value": 0.097,
+    "paper_text": null,
+    "paper_page": "Figure 1B, p. 190",
+    "measured": "P",
+    "how": "The benchmark's event study on the planted town minus the same on the null town, same people and births; outcome: the year's LOENTIMER summed over all the person's IDAN jobs; sample: person-years with hours above zero.",
+    "pass_band": "0.049 to 0.194",
+    "band_low": 0.049,
+    "band_high": 0.194,
+    "scored": true,
+    "counts_as": "the named test",
+    "reading": "The band is judged on the published seed; the spread over four seed pairs is printed beside it and is not scored. 'Among those working' read as hours above zero in the year.",
+    "reading_at_100000": "As written, with 'four seed pairs' read as the pairs built under this registration: the published seed is judged; the development seeds 1 and 3 and, after the judgment, the four judgment seeds are printed beside it and are not scored. Printed beside it as the noise floor (Amendment 2 of the closed registration): the fathers' coefficient for the same outcome, planted minus null, same seed."
+   },
+   {
+    "id": 3,
+    "result": "Wage-rate penalty among those working, year 10 (wages / hours)",
+    "paper_value": 0.091,
+    "paper_text": null,
+    "paper_page": "Figure 1D, p. 190",
+    "measured": "P",
+    "how": "As row 2; outcome: wages divided by hours.",
+    "pass_band": "0.046 to 0.182",
+    "band_low": 0.046,
+    "band_high": 0.182,
+    "scored": true,
+    "counts_as": "the named test",
+    "reading": "The plan does not name the columns. Reading: IND.LOENMV_13 divided by the hours of row 2, for person-years with both above zero (the paper's code divides the same wage variable by its hours). Judged on the published seed, as row 2.",
+    "reading_at_100000": "As row 2."
+   },
+   {
+    "id": 4,
+    "result": "The three margins sum to more than the total",
+    "paper_value": 1.6391752577319587,
+    "paper_text": "0.318 against 0.194",
+    "paper_page": "footnote 7, p. 189",
+    "measured": "from rows 1 to 3",
+    "how": "(Town's value of row 1 + row 2 + row 3) / the town's earnings penalty at year 10.",
+    "pass_band": "sum / total between 1.3 and 2.0",
+    "band_low": 1.3,
+    "band_high": 2.0,
+    "scored": true,
+    "counts_as": "a test",
+    "reading": "The plan does not say which total. Reading: the earnings penalty at year 10 on the answer key (the value reached by the calibration), published seed. The paper's ratio 0.318 / 0.194 = 1.64 is arithmetic on the two numbers of the footnote.",
+    "reading_at_100000": "As written, published seed."
+   },
+   {
+    "id": 5,
+    "result": "Flat from year 3: mean penalty of years 3 to 5 against years 8 to 10, earnings, planted town as a user sees it",
+    "paper_value": null,
+    "paper_text": "very stable from around event time three",
+    "paper_page": "p. 189",
+    "measured": "event study, mean over the seed towns built",
+    "how": "The benchmark's event study of earnings on the planted town alone (not minus the null town); mean of the estimates at event times 3, 4, 5 minus the mean at 8, 9, 10; averaged over the seed towns built.",
+    "pass_band": "difference within 0.05",
+    "band_low": -0.05,
+    "band_high": 0.05,
+    "scored": true,
+    "counts_as": "a test",
+    "reading": "'Within 0.05' read as an absolute difference of at most 0.05. The event study is the benchmark's own (sandbox/loop/benchmarks/designs.py, child_penalty), with its outcome and sample as they stand when the tests are run. 'The seed towns built' read as the published seed and the four further seeds of the paired comparison.",
+    "reading_at_100000": "As written, with 'the seed towns built' read as the published seed, seeds 1 and 3 and the four judgment seeds (seven planted populations, the judgment seeds only after their judgment)."
+   },
+   {
+    "id": 6,
+    "result": "Mothers, birth year",
+    "paper_value": null,
+    "paper_text": "almost 30 percent",
+    "paper_page": "p. 189",
+    "measured": "event study",
+    "how": "The benchmark's event study of earnings, mothers, event time 0, planted town.",
+    "pass_band": "0.20 to 0.40",
+    "band_low": 0.2,
+    "band_high": 0.4,
+    "scored": true,
+    "counts_as": "a test, expected to miss",
+    "reading": "The plan does not say which towns. Reading: the published seed's planted town as a user sees it; the spread over seeds is printed and not scored.",
+    "reading_at_100000": "As written, published seed's planted population."
+   },
+   {
+    "id": 7,
+    "result": "Fathers, birth year",
+    "paper_value": null,
+    "paper_text": "no visible change",
+    "paper_page": "p. 189",
+    "measured": "event study",
+    "how": "The benchmark's event study of earnings, fathers, event time 0, planted town.",
+    "pass_band": "within 0.05 of zero",
+    "band_low": -0.05,
+    "band_high": 0.05,
+    "scored": true,
+    "counts_as": "a test, expected to miss",
+    "reading": "As row 6. 'Within 0.05 of zero' read as an absolute value of at most 0.05.",
+    "reading_at_100000": "As written, published seed's planted population."
+   },
+   {
+    "id": 8,
+    "result": "Step per child at year 10",
+    "paper_value": null,
+    "paper_text": "7-10 percentage points per child",
+    "paper_page": "p. 191",
+    "measured": "K, by number of children",
+    "how": "On the answer key: the earnings penalty at event time 10 by the mother's number of children born by then (1 to 4, as the load counts them).",
+    "pass_band": "0.07 to 0.10",
+    "band_low": 0.07,
+    "band_high": 0.1,
+    "scored": true,
+    "counts_as": "weak: nearly mechanical (0.194 / 2.03 children = 0.096, rough, from design A)",
+    "reading": "The plan does not say how one step is taken from up to four groups. Reading: the slope of a line through the origin fitted to (number of children, penalty of that group), each group weighted by its mothers; every group's penalty and count are printed.",
+    "reading_at_100000": "As written, on the answer key of the published seed."
+   },
+   {
+    "id": 9,
+    "result": "Fathers, long run",
+    "paper_value": null,
+    "paper_text": "essentially unaffected",
+    "paper_page": "p. 189",
+    "measured": "event study",
+    "how": "The benchmark's event study of earnings, fathers, planted town.",
+    "pass_band": "within 2 standard errors of zero",
+    "band_low": null,
+    "band_high": null,
+    "scored": true,
+    "counts_as": "placebo for code, not evidence",
+    "reading": "'Long run' read as event time 10, as for the mothers; the standard error is the event study's own for that coefficient; published seed.",
+    "reading_at_100000": "As written, published seed's planted population."
+   },
+   {
+    "id": 10,
+    "result": "Comparison with women without children",
+    "paper_value": 0.206,
+    "paper_text": "20.6 percent",
+    "paper_page": "p. 195",
+    "measured": "not scored",
+    "how": null,
+    "pass_band": null,
+    "band_low": null,
+    "band_high": null,
+    "scored": false,
+    "counts_as": "the planted number seen twice",
+    "reading_at_100000": "Not scored."
+   },
+   {
+    "id": 11,
+    "result": "Public sector",
+    "paper_value": 0.12,
+    "paper_text": "12 percent",
+    "paper_page": "p. 194",
+    "measured": "not scored",
+    "how": null,
+    "pass_band": null,
+    "band_low": null,
+    "band_high": null,
+    "scored": false,
+    "counts_as": "no mechanism: reported as absent",
+    "reading_at_100000": "Not scored."
+   },
+   {
+    "id": 12,
+    "result": "Wage rates diverge and hours converge after year 10",
+    "paper_value": null,
+    "paper_text": "in words",
+    "paper_page": "p. 190",
+    "measured": "not scored",
+    "how": null,
+    "pass_band": null,
+    "band_low": null,
+    "band_high": null,
+    "scored": false,
+    "counts_as": "cannot appear: a step, and 18 years",
+    "reading_at_100000": "Not scored."
+   }
+  ],
+  "noise_floor_beside_rows_2_and_3": "the fathers' coefficient for the same outcome: (minus the men's coefficient at event time 10 over the men's counterfactual) in the planted population minus the same in the null population, same seed. The plant does not touch men's wages; their hours and pay per hour are a new draw of the job stream, so this difference is noise.",
+  "extra_reported_row": {
+   "id": "B",
+   "result": "The earnings penalty at year 10 on the paper's own kind of sample: a balanced panel",
+   "paper": "first childbirths 1985 to 2003, parents observed in every year from five years before to ten years after the birth (p. 186); 0.194 (Figure 1 panel A, p. 190)",
+   "here": "parents with a first birth in 2013, 2014 or 2015 (the only birth years with all of event times -5 to 10 inside 2008 to 2025) who have an IND row in each of the 16 years; no limit on age; outcome ERHVERVSINDK_13; child_penalty() with births (2013, 2015), ages None, on those parents' rows. Printed: the event study on the planted population, on the null population, their difference, the key's plain ratio on the same women at year 10, and the same regression on the key's gaps.",
+   "scored": false,
+   "why_not": "it was not registered before the first planted town existed; with three birth years the year and event-time dummies are told apart only by age at birth, so it is expected to be noisy"
+  },
+  "limits": [
+   "The paper's hours are capped pension hours; the town's are LOENTIMER with a different cap that binds for about a quarter of mothers' jobs. Even a perfect town would not give 0.097 and 0.091. Participation is the cleanest row.",
+   "Rows 2 and 3 are measured among those working, so they carry selection: the mothers pushed out of work are those with low potential.",
+   "The plan's expectation, written before any run and not a result: participation low but possibly in band, hours in band, wage rate uncertain because of the cap, row 4 a miss (the town's margins multiply nearly exactly), row 5 a pass, rows 6 and 7 misses."
+  ],
+  "seen_before": "The rows were measured at 10,000 people on the published seed and on seeds 1, 3 and 4 to 7 of the old generator (runs/scratch_plant, PLANTED_AMENDMENTS.md Amendment 2). The bands are carried over unchanged with that knowledge; they were first fixed before any planted town existed."
+ },
+ "must_not_be_done": [
+  "retune kappa to make T or a paired estimate hit",
+  "widen the tolerance after the fact, or recompute it after a judgment seed has been built with the plant on",
+  "rerun the judgment on other seeds, drop a judgment seed, or build a judgment seed with the plant on before its judgment",
+  "choose seeds with knowledge of their results",
+  "change the benchmark's estimator and keep the name T",
+  "run test 6 or test 6b in any form as a test at this size",
+  "a further recovery test after a failed judgment"
+ ]
+}
