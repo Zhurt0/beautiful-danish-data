@@ -1,0 +1,725 @@
+{
+ "what": "The calibration of kappa, the one calibrated number of the planted child penalty, at 100,000 people on the answer key of the published seed (sandbox/planted_100k/REGISTRATION.md section 3, with the search of AMENDMENT_1.md). Written by calibrate_planted.py --registration 100k --write; do not edit. The value is NOT in sandbox/planted.json, which stays \"on\": false with kappa 0.0 until the owner releases; the whole calibrated planted.json is planted_calibrated.json beside this file.",
+ "date": "2026-12-23",
+ "people": 100000,
+ "seed": 20080101,
+ "generator_version": "0.12.0-dev",
+ "generator_commit": "623fcd005561131d3bc241871e5b38b56602c0a9",
+ "generator_files_that_differ_from_the_registration": [],
+ "target": 0.194,
+ "target_page": "Figure 1 panel A, p. 190; equation (2), p. 188",
+ "citation": "Kleven, Landais and Søgaard (2019), Children and Gender Inequality: Evidence from Denmark, American Economic Journal: Applied Economics 11(4): 181-209",
+ "measured_on": "the answer key: sum of (wages without her own load - wages) / sum of wages without her own load, over the mothers of the sample",
+ "sample": {
+  "event_time": 10,
+  "first_births": [
+   2008,
+   2015
+  ]
+ },
+ "search": {
+  "low": 0.2,
+  "high": 0.2525,
+  "close": 0.002,
+  "most_builds": 8,
+  "decimals": 4
+ },
+ "kappa": 0.2329,
+ "value_reached_on_the_key": 0.1933,
+ "reached_minus_target": -0.0007,
+ "within_0.002_of_the_target": true,
+ "within_0.005_of_the_target_(acceptance, check 5)": true,
+ "stopped": "within 0.002 of the target",
+ "builds_of_this_search": 4,
+ "monotone_over_the_steps": true,
+ "precision": {
+  "kappa_is_given_to_decimals": 4,
+  "the_key_is_printed_by_the_generator_to_decimals": 4,
+  "steps_next_to_the_kept_one": [
+   {
+    "kappa": 0.2263,
+    "reached": 0.1881,
+    "mothers": 3720,
+    "built": true,
+    "seconds": 849
+   },
+   {
+    "kappa": 0.2329,
+    "reached": 0.1933,
+    "mothers": 3720,
+    "built": true,
+    "seconds": 763
+   },
+   {
+    "kappa": 0.2394,
+    "reached": 0.1964,
+    "mothers": 3720,
+    "built": true,
+    "seconds": 854
+   }
+  ],
+  "change_of_the_key_per_0.0001_of_kappa_between_them": 6.3e-05,
+  "words": "kappa is one of the values that was built, so the value reached is the answer key of that very population and not an interpolation. Finer digits of kappa would claim more than the search found: it stopped at the first step inside the stop distance, and the key moves in small jumps."
+ },
+ "not_looked_at": "T, an event study or any judgment seed. No judgment seed was built. The search read one number per build: planted.truth.reached in data/sandbox.json of the published seed.",
+ "steps_in_the_order_built": [
+  {
+   "kappa": 0.2525,
+   "reached": 0.2049,
+   "mothers": 3720,
+   "built": "not built again: the planted population of the published seed at this kappa was built for the development T on 2026-12-23; value from sandbox/planted_100k/dev_T.json"
+  },
+  {
+   "kappa": 0.2,
+   "reached": 0.1696,
+   "mothers": 3720,
+   "built": true,
+   "seconds": 816,
+   "truth": {
+    "id": "kleven2019_child_penalty",
+    "parameter": "kappa",
+    "value": 0.2,
+    "target": 0.194,
+    "reached": 0.1696,
+    "event_time": 10,
+    "first_births": [
+     2008,
+     2015
+    ],
+    "mothers": 3720,
+    "participation": 0.0571,
+    "mean_children": 2.04,
+    "by_event_time": [
+     {
+      "t": 0,
+      "mothers": 3734,
+      "mean_wages": 107999,
+      "mean_key": 122879,
+      "penalty": 0.1211,
+      "with_wages": 3164,
+      "with_key": 3203,
+      "participation": 0.0122
+     },
+     {
+      "t": 1,
+      "mothers": 3732,
+      "mean_wages": 145246,
+      "mean_key": 166764,
+      "penalty": 0.129,
+      "with_wages": 3116,
+      "with_key": 3173,
+      "participation": 0.018
+     },
+     {
+      "t": 2,
+      "mothers": 3729,
+      "mean_wages": 184623,
+      "mean_key": 212901,
+      "penalty": 0.1328,
+      "with_wages": 3083,
+      "with_key": 3170,
+      "participation": 0.0274
+     },
+     {
+      "t": 3,
+      "mothers": 3728,
+      "mean_wages": 200862,
+      "mean_key": 233889,
+      "penalty": 0.1412,
+      "with_wages": 3066,
+      "with_key": 3178,
+      "participation": 0.0352
+     },
+     {
+      "t": 4,
+      "mothers": 3728,
+      "mean_wages": 215187,
+      "mean_key": 252994,
+      "penalty": 0.1494,
+      "with_wages": 3052,
+      "with_key": 3189,
+      "participation": 0.043
+     },
+     {
+      "t": 5,
+      "mothers": 3728,
+      "mean_wages": 230766,
+      "mean_key": 273647,
+      "penalty": 0.1567,
+      "with_wages": 3046,
+      "with_key": 3206,
+      "participation": 0.0499
+     },
+     {
+      "t": 6,
+      "mothers": 3728,
+      "mean_wages": 247060,
+      "mean_key": 295992,
+      "penalty": 0.1653,
+      "with_wages": 3061,
+      "with_key": 3251,
+      "participation": 0.0584
+     },
+     {
+      "t": 7,
+      "mothers": 3727,
+      "mean_wages": 262944,
+      "mean_key": 315633,
+      "penalty": 0.1669,
+      "with_wages": 3093,
+      "with_key": 3275,
+      "participation": 0.0556
+     },
+     {
+      "t": 8,
+      "mothers": 3725,
+      "mean_wages": 282884,
+      "mean_key": 339578,
+      "penalty": 0.167,
+      "with_wages": 3127,
+      "with_key": 3307,
+      "participation": 0.0544
+     },
+     {
+      "t": 9,
+      "mothers": 3723,
+      "mean_wages": 300885,
+      "mean_key": 361905,
+      "penalty": 0.1686,
+      "with_wages": 3147,
+      "with_key": 3338,
+      "participation": 0.0572
+     },
+     {
+      "t": 10,
+      "mothers": 3720,
+      "mean_wages": 317677,
+      "mean_key": 382582,
+      "penalty": 0.1696,
+      "with_wages": 3153,
+      "with_key": 3344,
+      "participation": 0.0571
+     }
+    ],
+    "by_children": [
+     {
+      "children": 1,
+      "mothers": 759,
+      "penalty": 0.0824
+     },
+     {
+      "children": 2,
+      "mothers": 2107,
+      "penalty": 0.1672
+     },
+     {
+      "children": 3,
+      "mothers": 782,
+      "penalty": 0.2532
+     },
+     {
+      "children": 4,
+      "mothers": 72,
+      "penalty": 0.3453
+     }
+    ],
+    "key_file": "dst-sandbox-v0.12.0-dev-answer-key.csv",
+    "key_rows": 504542,
+    "checked": {
+     "men": 742848,
+     "differ": 0,
+     "women without a load": 258585
+    }
+   }
+  },
+  {
+   "kappa": 0.2263,
+   "reached": 0.1881,
+   "mothers": 3720,
+   "built": true,
+   "seconds": 849,
+   "truth": {
+    "id": "kleven2019_child_penalty",
+    "parameter": "kappa",
+    "value": 0.2263,
+    "target": 0.194,
+    "reached": 0.1881,
+    "event_time": 10,
+    "first_births": [
+     2008,
+     2015
+    ],
+    "mothers": 3720,
+    "participation": 0.0634,
+    "mean_children": 2.04,
+    "by_event_time": [
+     {
+      "t": 0,
+      "mothers": 3734,
+      "mean_wages": 108156,
+      "mean_key": 125000,
+      "penalty": 0.1348,
+      "with_wages": 3170,
+      "with_key": 3214,
+      "participation": 0.0137
+     },
+     {
+      "t": 1,
+      "mothers": 3732,
+      "mean_wages": 145121,
+      "mean_key": 169498,
+      "penalty": 0.1438,
+      "with_wages": 3121,
+      "with_key": 3189,
+      "participation": 0.0213
+     },
+     {
+      "t": 2,
+      "mothers": 3729,
+      "mean_wages": 184120,
+      "mean_key": 215632,
+      "penalty": 0.1461,
+      "with_wages": 3088,
+      "with_key": 3184,
+      "participation": 0.0302
+     },
+     {
+      "t": 3,
+      "mothers": 3728,
+      "mean_wages": 200052,
+      "mean_key": 237012,
+      "penalty": 0.1559,
+      "with_wages": 3071,
+      "with_key": 3190,
+      "participation": 0.0373
+     },
+     {
+      "t": 4,
+      "mothers": 3728,
+      "mean_wages": 214213,
+      "mean_key": 256663,
+      "penalty": 0.1654,
+      "with_wages": 3055,
+      "with_key": 3202,
+      "participation": 0.0459
+     },
+     {
+      "t": 5,
+      "mothers": 3728,
+      "mean_wages": 229530,
+      "mean_key": 277484,
+      "penalty": 0.1728,
+      "with_wages": 3049,
+      "with_key": 3216,
+      "participation": 0.0519
+     },
+     {
+      "t": 6,
+      "mothers": 3728,
+      "mean_wages": 245517,
+      "mean_key": 300283,
+      "penalty": 0.1824,
+      "with_wages": 3056,
+      "with_key": 3261,
+      "participation": 0.0629
+     },
+     {
+      "t": 7,
+      "mothers": 3727,
+      "mean_wages": 261267,
+      "mean_key": 320431,
+      "penalty": 0.1846,
+      "with_wages": 3085,
+      "with_key": 3288,
+      "participation": 0.0617
+     },
+     {
+      "t": 8,
+      "mothers": 3725,
+      "mean_wages": 280796,
+      "mean_key": 344752,
+      "penalty": 0.1855,
+      "with_wages": 3116,
+      "with_key": 3320,
+      "participation": 0.0614
+     },
+     {
+      "t": 9,
+      "mothers": 3723,
+      "mean_wages": 298866,
+      "mean_key": 367524,
+      "penalty": 0.1868,
+      "with_wages": 3139,
+      "with_key": 3353,
+      "participation": 0.0638
+     },
+     {
+      "t": 10,
+      "mothers": 3720,
+      "mean_wages": 315559,
+      "mean_key": 388644,
+      "penalty": 0.1881,
+      "with_wages": 3144,
+      "with_key": 3357,
+      "participation": 0.0634
+     }
+    ],
+    "by_children": [
+     {
+      "children": 1,
+      "mothers": 759,
+      "penalty": 0.0905
+     },
+     {
+      "children": 2,
+      "mothers": 2107,
+      "penalty": 0.1862
+     },
+     {
+      "children": 3,
+      "mothers": 782,
+      "penalty": 0.2798
+     },
+     {
+      "children": 4,
+      "mothers": 72,
+      "penalty": 0.3735
+     }
+    ],
+    "key_file": "dst-sandbox-v0.12.0-dev-answer-key.csv",
+    "key_rows": 504542,
+    "checked": {
+     "men": 742848,
+     "differ": 0,
+     "women without a load": 258585
+    }
+   }
+  },
+  {
+   "kappa": 0.2394,
+   "reached": 0.1964,
+   "mothers": 3720,
+   "built": true,
+   "seconds": 854,
+   "truth": {
+    "id": "kleven2019_child_penalty",
+    "parameter": "kappa",
+    "value": 0.2394,
+    "target": 0.194,
+    "reached": 0.1964,
+    "event_time": 10,
+    "first_births": [
+     2008,
+     2015
+    ],
+    "mothers": 3720,
+    "participation": 0.0655,
+    "mean_children": 2.04,
+    "by_event_time": [
+     {
+      "t": 0,
+      "mothers": 3734,
+      "mean_wages": 108362,
+      "mean_key": 126087,
+      "penalty": 0.1406,
+      "with_wages": 3175,
+      "with_key": 3222,
+      "participation": 0.0146
+     },
+     {
+      "t": 1,
+      "mothers": 3732,
+      "mean_wages": 145051,
+      "mean_key": 170703,
+      "penalty": 0.1503,
+      "with_wages": 3125,
+      "with_key": 3197,
+      "participation": 0.0225
+     },
+     {
+      "t": 2,
+      "mothers": 3729,
+      "mean_wages": 183885,
+      "mean_key": 217011,
+      "penalty": 0.1526,
+      "with_wages": 3091,
+      "with_key": 3194,
+      "participation": 0.0322
+     },
+     {
+      "t": 3,
+      "mothers": 3728,
+      "mean_wages": 199702,
+      "mean_key": 238607,
+      "penalty": 0.163,
+      "with_wages": 3072,
+      "with_key": 3197,
+      "participation": 0.0391
+     },
+     {
+      "t": 4,
+      "mothers": 3728,
+      "mean_wages": 213530,
+      "mean_key": 258450,
+      "penalty": 0.1738,
+      "with_wages": 3052,
+      "with_key": 3208,
+      "participation": 0.0486
+     },
+     {
+      "t": 5,
+      "mothers": 3728,
+      "mean_wages": 228759,
+      "mean_key": 279509,
+      "penalty": 0.1816,
+      "with_wages": 3045,
+      "with_key": 3225,
+      "participation": 0.0558
+     },
+     {
+      "t": 6,
+      "mothers": 3728,
+      "mean_wages": 244924,
+      "mean_key": 302650,
+      "penalty": 0.1907,
+      "with_wages": 3055,
+      "with_key": 3271,
+      "participation": 0.066
+     },
+     {
+      "t": 7,
+      "mothers": 3727,
+      "mean_wages": 260520,
+      "mean_key": 323130,
+      "penalty": 0.1938,
+      "with_wages": 3081,
+      "with_key": 3300,
+      "participation": 0.0664
+     },
+     {
+      "t": 8,
+      "mothers": 3725,
+      "mean_wages": 280148,
+      "mean_key": 347256,
+      "penalty": 0.1933,
+      "with_wages": 3115,
+      "with_key": 3327,
+      "participation": 0.0637
+     },
+     {
+      "t": 9,
+      "mothers": 3723,
+      "mean_wages": 298014,
+      "mean_key": 370331,
+      "penalty": 0.1953,
+      "with_wages": 3136,
+      "with_key": 3360,
+      "participation": 0.0667
+     },
+     {
+      "t": 10,
+      "mothers": 3720,
+      "mean_wages": 314650,
+      "mean_key": 391556,
+      "penalty": 0.1964,
+      "with_wages": 3141,
+      "with_key": 3361,
+      "participation": 0.0655
+     }
+    ],
+    "by_children": [
+     {
+      "children": 1,
+      "mothers": 759,
+      "penalty": 0.0941
+     },
+     {
+      "children": 2,
+      "mothers": 2107,
+      "penalty": 0.194
+     },
+     {
+      "children": 3,
+      "mothers": 782,
+      "penalty": 0.2945
+     },
+     {
+      "children": 4,
+      "mothers": 72,
+      "penalty": 0.3872
+     }
+    ],
+    "key_file": "dst-sandbox-v0.12.0-dev-answer-key.csv",
+    "key_rows": 504542,
+    "checked": {
+     "men": 742848,
+     "differ": 0,
+     "women without a load": 258585
+    }
+   }
+  },
+  {
+   "kappa": 0.2329,
+   "reached": 0.1933,
+   "mothers": 3720,
+   "built": true,
+   "seconds": 763,
+   "truth": {
+    "id": "kleven2019_child_penalty",
+    "parameter": "kappa",
+    "value": 0.2329,
+    "target": 0.194,
+    "reached": 0.1933,
+    "event_time": 10,
+    "first_births": [
+     2008,
+     2015
+    ],
+    "mothers": 3720,
+    "participation": 0.0658,
+    "mean_children": 2.04,
+    "by_event_time": [
+     {
+      "t": 0,
+      "mothers": 3734,
+      "mean_wages": 108271,
+      "mean_key": 125549,
+      "penalty": 0.1376,
+      "with_wages": 3172,
+      "with_key": 3220,
+      "participation": 0.0149
+     },
+     {
+      "t": 1,
+      "mothers": 3732,
+      "mean_wages": 145119,
+      "mean_key": 170143,
+      "penalty": 0.1471,
+      "with_wages": 3124,
+      "with_key": 3195,
+      "participation": 0.0222
+     },
+     {
+      "t": 2,
+      "mothers": 3729,
+      "mean_wages": 184011,
+      "mean_key": 216387,
+      "penalty": 0.1496,
+      "with_wages": 3091,
+      "with_key": 3192,
+      "participation": 0.0316
+     },
+     {
+      "t": 3,
+      "mothers": 3728,
+      "mean_wages": 199867,
+      "mean_key": 237840,
+      "penalty": 0.1597,
+      "with_wages": 3071,
+      "with_key": 3195,
+      "participation": 0.0388
+     },
+     {
+      "t": 4,
+      "mothers": 3728,
+      "mean_wages": 213936,
+      "mean_key": 257579,
+      "penalty": 0.1694,
+      "with_wages": 3054,
+      "with_key": 3206,
+      "participation": 0.0474
+     },
+     {
+      "t": 5,
+      "mothers": 3728,
+      "mean_wages": 229212,
+      "mean_key": 278559,
+      "penalty": 0.1772,
+      "with_wages": 3048,
+      "with_key": 3222,
+      "participation": 0.054
+     },
+     {
+      "t": 6,
+      "mothers": 3728,
+      "mean_wages": 245306,
+      "mean_key": 301548,
+      "penalty": 0.1865,
+      "with_wages": 3057,
+      "with_key": 3267,
+      "participation": 0.0643
+     },
+     {
+      "t": 7,
+      "mothers": 3727,
+      "mean_wages": 260981,
+      "mean_key": 321879,
+      "penalty": 0.1892,
+      "with_wages": 3084,
+      "with_key": 3296,
+      "participation": 0.0643
+     },
+     {
+      "t": 8,
+      "mothers": 3725,
+      "mean_wages": 280443,
+      "mean_key": 346045,
+      "penalty": 0.1896,
+      "with_wages": 3115,
+      "with_key": 3324,
+      "participation": 0.0629
+     },
+     {
+      "t": 9,
+      "mothers": 3723,
+      "mean_wages": 298377,
+      "mean_key": 369216,
+      "penalty": 0.1919,
+      "with_wages": 3137,
+      "with_key": 3360,
+      "participation": 0.0664
+     },
+     {
+      "t": 10,
+      "mothers": 3720,
+      "mean_wages": 314787,
+      "mean_key": 390210,
+      "penalty": 0.1933,
+      "with_wages": 3139,
+      "with_key": 3360,
+      "participation": 0.0658
+     }
+    ],
+    "by_children": [
+     {
+      "children": 1,
+      "mothers": 759,
+      "penalty": 0.0926
+     },
+     {
+      "children": 2,
+      "mothers": 2107,
+      "penalty": 0.1913
+     },
+     {
+      "children": 3,
+      "mothers": 782,
+      "penalty": 0.2888
+     },
+     {
+      "children": 4,
+      "mothers": 72,
+      "penalty": 0.3802
+     }
+    ],
+    "key_file": "dst-sandbox-v0.12.0-dev-answer-key.csv",
+    "key_rows": 504542,
+    "checked": {
+     "men": 742848,
+     "differ": 0,
+     "women without a load": 258585
+    }
+   }
+  }
+ ]
+}

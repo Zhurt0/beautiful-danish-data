@@ -1,0 +1,103 @@
+{
+ "what": "The calibrated planted.json of sandbox/planted_100k/REGISTRATION.md: sandbox/planted.json with the switch on and kappa as found by calibrate_planted.py --registration 100k on the published seed at 100,000 people. Written by that script; do not edit. sandbox/planted.json itself stays as it is until the owner releases. | Every effect that is built into the town on purpose, with the published result it comes from. generate.py reads this file and holds no planted number itself; it stops if an entry lacks a citation, a DOI, a page, who read it, a status or a value. status: 'calibrated' = the value was tuned until the town reproduces the target; 'form' = taken from the paper as it stands, not tuned. To build the town without any of it: DATAMARK_PLANT=0 python3 sandbox/generate.py (in a scratch copy: see sandbox/check_planted.py).",
+ "on": true,
+ "effects": [
+  {
+   "id": "kleven2019_child_penalty",
+   "citation": "Kleven, Landais and Søgaard (2019), Children and Gender Inequality: Evidence from Denmark, American Economic Journal: Applied Economics 11(4): 181-209",
+   "doi": "10.1257/app.20180010",
+   "statistic": "long-run child penalty in earnings: the percentage by which women fall behind men, ten years after the birth of the first child",
+   "target": 0.194,
+   "page": "Figure 1 panel A, p. 190; equation (2), p. 188",
+   "read_by": "the planning pass of 22 December 2026 and again by the pass that wrote the code (AI assistants working for the owner), from the published article",
+   "read_on": "2026-12-22",
+   "status": "calibrated",
+   "parameter": "kappa",
+   "what_the_parameter_is": "what each child takes from a mother's effective earnings potential (in the units of the potential, which has a standard deviation of about one)",
+   "sample": {
+    "event_time": 10,
+    "first_births": [
+     2008,
+     2015
+    ]
+   },
+   "measured_on": "the answer key: sum of (wages without her own load - wages) / sum of wages without her own load, over the mothers of the sample",
+   "value": 0.2329,
+   "value_reached": 0.1933,
+   "calibration": {
+    "method": "bisection on the answer key, in the bracket 0.2 to 0.2525, trial values of 4 decimals, stopped within 0.002 of the target, after 8 builds or when the bracket cannot be halved; the step closest to the target is kept (sandbox/planted_100k/AMENDMENT_1.md)",
+    "stopped": "within 0.002 of the target",
+    "monotone": true,
+    "note": "The value reached moves in small jumps and not always upwards with kappa, because wages are dealt by rank among a few thousand women and last year's work feeds this year's. Where 'monotone' is false, the last steps of the search follow those jumps and the value is good to about the spread of the steps nearest the target.",
+    "seed": 20080101,
+    "generator_version": "0.12.0-dev",
+    "date": "2026-12-23",
+    "steps": [
+     {
+      "kappa": 0.2525,
+      "reached": 0.2049,
+      "mothers": 3720,
+      "built": "not built again: the planted population of the published seed at this kappa was built for the development T on 2026-12-23; value from sandbox/planted_100k/dev_T.json"
+     },
+     {
+      "kappa": 0.2,
+      "reached": 0.1696,
+      "mothers": 3720,
+      "built": true,
+      "seconds": 816
+     },
+     {
+      "kappa": 0.2263,
+      "reached": 0.1881,
+      "mothers": 3720,
+      "built": true,
+      "seconds": 849
+     },
+     {
+      "kappa": 0.2394,
+      "reached": 0.1964,
+      "mothers": 3720,
+      "built": true,
+      "seconds": 854
+     },
+     {
+      "kappa": 0.2329,
+      "reached": 0.1933,
+      "mothers": 3720,
+      "built": true,
+      "seconds": 763
+     }
+    ],
+    "people": 100000,
+    "registration": "sandbox/planted_100k/REGISTRATION.md",
+    "within_0.005_of_the_target": true
+   }
+  },
+  {
+   "id": "kleven2019_women_only",
+   "citation": "Kleven, Landais and Søgaard (2019), Children and Gender Inequality: Evidence from Denmark, American Economic Journal: Applied Economics 11(4): 181-209",
+   "doi": "10.1257/app.20180010",
+   "statistic": "women's earnings fall after the first child; male earnings are 'essentially unaffected by children'",
+   "page": "p. 189",
+   "read_by": "the planning pass of 22 December 2026 and again by the pass that wrote the code (AI assistants working for the owner), from the published article",
+   "read_on": "2026-12-22",
+   "status": "form",
+   "parameter": "load_sex",
+   "what_the_parameter_is": "the sex that carries the load (KOEN: 2 = women)",
+   "value": 2
+  },
+  {
+   "id": "kleven2019_per_child",
+   "citation": "Kleven, Landais and Søgaard (2019), Children and Gender Inequality: Evidence from Denmark, American Economic Journal: Applied Economics 11(4): 181-209",
+   "doi": "10.1257/app.20180010",
+   "statistic": "the long-run child penalty 'increases by 7-10 percentage points per child', shown for mothers of one, two, three and four children",
+   "page": "p. 191 (Figure 2)",
+   "read_by": "the planning pass of 22 December 2026 and again by the pass that wrote the code (AI assistants working for the owner), from the published article",
+   "read_on": "2026-12-22",
+   "status": "form",
+   "parameter": "load_max_children",
+   "what_the_parameter_is": "the load is the number of her children, counted to this maximum",
+   "value": 4
+  }
+ ]
+}
