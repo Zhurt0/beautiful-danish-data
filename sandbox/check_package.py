@@ -51,7 +51,7 @@ def small(folder, people):
             mark()
     def mark():
         regs = [f for f in names(c, ".csv") if f[:-4] not in ("variables", "kom", "hfaudd_levels")]
-        json.dump({"version": "9.9.9", "seed": 1, "start": people, "n_files": len(regs)}, open(meta, "w"))
+        json.dump({"version": "9.9.9", "seed": 1, "start": people, "n_files": len(regs), "name": "Datamark", "is_planted": False, "plant_note": "Nothing is planted.", "variant": "", "label": "small"}, open(meta, "w"))
         json.dump({"version": "9.9.9", "seed": 1, "start": people, "csv": {f: hashlib.sha256(open(os.path.join(c, f), "rb").read()).hexdigest() for f in regs + ["kom.csv"]}}, open(os.path.join(s, P.MARK), "w"))
     for r in P.GROUP_OF:
         put(r, 2008, people, note=False)
@@ -103,6 +103,7 @@ def main():
     for fmt, ext in P.EXT.items():
         want = {(fmt, n) for n in names(src[fmt], ext)}
         got = {k: v for k, v in where.items() if k[0] == fmt}
+        want.discard((fmt, P.TRUTH))          # the answer is in no zip
         test(f"every {ext} is in exactly one zip", set(got) == want and set(got.values()) == {1}, f"{len(want)} files")
     test("every one has the md5 of its source", not differ, differ[:3] or f"{sum(where.values())} files")
     test("the manifest's contents, bytes and hashes are those in the zips", not wrong, wrong[:3] or f"{len(m['files'])} zips")

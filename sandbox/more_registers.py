@@ -1,4 +1,4 @@
-"""Registers added in version 0.7, on top of the town that generate.py simulates.
+"""Registers added in version 0.7, on top of the population that generate.py simulates.
 
 Each register here is read off lives that are already simulated, with random draws of its own, so the files of the
 earlier registers stay exactly as they were. generate.py calls year() once per simulated year and passes itself as G.

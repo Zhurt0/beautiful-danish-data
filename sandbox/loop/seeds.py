@@ -5,7 +5,8 @@ copies sandbox/generate.py into a scratch folder with only the seed changed, lin
 there, so that sandbox/out, the zip and data/sandbox.json of the published town are left alone.
 
 Run: python3 sandbox/loop/seeds.py <scratch folder> <seed> [<seed> ...]
-With DATAMARK_PLANT=0 in the environment the towns are built without the planted effects (sandbox/planted.json).
+The size is 10,000 people unless DATAMARK_N says otherwise. The planted effects (sandbox/planted.json) are in a town of the size
+they were calibrated at and in no other, unless DATAMARK_PLANT is 0 (never) or 1 (always).
 Each town ends up in <scratch folder>/seed_<seed>/sandbox/out/*.csv. Prints the time and peak memory of every build."""
 import json, os, re, resource, subprocess, sys, time
 
@@ -32,7 +33,8 @@ def build(scratch, seed, planted=None):
         elif not os.path.lexists(link):
             os.symlink(os.path.join(SB, f), link)
     t0 = time.time()
-    r = subprocess.run([sys.executable, os.path.join(town, "sandbox", "generate.py")], capture_output=True, text=True)
+    env = {**os.environ, "DATAMARK_N": os.environ.get("DATAMARK_N") or "10000"}
+    r = subprocess.run([sys.executable, os.path.join(town, "sandbox", "generate.py")], capture_output=True, text=True, env=env)
     mem = resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss / (1024 ** 2 if sys.platform == "darwin" else 1024)   # macOS counts bytes, Linux kilobytes
     ok = r.returncode == 0
     print(f"seed {seed}: {'ok' if ok else 'FAILED'} in {time.time() - t0:.0f} s, peak memory of the largest build so far {f'{mem / 1024:.2f} GB' if mem > 1024 else f'{mem:.0f} MB'}" + ("" if ok else " | " + r.stderr.strip().splitlines()[-1][:200]), flush=True)

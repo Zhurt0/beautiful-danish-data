@@ -1,4 +1,4 @@
-"""The register of pension wealth (PENSFORM, Pensionsformuer) for the town that generate.py simulates.
+"""The register of pension wealth (PENSFORM, Pensionsformuer) for the population that generate.py simulates.
 
 One file per year, PENSFORM2014 to PENSFORM2025: the real register starts in 2014 and has no forerunner, so there is no
 file for 2008 to 2013. A row is one pension scheme of one person at one provider at the end of the year. The register is
@@ -376,7 +376,7 @@ def checks(G, files):
         mid = sorted((sum(v for t, v in wage.get(q, {}).items() if t <= y), q) for q, a in age.items() if 35 <= a <= 59)
         low, high = [mine[q] for _, q in mid[:len(mid) // 2]], [mine[q] for _, q in mid[len(mid) // 2:]]
         assert sum(high) / len(high) > 1.5 * sum(low) / len(low), f"{name}: pension wealth does not follow the wages earned"
-        f = figures(G, files, y)     # a wide tolerance: the cells of a small town are small
+        f = figures(G, files, y)     # a wide tolerance: the cells of a small population are small
         assert 0.8 < f["mean"] / f["mean_dk"] < 1.25, f"{name}: pension wealth per adult is {f['mean']:,.0f} kroner, the published average is {f['mean_dk']:,.0f}"
         assert abs(f["share"] - f["share_dk"]) < 0.05, f"{name}: {f['share']:.3f} of adults have pension wealth, published {f['share_dk']:.3f}"
     assert young[1] <= 0.05 * young[0], f"PENSFORM: {young[1]} of {young[0]} contracts taken up before the age of 30 start above the wages earned so far"

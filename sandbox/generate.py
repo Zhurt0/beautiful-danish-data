@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""DST sandbox: a made-up population of 10,000 people whose lives are written out as register files.
+"""Datamark: a made-up population whose lives are written out as register files.
+
+    python3 sandbox/generate.py                      Datamark 1.0: 100,000 people, one effect planted (planted.json)
+    DATAMARK_N=10000 python3 sandbox/generate.py     Datamark quick: 10,000 other people, nothing planted
 
 Nobody in these files exists. The simulation starts from the published age, sex and marital-status structure of Denmark
 on 1 January 2008 and moves year by year to 2025: people die, are born, move in together, marry, divorce, move between
@@ -8,16 +11,19 @@ fetch_calibration.py). Where a household lives and where it moves to is decided 
 somebody finds a job in work_geo.py, both from the published tables in geography.json (fetch_geography.py); somebody
 who moves home keeps the job with the chance the home-to-work table gives (work_geo.keeps_job). Where no table is used the parameter is marked STYLISED here and listed in README.md.
 
-Output: sandbox/out/*.csv, files/sandbox/dst-sandbox-v<version>.zip and data/sandbox.json (for the page). The files carry
-the dataset and variable names of Statistics Denmark's research registers (BEF, UDDA, IND, IDAN, IDAS, IDAP, AKM, LMDB, DOD).
+Output: sandbox/out/*.csv, data/sandbox.json (for the page and for package.py) and working files in files/sandbox
+(dst-sandbox-v<version>.zip, -dashboard.csv, -answer-key.csv; none is in git). The downloads and their names are made by
+package.py. In the repository the quick version goes beside the full one and not over it: sandbox/out-10k,
+data/sandbox-10k.json, files/sandbox/dst-sandbox-v<version>-10k*. In a copy without .git every size goes to sandbox/out.
+The files carry the dataset and variable names of Statistics Denmark's research registers.
 
-PLANTED: from version 0.12 one effect is built in on purpose, the child penalty of Kleven, Landais and Søgaard (2019).
-Each child lowers a mother's effective earnings potential (ind() and hourly()); the size is calibrated so that the town
-reproduces the paper's long-run penalty in earnings. Every planted number and its source is in planted.json, none is
-written here, and the run stops if an entry has no source. DATAMARK_PLANT=0 in the environment switches it off: the old
-expressions run. (Until the new geography the files were then those of version 0.11.1, pinned in null_md5.json; from the
-commit of GEO_NOTE.md they are not, at any size: see that note.) With the effect on, the run also writes the
-answer key (files/sandbox/dst-sandbox-v<version>-answer-key.csv, beside the downloads) and planted_child_penalty.csv.
+PLANTED: one effect is built in on purpose, the child penalty of Kleven, Landais and Søgaard (2019). Each child lowers a
+mother's effective earnings potential (ind() and hourly()); the size was calibrated on the answer key of the published
+seed and judged on four other seeds, all at one number of people (planted_100k/). Every planted number and its source is
+in planted.json, none is written here, and the run stops if an entry has no source. The effect is planted only in a build
+of the size it was calibrated at. DATAMARK_PLANT=0 leaves it out there; DATAMARK_PLANT=1 plants it at another size, where
+nobody has judged it. Every run prints which it did, and every label says it. With the effect the run also writes the
+answer key per mother and year, and the table planted_child_penalty.csv.
 STYLISED in it: that the effect enters through earnings potential, that it is a step per child and the same for every
 mother, and that it never fades (the paper shows twenty years).
 
@@ -37,15 +43,21 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 OUT = os.path.join(HERE, "out")   # the folder of the CSV files; while a build runs, main() points this at out.part, and out is replaced only by a finished build
 C = json.load(open(os.path.join(HERE, "calibration.json")))
-VERSION, N0, SEED = "0.12.0-dev", 10_000, 20080101   # a development build: the new geography is in, the release and its name are the owner's to confirm (GEO_NOTE.md)
+VERSION, N0, SEED = "1.0.0", 100_000, 20080101   # Datamark 1.0; other scripts read this line by pattern
 N_OWN = N0   # the size the files in the repository are built at
 try:
-    N0 = int(os.environ.get("DATAMARK_N") or N0)   # the size can be set from outside; the line above keeps its form, other scripts read it by pattern
+    N0 = int(os.environ.get("DATAMARK_N") or N0)   # the size can be set from outside
 except ValueError:
     sys.exit(f"DATAMARK_N must be a whole number of people, not {os.environ['DATAMARK_N']!r}")
 if N0 < 1000:
     sys.exit(f"DATAMARK_N is {N0}: the sandbox needs at least 1,000 people")
 N_QUICK = 10_000   # up to this size a build is the quick version, above it the full one: the two give out different personal and family numbers
+IN_REPO = os.path.exists(os.path.join(ROOT, ".git"))
+SIDE = "-10k" if IN_REPO and N0 == N_QUICK else ""   # in the repository the quick version is written beside the full one
+if SIDE:
+    OUT += SIDE
+ABOUT = os.path.join(ROOT, "data", f"sandbox{SIDE}.json")
+WORK = os.path.join(ROOT, "files", "sandbox", f"dst-sandbox-v{VERSION}{SIDE}")   # the start of the names of the working files
 Y0, Y1 = C["years"]
 # The streams keep a NEW REGISTER from changing the files that were there before. They do not keep the lives apart from
 # where people live, and since the new geography they cannot: a partner is drawn from R with weights that read the two
@@ -67,27 +79,51 @@ K = json.load(open(os.path.join(HERE, "classifications.json")))
 
 
 def load_planted():
-    """The effects built into the town on purpose (planted.json), each with the published result it comes from.
+    """The effects built in on purpose (planted.json), each with the published result it comes from.
 
     An entry without a citation, a DOI, a page, who read it, a status or a value stops the run: nothing is planted
-    without its source, and no planted number is written in this file. The effects are off when planted.json says
-    "on": false or when the environment has DATAMARK_PLANT=0; the town is then the one without the effect (until the new geography it was that of version 0.11.1, file for file: GEO_NOTE.md)
-    (sandbox/null_md5.json, checked by check_planted.py)."""
-    doc = json.load(open(os.path.join(HERE, "planted.json")))
+    without its source, and no planted number is written in this file. Returns whether they are planted in this build,
+    the entries, and the reason in words. They are planted in a build of the number of people they were calibrated at
+    and in no other, unless DATAMARK_PLANT says so: 0 plants nothing, 1 plants at any size."""
+    doc = json.load(open(os.path.join(HERE, "planted.json"), encoding="utf-8"))
     for e in doc["effects"]:
         need = ("id", "citation", "doi", "statistic", "page", "read_by", "read_on", "status", "parameter", "value") + (("target", "sample") if e.get("status") == "calibrated" else ())
         gone = [k for k in need if e.get(k) is None or e.get(k) == ""]
         if gone or e["status"] not in ("calibrated", "form"):
             sys.exit(f"planted.json: the entry {e.get('id')!r} lacks {', '.join(gone) or 'a status of calibrated or form'}; nothing is planted without its source")
-    on = bool(doc.get("on")) and os.environ.get("DATAMARK_PLANT", "1") != "0"
-    return on, {e["parameter"]: e for e in doc["effects"]}
+    sizes = {(e.get("calibration") or {}).get("people") for e in doc["effects"] if e["status"] == "calibrated"}
+    fits, asked = sizes == {N0}, os.environ.get("DATAMARK_PLANT", "")
+    if asked not in ("", "0", "1"):
+        sys.exit(f"DATAMARK_PLANT must be 0 or 1, not {asked!r}")
+    at = " and ".join(f"{n:,}" for n in sorted(n for n in sizes if n)) or "no recorded number of"
+    if not doc.get("on"):
+        on, why = False, "planted.json says off"
+    elif asked:
+        on, why = asked == "1", f"DATAMARK_PLANT={asked}"
+    else:
+        on, why = fits, f"calibrated at {at} people, and this build has {N0:,}"
+    return on, {e["parameter"]: e for e in doc["effects"]}, why, fits
 
 
-PLANT, PLANTED = load_planted()
+PLANT, PLANTED, PLANT_WHY, PLANT_FITS = load_planted()
 if PLANT:   # the child penalty (Kleven, Landais and Søgaard 2019): the three numbers below are read from planted.json
     KAPPA = PLANTED["kappa"]["value"]                  # what each child takes from a mother's effective earnings potential: calibrated
     LOAD_SEX = PLANTED["load_sex"]["value"]            # who carries it: the paper's form
     LOAD_MAX = PLANTED["load_max_children"]["value"]   # the number of children counted at most: the paper's form
+# What every label says: the version, the size, and whether an effect is planted. LABEL is the data label of the Stata files
+# (80 characters at most); PLANT_NOTE goes into every README and the manifest. VARIANT marks the file names of a build that is
+# not planted as its size normally is, so that two downloads of one name never differ in this.
+SIZE = f"{N0 // 1000}k" if N0 % 1000 == 0 else str(N0)
+NAME = "Datamark quick" if N0 == N_QUICK else "Datamark"
+LABEL = f"{NAME} {VERSION}, {SIZE}, made-up: " + ("child penalty PLANTED (Kleven et al. 2019)" if PLANT else "nothing planted")
+VARIANT = "" if PLANT == PLANT_FITS else "planted" if PLANT else "not-planted"
+if PLANT:
+    PLANT_NOTE = (f"One effect is planted in these files on purpose: a child penalty in earnings, after {PLANTED['kappa']['citation']}, doi:{PLANTED['kappa']['doi']}. "
+                  "Finding it says something about your code and nothing about Denmark."
+                  + ("" if PLANT_FITS else f" Its strength was not calibrated or judged at {N0:,} people."))
+else:
+    PLANT_NOTE = "Nothing is planted in these files: no paper's result has been built into them." + (" The child penalty of Datamark 1.0 (the full version) is not here." if not PLANT_FITS else "")
+assert len(LABEL) <= 80, LABEL
 KEY, KEYCHECK = [], Counter()   # the answer key: a row per mother and year; and how many people without a load were checked against it
 ND = NormalDist()
 date, days = datetime.date, datetime.timedelta
@@ -1694,9 +1730,12 @@ def name_of(name):
 
 def main():
     global OUT
-    if N0 != N_OWN and os.path.exists(os.path.join(ROOT, ".git")) and os.environ.get("DATAMARK_OUT_OK") != "1":
-        sys.exit(f"DATAMARK_N={N0}, and this is the repository: its sandbox/out, zip and data/sandbox.json are the {N_OWN:,} people of version {VERSION} "
+    print(f"{NAME} {VERSION}, {N0:,} people, seed {SEED}: " + ("the child penalty is PLANTED" if PLANT else "NOTHING is planted") + f" ({PLANT_WHY})", flush=True)
+    if IN_REPO and N0 not in (N_OWN, N_QUICK) and os.environ.get("DATAMARK_OUT_OK") != "1":
+        sys.exit(f"DATAMARK_N={N0}, and this is the repository: its sandbox/out and data/sandbox.json are the {N_OWN:,} people of version {VERSION} "
                  "and would be replaced under the same names. Build another size in a copy (sandbox/loop/seeds.py <scratch> <seed>), or set DATAMARK_OUT_OK=1.")
+    if IN_REPO and VARIANT and os.environ.get("DATAMARK_OUT_OK") != "1":
+        sys.exit(f"DATAMARK_PLANT={os.environ['DATAMARK_PLANT']} makes files that are not those of the release, and this is the repository. Build them in a copy, or set DATAMARK_OUT_OK=1.")
     # A build is written beside the last one and takes its place only when it is whole: every file goes to out.part and
     # <zip>.part, and the last lines of main() move them. A run that fails a check or is interrupted leaves the last
     # finished build (out, the zip, data/sandbox.json) as it was, and out.part to be emptied by the next run.
@@ -1791,30 +1830,29 @@ def main():
     # KOMGRP: Statistics Denmark's groups of municipalities, 1 capital ... 5 rural
     table("kom.csv", ["KOM", "name", "REG", "KOMGRP", "group"], ([k, C["kom"][k][0], C["kom"][k][2], GRP.get(k, ""), C["groups"].get(GRP.get(k), "")] for k in KOMS))
     about = open(os.path.join(HERE, "README.md"), encoding="utf-8").read()
-    if N0 != N_OWN:   # the text names the size in two places
-        about, said = re.subn(rf"\b{N_OWN:,}(\s+people)", rf"{N0:,}\1", about)
-        assert said == 2, "README.md no longer names the number of people twice"
+    title, rest = about.split("\n", 1)                              # the text is one for both sizes; the lines under its title say which files these are
+    about = f"{title}\n\n**The files beside this text: {NAME} {VERSION}, {N0:,} made-up people. {PLANT_NOTE}**\n{rest}"
     with open(os.path.join(OUT, "README.md"), "w", encoding="utf-8", newline="\n") as fh:
         fh.write(about)
     written.append("README.md")
     truth = planted_truth() if PLANT else None
-    if PLANT:   # documentation, not a register: what the planted effect is in this town, by years since the first child
+    if PLANT:   # documentation, not a register: what the planted effect is in this population, by years since the first child
         table("planted_child_penalty.csv", ["years_since_first_child", "mothers", "mean_wages", "mean_wages_without_her_load", "earnings_penalty", "with_wages", "with_wages_without_her_load", "participation_penalty"],
               ([r["t"], r["mothers"], r["mean_wages"], r["mean_key"], r["penalty"], r["with_wages"], r["with_key"], r["participation"]] for r in truth["by_event_time"]))
-    zpath = os.path.join(ROOT, "files", "sandbox", f"dst-sandbox-v{VERSION}.zip")
+    zpath = WORK + ".zip"
     os.makedirs(os.path.dirname(zpath), exist_ok=True)
     with zipfile.ZipFile(zpath + ".part", "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
         for name in sorted(written):   # read back one file at a time; fixed dates so that the same run gives the same zip
             z.writestr(zipfile.ZipInfo(f"dst-sandbox-v{VERSION}/{name}", date_time=(2026, 1, 1, 0, 0, 0)), open(os.path.join(OUT, name), "rb").read(), zipfile.ZIP_DEFLATED, 9)
-    key = os.path.join(ROOT, "files", "sandbox", f"dst-sandbox-v{VERSION}-answer-key.csv")
+    key = WORK + "-answer-key.csv"
     if PLANT:   # the answer key per mother and year: beside the downloads, never inside the register files
         with open(key + ".part", "w", encoding="utf-8", newline="\n") as fh:
             w = csv.writer(fh, lineterminator="\n")
             w.writerow(["PNR", "YEAR", "CHILDREN", "FIRST_BIRTH", "LOENMV_13", "LOENMV_13_WITHOUT_HER_LOAD"])
             w.writerows(r[:6] for r in sorted(KEY))
-    done = os.path.join(ROOT, "data", "sandbox.json")
+    done = ABOUT
     summary(files, living, zpath + ".part", conf, truth, done + ".part")
-    # The build is whole: it takes the place of the last one. data/sandbox.json goes first and comes back last, so that
+    # The build is whole: it takes the place of the last one. sandbox.json goes first and comes back last, so that
     # between the two no file says the build is finished (export_stata.py and package.py stop without it).
     if os.path.exists(done):
         os.remove(done)
@@ -1836,7 +1874,7 @@ def main():
 
 
 def planted_truth():
-    """What the planted effect is in this town, read off the answer key (exact for the seed; no regression).
+    """What the planted effect is in this population, read off the answer key (exact for the seed; no regression).
 
     The calibrated number: among the mothers of the sample named in planted.json (first births in the years given, seen the
     given number of years later), the sum of (wages without her own load - wages) over the sum of wages without her own load."""
@@ -1854,7 +1892,7 @@ def planted_truth():
     kids = [{"children": n, "mothers": len(rows), "penalty": pen(rows)} for n in sorted({r[2] for r in at}) for rows in [[r for r in at if r[2] == n]]]
     return {"id": e["id"], "parameter": "kappa", "value": KAPPA, "target": e["target"], "reached": pen(at), "event_time": t10, "first_births": [b0, b1], "mothers": len(at),
             "participation": part(at), "mean_children": round(sum(r[2] for r in at) / len(at), 2), "by_event_time": by_t, "by_children": kids,
-            "key_file": f"dst-sandbox-v{VERSION}-answer-key.csv", "key_rows": len(KEY), "checked": dict(KEYCHECK)}
+            "key_file": os.path.basename(WORK) + "-answer-key.csv", "key_rows": len(KEY), "checked": dict(KEYCHECK)}
 
 
 def conformance(files):
@@ -1956,7 +1994,7 @@ def dashboard(files):
     for k, t, u, _, _ in charts:
         for i in info:
             w.writerows([t, u, i["name"], y, "" if s is None else s, d] for y, s, d in zip(years, out[k]["sandbox"][i["id"]], out[k]["denmark"][i["id"]]))
-    open(os.path.join(ROOT, "files", "sandbox", f"dst-sandbox-v{VERSION}-dashboard.csv"), "w").write(buf.getvalue())
+    open(WORK + "-dashboard.csv", "w").write(buf.getvalue())
     return {"years": years, "areas": info, "charts": [{"id": k, **out[k]} for k, *_ in charts]}
 
 
@@ -2000,7 +2038,9 @@ def firm_side(files):
 
 def summary(files, living, zpath, conf=None, truth=None, about=None):
     """Numbers for the page, and the comparison with the published tables printed to the screen."""
-    S = {"version": VERSION, "seed": SEED, "start": N0, "years": [Y0, Y1], "people_ever": len(ALL), "zip_mb": round(os.path.getsize(zpath) / 1e6, 1),
+    S = {"name": NAME, "version": VERSION, "size": SIZE, "label": LABEL, "is_planted": PLANT, "plant_note": PLANT_NOTE, "variant": VARIANT,
+         "working_files": {"dashboard": os.path.basename(WORK) + "-dashboard.csv", "answer_key": os.path.basename(WORK) + "-answer-key.csv" if PLANT else None},
+         "seed": SEED, "start": N0, "years": [Y0, Y1], "people_ever": len(ALL), "zip_mb": round(os.path.getsize(zpath) / 1e6, 1),
          "rows": {k: sum(len(v) for n, v in files.items() if n.startswith(k)) + sum(n_ for n, n_ in BIG.items() if n.startswith(k)) for k in SCHEMA},
          "n_files": len(files) + len(BIG),
          "tables": {**C["tables"], **MORE.M["tables"]}, "retrieved": C["retrieved"], "conformance": conf, "types": {v[0]: kind(v[0]) for d in SCHEMA.values() for v in d[3]},
@@ -2111,7 +2151,7 @@ def summary(files, living, zpath, conf=None, truth=None, about=None):
     S["pyramid"] = pyr
     if PLANT:
         S["planted"] = {"effects": list(PLANTED.values()), "truth": truth}
-    with open(about or os.path.join(ROOT, "data", "sandbox.json"), "w", encoding="utf-8") as fh:
+    with open(about or ABOUT, "w", encoding="utf-8") as fh:
         json.dump(S, fh, ensure_ascii=False, indent=1)
     print(f"people ever: {len(ALL):,} | living at the end: {len(living):,} | files: {len(files)} | zip: {S['zip_mb']} MB | rows: {S['rows']}")
     jm = {k: sum(LOG[y][k] for y in LOG) for k in ("kept_job_after_move", "new_job_after_move", "places_added", "no_place_left")}
@@ -2126,7 +2166,7 @@ def summary(files, living, zpath, conf=None, truth=None, about=None):
     if PLANT:
         print(f"   planted: kappa {KAPPA} | earnings penalty on the answer key at year {truth['event_time']}: {truth['reached']} (target {truth['target']}, {truth['mothers']} mothers) | participation {truth['participation']} | by children {truth['by_children']}")
     else:
-        print("   planted: nothing (the switch is off)")
+        print(f"   planted: nothing ({PLANT_WHY})")
 
 
 if __name__ == "__main__":

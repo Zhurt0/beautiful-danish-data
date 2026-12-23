@@ -74,7 +74,7 @@ if REGNAME is not None:
         sys.exit(f"--registration {REGNAME}: the only registration that is open is 100k (sandbox/planted_100k)")
     REG = json.load(open(os.path.join(REGDIR, "registration.json")))
     os.environ["DATAMARK_N"] = str(int(_arg("--size") or REG["size"]))   # generate.py and the line below read the size from here
-PEOPLE = int(os.environ.get("DATAMARK_N") or re.search(r'VERSION, N0, SEED = "[^"]+", ([\d_]+), \d+', open(os.path.join(HERE, "generate.py")).read()).group(1))   # the size the towns are built at, as generate.py reads it
+PEOPLE = int(os.environ.get("DATAMARK_N") or 10_000)   # the size the towns are built at, as loop/seeds.py reads it
 CLOSED = True   # the registration at 10,000 people is closed since the commit of the new geography (GEO_NOTE.md); the open one is sandbox/planted_100k
 AT_ONCE = 1 if PEOPLE >= 50_000 else 4   # a build of 50,000 people or more takes most of the memory of an 18 GB machine: one at a time
 
@@ -90,7 +90,7 @@ def _build(job):
     if kind == "null":
         os.environ["DATAMARK_PLANT"] = "0"
     else:
-        os.environ.pop("DATAMARK_PLANT", None)
+        os.environ["DATAMARK_PLANT"] = "1"   # at any size: generate.py by itself plants only at the size of the calibration
     return seeds.build(os.path.join(scratch, kind), seed, planted=planted)
 
 

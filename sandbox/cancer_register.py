@@ -1,4 +1,4 @@
-"""The Danish Cancer Register (Cancerregisteret, table t_tumor) for the town that generate.py simulates.
+"""The Danish Cancer Register (Cancerregisteret, table t_tumor) for the population that generate.py simulates.
 
 The register is read off lives that are already simulated, with random draws of its own, so the files of the other
 registers stay exactly as they were: nobody dies, moves or is born because of a tumour here.
@@ -52,7 +52,7 @@ SCHEMA = {
         ("D_FDSDATO", lab("D_FDSDATO"), "Date of birth: FOED_DAG in BEF."),
         ("V_DIAGNOSEALDER", lab("V_DIAGNOSEALDER"), "Age in whole years on the day of diagnosis."),
         ("C_KOMMUNE", lab("C_KOMMUNE"), "Municipality, text of three digits: KOM in BEF on 31 December of the year of diagnosis, or of the year before for someone who died or moved later in that year. The documentation does not say which day the real variable refers to, nor how many digits it has."),
-        ("C_STATUS", lab("C_STATUS"), "90 the person has died by the end of 2025 (and is in DOD); empty: alive. The codes 80 (emigrated) and 70 (disappeared) do not occur: nobody moves away from the sandbox's town."),
+        ("C_STATUS", lab("C_STATUS"), "90 the person has died by the end of 2025 (and is in DOD); empty: alive. The codes 80 (emigrated) and 70 (disappeared) do not occur: nobody emigrates from the sandbox."),
         ("V_DIAGAAR", lab("V_DIAGAAR"), "Year of diagnosis, text."),
         ("V_DIAGMD", lab("V_DIAGMD"), "Month of diagnosis, text of two digits (01 to 12). The documentation says text, and not whether January is 1 or 01."),
     ]),
@@ -336,7 +336,7 @@ def checks(G, files, rows):
         assert r[c["D_FDSDATO"]] == b <= d, f"{FILE}: date of birth is not the one in BEF, or after the diagnosis"
         assert r[c["V_DIAGNOSEALDER"]] == y - int(b[:4]) - (d[5:] < b[5:]) >= 0, f"{FILE}: age at diagnosis is wrong"
         dead = death.get(p)
-        assert p in there[y] or (dead is not None and dead[:4] == d[:4] and dead >= d and p in there[y - 1]), f"{FILE}: {p} was not alive in the town on the day of diagnosis"
+        assert p in there[y] or (dead is not None and dead[:4] == d[:4] and dead >= d and p in there[y - 1]), f"{FILE}: {p} was not alive in the sandbox on the day of diagnosis"
         assert r[c["C_STATUS"]] == ("90" if dead is not None else ""), f"{FILE}: C_STATUS disagrees with DOD"
         assert r[c["C_KOMMUNE"]] in {f"{int(t[p]):03d}" for t in (there[y], there[y - 1]) if p in t}, f"{FILE}: municipality is not one the person lived in that year"
         assert not (r[c["C_TNM_T"]] == "AZCD10" and r[c["C_MIKROGRUNDLAG"]] == MIKRO[0]), f"{FILE}: a sample from a primary tumour that was not found"

@@ -1,6 +1,6 @@
 {
- "what": "Every effect that is built into the town on purpose, with the published result it comes from. generate.py reads this file and holds no planted number itself; it stops if an entry lacks a citation, a DOI, a page, who read it, a status or a value. status: 'calibrated' = the value was tuned until the town reproduces the target; 'form' = taken from the paper as it stands, not tuned. To build the town without any of it: DATAMARK_PLANT=0 python3 sandbox/generate.py (in a scratch copy: see sandbox/check_planted.py).",
- "on": false,
+ "what": "The effects that are built into Datamark 1.0 on purpose, each with the published result it comes from. The entries are those of sandbox/planted_100k/planted_calibrated.json, unchanged. generate.py reads this file and holds no planted number itself; it stops if an entry lacks a citation, a DOI, a page, who read it, a status or a value. status: 'calibrated' = the value was tuned until the population reproduces the target; 'form' = taken from the paper as it stands, not tuned. Planted only in a build of the number of people the value was calibrated at (calibration.people); DATAMARK_PLANT=0 plants nothing there, DATAMARK_PLANT=1 plants at any size. Tests 6 and 6b failed at 10,000 people and stay failed; the statistic T that passed at 100,000 asks a narrower question and is no verdict on them (sandbox/planted_100k/RESULTS.md).",
+ "on": true,
  "effects": [
   {
    "id": "kleven2019_child_penalty",
@@ -14,11 +14,64 @@
    "status": "calibrated",
    "parameter": "kappa",
    "what_the_parameter_is": "what each child takes from a mother's effective earnings potential (in the units of the potential, which has a standard deviation of about one)",
-   "sample": {"event_time": 10, "first_births": [2008, 2015]},
+   "sample": {
+    "event_time": 10,
+    "first_births": [
+     2008,
+     2015
+    ]
+   },
    "measured_on": "the answer key: sum of (wages without her own load - wages) / sum of wages without her own load, over the mothers of the sample",
-   "value": 0.0,
-   "value_reached": null,
-   "calibration": null
+   "value": 0.2329,
+   "value_reached": 0.1933,
+   "calibration": {
+    "method": "bisection on the answer key, in the bracket 0.2 to 0.2525, trial values of 4 decimals, stopped within 0.002 of the target, after 8 builds or when the bracket cannot be halved; the step closest to the target is kept (sandbox/planted_100k/AMENDMENT_1.md)",
+    "stopped": "within 0.002 of the target",
+    "monotone": true,
+    "note": "The value reached moves in small jumps and not always upwards with kappa, because wages are dealt by rank among a few thousand women and last year's work feeds this year's. Where 'monotone' is false, the last steps of the search follow those jumps and the value is good to about the spread of the steps nearest the target.",
+    "seed": 20080101,
+    "generator_version": "0.12.0-dev",
+    "date": "2026-12-23",
+    "steps": [
+     {
+      "kappa": 0.2525,
+      "reached": 0.2049,
+      "mothers": 3720,
+      "built": "not built again: the planted population of the published seed at this kappa was built for the development T on 2026-12-23; value from sandbox/planted_100k/dev_T.json"
+     },
+     {
+      "kappa": 0.2,
+      "reached": 0.1696,
+      "mothers": 3720,
+      "built": true,
+      "seconds": 816
+     },
+     {
+      "kappa": 0.2263,
+      "reached": 0.1881,
+      "mothers": 3720,
+      "built": true,
+      "seconds": 849
+     },
+     {
+      "kappa": 0.2394,
+      "reached": 0.1964,
+      "mothers": 3720,
+      "built": true,
+      "seconds": 854
+     },
+     {
+      "kappa": 0.2329,
+      "reached": 0.1933,
+      "mothers": 3720,
+      "built": true,
+      "seconds": 763
+     }
+    ],
+    "people": 100000,
+    "registration": "sandbox/planted_100k/REGISTRATION.md",
+    "within_0.005_of_the_target": true
+   }
   },
   {
    "id": "kleven2019_women_only",

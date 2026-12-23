@@ -1,6 +1,6 @@
 analysis/expansion/work/
 __pycache__/
-# the CSV build is made locally by sandbox/generate.py; the page offers the Stata download
-files/sandbox/dst-sandbox-v*.zip
-!files/sandbox/dst-sandbox-v*-stata.zip
+# working files of a build (sandbox/generate.py, export_stata.py); the downloads are assets of the GitHub release, made by sandbox/package.py
+files/sandbox/dst-sandbox-v*
+data/sandbox-10k.json
 .DS_Store

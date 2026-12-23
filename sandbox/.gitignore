@@ -1,5 +1,4 @@
-out/
-out_stata/
+out*/
 __pycache__/
 loop/local/
 loop/statements.csv

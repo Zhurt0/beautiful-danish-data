@@ -4,16 +4,22 @@ Reads a folder of CSV files (made by generate.py) and a folder of Stata files (m
 changes neither, and writes into an empty output folder:
 
     datamark-v<version>-<size>-<group>-<csv|stata>.zip     one per group and format; the folder inside has the same name
+    datamark-v<version>-<size>-dashboard.csv               the yearly rates behind the charts of the page
+    datamark-v<version>-<size>-answer-key.csv              only if an effect is planted: per mother and year, her wages with and without it
+    datamark-v<version>-<size>-planted_child_penalty.csv   only if an effect is planted: the same summed up by years since the first child
     manifest.json                                          what is in every zip (below)
     SHA256SUMS                                             check with: shasum -a 256 -c SHA256SUMS
 
+The answer key and its table are never inside a zip: who downloads the registers does not get the answer with them. A build
+that is not planted as its size normally is (generate.py, DATAMARK_PLANT) has "-planted" or "-not-planted" after the size
+in every name. No file may be larger than 2 GB, the limit of a GitHub release.
 Every CSV and every .dta is in exactly one group's zip, under its own name. With --all there is also one zip per format
 that holds everything (group "all"), for people who want a single download; --only-all writes just those two.
 Dates, order and permissions inside the zips are fixed, so the same input gives the same bytes (with the same Python and
 zlib: another zlib may compress differently, and then the hashes of the zips differ although the files in them do not).
 
 Run: python3 sandbox/package.py <csv folder> <stata folder> <output folder> [--all | --only-all] [--add] [--jobs 4]
-         [--meta M] [--version V] [--seed S] [--base-url U] [--released D] [--commit C] [--licence L]
+         [--meta M] [--extras F] [--version V] [--seed S] [--base-url U] [--released D] [--commit C] [--licence L]
 
 Version, seed and the number of people come from the build's own sandbox.json, which generate.py writes last: --meta, or
 <csv folder>/../../data/sandbox.json (for sandbox/out that is the repository's data/sandbox.json). Without that file there
@@ -38,7 +44,10 @@ THE MANIFEST, for a script or an agent that wants only what an exercise needs
  "name": "Datamark", "version": "1.0.0", "seed": 20080101,
  "released", "commit", "licence", "doi":        null until known; never guessed
  "not_a_subset": true, "warning": "..."         the sizes are different people: never merge one with the other
- "sizes": {"100k": {"people_at_start": 100000,  people on 31 December of start_year (rows of the first BEF file)
+ "sizes": {"100k": {"name": "Datamark", "label": "...",         the data label of the Stata files: version, size, planted or not
+                    "is_planted": true, "plant_note": "...",
+                    "planted": [{"id", "citation", "doi", "statistic", "page", "parameter", "value", "target"}, ...],     [] if nothing is
+                    "people_at_start": 100000,  people on 31 December of start_year (rows of the first BEF file)
                     "start_year": 2007,
                     "people_at_end": ..., "end_year": 2025,
                     "covers": {"DOD": {"variable": "DODDATO", "first": "2008-01-02", "last": "2025-12-30"}, ...},
@@ -60,7 +69,8 @@ THE MANIFEST, for a script or an agent that wants only what an exercise needs
             "url": "https://..." or null,       null: the zip lies beside the manifest
             "folder": "datamark-v1.0.0-100k-income-stata",         the folder inside the zip
             "contents": [{"file": "ind2008.dta", "register": "IND", "year": 2008,
-                          "rows": ..., "bytes": ..., "sha256": "..."}, ...]}, ...]
+                          "rows": ..., "bytes": ..., "sha256": "..."}, ...]}, ...],
+ "other_files": [{"name": "datamark-v1.0.0-100k-dashboard.csv", "size": "100k", "what": "...", "bytes", "sha256", "url"}, ...]     not zips
 }
 In "contents", register and year are null for the lists and notes (kom, hfaudd_levels, variables, README), and rows is null
 for the notes. Bytes and sha256 there are those of the unpacked file.
@@ -90,8 +100,10 @@ GROUPS = {   # name: (what it holds, registers); every group but the first requi
 }
 BASE = "population"
 GROUP_OF = {r: g for g, (_, regs) in GROUPS.items() for r in regs}
-LISTS = {"csv": {"kom.csv", "hfaudd_levels.csv", "variables.csv", "planted_child_penalty.csv"}, "stata": {"kom.dta"}}   # not registers; they go with the population
+LISTS = {"csv": {"kom.csv", "hfaudd_levels.csv", "variables.csv"}, "stata": {"kom.dta"}}   # not registers; they go with the population
 NOTES = {"README.md", "README.txt"}
+TRUTH = "planted_child_penalty.csv"       # what is planted, by years since the first child: a file of its own, in no zip
+LIMIT = 2 * 10 ** 9                       # bytes; a file of a GitHub release must stay under 2 GiB
 NEEDED = {"csv": {"kom.csv", "hfaudd_levels.csv", "variables.csv", "README.md"}, "stata": {"kom.dta"}}   # a build without them is not whole
 MARK = "stata_of.json"                    # export_stata.py: the CSVs the Stata folder was made of; read, not packed
 ONE_FILE = {"DOD": "DODDATO", "T_TUMOR": "D_DIAGNOSEDATO", "UDFK": "SKOLEAAR"}     # one file for all years, named after the last: the variable that dates a row
@@ -113,7 +125,7 @@ def scan(folder, fmt):
     """The files of one format: a list of dictionaries with file, register, year and group, in a fixed order."""
     found = []
     for f in sorted(os.listdir(folder)):
-        if f.startswith(".") or (fmt == "stata" and f == MARK):   # the ._ files macOS keeps on an exFAT drive, .DS_Store
+        if f.startswith(".") or f == (MARK if fmt == "stata" else TRUTH):   # the ._ files macOS keeps on an exFAT drive, .DS_Store
             continue
         entry = {"file": f, "path": os.path.join(folder, f), "register": None, "year": None, "group": BASE}
         m = re.fullmatch(r"([A-Za-z_]+?)(\d{4})(\d{2})?" + re.escape(EXT[fmt]), f)
@@ -193,10 +205,10 @@ def span(path, variable):
 def readme(name, info, group, fmt, entries):
     regs = sorted({e["register"] for e in entries if e["register"]})
     what = "every register" if group == "all" else GROUPS[group][0]
-    lines = [f"Datamark {info['version']}, {info['size']}: made-up data on {info['people']:,} people. Nobody in these files exists.", "",
+    lines = [f"{info['name']} {info['version']}, {info['size']}: made-up data on {info['people']:,} people. Nobody in these files exists.", info["plant_note"], "",
              f"{name}.zip: {what[0].lower() + what[1:]}.", f"Registers: {', '.join(regs)}.", ""]
     if group not in ("all", BASE):
-        lines += [f"To add age, sex, municipality or family, also fetch datamark-v{info['version']}-{info['size']}-{BASE}-{fmt}.zip.", ""]
+        lines += [f"To add age, sex, municipality or family, also fetch {info['stem']}-{BASE}-{fmt}.zip.", ""]
     lines += [WARNING, "Results from these files say nothing about Denmark.", ""]
     return "\n".join(lines)
 
@@ -204,7 +216,7 @@ def readme(name, info, group, fmt, entries):
 def make_zip(job):
     """Write one zip and return its entry in the manifest. Files are streamed, so memory does not grow with their size."""
     out, info, group, fmt, entries = job
-    name = f"datamark-v{info['version']}-{info['size']}-{group}-{fmt}"
+    name = f"{info['stem']}-{group}-{fmt}"
     part = os.path.join(out, name + ".zip.part")
     contents = []
 
@@ -244,6 +256,30 @@ def make_zip(job):
             "bytes": os.path.getsize(part), "sha256": sha256(part),
             "url": f"{info['base_url'].rstrip('/')}/{name}.zip" if info["base_url"] else None,
             "folder": name, "contents": contents}
+
+
+def loose(S, about, csv_dir, extras, info, out):
+    """The files that are no register and lie beside the zips: copies under their public names, and their manifest entries."""
+    import shutil
+    work = extras or os.path.join(os.path.dirname(os.path.dirname(os.path.realpath(about))), "files", "sandbox")
+    names = S.get("working_files") or {}
+    todo = [("dashboard", names.get("dashboard"), work, "Yearly rates for this version and for Denmark, by group of municipalities and by region")]
+    if S.get("is_planted"):
+        todo += [("answer-key", names.get("answer_key"), work, "The answer key: for each mother and year, her wages and the wages she would have if she alone had no planted effect"),
+                 (TRUTH[:-4], TRUTH, csv_dir, "The answer key summed up by years since the first child")]
+    made = []
+    for tag, f, folder, what in todo:
+        if f is None:                          # a build of an older generator does not say; one with an effect must have its key
+            if tag != "dashboard":
+                stop(f"{about} says an effect is planted and names no answer key")
+            continue
+        src, name = os.path.join(folder, f), f"{info['stem']}-{tag}.csv"
+        if not os.path.exists(src):
+            stop(f"{src} is not there; it belongs to this build (give --extras, the folder of the build's working files)")
+        shutil.copyfile(src, os.path.join(out, name + ".part"))
+        made.append({"name": name, "size": info["size"], "what": what, "bytes": os.path.getsize(src), "sha256": sha256(os.path.join(out, name + ".part")),
+                     "url": f"{info['base_url'].rstrip('/')}/{name}" if info["base_url"] else None})
+    return made
 
 
 def sha256(path):
@@ -338,7 +374,7 @@ def same_build(files, stata_dir, S, about):
     return made_of["csv"]
 
 
-def package(csv_dir, stata_dir, out, version=None, seed=None, all_in_one=False, groups=True, add=False, jobs=4, base_url=None, released=None, commit=None, licence=None, meta=None):
+def package(csv_dir, stata_dir, out, version=None, seed=None, all_in_one=False, groups=True, add=False, jobs=4, base_url=None, released=None, commit=None, licence=None, meta=None, extras=None):
     here = [os.path.realpath(d) for d in (csv_dir, stata_dir)]
     if os.path.realpath(out) in here:
         stop("the output folder must not be one of the input folders")
@@ -364,7 +400,7 @@ def package(csv_dir, stata_dir, out, version=None, seed=None, all_in_one=False, 
     size = size_tag(n)
     head = {"manifest_version": 1, "name": "Datamark", "version": version, "seed": seed, "released": released, "commit": commit, "licence": licence,
             "doi": None, "not_a_subset": True, "warning": WARNING}
-    old = {"sizes": {}, "files": []}
+    old = {"sizes": {}, "files": [], "other_files": []}
     os.makedirs(out, exist_ok=True)
     present = [f for f in os.listdir(out) if not f.startswith(".")]
     if add:
@@ -374,14 +410,19 @@ def package(csv_dir, stata_dir, out, version=None, seed=None, all_in_one=False, 
             stop("--add: the manifest in the output folder differs in " + (", ".join(differ) or "its registers, years or variables"))
         if size in old["sizes"]:
             stop(f"--add: the size {size} is already there")
-        for z in old["files"]:                 # what the manifest already offers must be there, and as it says
+        for z in old["files"] + old["other_files"]:                 # what the manifest already offers must be there, and as it says
             path = os.path.join(out, z["name"])
             if not os.path.exists(path) or os.path.getsize(path) != z["bytes"] or sha256(path) != z["sha256"]:
                 stop(f"--add: {z['name']} is listed in the manifest and is missing or not the file it describes; pack that size again in an empty folder")
     elif present:
         stop(f"the output folder is not empty: {out}")
 
-    info = {"version": version, "size": size, "people": n, "base_url": base_url}
+    if "is_planted" not in S:
+        stop(f"{about} does not say whether an effect is planted; it is of an older generator")
+    if S["is_planted"] != os.path.exists(os.path.join(csv_dir, TRUTH)):
+        stop(f"{about} says planted: {S['is_planted']}, and {TRUTH} in the CSV folder says otherwise")
+    info = {"version": version, "size": size, "people": n, "base_url": base_url, "name": S["name"], "plant_note": S["plant_note"],
+            "stem": f"datamark-v{version}-{size}" + (f"-{S['variant']}" if S["variant"] else "")}
     todo = []
     for fmt in EXT:
         entries = files[fmt]
@@ -407,25 +448,32 @@ def package(csv_dir, stata_dir, out, version=None, seed=None, all_in_one=False, 
         wrong = sorted(f for f, h in made_of.items() if packed.get(f) != h)
         if wrong:
             stop(f"the Stata folder was made from other CSVs than these (SHA-256 in {MARK}): {wrong[:5]}")
+        others = loose(S, about, csv_dir, extras, info, out)
+        big = [z["name"] for z in made + others if z["bytes"] >= LIMIT]
+        if big:
+            stop(f"too large for a release (2 GB): {big}")
         covers = {r: span(next(e["path"] for e in files["csv"] if e["register"] == r), v) for r, v in sorted(ONE_FILE.items())}
     except BaseException:
         for f in os.listdir(out):
-            if f.endswith(".zip.part") and not f.startswith("."):
+            if f.endswith((".zip.part", ".csv.part")) and not f.startswith("."):
                 os.remove(os.path.join(out, f))
         raise
 
     codes = lambda c: {k: c[k] for k in sorted(c)}
-    sizes = {**old["sizes"], size: {"people_at_start": n, "start_year": bef[0]["year"], "people_at_end": sum(end.values()), "end_year": bef[-1]["year"], "covers": covers,
+    sizes = {**old["sizes"], size: {"name": S["name"], "label": S["label"], "is_planted": S["is_planted"], "plant_note": S["plant_note"],
+                                    "planted": [{k: e.get(k) for k in ("id", "citation", "doi", "statistic", "page", "parameter", "value", "target")} for e in S.get("planted", {}).get("effects", [])],
+                                    "people_at_start": n, "start_year": bef[0]["year"], "people_at_end": sum(end.values()), "end_year": bef[-1]["year"], "covers": covers,
                                     "municipalities": {"start": codes(start), "end": codes(end)}}}
     order = [*GROUPS, "all"]
     manifest = {**head, "sizes": dict(sorted(sizes.items(), key=lambda s: s[1]["people_at_start"])),
                 "groups": {g: {"what": what, "registers": regs, "requires": [] if g == BASE else [BASE]} for g, (what, regs) in GROUPS.items()},
                 "registers": index,
-                "files": sorted(old["files"] + made, key=lambda z: (sizes[z["size"]]["people_at_start"], order.index(z["group"]), z["format"]))}
+                "files": sorted(old["files"] + made, key=lambda z: (sizes[z["size"]]["people_at_start"], order.index(z["group"]), z["format"])),
+                "other_files": sorted(old["other_files"] + others, key=lambda z: (sizes[z["size"]]["people_at_start"], z["name"]))}
     with open(os.path.join(out, "manifest.json.part"), "w", encoding="utf-8", newline="\n") as fh:
         json.dump(manifest, fh, ensure_ascii=False, indent=1)
         fh.write("\n")
-    sums = {z["name"]: z["sha256"] for z in manifest["files"]}
+    sums = {z["name"]: z["sha256"] for z in manifest["files"] + manifest["other_files"]}
     sums["manifest.json"] = sha256(os.path.join(out, "manifest.json.part"))
     with open(os.path.join(out, "SHA256SUMS.part"), "w", encoding="utf-8", newline="\n") as fh:
         fh.writelines(f"{sums[f]}  {f}\n" for f in sorted(sums))
@@ -433,7 +481,7 @@ def package(csv_dir, stata_dir, out, version=None, seed=None, all_in_one=False, 
     # checksums describes other files than those beside it; the new one comes last and says the folder is whole.
     if os.path.exists(os.path.join(out, "SHA256SUMS")):
         os.remove(os.path.join(out, "SHA256SUMS"))
-    for z in made:
+    for z in made + others:
         os.replace(os.path.join(out, z["name"] + ".part"), os.path.join(out, z["name"]))
     for f in ("manifest.json", "SHA256SUMS"):
         os.replace(os.path.join(out, f + ".part"), os.path.join(out, f))
@@ -451,14 +499,19 @@ def main():
     a.add_argument("--add", action="store_true", help="add this size to the manifest already in the output folder")
     a.add_argument("--jobs", type=int, default=4)
     a.add_argument("--meta", help="the build's sandbox.json (default: <csv folder>/../../data/sandbox.json)")
+    a.add_argument("--extras", help="folder with the build's dashboard and answer key (default: files/sandbox beside the data folder of --meta)")
     a.add_argument("--version")
     a.add_argument("--seed", type=int)
     for o in ("--base-url", "--released", "--commit", "--licence"):
         a.add_argument(o)
     o = a.parse_args()
-    m = package(o.csv_dir, o.stata_dir, o.out, o.version, o.seed, o.all or o.only_all, not o.only_all, o.add, o.jobs, o.base_url, o.released, o.commit, o.licence, o.meta)
+    m = package(o.csv_dir, o.stata_dir, o.out, o.version, o.seed, o.all or o.only_all, not o.only_all, o.add, o.jobs, o.base_url, o.released, o.commit, o.licence, o.meta, o.extras)
     for z in m["files"]:
         print(f"{z['name']:58s} {len(z['contents']):4d} files {z['bytes'] / 1e6:8.1f} MB")
+    for z in m["other_files"]:
+        print(f"{z['name']:58s}            {z['bytes'] / 1e6:8.1f} MB")
+    for size, d in m["sizes"].items():
+        print(f"{size}: {d['label']}")
     print("written to", o.out)
 
 

@@ -1,4 +1,4 @@
-"""The register of school grades (UDFK, Grundskolekarakterer) for the town that generate.py simulates.
+"""The register of school grades (UDFK, Grundskolekarakterer) for the population that generate.py simulates.
 
 The register is read off lives that are already simulated, with random draws of its own, so the files of the other
 registers stay exactly as they were. Labels and years come from Statistics Denmark's variable list, values from the value

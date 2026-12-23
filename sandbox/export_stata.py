@@ -8,13 +8,14 @@ last), another number of register files or of people than it says, or two CSVs t
 The last thing written into the folder of .dta files is stata_of.json: the version, seed and size of the build and the
 SHA-256 of every CSV that was read. package.py packs a Stata folder only with the CSVs it was made of.
 
-Run: python3 sandbox/export_stata.py      (needs pandas)
+Run: python3 sandbox/export_stata.py                      (needs pandas) the full version, sandbox/out
+     DATAMARK_N=10000 python3 sandbox/export_stata.py     the quick version, sandbox/out-10k, as generate.py leaves it in the repository
 
 The files are independent, so they are written by several processes at once (half the cores; --workers changes it, and
 --workers 1 needs the least memory). The result does not depend on the number of processes.
 
 A build outside the repository: --src (folder of CSVs), --out (folder for the .dta files), --zip (the zip) and --meta (the
-sandbox.json of that build: types, labels, version), or DATAMARK_STATA_SRC, _OUT, _ZIP, _META and _WORKERS in the
+sandbox.json of that build: types, labels, version, what is planted), or DATAMARK_STATA_SRC, _OUT, _ZIP, _META and _WORKERS in the
 environment. The number of files and the size of the zip are noted in sandbox.json only for the repository's own folders
 or when --meta is given."""
 import argparse, datetime as _dt, hashlib, json, os, re, shutil, sys, zipfile
@@ -96,7 +97,7 @@ def export(job):
     labels = {c.lower(): LABEL[(reg, c)][:80] for c in cols}
     df.columns = [c.lower() for c in cols]
     target = os.path.join(out, stata_name(name) + ".dta")
-    df.to_stata(target, write_index=False, version=118, convert_dates=dates, variable_labels=labels, data_label=f"DST sandbox {S['version']}: made-up data", time_stamp=STAMP)   # fixed stamp: the same input gives the same files
+    df.to_stata(target, write_index=False, version=118, convert_dates=dates, variable_labels=labels, data_label=S["label"], time_stamp=STAMP)   # fixed stamp: the same input gives the same files
     if early:
         as_dates(target, [c.lower() for c in cols], early)
     back = pd.read_stata(target, convert_dates=not early)   # read it back: same shape, same names, same first and last person
@@ -125,13 +126,14 @@ def options():
 def main():
     o = options()
     note = bool(o.meta) or not (o.src or o.out or o.zip)   # a build elsewhere leaves the repository's sandbox.json alone
-    meta = o.meta or os.path.join(ROOT, "data", "sandbox.json")
-    src = o.src or os.path.join(HERE, "out")
-    out = o.out or os.path.join(HERE, "out_stata")
+    side = "-10k" if os.environ.get("DATAMARK_N") == "10000" and os.path.exists(os.path.join(ROOT, ".git")) else ""   # as in generate.py
+    meta = o.meta or os.path.join(ROOT, "data", f"sandbox{side}.json")
+    src = o.src or os.path.join(HERE, "out" + side)
+    out = o.out or os.path.join(HERE, "out_stata" + side)
     if not os.path.exists(meta):
         sys.exit(f"export_stata.py: {meta} is not there, so no build is finished (generate.py writes it last); build again, or give --meta")
     load(meta)
-    zpath = o.zip or os.path.join(ROOT, "files", "sandbox", f"dst-sandbox-v{S['version']}-stata.zip")
+    zpath = o.zip or os.path.join(ROOT, "files", "sandbox", f"dst-sandbox-v{S['version']}{side}-stata.zip")
     files = [f for f in sorted(os.listdir(src)) if re.fullmatch(r"[A-Z_]+\d{4}(\d{2})?\.csv", f)]
     # is the folder the build that sandbox.json describes, and a whole one? Asked before anything is removed.
     if len(files) != S["n_files"]:
@@ -161,11 +163,12 @@ def main():
     kom.columns = [c.lower() for c in kom.columns]
     for c in ("kom", "reg", "komgrp"):
         kom[c] = pd.to_numeric(kom[c].where(kom[c] != "", None))
-    kom.to_stata(os.path.join(out, "kom.dta"), write_index=False, version=118, data_label=f"DST sandbox {S['version']}: municipalities", time_stamp=STAMP,
+    kom.to_stata(os.path.join(out, "kom.dta"), write_index=False, version=118, data_label=S["label"], time_stamp=STAMP,
                  variable_labels={"kom": "Kommunekode", "name": "Municipality", "reg": "Region", "komgrp": "Kommunegruppe (1 capital ... 5 rural)", "group": "Group of municipalities"})
     assert len(pd.read_stata(os.path.join(out, "kom.dta"))) == len(kom)
     done.append("kom.dta")
-    readme = f"""DST sandbox {S['version']}, Stata files. Made-up data: nobody in these files exists.
+    readme = f"""{S['name']} {S['version']}, {S['start']:,} people, Stata files. Made-up data: nobody in these files exists.
+{S['plant_note']}
 
 One file per register and year, named the way most replication code builds the name: bef2008.dta, ind2008.dta,
 udda2008.dta, idan2008.dta, idas2008.dta, idap2008.dta, akm2008.dta, lmdb2008.dta, dod{S['years'][1]}.dta, and from

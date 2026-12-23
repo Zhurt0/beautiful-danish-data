@@ -46,7 +46,7 @@ def reached(scratch, doc, kappa, seed):
     for e in trial["effects"]:
         if e["parameter"] == "kappa":
             e["value"] = kappa
-    os.environ.pop("DATAMARK_PLANT", None)
+    os.environ["DATAMARK_PLANT"] = "1"   # at any size: generate.py by itself plants only at the size of the calibration
     CP.wait_for_other_builds()
     t0 = time.time()
     built = seeds.build(scratch, seed, planted=trial)   # outside an assert: python -O drops asserts, and the build with them
