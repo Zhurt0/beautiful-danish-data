@@ -23438,7 +23438,7 @@
     "period": "2010–2015 (pre-tests 2010–2011; intervention October 2012–June 2013; 30-month follow-up 2015)",
     "sample_size": "5,213 students in 249 classes at 105 schools (5,018 students in the reading and 4,996 in the maths estimation samples)",
     "sample": "Sixth-grade students at public schools in 12 Danish municipalities selected for the Ministry of Education's 2012–13 teacher's aide experiment.",
-    "sample_source": "/home/user/beautiful-danish-data/analysis/expansion/work/text/W3123345379.txt and /home/user/bdd-papers/papers/andersen2018/published_unknown_2018.pdf (local copies of the accepted manuscript, original URL: https://pure.au.dk/ws/files/143394451/Effect_of_teachers_aides_in_the_classroom_JEAA_accepted_version.pdf)",
+    "sample_source": "https://pure.au.dk/ws/files/143394451/Effect_of_teachers_aides_in_the_classroom_JEAA_accepted_version.pdf",
     "sample_confidence": "paper",
     "definitions": [
       {
@@ -23546,7 +23546,7 @@
     "period": "2008–2014 (register data; mortgage data 2009–2014; survey waves 2011–2015)",
     "sample_size": "12,949 observations for 5,353 individuals",
     "sample": "Home owners aged 21–73 from a random sample of Danes active in the labour market who answered at least two consecutive survey waves, excluding the self-employed and people who moved.",
-    "sample_source": "/home/user/bdd-papers/papers/andersen2020b/wp_earliest_repec-research-papers-in-economics_2020.pdf (CEBI Working Paper 06/19, version of 2 December 2019; original URL https://www.econ.ku.dk/cebi/publikationer/working-papers/CEBI-WP_06-19.New_version.pdf)",
+    "sample_source": "https://www.econ.ku.dk/cebi/publikationer/working-papers/CEBI-WP_06-19.New_version.pdf",
     "sample_confidence": "paper",
     "definitions": [
       {
@@ -24072,7 +24072,7 @@
     "period": "1980–2018 (job spells 1980–2017; plant closures 1986–2017; grade 9 records 2002–2018)",
     "sample_size": "130,927 matched treatment–control pairs of children (133,805 treated children before matching); 261,854 children in the test-taking regressions",
     "sample": "Children born 1986–2002 whose mother or father, aged 25–60 with at least three years of tenure, experienced one private-sector plant closure when the child was aged 0–22, matched 1:1 to children of workers not exposed to a closure.",
-    "sample_source": "/home/user/bdd-papers/papers/bingley2026/wp_latest_iris-unicatt-universit-cattolica-del-sac_2026.pdf (published open-access article, JEEA 2026 00(0):1–31; original URL https://publicatt.unicatt.it/bitstream/10807/346017/1/publication_JEEA.pdf)",
+    "sample_source": "https://publicatt.unicatt.it/bitstream/10807/346017/1/publication_JEEA.pdf",
     "sample_confidence": "paper",
     "definitions": [
       {
@@ -24217,7 +24217,7 @@
     "period": "1992–2009",
     "sample_size": "1,451,829 observations on 214,612 households aged 30–40 and 2,558,502 observations on 267,630 households aged 41–60",
     "sample": "Households from a 10% extract of the Danish population register whose oldest member is aged 30–60, with the partner added and information summarised at the household level.",
-    "sample_source": "/home/user/bdd-papers/papers/blundell2026/wp_latest_city-research-online-city-university-lon_2026.pdf and /home/user/beautiful-danish-data/analysis/expansion/work/text/W2972672987.txt (original: https://openaccess.city.ac.uk/id/eprint/35963/8/Quantitative%20Economics%20-%202026%20-%20Blundell%20-%20Durables%20and%20lemons%20%20Private%20information%20and%20the%20market%20for%20cars.pdf)",
+    "sample_source": "https://openaccess.city.ac.uk/id/eprint/35963/8/Quantitative%20Economics%20-%202026%20-%20Blundell%20-%20Durables%20and%20lemons%20%20Private%20information%20and%20the%20market%20for%20cars.pdf",
     "sample_confidence": "paper",
     "definitions": [
       {
@@ -24779,7 +24779,7 @@
     "period": "2007 (cross-section; 2003–2007 exports used to select markets)",
     "sample_size": "798 superstar varieties of 595 superstar firms in 8,938 industry-destination markets (37,198 variety-market observations)",
     "sample": "Danish manufacturing exporters with at least a 5 percent share of four-digit industry exports ('superstars'), in markets among the top 100 destinations with positive sample exports in at least two years of 2003–2007 (98 destinations, 206 industries).",
-    "sample_source": "https://repec.econ.au.dk/repec/afn/wp/17/wp17_09.pdf (read from local copies /home/user/bdd-papers/papers/ciliberto2021/wp_latest_repec-research-papers-in-economics_2017.pdf and /home/user/beautiful-danish-data/analysis/expansion/work/text/W2910702064.txt; Aarhus University Economics Working Paper 2017-9, September 2017)",
+    "sample_source": "https://repec.econ.au.dk/repec/afn/wp/17/wp17_09.pdf",
     "sample_confidence": "paper",
     "definitions": [
       {
@@ -24888,7 +24888,7 @@
     "period": "1994–2001 (neighbourhood data available 1980–2004)",
     "sample_size": "33,870 observations on around 6,800 individuals in 4,095 small neighbourhoods",
     "sample": "Respondents to the Danish ECHP in 1994–2001 (about 7,000 individuals in the first waves, about 5,000 by 2001), matched by CPR number to the small neighbourhood they live in.",
-    "sample_source": "/home/user/beautiful-danish-data/analysis/expansion/work/text/W2130803721.txt and /home/user/bdd-papers/papers/clark2009b/wp_earliest_repec-research-papers-in-economics_2009.pdf (local copies of IZA DP 3813, original URL: https://docs.iza.org/dp3813.pdf)",
+    "sample_source": "https://docs.iza.org/dp3813.pdf",
     "sample_confidence": "paper",
     "definitions": [
       {
@@ -25395,7 +25395,7 @@
     "period": "1980–2000",
     "sample_size": "5% flow sample of 638,515 observations (392,199 for men, 246,316 for women), drawn from 29,069,419 yearly full-time private-sector employer–employee matches for 3,253,312 individuals in 477,619 workplaces",
     "sample": "A 5% flow sample of newly hired full-time private-sector employees in Denmark, followed from hiring so that tenure is known, grouped by workplace and estimated separately for men and women.",
-    "sample_source": "/home/user/bdd-papers/papers/frederiksen2007/published_unknown_2007.pdf (original: https://pure.au.dk/ws/files/51923056/FREDERIKSEN_HONORE_HU_JOE_2007.PDF)",
+    "sample_source": "https://pure.au.dk/ws/files/51923056/FREDERIKSEN_HONORE_HU_JOE_2007.PDF",
     "sample_confidence": "paper",
     "definitions": [
       {
@@ -25503,7 +25503,7 @@
     "period": "2000–2011 (eIncome-based estimates from 2008)",
     "sample_size": "852,729 observations in the baseline production-function estimates (258,978 in the 2008+ eIncome sample); 15,613,056 observations in the conditional pay-gap regressions",
     "sample": "Workers in private-sector firms with non-imputed accounts in the six two-digit industries with the most firm-year observations in FIRE (accommodation and food, construction, manufacturing, wholesale and retail trade, other services, real estate and business activities); the public sector is excluded.",
-    "sample_source": "/home/user/bdd-papers/papers/gallen2023/wp_earliest_repec-research-papers-in-economics_2023.pdf (HCEO Working Paper 2018-091, version of 12 September 2018; original URL https://humcap.uchicago.edu/RePEc/hka/wpaper/Gallen_2018_motherhood-productivity-gap.pdf)",
+    "sample_source": "https://humcap.uchicago.edu/RePEc/hka/wpaper/Gallen_2018_motherhood-productivity-gap.pdf",
     "sample_confidence": "paper",
     "definitions": [
       {
@@ -25798,7 +25798,7 @@
     "period": "1999–2009 (1990–1999 for placebo tests)",
     "sample_size": "10,487 textile and clothing workers; 900,329 private-sector workers in the economy-wide analysis",
     "sample": "All employees of the Danish textile and clothing sector in 1999 aged 17–57, and, for the economy-wide analysis, all private-sector workers aged 18–50 in 1999.",
-    "sample_source": "https://docs.iza.org/dp16381.pdf (read from local copies /home/user/bdd-papers/papers/keller2023/wp_latest_repec-research-papers-in-economics_2023.pdf and /home/user/beautiful-danish-data/analysis/expansion/work/text/W2213841331.txt; IZA Discussion Paper 16381, August 2023)",
+    "sample_source": "https://docs.iza.org/dp16381.pdf",
     "sample_confidence": "paper",
     "definitions": [
       {
@@ -26041,7 +26041,7 @@
     "period": "2008 (unemployment inflow February–July 2008, each followed for 100 weeks)",
     "sample_size": "3,099 individuals followed for 100 weeks",
     "sample": "UI-eligible, non-immigrant workers aged 22–58 who became unemployed between February and July 2008 in the experiment's meetings region (Region Zealand and the Capital Region) or activation region (Central Jutland).",
-    "sample_source": "/home/user/beautiful-danish-data/analysis/expansion/work/text/W4313475611.txt and /home/user/bdd-papers/papers/maibom2023/wp_earliest_repec-research-papers-in-economics_2023.pdf (original: https://docs.iza.org/dp14866.pdf)",
+    "sample_source": "https://docs.iza.org/dp14866.pdf",
     "sample_confidence": "paper",
     "definitions": [
       {
@@ -26145,7 +26145,7 @@
     "period": "1999–2008 (1997–1998 used for lags)",
     "sample_size": "92,021 observations in the firm-level performance regressions, 119,058 in the exit regressions and 13,697 in the local-market regressions",
     "sample": "Danish firms whose main activity is retailing in 24 retail industries (NACE rev. 1), excluding specialised food, second-hand, non-store, repair and pharmaceutical/cosmetics retail.",
-    "sample_source": "https://www.bundesbank.de/resource/blob/743370/969688b0dfa791e9f8c02aae1279c078/mL/2018-06-15-dkp-19-data.pdf (read from local copy /home/user/bdd-papers/papers/meinen2018/wp_latest_unknown_2018.pdf; Deutsche Bundesbank Discussion Paper 19/2018)",
+    "sample_source": "https://www.bundesbank.de/resource/blob/743370/969688b0dfa791e9f8c02aae1279c078/mL/2018-06-15-dkp-19-data.pdf",
     "sample_confidence": "paper",
     "definitions": [
       {
@@ -26281,7 +26281,7 @@
     "period": "2000–2012 (data from 1999)",
     "sample_size": "349,264 firm-market-year observations on 6,490 manufacturing firms",
     "sample": "Danish manufacturing firms (NACE rev. 2 sectors 10–33, excluding 19) with at least 10 employees, observed for eight destination-market groups.",
-    "sample_source": "https://www.cesifo.org/DocDL/cesifo1_wp7126.pdf (read from local copies /home/user/bdd-papers/papers/meinen2022/wp_earliest_repec-research-papers-in-economics_2022.pdf and /home/user/beautiful-danish-data/analysis/expansion/work/text/W3167776426.txt; CESifo Working Paper 7126, June 2018)",
+    "sample_source": "https://www.cesifo.org/DocDL/cesifo1_wp7126.pdf",
     "sample_confidence": "paper",
     "definitions": [
       {
@@ -26613,7 +26613,7 @@
     "period": "1999–2002",
     "sample_size": "958,884 person-years for 302,309 persons",
     "sample": "Full-time manufacturing workers aged 18–65 employed in Danish manufacturing firms with more than 50 employees.",
-    "sample_source": "https://curis.ku.dk/ws/files/23040035/wp-06-10.pdf (read from local copies /home/user/beautiful-danish-data/analysis/expansion/work/text/W2128131850.txt and /home/user/bdd-papers/papers/munch2008/wp_earliest_research-at-the-university-of-copenhagen_2006.pdf; EPRU Working Paper 2006-10, October 2006)",
+    "sample_source": "https://curis.ku.dk/ws/files/23040035/wp-06-10.pdf",
     "sample_confidence": "paper",
     "definitions": [
       {

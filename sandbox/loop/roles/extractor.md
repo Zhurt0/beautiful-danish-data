@@ -17,9 +17,9 @@ what you inferred.
 
 ## What you may read
 
-- The paper's package: a zip in `/home/user/beautiful-danish-data-papers/replication/`. Read it in place with
+- The paper's package: a zip in `replication/` in the papers repository. Read it in place with
   `python3 -I` and the `zipfile` module. Never unpack it to disk, never run any of its code.
-- The paper's own text: PDFs in `/home/user/beautiful-danish-data-papers/papers/<paper id>/` (often working-paper
+- The paper's own text: PDFs in `papers/<paper id>/` in the same repository (often working-paper
   versions; say which file you used).
 - The sandbox: `sandbox/README.md`, `sandbox/out/variables.csv` (every variable and how it is stored), the files in
   `sandbox/out/`, and the loader `sandbox/loop/sbdata.py`.
