@@ -1,0 +1,244 @@
+{
+ "what": "The statistic T of sandbox/planted_100k/REGISTRATION.md on DEVELOPMENT seeds, where anything may be looked at. Written by check_planted.py --registration 100k --T; do not edit.",
+ "registered_size": 100000,
+ "seeds": {
+  "1": {
+   "seed": 1,
+   "people": 20000,
+   "kappa": 0.2525,
+   "date": "2026-12-23",
+   "kind": "development",
+   "estimator_as_registered": true,
+   "generator_files_that_differ_from_the_registration": [],
+   "built": true,
+   "version": "0.12.0-dev",
+   "key_value_reached": {
+    "reached": 0.2118,
+    "target": 0.194,
+    "mothers": 712,
+    "event_time": 10,
+    "first_births": [
+     2008,
+     2015
+    ]
+   },
+   "key_checked": {
+    "men": 148812,
+    "differ": 0,
+    "women without a load": 51944
+   },
+   "T": 0.004620775375996232,
+   "T_bootstrap_se": 0.00659491616391102,
+   "bootstrap_draws": 500,
+   "bootstrap_mean": 0.004503640017740844,
+   "womens_coefficient_null": 7698.445439632982,
+   "womens_coefficient_planted": -64468.14303221367,
+   "coefficient_of_the_keys_gaps": 70568.83361699898,
+   "counterfactual_planted": 345776.3524164391,
+   "counterfactual_null": 291304.02846067114,
+   "mens_coefficient": -3247.4358060895465,
+   "change_in_womens_coefficient_over_coefficient_of_gaps": 1.0226410835060593,
+   "women_at_event_time": 1705,
+   "women_with_a_load_at_event_time": 1518,
+   "men_at_event_time": 1700,
+   "women_in_the_sample": 2554,
+   "woman_years_in_the_sample": 24345,
+   "rebuilt_rows_differ_by_at_most_kroner": 4.540197551250458e-09,
+   "described_not_tested": {
+    "what": "the quantities of the closed test 6b at this size: printed for description, never judged, no tolerance",
+    "penalty_planted": 0.17705290369999732,
+    "penalty_null": -0.03757545442664666,
+    "paired": 0.214628358126644,
+    "key_plain_ratio_same_sample": 0.20139809152973404,
+    "paired_minus_key": 0.013230266596909956,
+    "mean_gap_at_event_time": 70942.65102639297,
+    "mean_earnings_planted_at_event_time": 281308.20938416425
+   },
+   "structure": {
+    "2": {
+     "holds": true,
+     "words": "144 files of BEF, UDDA, DOD, LMDB, KRSI, KRAF, KRKO, KRAN, T_TUMOR, UDFK, REAL: 144 byte-identical to the null population; IND files whose wealth columns are identical: 18 of 18"
+    },
+    "3": {
+     "holds": true,
+     "words": "file list the same: True (295 files; the planted population adds ['planted_child_penalty.csv']); 148 files changed, headers differ in 0; IND files with another list of PNR: 0; variables.csv, stored types and the comparison with replication code the same: True. Not checked at this size: the kinds of value column by column (test 3 of the closed registration did)"
+    },
+    "4": {
+     "holds": true,
+     "words": "504 cells of sex, age group and year: the sorted wages differ from the null population's in 0; 148,812 man-years: LOENMV_13, PERINDKIALT_13, SKATMVIALT_13, DISPON_13 differ in 0"
+    },
+    "5 (the key is exact)": {
+     "holds": true,
+     "words": "the key lists 100,828 mother-years, all women with a load of 1 or more and the wages of IND: True; the generator compared key and wages for 148,812 man-years and 51,944 years of women without a load (200,756 person-years of IND are not in the key) and found 0 that differ"
+    },
+    "5 (the value)": {
+     "holds": false,
+     "words": "value on the key at year 10 over 712 mothers: 0.2118, target 0.194 (within 0.005: False). Judged at the calibrated kappa only; at the kappa of the development builds it is printed and means nothing"
+    },
+    "7": {
+     "holds": false,
+     "words": "3 entries complete: True; planted numbers found as literals in generate.py: none; KAPPA, LOAD_SEX and LOAD_MAX are read from planted.json only: True; entry ids missing from sandbox/README.md: ['kleven2019_child_penalty', 'kleven2019_women_only', 'kleven2019_per_child']"
+    }
+   }
+  },
+  "20080101": {
+   "seed": 20080101,
+   "people": 20000,
+   "kappa": 0.2525,
+   "date": "2026-12-23",
+   "kind": "development",
+   "estimator_as_registered": true,
+   "generator_files_that_differ_from_the_registration": [],
+   "built": true,
+   "version": "0.12.0-dev",
+   "key_value_reached": {
+    "reached": 0.2126,
+    "target": 0.194,
+    "mothers": 704,
+    "event_time": 10,
+    "first_births": [
+     2008,
+     2015
+    ]
+   },
+   "key_checked": {
+    "men": 148743,
+    "differ": 0,
+    "women without a load": 51664
+   },
+   "T": -0.006942604801657438,
+   "T_bootstrap_se": 0.00660064002084576,
+   "bootstrap_draws": 500,
+   "bootstrap_mean": -0.006842315120942551,
+   "womens_coefficient_null": -10256.721403894713,
+   "womens_coefficient_planted": -77067.76713283127,
+   "coefficient_of_the_keys_gaps": 69327.3474137499,
+   "counterfactual_planted": 362443.4569878749,
+   "counterfactual_null": 310138.9961864476,
+   "mens_coefficient": -24134.958053284325,
+   "change_in_womens_coefficient_over_coefficient_of_gaps": 0.963704053613996,
+   "women_at_event_time": 1725,
+   "women_with_a_load_at_event_time": 1564,
+   "men_at_event_time": 1700,
+   "women_in_the_sample": 2588,
+   "woman_years_in_the_sample": 24392,
+   "rebuilt_rows_differ_by_at_most_kroner": 4.778848960995674e-08,
+   "described_not_tested": {
+    "what": "the quantities of the closed test 6b at this size: printed for description, never judged, no tolerance",
+    "penalty_planted": 0.14604432238741658,
+    "penalty_null": -0.0447484412474411,
+    "paired": 0.19079276363485767,
+    "key_plain_ratio_same_sample": 0.19972005836683088,
+    "paired_minus_key": -0.008927294731973207,
+    "mean_gap_at_event_time": 71219.14028985507,
+    "mean_earnings_planted_at_event_time": 285375.6898550725
+   },
+   "structure": {
+    "2": {
+     "holds": true,
+     "words": "144 files of BEF, UDDA, DOD, LMDB, KRSI, KRAF, KRKO, KRAN, T_TUMOR, UDFK, REAL: 144 byte-identical to the null population; IND files whose wealth columns are identical: 18 of 18"
+    },
+    "3": {
+     "holds": true,
+     "words": "file list the same: True (295 files; the planted population adds ['planted_child_penalty.csv']); 148 files changed, headers differ in 0; IND files with another list of PNR: 0; variables.csv, stored types and the comparison with replication code the same: True. Not checked at this size: the kinds of value column by column (test 3 of the closed registration did)"
+    },
+    "4": {
+     "holds": true,
+     "words": "504 cells of sex, age group and year: the sorted wages differ from the null population's in 0; 148,743 man-years: LOENMV_13, PERINDKIALT_13, SKATMVIALT_13, DISPON_13 differ in 0"
+    },
+    "5 (the key is exact)": {
+     "holds": true,
+     "words": "the key lists 100,965 mother-years, all women with a load of 1 or more and the wages of IND: True; the generator compared key and wages for 148,743 man-years and 51,664 years of women without a load (200,407 person-years of IND are not in the key) and found 0 that differ"
+    },
+    "5 (the value)": {
+     "holds": false,
+     "words": "value on the key at year 10 over 704 mothers: 0.2126, target 0.194 (within 0.005: False). Judged at the calibrated kappa only; at the kappa of the development builds it is printed and means nothing"
+    },
+    "7": {
+     "holds": false,
+     "words": "3 entries complete: True; planted numbers found as literals in generate.py: none; KAPPA, LOAD_SEX and LOAD_MAX are read from planted.json only: True; entry ids missing from sandbox/README.md: ['kleven2019_child_penalty', 'kleven2019_women_only', 'kleven2019_per_child']"
+    }
+   }
+  },
+  "3": {
+   "seed": 3,
+   "people": 20000,
+   "kappa": 0.2525,
+   "date": "2026-12-23",
+   "kind": "development",
+   "estimator_as_registered": true,
+   "generator_files_that_differ_from_the_registration": [],
+   "built": true,
+   "version": "0.12.0-dev",
+   "key_value_reached": {
+    "reached": 0.2106,
+    "target": 0.194,
+    "mothers": 691,
+    "event_time": 10,
+    "first_births": [
+     2008,
+     2015
+    ]
+   },
+   "key_checked": {
+    "women without a load": 51762,
+    "differ": 0,
+    "men": 148745
+   },
+   "T": 0.0029521748166641305,
+   "T_bootstrap_se": 0.006386537845804089,
+   "bootstrap_draws": 500,
+   "bootstrap_mean": 0.0034424405403404913,
+   "womens_coefficient_null": -15003.592380050337,
+   "womens_coefficient_planted": -85897.07393048634,
+   "coefficient_of_the_keys_gaps": 69790.54158664052,
+   "counterfactual_planted": 373602.52433890983,
+   "counterfactual_null": 318908.65480705764,
+   "mens_coefficient": 2544.1086178584956,
+   "change_in_womens_coefficient_over_coefficient_of_gaps": 1.015803573646527,
+   "women_at_event_time": 1714,
+   "women_with_a_load_at_event_time": 1547,
+   "men_at_event_time": 1703,
+   "women_in_the_sample": 2590,
+   "woman_years_in_the_sample": 24348,
+   "rebuilt_rows_differ_by_at_most_kroner": 4.3655745685100555e-08,
+   "described_not_tested": {
+    "what": "the quantities of the closed test 6b at this size: printed for description, never judged, no tolerance",
+    "penalty_planted": 0.23672533451116698,
+    "penalty_null": 0.05502422318555555,
+    "paired": 0.18170111132561143,
+    "key_plain_ratio_same_sample": 0.1996710278786661,
+    "paired_minus_key": -0.017969916553054688,
+    "mean_gap_at_event_time": 71778.5373395566,
+    "mean_earnings_planted_at_event_time": 287705.4504084014
+   },
+   "structure": {
+    "2": {
+     "holds": true,
+     "words": "144 files of BEF, UDDA, DOD, LMDB, KRSI, KRAF, KRKO, KRAN, T_TUMOR, UDFK, REAL: 144 byte-identical to the null population; IND files whose wealth columns are identical: 18 of 18"
+    },
+    "3": {
+     "holds": true,
+     "words": "file list the same: True (295 files; the planted population adds ['planted_child_penalty.csv']); 148 files changed, headers differ in 0; IND files with another list of PNR: 0; variables.csv, stored types and the comparison with replication code the same: True. Not checked at this size: the kinds of value column by column (test 3 of the closed registration did)"
+    },
+    "4": {
+     "holds": true,
+     "words": "504 cells of sex, age group and year: the sorted wages differ from the null population's in 0; 148,745 man-years: LOENMV_13, PERINDKIALT_13, SKATMVIALT_13, DISPON_13 differ in 0"
+    },
+    "5 (the key is exact)": {
+     "holds": true,
+     "words": "the key lists 100,610 mother-years, all women with a load of 1 or more and the wages of IND: True; the generator compared key and wages for 148,745 man-years and 51,762 years of women without a load (200,507 person-years of IND are not in the key) and found 0 that differ"
+    },
+    "5 (the value)": {
+     "holds": false,
+     "words": "value on the key at year 10 over 691 mothers: 0.2106, target 0.194 (within 0.005: False). Judged at the calibrated kappa only; at the kappa of the development builds it is printed and means nothing"
+    },
+    "7": {
+     "holds": false,
+     "words": "3 entries complete: True; planted numbers found as literals in generate.py: none; KAPPA, LOAD_SEX and LOAD_MAX are read from planted.json only: True; entry ids missing from sandbox/README.md: ['kleven2019_child_penalty', 'kleven2019_women_only', 'kleven2019_per_child']"
+    }
+   }
+  }
+ },
+ "CODE_TEST": "built at 20,000 people to test the code; this is NOT the registration at 100,000 and says nothing about it"
+}

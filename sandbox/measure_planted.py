@@ -124,8 +124,7 @@ def main_100k():
     doc = json.load(open(path))
     entry = [e for e in doc["effects"] if e["parameter"] == "kappa"][0]
     assert doc.get("on") and entry["value"], "the planted.json given plants nothing"
-    kappa_of = lambda f: [e for e in json.load(open(f))["effects"] if e["parameter"] == "kappa"][0]["value"]
-    judged_kappa = CP.REGISTERED_SIZE and os.path.exists(cal) and kappa_of(cal) == entry["value"]
+    judged_kappa = CP.REGISTERED_SIZE and os.path.exists(cal) and json.load(open(cal)) == doc   # the whole file, not kappa alone
     jt = os.path.join(CP.REGDIR, "judgment_T.json")
     done = json.load(open(jt))["seeds"] if CP.REGISTERED_SIZE and os.path.exists(jt) else {}
     judged_seeds = [s for s in REG["judgment_seeds"] if str(s) in done]
@@ -171,8 +170,9 @@ def main_100k():
             continue
         ok = CP.build_one(scratch, "null", s, reuse=reuse) and CP.build_one(scratch, "planted", s, doc=doc, reuse=reuse)
         assert ok, f"a population of seed {s} did not build"
-        used = [e for e in json.load(open(os.path.join(os.path.dirname(os.path.dirname(out(scratch, "planted", s))), "sandbox", "planted.json")))["effects"] if e["parameter"] == "kappa"][0]["value"]
-        assert used == entry["value"], f"the planted population of seed {s} in the scratch folder was built with kappa {used}, not {entry['value']}"
+        used = json.load(open(os.path.join(os.path.dirname(os.path.dirname(out(scratch, "planted", s))), "sandbox", "planted.json")))
+        if used != doc:
+            sys.exit(f"the planted population of seed {s} in the scratch folder was built with another planted.json than {path}")
         R[s] = one((scratch, s, entry["sample"]))
         R[s]["balanced"] = balanced(scratch, s)
         print(f"seed {s}: measured", flush=True)
@@ -234,7 +234,7 @@ def main_100k():
                  note=f"event study {b['planted']:.4f} in the planted population, {b['null']:.4f} in the null population, paired {b['paired']:.4f}; the key's plain ratio on the same {b['mothers']} mothers {b['key_plain_ratio']:.4f}; "
                       f"the key's gaps through the same regression {b['key_gaps_through_the_regression']:.4f}; {b['fathers']} fathers")
     named = [r for r in rows if r["id"] in U["named_test"]["rows"]]
-    why = "" if judged_kappa else (f"CODE TEST at {CP.PEOPLE:,} people: no row is judged" if not CP.REGISTERED_SIZE else f"kappa {entry['value']} is not the calibrated kappa of planted_100k/planted_calibrated.json: every row is printed, none is judged")
+    why = "" if judged_kappa else (f"CODE TEST at {CP.PEOPLE:,} people: no row is judged" if not CP.REGISTERED_SIZE else f"kappa {entry['value']} is not judged: the planted.json given is not planted_100k/planted_calibrated.json, entry for entry; every row is printed, none is judged")
     res = {"what": "The results of the planted paper that were not aimed at, under sandbox/planted_100k/registration.json; written by measure_planted.py --registration 100k; do not edit.",
            "made_on": datetime.date.today().isoformat(), "people": CP.PEOPLE, "kappa": entry["value"], "target": entry["target"], "judged": bool(judged_kappa), "not_judged_because": why,
            "earlier_tests": CP.earlier_tests(), "registration_notes": [n["file"] for n in notes],

@@ -242,7 +242,21 @@
     "se_of_the_mean": 0.000573
    },
    "same_quantity_at_10000": "-0.0049, 'Not explained' (runs/research/recovery/VERDICT.md; not recomputed here)",
-   "words": "A plant that carried the gaps 6 percent wrong would have passed. The tolerance is a chosen rule of thumb: its formula adds the offset seen on the development seeds to three standard errors. The excess in T is small, statistically distinct from zero over seven pairs, unexplained, and of the opposite sign to 10,000 people."
+   "words": "With the counterfactual held fixed and each seed's own T as the starting point, a plant that carried the gaps up to 6.7 percent too weakly, or up to 5.3 percent too strongly, would still have passed on all four judgment seeds. The tolerance is a chosen rule of thumb: its formula adds the offset seen on the development seeds to three standard errors. The excess in T is small, statistically distinct from zero over seven pairs, unexplained, and of the opposite sign to 10,000 people.",
+   "gaps_too_weak_by_at_most_percent_seeds_4_to_7": [
+    6.7,
+    6.9,
+    7.9,
+    7.7
+   ],
+   "gaps_too_strong_by_at_most_percent_seeds_4_to_7": [
+    6.9,
+    6.4,
+    5.3,
+    5.8
+   ],
+   "how": "(tolerance + T) and (tolerance - T) over a(gaps) / c(planted), per seed, c held fixed",
+   "erratum": "the first version (commit 636f899) said '6 percent wrong would have passed'; 6 percent too strong would have failed on seeds 6 and 7"
   },
   "kappa_search": "Amendment 1's search (0.2 to 0.2525, stop 0.002), written after the development builds were seen; the value is 0.0007 from the target and would not have met the registered stop of 0.0005",
   "T_and_6b_side_by_side": {

@@ -131,7 +131,8 @@ if __name__ == "__main__":
     old_file = os.path.join(scratch, "steps.json")   # the name before the review; the search at 100,000 that was run is in such a file
     if not os.path.exists(sfile) and os.path.exists(old_file):
         old = json.load(open(old_file))
-        if "--write-steps" in sys.argv and "made_from" not in old:
+        pin = json.load(open(os.path.join(CP.REGDIR, "extracts_sha256.json")))["files"]["calibrate_steps_100k.json"]["sha256"]   # the search that was run, byte for byte
+        if "--write-steps" in sys.argv and CP.REGISTERED_SIZE and CP._sha(old_file) == pin:
             print(f"{old_file} was written before steps carried what they were built from: taken for --write-steps only, as the search that was run", flush=True)
             kept = old
         else:

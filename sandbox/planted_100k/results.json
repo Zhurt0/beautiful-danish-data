@@ -101,7 +101,10 @@
     0.0768
    ],
    "note": "3139 of the 3720 mothers have wages; 3360 would without their own load",
-   "what_the_result_is_worth": "Counts as part of the named test. In band by 0.0008: the band starts at 0.065 and the value is 0.0658. On the six other seeds it is 0.063 to 0.077, and seed 4 (0.0627) lies below the band. A pass on the published seed that another seed would not have given. About half the paper's 0.130."
+   "what_the_result_is_worth": "Counts as part of the named test. A pass by two mothers of 3,360: 3,139 have wages, 3,141 would still pass, 3,142 would miss (value 0.0658, band from 0.065). On the six other seeds it is 0.063 to 0.077, and seed 4 (0.0627) lies below the band. The named test does not hang on it. About half the paper's 0.130.",
+   "before_the_correction": {
+    "what_the_result_is_worth": "Counts as part of the named test. In band by 0.0008: the band starts at 0.065 and the value is 0.0658. On the six other seeds it is 0.063 to 0.077, and seed 4 (0.0627) lies below the band. A pass on the published seed that another seed would not have given. About half the paper's 0.130."
+   }
   },
   {
    "id": 2,
@@ -153,8 +156,8 @@
    "id": 4,
    "result": "The three margins sum to more than the total",
    "paper_value": 1.6391752577319587,
-   "paper_text": "0.318 against 0.194",
-   "paper_page": "footnote 7, p. 189",
+   "paper_text": "0.097 + 0.130 + 0.091 = 0.318, our sum of Figure 1 panels B to D, against 0.194 in panel A; the paper says only that the three do not sum up to the total",
+   "paper_page": "Figure 1, p. 190; footnote 7, p. 189",
    "measured": "from rows 1 to 3",
    "pass_band": "sum / total between 1.3 and 2.0",
    "scored": true,
@@ -165,8 +168,14 @@
     1.0911,
     1.1467
    ],
-   "note": "(0.0658 + 0.0703 + 0.0806) / 0.1933; the paper: 0.318 / 0.194 = 1.64",
-   "what_the_result_is_worth": "A test, expected to miss before the first run, and it misses on all seven seeds (1.09 to 1.15 against 1.3 to 2.0): the population's margins multiply nearly exactly, the paper's overlap."
+   "note": "(0.0658 + 0.0703 + 0.0806) / 0.1933; from the paper's figures: (0.097 + 0.130 + 0.091) / 0.194 = 0.318 / 0.194 = 1.64, our sum and our ratio of Figure 1, panels A to D (p. 190); the paper prints neither 0.318 nor the ratio, and its footnote 7 (p. 189) says only that the three penalties do not sum up to the overall one",
+   "what_the_result_is_worth": "A test, expected to miss before the first run, and it misses on all seven seeds (1.09 to 1.15 against 1.3 to 2.0): the population's margins multiply nearly exactly, the paper's overlap.",
+   "before_the_correction": {
+    "paper_text": "0.318 against 0.194",
+    "paper_page": "footnote 7, p. 189",
+    "note": "(0.0658 + 0.0703 + 0.0806) / 0.1933; the paper: 0.318 / 0.194 = 1.64"
+   },
+   "corrected_by": "registration_note_1.json"
   },
   {
    "id": 5,
@@ -204,7 +213,10 @@
     0.4979
    ],
    "note": "",
-   "what_the_result_is_worth": "A test, expected to miss, and it misses on all seven (0.49 to 0.50 against 0.20 to 0.40). The drop in the birth year is in the null population too (penalty 0.259 at event time 0 on the published seed with the switch off): it comes from the generator's leave, not from the plant."
+   "what_the_result_is_worth": "A test, expected to miss, and it misses on all seven (0.49 to 0.50 against 0.20 to 0.40). With the switch off the mothers' drop is 0.447 on the published seed (0.439 to 0.452 on the others), so the row would miss without the plant too: most of the drop is the generator's leave. The plant adds 0.047 (0.046 to 0.047 on all seven pairs).",
+   "before_the_correction": {
+    "what_the_result_is_worth": "A test, expected to miss, and it misses on all seven (0.49 to 0.50 against 0.20 to 0.40). The drop in the birth year is in the null population too (penalty 0.259 at event time 0 on the published seed with the switch off): it comes from the generator's leave, not from the plant."
+   }
   },
   {
    "id": 7,
@@ -761,7 +773,7 @@
  },
  "corrections_after_review": {
   "date": "2026-12-23",
-  "what": "Added after a review (a second AI pass and Codex). Every point was reproduced from the stored extracts first. No number that was in this file changed; no script mistake that changes a reported number was found. Old and new words: RESULTS.md, 'Corrections after review'.",
+  "what": "Added after a review (a second AI pass and Codex). Every point was reproduced from the stored extracts first. No registered, calibrated or judged number changed; the wrong comparison number 0.259 in the words of row 6 is replaced by 0.447 (RESULTS.md, 'Errata'); no script mistake that changes a reported number was found. Old and new words: RESULTS.md, 'Corrections after review'.",
   "the_plant_moves_wages_among_women": {
    "words": "Check 4 holds: the sorted wages of every cell of sex, age group and year equal the null population's, so the sum of wages is unchanged and what mothers lose other women of the same cell gain. The key's value (0.1933) is the gap against what a mother would earn if she alone had no load; it is not a loss against the population without the plant.",
    "source": "T_rows_calibrated_seed_20080101_100000.csv.gz: the women of the event-study sample, published seed, kappa 0.2329; mean ERHVERVSINDK_13 in kroner; gap = the key's LOENMV_13_WITHOUT_HER_LOAD - LOENMV_13",
@@ -956,7 +968,21 @@
     "se_of_the_mean": 0.000573
    },
    "same_quantity_at_10000": "-0.0049, 'Not explained' (runs/research/recovery/VERDICT.md; not recomputed here)",
-   "words": "A plant that carried the gaps 6 percent wrong would have passed. The tolerance is a chosen rule of thumb: its formula adds the offset seen on the development seeds to three standard errors. The excess in T is small, statistically distinct from zero over seven pairs, unexplained, and of the opposite sign to 10,000 people."
+   "words": "With the counterfactual held fixed and each seed's own T as the starting point, a plant that carried the gaps up to 6.7 percent too weakly, or up to 5.3 percent too strongly, would still have passed on all four judgment seeds. The tolerance is a chosen rule of thumb: its formula adds the offset seen on the development seeds to three standard errors. The excess in T is small, statistically distinct from zero over seven pairs, unexplained, and of the opposite sign to 10,000 people.",
+   "gaps_too_weak_by_at_most_percent_seeds_4_to_7": [
+    6.7,
+    6.9,
+    7.9,
+    7.7
+   ],
+   "gaps_too_strong_by_at_most_percent_seeds_4_to_7": [
+    6.9,
+    6.4,
+    5.3,
+    5.8
+   ],
+   "how": "(tolerance + T) and (tolerance - T) over a(gaps) / c(planted), per seed, c held fixed",
+   "erratum": "the first version (commit 636f899) said '6 percent wrong would have passed'; 6 percent too strong would have failed on seeds 6 and 7"
   },
   "row_1": "pass by two mothers of 3,360: 3,139 with wages; 3,141 would still pass, 3,142 would miss; a miss on seed 4 (0.0627)",
   "row_4": "0.318 and 1.64 are this project's arithmetic on Figure 1 (p. 190); the paper prints neither; footnote 7 (p. 189) says only that the three do not sum up to the total (registration_note_1.json)",
