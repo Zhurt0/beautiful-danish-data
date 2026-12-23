@@ -33,6 +33,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 C = json.load(open(os.path.join(HERE, "calibration.json")))
 VERSION, N0, SEED = "0.11.1", 10_000, 20080101
+N0 = int(os.environ.get("DATAMARK_N", N0))   # the size can be set from outside; the line above keeps its form, other scripts read it by pattern
 Y0, Y1 = C["years"]
 R = random.Random(SEED)
 RX = random.Random(SEED + 2)   # everything added after version 0.1 draws from here, so the people, events and incomes of 0.1 stay the same
@@ -672,9 +673,12 @@ def init():
                     g[2] = R.choice(cs) if cs else None
                 g[1] = g[2].pnr if g[2] is not None else new_pnr(1)
             g[3] += 1
-            p.mor, p.far, p.dad = g[0], g[1], g[2]
-            if g[2] is not None:
-                g[2].kids.append(p)
+            if g[2] is not None and A(g[2]) < A(p) + 13:   # the first sibling's father is too young for this one: a half-sibling, whose father is not in the population
+                p.mor, p.far, p.dad = g[0], new_pnr(1), None
+            else:
+                p.mor, p.far, p.dad = g[0], g[1], g[2]
+                if g[2] is not None:
+                    g[2].kids.append(p)
         else:
             if father is None and A(p) + f_at <= 99 and R.random() < lm[A(p) + f_at] / lm[f_at]:
                 cs = [m for a in (A(p) + f_at, A(p) + f_at + 1, A(p) + f_at - 1) for m in men_by_age.get(a, []) if m is not mother.partner]

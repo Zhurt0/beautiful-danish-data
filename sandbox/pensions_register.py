@@ -167,6 +167,9 @@ def shares(total, w, low, high):
     fixed = {}
     while True:
         rest, tot = total - sum(fixed.values()), sum(v for q, v in w.items() if q not in fixed)
+        if tot <= 0 and len(fixed) < len(w):   # every weight left is zero (a scheme kept into an age group whose published average is zero): share equally
+            left = [q for q in w if q not in fixed]
+            return {**fixed, **{q: rest / len(left) for q in left}}
         out = {q: rest * v / tot for q, v in w.items() if q not in fixed}
         over = [q for q, a in out.items() if a > high]
         under = [q for q, a in out.items() if a < low]
