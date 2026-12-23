@@ -49,18 +49,18 @@
             <div class="selection">
                 <dl>
                     <div><dt>论文</dt><dd translate="no"><a href="papers.html#kleven2019">Kleven, Landais and Søgaard (2019)</a>, &ldquo;Children and Gender Inequality: Evidence from Denmark&rdquo;, <em>American Economic Journal: Applied Economics</em> 11(4): 181&ndash;209. <a href="https://doi.org/10.1257/app.20180010" target="_blank" rel="noopener">doi:10.1257/app.20180010</a></dd></div>
-                    <div><dt>方法</dt><dd>事件研究法。对每位家长，以第一个孩子出生的那一年为起点来数年份：出生当年是第 0 年，前一年是第 &minus;1 年。先扣除年龄和日历年份能解释的部分，再把这些年份的劳动收入逐年与第 &minus;1 年相比，母亲和父亲分开做（公式 1，第 187&ndash;188 页）。生育惩罚就是父亲与母亲之间拉开的差距，表示为它占母亲在没有孩子时本应挣到的收入的比例（公式 2，第 188 页）。</dd></div><div><dt>所用登记库</dt><dd><code>BEF</code>，人口登记库：谁是谁的孩子、出生日期、性别。<code>IND</code>，收入登记库：当年的税前工资（<code>LOENMV_13</code>）。</dd></div><div><dt>与论文不同之处</dt><dd>论文用的是全丹麦的数据，并且只保留从孩子出生前 5 年到出生后 10 年每一年都能观察到的家长（第 187 页）。这个练习是为 10,000 人的版本写的，人数太少，用不了这条规则，所以使用每位家长现有的全部年份。其余差别列在讲义里。</dd></div><div><dt>会看到什么</dt><dd>不会是论文的结果，除非你所用的 Datamark 版本写明已把这一结果放了进去。讲义里有一个方框，说明它对应的版本会显示什么，并给出用来核对代码的数字。</dd></div><div><dt>用时</dt><dd>课堂上 90 分钟，另有半页文字作为课后作业。</dd></div><div><dt>需要准备</dt><dd>Stata，学过一门入门的回归课程，以及下载好的 Datamark。</dd></div>
+                    <div><dt>方法</dt><dd>事件研究法。对每位家长，以第一个孩子出生的那一年为起点来数年份：出生当年是第 0 年，前一年是第 &minus;1 年。先扣除年龄和日历年份能解释的部分，再把这些年份的劳动收入逐年与第 &minus;1 年相比，母亲和父亲分开做（公式 1，第 187&ndash;188 页）。生育惩罚就是父亲与母亲之间拉开的差距，表示为它占母亲在没有孩子时本应挣到的收入的比例（公式 2，第 188 页）。</dd></div><div><dt>所用登记库</dt><dd><code>BEF</code>，人口登记库：谁是谁的孩子、出生日期、性别。<code>IND</code>，收入登记库：当年的税前工资（<code>LOENMV_13</code>）。</dd></div><div><dt>与论文不同之处</dt><dd>论文用的是全丹麦的数据，并且只保留从孩子出生前 5 年到出生后 10 年每一年都能观察到的家长（第 187 页）。Datamark 覆盖 2008 年到 2025 年，按这条规则就只剩下三个年份的第一胎，年份太少，无法把孩子的影响与年龄、日历年份的影响分开。所以这个练习使用每位家长现有的全部年份。其余差别列在讲义里。</dd></div><div><dt>会看到什么</dt><dd>不会是论文的结果，除非你所用的 Datamark 版本写明已把这一结果放了进去。讲义里有一个方框，说明它对应的版本会显示什么，并给出用来核对代码的数字。</dd></div><div><dt>用时</dt><dd>课堂上 90 分钟，另有半页文字作为课后作业。</dd></div><div><dt>需要准备</dt><dd>Stata，学过一门入门的回归课程，以及下载好的 Datamark。</dd></div>
                 </dl>
             </div>
-            <p class="dl"><a class="dl-btn" href="../files/teaching/child-penalty/handout.pdf" download>讲义</a><a class="dl-btn" href="../files/teaching/child-penalty/student.do" download>待完成的 Stata 文件</a><span class="dl-draft">【草稿：下载链接待补：Datamark 1.0】</span> <span class="dl-draft">【草稿：下载链接待补：Datamark 快速版】</span></p>
-            <p class="muted">数据与沙盒页上的文件相同。讲义里的核对数字对应 0.11 版（10,000 人）；换一个版本或规模，你的数字会不一样。</p>
+            <p class="dl"><a class="dl-btn" href="../files/teaching/child-penalty/handout.pdf" download>讲义</a><a class="dl-btn" href="../files/teaching/child-penalty/student.do" download>待完成的 Stata 文件</a><a class="dl-btn" href="../files/teaching/child-penalty/solution.do" download>参考答案（Stata）</a><a class="dl-btn" href="../files/teaching/child-penalty/solution.R" download>参考答案（R）</a><a class="dl-btn" href="../files/teaching/child-penalty/teacher_notes.pdf" download>教师说明（含答案）</a><span class="dl-draft">【草稿：下载链接待补：Datamark 1.0】</span> <span class="dl-draft">【草稿：下载链接待补：Datamark 快速版】</span></p>
+            <p class="muted">数据与沙盒页上的文件相同。讲义里的核对数字对应 0.12.0-dev 版（100,000 人）；换一个版本或规模，你的数字会不一样。</p>
         </div>
     </section>
     <section class="section" id="course">
         <div class="container">
             <h2 class="section-title">怎样用在课程里</h2>
             <p class="blurb">一个练习占一次 90 分钟的课：大约 60 分钟写代码，20 分钟讨论。学生拿到一份讲义、一个 Stata 文件（它读入数据，留下四步由学生自己写），以及 Datamark 的下载文件。文件运行到第一个没写完或写得不对的步骤就会停下，并给出提示。要交的是：自己的代码文件（必须能从原始文件一直运行到出图）、那张图，以及半页文字，写明发现了什么、有多大把握、自己的步骤在哪些地方与论文不同。</p>
-            <p class="blurb">上课前请自己先把练习做一遍，用的是学生将要下载的那一版 Datamark。参考答案和教师说明不在本站公布。</p>
+            <p class="blurb">上课前请自己先把练习做一遍，用的是学生将要下载的那一版 Datamark。参考答案是公开的，如果要给这个练习打分，请注意学生也能找到答案。</p>
         </div>
     </section>
     <section class="section" id="honest">

@@ -5,8 +5,9 @@
 * Inequality: Evidence from Denmark", American Economic Journal: Applied
 * Economics 11(4), pages 181-209. The method is on pages 187-188.
 *
-* The data are Datamark: a MADE-UP town of 10,000 people. The files have
-* the shape of Danish register files, but no real person is in them.
+* The data are Datamark: a MADE-UP population of 100,000 people, spread
+* over Denmark's municipalities. The files have the shape of Danish
+* register files, but no real person is in them.
 * Nothing you find here is evidence about Denmark.
 *
 * How to work: read the handout first. Then go through the steps below.
@@ -34,7 +35,7 @@ set linesize 120       // wide enough for the tables of step 7
 * 0. SETUP. Change one line: the folder with the Datamark Stata files
 *    (the unzipped download; it holds bef2007.dta, ind2008.dta and so on).
 * ---------------------------------------------------------------------
-global data "C:/data/dst-sandbox-v0.11-stata"
+global data "C:/data/datamark-stata"
 global out  "."        // results are saved here. "." is the current folder
 
 capture confirm file "$data/bef2007.dta"
@@ -51,7 +52,7 @@ display "$datalabel"
 
 * ---------------------------------------------------------------------
 * 1. THE PEOPLE. bef is the population register: one file per year, one
-*    row per person living in the town on 31 December. We stack all
+*    row per person who lives in Datamark on 31 December. We stack all
 *    years and keep one row per person.
 *      pnr       the person's number (links all registers)
 *      foed_dag  date of birth
@@ -131,9 +132,9 @@ if r(sum) != chk_sum {
     exit 459
 }
 
-* 2d. Add the parent's own sex and date of birth. Many people in the
-*     town have a mother or a father who is in no bef file: someone who
-*     did not live in the town on any 31 December from 2007 to 2025.
+* 2d. Add the parent's own sex and date of birth. Many people in
+*     Datamark have a mother or a father who is in no bef file: someone
+*     who was not there on any 31 December from 2007 to 2025.
 *     Such a parent has no sex, no date of birth and no income in the
 *     files, and drops out here. We count them before we drop them.
 rename parent pnr

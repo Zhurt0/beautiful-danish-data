@@ -2574,13 +2574,13 @@ TEACHING = [
         "rows": [
             ("Method", "An event study. For each parent, years are counted from the birth of the first child: year 0 is the year of the birth, year &minus;1 the year before. Earnings in each of these years are compared with year &minus;1, for mothers and for fathers apart, after taking out what age and the calendar year explain (equation 1, pp. 187&ndash;188). The child penalty is the gap that opens between fathers and mothers, as a share of what mothers would have earned without the child (equation 2, p. 188)."),
             ("Registers used", "<code>BEF</code>, the population register: who is whose child, dates of birth, sex. <code>IND</code>, the income register: wages of the year before tax (<code>LOENMV_13</code>)."),
-            ("Not as in the paper", "The paper has all of Denmark and keeps only parents who are seen in every year from 5 before the birth to 10 after (p. 187). The exercise was written for a version of 10,000 people, too few for that rule, so it uses every year it has for each parent. The handout lists the other differences."),
+            ("Not as in the paper", "The paper has all of Denmark and keeps only parents who are seen in every year from 5 before the birth to 10 after (p. 187). Datamark covers 2008 to 2025, so that rule would leave first births of three years only, too few to tell the effect of the child from age and calendar year. The exercise therefore uses every year it has for each parent. The handout lists the other differences."),
             ("What to expect", "Not the paper&rsquo;s result, unless the version of Datamark you use says that this result was put into it. A box in the handout says what its version shows and gives numbers to check your code against."),
             ("Time", "90 minutes in class, and half a page of writing as homework."),
             ("You need", "Stata, a first course in regression, and the Datamark download."),
         ],
-        "files": [("handout.pdf", "Handout"), ("student.do", "Stata file to complete")],
-        "box": "0.11",
+        "files": [("handout.pdf", "Handout"), ("student.do", "Stata file to complete"), ("solution.do", "Solution in Stata"), ("solution.R", "Solution in R"), ("teacher_notes.pdf", "Notes for teachers, with answers")],
+        "box": "0.12.0-dev",
     },
 ]
 
@@ -2602,6 +2602,8 @@ def build_teaching():
         rows = "".join(f"<div><dt>{label}</dt><dd>{text}</dd></div>" for label, text in x["rows"])
         files = "".join(f'<a class="dl-btn" href="{TEACH_DIR}{x["key"]}/{name}" download>{label}</a>'
                         for name, label in x["files"] if (ROOT / TEACH_DIR / x["key"] / name).exists())
+        checks = zh_dyn("The data are the same files as on the Sandbox page. The check numbers in the handout are for version {version}, with {people} people; on any other version or size your numbers will differ.",
+                        {"version": x["box"], "people": f"{DM_FULL_N:,}"})
         out += f"""    <section class="section idea" id="{x['key']}">
         <div class="container">
             <h3 class="idea-title"><span class="idea-n">{n}</span>{x['title']}</h3>
@@ -2613,7 +2615,7 @@ def build_teaching():
                 </dl>
             </div>
             <p class="dl">{files}{data}</p>
-            <p class="muted">The data are the same files as on the Sandbox page. The check numbers in the handout are for version {x['box']}, with 10,000 people; on any other version or size your numbers will differ.</p>
+            <p class="muted">{checks}</p>
         </div>
     </section>
 """
@@ -2621,7 +2623,7 @@ def build_teaching():
         <div class="container">
             <h2 class="section-title">How to use this in a course</h2>
             <p class="blurb">An exercise fills one session of 90 minutes: about 60 for the code and 20 for the discussion. Students get a handout, a Stata file that loads the data and leaves four steps for them to write, and the Datamark download. The file stops with a message at the first step that is not finished or not right. They hand in their code file, which must run from the raw files to the figure, the figure, and half a page on what they found, how sure they are, and where their steps differ from the paper.</p>
-            <p class="blurb">Run the exercise yourself before class, on the version of Datamark your students will download. Solutions and notes for teachers are not published here.</p>
+            <p class="blurb">Run the exercise yourself before class, on the version of Datamark your students will download. The solutions are public, so if you grade the exercise, know that students can find them.</p>
         </div>
     </section>
     <section class="section" id="honest">
