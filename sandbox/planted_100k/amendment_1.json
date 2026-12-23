@@ -1,0 +1,23 @@
+{
+ "what": "Amendment 1 to sandbox/planted_100k/registration.json: the search for kappa (section 3, 'how'). Written on 23 December 2026 before any build of the calibration at 100,000 people. In words: AMENDMENT_1.md. calibrate_planted.py --registration 100k reads 'search'.",
+ "written_on": "2026-12-23",
+ "replaces": "calibrated.how of registration.json: 'bracket 0.0 to 0.4, stopped within 0.0005 of the target or after 14 builds'",
+ "search": {
+  "low": 0.2,
+  "high": 0.2525,
+  "high_is_known": {"file": "dev_T.json", "reached": 0.2049, "words": "the planted population of the published seed at kappa 0.2525 was built for the development T; its value on the answer key is read from dev_T.json and the population is not built again"},
+  "if_the_lower_end_is_not_below_the_target": "the bracket becomes 0.0 to 0.2; at 0.0 the penalty is 0 by construction",
+  "decimals": 4,
+  "close": 0.002,
+  "most_builds": 8,
+  "kept": "the step closest to the target"
+ },
+ "unchanged": {
+  "target": 0.194,
+  "page": "Figure 1 panel A, p. 190; equation (2), p. 188",
+  "acceptance": "the value on the key within 0.005 of the target (check 5)",
+  "never": "kappa is never set, moved or chosen by looking at T, at an event study, or at any judgment seed",
+  "everything_else": "tolerance.json, the judgment seeds, the statistic T and the stop rule"
+ },
+ "seen_when_written": "published seed, 100,000 people, kappa 0.2525: key 0.2049 and the development T +0.0019 (dev_T.json). At 20,000 people as a code test: key 0.2999 at kappa 0.4 and 0.1753 at 0.2. No population of 100,000 at another kappa; no judgment seed with the plant on."
+}
