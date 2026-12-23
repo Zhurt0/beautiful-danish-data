@@ -26,7 +26,7 @@ The benchmark's event study (`child_penalty()` of `sandbox/loop/benchmarks/desig
 
 ## What the plant does to earnings: it moves wages among women
 
-**The plant takes nothing out of the population. It reshuffles wages among women of the same age.** Wages are dealt by rank inside each cell of sex, age group and year, and check 4 holds: the sorted wages of every cell equal the null population's. The sum of wages is the same with the switch on and off. What mothers lose, other women in the same cell gain.
+**The plant takes nothing out of the population. It reshuffles wages among women in the same five-year age group.** Wages are dealt by rank inside each cell of sex, age group and year, and check 4 holds: the sorted wages of every cell equal the null population's. The sum of wages is the same with the switch on and off. What mothers lose, other women in the same cell gain.
 
 So "penalty 0.1933" is **not** a loss of 19 percent against the population without the plant. It is the key's gap: what a mother earns against what she would earn if **she alone** had no load and every other woman kept hers.
 

@@ -24,17 +24,24 @@ The files are in the release `v1.0.0` on GitHub. An address is `https://github.c
   `payroll` (`BFL`), `education` (`UDDA`, `UDFK`), `wealth` (`PENSFORM`, `REAL`), `health` (`LMDB`, `T_TUMOR`), `crime`
   (`KRAN`, `KRSI`, `KRAF`, `KRKO`), or `all`. Every group needs `population` to add age, sex, municipality or family.
 - `datamark-v1.0.0-100k-answer-key.csv` and `datamark-v1.0.0-100k-planted_child_penalty.csv`: the answer to the planted
-  effect, per mother and year and summed up. They are in no zip.
+  effect, per mother and year and summed up. They are in no zip. In the first, `LOENMV_13` is what the mother earns and
+  `LOENMV_13_WITHOUT_HER_LOAD` what she would earn if she alone did not carry the effect. It has every mother in
+  the income files; the 0.1933 below is for those with a first birth in 2008 to 2015, ten years on.
 - `datamark-v1.0.0-<size>-dashboard.csv`: the yearly rates behind the charts of the page.
 - `manifest.json`: what is in every zip, with sizes and checksums, for a script or an agent (`package.py` describes it).
   `SHA256SUMS`: check with `shasum -a 256 -c SHA256SUMS`.
+
+Each zip has a short `README-<name of the zip>.txt` that says which version its files are. The Stata files say it in their
+data label too; the CSV files do not, and their names are the same in both sizes. Keep the two in separate folders.
 
 ## What is planted
 
 One effect is built into Datamark 1.0 on purpose: the child penalty in earnings of Kleven, Landais and Søgaard (2019),
 "Children and Gender Inequality: Evidence from Denmark", *American Economic Journal: Applied Economics* 11(4): 181-209,
 https://doi.org/10.1257/app.20180010. The people of Datamark are made up, so finding it says something about your code and
-nothing about Denmark. Datamark quick has nothing planted. No other paper's result is planted in either.
+nothing about Denmark. Datamark quick has nothing planted. No other paper's result is planted in either. That does not
+make every estimate in Datamark quick zero: chance and the way the population is made leave gaps of their own, above all
+the leave after a birth described below.
 
 The numbers come from `planted.json`, which has three entries:
 
@@ -44,8 +51,9 @@ The numbers come from `planted.json`, which has three entries:
 | `kleven2019_women_only` | only mothers carry it | male earnings are "essentially unaffected", p. 189 | women |
 | `kleven2019_per_child` | it grows with the number of children | "7-10 percentage points per child", p. 191 | counted up to four children |
 
-**What it does to the wages.** Wages are redistributed among women, within cells of sex and age in each year; the total
-of wages is unchanged, and no man's wage changes. What mothers lose, other women of the same age gain: at year 10
+**What it does to the wages.** Wages are redistributed among women, within five-year age groups (80 and over together) in
+each year; the total of wages is unchanged, and no man's wage changes. What mothers lose, other women in the same
+five-year age group gain: at year 10
 mothers earn 4.9 percent less than in the same population without the plant, and women in the year before a first birth
 9.6 percent more. The 0.1933 is not a loss against that population. It is the gap between what a mother earns and what
 she would earn if she alone had no load.
@@ -72,7 +80,7 @@ not, and the bands were fixed before the first planted population of this size w
 | Fathers in year 10 | "essentially unaffected", p. 189 | within 2 standard errors of zero | -0.005 | pass |
 
 The first passes by two mothers of 3,360. The three misses were expected: the drop in the birth year is mostly the leave
-that the generator gives every parent, fathers included, with values set by hand.
+that the generator gives every parent, fathers included, with values set by hand. Datamark quick has the same leave.
 
 **The tests that failed.** Two tests at 10,000 people, called 6 and 6b, asked whether an event study finds the planted
 number. Both failed and stay failed. The test at 100,000 that passed, on four populations nobody had seen planted, was
@@ -106,8 +114,8 @@ The text below calls it the sandbox. Do not use it to learn about Denmark. Resul
 | `T_TUMOR2025.csv` | The cancer register: tumours diagnosed 2008 to 2025 | one per tumour |
 | `UDFK202607.csv` | Grades in primary and lower secondary school, school years 2007/2008 to 2024/2025 | one per pupil, school year, exam and kind of assessment |
 | `PENSFORM2014.csv` ... `PENSFORM2025.csv` | Pension wealth on 31 December, people aged 18 or more | one per pension scheme of a person at a provider |
-| `variables.csv` | Every variable, Statistics Denmark's label and what the sandbox puts there | |
-| `hfaudd_levels.csv`, `kom.csv` | Level of each education code; municipality names, regions and groups of municipalities | |
+| `variables.csv` (`variables.dta`) | Every variable, Statistics Denmark's label and what the sandbox puts there | |
+| `hfaudd_levels.csv`, `kom.csv` (`hfaudd_levels.dta`, `kom.dta`) | Level of each education code; municipality names, regions and groups of municipalities | |
 
 `KRAN` has no person in it: a row is a police report, and `JOURNR` links it to `KRSI` and `KRAF`.
 Comma-separated, one header row, dates as `YYYY-MM-DD`, empty field for missing. `PNR` links everything else.
@@ -212,7 +220,9 @@ income, births, deaths, marriages, age and education), for the sandbox and for D
 the build, and then simulates each year to 2025. People die, are born, move in together, marry, divorce, leave their
 parents' home, move between municipalities, finish school, earn incomes, hold jobs and are out of work.
 
-The rates come from published StatBank tables only, downloaded by `fetch_calibration.py` into `calibration.json`:
+The rates behind this come from published StatBank tables, downloaded by `fetch_calibration.py` into `calibration.json`
+(the registers further down also use other published reports and documentation, and what has no published figure is set
+by hand, see "Where it does not"):
 FOLK1A and FOLK1C (population), FOD (births), HISB8 (deaths), FLY and FLY33 (moves), VIEAND1 and SKIAND1 (weddings and
 divorces), FAM44N (families), HFUDD11 (education), INDKP201 (incomes), FORMUE11 (wealth), FOLK2 (citizenship), LBESK20
 (employees by industry), ERHV3A (workplaces by size), LONS20 (employees and earnings by occupation), MEDI1 and
@@ -270,7 +280,8 @@ the way it stores a variable disagrees with that evidence.
 - The code tests for a few values the sandbox never has: `CIVST` P, L and O (registered partnerships) and `TYPE_2008` A
   (employers).
 
-This is a check of names, types and values. No package's code has been run on the sandbox.
+This is a check of names, types and values. Three papers' build code was also run in Stata, on an earlier version; no
+script reached its end (`loop/DYNAMIC.md`).
 
 ## Where it follows the real registers
 
@@ -660,8 +671,9 @@ The Stata files and the downloads (pandas needed for the first two):
 python3 sandbox/export_stata.py                    # sandbox/out_stata/
 DATAMARK_N=10000 python3 sandbox/export_stata.py   # sandbox/out_stata-10k/
 U=https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.0.0
-python3 sandbox/package.py sandbox/out sandbox/out_stata <empty folder> --all --base-url $U
-python3 sandbox/package.py sandbox/out-10k sandbox/out_stata-10k <the same folder> --meta data/sandbox-10k.json --all --add --base-url $U
+C=<the commit the files were built at; it is "commit" in the release's manifest.json>
+python3 sandbox/package.py sandbox/out sandbox/out_stata <empty folder> --all --base-url $U --commit $C
+python3 sandbox/package.py sandbox/out-10k sandbox/out_stata-10k <the same folder> --meta data/sandbox-10k.json --all --add --base-url $U --commit $C
 ```
 
 The page needs four things from these builds, and `build.py` stops if they are not of one version:

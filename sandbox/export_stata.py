@@ -167,6 +167,19 @@ def main():
                  variable_labels={"kom": "Kommunekode", "name": "Municipality", "reg": "Region", "komgrp": "Kommunegruppe (1 capital ... 5 rural)", "group": "Group of municipalities"})
     assert len(pd.read_stata(os.path.join(out, "kom.dta"))) == len(kom)
     done.append("kom.dta")
+    # the level of each education code (merge on hfaudd), and the list of all variables with what the sandbox puts in them
+    for name, numbers, labels in (("hfaudd_levels", ("hfaudd",), {"hfaudd": "Code of the education", "title": "Name of the education", "level": "Level", "level_name": "Name of the level"}),
+                                  ("variables", ("last_year",), {"register": "Register", "variable": "Variable (lower case in the Stata files)", "stored_as": "Text, number or date", "label_dst": "Statistics Denmark's label",
+                                                                 "in_the_sandbox": "What the sandbox puts there", "last_year": "Last year in the files, if it ends early"})):
+        d = pd.read_csv(os.path.join(src, name + ".csv"), dtype=str, keep_default_na=False)
+        read[name + ".csv"] = sha256(os.path.join(src, name + ".csv"))
+        d.columns = [c.lower() for c in d.columns]
+        for c in set(numbers) & set(d.columns):
+            d[c] = pd.to_numeric(d[c].where(d[c] != "", None))
+        d.to_stata(os.path.join(out, name + ".dta"), write_index=False, version=118, data_label=S["label"], time_stamp=STAMP, variable_labels=labels)
+        back = pd.read_stata(os.path.join(out, name + ".dta"))
+        assert back.shape == d.shape and all((back[c].fillna(-1) == d[c].fillna(-1)).all() for c in d.columns), name
+        done.append(name + ".dta")
     readme = f"""{S['name']} {S['version']}, {S['start']:,} people, Stata files. Made-up data: nobody in these files exists.
 {S['plant_note']}
 
@@ -181,7 +194,8 @@ kom.dta lists the municipalities with their region and Statistics Denmark's grou
 2 metropolitan, 3 provincial, 4 commuter, 5 rural); merge it on kom to split anything into urban and rural.
 Variable names are in lower case. Text, numbers and dates are stored the way published replication code treats them;
 dates are Stata daily dates (%td). Variable labels are Statistics Denmark's. The CSV download has the same content,
-with the official dataset names (BEF200812) and upper-case variable names, and lists every variable in variables.csv.
+with the official dataset names (BEF200812) and upper-case variable names. variables.dta lists every variable,
+hfaudd_levels.dta the level of each education code (merge it on hfaudd).
 """
     with zipfile.ZipFile(zpath + ".part", "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
         z.writestr(zipfile.ZipInfo(f"dst-sandbox-v{S['version']}-stata/README.txt", date_time=(2026, 1, 1, 0, 0, 0)), readme, zipfile.ZIP_DEFLATED, 9)
@@ -192,7 +206,7 @@ with the official dataset names (BEF200812) and upper-case variable names, and l
             with open(path, "rb") as r, z.open(info, "w") as w:    # from disk, a megabyte at a time
                 shutil.copyfileobj(r, w, 1 << 20)
     os.replace(zpath + ".part", zpath)
-    S["stata"] = {"files": len(done) - 1, "zip_mb": round(os.path.getsize(zpath) / 1e6, 1)}   # register files, without the list of municipalities
+    S["stata"] = {"files": len(files), "zip_mb": round(os.path.getsize(zpath) / 1e6, 1)}   # register files, without the three lists
     if note:
         with open(meta + ".part", "w", encoding="utf-8") as w:
             json.dump(S, w, ensure_ascii=False, indent=1)

@@ -52,13 +52,15 @@ def small(folder, people):
     def mark():
         regs = [f for f in names(c, ".csv") if f[:-4] not in ("variables", "kom", "hfaudd_levels")]
         json.dump({"version": "9.9.9", "seed": 1, "start": people, "n_files": len(regs), "name": "Datamark", "is_planted": False, "plant_note": "Nothing is planted.", "variant": "", "label": "small"}, open(meta, "w"))
-        json.dump({"version": "9.9.9", "seed": 1, "start": people, "csv": {f: hashlib.sha256(open(os.path.join(c, f), "rb").read()).hexdigest() for f in regs + ["kom.csv"]}}, open(os.path.join(s, P.MARK), "w"))
+        json.dump({"version": "9.9.9", "seed": 1, "start": people, "csv": {f: hashlib.sha256(open(os.path.join(c, f), "rb").read()).hexdigest() for f in regs + ["kom.csv", "hfaudd_levels.csv", "variables.csv"]}}, open(os.path.join(s, P.MARK), "w"))
     for r in P.GROUP_OF:
         put(r, 2008, people, note=False)
     open(os.path.join(c, "variables.csv"), "w").write("register,variable\n" + "".join(f"{r},{v}\n" for r in P.GROUP_OF for v in ["PNR", "KOM"] + ([date[r]] if r in date else [])))
     open(os.path.join(c, "kom.csv"), "w").write("KOM,name\n101,Copenhagen\n")
     pd.DataFrame({"kom": ["101"], "name": ["Copenhagen"]}).to_stata(os.path.join(s, "kom.dta"), write_index=False, version=118)
-    open(os.path.join(c, "hfaudd_levels.csv"), "w").write("HFAUDD,title\n")
+    open(os.path.join(c, "hfaudd_levels.csv"), "w").write("HFAUDD,title\n1009,Grade 9\n")
+    pd.DataFrame({"hfaudd": ["1009"], "title": ["Grade 9"]}).to_stata(os.path.join(s, "hfaudd_levels.dta"), write_index=False, version=118)
+    pd.read_csv(os.path.join(c, "variables.csv")).to_stata(os.path.join(s, "variables.dta"), write_index=False, version=118)
     open(os.path.join(c, "README.md"), "w").write("made up\n")
     open(os.path.join(c, "._BEF200812.csv"), "w").write("not a CSV")
     mark()

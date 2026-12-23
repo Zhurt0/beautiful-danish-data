@@ -73,6 +73,8 @@ THE MANIFEST, for a script or an agent that wants only what an exercise needs
                           "rows": ..., "bytes": ..., "sha256": "..."}, ...]}, ...],
  "other_files": [{"name": "datamark-v1.0.0-100k-dashboard.csv", "size": "100k", "what": "...", "bytes", "sha256", "url"}, ...]     not zips
 }
+Each zip has a note of its own, README-<name of the zip>.txt, which says the version: unpacked into one folder, the notes of
+several zips do not overwrite each other. The names of the CSV files are the same in every size.
 In "contents", register and year are null for the lists and notes (kom, hfaudd_levels, variables, README), and rows is null
 for the notes. Bytes and sha256 there are those of the unpacked file.
 
@@ -101,11 +103,11 @@ GROUPS = {   # name: (what it holds, registers); every group but the first requi
 }
 BASE = "population"
 GROUP_OF = {r: g for g, (_, regs) in GROUPS.items() for r in regs}
-LISTS = {"csv": {"kom.csv", "hfaudd_levels.csv", "variables.csv"}, "stata": {"kom.dta"}}   # not registers; they go with the population
+LISTS = {"csv": {"kom.csv", "hfaudd_levels.csv", "variables.csv"}, "stata": {"kom.dta", "hfaudd_levels.dta", "variables.dta"}}   # not registers; they go with the population
 NOTES = {"README.md", "README.txt"}
 TRUTH = "planted_child_penalty.csv"       # what is planted, by years since the first child: a file of its own, in no zip
 LIMIT = 2 * 10 ** 9                       # bytes; a file of a GitHub release must stay under 2 GiB
-NEEDED = {"csv": {"kom.csv", "hfaudd_levels.csv", "variables.csv", "README.md"}, "stata": {"kom.dta"}}   # a build without them is not whole
+NEEDED = {"csv": {"kom.csv", "hfaudd_levels.csv", "variables.csv", "README.md"}, "stata": {"kom.dta", "hfaudd_levels.dta", "variables.dta"}}   # a build without them is not whole
 MARK = "stata_of.json"                    # export_stata.py: the CSVs the Stata folder was made of; read, not packed
 ONE_FILE = {"DOD": "DODDATO", "T_TUMOR": "D_DIAGNOSEDATO", "UDFK": "SKOLEAAR"}     # one file for all years, named after the last: the variable that dates a row
 EXT = {"csv": ".csv", "stata": ".dta"}
@@ -210,6 +212,8 @@ def readme(name, info, group, fmt, entries):
              f"{name}.zip: {what[0].lower() + what[1:]}.", f"Registers: {', '.join(regs)}.", ""]
     if group not in ("all", BASE):
         lines += [f"To add age, sex, municipality or family, also fetch {info['stem']}-{BASE}-{fmt}.zip.", ""]
+    if fmt == "csv":
+        lines += ["The CSV files do not say which version they are, and their names are the same in every version: keep this note beside them.", ""]
     lines += [WARNING, "Results from these files say nothing about Denmark.", ""]
     return "\n".join(lines)
 
@@ -228,8 +232,9 @@ def make_zip(job):
 
     with zipfile.ZipFile(part, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
         text = readme(name, info, group, fmt, entries).encode()
-        z.writestr(member("README.txt", len(text)), text, zipfile.ZIP_DEFLATED, 9)
-        contents.append({"file": "README.txt", "register": None, "year": None, "rows": None, "bytes": len(text), "sha256": hashlib.sha256(text).hexdigest()})
+        note = f"README-{name}.txt"            # a name of its own, so that the notes of several zips can lie in one folder
+        z.writestr(member(note, len(text)), text, zipfile.ZIP_DEFLATED, 9)
+        contents.append({"file": note, "register": None, "year": None, "rows": None, "bytes": len(text), "sha256": hashlib.sha256(text).hexdigest()})
         for e in entries:
             before = os.stat(e["path"])
             h, size, newlines, last = hashlib.sha256(), 0, 0, b"\n"
@@ -266,8 +271,11 @@ def loose(S, about, csv_dir, extras, info, out):
     names = S.get("working_files") or {}
     todo = [("dashboard", names.get("dashboard"), work, "Yearly rates for this version and for Denmark, by group of municipalities and by region")]
     if S.get("is_planted"):
-        todo += [("answer-key", names.get("answer_key"), work, "The answer key: for each mother and year, her wages and the wages she would have if she alone had no planted effect"),
-                 (TRUTH[:-4], TRUTH, csv_dir, "The answer key summed up by years since the first child")]
+        k = next(e for e in S["planted"]["effects"] if e["parameter"] == "kappa")
+        t, (b0, b1) = k["sample"]["event_time"], k["sample"]["first_births"]
+        todo += [("answer-key", names.get("answer_key"), work, "The answer key: for each mother and year, her wages (LOENMV_13) and the wages she would have if she alone did not carry the planted effect (LOENMV_13_WITHOUT_HER_LOAD); "
+                  f"FIRST_BIRTH is the year of her first child, CHILDREN how many she has. It holds every mother in the income files. The gap of {k['value_reached']} in the summary is for first births in {b0} to {b1}, {t} years on"),
+                 (TRUTH[:-4], TRUTH, csv_dir, f"The answer key summed up by years since the first child, for mothers with a first birth in {b0} to {b1}. earnings_penalty is what they earn less, as a share of what they would earn if each alone did not carry the effect; it is not a loss against a population without the effect")]
     made = []
     for tag, f, folder, what in todo:
         if f is None:                          # a build of an older generator does not say; one with an effect must have its key
@@ -364,7 +372,7 @@ def same_build(files, stata_dir, S, about):
             stop(f"the Stata folder was made from a build with {k} {made_of[k]} and {about} says {S[k]}")
     by_key = {(e["register"], e["year"]): e for e in files["csv"] if e["register"]}
     pairs = [(e, by_key[(e["register"], e["year"])]) for e in files["stata"] if e["register"]]
-    pairs += [(e, c) for e in files["stata"] for c in files["csv"] if (e["file"], c["file"]) == ("kom.dta", "kom.csv")]
+    pairs += [(e, c) for e in files["stata"] for c in files["csv"] if e["file"] in LISTS["stata"] and c["file"] == e["file"][:-4] + ".csv"]
     for e, c in pairs:
         names, want = dta_head(e["path"])[1], [v.lower() for v in header(c["path"])]
         if names != want:
