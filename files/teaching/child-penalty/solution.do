@@ -25,7 +25,8 @@ set linesize 120       // wide enough for the tables of step 7
 
 * ---------------------------------------------------------------------
 * 0. SETUP. Change one line: the folder with the Datamark Stata files
-*    (the unzipped download; it holds bef2007.dta, ind2008.dta and so on).
+*    (the .dta files of two downloads, population and income, put
+*    together: bef2007.dta, ind2008.dta and so on).
 * ---------------------------------------------------------------------
 global data "C:/data/datamark-stata"
 global out  "."        // results are saved here. "." is the current folder
@@ -274,7 +275,8 @@ twoway (rarea pct_lo_w pct_hi_w t, color("200 60 60%25") lwidth(none))  ///
     legend(order(3 "Mothers" 4 "Fathers") rows(1) position(6))          ///
     title("Earnings around the first child")                            ///
     note("Shaded: 95% bands, robust standard errors."                   ///
-         "Made-up data, not evidence about Denmark. Files: $datalabel")
+         "Made-up data, not evidence about Denmark. Files:"                  ///
+         "$datalabel")
 graph export "$out/ex1_figure_stata.png", replace width(1600)
 
 order t n_w alpha_w se_w ytilde_w pct_w pct_lo_w pct_hi_w ///

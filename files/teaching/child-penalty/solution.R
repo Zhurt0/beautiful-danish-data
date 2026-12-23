@@ -21,7 +21,8 @@
 # =====================================================================
 
 # ---------------------------------------------------------------------
-# 0. SETUP. Change one line: the folder with the Datamark files. It can
+# 0. SETUP. Change one line: the folder with the Datamark files, those of
+#    two downloads (population and income) put together. It can
 #    be the Stata download (bef2007.dta ...) or the CSV download
 #    (BEF200712.csv ...). The file looks which of the two is there.
 # ---------------------------------------------------------------------

@@ -14,6 +14,6 @@ Datamark is a made-up population. Nobody in it exists. What you find in it is no
 
 The solutions are public. A teacher who grades the exercise should know that students can find them.
 
-The data are not in this folder: download the full version of Datamark (100,000 people) for Stata from the Sandbox page, unzip it, and set its folder in step 0 of `student.do`.
+The data are not in this folder. Two downloads of Datamark 1.0 (100,000 people) are enough: [population](https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.0.0/datamark-v1.0.0-100k-population-stata.zip) and [income](https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.0.0/datamark-v1.0.0-100k-income-stata.zip), both for Stata. Unzip them, put all the `.dta` files together in one folder, and set that folder in step 0 of `student.do`.
 
-The check numbers in the handout are for the full version, development version 0.12.0-dev, in which nobody has planted the paper's result. On another version or size your numbers will differ.
+The check numbers in the handout are for Datamark 1.0 (version 1.0.0, 100,000 people), in which the paper's child penalty is planted on purpose. Datamark quick has nothing planted and other people: your numbers will differ there.
