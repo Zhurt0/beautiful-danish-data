@@ -1,6 +1,9 @@
 """The acceptance tests of the planted effect (sandbox/PLANTED_TESTS.md, tests 1 to 9, and test 6b of
 sandbox/PLANTED_AMENDMENTS.md). A failure stops the release.
 
+CLOSED since the new geography: while sandbox/GEO_NOTE.md exists this script says so and runs nothing, because the
+generator no longer writes the files of sandbox/null_md5.json. What follows describes the tests as they were run.
+
 The published seed is built twice in a scratch folder, through sandbox/loop/seeds.py so that sandbox/out, the zips and
 data/sandbox.json are left alone: once with the switch off (DATAMARK_PLANT=0, the null town) and once as planted.json says.
 
@@ -34,6 +37,7 @@ SEEDS_6B = T6B["seeds"]                                                         
 RESULTS_6B = os.path.join(HERE, "planted_6b_results.json")
 SEED = int(re.search(r'VERSION, N0, SEED = "[^"]+", [\d_]+, (\d+)', open(os.path.join(HERE, "generate.py")).read()).group(1))
 PEOPLE = int(os.environ.get("DATAMARK_N") or re.search(r'VERSION, N0, SEED = "[^"]+", ([\d_]+), \d+', open(os.path.join(HERE, "generate.py")).read()).group(1))   # the size the towns are built at, as generate.py reads it
+CLOSED = os.path.join(HERE, "GEO_NOTE.md")   # there from the commit of the new geography: the registration these tests belong to is closed
 AT_ONCE = 1 if PEOPLE >= 50_000 else 4   # a build of 50,000 people or more takes most of the memory of an 18 GB machine: one at a time
 
 
@@ -186,6 +190,12 @@ def main_6b():
 
 
 def main():
+    if os.path.exists(CLOSED):   # said before anything is built: test 1 could only fail, on every file, and say nothing
+        sys.exit("check_planted.py: nothing was run. The registration of the planted child penalty (10,000 people, version 0.11.1) is closed as recorded.\n"
+                 "From the commit that adds sandbox/GEO_NOTE.md the generator has the new geography, and the files it writes at 10,000 people are no longer\n"
+                 "those of sandbox/null_md5.json, with the switch off or on; tests 1 to 9 and 6b belong to the old files and cannot be judged on the new ones.\n"
+                 "A new registration must be committed at 100,000 people before any planted build. To run the old tests, check out the last commit before\n"
+                 "GEO_NOTE.md. See sandbox/GEO_NOTE.md.")
     if "--6b" in sys.argv:
         main_6b()
     scratch, reuse = sys.argv[1], "--reuse" in sys.argv

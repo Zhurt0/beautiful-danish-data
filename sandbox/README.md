@@ -1,4 +1,4 @@
-# DST sandbox, version 0.11.1
+# DST sandbox, version 0.12.0-dev (a development build, not released)
 
 A made-up population of 10,000 people, written out as files shaped like Statistics Denmark's research registers.
 Nobody in these files exists. The point is to let you write and test code against files with the real dataset names,
@@ -56,11 +56,19 @@ daily dates, and text or numbers as described under "Checked against real code".
 
 `kom.csv` (`kom.dta`) gives each municipality's group in Statistics Denmark's classification of municipalities
 (`KOMGRP`: 1 capital, 2 metropolitan, 3 provincial, 4 commuter, 5 rural). Merge it on `KOM` to split anything into urban
-and rural. People settle so that each five-year age group is spread over the five groups as in the published population
-table for the year, and people with more education and higher earnings potential lean towards the groups where
-education and incomes are higher. Regions (`REG`) are not steered directly, only through the municipalities. Employment
-at the end of November and unemployment follow the published rates of each group and each region.
-`files/sandbox/dst-sandbox-v0.11.1-dashboard.csv` holds the yearly rates shown on the page (unemployment, employment,
+and rural. People with more education and higher earnings potential lean towards the groups where education and incomes
+are higher. Employment at the end of November and unemployment follow the published rates of each group and each region.
+
+From the development version 0.12.0 people are placed municipality by municipality (`where.py`): each of the 98
+municipalities gets its published share of every five-year age band in every year (FOLK1A), a household that moves
+goes where the published moves from its municipality go, for its age band (FLY66), all moves between municipalities
+together follow the published rate by sex and age (FLY), and immigrants and descendants live where the published ones
+do (FOLK1C). A new workplace goes to the municipality that is furthest below its published share of jobs, and somebody
+who looks for a job draws the municipality of work from the published home-to-work table of the year, from the row of
+the municipality they live in (PEND100; `work_geo.py`). All of these tables are in `geography.json`
+(`fetch_geography.py`, with each table's address and date). How close the result is to Denmark is measured by
+`geo_check.py` against bands fixed in advance (`GEO_TESTS.md`); every result, pass or miss, is in `GEO_RESULTS.md`.
+`files/sandbox/dst-sandbox-v0.12.0-dev-dashboard.csv` holds the yearly rates shown on the page (unemployment, employment,
 income, births, deaths, marriages, age and education), for the sandbox and for Denmark, by group and by region.
 
 ## How it is made
@@ -185,16 +193,44 @@ This is a check of names, types and values. No package's code has been run on th
   worked last year mostly work this year; the shape of the tax
   function.
 - Jobs and firms: no hours table behind the paid hours, and no link between a person's occupation and the industry of
-  the workplace. Workplaces are placed by population, and people prefer one in their own municipality. Firms have no
-  accounts.
+  the workplace. Firms have no accounts.
+- Where people work: people keep their job when they move home; only a first job, a change of workplace and a closed
+  workplace draw from the home-to-work table. So the share who work outside the home municipality, and across a region
+  border, drifts above the published one after 2008 (the numbers are in `GEO_RESULTS.md`). A job knows no distance
+  beyond the published table. An industry has no map: the industry of a workplace is drawn for the country. A second
+  job is at any workplace in the country. Work outside Denmark is left out. Most pairs of a home and a work
+  municipality are empty in any year: do not use pair flows. A municipality is drawn only if it has a free place, so
+  people who live where the table sends more workers than there are places work outside a little more often than the
+  table says. A workplace of 100 or more that opens after 2008 can put its municipality above its share of jobs for a
+  few years. Set by hand: a workplace of 100 or more is opened when half a published average one is missing, and is
+  not cut below half an average one.
 - Who is without a job at the end of November is a guess: people unemployed for more of the year and people who earned
   less than a year's pay come first. Their days and hours in the job are cut to fit; there are no dated spells.
 - Unemployment is laid over incomes that were drawn first. Who is unemployed is a guess: people with public transfers
   and less than a full year's wages, more often those unemployed the year before. Benefit amounts are not modelled,
   there are no dated spells, and time in activation is given to a random part of the unemployed.
-- Where people live: incomes do not depend on the place itself, only on who settles there. Two strengths were set by
-  hand so that education and income differ between the groups of municipalities about as much as in the published
-  tables. Within a group a municipality is drawn by its size in 2008. Nobody lives on Christiansø, which is in no group.
+- Where people live: incomes do not depend on the place itself, only on who settles there. Children change
+  municipality more often than the published rate for their age, because they follow the adults. A move never knows
+  the job, the school or the family it leaves. The table of moves between municipalities is a sum over several years,
+  so the fall from 2008 to 2025 in the share of moves that cross a region border is not followed. Nobody immigrates, so
+  the share of immigrants and descendants is below Denmark's and falls; only where they live is steered. A small
+  municipality has very few people (the fewest are printed in `GEO_RESULTS.md`): use it to test that code runs, a
+  number computed for it means nothing. Nobody lives on Christiansø, which is in no municipality.
+- Set by hand in where people live (`where.py`, each marked STYLISED there): two strengths, 1.2 and 6.5, so that
+  education and income differ between the groups of municipalities about as much as in the published tables; a
+  municipality that is short of people of a household's ages is more likely to be chosen, by e for every "scale" it is
+  short, a scale being 0.5 times the square root of the people the cell should have and at least 1 person, and no
+  shortage counts for more than 3 scales; a move draws its region first, and the first scale of a region's shortage
+  does not count; of the people a municipality has too many of, half are asked to leave in the year's draw; the pull of
+  immigrants and descendants towards the municipalities where they are common is proportional (power 1); a partner in
+  the same municipality is 3 times as likely as one in the nearest other municipality; no household's chance of moving
+  in the yearly draw is above 0.9; 45% of those who leave home and 25% of those who break up go to another
+  municipality. Choices with no number: the yearly draw is per household, the destination follows the age band of the
+  identifying person, and the region is drawn before the group of municipalities.
+- Numbers of the quick and the full size: a build of up to 10,000 at the start gives personal numbers whose third
+  digit is 0 and family numbers that start with 1; a larger build gives 1 to 9 and 2 to 9. The two sizes are different
+  people: never combine them. Workplace, firm, pension contract, loan, property and case numbers are not kept apart in
+  this way and can occur in both.
 - Set by hand in the jobs part: the kind of work that goes with each education level, how often people change
   workplace, how often workplaces close, the share with a second job, the ratio of pay per paid hour to earnings per
   hour worked, the status of people under 60 who live on transfers, and when a larger workplace belongs to an
@@ -345,6 +381,11 @@ for and does not find (`sandbox/loop/gaps.csv`), where the variable is in Statis
 
 ## Versions
 
+- 0.12.0-dev (development, not released): the new geography described under "Urban and rural". Every file changed.
+  Also: a property number (`EJDNR` in `REAL`) no longer belongs to two loans; the cancer register finds the person of a
+  tumour by trial instead of a walk through everyone, with the same chances; the size is set with `DATAMARK_N`. With
+  the planted effect switched off the files are no longer those of 0.11.1 (`GEO_NOTE.md`).
+
 - 0.11.1: one correction. `UDDA` dated grade 10 (`HFAUDD` 1010) in the year a person turns 16, the year of the grade 9
   exams in `UDFK`. Now grade 9 (1009) is completed in that year and grade 10 a year later: `HF_VFRA` and `ALM_VFRA` of
   grade 10 are a year later, and on 30 September of the year in between the row shows 1009 with 1010 in progress
@@ -414,8 +455,8 @@ python3 sandbox/fetch_more.py          # the same for the registers added in 0.7
 python3 sandbox/fetch_cancer.py <dir>  # the cancer register's documentation and published counts (needs openpyxl and pdftotext)
 python3 sandbox/fetch_grades.py        # the school grades: value sets and published means
 python3 sandbox/fetch_pensions.py      # pension wealth: value sets, the rules for the amounts and the published tables
-python3 sandbox/generate.py            # writes sandbox/out/, files/sandbox/dst-sandbox-v0.11.1.zip and data/sandbox.json
-python3 sandbox/export_stata.py        # writes the Stata files and files/sandbox/dst-sandbox-v0.11.1-stata.zip (needs pandas)
+python3 sandbox/generate.py            # writes sandbox/out/, files/sandbox/dst-sandbox-v0.12.0-dev.zip and data/sandbox.json
+python3 sandbox/export_stata.py        # writes the Stata files and files/sandbox/dst-sandbox-v0.12.0-dev-stata.zip (needs pandas)
 ```
 
 Python 3.12 or later. `generate.py` needs only the standard library; the same seed gives the same files.

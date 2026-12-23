@@ -575,6 +575,7 @@ def expected(G, files, y):
 
 # ---------- REAL: mortgage loans ----------
 _loan = {}   # person -> the loan they hold
+_ejd = set()   # the property numbers given out so far, in any year
 FIXED_RATE = lambda t: 5.0 if t <= 2008 else 4.0 if t <= 2011 else 3.5 if t <= 2013 else 2.5 if t <= 2016 else 2.0 if t <= 2018 else 1.0 if t <= 2021 else 4.0 if t == 2022 else 5.0 if t == 2023 else 4.0
 VAR_RATE = lambda t: 4.5 if t <= 2008 else 2.0 if t <= 2011 else 0.5 if t <= 2014 else 0.0 if t <= 2021 else 2.5 if t == 2022 else 3.5
 FIXBUCKET = {"M6M": 1, "1A": 1, "2A": 2, "3A": 3, "5A": 5, "S5A": 10}
@@ -600,6 +601,7 @@ def real(G, y, living, rnd):
         for b in FIXBUCKET:
             if mt.get(f"NUL|{b}|{io}"):
                 kinds.append(("var", b, io)); wts.append(mt[f"NUL|{b}|{io}"])
+    again = rng(G, "ejdnr", 20)   # its own stream: a number drawn again changes that number and nothing else
     seen, rows, now = set(), [], {}
     for p in living:
         if p.pnr in seen or p.inc is None or p.inc.get("OBLGAELD", 0) <= 0:
@@ -629,6 +631,9 @@ def real(G, y, living, rnd):
             L = {"nr": f"{rnd.randrange(10 ** 13, 10 ** 14)}", "date": d, "kind": kind, "fix": term if kind == "fixed" else 1 if kind == "cap" else FIXBUCKET[bucket],
                  "io": io == "N", "term": term, "rest": debt, "who": key, "kom": home_kom, "orig": debt if io == "N" else round(debt / 0.97 ** (y - d.year)),
                  "ejd": f"{rnd.randrange(10 ** 6, 10 ** 7)}", "cap": 5.0 if kind == "cap" else 0, "pay": rnd.choices((4, 12, 2, 1), weights=(80, 15, 3, 2))[0]}
+            while L["ejd"] in _ejd:                # the number belongs to another property
+                L["ejd"] = f"{again.randrange(10 ** 6, 10 ** 7)}"
+            _ejd.add(L["ejd"])
             L["rate"] = (FIXED_RATE(d.year) if kind == "fixed" else VAR_RATE(d.year)) + rnd.choice((-0.5, 0, 0, 0.5))
         home = sum(x.inc.get("KOEJD", 0) for x in who)
         ltv = "" if home <= 0 else min(150, round(100 * L["rest"] / home))
@@ -674,7 +679,7 @@ def after(G, files, big):
 
 def checks(G, files, big):
     """What must hold between the new files and the old ones; the run stops if one fails."""
-    seen, charged = set(), {}
+    seen, charged, loan_of = set(), {}, {}
     for name, rows in files.items():
         if name.startswith("KRSI"):
             charged.update({r[1]: r for r in rows})
@@ -728,6 +733,7 @@ def checks(G, files, big):
             for r in rows:
                 per[r[1]].add(r[0])
             assert all(1 <= len(v) <= 2 for v in per.values()), f"{name}: a loan with no or more than two borrowers"
+            assert all(loan_of.setdefault(r[5], r[1]) == r[1] for r in rows), f"{name}: a property number with two loans, in this file or an earlier one"
     for name, n in big.items():                                   # the file is read back from disk, a row at a time
         if name.startswith("BFL") and f"IDAN{name[3:7]}" in files:
             y = name[3:7]

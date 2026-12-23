@@ -4,7 +4,9 @@
 Nobody in these files exists. The simulation starts from the published age, sex and marital-status structure of Denmark
 on 1 January 2008 and moves year by year to 2025: people die, are born, move in together, marry, divorce, move between
 municipalities, finish school, earn incomes, hold jobs and are out of work. The rates come from published StatBank tables (calibration.json, made by
-fetch_calibration.py). Where no table is used the parameter is marked STYLISED here and listed in README.md.
+fetch_calibration.py). Where a household lives and where it moves to is decided in where.py, where a workplace lies and where
+somebody finds a job in work_geo.py, both from the published tables in geography.json (fetch_geography.py); a move does not
+change the job. Where no table is used the parameter is marked STYLISED here and listed in README.md.
 
 Output: sandbox/out/*.csv, files/sandbox/dst-sandbox-v<version>.zip and data/sandbox.json (for the page). The files carry
 the dataset and variable names of Statistics Denmark's research registers (BEF, UDDA, IND, IDAN, IDAS, IDAP, AKM, LMDB, DOD).
@@ -13,7 +15,8 @@ PLANTED: from version 0.12 one effect is built in on purpose, the child penalty 
 Each child lowers a mother's effective earnings potential (ind() and hourly()); the size is calibrated so that the town
 reproduces the paper's long-run penalty in earnings. Every planted number and its source is in planted.json, none is
 written here, and the run stops if an entry has no source. DATAMARK_PLANT=0 in the environment switches it off: the old
-expressions run and the files are those of version 0.11.1 (null_md5.json). With the effect on, the run also writes the
+expressions run. (Until the new geography the files were then those of version 0.11.1, pinned in null_md5.json; from the
+commit of GEO_NOTE.md they are not, at any size: see that note.) With the effect on, the run also writes the
 answer key (files/sandbox/dst-sandbox-v<version>-answer-key.csv, beside the downloads) and planted_child_penalty.csv.
 STYLISED in it: that the effect enters through earnings potential, that it is a step per child and the same for every
 mother, and that it never fades (the paper shows twenty years).
@@ -28,12 +31,13 @@ import more_registers as MORE   # the registers added in version 0.7
 import cancer_register as CAN   # and the cancer register
 import grades_register as GRA   # and the register of school grades
 import pensions_register as PEN # and the register of pension wealth
+import where as WHERE           # and the municipality every household lives in (the new geography)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 OUT = os.path.join(HERE, "out")   # the folder of the CSV files; while a build runs, main() points this at out.part, and out is replaced only by a finished build
 C = json.load(open(os.path.join(HERE, "calibration.json")))
-VERSION, N0, SEED = "0.11.1", 10_000, 20080101
+VERSION, N0, SEED = "0.12.0-dev", 10_000, 20080101   # a development build: the new geography is in, the release and its name are the owner's to confirm (GEO_NOTE.md)
 N_OWN = N0   # the size the files in the repository are built at
 try:
     N0 = int(os.environ.get("DATAMARK_N") or N0)   # the size can be set from outside; the line above keeps its form, other scripts read it by pattern
@@ -41,16 +45,18 @@ except ValueError:
     sys.exit(f"DATAMARK_N must be a whole number of people, not {os.environ['DATAMARK_N']!r}")
 if N0 < 1000:
     sys.exit(f"DATAMARK_N is {N0}: the sandbox needs at least 1,000 people")
+N_QUICK = 10_000   # up to this size a build is the quick version, above it the full one: the two give out different personal and family numbers
 Y0, Y1 = C["years"]
 R = random.Random(SEED)
 RX = random.Random(SEED + 2)   # everything added after version 0.1 draws from here, so the people, events and incomes of 0.1 stay the same
 RJ = random.Random(SEED + 3)   # jobs and firms (version 0.3) have their own draws for the same reason
 RL = random.Random(SEED + 4)   # and so do prescriptions (version 0.4)
-RU = random.Random(SEED + 5)   # where people live (version 0.5)
+RU = random.Random(SEED + 5)   # where people live (version 0.5; from the new geography all its draws are made in where.py)
 RV = random.Random(SEED + 6)   # unemployment (version 0.5)
 RN = random.Random(SEED + 7)   # who is without a job at the end of November (version 0.6)
 RI = random.Random(SEED + 16)  # institutions of education (version 0.8); 10 to 15 are the registers of version 0.7
 RS = random.Random(SEED + 8)   # status of people who live on transfers: apart from the job draws from 0.6, so a change in unemployment no longer reshuffles jobs
+RP = random.Random(SEED + 21)  # a personal or family number that is drawn again because it is taken
 K = json.load(open(os.path.join(HERE, "classifications.json")))
 
 
@@ -59,7 +65,7 @@ def load_planted():
 
     An entry without a citation, a DOI, a page, who read it, a status or a value stops the run: nothing is planted
     without its source, and no planted number is written in this file. The effects are off when planted.json says
-    "on": false or when the environment has DATAMARK_PLANT=0; the town is then the one of version 0.11.1, file for file
+    "on": false or when the environment has DATAMARK_PLANT=0; the town is then the one without the effect (until the new geography it was that of version 0.11.1, file for file: GEO_NOTE.md)
     (sandbox/null_md5.json, checked by check_planted.py)."""
     doc = json.load(open(os.path.join(HERE, "planted.json")))
     for e in doc["effects"]:
@@ -332,28 +338,48 @@ def g10(a):     # age groups of the marriage and divorce tables
     return "U20" if a < 20 else "70OV" if a >= 70 else f"{a // 10 * 10}{a // 10 * 10 + 9}"
 
 
-_ids = set()
+# The quick version (N_QUICK people or fewer) and the full one are different people, so they share no number and a merge of
+# the two matches nobody. After the 99 a PNR has seven digits: they start with 0 in the quick version and with 1 to 9 in the
+# full one. A family number has nine digits, the first never 0 (a program that reads it as a number would lose a digit):
+# it starts with 1 in the quick version and with 2 to 9 in the full one.
+PNR_RANGE, FAM_RANGE = ((0, 10 ** 6), (10 ** 8, 2 * 10 ** 8)) if N0 <= N_QUICK else ((10 ** 6, 10 ** 7), (2 * 10 ** 8, 10 ** 9))
+_drawn, _ids = set(), set()   # the draws so far, and the numbers given out
+
+
+def squeeze(u, of, span):
+    """A draw u from range(of) as a number in the span: the same draws from R as before, in the same order of size."""
+    return span[0] + u * (span[1] - span[0]) // of
 
 
 def new_pnr(sex):
     while True:
-        s = f"99{R.randrange(10 ** 7):07d}{R.choice('13579' if sex == 1 else '02468')}"
-        if s not in _ids:
-            _ids.add(s)
-            return s
+        u, last = R.randrange(10 ** 7), R.choice("13579" if sex == 1 else "02468")
+        if (u, last) not in _drawn:
+            break
+    _drawn.add((u, last))
+    s = f"99{squeeze(u, 10 ** 7, PNR_RANGE):07d}{last}"
+    while s in _ids:
+        s = f"99{RP.randrange(*PNR_RANGE):07d}{last}"
+    _ids.add(s)
+    return s
 
 
 def new_fam():
     while True:
-        s = str(R.randrange(10 ** 8, 10 ** 9))
-        if s not in _ids:
-            _ids.add(s)
-            return s
+        u = R.randrange(10 ** 8, 10 ** 9)
+        if u not in _drawn:
+            break
+    _drawn.add(u)
+    s = str(squeeze(u - 10 ** 8, 9 * 10 ** 8, FAM_RANGE))
+    while s in _ids:
+        s = str(RP.randrange(*FAM_RANGE))
+    _ids.add(s)
+    return s
 
 
 class P:
     __slots__ = ("pnr", "sex", "born", "died", "mor", "far", "mom", "dad", "kids", "kom", "bop", "civ", "civd", "partner", "spouse", "aegte",
-                 "home", "fam", "ie", "land", "ez", "level", "path", "perm", "emp", "tr", "se", "own", "cap", "pens", "n", "w", "stb", "hfk", "debt", "inc", "job", "occ", "freg", "inst", "occl", "nonemp", "selfw", "med", "drug", "k0", "led", "ledn", "bfl", "w0", "ld")
+                 "home", "fam", "ie", "land", "ez", "level", "path", "perm", "emp", "tr", "se", "own", "cap", "pens", "n", "w", "stb", "hfk", "debt", "inc", "job", "occ", "freg", "inst", "occl", "nonemp", "selfw", "med", "drug", "led", "ledn", "bfl", "w0", "ld")
 
     def __init__(s, sex, born):
         s.pnr, s.sex, s.born, s.died = new_pnr(sex), sex, born, None
@@ -370,7 +396,6 @@ class P:
         s.inc = s.job = s.occ = s.occl = s.nonemp = s.selfw = None   # this year's incomes, workplace, occupation, status without work
         s.freg, s.inst = None, {}   # where the birth was registered (FOEDREG_KODE); the institution of each education in progress
         s.med = s.drug = None   # how prone the person is to each type of medicine, and the usual drug of each type
-        s.k0 = None             # the municipality as versions before 0.5 drew it; never written (see 'where people live')
         s.bfl = None            # the person's share of pension and benefits on top of wages, and six-digit occupations (BFL)
         s.led, s.ledn = (0, 0), False   # this year's unemployment (gross, net) in thousandths of the year, and whether unemployed last year
 
@@ -403,73 +428,21 @@ def move_rate(y, sex, a):
 
 
 KOMS = sorted(C["kom"])
-KOM_W = [C["kom"][k][1] for k in KOMS]
 MAGES = list(range(15, 50))
 
 # ---------- where people live ----------
-# Versions before 0.5 drew every municipality with the same chances for everyone. Those draws are still made, into p.k0,
-# which is never written, so that the people, families and incomes of earlier versions stay exactly as they were. The
-# municipality that is written (p.kom) has draws of its own (RU): a household that moves goes to one of Statistics
-# Denmark's five groups of municipalities that is short of people of its ages, measured against the published number
-# of people of each age in each group (FOLK1A by municipality, added up to the groups).
+# The municipality that is written (p.kom) has draws of its own (RU) and is decided in where.py: a household is placed,
+# and moves, by the published number of people of each five-year age band in each of the 98 municipalities (FOLK1A),
+# the published moves from municipality to municipality (FLY66) and the published spread of immigrants and descendants
+# (FOLK1C); Statistics Denmark's five groups of municipalities stay in front for the tilt by education and income.
 GRP = K["komgrp"]["kom"]                       # municipality -> group: 1 capital, 2 metropolitan, 3 provincial, 4 commuter, 5 rural
 GROUPS = sorted(set(GRP.values()))
-KOM_IN = {g: [k for k in KOMS if GRP.get(k) == g] for g in GROUPS}
-KOM_IN_W = {g: [C["kom"][k][1] for k in KOM_IN[g]] for g in GROUPS}
-BAND = lambda a: min(a // 5, 18)               # five-year age bands; 90 and over together
+BAND = WHERE.BAND                              # five-year age bands; 90 and over together
 HIGHER = ("H40", "H50", "H60", "H70", "H80")
-EDU_PULL, INC_PULL = 1.2, 6.5                  # STYLISED: see edu_tilt
-NEED = {}                                      # (age band, group) -> people the group is short of this year
 DASH = defaultdict(lambda: defaultdict(Counter))   # year -> area -> counts for the dashboard on the page
 INSIDE = {k: ("000", GRP[k], f"0{C['kom'][k][2]}") for k in GRP}   # a municipality counts in the country, its group and its region
 REGIONS = ["084", "085", "083", "082", "081"]   # Hovedstaden, Sjælland, Syddanmark, Midtjylland, Nordjylland
-
-
-def need_table(y, people):
-    """People each group of municipalities is short of, by age band, against the published spread on 1 January of y+1."""
-    w = C["where"][str(y + 1)]
-    n, have, need = Counter(), Counter(), {}
-    for p in people:
-        b = BAND(p.age(y))
-        n[b] += 1
-        if p.kom is not None:
-            have[(b, GRP[p.kom])] += 1
-    for b in range(19):
-        tot = {g: sum(w[g][b * 5:b * 5 + 5 if b < 18 else 126]) for g in GROUPS}
-        for g in GROUPS:
-            need[(b, g)] = n[b] * tot[g] / sum(tot.values()) - have[(b, g)]
-    need["n"] = n
-    return need
-
-
-def edu_tilt(y, g, p):
-    """How much more common the person's final education is in the group than in the country (LABY19A), and how the
-    group's incomes at ages 30 to 59 compare with the country's (LABY06): people with higher earnings potential lean towards
-    the groups with higher incomes. STYLISED: the two strengths below, set so that education and income differ between the
-    groups about as much as in the published tables."""
-    if p.age(y) < 18:
-        return 1.0
-    yy = str(min(max(y, Y0), Y1))
-    t, inc = C["education_area"][yy], C["income_prime"][yy]
-    lv = p.level or "H90"
-    return (max(t[g].get(lv, 0), 0.05) / max(t["000"].get(lv, 0), 0.05)) ** EDU_PULL * (inc[g] / inc["000"]) ** (INC_PULL * p.perm)
-
-
-def settle(ms, head, y, avoid=None):
-    """A municipality for a household that moves: the group by how short it is of people of the household's ages and by
-    the education of its adult, then a municipality in the group by its size."""
-    b = BAND(head.age(y))
-    wt = []
-    for g in GROUPS:
-        short = sum(NEED[(BAND(q.age(y)), g)] for q in ms) / len(ms)
-        base = sum(C["where"][str(y + 1)][g][b * 5:b * 5 + 5 if b < 18 else 126])
-        wt.append(base * math.exp(max(-3.0, min(3.0, short / max(3.0, 0.02 * NEED["n"][b])))) * edu_tilt(y, g, head))
-    for _ in range(8):   # a move between municipalities ends in another municipality
-        g = RU.choices(GROUPS, weights=wt)[0]
-        k = RU.choices(KOM_IN[g], weights=KOM_IN_W[g])[0]
-        if k != avoid:
-            break
-    return k
+WHERE.setup(sys.modules[__name__])
 
 
 def household(p):
@@ -552,16 +525,8 @@ def marry(w, m, d):
 def move(p, kom, d, y):
     """Move a person and the children living with them."""
     for q in [p] + [k for k in p.kids if k.home is p]:
-        if NEED and q.kom is not None:
-            NEED[(BAND(q.age(y)), GRP[q.kom])] += 1
-            NEED[(BAND(q.age(y)), GRP[kom])] -= 1
+        WHERE.moved(q, kom, y)   # the shortages of the two municipalities, and the year's count of moves
         q.kom, q.bop = kom, d
-
-
-def move0(p, k0):
-    """The same move in the municipalities of the earlier versions (see 'where people live')."""
-    for q in [p] + [k for k in p.kids if k.home is p]:
-        q.k0 = k0
 
 
 def init():
@@ -620,12 +585,11 @@ def init():
         if p.fam is None:
             p.fam = new_fam()
     for p in adults:   # where they live, and since when
-        if p.k0 is None:
-            k = wchoice(KOMS, KOM_W)
+        if p.bop is None:
             d = date(Y0 - 1, 12, 31) - days(int(min(R.expovariate(1 / 7), max(A(p) - 17, 0.2)) * 365))
             for q in (p, p.partner):
                 if q is not None:
-                    q.k0, q.bop = k, max(d, q.born)
+                    q.bop = max(d, q.born)
     # children at home get a mother and a father
     women_by_age = defaultdict(list)
     men_by_age = defaultdict(list)
@@ -647,7 +611,7 @@ def init():
             ms = [m for a in range(A(mother) - 3, A(mother) + 9) for m in men_by_age.get(a, []) if m is not pt and a >= A(c) + 16]
             father = R.choice(ms) if ms else None
         child_of(c, mother, father)
-        c.home, c.k0, c.bop, c.fam = mother, mother.k0, max(mother.bop, c.born), None
+        c.home, c.bop, c.fam = mother, max(mother.bop, c.born), None
         if mother.ie == 1 or (father is not None and father.ie == 1):
             c.ie, c.land = 1, "5100"
         else:
@@ -696,14 +660,14 @@ def init():
     for p in ALL:
         inherit(p)
         set_education(p)
-    # where everyone lives on 1 January 2008: household by household, filling each group of municipalities to its published size by age
-    NEED.update(need_table(Y0 - 1, ALL))
+    # where everyone lives on 1 January 2008: household by household, filling each municipality to its published size by age
+    WHERE.need_table(Y0 - 1, ALL)
     for p in ALL:
         if p.home is None and p.kom is None:
             ms = household(p)
-            k = settle(ms, next((q for q in ms[:2] if q.sex == 2), p), Y0 - 1)
+            k = WHERE.settle(ms, next((q for q in ms[:2] if q.sex == 2), p), Y0 - 1)
+            WHERE.placed(ms, k, Y0 - 1)
             for q in ms:
-                NEED[(BAND(A(q)), GRP[k])] -= 1
                 q.kom = k
 
 
@@ -740,7 +704,7 @@ def die(p, d, y):
         if k.home is p:
             other = k.dad if k.mom is p else k.mom
             if other is not None and other.died is None:
-                k.home, k.k0 = other, other.k0
+                k.home = other
                 if k.kom != other.kom:
                     k.kom, k.bop = other.kom, d
             else:
@@ -753,8 +717,7 @@ def die(p, d, y):
 def leave_home(p, d, y, far=None):
     p.home, p.fam = None, new_fam()
     if far if far is not None else R.random() < 0.45:   # STYLISED: nearly half leave for another municipality
-        p.k0 = wchoice(KOMS, KOM_W)
-        move(p, settle([p], p, y, avoid=p.kom), d, y)
+        move(p, WHERE.settle([p], p, y, origin=p.kom), d, y)
     p.bop = d
     LOG[y]["left_home"] += 1
 
@@ -790,7 +753,7 @@ def year(y, living):
                 child_of(c, w, father)
                 if w.home is not None:
                     leave_home(w, d, y, far=False)
-                c.home, c.kom, c.k0, c.bop = w, w.kom, w.k0, d
+                c.home, c.kom, c.bop = w, w.kom, d
                 for area in INSIDE[w.kom]:
                     DASH[y][area]["births"] += 1
                 if w.ie == 1 or (father is not None and father.ie == 1):
@@ -803,8 +766,7 @@ def year(y, living):
                 LOG[y]["births"] += 1
     ALL.extend(born)
     living += born
-    NEED.clear()
-    NEED.update(need_table(y, living))
+    WHERE.need_table(y, living)
     # couples: divorce and moving apart
     for w in living:
         m = w.partner
@@ -830,8 +792,7 @@ def year(y, living):
             for k in kids:   # a child stays with its own parent; with both parents in the couple, mostly with the mother
                 k.home = (w if R.random() < 0.85 else m) if (k.mom is w and k.dad is m) else (w if k.mom is w else m)
             far = R.random() < 0.25   # STYLISED: one in four moves to another municipality
-            move0(mover, wchoice(KOMS, KOM_W) if far else mover.k0)
-            move(mover, settle([mover] + [k for k in mover.kids if k.home is mover], mover, y, avoid=mover.kom) if far else mover.kom, d, y)
+            move(mover, WHERE.settle([mover] + [k for k in mover.kids if k.home is mover], mover, y, origin=mover.kom) if far else mover.kom, d, y)
     # weddings: couples living together marry at the published rate for unmarried women of the same age
     unm, coh = Counter(), Counter()
     for p in living:
@@ -858,7 +819,7 @@ def year(y, living):
             cs = [m for aa in range(a - 6, a + 13) for m in free.get(aa, []) if m is not w.dad and m.mom is not w and (m.mom is None or m.mom is not w.mom)]
             if not cs:
                 continue
-            m = wchoice(cs, [math.exp(-abs(m.age(y) - a - 2) / 3) * (3 if m.k0 == w.k0 else 1) for m in cs])
+            m = wchoice(cs, [math.exp(-abs(m.age(y) - a - 2) / 3) * WHERE.near(w, m, y) for m in cs])
             free[m.age(y)].remove(m)
             d = rdate(y)
             stay, mover = (w, m) if R.random() < 0.5 else (m, w)
@@ -870,7 +831,6 @@ def year(y, living):
                     q.home = None
                     LOG[y]["left_home"] += 1
             stay.bop = d if stay.bop is None else stay.bop
-            move0(mover, stay.k0)
             move(mover, stay.kom, d, y)
             LOG[y]["moved_in_together"] += 1
     # leaving the parents' home
@@ -879,18 +839,15 @@ def year(y, living):
             a = p.age(y)
             if a >= 25 or (a in LEAVE and R.random() < LEAVE[a]):
                 leave_home(p, rdate(y), y)
-    # moves between municipalities: one draw per family, at the rate for the identifying person's age and sex
-    for p in living:
-        if p.home is None and (p.partner is None or p.sex == 2) and R.random() < move_rate(y, p.sex, p.age(y)):
-            k0 = wchoice(KOMS, KOM_W)
-            if k0 != p.k0:
-                d = rdate(y)
-                k = settle(household(p), p, y, avoid=p.kom)
-                for q in (p, p.partner):
-                    if q is not None:
-                        move0(q, k0)
-                        move(q, k, d, y)
-                        LOG[y]["moves"] += 1 + sum(1 for c in q.kids if c.home is q)
+    # moves between municipalities: one draw per family, at the rate for the identifying person's age and sex, less the
+    # moves of the year that have been made already (leaving home, breaking up, moving in together): see where.py
+    for p in WHERE.who_moves(y, living):
+        d = rdate(y)
+        k = WHERE.settle(household(p), p, y, origin=p.kom)
+        for q in (p, p.partner):
+            if q is not None:
+                move(q, k, d, y)
+                LOG[y]["moves"] += 1 + sum(1 for c in q.kids if c.home is q)
     return living
 
 
@@ -920,7 +877,7 @@ def bef(y, living):
     for p in living:
         if p.home is not None:
             assert p.home.died is None and p.age(y) < 25 and p.civ == "U" and not p.kids and p.partner is None, "child at home breaks the rules"
-            p.kom, p.k0 = p.home.kom, p.home.k0
+            p.kom = p.home.kom
         fams[p.home.fam if p.home is not None else p.fam].append(p)
     new_codes = y >= 2015   # the family types were recoded from the file for 31 December 2015
     rows = []
@@ -1230,6 +1187,7 @@ def unemployment(y, living):
 
 
 # ---------- jobs and firms ----------
+import work_geo as WG   # where people work: the municipality of a workplace, and the workplace of a job seeker (published home-to-work table)
 SIZES = {"1": (1, 1), "2-4": (2, 4), "5-9": (5, 9), "10-19": (10, 19), "20-49": (20, 49), "50-99": (50, 99), "130": (100, None)}
 DB07 = defaultdict(list)
 for _c, _t, _s in K["db07"]:
@@ -1264,9 +1222,9 @@ def new_no(digits=8):
 class Wp:
     __slots__ = ("lbnr", "arbnr", "cvr", "kom", "db07", "sec", "target", "staff", "pay")
 
-    def __init__(s, target, sec, cvr=None):
+    def __init__(s, target, sec, kom, cvr=None):
         s.lbnr, s.arbnr, s.cvr = new_no(9), new_no(10), cvr or new_no(8)
-        s.kom = RJ.choices(KOMS, weights=KOM_W)[0]
+        s.kom = kom
         s.sec, s.db07 = sec, RJ.choice(DB07[sec])
         s.target, s.staff, s.pay = target, 0, 0
 
@@ -1276,30 +1234,37 @@ def size_class(t):
 
 
 def open_workplaces(jobs_needed, y):
-    """Open workplaces until there is room for everyone. Jobs are shared between small and large workplaces, and between
-    industries, as in the published tables: each new workplace goes to the industry that is furthest below its share."""
+    """Open workplaces until there is room for everyone. Jobs are shared between small and large workplaces, between
+    industries and between municipalities, as in the published tables: each new workplace goes to the industry that is
+    furthest below its share, and to the municipality that is furthest below its share of the year's jobs and still
+    lacks as many jobs as the workplace has (work_geo.workplace_kom, which also says what happens when none does).
+    A workplace of 100 or more has no fixed cap: it is as large as the published average size asks for."""
     sz, sec_n = C["workplace_size"], C["industry"][str(y)]
     secs = [k for k in sec_n if k in DB07]
     tot_s, tot_j = sum(sec_n[k] for k in secs), sum(v["ANSATTE"] for v in sz.values())
     big = sz["130"]["ANSATTE"] / sz["130"]["ARBSTED"]
-    room, by_sec = Counter(), Counter()
+    room, by_sec, by_kom = Counter(), Counter(), Counter()
     for w in WPS:
         room[size_class(w.target)] += w.target
         by_sec[w.sec] += w.target
+        by_kom[w.kom] += w.target
     for c in sorted(SIZES, key=lambda c: -SIZES[c][0]):   # the largest first, so they spread over the large industries
         lo, hi = SIZES[c]
         quota = jobs_needed * sz[c]["ANSATTE"] / tot_j
-        while room[c] < quota - lo / 2:
-            t = RJ.randint(lo, hi) if hi else max(100, min(int(100 + RJ.expovariate(1 / (big - 100))), 600, round(quota - room[c])))
+        while room[c] < quota - (lo if hi else big) / 2:   # STYLISED: a large workplace is opened when half an average one is missing
+            t = RJ.randint(lo, hi) if hi else int(100 + RJ.expovariate(1 / (big - 100)))   # no fixed cap on a large workplace, and it is not cut to what the year still lacks
+            kom, t = WG.workplace_kom(t, t if hi else big / 2, jobs_needed, by_kom, y, RJ)   # a large one may be cut to the jobs its municipality lacks, not below half an average one
+            t = t if hi else max(100, t)
             total = sum(by_sec.values()) + t
             sec = max(secs, key=lambda k: sec_n[k] / tot_s * total - by_sec[k] + RJ.random())
             cvr = None
             if t >= 10 and RJ.random() < 0.25:   # STYLISED: a quarter of the larger workplaces belong to a firm that already has one
                 same = [w for w in WPS if w.target >= 10]
                 cvr = RJ.choice(same).cvr if same else None
-            WPS.append(Wp(t, sec, cvr))
+            WPS.append(Wp(t, sec, kom, cvr))
             room[c] += t
             by_sec[sec] += t
+            by_kom[kom] += t
 
 
 def occupation(p, y):
@@ -1395,8 +1360,12 @@ def november(y, living, idan):
 
 
 def jobs(y, living):
-    """Give everyone with wages a workplace and an occupation, and write the job, workplace and status files for the year."""
-    region = lambda k: C["kom"][k][2]
+    """Give everyone with wages a workplace and an occupation, and write the job, workplace and status files for the year.
+
+    Somebody who looks for a job draws the municipality of work from the published home-to-work table of the year, from
+    the row of the municipality they live in, among the municipalities with a free place, and then a workplace there by
+    its free places (work_geo.choose_workplace). People keep their
+    job when they move home: only a first job, a change of workplace and a closed workplace draw from the table."""
     START.clear()
     for w in list(WPS):   # some workplaces close
         if y > Y0 and RJ.random() < CLOSE(w.target):
@@ -1412,20 +1381,24 @@ def jobs(y, living):
     for p in workers:
         if p.job is not None and id(p.job) in alive:
             p.job.staff += 1
+    places = WG.Places(WPS)   # the open workplaces by municipality, with their free places
+    going = set()   # who looks for a job this year: their places are free before anybody chooses
+    for p in workers:
+        if p.job is None or id(p.job) not in alive or RJ.random() < SEP(p.age(y)):
+            going.add(id(p))
+            if p.job is not None and id(p.job) in alive:
+                places.leave(p.job)
     idan, moved = [], 0
     for p in workers:
         occupation(p, y)
         old = p.job
-        stay = old is not None and id(old) in alive and RJ.random() >= SEP(p.age(y))
+        stay = id(p) not in going
         spells = []
         if stay:
             spells.append((old, "H", 365))
         else:
-            if old is not None and id(old) in alive:
-                old.staff -= 1
-            wts = [max(w.target - w.staff, 0.02) * (25 if w.kom == p.kom else 4 if region(w.kom) == region(p.kom) else 1) * (0 if w is old else 1) for w in WPS]
-            new = RJ.choices(WPS, weights=wts)[0]
-            new.staff += 1
+            new = WG.choose_workplace(places, p.kom, old, y, RJ)
+            places.take(new)
             p.job = new
             if old is not None:   # a change of workplace during the year: the job held on 30 November is the main one
                 d = RJ.randint(15, 350 if id(old) in alive else 330)   # a workplace that closed was gone before November

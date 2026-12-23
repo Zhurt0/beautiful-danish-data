@@ -206,6 +206,23 @@ def expected(G, files):
 
 
 # ---------- the register ----------
+TRIES = 300    # trials before one_of() goes through everyone; changes the time it takes, not the chances
+
+
+def one_of(pool, weight, rnd):
+    """Someone from the pool, with a chance in proportion to weight(person), a number from 0 (cannot be drawn) to SICK;
+    None if nobody can be drawn. Anyone is proposed with the same chance and accepted with the chance weight / SICK, so
+    who is accepted follows the weights. After TRIES refusals (a pool where few or none can be drawn) the weights of the
+    whole pool are worked out and one draw is made from them."""
+    for _ in range(TRIES if pool else 0):
+        p = pool[rnd.randrange(len(pool))]
+        w = weight(p)
+        if w and rnd.random() * SICK < w:
+            return p
+    wts = [weight(p) for p in pool]
+    return rnd.choices(pool, weights=wts)[0] if any(wts) else None
+
+
 def tumours(G, files, rnd):
     """One row per tumour diagnosed from G.Y0 to G.Y1, made after all lives are simulated.
 
@@ -215,7 +232,8 @@ def tumours(G, files, rnd):
     sex who are in that age band and alive on that day (in BEF at the end of the year, or dead later in the year), and
     someone who dies within five years of that day is six times as likely to be drawn as someone who does not. That
     makes the cancer register and the death register hang together without changing who dies. Deaths after 2025 are not
-    known, so the pull weakens for diagnoses from 2021 on. A person can have a second tumour, but not two in the same
+    known, so the pull weakens for diagnoses from 2021 on. The person is found by trial (see one_of()), which draws with
+    the same chances as a walk through everyone would, at a cost that does not grow with the number of people. A person can have a second tumour, but not two in the same
     group. The primary site within the group (kidney or bladder among the urinary cancers) follows the published new cases
     by site, sex and year; the reports count a secondary cancer (C77 to C79) only when no primary tumour is reported,
     which is not looked at here, so a person can have a primary tumour and a secondary one. STYLISED as well: the code within the site (every code in use on the day is equally likely), the stage
@@ -227,34 +245,36 @@ def tumours(G, files, rnd):
     for y in range(Y0 - 1, Y1 + 1):
         for r in files[f"BEF{y}12"]:
             born[r[0]], sex[r[0]] = r[1], r[3]
-    by_year = defaultdict(list)                       # (sex, year of birth) -> people, in order
-    for p in sorted(born):
-        by_year[(sex[p], int(born[p][:4]))].append(p)
+    everyone = sorted(born)
+    birth = {p: int(b[:4]) for p, b in born.items()}
     later = lambda d, n: f"{int(d[:4]) + n}{d[4:]}"   # the same day n years on, as text that sorts like a date
     want = expected(G, files)
     had = set()                                       # (person, group)
     found = []
     for y in range(Y0, Y1 + 1):
         days = (date(y + 1, 1, 1) - date(y, 1, 1)).days
+        by_year = defaultdict(list)                   # (sex, year of birth) -> people alive on some day of the year, in order
+        for p in everyone:
+            if p in there[y] or (p in there[y - 1] and death.get(p, "")[:4] == str(y)):
+                by_year[(sex[p], birth[p])].append(p)
+        pools = {(s, b): [p for by in range(y - hi - 1, y - lo + 1) for p in by_year.get((s, by), ())] for s in (1, 2) for b, (lo, hi) in enumerate(BANDS)}
         for s in (1, 2):
             for g in sorted(CODES[s]):
                 for b, (lo, hi) in enumerate(BANDS):
                     m = want[(y, s, g, b)]
                     for _ in range(int(m) + (rnd.random() < m - int(m))):
                         d = (date(y, 1, 1) + timedelta(days=rnd.randrange(days))).isoformat()
-                        who, wts = [], []
-                        for by in range(y - hi - 1, y - lo + 1):
-                            for p in by_year.get((s, by), ()):
-                                age = y - by - (d[5:] < born[p][5:])
-                                if not lo <= age <= hi or born[p] > d or (p, g) in had:
-                                    continue
-                                dead = death.get(p)
-                                if p in there[y] or (dead is not None and dead[:4] == str(y) and dead >= d and p in there[y - 1]):
-                                    who.append(p)
-                                    wts.append(SICK if dead is not None and dead < later(d, SOON) else 1)
-                        if not who:
+                        soon_dead = later(d, SOON)
+
+                        def weight(p):                # 0 for someone who is not in the age band and alive on the day, or has a tumour of the group
+                            dead = death.get(p)
+                            if born[p] > d or not lo <= y - birth[p] - (d[5:] < born[p][5:]) <= hi or (p, g) in had or (dead is not None and dead < d):
+                                return 0
+                            return SICK if dead is not None and dead < soon_dead else 1
+
+                        p = one_of(pools[(s, b)], weight, rnd)
+                        if p is None:
                             continue
-                        p = rnd.choices(who, weights=wts)[0]
                         had.add((p, g))
                         dead = death.get(p)
                         shares = site_shares(s, g, y, d)
