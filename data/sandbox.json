@@ -1,5 +1,15 @@
 {
- "version": "0.12.0-dev",
+ "name": "Datamark",
+ "version": "1.0.0",
+ "size": "100k",
+ "label": "Datamark 1.0.0, 100k, made-up: child penalty PLANTED (Kleven et al. 2019)",
+ "is_planted": true,
+ "plant_note": "One effect is planted in these files on purpose: a child penalty in earnings, after Kleven, Landais and Søgaard (2019), Children and Gender Inequality: Evidence from Denmark, American Economic Journal: Applied Economics 11(4): 181-209, doi:10.1257/app.20180010. Finding it says something about your code and nothing about Denmark.",
+ "variant": "",
+ "working_files": {
+  "dashboard": "dst-sandbox-v1.0.0-dashboard.csv",
+  "answer_key": "dst-sandbox-v1.0.0-answer-key.csv"
+ },
  "seed": 20080101,
  "start": 100000,
  "years": [
@@ -7,20 +17,20 @@
   2025
  ],
  "people_ever": 117778,
- "zip_mb": 660.0,
+ "zip_mb": 659.2,
  "rows": {
   "BEF": 1901100,
   "UDDA": 1466743,
   "IND": 1505975,
-  "IDAN": 1203839,
-  "IDAS": 77080,
+  "IDAN": 1203357,
+  "IDAS": 77283,
   "IDAP": 1701749,
   "AKM": 1801100,
   "LMDB": 16441353,
   "DOD": 18427,
-  "RAS": 2037530,
-  "BFL": 12097275,
-  "FIRM": 108913,
+  "RAS": 2037015,
+  "BFL": 12100609,
+  "FIRM": 109189,
   "KRAF": 65559,
   "KRSI": 68706,
   "KRAN": 159015,
@@ -28,7 +38,7 @@
   "REAL": 423698,
   "T_TUMOR": 13896,
   "UDFK": 563230,
-  "PENSFORM": 3209010
+  "PENSFORM": 3208942
  },
  "n_files": 292,
  "tables": {
@@ -525,7 +535,7 @@
    "left_home": 1832,
    "moves": 3415,
    "job_changes": 0,
-   "workplaces": 4936,
+   "workplaces": 4940,
    "prescriptions": 847733
   },
   {
@@ -539,8 +549,8 @@
    "moved_apart": 284,
    "left_home": 1513,
    "moves": 3430,
-   "job_changes": 12017,
-   "workplaces": 4764,
+   "job_changes": 11963,
+   "workplaces": 4784,
    "prescriptions": 852455
   },
   {
@@ -554,8 +564,8 @@
    "moved_apart": 265,
    "left_home": 1396,
    "moves": 3526,
-   "job_changes": 11366,
-   "workplaces": 4688,
+   "job_changes": 11589,
+   "workplaces": 4720,
    "prescriptions": 855742
   },
   {
@@ -569,8 +579,8 @@
    "moved_apart": 257,
    "left_home": 1380,
    "moves": 3523,
-   "job_changes": 11488,
-   "workplaces": 4702,
+   "job_changes": 11295,
+   "workplaces": 4676,
    "prescriptions": 864059
   },
   {
@@ -584,8 +594,8 @@
    "moved_apart": 274,
    "left_home": 1245,
    "moves": 3876,
-   "job_changes": 11363,
-   "workplaces": 4669,
+   "job_changes": 11275,
+   "workplaces": 4659,
    "prescriptions": 869230
   },
   {
@@ -599,8 +609,8 @@
    "moved_apart": 279,
    "left_home": 1306,
    "moves": 3914,
-   "job_changes": 11487,
-   "workplaces": 4654,
+   "job_changes": 11265,
+   "workplaces": 4680,
    "prescriptions": 874471
   },
   {
@@ -614,8 +624,8 @@
    "moved_apart": 301,
    "left_home": 1323,
    "moves": 3692,
-   "job_changes": 11388,
-   "workplaces": 4685,
+   "job_changes": 11343,
+   "workplaces": 4668,
    "prescriptions": 880270
   },
   {
@@ -629,8 +639,8 @@
    "moved_apart": 303,
    "left_home": 1263,
    "moves": 4134,
-   "job_changes": 11298,
-   "workplaces": 4711,
+   "job_changes": 11482,
+   "workplaces": 4710,
    "prescriptions": 887450
   },
   {
@@ -644,8 +654,8 @@
    "moved_apart": 298,
    "left_home": 1261,
    "moves": 4155,
-   "job_changes": 11925,
-   "workplaces": 4733,
+   "job_changes": 11222,
+   "workplaces": 4745,
    "prescriptions": 894737
   },
   {
@@ -659,8 +669,8 @@
    "moved_apart": 318,
    "left_home": 1226,
    "moves": 4236,
-   "job_changes": 11459,
-   "workplaces": 4794,
+   "job_changes": 11546,
+   "workplaces": 4782,
    "prescriptions": 900817
   },
   {
@@ -674,8 +684,8 @@
    "moved_apart": 324,
    "left_home": 1212,
    "moves": 4200,
-   "job_changes": 11404,
-   "workplaces": 4808,
+   "job_changes": 11448,
+   "workplaces": 4856,
    "prescriptions": 910533
   },
   {
@@ -689,8 +699,8 @@
    "moved_apart": 326,
    "left_home": 1233,
    "moves": 4261,
-   "job_changes": 11795,
-   "workplaces": 4858,
+   "job_changes": 11809,
+   "workplaces": 4889,
    "prescriptions": 913771
   },
   {
@@ -704,8 +714,8 @@
    "moved_apart": 352,
    "left_home": 1173,
    "moves": 4487,
-   "job_changes": 11761,
-   "workplaces": 4834,
+   "job_changes": 11826,
+   "workplaces": 4867,
    "prescriptions": 919679
   },
   {
@@ -719,8 +729,8 @@
    "moved_apart": 323,
    "left_home": 1202,
    "moves": 4854,
-   "job_changes": 12171,
-   "workplaces": 5049,
+   "job_changes": 12054,
+   "workplaces": 5044,
    "prescriptions": 929033
   },
   {
@@ -734,8 +744,8 @@
    "moved_apart": 369,
    "left_home": 1191,
    "moves": 4229,
-   "job_changes": 12567,
-   "workplaces": 5100,
+   "job_changes": 12298,
+   "workplaces": 5103,
    "prescriptions": 948557
   },
   {
@@ -749,8 +759,8 @@
    "moved_apart": 318,
    "left_home": 1236,
    "moves": 4029,
-   "job_changes": 12099,
-   "workplaces": 5095,
+   "job_changes": 12962,
+   "workplaces": 5160,
    "prescriptions": 988269
   },
   {
@@ -764,8 +774,8 @@
    "moved_apart": 388,
    "left_home": 1169,
    "moves": 3924,
-   "job_changes": 12009,
-   "workplaces": 5100,
+   "job_changes": 12147,
+   "workplaces": 5148,
    "prescriptions": 1030952
   },
   {
@@ -779,8 +789,8 @@
    "moved_apart": 351,
    "left_home": 1168,
    "moves": 4218,
-   "job_changes": 12059,
-   "workplaces": 5074,
+   "job_changes": 12323,
+   "workplaces": 5083,
    "prescriptions": 1073595
   }
  ],
@@ -2132,7 +2142,7 @@
     [
      "C_STATUS",
      "90=død,80=udrejst,70=forsvundet,blank=levende",
-     "90 the person has died by the end of 2025 (and is in DOD); empty: alive. The codes 80 (emigrated) and 70 (disappeared) do not occur: nobody moves away from the sandbox's town."
+     "90 the person has died by the end of 2025 (and is in DOD); empty: alive. The codes 80 (emigrated) and 70 (disappeared) do not occur: nobody emigrates from the sandbox."
     ],
     [
      "V_DIAGAAR",
@@ -2389,14 +2399,14 @@
   {
    "what": "Jobs per workplace",
    "when": "2023",
-   "sandbox": 10.3,
+   "sandbox": 10.2,
    "denmark": 10.4,
    "unit": ""
   },
   {
    "what": "Share of jobs at workplaces with 100 or more jobs",
    "when": "2023",
-   "sandbox": 34.3,
+   "sandbox": 33.0,
    "denmark": 36.0,
    "unit": "%"
   },
@@ -2595,39 +2605,39 @@
      ],
      "1": [
       3.1,
-      4.6,
+      4.7,
       5.8,
-      5.8,
-      5.9,
+      6.0,
+      6.0,
       5.8,
       5.2,
-      4.6,
+      4.8,
+      4.3,
       4.2,
-      4.1,
       3.8,
       3.7,
-      4.7,
-      4.1,
+      4.8,
+      3.9,
+      2.7,
       2.8,
-      2.9,
       3.0,
       null
      ],
      "2": [
       3.0,
-      4.8,
-      6.0,
-      6.0,
-      6.2,
-      6.0,
+      5.0,
+      5.9,
+      5.9,
+      6.1,
+      5.9,
       5.4,
-      5.3,
-      4.9,
+      5.1,
       4.8,
-      4.6,
+      4.8,
+      4.5,
       4.4,
-      5.4,
-      4.3,
+      5.3,
+      4.1,
       3.2,
       3.5,
       3.5,
@@ -2635,20 +2645,20 @@
      ],
      "3": [
       2.0,
-      4.5,
+      4.4,
       5.6,
       5.5,
-      5.6,
+      5.7,
       5.3,
-      4.5,
+      4.6,
       4.1,
       3.7,
       3.8,
-      3.5,
+      3.4,
       3.3,
       4.1,
       3.1,
-      2.2,
+      2.3,
       2.5,
       2.6,
       null
@@ -2657,138 +2667,138 @@
       2.2,
       4.4,
       5.6,
-      5.4,
-      5.4,
-      4.9,
-      4.2,
-      3.8,
+      5.3,
+      5.3,
+      5.1,
+      4.1,
+      3.7,
       3.4,
-      3.6,
+      3.5,
       3.2,
       3.0,
-      3.7,
-      2.9,
+      3.8,
+      2.8,
       2.0,
       2.2,
-      2.3,
+      2.4,
       null
      ],
      "5": [
       2.7,
-      5.3,
-      6.5,
-      6.2,
-      6.2,
-      5.7,
-      4.9,
-      4.4,
-      3.9,
-      4.1,
-      3.7,
-      3.6,
-      4.6,
-      3.2,
-      2.3,
-      2.5,
-      2.7,
-      null
-     ],
-     "084": [
-      3.0,
-      4.6,
-      5.8,
-      5.9,
-      6.0,
-      5.8,
       5.2,
-      4.6,
-      4.2,
-      4.1,
-      3.8,
-      3.6,
-      4.7,
-      4.0,
-      2.7,
-      2.8,
-      2.9,
-      null
-     ],
-     "085": [
-      2.6,
-      4.8,
+      6.5,
       6.0,
-      6.0,
-      6.0,
-      5.7,
-      4.8,
-      4.5,
-      4.0,
-      4.2,
-      3.7,
-      3.4,
-      4.2,
-      3.3,
-      2.4,
-      2.5,
-      2.7,
-      null
-     ],
-     "083": [
-      2.4,
-      4.7,
-      6.0,
-      5.9,
       6.1,
       5.7,
       4.9,
       4.4,
+      3.8,
+      4.0,
+      3.7,
+      3.5,
+      4.4,
+      3.4,
+      2.3,
+      2.6,
+      2.6,
+      null
+     ],
+     "084": [
+      3.0,
+      4.7,
+      5.8,
+      6.0,
+      6.0,
+      5.8,
+      5.1,
+      4.8,
+      4.3,
+      4.2,
+      3.8,
+      3.7,
+      4.8,
+      3.9,
+      2.7,
+      2.7,
+      3.0,
+      null
+     ],
+     "085": [
+      2.6,
+      4.7,
+      6.2,
+      6.0,
+      6.2,
+      5.7,
+      4.9,
+      4.4,
       4.0,
       4.1,
       3.7,
-      3.6,
+      3.3,
+      4.2,
+      3.4,
+      2.5,
+      2.5,
+      2.6,
+      null
+     ],
+     "083": [
+      2.4,
+      4.8,
+      6.0,
+      5.8,
+      6.0,
+      5.7,
+      4.9,
+      4.4,
+      4.0,
+      4.0,
+      3.7,
+      3.5,
       4.4,
       3.2,
       2.3,
-      2.6,
+      2.7,
       2.8,
       null
      ],
      "082": [
       2.1,
       4.4,
-      5.5,
+      5.4,
       5.1,
       5.2,
-      4.9,
+      5.0,
       4.3,
-      3.8,
-      3.5,
+      3.7,
+      3.4,
       3.6,
       3.4,
-      3.3,
-      4.2,
+      3.4,
+      4.1,
       3.1,
-      2.2,
+      2.3,
       2.7,
       2.7,
       null
      ],
      "081": [
       3.1,
-      5.6,
+      5.4,
       6.5,
-      6.2,
       6.1,
-      5.7,
-      5.0,
-      5.0,
+      5.9,
+      5.5,
+      5.2,
+      4.8,
+      4.4,
       4.5,
-      4.6,
       4.2,
-      4.0,
-      5.1,
-      3.8,
-      2.9,
+      3.9,
+      4.9,
+      3.7,
+      2.8,
       3.1,
       3.0,
       null
@@ -3046,35 +3056,35 @@
       null
      ],
      "1": [
-      76.0,
-      73.2,
-      72.5,
-      72.5,
-      72.4,
-      72.8,
-      72.7,
+      75.9,
       73.3,
+      72.5,
+      72.7,
+      72.4,
+      72.6,
+      72.7,
+      73.1,
       73.9,
-      74.6,
-      75.4,
-      76.1,
+      74.4,
+      75.3,
+      75.9,
       75.1,
-      77.7,
+      77.8,
       78.3,
-      78.4,
       78.3,
+      78.2,
       null
      ],
      "2": [
       72.6,
-      69.6,
-      68.9,
-      67.9,
+      69.5,
+      68.8,
+      68.0,
       67.4,
       67.1,
       67.5,
-      67.9,
-      68.6,
+      67.7,
+      68.7,
       69.4,
       70.2,
       70.6,
@@ -3086,163 +3096,163 @@
       null
      ],
      "3": [
-      77.6,
-      74.1,
+      77.5,
+      73.9,
       73.3,
-      73.0,
-      72.3,
-      72.2,
       72.8,
-      73.4,
-      74.2,
-      75.1,
+      72.6,
+      72.4,
+      72.7,
+      73.5,
+      74.1,
+      75.0,
       76.1,
       76.4,
       75.9,
       78.3,
-      78.8,
-      78.5,
+      78.7,
+      78.6,
       78.3,
       null
      ],
      "4": [
-      77.4,
-      74.7,
-      74.2,
-      74.1,
-      73.6,
+      77.5,
+      74.9,
+      74.3,
+      74.0,
       73.4,
-      73.8,
-      74.2,
+      73.6,
+      74.0,
+      74.4,
       75.0,
-      75.4,
-      76.7,
-      77.2,
+      75.9,
+      76.9,
+      77.4,
       77.0,
       79.2,
-      79.5,
-      79.2,
+      79.6,
+      79.3,
       79.1,
       null
      ],
      "5": [
       74.8,
-      71.4,
-      70.9,
-      70.7,
-      69.9,
+      71.3,
+      71.0,
+      70.6,
+      69.7,
       69.9,
       70.4,
       70.7,
-      71.6,
-      72.3,
+      71.7,
+      72.4,
       73.4,
       74.0,
       73.4,
-      76.0,
+      75.8,
       76.1,
       75.9,
-      75.9,
+      76.1,
       null
      ],
      "084": [
       75.8,
-      73.1,
-      72.3,
+      73.2,
       72.4,
-      72.2,
       72.5,
-      72.6,
-      73.1,
+      72.2,
+      72.4,
+      72.5,
+      72.9,
       73.7,
-      74.5,
-      75.2,
-      76.0,
+      74.3,
       75.1,
-      77.6,
-      78.2,
+      75.8,
+      75.0,
+      77.8,
       78.2,
       78.1,
+      78.0,
       null
      ],
      "085": [
-      75.3,
+      75.5,
       72.9,
-      72.1,
+      72.0,
       71.5,
-      70.9,
-      70.8,
+      71.1,
       71.0,
-      71.7,
+      71.2,
+      71.9,
       72.4,
-      73.0,
-      74.4,
-      75.1,
+      73.3,
       74.6,
-      76.9,
-      77.4,
-      77.6,
+      75.3,
+      74.5,
+      76.7,
+      77.5,
+      77.7,
       77.4,
       null
      ],
      "083": [
-      75.3,
-      72.1,
-      71.3,
+      75.4,
+      72.0,
+      71.4,
       70.8,
-      70.2,
+      70.1,
       70.1,
       70.7,
-      71.0,
+      71.1,
       71.8,
       72.7,
       73.7,
-      73.9,
+      74.1,
       73.8,
       76.4,
       76.8,
-      76.5,
+      76.6,
       76.6,
       null
      ],
      "082": [
-      77.0,
+      76.9,
       73.5,
       73.0,
-      72.7,
+      72.5,
+      72.0,
       71.9,
-      71.9,
-      72.3,
+      72.4,
       72.8,
-      73.6,
-      74.3,
+      73.5,
+      74.4,
       75.2,
       75.6,
-      75.1,
-      77.7,
-      77.9,
+      75.2,
       77.6,
+      77.9,
+      77.7,
       77.5,
       null
      ],
      "081": [
       75.4,
-      71.7,
-      71.6,
-      71.4,
-      70.8,
+      71.5,
+      71.5,
+      71.3,
+      70.5,
       70.4,
-      70.8,
+      70.7,
       71.1,
       72.2,
       72.7,
-      73.8,
-      74.1,
-      73.3,
-      76.3,
+      73.7,
+      74.0,
+      73.4,
+      76.1,
+      76.7,
       76.6,
-      76.5,
-      76.6,
+      76.8,
       null
      ]
     },
@@ -3498,204 +3508,204 @@
       298.2
      ],
      "1": [
-      190.8,
-      194.5,
+      190.9,
+      194.6,
       212.7,
-      217.4,
-      225.5,
+      217.5,
+      225.7,
       231.9,
-      235.4,
-      242.9,
-      247.8,
-      256.0,
-      262.1,
-      272.3,
-      283.8,
+      235.6,
+      243.2,
+      248.1,
+      256.3,
+      262.4,
+      272.5,
+      283.9,
       300.8,
-      300.0,
-      316.1,
-      325.2,
-      339.6
+      300.1,
+      316.3,
+      325.4,
+      339.7
      ],
      "2": [
-      169.8,
-      172.9,
-      186.2,
+      169.7,
+      172.7,
+      186.1,
       190.4,
       194.5,
-      199.6,
+      199.7,
       203.6,
-      207.7,
-      210.8,
-      215.6,
-      220.6,
-      228.6,
-      235.4,
-      252.7,
-      249.9,
-      260.5,
-      272.3,
-      283.3
+      207.6,
+      210.7,
+      215.7,
+      220.8,
+      228.9,
+      235.6,
+      252.9,
+      250.2,
+      260.7,
+      272.6,
+      283.6
      ],
      "3": [
-      174.2,
-      177.2,
-      192.0,
-      195.7,
-      201.0,
-      207.2,
-      212.3,
-      216.6,
-      219.9,
-      226.4,
-      231.2,
-      238.6,
-      248.9,
-      259.6,
-      258.3,
-      270.5,
-      278.2,
-      292.5
+      174.0,
+      177.1,
+      191.9,
+      195.6,
+      200.8,
+      206.9,
+      212.0,
+      216.2,
+      219.6,
+      226.0,
+      230.9,
+      238.3,
+      248.7,
+      259.4,
+      258.2,
+      270.3,
+      278.0,
+      292.4
      ],
      "4": [
-      172.8,
-      176.2,
-      191.7,
+      172.7,
+      176.1,
+      191.4,
       196.4,
-      201.5,
+      201.3,
       206.8,
-      211.4,
-      216.6,
-      221.0,
-      228.0,
-      232.1,
-      238.7,
-      252.5,
+      211.5,
+      216.7,
+      220.9,
+      227.7,
+      231.8,
+      238.4,
+      252.3,
       261.2,
-      261.3,
-      272.5,
-      280.6,
-      291.9
+      261.2,
+      272.4,
+      280.4,
+      291.8
      ],
      "5": [
-      155.8,
-      160.1,
-      174.4,
-      178.0,
-      183.1,
-      188.6,
-      192.2,
-      196.7,
-      199.5,
-      205.4,
-      211.2,
-      217.4,
-      225.3,
-      237.1,
+      156.0,
+      160.4,
+      174.6,
+      178.1,
+      183.3,
+      188.8,
+      192.3,
+      196.9,
+      199.7,
+      205.5,
+      211.3,
+      217.6,
+      225.5,
+      237.2,
       235.8,
-      245.8,
-      252.5,
-      262.2
+      245.7,
+      252.4,
+      262.1
      ],
      "084": [
-      186.8,
-      190.3,
-      207.8,
-      212.6,
-      220.3,
-      226.6,
-      230.3,
-      237.4,
-      242.5,
-      249.8,
-      256.6,
-      266.5,
+      187.0,
+      190.6,
+      208.0,
+      212.8,
+      220.6,
+      226.7,
+      230.4,
+      237.6,
+      242.7,
+      250.0,
+      256.7,
+      266.6,
       277.8,
-      293.2,
+      293.1,
       293.2,
       308.7,
-      317.4,
-      331.2
+      317.5,
+      331.3
      ],
      "085": [
-      168.7,
+      168.6,
       173.0,
-      188.1,
+      188.2,
       192.7,
-      197.2,
-      203.8,
-      208.5,
-      213.8,
-      216.3,
-      223.1,
-      226.4,
-      233.7,
-      243.7,
-      254.2,
-      253.8,
-      263.8,
+      197.0,
+      203.6,
+      208.2,
+      213.6,
+      216.1,
+      222.9,
+      226.3,
+      233.5,
+      243.5,
+      254.4,
+      253.7,
+      263.7,
       272.3,
-      287.2
+      287.3
      ],
      "083": [
-      167.1,
-      170.0,
-      185.3,
-      188.6,
-      193.9,
+      167.0,
+      169.8,
+      185.0,
+      188.3,
+      193.7,
       198.8,
-      204.2,
-      208.2,
-      212.6,
-      218.9,
-      223.3,
+      204.1,
+      208.1,
+      212.5,
+      218.8,
+      223.2,
       229.1,
-      240.5,
-      253.1,
-      250.2,
-      263.8,
-      270.5,
-      282.0
+      240.6,
+      253.3,
+      250.4,
+      263.9,
+      270.6,
+      282.1
      ],
      "082": [
-      169.3,
-      173.5,
-      188.0,
-      191.7,
-      196.9,
-      202.5,
+      169.2,
+      173.4,
+      187.9,
+      191.6,
+      196.8,
+      202.4,
       206.1,
-      211.0,
-      213.6,
-      220.0,
-      225.7,
-      233.2,
-      241.8,
-      254.3,
-      253.7,
-      263.0,
-      274.5,
-      283.3
+      210.8,
+      213.5,
+      219.9,
+      225.6,
+      233.0,
+      241.7,
+      254.1,
+      253.6,
+      262.8,
+      274.3,
+      283.2
      ],
      "081": [
-      165.4,
+      165.3,
       168.3,
-      181.1,
-      185.9,
-      190.8,
-      196.7,
-      200.0,
-      204.3,
-      207.3,
-      213.0,
-      218.2,
-      225.9,
-      234.7,
-      248.0,
-      244.6,
+      181.3,
+      186.2,
+      191.0,
+      196.9,
+      200.1,
+      204.6,
+      207.6,
+      213.4,
+      218.5,
+      226.2,
+      234.9,
+      248.1,
+      244.7,
       256.3,
-      261.6,
-      277.0
+      261.4,
+      276.7
      ]
     },
     "denmark": {
@@ -6200,12 +6210,12 @@
     },
     {
      "id": "3",
-     "sandbox": 6.1,
+     "sandbox": 6.2,
      "denmark": 6.2
     },
     {
      "id": "4",
-     "sandbox": 24.4,
+     "sandbox": 24.5,
      "denmark": 24.3
     },
     {
@@ -6220,7 +6230,7 @@
     },
     {
      "id": "7",
-     "sandbox": 1.4,
+     "sandbox": 1.5,
      "denmark": 1.5
     },
     {
@@ -6230,7 +6240,7 @@
     },
     {
      "id": "9",
-     "sandbox": 31.4,
+     "sandbox": 31.1,
      "denmark": 31.3
     },
     {
@@ -6245,12 +6255,12 @@
    "rows": [
     {
      "id": "1",
-     "sandbox": 4.4,
+     "sandbox": 4.5,
      "denmark": 4.3
     },
     {
      "id": "2-4",
-     "sandbox": 6.5,
+     "sandbox": 6.3,
      "denmark": 6.0
     },
     {
@@ -6260,22 +6270,22 @@
     },
     {
      "id": "10-19",
-     "sandbox": 12.2,
+     "sandbox": 12.0,
      "denmark": 11.8
     },
     {
      "id": "20-49",
-     "sandbox": 20.4,
+     "sandbox": 20.8,
      "denmark": 19.6
     },
     {
      "id": "50-99",
-     "sandbox": 13.9,
+     "sandbox": 15.2,
      "denmark": 14.3
     },
     {
      "id": "130",
-     "sandbox": 34.3,
+     "sandbox": 33.0,
      "denmark": 36.0
     }
    ]
@@ -6285,37 +6295,37 @@
    "rows": [
     {
      "id": "1",
-     "sandbox": 2.3,
+     "sandbox": 2.18,
      "denmark": 3.49
     },
     {
      "id": "2",
-     "sandbox": 3.0,
+     "sandbox": 2.99,
      "denmark": 5.48
     },
     {
      "id": "3",
-     "sandbox": 1.88,
+     "sandbox": 1.68,
      "denmark": 2.12
     },
     {
      "id": "4",
-     "sandbox": 3.61,
+     "sandbox": 4.24,
      "denmark": 4.6
     },
     {
      "id": "5",
-     "sandbox": 1.41,
+     "sandbox": 1.42,
      "denmark": 2.09
     },
     {
      "id": "7",
-     "sandbox": 1.04,
+     "sandbox": 1.32,
      "denmark": 2.87
     },
     {
      "id": "8",
-     "sandbox": 1.46,
+     "sandbox": 1.6,
      "denmark": 1.7
     },
     {
@@ -6325,7 +6335,7 @@
     },
     {
      "id": "10",
-     "sandbox": 0.44,
+     "sandbox": 0.48,
      "denmark": 0.54
     }
    ]
@@ -6581,9 +6591,9 @@
      "ANTPERSF": 2,
      "ANTBOERNF": 1,
      "HFAUDD": "",
-     "LOENMV_13": 82789,
+     "LOENMV_13": 83127,
      "OFF_OVERFORSEL_13": 0,
-     "DISPON_13": 79509
+     "DISPON_13": 79782
     },
     {
      "year": 2024,
@@ -6659,9 +6669,9 @@
      "ANTPERSF": 2,
      "ANTBOERNF": 1,
      "HFAUDD": "1199",
-     "LOENMV_13": 4157,
+     "LOENMV_13": 2684,
      "OFF_OVERFORSEL_13": 75791,
-     "DISPON_13": 62524
+     "DISPON_13": 61502
     },
     {
      "year": 2009,
@@ -6674,9 +6684,9 @@
      "ANTPERSF": 2,
      "ANTBOERNF": 1,
      "HFAUDD": "3304",
-     "LOENMV_13": 21394,
+     "LOENMV_13": 15551,
      "OFF_OVERFORSEL_13": 65132,
-     "DISPON_13": 65220
+     "DISPON_13": 61161
     },
     {
      "year": 2010,
@@ -6689,9 +6699,9 @@
      "ANTPERSF": 2,
      "ANTBOERNF": 1,
      "HFAUDD": "3304",
-     "LOENMV_13": 31375,
+     "LOENMV_13": 23453,
      "OFF_OVERFORSEL_13": 23570,
-     "DISPON_13": 43417
+     "DISPON_13": 37856
     },
     {
      "year": 2011,
@@ -6704,9 +6714,9 @@
      "ANTPERSF": 2,
      "ANTBOERNF": 1,
      "HFAUDD": "3304",
-     "LOENMV_13": 1552,
+     "LOENMV_13": 1779,
      "OFF_OVERFORSEL_13": 24882,
-     "DISPON_13": 18459
+     "DISPON_13": 18686
     },
     {
      "year": 2012,
@@ -6719,9 +6729,9 @@
      "ANTPERSF": 2,
      "ANTBOERNF": 1,
      "HFAUDD": "5703",
-     "LOENMV_13": 153915,
+     "LOENMV_13": 138095,
      "OFF_OVERFORSEL_13": 30,
-     "DISPON_13": 122918
+     "DISPON_13": 112277
     },
     {
      "year": 2013,
@@ -6734,9 +6744,9 @@
      "ANTPERSF": 3,
      "ANTBOERNF": 2,
      "HFAUDD": "5703",
-     "LOENMV_13": 29895,
+     "LOENMV_13": 17077,
      "OFF_OVERFORSEL_13": 214,
-     "DISPON_13": 30409
+     "DISPON_13": 17591
     },
     {
      "year": 2014,
@@ -6749,9 +6759,9 @@
      "ANTPERSF": 4,
      "ANTBOERNF": 2,
      "HFAUDD": "5703",
-     "LOENMV_13": 127624,
+     "LOENMV_13": 80986,
      "OFF_OVERFORSEL_13": 450,
-     "DISPON_13": 97851
+     "DISPON_13": 66380
     },
     {
      "year": 2015,
@@ -6764,9 +6774,9 @@
      "ANTPERSF": 4,
      "ANTBOERNF": 2,
      "HFAUDD": "5703",
-     "LOENMV_13": 185510,
+     "LOENMV_13": 122582,
      "OFF_OVERFORSEL_13": 8087,
-     "DISPON_13": 142047
+     "DISPON_13": 100405
     },
     {
      "year": 2016,
@@ -6779,9 +6789,9 @@
      "ANTPERSF": 4,
      "ANTBOERNF": 2,
      "HFAUDD": "5703",
-     "LOENMV_13": 269482,
+     "LOENMV_13": 242410,
      "OFF_OVERFORSEL_13": 3112,
-     "DISPON_13": 199623
+     "DISPON_13": 181913
     },
     {
      "year": 2017,
@@ -6794,9 +6804,9 @@
      "ANTPERSF": 4,
      "ANTBOERNF": 2,
      "HFAUDD": "5703",
-     "LOENMV_13": 304661,
+     "LOENMV_13": 276719,
      "OFF_OVERFORSEL_13": 17086,
-     "DISPON_13": 226684
+     "DISPON_13": 208478
     },
     {
      "year": 2018,
@@ -6809,9 +6819,9 @@
      "ANTPERSF": 4,
      "ANTBOERNF": 2,
      "HFAUDD": "5703",
-     "LOENMV_13": 324409,
+     "LOENMV_13": 294974,
      "OFF_OVERFORSEL_13": 10133,
-     "DISPON_13": 234337
+     "DISPON_13": 215094
     },
     {
      "year": 2019,
@@ -6824,9 +6834,9 @@
      "ANTPERSF": 4,
      "ANTBOERNF": 2,
      "HFAUDD": "5703",
-     "LOENMV_13": 271835,
+     "LOENMV_13": 241440,
      "OFF_OVERFORSEL_13": 44785,
-     "DISPON_13": 223160
+     "DISPON_13": 203402
     },
     {
      "year": 2020,
@@ -6839,9 +6849,9 @@
      "ANTPERSF": 4,
      "ANTBOERNF": 2,
      "HFAUDD": "5703",
-     "LOENMV_13": 286269,
+     "LOENMV_13": 251429,
      "OFF_OVERFORSEL_13": 39250,
-     "DISPON_13": 219014
+     "DISPON_13": 196574
     },
     {
      "year": 2021,
@@ -6854,9 +6864,9 @@
      "ANTPERSF": 5,
      "ANTBOERNF": 3,
      "HFAUDD": "5703",
-     "LOENMV_13": 134244,
+     "LOENMV_13": 106992,
      "OFF_OVERFORSEL_13": 64426,
-     "DISPON_13": 228289
+     "DISPON_13": 210982
     },
     {
      "year": 2022,
@@ -6869,9 +6879,9 @@
      "ANTPERSF": 5,
      "ANTBOERNF": 3,
      "HFAUDD": "5703",
-     "LOENMV_13": 200283,
+     "LOENMV_13": 160527,
      "OFF_OVERFORSEL_13": 77701,
-     "DISPON_13": 239000
+     "DISPON_13": 214101
     },
     {
      "year": 2023,
@@ -6884,9 +6894,9 @@
      "ANTPERSF": 5,
      "ANTBOERNF": 3,
      "HFAUDD": "5703",
-     "LOENMV_13": 337340,
+     "LOENMV_13": 288257,
      "OFF_OVERFORSEL_13": 34765,
-     "DISPON_13": 252216
+     "DISPON_13": 221214
     },
     {
      "year": 2024,
@@ -6899,9 +6909,9 @@
      "ANTPERSF": 5,
      "ANTBOERNF": 3,
      "HFAUDD": "5703",
-     "LOENMV_13": 317940,
+     "LOENMV_13": 274126,
      "OFF_OVERFORSEL_13": 87319,
-     "DISPON_13": 284131
+     "DISPON_13": 256845
     },
     {
      "year": 2025,
@@ -6914,9 +6924,9 @@
      "ANTPERSF": 5,
      "ANTBOERNF": 3,
      "HFAUDD": "5703",
-     "LOENMV_13": 379762,
+     "LOENMV_13": 327569,
      "OFF_OVERFORSEL_13": 28687,
-     "DISPON_13": 325107
+     "DISPON_13": 292434
     }
    ],
    "edu": [
@@ -7765,7 +7775,7 @@
      "HFAUDD": "1009",
      "LOENMV_13": 0,
      "OFF_OVERFORSEL_13": 261212,
-     "DISPON_13": 188672
+     "DISPON_13": 188673
     },
     {
      "year": 2019,
@@ -7825,7 +7835,7 @@
      "HFAUDD": "1009",
      "LOENMV_13": 0,
      "OFF_OVERFORSEL_13": 271832,
-     "DISPON_13": 190948
+     "DISPON_13": 190947
     },
     {
      "year": 2023,
@@ -7840,7 +7850,7 @@
      "HFAUDD": "1009",
      "LOENMV_13": 0,
      "OFF_OVERFORSEL_13": 284705,
-     "DISPON_13": 199500
+     "DISPON_13": 199501
     },
     {
      "year": 2024,
@@ -7991,9 +8001,9 @@
      "ANTPERSF": 5,
      "ANTBOERNF": 3,
      "HFAUDD": "",
-     "LOENMV_13": 19230,
+     "LOENMV_13": 19254,
      "OFF_OVERFORSEL_13": 0,
-     "DISPON_13": 16587
+     "DISPON_13": 16607
     },
     {
      "year": 2015,
@@ -8021,9 +8031,9 @@
      "ANTPERSF": 5,
      "ANTBOERNF": 3,
      "HFAUDD": "1010",
-     "LOENMV_13": 358,
+     "LOENMV_13": 368,
      "OFF_OVERFORSEL_13": 0,
-     "DISPON_13": 358
+     "DISPON_13": 368
     },
     {
      "year": 2017,
@@ -8036,9 +8046,9 @@
      "ANTPERSF": 5,
      "ANTBOERNF": 3,
      "HFAUDD": "1010",
-     "LOENMV_13": 2846,
+     "LOENMV_13": 2881,
      "OFF_OVERFORSEL_13": 14701,
-     "DISPON_13": 15137
+     "DISPON_13": 15167
     },
     {
      "year": 2018,
@@ -8066,9 +8076,9 @@
      "ANTPERSF": 5,
      "ANTBOERNF": 3,
      "HFAUDD": "1539",
-     "LOENMV_13": 131182,
+     "LOENMV_13": 133482,
      "OFF_OVERFORSEL_13": 113320,
-     "DISPON_13": 177861
+     "DISPON_13": 179477
     },
     {
      "year": 2020,
@@ -8081,9 +8091,9 @@
      "ANTPERSF": 1,
      "ANTBOERNF": 0,
      "HFAUDD": "1539",
-     "LOENMV_13": 160132,
+     "LOENMV_13": 160969,
      "OFF_OVERFORSEL_13": 78464,
-     "DISPON_13": 170260
+     "DISPON_13": 170829
     },
     {
      "year": 2021,
@@ -8096,9 +8106,9 @@
      "ANTPERSF": 1,
      "ANTBOERNF": 0,
      "HFAUDD": "1539",
-     "LOENMV_13": 170089,
+     "LOENMV_13": 171524,
      "OFF_OVERFORSEL_13": 33698,
-     "DISPON_13": 147157
+     "DISPON_13": 148140
     },
     {
      "year": 2022,
@@ -8111,9 +8121,9 @@
      "ANTPERSF": 1,
      "ANTBOERNF": 0,
      "HFAUDD": "1539",
-     "LOENMV_13": 194560,
+     "LOENMV_13": 195279,
      "OFF_OVERFORSEL_13": 1,
-     "DISPON_13": 140498
+     "DISPON_13": 140986
     },
     {
      "year": 2023,
@@ -8126,9 +8136,9 @@
      "ANTPERSF": 1,
      "ANTBOERNF": 0,
      "HFAUDD": "1539",
-     "LOENMV_13": 193376,
+     "LOENMV_13": 194771,
      "OFF_OVERFORSEL_13": 0,
-     "DISPON_13": 139423
+     "DISPON_13": 140371
     },
     {
      "year": 2024,
@@ -8141,9 +8151,9 @@
      "ANTPERSF": 1,
      "ANTBOERNF": 0,
      "HFAUDD": "1539",
-     "LOENMV_13": 192107,
+     "LOENMV_13": 216181,
      "OFF_OVERFORSEL_13": 0,
-     "DISPON_13": 136035
+     "DISPON_13": 151526
     },
     {
      "year": 2025,
@@ -8156,9 +8166,9 @@
      "ANTPERSF": 1,
      "ANTBOERNF": 0,
      "HFAUDD": "1539",
-     "LOENMV_13": 148039,
+     "LOENMV_13": 168900,
      "OFF_OVERFORSEL_13": 33778,
-     "DISPON_13": 131257
+     "DISPON_13": 144728
     }
    ],
    "edu": [
@@ -8370,8 +8380,265 @@
    }
   }
  },
+ "planted": {
+  "effects": [
+   {
+    "id": "kleven2019_child_penalty",
+    "citation": "Kleven, Landais and Søgaard (2019), Children and Gender Inequality: Evidence from Denmark, American Economic Journal: Applied Economics 11(4): 181-209",
+    "doi": "10.1257/app.20180010",
+    "statistic": "long-run child penalty in earnings: the percentage by which women fall behind men, ten years after the birth of the first child",
+    "target": 0.194,
+    "page": "Figure 1 panel A, p. 190; equation (2), p. 188",
+    "read_by": "the planning pass of 22 December 2026 and again by the pass that wrote the code (AI assistants working for the owner), from the published article",
+    "read_on": "2026-12-22",
+    "status": "calibrated",
+    "parameter": "kappa",
+    "what_the_parameter_is": "what each child takes from a mother's effective earnings potential (in the units of the potential, which has a standard deviation of about one)",
+    "sample": {
+     "event_time": 10,
+     "first_births": [
+      2008,
+      2015
+     ]
+    },
+    "measured_on": "the answer key: sum of (wages without her own load - wages) / sum of wages without her own load, over the mothers of the sample",
+    "value": 0.2329,
+    "value_reached": 0.1933,
+    "calibration": {
+     "method": "bisection on the answer key, in the bracket 0.2 to 0.2525, trial values of 4 decimals, stopped within 0.002 of the target, after 8 builds or when the bracket cannot be halved; the step closest to the target is kept (sandbox/planted_100k/AMENDMENT_1.md)",
+     "stopped": "within 0.002 of the target",
+     "monotone": true,
+     "note": "The value reached moves in small jumps and not always upwards with kappa, because wages are dealt by rank among a few thousand women and last year's work feeds this year's. Where 'monotone' is false, the last steps of the search follow those jumps and the value is good to about the spread of the steps nearest the target.",
+     "seed": 20080101,
+     "generator_version": "0.12.0-dev",
+     "date": "2026-12-23",
+     "steps": [
+      {
+       "kappa": 0.2525,
+       "reached": 0.2049,
+       "mothers": 3720,
+       "built": "not built again: the planted population of the published seed at this kappa was built for the development T on 2026-12-23; value from sandbox/planted_100k/dev_T.json"
+      },
+      {
+       "kappa": 0.2,
+       "reached": 0.1696,
+       "mothers": 3720,
+       "built": true,
+       "seconds": 816
+      },
+      {
+       "kappa": 0.2263,
+       "reached": 0.1881,
+       "mothers": 3720,
+       "built": true,
+       "seconds": 849
+      },
+      {
+       "kappa": 0.2394,
+       "reached": 0.1964,
+       "mothers": 3720,
+       "built": true,
+       "seconds": 854
+      },
+      {
+       "kappa": 0.2329,
+       "reached": 0.1933,
+       "mothers": 3720,
+       "built": true,
+       "seconds": 763
+      }
+     ],
+     "people": 100000,
+     "registration": "sandbox/planted_100k/REGISTRATION.md",
+     "within_0.005_of_the_target": true
+    }
+   },
+   {
+    "id": "kleven2019_women_only",
+    "citation": "Kleven, Landais and Søgaard (2019), Children and Gender Inequality: Evidence from Denmark, American Economic Journal: Applied Economics 11(4): 181-209",
+    "doi": "10.1257/app.20180010",
+    "statistic": "women's earnings fall after the first child; male earnings are 'essentially unaffected by children'",
+    "page": "p. 189",
+    "read_by": "the planning pass of 22 December 2026 and again by the pass that wrote the code (AI assistants working for the owner), from the published article",
+    "read_on": "2026-12-22",
+    "status": "form",
+    "parameter": "load_sex",
+    "what_the_parameter_is": "the sex that carries the load (KOEN: 2 = women)",
+    "value": 2
+   },
+   {
+    "id": "kleven2019_per_child",
+    "citation": "Kleven, Landais and Søgaard (2019), Children and Gender Inequality: Evidence from Denmark, American Economic Journal: Applied Economics 11(4): 181-209",
+    "doi": "10.1257/app.20180010",
+    "statistic": "the long-run child penalty 'increases by 7-10 percentage points per child', shown for mothers of one, two, three and four children",
+    "page": "p. 191 (Figure 2)",
+    "read_by": "the planning pass of 22 December 2026 and again by the pass that wrote the code (AI assistants working for the owner), from the published article",
+    "read_on": "2026-12-22",
+    "status": "form",
+    "parameter": "load_max_children",
+    "what_the_parameter_is": "the load is the number of her children, counted to this maximum",
+    "value": 4
+   }
+  ],
+  "truth": {
+   "id": "kleven2019_child_penalty",
+   "parameter": "kappa",
+   "value": 0.2329,
+   "target": 0.194,
+   "reached": 0.1933,
+   "event_time": 10,
+   "first_births": [
+    2008,
+    2015
+   ],
+   "mothers": 3720,
+   "participation": 0.0658,
+   "mean_children": 2.04,
+   "by_event_time": [
+    {
+     "t": 0,
+     "mothers": 3734,
+     "mean_wages": 108271,
+     "mean_key": 125549,
+     "penalty": 0.1376,
+     "with_wages": 3172,
+     "with_key": 3220,
+     "participation": 0.0149
+    },
+    {
+     "t": 1,
+     "mothers": 3732,
+     "mean_wages": 145119,
+     "mean_key": 170143,
+     "penalty": 0.1471,
+     "with_wages": 3124,
+     "with_key": 3195,
+     "participation": 0.0222
+    },
+    {
+     "t": 2,
+     "mothers": 3729,
+     "mean_wages": 184011,
+     "mean_key": 216387,
+     "penalty": 0.1496,
+     "with_wages": 3091,
+     "with_key": 3192,
+     "participation": 0.0316
+    },
+    {
+     "t": 3,
+     "mothers": 3728,
+     "mean_wages": 199867,
+     "mean_key": 237840,
+     "penalty": 0.1597,
+     "with_wages": 3071,
+     "with_key": 3195,
+     "participation": 0.0388
+    },
+    {
+     "t": 4,
+     "mothers": 3728,
+     "mean_wages": 213936,
+     "mean_key": 257579,
+     "penalty": 0.1694,
+     "with_wages": 3054,
+     "with_key": 3206,
+     "participation": 0.0474
+    },
+    {
+     "t": 5,
+     "mothers": 3728,
+     "mean_wages": 229212,
+     "mean_key": 278559,
+     "penalty": 0.1772,
+     "with_wages": 3048,
+     "with_key": 3222,
+     "participation": 0.054
+    },
+    {
+     "t": 6,
+     "mothers": 3728,
+     "mean_wages": 245306,
+     "mean_key": 301548,
+     "penalty": 0.1865,
+     "with_wages": 3057,
+     "with_key": 3267,
+     "participation": 0.0643
+    },
+    {
+     "t": 7,
+     "mothers": 3727,
+     "mean_wages": 260981,
+     "mean_key": 321879,
+     "penalty": 0.1892,
+     "with_wages": 3084,
+     "with_key": 3296,
+     "participation": 0.0643
+    },
+    {
+     "t": 8,
+     "mothers": 3725,
+     "mean_wages": 280443,
+     "mean_key": 346045,
+     "penalty": 0.1896,
+     "with_wages": 3115,
+     "with_key": 3324,
+     "participation": 0.0629
+    },
+    {
+     "t": 9,
+     "mothers": 3723,
+     "mean_wages": 298377,
+     "mean_key": 369216,
+     "penalty": 0.1919,
+     "with_wages": 3137,
+     "with_key": 3360,
+     "participation": 0.0664
+    },
+    {
+     "t": 10,
+     "mothers": 3720,
+     "mean_wages": 314787,
+     "mean_key": 390210,
+     "penalty": 0.1933,
+     "with_wages": 3139,
+     "with_key": 3360,
+     "participation": 0.0658
+    }
+   ],
+   "by_children": [
+    {
+     "children": 1,
+     "mothers": 759,
+     "penalty": 0.0926
+    },
+    {
+     "children": 2,
+     "mothers": 2107,
+     "penalty": 0.1913
+    },
+    {
+     "children": 3,
+     "mothers": 782,
+     "penalty": 0.2888
+    },
+    {
+     "children": 4,
+     "mothers": 72,
+     "penalty": 0.3802
+    }
+   ],
+   "key_file": "dst-sandbox-v1.0.0-answer-key.csv",
+   "key_rows": 504542,
+   "checked": {
+    "men": 742848,
+    "differ": 0,
+    "women without a load": 258585
+   }
+  }
+ },
  "stata": {
   "files": 292,
-  "zip_mb": 668.3
+  "zip_mb": 667.3
  }
 }

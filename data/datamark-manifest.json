@@ -1,0 +1,2456 @@
+{
+ "manifest_version": 1,
+ "name": "Datamark",
+ "version": "1.0.0",
+ "seed": 20080101,
+ "released": null,
+ "commit": "c21473a33b3c0a13ce88da31057c400c3f6bd99a",
+ "licence": null,
+ "doi": null,
+ "not_a_subset": true,
+ "warning": "The sizes are different made-up people, and the quick version is not a part of the full one. Do not combine the two.",
+ "sizes": {
+  "10k": {
+   "name": "Datamark quick",
+   "label": "Datamark quick 1.0.0, 10k, made-up: nothing planted",
+   "is_planted": false,
+   "plant_note": "Nothing is planted in these files: no paper's result has been built into them. The child penalty of Datamark 1.0 (the full version) is not here.",
+   "planted": [],
+   "people_at_start": 10000,
+   "start_year": 2007,
+   "people_at_end": 9968,
+   "end_year": 2025,
+   "covers": {
+    "DOD": {
+     "variable": "DODDATO",
+     "first": "2008-01-04",
+     "last": "2025-12-30"
+    },
+    "T_TUMOR": {
+     "variable": "D_DIAGNOSEDATO",
+     "first": "2008-01-04",
+     "last": "2025-12-27"
+    },
+    "UDFK": {
+     "variable": "SKOLEAAR",
+     "first": "2007/2008",
+     "last": "2024/2025"
+    }
+   }
+  },
+  "100k": {
+   "name": "Datamark",
+   "label": "Datamark 1.0.0, 100k, made-up: child penalty PLANTED (Kleven et al. 2019)",
+   "is_planted": true,
+   "plant_note": "One effect is planted in these files on purpose: a child penalty in earnings, after Kleven, Landais and Søgaard (2019), Children and Gender Inequality: Evidence from Denmark, American Economic Journal: Applied Economics 11(4): 181-209, doi:10.1257/app.20180010. Finding it says something about your code and nothing about Denmark.",
+   "planted": [
+    {
+     "id": "kleven2019_child_penalty",
+     "citation": "Kleven, Landais and Søgaard (2019), Children and Gender Inequality: Evidence from Denmark, American Economic Journal: Applied Economics 11(4): 181-209",
+     "doi": "10.1257/app.20180010",
+     "statistic": "long-run child penalty in earnings: the percentage by which women fall behind men, ten years after the birth of the first child",
+     "page": "Figure 1 panel A, p. 190; equation (2), p. 188",
+     "parameter": "kappa",
+     "value": 0.2329,
+     "target": 0.194
+    },
+    {
+     "id": "kleven2019_women_only",
+     "citation": "Kleven, Landais and Søgaard (2019), Children and Gender Inequality: Evidence from Denmark, American Economic Journal: Applied Economics 11(4): 181-209",
+     "doi": "10.1257/app.20180010",
+     "statistic": "women's earnings fall after the first child; male earnings are 'essentially unaffected by children'",
+     "page": "p. 189",
+     "parameter": "load_sex",
+     "value": 2,
+     "target": null
+    },
+    {
+     "id": "kleven2019_per_child",
+     "citation": "Kleven, Landais and Søgaard (2019), Children and Gender Inequality: Evidence from Denmark, American Economic Journal: Applied Economics 11(4): 181-209",
+     "doi": "10.1257/app.20180010",
+     "statistic": "the long-run child penalty 'increases by 7-10 percentage points per child', shown for mothers of one, two, three and four children",
+     "page": "p. 191 (Figure 2)",
+     "parameter": "load_max_children",
+     "value": 4,
+     "target": null
+    }
+   ],
+   "people_at_start": 100000,
+   "start_year": 2007,
+   "people_at_end": 99351,
+   "end_year": 2025,
+   "covers": {
+    "DOD": {
+     "variable": "DODDATO",
+     "first": "2008-01-01",
+     "last": "2025-12-31"
+    },
+    "T_TUMOR": {
+     "variable": "D_DIAGNOSEDATO",
+     "first": "2008-01-02",
+     "last": "2025-12-31"
+    },
+    "UDFK": {
+     "variable": "SKOLEAAR",
+     "first": "2007/2008",
+     "last": "2024/2025"
+    }
+   }
+  }
+ },
+ "groups": {
+  "population": {
+   "what": "Everyone living in the sandbox, deaths, and the lists of municipalities, education codes and variables",
+   "registers": [
+    "BEF",
+    "DOD"
+   ],
+   "requires": []
+  },
+  "income": {
+   "what": "Income, taxes, transfers and wealth on 31 December",
+   "registers": [
+    "IND"
+   ],
+   "requires": [
+    "population"
+   ]
+  },
+  "jobs": {
+   "what": "Jobs, workplaces, firms, labour-market status and unemployment",
+   "registers": [
+    "IDAN",
+    "IDAP",
+    "IDAS",
+    "RAS",
+    "AKM",
+    "FIRM"
+   ],
+   "requires": [
+    "population"
+   ]
+  },
+  "payroll": {
+   "what": "Monthly pay records",
+   "registers": [
+    "BFL"
+   ],
+   "requires": [
+    "population"
+   ]
+  },
+  "education": {
+   "what": "Highest completed education and school grades",
+   "registers": [
+    "UDDA",
+    "UDFK"
+   ],
+   "requires": [
+    "population"
+   ]
+  },
+  "wealth": {
+   "what": "Pension wealth and mortgage loans",
+   "registers": [
+    "PENSFORM",
+    "REAL"
+   ],
+   "requires": [
+    "population"
+   ]
+  },
+  "health": {
+   "what": "Prescriptions and cancer",
+   "registers": [
+    "LMDB",
+    "T_TUMOR"
+   ],
+   "requires": [
+    "population"
+   ]
+  },
+  "crime": {
+   "what": "Reported offences, charges and decisions in criminal cases",
+   "registers": [
+    "KRAN",
+    "KRSI",
+    "KRAF",
+    "KRKO"
+   ],
+   "requires": [
+    "population"
+   ]
+  }
+ },
+ "registers": {
+  "AKM": {
+   "group": "jobs",
+   "years": [
+    2008,
+    2009,
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+   ],
+   "one_file": false,
+   "variables": [
+    "PNR",
+    "SOCIO13",
+    "DISCO08_ALLE_INDK_13",
+    "NACE_DB07_13",
+    "BESKST13",
+    "DISCO08_LOEN_INDK"
+   ],
+   "not_every_year": {
+    "DISCO08_ALLE_INDK_13": [
+     2010,
+     2011,
+     2012,
+     2013,
+     2014,
+     2015,
+     2016,
+     2017,
+     2018,
+     2019,
+     2020,
+     2021,
+     2022,
+     2023,
+     2024,
+     2025
+    ],
+    "DISCO08_LOEN_INDK": [
+     2010,
+     2011,
+     2012,
+     2013,
+     2014,
+     2015,
+     2016,
+     2017,
+     2018,
+     2019,
+     2020,
+     2021,
+     2022,
+     2023,
+     2024,
+     2025
+    ]
+   },
+   "files": {
+    "csv": {
+     "2008": "AKM200812.csv",
+     "2009": "AKM200912.csv",
+     "2010": "AKM201012.csv",
+     "2011": "AKM201112.csv",
+     "2012": "AKM201212.csv",
+     "2013": "AKM201312.csv",
+     "2014": "AKM201412.csv",
+     "2015": "AKM201512.csv",
+     "2016": "AKM201612.csv",
+     "2017": "AKM201712.csv",
+     "2018": "AKM201812.csv",
+     "2019": "AKM201912.csv",
+     "2020": "AKM202012.csv",
+     "2021": "AKM202112.csv",
+     "2022": "AKM202212.csv",
+     "2023": "AKM202312.csv",
+     "2024": "AKM202412.csv",
+     "2025": "AKM202512.csv"
+    },
+    "stata": {
+     "2008": "akm2008.dta",
+     "2009": "akm2009.dta",
+     "2010": "akm2010.dta",
+     "2011": "akm2011.dta",
+     "2012": "akm2012.dta",
+     "2013": "akm2013.dta",
+     "2014": "akm2014.dta",
+     "2015": "akm2015.dta",
+     "2016": "akm2016.dta",
+     "2017": "akm2017.dta",
+     "2018": "akm2018.dta",
+     "2019": "akm2019.dta",
+     "2020": "akm2020.dta",
+     "2021": "akm2021.dta",
+     "2022": "akm2022.dta",
+     "2023": "akm2023.dta",
+     "2024": "akm2024.dta",
+     "2025": "akm2025.dta"
+    }
+   }
+  },
+  "BEF": {
+   "group": "population",
+   "years": [
+    2007,
+    2008,
+    2009,
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+   ],
+   "one_file": false,
+   "variables": [
+    "PNR",
+    "FOED_DAG",
+    "ALDER",
+    "KOEN",
+    "KOM",
+    "REG",
+    "BOP_VFRA",
+    "CIVST",
+    "CIV_VFRA",
+    "FAMILIE_ID",
+    "FAMILIE_TYPE",
+    "PLADS",
+    "ANTPERSF",
+    "ANTBOERNF",
+    "MOR_ID",
+    "FAR_ID",
+    "AEGTE_ID",
+    "E_FAELLE_ID",
+    "IE_TYPE",
+    "OPR_LAND",
+    "FM_MARK",
+    "HUSTYPE",
+    "ANTPERSH",
+    "ANTBOERNH",
+    "STATSB",
+    "FOEDREG_KODE"
+   ],
+   "not_every_year": {},
+   "files": {
+    "csv": {
+     "2007": "BEF200712.csv",
+     "2008": "BEF200812.csv",
+     "2009": "BEF200912.csv",
+     "2010": "BEF201012.csv",
+     "2011": "BEF201112.csv",
+     "2012": "BEF201212.csv",
+     "2013": "BEF201312.csv",
+     "2014": "BEF201412.csv",
+     "2015": "BEF201512.csv",
+     "2016": "BEF201612.csv",
+     "2017": "BEF201712.csv",
+     "2018": "BEF201812.csv",
+     "2019": "BEF201912.csv",
+     "2020": "BEF202012.csv",
+     "2021": "BEF202112.csv",
+     "2022": "BEF202212.csv",
+     "2023": "BEF202312.csv",
+     "2024": "BEF202412.csv",
+     "2025": "BEF202512.csv"
+    },
+    "stata": {
+     "2007": "bef2007.dta",
+     "2008": "bef2008.dta",
+     "2009": "bef2009.dta",
+     "2010": "bef2010.dta",
+     "2011": "bef2011.dta",
+     "2012": "bef2012.dta",
+     "2013": "bef2013.dta",
+     "2014": "bef2014.dta",
+     "2015": "bef2015.dta",
+     "2016": "bef2016.dta",
+     "2017": "bef2017.dta",
+     "2018": "bef2018.dta",
+     "2019": "bef2019.dta",
+     "2020": "bef2020.dta",
+     "2021": "bef2021.dta",
+     "2022": "bef2022.dta",
+     "2023": "bef2023.dta",
+     "2024": "bef2024.dta",
+     "2025": "bef2025.dta"
+    }
+   }
+  },
+  "BFL": {
+   "group": "payroll",
+   "years": [
+    2008,
+    2009,
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+   ],
+   "one_file": false,
+   "variables": [
+    "PNR",
+    "AJO_ARBNR_SENR",
+    "AJO_CVR_NR_FRA_PROD_JOB",
+    "AJO_ARB_KOMKODE",
+    "AJO_BRANCHE07",
+    "AJO_JOB_START_DATO",
+    "AJO_JOB_SLUT_DATO",
+    "AJO_SMALT_LOENBELOEB",
+    "AJO_BREDT_LOENBELOEB",
+    "AJO_LOENTIMER",
+    "AJO_INDBERETTEDE_LOENTIMER",
+    "AJO_LOENTIME_KODE",
+    "AJO_FULDTID_BESKAEFTIGET",
+    "VMO_DISCO_KODE",
+    "ARBNR"
+   ],
+   "not_every_year": {
+    "ARBNR": [
+     2018,
+     2019,
+     2020,
+     2021,
+     2022,
+     2023,
+     2024,
+     2025
+    ]
+   },
+   "files": {
+    "csv": {
+     "2008": "BFL200812.csv",
+     "2009": "BFL200912.csv",
+     "2010": "BFL201012.csv",
+     "2011": "BFL201112.csv",
+     "2012": "BFL201212.csv",
+     "2013": "BFL201312.csv",
+     "2014": "BFL201412.csv",
+     "2015": "BFL201512.csv",
+     "2016": "BFL201612.csv",
+     "2017": "BFL201712.csv",
+     "2018": "BFL201812.csv",
+     "2019": "BFL201912.csv",
+     "2020": "BFL202012.csv",
+     "2021": "BFL202112.csv",
+     "2022": "BFL202212.csv",
+     "2023": "BFL202312.csv",
+     "2024": "BFL202412.csv",
+     "2025": "BFL202512.csv"
+    },
+    "stata": {
+     "2008": "bfl2008.dta",
+     "2009": "bfl2009.dta",
+     "2010": "bfl2010.dta",
+     "2011": "bfl2011.dta",
+     "2012": "bfl2012.dta",
+     "2013": "bfl2013.dta",
+     "2014": "bfl2014.dta",
+     "2015": "bfl2015.dta",
+     "2016": "bfl2016.dta",
+     "2017": "bfl2017.dta",
+     "2018": "bfl2018.dta",
+     "2019": "bfl2019.dta",
+     "2020": "bfl2020.dta",
+     "2021": "bfl2021.dta",
+     "2022": "bfl2022.dta",
+     "2023": "bfl2023.dta",
+     "2024": "bfl2024.dta",
+     "2025": "bfl2025.dta"
+    }
+   }
+  },
+  "DOD": {
+   "group": "population",
+   "years": [
+    2025
+   ],
+   "one_file": true,
+   "variables": [
+    "PNR",
+    "DODDATO"
+   ],
+   "not_every_year": {},
+   "files": {
+    "csv": {
+     "2025": "DOD2025.csv"
+    },
+    "stata": {
+     "2025": "dod2025.dta"
+    }
+   }
+  },
+  "FIRM": {
+   "group": "jobs",
+   "years": [
+    2008,
+    2009,
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022
+   ],
+   "one_file": false,
+   "variables": [
+    "CVRNR",
+    "GF_ANSATTE",
+    "GF_INKLEJER",
+    "GF_AARSV",
+    "GF_LGAGMV",
+    "GF_OMS",
+    "GF_AT",
+    "GF_AAT",
+    "GF_EGUL",
+    "GF_RFEP",
+    "GF_AINV",
+    "GF_BRANCHE",
+    "GF_NACE_DB07",
+    "GF_GR019_DB07",
+    "JUR_VIRK_FORM",
+    "JUR_BEL_KOM_KODE",
+    "JUR_BEL_REGION_KODE"
+   ],
+   "not_every_year": {},
+   "files": {
+    "csv": {
+     "2008": "FIRM2008.csv",
+     "2009": "FIRM2009.csv",
+     "2010": "FIRM2010.csv",
+     "2011": "FIRM2011.csv",
+     "2012": "FIRM2012.csv",
+     "2013": "FIRM2013.csv",
+     "2014": "FIRM2014.csv",
+     "2015": "FIRM2015.csv",
+     "2016": "FIRM2016.csv",
+     "2017": "FIRM2017.csv",
+     "2018": "FIRM2018.csv",
+     "2019": "FIRM2019.csv",
+     "2020": "FIRM2020.csv",
+     "2021": "FIRM2021.csv",
+     "2022": "FIRM2022.csv"
+    },
+    "stata": {
+     "2008": "firm2008.dta",
+     "2009": "firm2009.dta",
+     "2010": "firm2010.dta",
+     "2011": "firm2011.dta",
+     "2012": "firm2012.dta",
+     "2013": "firm2013.dta",
+     "2014": "firm2014.dta",
+     "2015": "firm2015.dta",
+     "2016": "firm2016.dta",
+     "2017": "firm2017.dta",
+     "2018": "firm2018.dta",
+     "2019": "firm2019.dta",
+     "2020": "firm2020.dta",
+     "2021": "firm2021.dta",
+     "2022": "firm2022.dta"
+    }
+   }
+  },
+  "IDAN": {
+   "group": "jobs",
+   "years": [
+    2008,
+    2009,
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+   ],
+   "one_file": false,
+   "variables": [
+    "PNR",
+    "ARBNR",
+    "CVRNR",
+    "LBNR",
+    "TYPE_2008",
+    "ARB_HOVED_BRA_DB07",
+    "DISCO_KODE",
+    "SMALT_LOEN_BELOEB",
+    "LOENTIMER",
+    "SMAL_TIMELOEN",
+    "ANSDAGE_2008",
+    "BREDT_LOEN_BELOEB",
+    "BRED_TIMELOEN",
+    "KOM"
+   ],
+   "not_every_year": {},
+   "files": {
+    "csv": {
+     "2008": "IDAN2008.csv",
+     "2009": "IDAN2009.csv",
+     "2010": "IDAN2010.csv",
+     "2011": "IDAN2011.csv",
+     "2012": "IDAN2012.csv",
+     "2013": "IDAN2013.csv",
+     "2014": "IDAN2014.csv",
+     "2015": "IDAN2015.csv",
+     "2016": "IDAN2016.csv",
+     "2017": "IDAN2017.csv",
+     "2018": "IDAN2018.csv",
+     "2019": "IDAN2019.csv",
+     "2020": "IDAN2020.csv",
+     "2021": "IDAN2021.csv",
+     "2022": "IDAN2022.csv",
+     "2023": "IDAN2023.csv",
+     "2024": "IDAN2024.csv"
+    },
+    "stata": {
+     "2008": "idan2008.dta",
+     "2009": "idan2009.dta",
+     "2010": "idan2010.dta",
+     "2011": "idan2011.dta",
+     "2012": "idan2012.dta",
+     "2013": "idan2013.dta",
+     "2014": "idan2014.dta",
+     "2015": "idan2015.dta",
+     "2016": "idan2016.dta",
+     "2017": "idan2017.dta",
+     "2018": "idan2018.dta",
+     "2019": "idan2019.dta",
+     "2020": "idan2020.dta",
+     "2021": "idan2021.dta",
+     "2022": "idan2022.dta",
+     "2023": "idan2023.dta",
+     "2024": "idan2024.dta"
+    }
+   }
+  },
+  "IDAP": {
+   "group": "jobs",
+   "years": [
+    2008,
+    2009,
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+   ],
+   "one_file": false,
+   "variables": [
+    "PNR",
+    "ARLEDGR_BRUTTO",
+    "ARLEDGR_NETTO",
+    "KON",
+    "ALDERNOV",
+    "SAMLET_SMALT_LOEN_BELOEB",
+    "PSOC_STATUS_KODE",
+    "SSOC_STATUS_KODE"
+   ],
+   "not_every_year": {},
+   "files": {
+    "csv": {
+     "2008": "IDAP2008.csv",
+     "2009": "IDAP2009.csv",
+     "2010": "IDAP2010.csv",
+     "2011": "IDAP2011.csv",
+     "2012": "IDAP2012.csv",
+     "2013": "IDAP2013.csv",
+     "2014": "IDAP2014.csv",
+     "2015": "IDAP2015.csv",
+     "2016": "IDAP2016.csv",
+     "2017": "IDAP2017.csv",
+     "2018": "IDAP2018.csv",
+     "2019": "IDAP2019.csv",
+     "2020": "IDAP2020.csv",
+     "2021": "IDAP2021.csv",
+     "2022": "IDAP2022.csv",
+     "2023": "IDAP2023.csv",
+     "2024": "IDAP2024.csv"
+    },
+    "stata": {
+     "2008": "idap2008.dta",
+     "2009": "idap2009.dta",
+     "2010": "idap2010.dta",
+     "2011": "idap2011.dta",
+     "2012": "idap2012.dta",
+     "2013": "idap2013.dta",
+     "2014": "idap2014.dta",
+     "2015": "idap2015.dta",
+     "2016": "idap2016.dta",
+     "2017": "idap2017.dta",
+     "2018": "idap2018.dta",
+     "2019": "idap2019.dta",
+     "2020": "idap2020.dta",
+     "2021": "idap2021.dta",
+     "2022": "idap2022.dta",
+     "2023": "idap2023.dta",
+     "2024": "idap2024.dta"
+    }
+   }
+  },
+  "IDAS": {
+   "group": "jobs",
+   "years": [
+    2008,
+    2009,
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023
+   ],
+   "one_file": false,
+   "variables": [
+    "LBNR",
+    "ARBNR",
+    "CVRNR",
+    "KOM",
+    "ARB_HOVED_BRA_DB07",
+    "ANTNOV",
+    "SMALT_LOEN_BELOEB",
+    "FILIAL",
+    "ENDNEDL"
+   ],
+   "not_every_year": {},
+   "files": {
+    "csv": {
+     "2008": "IDAS2008.csv",
+     "2009": "IDAS2009.csv",
+     "2010": "IDAS2010.csv",
+     "2011": "IDAS2011.csv",
+     "2012": "IDAS2012.csv",
+     "2013": "IDAS2013.csv",
+     "2014": "IDAS2014.csv",
+     "2015": "IDAS2015.csv",
+     "2016": "IDAS2016.csv",
+     "2017": "IDAS2017.csv",
+     "2018": "IDAS2018.csv",
+     "2019": "IDAS2019.csv",
+     "2020": "IDAS2020.csv",
+     "2021": "IDAS2021.csv",
+     "2022": "IDAS2022.csv",
+     "2023": "IDAS2023.csv"
+    },
+    "stata": {
+     "2008": "idas2008.dta",
+     "2009": "idas2009.dta",
+     "2010": "idas2010.dta",
+     "2011": "idas2011.dta",
+     "2012": "idas2012.dta",
+     "2013": "idas2013.dta",
+     "2014": "idas2014.dta",
+     "2015": "idas2015.dta",
+     "2016": "idas2016.dta",
+     "2017": "idas2017.dta",
+     "2018": "idas2018.dta",
+     "2019": "idas2019.dta",
+     "2020": "idas2020.dta",
+     "2021": "idas2021.dta",
+     "2022": "idas2022.dta",
+     "2023": "idas2023.dta"
+    }
+   }
+  },
+  "IND": {
+   "group": "income",
+   "years": [
+    2008,
+    2009,
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+   ],
+   "one_file": false,
+   "variables": [
+    "PNR",
+    "LOENMV_13",
+    "NETOVSKUD_13",
+    "ERHVERVSINDK_13",
+    "OFF_OVERFORSEL_13",
+    "PRIVAT_PENSION_13",
+    "FORMUEINDK_BRUTTO",
+    "PERINDKIALT_13",
+    "LEJEV_EGEN_BOLIG",
+    "RENTUDGPR",
+    "SKATMVIALT_13",
+    "DISPON_13",
+    "BANKAKT",
+    "KURSAKT",
+    "OBLAKT",
+    "PANTAKT",
+    "KOEJD",
+    "EJENDOMSVURDERING",
+    "BANKGAELD",
+    "OBLGAELD",
+    "PANTGAELD",
+    "QAKTIVF_NY05",
+    "QPASSIVN",
+    "FORMREST_NY05",
+    "LOENMV",
+    "NETOVSKUD",
+    "ERHVERVSINDK",
+    "FORMUEINDK_NY",
+    "DISPON_NY",
+    "PERSONINDK",
+    "INDESTPI",
+    "RESUINK_13",
+    "BRUTTO",
+    "PERINDKIALT",
+    "ERHVERVSINDK_GL",
+    "NETOVSKUD_GL",
+    "OVERFORSINDK",
+    "QRENTUD2",
+    "DAGPENGE_KONTANT_13",
+    "OFFPENS_EFTERLON_13",
+    "OVRIG_OVERFORSEL_13",
+    "QEFTLON",
+    "STIP",
+    "QPENSIALT",
+    "ANDOVERFORSEL"
+   ],
+   "not_every_year": {
+    "LOENMV": [
+     2008,
+     2009,
+     2010,
+     2011,
+     2012,
+     2013
+    ],
+    "NETOVSKUD": [
+     2008,
+     2009,
+     2010,
+     2011,
+     2012,
+     2013
+    ],
+    "ERHVERVSINDK": [
+     2008,
+     2009,
+     2010,
+     2011,
+     2012,
+     2013
+    ],
+    "FORMUEINDK_NY": [
+     2008,
+     2009,
+     2010,
+     2011,
+     2012,
+     2013
+    ],
+    "DISPON_NY": [
+     2008,
+     2009,
+     2010,
+     2011,
+     2012,
+     2013
+    ],
+    "BRUTTO": [
+     2008,
+     2009,
+     2010,
+     2011,
+     2012,
+     2013
+    ],
+    "PERINDKIALT": [
+     2008,
+     2009,
+     2010,
+     2011,
+     2012,
+     2013
+    ],
+    "ERHVERVSINDK_GL": [
+     2008,
+     2009,
+     2010,
+     2011,
+     2012,
+     2013
+    ],
+    "NETOVSKUD_GL": [
+     2008,
+     2009,
+     2010,
+     2011,
+     2012,
+     2013
+    ],
+    "OVERFORSINDK": [
+     2008,
+     2009,
+     2010,
+     2011,
+     2012,
+     2013
+    ],
+    "QRENTUD2": [
+     2008,
+     2009,
+     2010,
+     2011,
+     2012,
+     2013
+    ],
+    "QPENSIALT": [
+     2008,
+     2009,
+     2010,
+     2011,
+     2012,
+     2013
+    ],
+    "ANDOVERFORSEL": [
+     2008,
+     2009,
+     2010,
+     2011,
+     2012,
+     2013
+    ]
+   },
+   "files": {
+    "csv": {
+     "2008": "IND200812.csv",
+     "2009": "IND200912.csv",
+     "2010": "IND201012.csv",
+     "2011": "IND201112.csv",
+     "2012": "IND201212.csv",
+     "2013": "IND201312.csv",
+     "2014": "IND201412.csv",
+     "2015": "IND201512.csv",
+     "2016": "IND201612.csv",
+     "2017": "IND201712.csv",
+     "2018": "IND201812.csv",
+     "2019": "IND201912.csv",
+     "2020": "IND202012.csv",
+     "2021": "IND202112.csv",
+     "2022": "IND202212.csv",
+     "2023": "IND202312.csv",
+     "2024": "IND202412.csv",
+     "2025": "IND202512.csv"
+    },
+    "stata": {
+     "2008": "ind2008.dta",
+     "2009": "ind2009.dta",
+     "2010": "ind2010.dta",
+     "2011": "ind2011.dta",
+     "2012": "ind2012.dta",
+     "2013": "ind2013.dta",
+     "2014": "ind2014.dta",
+     "2015": "ind2015.dta",
+     "2016": "ind2016.dta",
+     "2017": "ind2017.dta",
+     "2018": "ind2018.dta",
+     "2019": "ind2019.dta",
+     "2020": "ind2020.dta",
+     "2021": "ind2021.dta",
+     "2022": "ind2022.dta",
+     "2023": "ind2023.dta",
+     "2024": "ind2024.dta",
+     "2025": "ind2025.dta"
+    }
+   }
+  },
+  "KRAF": {
+   "group": "crime",
+   "years": [
+    2008,
+    2009,
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+   ],
+   "one_file": false,
+   "variables": [
+    "PNR",
+    "JOURNR",
+    "AFG_AFGOEDTO",
+    "AFG_GER7",
+    "AFG_AFGTYP3",
+    "AFG_AFGTYPKO",
+    "AFG_AFGALD",
+    "AFG_UBSTRFLG",
+    "AFG_UBSTRFKO",
+    "AFG_BSTRFLGD",
+    "AFG_BSTRFKOD",
+    "AFG_BOEDEBLB",
+    "AFG_KONFSANT",
+    "AFG_STATUS"
+   ],
+   "not_every_year": {},
+   "files": {
+    "csv": {
+     "2008": "KRAF200812.csv",
+     "2009": "KRAF200912.csv",
+     "2010": "KRAF201012.csv",
+     "2011": "KRAF201112.csv",
+     "2012": "KRAF201212.csv",
+     "2013": "KRAF201312.csv",
+     "2014": "KRAF201412.csv",
+     "2015": "KRAF201512.csv",
+     "2016": "KRAF201612.csv",
+     "2017": "KRAF201712.csv",
+     "2018": "KRAF201812.csv",
+     "2019": "KRAF201912.csv",
+     "2020": "KRAF202012.csv",
+     "2021": "KRAF202112.csv",
+     "2022": "KRAF202212.csv",
+     "2023": "KRAF202312.csv",
+     "2024": "KRAF202412.csv",
+     "2025": "KRAF202512.csv"
+    },
+    "stata": {
+     "2008": "kraf2008.dta",
+     "2009": "kraf2009.dta",
+     "2010": "kraf2010.dta",
+     "2011": "kraf2011.dta",
+     "2012": "kraf2012.dta",
+     "2013": "kraf2013.dta",
+     "2014": "kraf2014.dta",
+     "2015": "kraf2015.dta",
+     "2016": "kraf2016.dta",
+     "2017": "kraf2017.dta",
+     "2018": "kraf2018.dta",
+     "2019": "kraf2019.dta",
+     "2020": "kraf2020.dta",
+     "2021": "kraf2021.dta",
+     "2022": "kraf2022.dta",
+     "2023": "kraf2023.dta",
+     "2024": "kraf2024.dta",
+     "2025": "kraf2025.dta"
+    }
+   }
+  },
+  "KRAN": {
+   "group": "crime",
+   "years": [
+    2008,
+    2009,
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+   ],
+   "one_file": false,
+   "variables": [
+    "JOURNR",
+    "ANM_GER7",
+    "ANM_KOMKOD",
+    "ANM_REGDATO",
+    "ANM_SIGTDATO",
+    "ANM_STARTDTO",
+    "ANM_SLUTDATO"
+   ],
+   "not_every_year": {},
+   "files": {
+    "csv": {
+     "2008": "KRAN200812.csv",
+     "2009": "KRAN200912.csv",
+     "2010": "KRAN201012.csv",
+     "2011": "KRAN201112.csv",
+     "2012": "KRAN201212.csv",
+     "2013": "KRAN201312.csv",
+     "2014": "KRAN201412.csv",
+     "2015": "KRAN201512.csv",
+     "2016": "KRAN201612.csv",
+     "2017": "KRAN201712.csv",
+     "2018": "KRAN201812.csv",
+     "2019": "KRAN201912.csv",
+     "2020": "KRAN202012.csv",
+     "2021": "KRAN202112.csv",
+     "2022": "KRAN202212.csv",
+     "2023": "KRAN202312.csv",
+     "2024": "KRAN202412.csv",
+     "2025": "KRAN202512.csv"
+    },
+    "stata": {
+     "2008": "kran2008.dta",
+     "2009": "kran2009.dta",
+     "2010": "kran2010.dta",
+     "2011": "kran2011.dta",
+     "2012": "kran2012.dta",
+     "2013": "kran2013.dta",
+     "2014": "kran2014.dta",
+     "2015": "kran2015.dta",
+     "2016": "kran2016.dta",
+     "2017": "kran2017.dta",
+     "2018": "kran2018.dta",
+     "2019": "kran2019.dta",
+     "2020": "kran2020.dta",
+     "2021": "kran2021.dta",
+     "2022": "kran2022.dta",
+     "2023": "kran2023.dta",
+     "2024": "kran2024.dta",
+     "2025": "kran2025.dta"
+    }
+   }
+  },
+  "KRKO": {
+   "group": "crime",
+   "years": [
+    2008,
+    2009,
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+   ],
+   "one_file": false,
+   "variables": [
+    "PNR",
+    "JOURNR",
+    "KON_KONFJOUR",
+    "KON_GER7",
+    "KON_AFGTYPKO"
+   ],
+   "not_every_year": {},
+   "files": {
+    "csv": {
+     "2008": "KRKO200812.csv",
+     "2009": "KRKO200912.csv",
+     "2010": "KRKO201012.csv",
+     "2011": "KRKO201112.csv",
+     "2012": "KRKO201212.csv",
+     "2013": "KRKO201312.csv",
+     "2014": "KRKO201412.csv",
+     "2015": "KRKO201512.csv",
+     "2016": "KRKO201612.csv",
+     "2017": "KRKO201712.csv",
+     "2018": "KRKO201812.csv",
+     "2019": "KRKO201912.csv",
+     "2020": "KRKO202012.csv",
+     "2021": "KRKO202112.csv",
+     "2022": "KRKO202212.csv",
+     "2023": "KRKO202312.csv",
+     "2024": "KRKO202412.csv",
+     "2025": "KRKO202512.csv"
+    },
+    "stata": {
+     "2008": "krko2008.dta",
+     "2009": "krko2009.dta",
+     "2010": "krko2010.dta",
+     "2011": "krko2011.dta",
+     "2012": "krko2012.dta",
+     "2013": "krko2013.dta",
+     "2014": "krko2014.dta",
+     "2015": "krko2015.dta",
+     "2016": "krko2016.dta",
+     "2017": "krko2017.dta",
+     "2018": "krko2018.dta",
+     "2019": "krko2019.dta",
+     "2020": "krko2020.dta",
+     "2021": "krko2021.dta",
+     "2022": "krko2022.dta",
+     "2023": "krko2023.dta",
+     "2024": "krko2024.dta",
+     "2025": "krko2025.dta"
+    }
+   }
+  },
+  "KRSI": {
+   "group": "crime",
+   "years": [
+    2008,
+    2009,
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+   ],
+   "one_file": false,
+   "variables": [
+    "PNR",
+    "JOURNR",
+    "SIG_SIGTDTO",
+    "SIG_GER1DTO",
+    "SIG_GER2DTO",
+    "SIG_GER7",
+    "SIG_SIGTALD",
+    "SIG_KONFANT"
+   ],
+   "not_every_year": {},
+   "files": {
+    "csv": {
+     "2008": "KRSI200812.csv",
+     "2009": "KRSI200912.csv",
+     "2010": "KRSI201012.csv",
+     "2011": "KRSI201112.csv",
+     "2012": "KRSI201212.csv",
+     "2013": "KRSI201312.csv",
+     "2014": "KRSI201412.csv",
+     "2015": "KRSI201512.csv",
+     "2016": "KRSI201612.csv",
+     "2017": "KRSI201712.csv",
+     "2018": "KRSI201812.csv",
+     "2019": "KRSI201912.csv",
+     "2020": "KRSI202012.csv",
+     "2021": "KRSI202112.csv",
+     "2022": "KRSI202212.csv",
+     "2023": "KRSI202312.csv",
+     "2024": "KRSI202412.csv",
+     "2025": "KRSI202512.csv"
+    },
+    "stata": {
+     "2008": "krsi2008.dta",
+     "2009": "krsi2009.dta",
+     "2010": "krsi2010.dta",
+     "2011": "krsi2011.dta",
+     "2012": "krsi2012.dta",
+     "2013": "krsi2013.dta",
+     "2014": "krsi2014.dta",
+     "2015": "krsi2015.dta",
+     "2016": "krsi2016.dta",
+     "2017": "krsi2017.dta",
+     "2018": "krsi2018.dta",
+     "2019": "krsi2019.dta",
+     "2020": "krsi2020.dta",
+     "2021": "krsi2021.dta",
+     "2022": "krsi2022.dta",
+     "2023": "krsi2023.dta",
+     "2024": "krsi2024.dta",
+     "2025": "krsi2025.dta"
+    }
+   }
+  },
+  "LMDB": {
+   "group": "health",
+   "years": [
+    2008,
+    2009,
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+   ],
+   "one_file": false,
+   "variables": [
+    "PNR",
+    "EKSD",
+    "ATC",
+    "ATC1",
+    "ATC2",
+    "ATC3",
+    "ATC4",
+    "APK",
+    "KOM"
+   ],
+   "not_every_year": {},
+   "files": {
+    "csv": {
+     "2008": "LMDB200812.csv",
+     "2009": "LMDB200912.csv",
+     "2010": "LMDB201012.csv",
+     "2011": "LMDB201112.csv",
+     "2012": "LMDB201212.csv",
+     "2013": "LMDB201312.csv",
+     "2014": "LMDB201412.csv",
+     "2015": "LMDB201512.csv",
+     "2016": "LMDB201612.csv",
+     "2017": "LMDB201712.csv",
+     "2018": "LMDB201812.csv",
+     "2019": "LMDB201912.csv",
+     "2020": "LMDB202012.csv",
+     "2021": "LMDB202112.csv",
+     "2022": "LMDB202212.csv",
+     "2023": "LMDB202312.csv",
+     "2024": "LMDB202412.csv",
+     "2025": "LMDB202512.csv"
+    },
+    "stata": {
+     "2008": "lmdb2008.dta",
+     "2009": "lmdb2009.dta",
+     "2010": "lmdb2010.dta",
+     "2011": "lmdb2011.dta",
+     "2012": "lmdb2012.dta",
+     "2013": "lmdb2013.dta",
+     "2014": "lmdb2014.dta",
+     "2015": "lmdb2015.dta",
+     "2016": "lmdb2016.dta",
+     "2017": "lmdb2017.dta",
+     "2018": "lmdb2018.dta",
+     "2019": "lmdb2019.dta",
+     "2020": "lmdb2020.dta",
+     "2021": "lmdb2021.dta",
+     "2022": "lmdb2022.dta",
+     "2023": "lmdb2023.dta",
+     "2024": "lmdb2024.dta",
+     "2025": "lmdb2025.dta"
+    }
+   }
+  },
+  "PENSFORM": {
+   "group": "wealth",
+   "years": [
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+   ],
+   "one_file": false,
+   "variables": [
+    "PNR",
+    "INDKAAR",
+    "PF_KTRAKNR_DST",
+    "SSKTYPKOD",
+    "CPSSKATKOD",
+    "PENSDEPOTBLB",
+    "ANDAKKRGUBLB",
+    "ANDKOLBONUSBLB",
+    "ANDSAEBONUSBLB",
+    "PF_BONUS_DST",
+    "PF_FORMUE",
+    "PF_FORMUEX"
+   ],
+   "not_every_year": {},
+   "files": {
+    "csv": {
+     "2014": "PENSFORM2014.csv",
+     "2015": "PENSFORM2015.csv",
+     "2016": "PENSFORM2016.csv",
+     "2017": "PENSFORM2017.csv",
+     "2018": "PENSFORM2018.csv",
+     "2019": "PENSFORM2019.csv",
+     "2020": "PENSFORM2020.csv",
+     "2021": "PENSFORM2021.csv",
+     "2022": "PENSFORM2022.csv",
+     "2023": "PENSFORM2023.csv",
+     "2024": "PENSFORM2024.csv",
+     "2025": "PENSFORM2025.csv"
+    },
+    "stata": {
+     "2014": "pensform2014.dta",
+     "2015": "pensform2015.dta",
+     "2016": "pensform2016.dta",
+     "2017": "pensform2017.dta",
+     "2018": "pensform2018.dta",
+     "2019": "pensform2019.dta",
+     "2020": "pensform2020.dta",
+     "2021": "pensform2021.dta",
+     "2022": "pensform2022.dta",
+     "2023": "pensform2023.dta",
+     "2024": "pensform2024.dta",
+     "2025": "pensform2025.dta"
+    }
+   }
+  },
+  "RAS": {
+   "group": "jobs",
+   "years": [
+    2008,
+    2009,
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+   ],
+   "one_file": false,
+   "variables": [
+    "PNR",
+    "PRIMAER_STATUS_KODE",
+    "SOC_STATUS_KODE",
+    "I_BEFOLKNINGEN_KODE",
+    "KOEN",
+    "ALDER_AMR",
+    "IE_TYPE",
+    "OPR_LAND",
+    "BOPAEL_KOM_KODE",
+    "ARBNR",
+    "CVRNR",
+    "ARB_BEL_KOM_KODE",
+    "ARB_HOVED_BRA_DB07",
+    "DISCO_KODE",
+    "SMALT_LOENBELOEB",
+    "LOENTIMER"
+   ],
+   "not_every_year": {},
+   "files": {
+    "csv": {
+     "2008": "RAS200811.csv",
+     "2009": "RAS200911.csv",
+     "2010": "RAS201011.csv",
+     "2011": "RAS201111.csv",
+     "2012": "RAS201211.csv",
+     "2013": "RAS201311.csv",
+     "2014": "RAS201411.csv",
+     "2015": "RAS201511.csv",
+     "2016": "RAS201611.csv",
+     "2017": "RAS201711.csv",
+     "2018": "RAS201811.csv",
+     "2019": "RAS201911.csv",
+     "2020": "RAS202011.csv",
+     "2021": "RAS202111.csv",
+     "2022": "RAS202211.csv",
+     "2023": "RAS202311.csv",
+     "2024": "RAS202411.csv"
+    },
+    "stata": {
+     "2008": "ras2008.dta",
+     "2009": "ras2009.dta",
+     "2010": "ras2010.dta",
+     "2011": "ras2011.dta",
+     "2012": "ras2012.dta",
+     "2013": "ras2013.dta",
+     "2014": "ras2014.dta",
+     "2015": "ras2015.dta",
+     "2016": "ras2016.dta",
+     "2017": "ras2017.dta",
+     "2018": "ras2018.dta",
+     "2019": "ras2019.dta",
+     "2020": "ras2020.dta",
+     "2021": "ras2021.dta",
+     "2022": "ras2022.dta",
+     "2023": "ras2023.dta",
+     "2024": "ras2024.dta"
+    }
+   }
+  },
+  "REAL": {
+   "group": "wealth",
+   "years": [
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+   ],
+   "one_file": false,
+   "variables": [
+    "PNR",
+    "LAANNR",
+    "LAANDATO",
+    "EJENDOM",
+    "EJDKOM",
+    "EJDNR",
+    "HOVEDKNT",
+    "RESTOBL",
+    "RENTE",
+    "BIDRAG",
+    "RNTBIND",
+    "RLOFT",
+    "RLOFTUDL",
+    "AFMULIG",
+    "AFSTART",
+    "AFSLUT",
+    "LOBETID",
+    "LTIDREST",
+    "TERMINER",
+    "LTV"
+   ],
+   "not_every_year": {},
+   "files": {
+    "csv": {
+     "2012": "REAL2012.csv",
+     "2013": "REAL2013.csv",
+     "2014": "REAL2014.csv",
+     "2015": "REAL2015.csv",
+     "2016": "REAL2016.csv",
+     "2017": "REAL2017.csv",
+     "2018": "REAL2018.csv",
+     "2019": "REAL2019.csv",
+     "2020": "REAL2020.csv",
+     "2021": "REAL2021.csv",
+     "2022": "REAL2022.csv",
+     "2023": "REAL2023.csv",
+     "2024": "REAL2024.csv",
+     "2025": "REAL2025.csv"
+    },
+    "stata": {
+     "2012": "real2012.dta",
+     "2013": "real2013.dta",
+     "2014": "real2014.dta",
+     "2015": "real2015.dta",
+     "2016": "real2016.dta",
+     "2017": "real2017.dta",
+     "2018": "real2018.dta",
+     "2019": "real2019.dta",
+     "2020": "real2020.dta",
+     "2021": "real2021.dta",
+     "2022": "real2022.dta",
+     "2023": "real2023.dta",
+     "2024": "real2024.dta",
+     "2025": "real2025.dta"
+    }
+   }
+  },
+  "T_TUMOR": {
+   "group": "health",
+   "years": [
+    2025
+   ],
+   "one_file": true,
+   "variables": [
+    "K_CPRNR",
+    "K_TUMORNR",
+    "D_DIAGNOSEDATO",
+    "C_ICD10",
+    "C_TNM_T",
+    "C_TNM_N",
+    "C_TNM_M",
+    "C_MAKROGRUNDLAG",
+    "C_MIKROGRUNDLAG",
+    "D_FDSDATO",
+    "V_DIAGNOSEALDER",
+    "C_KOMMUNE",
+    "C_STATUS",
+    "V_DIAGAAR",
+    "V_DIAGMD"
+   ],
+   "not_every_year": {},
+   "files": {
+    "csv": {
+     "2025": "T_TUMOR2025.csv"
+    },
+    "stata": {
+     "2025": "t_tumor2025.dta"
+    }
+   }
+  },
+  "UDDA": {
+   "group": "education",
+   "years": [
+    2008,
+    2009,
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+   ],
+   "one_file": false,
+   "variables": [
+    "PNR",
+    "HFAUDD",
+    "HF_VFRA",
+    "HF_KILDE",
+    "UDD",
+    "IG_VFRA",
+    "IGINSTNR",
+    "ALMAUDD",
+    "ALM_VFRA",
+    "ERHAUDD",
+    "ERH_VFRA"
+   ],
+   "not_every_year": {},
+   "files": {
+    "csv": {
+     "2008": "UDDA200809.csv",
+     "2009": "UDDA200909.csv",
+     "2010": "UDDA201009.csv",
+     "2011": "UDDA201109.csv",
+     "2012": "UDDA201209.csv",
+     "2013": "UDDA201309.csv",
+     "2014": "UDDA201409.csv",
+     "2015": "UDDA201509.csv",
+     "2016": "UDDA201609.csv",
+     "2017": "UDDA201709.csv",
+     "2018": "UDDA201809.csv",
+     "2019": "UDDA201909.csv",
+     "2020": "UDDA202009.csv",
+     "2021": "UDDA202109.csv",
+     "2022": "UDDA202209.csv",
+     "2023": "UDDA202309.csv",
+     "2024": "UDDA202409.csv",
+     "2025": "UDDA202509.csv"
+    },
+    "stata": {
+     "2008": "udda2008.dta",
+     "2009": "udda2009.dta",
+     "2010": "udda2010.dta",
+     "2011": "udda2011.dta",
+     "2012": "udda2012.dta",
+     "2013": "udda2013.dta",
+     "2014": "udda2014.dta",
+     "2015": "udda2015.dta",
+     "2016": "udda2016.dta",
+     "2017": "udda2017.dta",
+     "2018": "udda2018.dta",
+     "2019": "udda2019.dta",
+     "2020": "udda2020.dta",
+     "2021": "udda2021.dta",
+     "2022": "udda2022.dta",
+     "2023": "udda2023.dta",
+     "2024": "udda2024.dta",
+     "2025": "udda2025.dta"
+    }
+   }
+  },
+  "UDFK": {
+   "group": "education",
+   "years": [
+    2026
+   ],
+   "one_file": true,
+   "variables": [
+    "PNR",
+    "SKOLEAAR",
+    "KLTRIN",
+    "GRUNDSKOLEFAG",
+    "FAGDISCIPLIN",
+    "PROEVEFORM",
+    "GRUNDSKOLENIVEAU",
+    "GRUNDSKOLEKARAKTER",
+    "OPR_KARAKTER",
+    "SKALA",
+    "KARAKTERAARSAG",
+    "PROEVEART",
+    "PRIVATISTER",
+    "KLASSETYPE",
+    "KLBETEGN",
+    "INSTNR"
+   ],
+   "not_every_year": {},
+   "files": {
+    "csv": {
+     "2026": "UDFK202607.csv"
+    },
+    "stata": {
+     "2026": "udfk2026.dta"
+    }
+   }
+  }
+ },
+ "files": [
+  {
+   "name": "datamark-v1.0.0-10k-population-csv.zip",
+   "size": "10k",
+   "group": "population",
+   "format": "csv",
+   "registers": [
+    "BEF",
+    "DOD"
+   ],
+   "bytes": 7714024,
+   "sha256": "dad65c1d132701ae1693c46ed8d5c4357eb348f84be1c03f48989500d49e6b42",
+   "url": "https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.0.0/datamark-v1.0.0-10k-population-csv.zip",
+   "folder": "datamark-v1.0.0-10k-population-csv",
+   "n_files": 25
+  },
+  {
+   "name": "datamark-v1.0.0-10k-population-stata.zip",
+   "size": "10k",
+   "group": "population",
+   "format": "stata",
+   "registers": [
+    "BEF",
+    "DOD"
+   ],
+   "bytes": 7338132,
+   "sha256": "7b0dc128971a66b6a0263cb96edfed89209cb891960e08a1d9e11f0bf2577afa",
+   "url": "https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.0.0/datamark-v1.0.0-10k-population-stata.zip",
+   "folder": "datamark-v1.0.0-10k-population-stata",
+   "n_files": 23
+  },
+  {
+   "name": "datamark-v1.0.0-10k-income-csv.zip",
+   "size": "10k",
+   "group": "income",
+   "format": "csv",
+   "registers": [
+    "IND"
+   ],
+   "bytes": 8651697,
+   "sha256": "0d1847311c15b80f414e897b1e776ce8c3dd39f60e869e7189f884f921c87c10",
+   "url": "https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.0.0/datamark-v1.0.0-10k-income-csv.zip",
+   "folder": "datamark-v1.0.0-10k-income-csv",
+   "n_files": 19
+  },
+  {
+   "name": "datamark-v1.0.0-10k-income-stata.zip",
+   "size": "10k",
+   "group": "income",
+   "format": "stata",
+   "registers": [
+    "IND"
+   ],
+   "bytes": 8658966,
+   "sha256": "a8ba74bbb971a5cbcf78f63f850245718f9b83385ec8af3c7e7ba9f9c4217fc8",
+   "url": "https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.0.0/datamark-v1.0.0-10k-income-stata.zip",
+   "folder": "datamark-v1.0.0-10k-income-stata",
+   "n_files": 19
+  },
+  {
+   "name": "datamark-v1.0.0-10k-jobs-csv.zip",
+   "size": "10k",
+   "group": "jobs",
+   "format": "csv",
+   "registers": [
+    "AKM",
+    "FIRM",
+    "IDAN",
+    "IDAP",
+    "IDAS",
+    "RAS"
+   ],
+   "bytes": 11095905,
+   "sha256": "46ca1e33c770ac99d451fbcc224a5e7fa33ae8d166c357c3c6e6fdc2b65b5b83",
+   "url": "https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.0.0/datamark-v1.0.0-10k-jobs-csv.zip",
+   "folder": "datamark-v1.0.0-10k-jobs-csv",
+   "n_files": 101
+  },
+  {
+   "name": "datamark-v1.0.0-10k-jobs-stata.zip",
+   "size": "10k",
+   "group": "jobs",
+   "format": "stata",
+   "registers": [
+    "AKM",
+    "FIRM",
+    "IDAN",
+    "IDAP",
+    "IDAS",
+    "RAS"
+   ],
+   "bytes": 11716155,
+   "sha256": "5799683dc74db588107024833b389e176d384f9f5ecefb780bdb05c157173436",
+   "url": "https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.0.0/datamark-v1.0.0-10k-jobs-stata.zip",
+   "folder": "datamark-v1.0.0-10k-jobs-stata",
+   "n_files": 101
+  },
+  {
+   "name": "datamark-v1.0.0-10k-payroll-csv.zip",
+   "size": "10k",
+   "group": "payroll",
+   "format": "csv",
+   "registers": [
+    "BFL"
+   ],
+   "bytes": 14179950,
+   "sha256": "8e83eea8dc36ab4831bd231460764819f612a914c129729d079a81807d681dc8",
+   "url": "https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.0.0/datamark-v1.0.0-10k-payroll-csv.zip",
+   "folder": "datamark-v1.0.0-10k-payroll-csv",
+   "n_files": 19
+  },
+  {
+   "name": "datamark-v1.0.0-10k-payroll-stata.zip",
+   "size": "10k",
+   "group": "payroll",
+   "format": "stata",
+   "registers": [
+    "BFL"
+   ],
+   "bytes": 15397619,
+   "sha256": "0a3f833ba641f5a7f48929128fbf869cd328d8268e64cd588d6ea8cc953b1d62",
+   "url": "https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.0.0/datamark-v1.0.0-10k-payroll-stata.zip",
+   "folder": "datamark-v1.0.0-10k-payroll-stata",
+   "n_files": 19
+  },
+  {
+   "name": "datamark-v1.0.0-10k-education-csv.zip",
+   "size": "10k",
+   "group": "education",
+   "format": "csv",
+   "registers": [
+    "UDDA",
+    "UDFK"
+   ],
+   "bytes": 2271240,
+   "sha256": "20f023989421d4d67bf260f189e40a98c64f75e924d5d60294426792e1992d36",
+   "url": "https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.0.0/datamark-v1.0.0-10k-education-csv.zip",
+   "folder": "datamark-v1.0.0-10k-education-csv",
+   "n_files": 20
+  },
+  {
+   "name": "datamark-v1.0.0-10k-education-stata.zip",
+   "size": "10k",
+   "group": "education",
+   "format": "stata",
+   "registers": [
+    "UDDA",
+    "UDFK"
+   ],
+   "bytes": 2662894,
+   "sha256": "2b8517d6376b9d28434bf4c00005d7dfeb4797029b9f491dfb885bea0b4d5c87",
+   "url": "https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.0.0/datamark-v1.0.0-10k-education-stata.zip",
+   "folder": "datamark-v1.0.0-10k-education-stata",
+   "n_files": 20
+  },
+  {
+   "name": "datamark-v1.0.0-10k-wealth-csv.zip",
+   "size": "10k",
+   "group": "wealth",
+   "format": "csv",
+   "registers": [
+    "PENSFORM",
+    "REAL"
+   ],
+   "bytes": 8150911,
+   "sha256": "c54c3e7543cb4815dab443277bcce9d109ab9634b3dcbf0f9f6adc1f76678241",
+   "url": "https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.0.0/datamark-v1.0.0-10k-wealth-csv.zip",
+   "folder": "datamark-v1.0.0-10k-wealth-csv",
+   "n_files": 27
+  },
+  {
+   "name": "datamark-v1.0.0-10k-wealth-stata.zip",
+   "size": "10k",
+   "group": "wealth",
+   "format": "stata",
+   "registers": [
+    "PENSFORM",
+    "REAL"
+   ],
+   "bytes": 7974193,
+   "sha256": "e9e6438f65f4fa79366dc56685b2aec51d111a97f916292ff34e4318a8016434",
+   "url": "https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.0.0/datamark-v1.0.0-10k-wealth-stata.zip",
+   "folder": "datamark-v1.0.0-10k-wealth-stata",
+   "n_files": 27
+  },
+  {
+   "name": "datamark-v1.0.0-10k-health-csv.zip",
+   "size": "10k",
+   "group": "health",
+   "format": "csv",
+   "registers": [
+    "LMDB",
+    "T_TUMOR"
+   ],
+   "bytes": 12341223,
+   "sha256": "81813fd17b70a4ec97d1fc274ea2f692737e01e9382cdd65cefd528d67bca466",
+   "url": "https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.0.0/datamark-v1.0.0-10k-health-csv.zip",
+   "folder": "datamark-v1.0.0-10k-health-csv",
+   "n_files": 20
+  },
+  {
+   "name": "datamark-v1.0.0-10k-health-stata.zip",
+   "size": "10k",
+   "group": "health",
+   "format": "stata",
+   "registers": [
+    "LMDB",
+    "T_TUMOR"
+   ],
+   "bytes": 11499108,
+   "sha256": "5675a7a90ad70ee5a99ef96df91c98d667c2042c7f805f78e9c984c736914fbb",
+   "url": "https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.0.0/datamark-v1.0.0-10k-health-stata.zip",
+   "folder": "datamark-v1.0.0-10k-health-stata",
+   "n_files": 20
+  },
+  {
+   "name": "datamark-v1.0.0-10k-crime-csv.zip",
+   "size": "10k",
+   "group": "crime",
+   "format": "csv",
+   "registers": [
+    "KRAF",
+    "KRAN",
+    "KRKO",
+    "KRSI"
+   ],
+   "bytes": 447022,
+   "sha256": "15d8a7ab0f5e9cb6c6b149702df7d7c8e8c938839d3eb40b17dfd82d1ef8b403",
+   "url": "https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.0.0/datamark-v1.0.0-10k-crime-csv.zip",
+   "folder": "datamark-v1.0.0-10k-crime-csv",
+   "n_files": 73
+  },
+  {
+   "name": "datamark-v1.0.0-10k-crime-stata.zip",
+   "size": "10k",
+   "group": "crime",
+   "format": "stata",
+   "registers": [
+    "KRAF",
+    "KRAN",
+    "KRKO",
+    "KRSI"
+   ],
+   "bytes": 502086,
+   "sha256": "4857b104714f5c2dd89e13e7dac4ee2c0837c0e5f68976a29e52ca0ae8f6deb8",
+   "url": "https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.0.0/datamark-v1.0.0-10k-crime-stata.zip",
+   "folder": "datamark-v1.0.0-10k-crime-stata",
+   "n_files": 73
+  },
+  {
+   "name": "datamark-v1.0.0-10k-all-csv.zip",
+   "size": "10k",
+   "group": "all",
+   "format": "csv",
+   "registers": [
+    "AKM",
+    "BEF",
+    "BFL",
+    "DOD",
+    "FIRM",
+    "IDAN",
+    "IDAP",
+    "IDAS",
+    "IND",
+    "KRAF",
+    "KRAN",
+    "KRKO",
+    "KRSI",
+    "LMDB",
+    "PENSFORM",
+    "RAS",
+    "REAL",
+    "T_TUMOR",
+    "UDDA",
+    "UDFK"
+   ],
+   "bytes": 64846616,
+   "sha256": "ecfe77d3b69b4f046f70d62c00fb9b7711d6a977c3a6676b3b651271aceced61",
+   "url": "https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.0.0/datamark-v1.0.0-10k-all-csv.zip",
+   "folder": "datamark-v1.0.0-10k-all-csv",
+   "n_files": 297
+  },
+  {
+   "name": "datamark-v1.0.0-10k-all-stata.zip",
+   "size": "10k",
+   "group": "all",
+   "format": "stata",
+   "registers": [
+    "AKM",
+    "BEF",
+    "BFL",
+    "DOD",
+    "FIRM",
+    "IDAN",
+    "IDAP",
+    "IDAS",
+    "IND",
+    "KRAF",
+    "KRAN",
+    "KRKO",
+    "KRSI",
+    "LMDB",
+    "PENSFORM",
+    "RAS",
+    "REAL",
+    "T_TUMOR",
+    "UDDA",
+    "UDFK"
+   ],
+   "bytes": 65743797,
+   "sha256": "b0b18c37da9a9551e6defd176cde419f36335f32abb8744bdf2d7ce5376a3675",
+   "url": "https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.0.0/datamark-v1.0.0-10k-all-stata.zip",
+   "folder": "datamark-v1.0.0-10k-all-stata",
+   "n_files": 295
+  },
+  {
+   "name": "datamark-v1.0.0-100k-population-csv.zip",
+   "size": "100k",
+   "group": "population",
+   "format": "csv",
+   "registers": [
+    "BEF",
+    "DOD"
+   ],
+   "bytes": 80493591,
+   "sha256": "ba54a14b313c1660676cba4b8835f4a90638008af0af0440181802563d267eed",
+   "url": "https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.0.0/datamark-v1.0.0-100k-population-csv.zip",
+   "folder": "datamark-v1.0.0-100k-population-csv",
+   "n_files": 25
+  },
+  {
+   "name": "datamark-v1.0.0-100k-population-stata.zip",
+   "size": "100k",
+   "group": "population",
+   "format": "stata",
+   "registers": [
+    "BEF",
+    "DOD"
+   ],
+   "bytes": 76886067,
+   "sha256": "c818ea137c610474daf1d7783e5bb8bdac92332777b7f3eed1ce6ad31fddb9e8",
+   "url": "https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.0.0/datamark-v1.0.0-100k-population-stata.zip",
+   "folder": "datamark-v1.0.0-100k-population-stata",
+   "n_files": 23
+  },
+  {
+   "name": "datamark-v1.0.0-100k-income-csv.zip",
+   "size": "100k",
+   "group": "income",
+   "format": "csv",
+   "registers": [
+    "IND"
+   ],
+   "bytes": 86183603,
+   "sha256": "16bd02aed9c290943116403946b23e5d8d2ee13a0b95d2e1296a19932787b23a",
+   "url": "https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.0.0/datamark-v1.0.0-100k-income-csv.zip",
+   "folder": "datamark-v1.0.0-100k-income-csv",
+   "n_files": 19
+  },
+  {
+   "name": "datamark-v1.0.0-100k-income-stata.zip",
+   "size": "100k",
+   "group": "income",
+   "format": "stata",
+   "registers": [
+    "IND"
+   ],
+   "bytes": 86269441,
+   "sha256": "a090579ac84eb7c4eb6c7f50373b7512dd61c9cf07b759a2e149f16428b05e84",
+   "url": "https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.0.0/datamark-v1.0.0-100k-income-stata.zip",
+   "folder": "datamark-v1.0.0-100k-income-stata",
+   "n_files": 19
+  },
+  {
+   "name": "datamark-v1.0.0-100k-jobs-csv.zip",
+   "size": "100k",
+   "group": "jobs",
+   "format": "csv",
+   "registers": [
+    "AKM",
+    "FIRM",
+    "IDAN",
+    "IDAP",
+    "IDAS",
+    "RAS"
+   ],
+   "bytes": 117457737,
+   "sha256": "f945d5ba673006e9f31df7bdac1fff3f3a696c622d8ee823be8d1779aad769d4",
+   "url": "https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.0.0/datamark-v1.0.0-100k-jobs-csv.zip",
+   "folder": "datamark-v1.0.0-100k-jobs-csv",
+   "n_files": 101
+  },
+  {
+   "name": "datamark-v1.0.0-100k-jobs-stata.zip",
+   "size": "100k",
+   "group": "jobs",
+   "format": "stata",
+   "registers": [
+    "AKM",
+    "FIRM",
+    "IDAN",
+    "IDAP",
+    "IDAS",
+    "RAS"
+   ],
+   "bytes": 123580799,
+   "sha256": "e58a2ab91f85690d290e2a263eddf430535c45a1efdc3f96cd36c08dc6760815",
+   "url": "https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.0.0/datamark-v1.0.0-100k-jobs-stata.zip",
+   "folder": "datamark-v1.0.0-100k-jobs-stata",
+   "n_files": 101
+  },
+  {
+   "name": "datamark-v1.0.0-100k-payroll-csv.zip",
+   "size": "100k",
+   "group": "payroll",
+   "format": "csv",
+   "registers": [
+    "BFL"
+   ],
+   "bytes": 142692101,
+   "sha256": "5c901b2c92d0534164e02d0eedf26b35909cfbd5cc2964541a13f1a1c2eca043",
+   "url": "https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.0.0/datamark-v1.0.0-100k-payroll-csv.zip",
+   "folder": "datamark-v1.0.0-100k-payroll-csv",
+   "n_files": 19
+  },
+  {
+   "name": "datamark-v1.0.0-100k-payroll-stata.zip",
+   "size": "100k",
+   "group": "payroll",
+   "format": "stata",
+   "registers": [
+    "BFL"
+   ],
+   "bytes": 154768403,
+   "sha256": "454e7917f7b12546fbafeb4f90dd7d73ccb005c3260786a78ea2407b10fbbafb",
+   "url": "https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.0.0/datamark-v1.0.0-100k-payroll-stata.zip",
+   "folder": "datamark-v1.0.0-100k-payroll-stata",
+   "n_files": 19
+  },
+  {
+   "name": "datamark-v1.0.0-100k-education-csv.zip",
+   "size": "100k",
+   "group": "education",
+   "format": "csv",
+   "registers": [
+    "UDDA",
+    "UDFK"
+   ],
+   "bytes": 22509429,
+   "sha256": "48ab23db5e3c30171043c2c7063af5c5a00c326f13234eba8ad421e4f228c148",
+   "url": "https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.0.0/datamark-v1.0.0-100k-education-csv.zip",
+   "folder": "datamark-v1.0.0-100k-education-csv",
+   "n_files": 20
+  },
+  {
+   "name": "datamark-v1.0.0-100k-education-stata.zip",
+   "size": "100k",
+   "group": "education",
+   "format": "stata",
+   "registers": [
+    "UDDA",
+    "UDFK"
+   ],
+   "bytes": 26290135,
+   "sha256": "d2940ef0ea17d5c59a72db49d1684eecea9ef3ba1f7c36649eb365abb820440f",
+   "url": "https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.0.0/datamark-v1.0.0-100k-education-stata.zip",
+   "folder": "datamark-v1.0.0-100k-education-stata",
+   "n_files": 20
+  },
+  {
+   "name": "datamark-v1.0.0-100k-wealth-csv.zip",
+   "size": "100k",
+   "group": "wealth",
+   "format": "csv",
+   "registers": [
+    "PENSFORM",
+    "REAL"
+   ],
+   "bytes": 81345381,
+   "sha256": "dc1563eeae5d9136f03f6f3f5ca0faee8589abf6da44fb4070a2acd617bcb82f",
+   "url": "https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.0.0/datamark-v1.0.0-100k-wealth-csv.zip",
+   "folder": "datamark-v1.0.0-100k-wealth-csv",
+   "n_files": 27
+  },
+  {
+   "name": "datamark-v1.0.0-100k-wealth-stata.zip",
+   "size": "100k",
+   "group": "wealth",
+   "format": "stata",
+   "registers": [
+    "PENSFORM",
+    "REAL"
+   ],
+   "bytes": 79570644,
+   "sha256": "dc76955fc1ae4dd02fd1abcad28ec03c49e301c881624ac00e2d2665dc1745c0",
+   "url": "https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.0.0/datamark-v1.0.0-100k-wealth-stata.zip",
+   "folder": "datamark-v1.0.0-100k-wealth-stata",
+   "n_files": 27
+  },
+  {
+   "name": "datamark-v1.0.0-100k-health-csv.zip",
+   "size": "100k",
+   "group": "health",
+   "format": "csv",
+   "registers": [
+    "LMDB",
+    "T_TUMOR"
+   ],
+   "bytes": 124532714,
+   "sha256": "3f3d2ca0604164eab5dec9ee5446601c5de26a106f07f6a544516aa8927bc2dc",
+   "url": "https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.0.0/datamark-v1.0.0-100k-health-csv.zip",
+   "folder": "datamark-v1.0.0-100k-health-csv",
+   "n_files": 20
+  },
+  {
+   "name": "datamark-v1.0.0-100k-health-stata.zip",
+   "size": "100k",
+   "group": "health",
+   "format": "stata",
+   "registers": [
+    "LMDB",
+    "T_TUMOR"
+   ],
+   "bytes": 115860281,
+   "sha256": "9c70a128ee64f4262a569ee2c1b96fccb58a8974d2e0942071badced99dca1db",
+   "url": "https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.0.0/datamark-v1.0.0-100k-health-stata.zip",
+   "folder": "datamark-v1.0.0-100k-health-stata",
+   "n_files": 20
+  },
+  {
+   "name": "datamark-v1.0.0-100k-crime-csv.zip",
+   "size": "100k",
+   "group": "crime",
+   "format": "csv",
+   "registers": [
+    "KRAF",
+    "KRAN",
+    "KRKO",
+    "KRSI"
+   ],
+   "bytes": 3985842,
+   "sha256": "355af2d27133159814a01bcffe0342781a7544c397ff0e4651345ad6050fac2a",
+   "url": "https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.0.0/datamark-v1.0.0-100k-crime-csv.zip",
+   "folder": "datamark-v1.0.0-100k-crime-csv",
+   "n_files": 73
+  },
+  {
+   "name": "datamark-v1.0.0-100k-crime-stata.zip",
+   "size": "100k",
+   "group": "crime",
+   "format": "stata",
+   "registers": [
+    "KRAF",
+    "KRAN",
+    "KRKO",
+    "KRSI"
+   ],
+   "bytes": 4095898,
+   "sha256": "ac9ea823f38d9c94d3d140cc090612ab4e1b32ea5abaca3c58739283502435d2",
+   "url": "https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.0.0/datamark-v1.0.0-100k-crime-stata.zip",
+   "folder": "datamark-v1.0.0-100k-crime-stata",
+   "n_files": 73
+  },
+  {
+   "name": "datamark-v1.0.0-100k-all-csv.zip",
+   "size": "100k",
+   "group": "all",
+   "format": "csv",
+   "registers": [
+    "AKM",
+    "BEF",
+    "BFL",
+    "DOD",
+    "FIRM",
+    "IDAN",
+    "IDAP",
+    "IDAS",
+    "IND",
+    "KRAF",
+    "KRAN",
+    "KRKO",
+    "KRSI",
+    "LMDB",
+    "PENSFORM",
+    "RAS",
+    "REAL",
+    "T_TUMOR",
+    "UDDA",
+    "UDFK"
+   ],
+   "bytes": 659194202,
+   "sha256": "556a516c8602b6c8fb0904b2c673010ab8d6f5149962c91e47e9da94eff885ba",
+   "url": "https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.0.0/datamark-v1.0.0-100k-all-csv.zip",
+   "folder": "datamark-v1.0.0-100k-all-csv",
+   "n_files": 297
+  },
+  {
+   "name": "datamark-v1.0.0-100k-all-stata.zip",
+   "size": "100k",
+   "group": "all",
+   "format": "stata",
+   "registers": [
+    "AKM",
+    "BEF",
+    "BFL",
+    "DOD",
+    "FIRM",
+    "IDAN",
+    "IDAP",
+    "IDAS",
+    "IND",
+    "KRAF",
+    "KRAN",
+    "KRKO",
+    "KRSI",
+    "LMDB",
+    "PENSFORM",
+    "RAS",
+    "REAL",
+    "T_TUMOR",
+    "UDDA",
+    "UDFK"
+   ],
+   "bytes": 667315470,
+   "sha256": "58d7717115ce3fd8928c1d465f20e18f60c39d45195be58ad0943e817f8a30b9",
+   "url": "https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.0.0/datamark-v1.0.0-100k-all-stata.zip",
+   "folder": "datamark-v1.0.0-100k-all-stata",
+   "n_files": 295
+  }
+ ],
+ "other_files": [
+  {
+   "name": "datamark-v1.0.0-10k-dashboard.csv",
+   "size": "10k",
+   "what": "Yearly rates for this version and for Denmark, by group of municipalities and by region",
+   "bytes": 111681,
+   "sha256": "5ff7fa2a243874147cf476108779c5904007e830f51061740b3ab6005ad8eb57",
+   "url": "https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.0.0/datamark-v1.0.0-10k-dashboard.csv"
+  },
+  {
+   "name": "datamark-v1.0.0-100k-answer-key.csv",
+   "size": "100k",
+   "what": "The answer key: for each mother and year, her wages and the wages she would have if she alone had no planted effect",
+   "bytes": 16526110,
+   "sha256": "cfa60a278533ab49de88feab9c44efded736889924288917df591b949dcc18b6",
+   "url": "https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.0.0/datamark-v1.0.0-100k-answer-key.csv"
+  },
+  {
+   "name": "datamark-v1.0.0-100k-dashboard.csv",
+   "size": "100k",
+   "what": "Yearly rates for this version and for Denmark, by group of municipalities and by region",
+   "bytes": 111684,
+   "sha256": "a3815d2d85e87084e64e30d61a0258454a6fa254fdc32afe1edefa9f93ab6996",
+   "url": "https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.0.0/datamark-v1.0.0-100k-dashboard.csv"
+  },
+  {
+   "name": "datamark-v1.0.0-100k-planted_child_penalty.csv",
+   "size": "100k",
+   "what": "The answer key summed up by years since the first child",
+   "bytes": 644,
+   "sha256": "e22f05413f1e1728091c1abc81993dc44c882419f4272f100152836aac372607",
+   "url": "https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.0.0/datamark-v1.0.0-100k-planted_child_penalty.csv"
+  }
+ ],
+ "note": "A short copy of the release's manifest.json, made by sandbox/package.py --page-copy: the contents of the zips and the people by municipality are left out."
+}
