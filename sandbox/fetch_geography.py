@@ -156,13 +156,13 @@ def main():
     pub = total(get("PEND100", BOPKOM=REGIONS, ARBEJDSSTED=REGIONS + [ABROAD], **SEX, Tid=years), "TID", "BOPKOM", "ARBEJDSSTED")
     check("commute: region of residence by region of the workplace and year", "PEND100, the regions' own rows", ours, pub)
     i = note("RAS210", "check: employed people at the end of November by municipality of residence")
-    ry = [y for y in years if y in ids(i, "Tid")]
+    ry = listed("RAS210", i, years)                  # a year a checking table lacks is written into "missing" like the others
     rows = get("RAS210", BOPKOM=codes + ["000"], SOCIO="00", ALERAMS="TOT", KON=["M", "K"], Tid=ry)
     check("commute: employed people in the country by year", "RAS210, all Denmark", {y: sum(map(sum, commute[y])) for y in ry}, total([r for r in rows if r["BOPKOM"] == "000"], "TID"))
     check("commute: employed people by municipality of residence and year", "RAS210", {f"{y}|{k}": sum(commute[y][at[k]]) for y in ry for k in codes},
           total([r for r in rows if r["BOPKOM"] in kom], "TID", "BOPKOM"), must=False)
     i = note("PEND101", "check: employed people working in, living in, commuting into and out of every municipality at the end of November")
-    ry = [y for y in years if y in ids(i, "Tid")]
+    ry = listed("PEND101", i, years)
     pub = total(get("PEND101", **{"OMRÅDE": codes, "BRANCHE07": "TOT", "PENDLING": ["NAT", "IND", "UD", "DAG"], **SEX, "Tid": ry}), "PENDLING", "TID", "OMRÅDE")
     ours = {}
     for y in ry:
@@ -170,6 +170,7 @@ def main():
         for k in codes:
             night, day, own = sum(m[at[k]]), sum(row[at[k]] for row in m), m[at[k]][at[k]]
             ours.update({f"NAT|{y}|{k}": night, f"DAG|{y}|{k}": day, f"IND|{y}|{k}": day - own, f"UD|{y}|{k}": night - own})
+    ras, pend = [y for y in years if y not in absent["RAS210"]], ry
     for part, what in (("NAT", "living in"), ("DAG", "working in"), ("IND", "commuting into"), ("UD", "commuting out of")):
         pick = lambda d: {k: n for k, n in d.items() if k.startswith(part + "|")}
         check(f"commute: employed people {what} every municipality, {ry[0]} to {ry[-1]}", f"PEND101, {part}", pick(ours), pick(pub), must=False)
@@ -228,7 +229,9 @@ def main():
                     "note": "The API leaves a cell of zero out of its answer, so a cell that is not there is written as 0 here; the totals above show that nothing else is lost."}
     G["about"] = {
         "pop": "pop[year][municipality] = people on 1 January in each of age_bands",
-        "commute": "commute[year][i][j] = employed people at the end of November living in codes[i] and working in work_codes[j]; 950 is a workplace outside Denmark; men and women together",
+        "commute": "commute[year][i][j] = employed people at the end of November living in codes[i] and working in work_codes[j]; 950 is a workplace outside Denmark; men and women together"
+                   + (f"; employed people by municipality of residence are checked against RAS210 for {ras[0]} to {ras[-1]} only" if absent["RAS210"] else "")
+                   + (f"; the workplace totals by municipality are checked against PEND101 for {pend[0]} to {pend[-1]} only" if absent["PEND101"] else ""),
         "moves": "moves[period][b][i][j] = moves in the period (all its years added up) from codes[i] to codes[j] by people in move_bands[b]; men and women together; moves within a municipality are not in the table, so i = j is 0",
         "origin": "origin[year][municipality] = people on 1 January by origin_columns",
         "codes": "the 98 municipalities and Christiansø (411), which belongs to none; kom[code] = [name, region]",

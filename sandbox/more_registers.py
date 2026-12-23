@@ -291,7 +291,7 @@ def bfl(G, y, living, idan, rnd, path):
                     "0.00" if imputed else f"{h:.2f}", 0 if imputed else 1, f"{h / 160.33:.4f}", six[r[6]]]
             lines.append(line + ([r[1]] if arbnr_too else []))
     lines.sort(key=lambda l: (l[0], l[1], l[5]))
-    with open(path, "w") as fh:
+    with open(path, "w", encoding="utf-8", newline="\n") as fh:
         fh.write(",".join(cols) + "\n")
         fh.writelines(",".join(map(str, l)) + "\n" for l in lines)
     return len(lines)
@@ -732,7 +732,7 @@ def checks(G, files, big):
         if name.startswith("BFL") and f"IDAN{name[3:7]}" in files:
             y = name[3:7]
             pay, hours = defaultdict(int), defaultdict(int)
-            with open(os.path.join(G.OUT, name + ".csv")) as fh:
+            with open(os.path.join(G.OUT, name + ".csv"), encoding="utf-8") as fh:
                 next(fh)                                          # the line of variable names
                 for l in fh:
                     n -= 1

@@ -31,10 +31,16 @@ import pensions_register as PEN # and the register of pension wealth
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-OUT = os.path.join(HERE, "out")   # the folder the CSV files are written to
+OUT = os.path.join(HERE, "out")   # the folder of the CSV files; while a build runs, main() points this at out.part, and out is replaced only by a finished build
 C = json.load(open(os.path.join(HERE, "calibration.json")))
 VERSION, N0, SEED = "0.11.1", 10_000, 20080101
-N0 = int(os.environ.get("DATAMARK_N", N0))   # the size can be set from outside; the line above keeps its form, other scripts read it by pattern
+N_OWN = N0   # the size the files in the repository are built at
+try:
+    N0 = int(os.environ.get("DATAMARK_N") or N0)   # the size can be set from outside; the line above keeps its form, other scripts read it by pattern
+except ValueError:
+    sys.exit(f"DATAMARK_N must be a whole number of people, not {os.environ['DATAMARK_N']!r}")
+if N0 < 1000:
+    sys.exit(f"DATAMARK_N is {N0}: the sandbox needs at least 1,000 people")
 Y0, Y1 = C["years"]
 R = random.Random(SEED)
 RX = random.Random(SEED + 2)   # everything added after version 0.1 draws from here, so the people, events and incomes of 0.1 stay the same
@@ -674,7 +680,7 @@ def init():
                     g[2] = R.choice(cs) if cs else None
                 g[1] = g[2].pnr if g[2] is not None else new_pnr(1)
             g[3] += 1
-            if g[2] is not None and A(g[2]) < A(p) + 13:   # the first sibling's father is too young for this one: a half-sibling, whose father is not in the population
+            if g[2] is not None and A(g[2]) < A(p) + 14:   # the first sibling's father is too young for this one (14 in whole years is at least 13 by birth date): a half-sibling, whose father is not in the population
                 p.mor, p.far, p.dad = g[0], new_pnr(1), None
             else:
                 p.mor, p.far, p.dad = g[0], g[1], g[2]
@@ -1577,13 +1583,19 @@ def lmdb(y, living, path):
                 lines.append((p.pnr, d.isoformat(), code, apk, p.kom))
     lines.sort()
     LOG[y]["prescriptions"] = len(lines)
-    with open(path, "w") as fh:
+    with open(path, "w", encoding="utf-8", newline="\n") as fh:
         fh.write(",".join(v[0] for v in SCHEMA["LMDB"][3]) + "\n")
         fh.writelines(f"{a},{b},{c},{c[0]},{c[:3]},{c[:4]},{c[:5]},{k},{m}\n" for a, b, c, k, m in lines)
     return len(lines)
 
 
 # ---------- run, check, write ----------
+def older(parent, child, years=13):
+    """Whether the parent was born at least this many years before the child, by the two dates of birth (FOED_DAG)."""
+    a, b = str(parent), str(child)
+    return (int(a[:4]) + years, a[4:]) <= (int(b[:4]), b[4:])
+
+
 def checks(files):
     """Things that must hold in any register extract; the run stops if one fails."""
     seen_dead = {r[0]: r[1] for r in files["DOD2025"]}
@@ -1600,9 +1612,9 @@ def checks(files):
                     if other in ids:
                         assert ids[other][col] == r[0], f"{name}: partner links do not match"
                 if r[14] in ids:
-                    assert ids[r[14]][3] == 2 and ids[r[14]][2] - r[2] >= 13, f"{name}: implausible mother"
+                    assert ids[r[14]][3] == 2 and older(ids[r[14]][1], r[1]), f"{name}: implausible mother"
                 if r[15] in ids:
-                    assert ids[r[15]][3] == 1 and ids[r[15]][2] - r[2] >= 13, f"{name}: implausible father"
+                    assert ids[r[15]][3] == 1 and older(ids[r[15]][1], r[1]), f"{name}: implausible father"
             size = Counter(r[9] for r in rows)
             assert all(size[r[9]] == r[12] for r in rows), f"{name}: family size does not match"
         if name.startswith("IND"):
@@ -1663,6 +1675,14 @@ def name_of(name):
 
 
 def main():
+    global OUT
+    if N0 != N_OWN and os.path.exists(os.path.join(ROOT, ".git")) and os.environ.get("DATAMARK_OUT_OK") != "1":
+        sys.exit(f"DATAMARK_N={N0}, and this is the repository: its sandbox/out, zip and data/sandbox.json are the {N_OWN:,} people of version {VERSION} "
+                 "and would be replaced under the same names. Build another size in a copy (sandbox/loop/seeds.py <scratch> <seed>), or set DATAMARK_OUT_OK=1.")
+    # A build is written beside the last one and takes its place only when it is whole: every file goes to out.part and
+    # <zip>.part, and the last lines of main() move them. A run that fails a check or is interrupted leaves the last
+    # finished build (out, the zip, data/sandbox.json) as it was, and out.part to be emptied by the next run.
+    final, OUT = OUT, OUT + ".part"
     os.makedirs(OUT, exist_ok=True)
     for f in os.listdir(OUT):                                     # emptied first: the largest files are written while the years run
         if not f.startswith("."):    # on an exFAT drive macOS keeps a ._ file beside each file and removes it with the file
@@ -1739,7 +1759,7 @@ def main():
     written = [name + ".csv" for name in BIG]                     # every file is written as it is made; none is kept as text
 
     def table(name, head, rows):
-        with open(os.path.join(OUT, name), "w") as fh:
+        with open(os.path.join(OUT, name), "w", encoding="utf-8", newline="\n") as fh:
             w = csv.writer(fh, lineterminator="\n")
             w.writerow(head)
             w.writerows(rows)
@@ -1752,7 +1772,12 @@ def main():
     table("hfaudd_levels.csv", ["HFAUDD", "title", "level", "level_name"], ([c, t, lv, LEVEL_NAME[lv]] for lv, codes in EDU.items() for c, t in codes))
     # KOMGRP: Statistics Denmark's groups of municipalities, 1 capital ... 5 rural
     table("kom.csv", ["KOM", "name", "REG", "KOMGRP", "group"], ([k, C["kom"][k][0], C["kom"][k][2], GRP.get(k, ""), C["groups"].get(GRP.get(k), "")] for k in KOMS))
-    open(os.path.join(OUT, "README.md"), "w").write(open(os.path.join(HERE, "README.md")).read())
+    about = open(os.path.join(HERE, "README.md"), encoding="utf-8").read()
+    if N0 != N_OWN:   # the text names the size in two places
+        about, said = re.subn(rf"\b{N_OWN:,}(\s+people)", rf"{N0:,}\1", about)
+        assert said == 2, "README.md no longer names the number of people twice"
+    with open(os.path.join(OUT, "README.md"), "w", encoding="utf-8", newline="\n") as fh:
+        fh.write(about)
     written.append("README.md")
     truth = planted_truth() if PLANT else None
     if PLANT:   # documentation, not a register: what the planted effect is in this town, by years since the first child
@@ -1760,15 +1785,36 @@ def main():
               ([r["t"], r["mothers"], r["mean_wages"], r["mean_key"], r["penalty"], r["with_wages"], r["with_key"], r["participation"]] for r in truth["by_event_time"]))
     zpath = os.path.join(ROOT, "files", "sandbox", f"dst-sandbox-v{VERSION}.zip")
     os.makedirs(os.path.dirname(zpath), exist_ok=True)
-    with zipfile.ZipFile(zpath, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
+    with zipfile.ZipFile(zpath + ".part", "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
         for name in sorted(written):   # read back one file at a time; fixed dates so that the same run gives the same zip
             z.writestr(zipfile.ZipInfo(f"dst-sandbox-v{VERSION}/{name}", date_time=(2026, 1, 1, 0, 0, 0)), open(os.path.join(OUT, name), "rb").read(), zipfile.ZIP_DEFLATED, 9)
+    key = os.path.join(ROOT, "files", "sandbox", f"dst-sandbox-v{VERSION}-answer-key.csv")
     if PLANT:   # the answer key per mother and year: beside the downloads, never inside the register files
-        with open(os.path.join(ROOT, "files", "sandbox", f"dst-sandbox-v{VERSION}-answer-key.csv"), "w") as fh:
+        with open(key + ".part", "w", encoding="utf-8", newline="\n") as fh:
             w = csv.writer(fh, lineterminator="\n")
             w.writerow(["PNR", "YEAR", "CHILDREN", "FIRST_BIRTH", "LOENMV_13", "LOENMV_13_WITHOUT_HER_LOAD"])
             w.writerows(r[:6] for r in sorted(KEY))
-    summary(files, living, zpath, conf, truth)
+    done = os.path.join(ROOT, "data", "sandbox.json")
+    summary(files, living, zpath + ".part", conf, truth, done + ".part")
+    # The build is whole: it takes the place of the last one. data/sandbox.json goes first and comes back last, so that
+    # between the two no file says the build is finished (export_stata.py and package.py stop without it).
+    if os.path.exists(done):
+        os.remove(done)
+    if os.path.isdir(final):
+        for f in sorted(os.listdir(final), key=lambda f: f.startswith(".")):   # on an exFAT drive a ._ file goes with its file, so the others first and no complaint about one already gone
+            try:
+                os.remove(os.path.join(final, f))
+            except FileNotFoundError:
+                pass
+        os.rmdir(final)
+    os.rename(OUT, final)
+    OUT = final
+    os.replace(zpath + ".part", zpath)
+    if PLANT:
+        os.replace(key + ".part", key)
+    elif os.path.exists(key):   # the key of an earlier build with the effect on does not describe these files
+        os.remove(key)
+    os.replace(done + ".part", done)
 
 
 def planted_truth():
@@ -1934,7 +1980,7 @@ def firm_side(files):
     return {"industry": industry, "size": size, "turnover": turnover}
 
 
-def summary(files, living, zpath, conf=None, truth=None):
+def summary(files, living, zpath, conf=None, truth=None, about=None):
     """Numbers for the page, and the comparison with the published tables printed to the screen."""
     S = {"version": VERSION, "seed": SEED, "start": N0, "years": [Y0, Y1], "people_ever": len(ALL), "zip_mb": round(os.path.getsize(zpath) / 1e6, 1),
          "rows": {k: sum(len(v) for n, v in files.items() if n.startswith(k)) + sum(n_ for n, n_ in BIG.items() if n.startswith(k)) for k in SCHEMA},
@@ -2047,7 +2093,8 @@ def summary(files, living, zpath, conf=None, truth=None):
     S["pyramid"] = pyr
     if PLANT:
         S["planted"] = {"effects": list(PLANTED.values()), "truth": truth}
-    json.dump(S, open(os.path.join(ROOT, "data", "sandbox.json"), "w"), ensure_ascii=False, indent=1)
+    with open(about or os.path.join(ROOT, "data", "sandbox.json"), "w", encoding="utf-8") as fh:
+        json.dump(S, fh, ensure_ascii=False, indent=1)
     print(f"people ever: {len(ALL):,} | living at the end: {len(living):,} | files: {len(files)} | zip: {S['zip_mb']} MB | rows: {S['rows']}")
     for r in S["by_year"][::4] + [S["by_year"][-1]]:
         print("  ", r)

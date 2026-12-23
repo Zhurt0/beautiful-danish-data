@@ -35,19 +35,34 @@ def run(*args):
 
 
 def small(folder, people):
-    """A made-up build with one person per row and one year per register, just enough for package.py."""
-    c, s = os.path.join(folder, "csv"), os.path.join(folder, "stata")
+    """A made-up build with one person per row and one year per register, just enough for package.py: the CSVs, real Stata
+    files, the sandbox.json that generate.py writes last and the stata_of.json that export_stata.py writes last."""
+    import pandas as pd
+    c, s, meta = os.path.join(folder, "csv"), os.path.join(folder, "stata"), os.path.join(folder, "sandbox.json")
     os.makedirs(c), os.makedirs(s)
-    def put(reg, year, n):
-        with open(os.path.join(c, f"{reg}{year}12.csv"), "w") as fh:
-            fh.write("PNR,KOM\n" + "".join(f"{i},101\n" for i in range(n)))
-        with open(os.path.join(s, f"{reg.lower()}{year}.dta"), "wb") as fh:
-            fh.write(b"<stata_dta><header><release>118</release><byteorder>LSF</byteorder><K>\x02\x00</K><N>" + struct.pack("<Q", n) + b"</N>")
+    date = {r: v for r, v in P.ONE_FILE.items()}
+    def put(reg, year, n, note=True):
+        cols = ["PNR", "KOM"] + ([date[reg]] if reg in date else [])
+        name = f"{reg}{year}12.csv"
+        with open(os.path.join(c, name), "w") as fh:
+            fh.write(",".join(cols) + "\n" + "".join(",".join([str(i), "101", "2008-05-05"][:len(cols)]) + "\n" for i in range(n)))
+        pd.DataFrame({v.lower(): [str(i) for i in range(n)] for v in cols}).to_stata(os.path.join(s, f"{reg.lower()}{year}.dta"), write_index=False, version=118)
+        if note:
+            mark()
+    def mark():
+        regs = [f for f in names(c, ".csv") if f[:-4] not in ("variables", "kom", "hfaudd_levels")]
+        json.dump({"version": "9.9.9", "seed": 1, "start": people, "n_files": len(regs)}, open(meta, "w"))
+        json.dump({"version": "9.9.9", "seed": 1, "start": people, "csv": {f: hashlib.sha256(open(os.path.join(c, f), "rb").read()).hexdigest() for f in regs + ["kom.csv"]}}, open(os.path.join(s, P.MARK), "w"))
     for r in P.GROUP_OF:
-        put(r, 2008, people)
-    open(os.path.join(c, "variables.csv"), "w").write("register,variable\n" + "".join(f"{r},PNR\n{r},KOM\n" for r in P.GROUP_OF))
+        put(r, 2008, people, note=False)
+    open(os.path.join(c, "variables.csv"), "w").write("register,variable\n" + "".join(f"{r},{v}\n" for r in P.GROUP_OF for v in ["PNR", "KOM"] + ([date[r]] if r in date else [])))
+    open(os.path.join(c, "kom.csv"), "w").write("KOM,name\n101,Copenhagen\n")
+    pd.DataFrame({"kom": ["101"], "name": ["Copenhagen"]}).to_stata(os.path.join(s, "kom.dta"), write_index=False, version=118)
+    open(os.path.join(c, "hfaudd_levels.csv"), "w").write("HFAUDD,title\n")
+    open(os.path.join(c, "README.md"), "w").write("made up\n")
     open(os.path.join(c, "._BEF200812.csv"), "w").write("not a CSV")
-    return c, s, put
+    mark()
+    return c, s, put, meta
 
 
 def main():
@@ -118,31 +133,66 @@ def main():
 
     # small folders: a second size, and the cases that must stop
     made = os.path.join(scratch, "small")
-    c1, s1, put1 = small(os.path.join(made, "a"), 1000)
-    c2, s2, _ = small(os.path.join(made, "b"), 2000)
-    v = ["--version", "9.9.9", "--seed", "1"]
+    c1, s1, put1, m1 = small(os.path.join(made, "a"), 1000)
+    c2, s2, _, m2_ = small(os.path.join(made, "b"), 2000)
+    v1, v2 = ["--meta", m1], ["--meta", m2_]
     two = [os.path.join(made, "two"), os.path.join(made, "two_other_order")]
-    codes = [run(c1, s1, two[0], *v, "--all").returncode, run(c2, s2, two[0], *v, "--only-all", "--add").returncode,
-             run(c2, s2, two[1], *v, "--only-all").returncode, run(c1, s1, two[1], *v, "--all", "--add").returncode]
+    codes = [run(c1, s1, two[0], *v1, "--all").returncode, run(c2, s2, two[0], *v2, "--only-all", "--add").returncode,
+             run(c2, s2, two[1], *v2, "--only-all").returncode, run(c1, s1, two[1], *v1, "--all", "--add").returncode]
     test("--add: two sizes in one manifest, in either order", codes == [0] * 4 and open(os.path.join(two[0], "SHA256SUMS")).read() == open(os.path.join(two[1], "SHA256SUMS")).read())
     m2 = json.load(open(os.path.join(two[0], "manifest.json")))
     test("... 18 zips of one size and 2 of the other", Counter(z["size"] for z in m2["files"]) == {"1k": 18, "2k": 2})
     test("... and a size packed as one zip gives that zip", [z["group"] for z in P.zips_for(m2, ["IND"], "2k", "csv")] == ["all"])
+    test("... and the one-file registers say what they cover", m2["sizes"]["1k"]["covers"]["DOD"] == {"variable": "DODDATO", "first": "2008-05-05", "last": "2008-05-05"})
+    test("nothing is left under a temporary name", not [f for f in names(two[0]) if f.endswith(".part")])
 
-    def stops(name, why, *args, out=None):
+    def stops(name, why, *args, out=None, meta=v1):
         o = out or os.path.join(made, "stop")
-        r = run(*args, o, *([] if "sandbox.json" in why else v))
+        before = {f: md5(os.path.join(o, f)) for f in names(o)} if out else {}
+        r = run(*args, o, *meta)
         left = names(o) if os.path.isdir(o) and not out else []
-        test(f"stops: {name}", r.returncode != 0 and why in r.stderr and not left, r.stderr.strip().splitlines()[-1][-110:] if r.stderr else "no message")
+        same = not out or before == {f: md5(os.path.join(o, f)) for f in names(o)}
+        test(f"stops: {name}", r.returncode != 0 and why in r.stderr and not left and same, r.stderr.strip().splitlines()[-1][-110:] if r.stderr else "no message")
     stops("the output folder is not empty", "not empty", c1, s1, out=two[0])
-    stops("version unknown for this number of people", "sandbox.json", c1, s1)
-    stops("Stata files of another build", "different numbers of rows", c1, s2)
-    put1("NEWREG", 2008, 5)
+    stops("no sandbox.json beside the build", "not a finished build", c1, s1, meta=[])
+    stops("the sandbox.json of another build", "describes a build of 2000 people", c1, s1, meta=v2)
+    stops("a seed that is not the build's", "--seed 7", c1, s1, meta=v1 + ["--seed", "7"])
+    stops("Stata files of another build", "made from a build with start 2000", c1, s2)
+    # a Stata folder left from an earlier build of the same size: same rows, other values; then other variables; then a file cut short
+    import pandas as pd, shutil
+    stale = os.path.join(made, "stale")
+    shutil.copytree(s1, stale)
+    note = json.load(open(os.path.join(stale, P.MARK)))
+    note["csv"]["IND200812.csv"] = "0" * 64
+    json.dump(note, open(os.path.join(stale, P.MARK), "w"))
+    stops("Stata files made from other CSVs of the same size", "made from other CSVs", c1, stale)
+    shutil.copy(os.path.join(s1, P.MARK), os.path.join(stale, P.MARK))
+    pd.DataFrame({"pnr": [str(i) for i in range(1000)]}).to_stata(os.path.join(stale, "ind2008.dta"), write_index=False, version=118)
+    stops("a Stata file without one of the CSV's variables", "does not have the variables", c1, stale)
+    shutil.copy(os.path.join(s1, "ind2008.dta"), os.path.join(stale, "ind2008.dta"))
+    whole = open(os.path.join(s1, "bef2008.dta"), "rb").read()
+    open(os.path.join(stale, "bef2008.dta"), "wb").write(whole[:len(whole) // 2])
+    stops("a Stata file cut short", "not a whole Stata file", c1, stale)
+    os.remove(os.path.join(stale, P.MARK))
+    stops("a Stata export that did not finish", "has no stata_of.json", c1, stale)
+    os.rename(os.path.join(s1, "kom.dta"), os.path.join(made, "kom.dta"))
+    stops("no list of municipalities", "has no kom.dta", c1, s1)
+    os.rename(os.path.join(made, "kom.dta"), os.path.join(s1, "kom.dta"))
+    # --add when a zip the manifest lists is no longer what it says: nothing in the folder changes
+    broken = os.path.join(made, "broken")
+    run(c1, s1, broken, *v1)
+    z = [f for f in names(broken, ".zip")][0]
+    open(os.path.join(broken, z), "wb").write(b"broken")
+    stops("--add beside a zip that is not what the manifest says", "missing or not the file it describes", c2, s2, "--add", out=broken, meta=v2)
+    put1("NEWREG", 2008, 5, note=False)
     stops("a register without a group", "belongs to no group", c1, s1)
     os.remove(os.path.join(c1, "NEWREG200812.csv")), os.remove(os.path.join(s1, "newreg2008.dta"))
-    put1("IND", 2009, 5)
-    os.remove(os.path.join(s1, "ind2009.dta"))
+    put1("IND", 2010, 5)
+    stops("a year missing inside a register", "between its first and last year", c1, s1)
+    os.remove(os.path.join(s1, "ind2010.dta"))
     stops("a year in one format only", "same years", c1, s1)
+    os.remove(os.path.join(c1, "IND201012.csv"))
+    stops("fewer register files than sandbox.json says", "not a whole build", c1, s1)
     print("all tests pass" if not BAD else f"{len(BAD)} FAILED: {BAD}")
     sys.exit(bool(BAD))
 

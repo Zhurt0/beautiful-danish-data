@@ -33,13 +33,16 @@ T6B = AMEND["amendments"][0]["test_6b"]
 SEEDS_6B = T6B["seeds"]                                                                                     # the four seeds on which test 6b is judged
 RESULTS_6B = os.path.join(HERE, "planted_6b_results.json")
 SEED = int(re.search(r'VERSION, N0, SEED = "[^"]+", [\d_]+, (\d+)', open(os.path.join(HERE, "generate.py")).read()).group(1))
+PEOPLE = int(os.environ.get("DATAMARK_N") or re.search(r'VERSION, N0, SEED = "[^"]+", ([\d_]+), \d+', open(os.path.join(HERE, "generate.py")).read()).group(1))   # the size the towns are built at, as generate.py reads it
+AT_ONCE = 1 if PEOPLE >= 50_000 else 4   # a build of 50,000 people or more takes most of the memory of an 18 GB machine: one at a time
 
 
 def _build(job):
     scratch, kind, seed, reuse, planted = job
     import seeds
     town = os.path.join(scratch, kind, f"seed_{seed}")
-    if reuse and os.path.exists(os.path.join(town, "data", "sandbox.json")):
+    about = os.path.join(town, "data", "sandbox.json")
+    if reuse and os.path.exists(about) and json.load(open(about)).get("start") == PEOPLE:   # a town of another size is built again
         return True
     os.makedirs(os.path.join(scratch, kind), exist_ok=True)
     if kind == "null":
@@ -54,7 +57,7 @@ def results_6b():
 
 
 def towns(scratch, seeds_, kinds=("null", "planted"), reuse=False, planted=None, for_6b=False):
-    """Build the towns asked for, at most four at a time. Returns {(kind, seed): built without an error}.
+    """Build the towns asked for, at most four at a time (one at a time from 50,000 people). Returns {(kind, seed): built without an error}.
     planted: a planted.json as a dictionary, used in place of sandbox/planted.json (seeds.build).
     A planted town of one of the four seeds of test 6b is built by test 6b only, until 6b has a result for that seed:
     nobody is to see such a town before the test has been run on it (PLANTED_AMENDMENTS.md, Amendment 1)."""
@@ -62,7 +65,7 @@ def towns(scratch, seeds_, kinds=("null", "planted"), reuse=False, planted=None,
     if early:
         sys.exit(f"seeds {early} are kept unseen for test 6b (sandbox/PLANTED_AMENDMENTS.md): run  check_planted.py <scratch> --6b {' '.join(map(str, early))}  first")
     jobs = [(scratch, k, s, reuse, planted) for s in seeds_ for k in kinds]
-    with Pool(min(4, len(jobs))) as p:
+    with Pool(min(AT_ONCE, len(jobs))) as p:
         return dict(zip([(k, s) for _, k, s, _, _ in jobs], p.map(_build, jobs)))
 
 

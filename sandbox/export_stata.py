@@ -3,6 +3,10 @@
 Reads sandbox/out/*.csv (made by generate.py) and writes one .dta per file: lower-case variable names, file names made of
 the register and the year (bef2008.dta), text, numbers and dates stored as in generate.py, and Statistics Denmark's labels
 as variable labels. Each file is read back and compared with the CSV before it is zipped.
+It stops before it touches anything when the CSV folder is not one finished build: no sandbox.json (generate.py writes it
+last), another number of register files or of people than it says, or two CSVs that would become the same .dta.
+The last thing written into the folder of .dta files is stata_of.json: the version, seed and size of the build and the
+SHA-256 of every CSV that was read. package.py packs a Stata folder only with the CSVs it was made of.
 
 Run: python3 sandbox/export_stata.py      (needs pandas)
 
@@ -13,7 +17,8 @@ A build outside the repository: --src (folder of CSVs), --out (folder for the .d
 sandbox.json of that build: types, labels, version), or DATAMARK_STATA_SRC, _OUT, _ZIP, _META and _WORKERS in the
 environment. The number of files and the size of the zip are noted in sandbox.json only for the repository's own folders
 or when --meta is given."""
-import argparse, datetime as _dt, json, os, re, shutil, zipfile
+import argparse, datetime as _dt, hashlib, json, os, re, shutil, sys, zipfile
+from collections import Counter
 from concurrent.futures import ProcessPoolExecutor
 from datetime import datetime
 from multiprocessing import get_context
@@ -72,8 +77,16 @@ def frame(path):
     return df, early
 
 
+def sha256(path):
+    h = hashlib.sha256()
+    with open(path, "rb") as fh:
+        while block := fh.read(1 << 20):
+            h.update(block)
+    return h.hexdigest()
+
+
 def export(job):
-    """One register file: CSV in, .dta out, read back and compared. Runs in a worker; returns the name of the file."""
+    """One register file: CSV in, .dta out, read back and compared. Runs in a worker; returns the names of the two files and the SHA-256 of the CSV."""
     src, out, f = job
     name = f[:-4]
     df, early = frame(os.path.join(src, f))
@@ -90,7 +103,7 @@ def export(job):
     assert len(back) == n_rows and list(back.columns) == [c.lower() for c in cols], f
     first = back.iloc[0, 0], back.iloc[-1, 0]
     assert (str(first[0]), str(first[1])) == (str(df.iloc[0, 0]), str(df.iloc[-1, 0])), f
-    return os.path.basename(target)
+    return os.path.basename(target), f, sha256(os.path.join(src, f))
 
 
 def options():
@@ -113,18 +126,36 @@ def main():
     o = options()
     note = bool(o.meta) or not (o.src or o.out or o.zip)   # a build elsewhere leaves the repository's sandbox.json alone
     meta = o.meta or os.path.join(ROOT, "data", "sandbox.json")
-    load(meta)
     src = o.src or os.path.join(HERE, "out")
     out = o.out or os.path.join(HERE, "out_stata")
+    if not os.path.exists(meta):
+        sys.exit(f"export_stata.py: {meta} is not there, so no build is finished (generate.py writes it last); build again, or give --meta")
+    load(meta)
     zpath = o.zip or os.path.join(ROOT, "files", "sandbox", f"dst-sandbox-v{S['version']}-stata.zip")
-    files = [f for f in sorted(os.listdir(src)) if re.fullmatch(r"[A-Z_]+\d{4,6}\.csv", f)]
+    files = [f for f in sorted(os.listdir(src)) if re.fullmatch(r"[A-Z_]+\d{4}(\d{2})?\.csv", f)]
+    # is the folder the build that sandbox.json describes, and a whole one? Asked before anything is removed.
+    if len(files) != S["n_files"]:
+        sys.exit(f"export_stata.py: {src} has {len(files)} register files and {meta} describes a build with {S['n_files']}: not the same build, or not a finished one (give --meta for a build elsewhere)")
+    twice = sorted(t for t, n in Counter(stata_name(f[:-4]) for f in files).items() if n > 1)
+    if twice:
+        sys.exit(f"export_stata.py: more than one CSV would become {', '.join(t + '.dta' for t in twice)}; a file of another build lies in {src}")
+    first = f"BEF{S['years'][0] - 1}12.csv"
+    with open(os.path.join(src, first), "rb") as fh:
+        people = sum(block.count(b"\n") for block in iter(lambda: fh.read(1 << 20), b"")) - 1
+    if people != S["start"]:
+        sys.exit(f"export_stata.py: {first} has {people} people and {meta} describes a build of {S['start']}: give --meta, the sandbox.json of this build")
     os.makedirs(out, exist_ok=True)
+    mark = os.path.join(out, "stata_of.json")           # removed first and written last: without it the folder is not a finished export
+    if os.path.exists(mark):
+        os.remove(mark)
     for f in os.listdir(out):
         if f.endswith(".dta") and not f.startswith("."):    # on an exFAT drive macOS keeps a ._ file beside each file and removes it with the file
             os.remove(os.path.join(out, f))
     # map() returns the names in the order of the sorted list, whichever process finishes first: the zip's order is fixed
     with ProcessPoolExecutor(o.workers, mp_context=get_context("spawn"), initializer=load, initargs=(meta,)) as pool:
-        done = list(pool.map(export, [(src, out, f) for f in files]))
+        made = list(pool.map(export, [(src, out, f) for f in files]))
+    done, read = [m[0] for m in made], {m[1]: m[2] for m in made}
+    read["kom.csv"] = sha256(os.path.join(src, "kom.csv"))
     # the list of municipalities, with region and Statistics Denmark's group (1 capital ... 5 rural), to merge on kom
     kom = pd.read_csv(os.path.join(src, "kom.csv"), dtype=str, keep_default_na=False)
     kom.columns = [c.lower() for c in kom.columns]
@@ -149,7 +180,7 @@ Variable names are in lower case. Text, numbers and dates are stored the way pub
 dates are Stata daily dates (%td). Variable labels are Statistics Denmark's. The CSV download has the same content,
 with the official dataset names (BEF200812) and upper-case variable names, and lists every variable in variables.csv.
 """
-    with zipfile.ZipFile(zpath, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
+    with zipfile.ZipFile(zpath + ".part", "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
         z.writestr(zipfile.ZipInfo(f"dst-sandbox-v{S['version']}-stata/README.txt", date_time=(2026, 1, 1, 0, 0, 0)), readme, zipfile.ZIP_DEFLATED, 9)
         for name in done:
             path = os.path.join(out, name)
@@ -157,10 +188,15 @@ with the official dataset names (BEF200812) and upper-case variable names, and l
             info.compress_type, info._compresslevel, info.file_size = zipfile.ZIP_DEFLATED, 9, os.path.getsize(path)
             with open(path, "rb") as r, z.open(info, "w") as w:    # from disk, a megabyte at a time
                 shutil.copyfileobj(r, w, 1 << 20)
+    os.replace(zpath + ".part", zpath)
     S["stata"] = {"files": len(done) - 1, "zip_mb": round(os.path.getsize(zpath) / 1e6, 1)}   # register files, without the list of municipalities
     if note:
-        with open(meta, "w") as w:
+        with open(meta + ".part", "w", encoding="utf-8") as w:
             json.dump(S, w, ensure_ascii=False, indent=1)
+        os.replace(meta + ".part", meta)
+    with open(mark, "w", encoding="utf-8", newline="\n") as w:
+        json.dump({"version": S["version"], "seed": S["seed"], "start": S["start"], "csv": read}, w, indent=1)
+        w.write("\n")
     print("Stata files:", len(done), "| zip", S["stata"]["zip_mb"], "MB |", done[0], "...", done[-1])
 
 

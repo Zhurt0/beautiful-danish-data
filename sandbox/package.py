@@ -13,15 +13,23 @@ Dates, order and permissions inside the zips are fixed, so the same input gives 
 zlib: another zlib may compress differently, and then the hashes of the zips differ although the files in them do not).
 
 Run: python3 sandbox/package.py <csv folder> <stata folder> <output folder> [--all | --only-all] [--add] [--jobs 4]
-         [--version V] [--seed S] [--base-url U] [--released D] [--commit C] [--licence L]
+         [--meta M] [--version V] [--seed S] [--base-url U] [--released D] [--commit C] [--licence L]
 
-Version and seed are read from data/sandbox.json when that file describes a build with the same number of people;
-otherwise they must be given. The number of people is counted in the BEF files. --add puts a second size of the same
-version and seed beside the first, in the same folder and the same manifest.
+Version, seed and the number of people come from the build's own sandbox.json, which generate.py writes last: --meta, or
+<csv folder>/../../data/sandbox.json (for sandbox/out that is the repository's data/sandbox.json). Without that file there
+is no finished build and nothing is packed. --version and --seed are only checked against it. --add puts a second size of
+the same version and seed beside the first, in the same folder and the same manifest, after checking that every zip the
+manifest already lists is there with its size and SHA-256.
 Nothing is uploaded: --base-url only writes the address the zips will have (<U>/<name>) into the manifest.
 
-It stops, and writes nothing that looks finished, when a file belongs to no group, when a register or a year exists in one
-format only, when a CSV and its Stata file have different numbers of rows, or when a file changes while it is read.
+It stops, and writes nothing that looks finished, when
+  - the CSV folder is not the build sandbox.json describes: another number of people in the first BEF file, another number
+    of register files, a list (kom, hfaudd_levels, variables, README) missing, a year missing inside a register;
+  - the Stata folder was not made from these CSVs: export_stata.py leaves stata_of.json there with the SHA-256 of every
+    CSV it read, and each must be the hash of the CSV packed here; a .dta is cut short, or its variables are not the
+    lower-cased header of its CSV, or its rows are not the CSV's;
+  - a file belongs to no group, a register or a year exists in one format only, or a file changes while it is read.
+Zips, manifest and SHA256SUMS are written under other names and renamed at the end, SHA256SUMS last.
 
 THE MANIFEST, for a script or an agent that wants only what an exercise needs
 -----------------------------------------------------------------------------
@@ -33,6 +41,9 @@ THE MANIFEST, for a script or an agent that wants only what an exercise needs
  "sizes": {"100k": {"people_at_start": 100000,  people on 31 December of start_year (rows of the first BEF file)
                     "start_year": 2007,
                     "people_at_end": ..., "end_year": 2025,
+                    "covers": {"DOD": {"variable": "DODDATO", "first": "2008-01-02", "last": "2025-12-30"}, ...},
+                                                the registers kept as one file: the smallest and largest value of the
+                                                variable that dates a row (SKOLEAAR for UDFK), since "years" is only a name
                     "municipalities": {"start": {"101": 9735, ...}, "end": {...}}}},   people by municipality code
  "groups": {"income": {"what": "...", "registers": ["IND"], "requires": ["population"]}, ...},
  "registers": {"IND": {"group": "income",
@@ -81,7 +92,9 @@ BASE = "population"
 GROUP_OF = {r: g for g, (_, regs) in GROUPS.items() for r in regs}
 LISTS = {"csv": {"kom.csv", "hfaudd_levels.csv", "variables.csv", "planted_child_penalty.csv"}, "stata": {"kom.dta"}}   # not registers; they go with the population
 NOTES = {"README.md", "README.txt"}
-ONE_FILE = {"DOD", "T_TUMOR", "UDFK"}     # one file for all years, named after the last
+NEEDED = {"csv": {"kom.csv", "hfaudd_levels.csv", "variables.csv", "README.md"}, "stata": {"kom.dta"}}   # a build without them is not whole
+MARK = "stata_of.json"                    # export_stata.py: the CSVs the Stata folder was made of; read, not packed
+ONE_FILE = {"DOD": "DODDATO", "T_TUMOR": "D_DIAGNOSEDATO", "UDFK": "SKOLEAAR"}     # one file for all years, named after the last: the variable that dates a row
 EXT = {"csv": ".csv", "stata": ".dta"}
 STAMP = (2026, 1, 1, 0, 0, 0)             # as in generate.py and export_stata.py
 WARNING = "The sizes are different made-up people, and the quick version is not a part of the full one. Do not combine the two."
@@ -100,7 +113,7 @@ def scan(folder, fmt):
     """The files of one format: a list of dictionaries with file, register, year and group, in a fixed order."""
     found = []
     for f in sorted(os.listdir(folder)):
-        if f.startswith("."):             # the ._ files macOS keeps on an exFAT drive, .DS_Store
+        if f.startswith(".") or (fmt == "stata" and f == MARK):   # the ._ files macOS keeps on an exFAT drive, .DS_Store
             continue
         entry = {"file": f, "path": os.path.join(folder, f), "register": None, "year": None, "group": BASE}
         m = re.fullmatch(r"([A-Za-z_]+?)(\d{4})(\d{2})?" + re.escape(EXT[fmt]), f)
@@ -119,16 +132,62 @@ def scan(folder, fmt):
     for r in ONE_FILE:
         if sum(e["register"] == r for e in found) > 1:
             stop(f"{r} should be a single file")
+    gone = sorted(NEEDED[fmt] - {e["file"] for e in found})
+    if gone:
+        stop(f"{folder} has no {', '.join(gone)}: not a whole build")
     return found
 
 
+def dta_head(path):
+    """Rows and variable names of a Stata file of version 118 or 119, from its header and its map; stops if the file is
+    not as long as its own map says or does not end as a Stata file does (a file cut short, or half written)."""
+    def bad(why):
+        stop(f"{path} is not a whole Stata file of version 118: {why}")
+    with open(path, "rb") as fh:
+        head = fh.read(4096)
+        m = re.match(rb"<stata_dta><header><release>11([89])</release><byteorder>(LSF|MSF)</byteorder><K>", head)
+        if not m:
+            bad("the header is not one")
+        order, wide = "<" if m.group(2) == b"LSF" else ">", m.group(1) == b"9"
+        at = m.end()
+        k = struct.unpack(order + ("I" if wide else "H"), head[at:at + (4 if wide else 2)])[0]
+        n_at, map_at = head.find(b"</K><N>", at), head.find(b"<map>", at)
+        if n_at < 0 or map_at < 0 or len(head) < map_at + 5 + 14 * 8:
+            bad("no row count or no map")
+        rows = struct.unpack(order + "Q", head[n_at + 7:n_at + 15])[0]
+        where = struct.unpack(order + "14Q", head[map_at + 5:map_at + 5 + 14 * 8])
+        size = os.path.getsize(path)
+        if where[13] != size:
+            bad(f"{size} bytes on disk, {where[13]} by its own map")
+        fh.seek(where[12])
+        if fh.read() != b"</stata_dta>":
+            bad("it does not end with </stata_dta>")
+        fh.seek(where[3])
+        if fh.read(10) != b"<varnames>":
+            bad("no variable names where the map points")
+        width = 129
+        names = [fh.read(width).split(b"\0", 1)[0].decode("utf-8") for _ in range(k)]
+    return rows, names
+
+
 def dta_rows(path):
-    """The number of rows, from the header of a Stata file of version 118 or 119."""
-    head = open(path, "rb").read(200)
-    m = re.match(rb"<stata_dta><header><release>11[89]</release><byteorder>(LSF|MSF)</byteorder><K>", head)
-    if not m:
-        stop(f"{path} is not a Stata file of version 118")
-    return struct.unpack(("<" if m.group(1) == b"LSF" else ">") + "Q", head[head.index(b"<N>") + 3:][:8])[0]
+    return dta_head(path)[0]
+
+
+def header(path):
+    with open(path, newline="", encoding="utf-8") as fh:
+        return next(csv.reader(fh))
+
+
+def span(path, variable):
+    """The smallest and the largest value of one variable of a CSV, empty values left out."""
+    lo = hi = None
+    with open(path, newline="", encoding="utf-8") as fh:
+        for r in csv.DictReader(fh):
+            v = r[variable]
+            if v:
+                lo, hi = v if lo is None or v < lo else lo, v if hi is None or v > hi else hi
+    return {"variable": variable, "first": lo, "last": hi}
 
 
 def readme(name, info, group, fmt, entries):
@@ -224,6 +283,9 @@ def registers_of(files):
         if not d["variables"]:
             stop(f"{r} is not in variables.csv")
         d["years"] = sorted(int(y) for y in d["files"]["csv"])
+        holes = sorted(set(range(d["years"][0], d["years"][-1] + 1)) - set(d["years"]))
+        if holes:
+            stop(f"{r}: no file for {holes}, between its first and last year")
         years = {}                             # from the headers: variables.csv does not say when a variable starts
         for e in files["csv"]:
             if e["register"] == r:
@@ -253,21 +315,52 @@ def zips_for(manifest, registers, size, fmt):
     return found
 
 
-def package(csv_dir, stata_dir, out, version=None, seed=None, all_in_one=False, groups=True, add=False, jobs=4, base_url=None, released=None, commit=None, licence=None):
+def same_build(files, stata_dir, S, about):
+    """Stops unless the Stata folder was made from exactly these CSVs: export_stata.py's note of what it read, and each
+    .dta's own header against its CSV. Returns the SHA-256 the note gives for every CSV, compared after the zips are made."""
+    mark = os.path.join(stata_dir, MARK)
+    if not os.path.exists(mark):
+        stop(f"{stata_dir} has no {MARK}: the Stata export did not finish, or is older than this check; run export_stata.py again")
+    made_of = json.load(open(mark, encoding="utf-8"))
+    for k in ("version", "seed", "start"):
+        if made_of[k] != S[k]:
+            stop(f"the Stata folder was made from a build with {k} {made_of[k]} and {about} says {S[k]}")
+    by_key = {(e["register"], e["year"]): e for e in files["csv"] if e["register"]}
+    pairs = [(e, by_key[(e["register"], e["year"])]) for e in files["stata"] if e["register"]]
+    pairs += [(e, c) for e in files["stata"] for c in files["csv"] if (e["file"], c["file"]) == ("kom.dta", "kom.csv")]
+    for e, c in pairs:
+        names, want = dta_head(e["path"])[1], [v.lower() for v in header(c["path"])]
+        if names != want:
+            stop(f"{e['file']} does not have the variables of {c['file']} ({sorted(set(names) ^ set(want)) or 'another order'}): the Stata folder is not of this build")
+    need = {c["file"] for _, c in pairs}
+    if set(made_of["csv"]) != need:
+        stop(f"{MARK} lists other CSVs than the folder holds: {sorted(set(made_of['csv']) ^ need)[:5]}")
+    return made_of["csv"]
+
+
+def package(csv_dir, stata_dir, out, version=None, seed=None, all_in_one=False, groups=True, add=False, jobs=4, base_url=None, released=None, commit=None, licence=None, meta=None):
     here = [os.path.realpath(d) for d in (csv_dir, stata_dir)]
     if os.path.realpath(out) in here:
         stop("the output folder must not be one of the input folders")
+    about = meta or os.path.join(os.path.dirname(os.path.dirname(os.path.realpath(csv_dir))), "data", "sandbox.json")
+    if not os.path.exists(about):
+        stop(f"{about} is not there, so these files are not a finished build (generate.py writes it last); build again, or give --meta")
+    S = json.load(open(about, encoding="utf-8"))
     files = {"csv": scan(csv_dir, "csv"), "stata": scan(stata_dir, "stata")}
     index = registers_of(files)
     bef = sorted((e for e in files["csv"] if e["register"] == "BEF"), key=lambda e: e["year"])
     start, end = people(bef[0]["path"]), people(bef[-1]["path"])
     n = sum(start.values())
-    if version is None or seed is None:
-        about = os.path.join(ROOT, "data", "sandbox.json")
-        S = json.load(open(about, encoding="utf-8")) if os.path.exists(about) else {}
-        if S.get("start") != n:
-            stop(f"data/sandbox.json describes a build of {S.get('start')} people and these files have {n}: give --version and --seed")
-        version, seed = version or S["version"], S["seed"] if seed is None else seed
+    if S["start"] != n:
+        stop(f"{about} describes a build of {S['start']} people and these files have {n}: give --meta, the sandbox.json of this build")
+    registers = sum(1 for e in files["csv"] if e["register"])
+    if S["n_files"] != registers:
+        stop(f"{about} describes a build with {S['n_files']} register files and the CSV folder has {registers}: not a whole build")
+    for said, own, what in ((version, S["version"], "version"), (seed, S["seed"], "seed")):
+        if said is not None and said != own:
+            stop(f"--{what} {said}, and {about} says these files are {what} {own}")
+    version, seed = S["version"], S["seed"]
+    made_of = same_build(files, stata_dir, S, about)
     size = size_tag(n)
     head = {"manifest_version": 1, "name": "Datamark", "version": version, "seed": seed, "released": released, "commit": commit, "licence": licence,
             "doi": None, "not_a_subset": True, "warning": WARNING}
@@ -281,6 +374,10 @@ def package(csv_dir, stata_dir, out, version=None, seed=None, all_in_one=False, 
             stop("--add: the manifest in the output folder differs in " + (", ".join(differ) or "its registers, years or variables"))
         if size in old["sizes"]:
             stop(f"--add: the size {size} is already there")
+        for z in old["files"]:                 # what the manifest already offers must be there, and as it says
+            path = os.path.join(out, z["name"])
+            if not os.path.exists(path) or os.path.getsize(path) != z["bytes"] or sha256(path) != z["sha256"]:
+                stop(f"--add: {z['name']} is listed in the manifest and is missing or not the file it describes; pack that size again in an empty folder")
     elif present:
         stop(f"the output folder is not empty: {out}")
 
@@ -306,29 +403,40 @@ def package(csv_dir, stata_dir, out, version=None, seed=None, all_in_one=False, 
         wrong = sorted(k for k, v in rows.items() if len(v) != 1)
         if wrong:
             stop(f"the CSV and Stata files have different numbers of rows, so they are not of one build: {wrong[:5]}")
+        packed = {c["file"]: c["sha256"] for z in made if z["format"] == "csv" for c in z["contents"]}
+        wrong = sorted(f for f, h in made_of.items() if packed.get(f) != h)
+        if wrong:
+            stop(f"the Stata folder was made from other CSVs than these (SHA-256 in {MARK}): {wrong[:5]}")
+        covers = {r: span(next(e["path"] for e in files["csv"] if e["register"] == r), v) for r, v in sorted(ONE_FILE.items())}
     except BaseException:
         for f in os.listdir(out):
             if f.endswith(".zip.part") and not f.startswith("."):
                 os.remove(os.path.join(out, f))
         raise
-    for z in made:
-        os.replace(os.path.join(out, z["name"] + ".part"), os.path.join(out, z["name"]))
 
     codes = lambda c: {k: c[k] for k in sorted(c)}
-    sizes = {**old["sizes"], size: {"people_at_start": n, "start_year": bef[0]["year"], "people_at_end": sum(end.values()), "end_year": bef[-1]["year"],
+    sizes = {**old["sizes"], size: {"people_at_start": n, "start_year": bef[0]["year"], "people_at_end": sum(end.values()), "end_year": bef[-1]["year"], "covers": covers,
                                     "municipalities": {"start": codes(start), "end": codes(end)}}}
     order = [*GROUPS, "all"]
     manifest = {**head, "sizes": dict(sorted(sizes.items(), key=lambda s: s[1]["people_at_start"])),
                 "groups": {g: {"what": what, "registers": regs, "requires": [] if g == BASE else [BASE]} for g, (what, regs) in GROUPS.items()},
                 "registers": index,
                 "files": sorted(old["files"] + made, key=lambda z: (sizes[z["size"]]["people_at_start"], order.index(z["group"]), z["format"]))}
-    with open(os.path.join(out, "manifest.json"), "w", encoding="utf-8", newline="\n") as fh:
+    with open(os.path.join(out, "manifest.json.part"), "w", encoding="utf-8", newline="\n") as fh:
         json.dump(manifest, fh, ensure_ascii=False, indent=1)
         fh.write("\n")
     sums = {z["name"]: z["sha256"] for z in manifest["files"]}
-    sums["manifest.json"] = sha256(os.path.join(out, "manifest.json"))
-    with open(os.path.join(out, "SHA256SUMS"), "w", encoding="utf-8", newline="\n") as fh:
+    sums["manifest.json"] = sha256(os.path.join(out, "manifest.json.part"))
+    with open(os.path.join(out, "SHA256SUMS.part"), "w", encoding="utf-8", newline="\n") as fh:
         fh.writelines(f"{sums[f]}  {f}\n" for f in sorted(sums))
+    # everything is written: now the names. With --add the old SHA256SUMS goes first, so that at no moment a list of
+    # checksums describes other files than those beside it; the new one comes last and says the folder is whole.
+    if os.path.exists(os.path.join(out, "SHA256SUMS")):
+        os.remove(os.path.join(out, "SHA256SUMS"))
+    for z in made:
+        os.replace(os.path.join(out, z["name"] + ".part"), os.path.join(out, z["name"]))
+    for f in ("manifest.json", "SHA256SUMS"):
+        os.replace(os.path.join(out, f + ".part"), os.path.join(out, f))
     return manifest
 
 
@@ -342,12 +450,13 @@ def main():
     which.add_argument("--only-all", action="store_true", help="only the zips with everything")
     a.add_argument("--add", action="store_true", help="add this size to the manifest already in the output folder")
     a.add_argument("--jobs", type=int, default=4)
+    a.add_argument("--meta", help="the build's sandbox.json (default: <csv folder>/../../data/sandbox.json)")
     a.add_argument("--version")
     a.add_argument("--seed", type=int)
     for o in ("--base-url", "--released", "--commit", "--licence"):
         a.add_argument(o)
     o = a.parse_args()
-    m = package(o.csv_dir, o.stata_dir, o.out, o.version, o.seed, o.all or o.only_all, not o.only_all, o.add, o.jobs, o.base_url, o.released, o.commit, o.licence)
+    m = package(o.csv_dir, o.stata_dir, o.out, o.version, o.seed, o.all or o.only_all, not o.only_all, o.add, o.jobs, o.base_url, o.released, o.commit, o.licence, o.meta)
     for z in m["files"]:
         print(f"{z['name']:58s} {len(z['contents']):4d} files {z['bytes'] / 1e6:8.1f} MB")
     print("written to", o.out)
