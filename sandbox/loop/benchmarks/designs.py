@@ -1,13 +1,12 @@
-"""Four research designs run on a sandbox town as it is. One effect is planted from version 0.12 (the child penalty,
-sandbox/planted.json); the three other designs ask what the town shows by itself.
+"""Four research designs run on a sandbox population as it is. One effect is planted in Datamark 1.0 (the child penalty,
+sandbox/planted.json); the three other designs ask what the population shows by itself.
 
   child_penalty   earnings around the birth of a first child, mothers and fathers (Kleven, Landais and Søgaard 2019)
   firm_movers     wages of people who change workplace, by the pay level of the workplace left and joined (Card, Heining and Kline 2013)
   job_loss        earnings and prescriptions around the loss of a long-held job (Jacobson, LaLonde and Sullivan 1993)
   bunching        the number of wage earners around the top-tax threshold (Chetty, Friedman, Olsen and Pistaferri 2011)
 
-Every event in the town is used (unbalanced panels). Where a threshold from the paper cannot hold in a town of 10,000
-people it is adapted, and the adaptation is written in ADAPTED so the figures can say so."""
+Every event is used (unbalanced panels). Where a threshold from the paper cannot hold in a small population it is adapted, and the adaptation is written in ADAPTED so the figures can say so."""
 import csv, os
 
 import numpy as np
@@ -16,8 +15,8 @@ import pandas as pd
 HERE = os.path.dirname(os.path.abspath(__file__))
 ADAPTED = {
     "child_penalty": "First births 1998-2025, parents aged 20-45 at the birth, each seen in 2008-2025 only (unbalanced). The paper: births 1985-2003, balanced from 5 years before to 10 after.",
-    "firm_movers": "Workplace pay level = mean log hourly wage of the town's other workers there (2 or more main jobs). Movers: 2 years at the old workplace, then 2 at the new. The paper: all co-workers in full establishments.",
-    "job_loss": "Job loss = 3 or more years at a workplace with 5 or more of the town's workers, which then closes or sheds 30% or more, and the worker leaves. Ages 24-54. The paper: 6 or more years of tenure, firms of 50 or more.",
+    "firm_movers": "Workplace pay level = mean log hourly wage of the other workers there (2 or more main jobs). Movers: 2 years at the old workplace, then 2 at the new. The paper: all co-workers in full establishments.",
+    "job_loss": "Job loss = 3 or more years at a workplace with 5 or more workers, which then closes or sheds 30% or more, and the worker leaves. Ages 24-54. The paper: 6 or more years of tenure, firms of 50 or more.",
     "bunching": "Bins of DKK 2,500 (the paper: 1,000), 2008-2024 pooled. Top-tax base approximated: personal income less 8% labour market contribution, plus net capital income above the allowance; no pension deductions.",
 }
 

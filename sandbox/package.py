@@ -26,6 +26,7 @@ Version, seed and the number of people come from the build's own sandbox.json, w
 is no finished build and nothing is packed. --version and --seed are only checked against it. --add puts a second size of
 the same version and seed beside the first, in the same folder and the same manifest, after checking that every zip the
 manifest already lists is there with its size and SHA-256.
+python3 sandbox/package.py --page-copy <output folder>/manifest.json   writes the short copy the page reads, data/datamark-manifest.json.
 Nothing is uploaded: --base-url only writes the address the zips will have (<U>/<name>) into the manifest.
 
 It stops, and writes nothing that looks finished, when
@@ -488,7 +489,24 @@ def package(csv_dir, stata_dir, out, version=None, seed=None, all_in_one=False, 
     return manifest
 
 
+def page_copy(path):
+    """data/datamark-manifest.json: the manifest without the list of files inside each zip, for the page (build.py)."""
+    m = json.load(open(path, encoding="utf-8"))
+    for z in m["files"]:
+        z["n_files"] = len(z.pop("contents"))
+    for d in m["sizes"].values():
+        d.pop("municipalities")
+    m["note"] = "A short copy of the release's manifest.json, made by sandbox/package.py --page-copy: the contents of the zips and the people by municipality are left out."
+    to = os.path.join(ROOT, "data", "datamark-manifest.json")
+    with open(to, "w", encoding="utf-8", newline="\n") as fh:
+        json.dump(m, fh, ensure_ascii=False, indent=1)
+        fh.write("\n")
+    print("written:", os.path.relpath(to, ROOT))
+
+
 def main():
+    if len(sys.argv) == 3 and sys.argv[1] == "--page-copy":
+        return page_copy(sys.argv[2])
     a = argparse.ArgumentParser(description="Pack one build of the sandbox into zips by group of registers, with a manifest and checksums.")
     a.add_argument("csv_dir")
     a.add_argument("stata_dir")
