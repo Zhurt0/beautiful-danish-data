@@ -2083,20 +2083,38 @@ if SANDBOX:   # the Teaching page links to the Datamark download, so it exists o
     NAV_MAIN.append(("teaching.html", "Teaching"))
 SB_CODE = "https://github.com/Zhurt0/beautiful-danish-data/tree/main/sandbox"
 SB_COUNT = {8: "Eight", 9: "Nine", 10: "Ten", 11: "Eleven", 12: "Twelve", 13: "Thirteen", 14: "Fourteen", 15: "Fifteen", 16: "Sixteen", 17: "Seventeen", 18: "Eighteen", 19: "Nineteen", 20: "Twenty"}
-# ---- DRAFT: what the owner has still to confirm, all in this one place ----
-# The names of the two sizes (English, Chinese). They are proposed, not confirmed. Everywhere else the text says "the full version" and "the quick version".
+# The names of the two versions (English, Chinese), and what a release build leaves for this page. All of it has to be of one
+# version; sandbox/README.md, "Run it", has the commands in order.
 DM_FULL, DM_QUICK = ("Datamark 1.0", "Datamark 1.0"), ("Datamark quick", "Datamark 快速版")
 DM_FULL_N, DM_QUICK_N = 100_000, 10_000
-# Where the downloads will live is not decided. While an address is None the page prints a marked placeholder and no link.
-DM_LINKS = {"full": None, "quick": None, "dashboard": None}
-if SANDBOX and SANDBOX["start"] != DM_FULL_N:
-    raise SystemExit(f"data/sandbox.json describes a build of {SANDBOX['start']:,} people; the pages describe the full version of {DM_FULL_N:,}. Put the sandbox.json of a full build there.")
-# How the spread over Denmark came out (sandbox/geo_check.py on the full build), and the people of the municipalities on
-# 31 December 2008, counted from BEF200812 of the same build. Count these again when the build changes.
-_GEO = ROOT / "sandbox" / "geo_results.json"
-SB_GEO = json.loads(_GEO.read_text())["full"] if _GEO.exists() else None
+
+
+def _dm_json(path):
+    f = ROOT / path
+    return json.loads(f.read_text()) if f.exists() else None
+
+
+DM = _dm_json("data/datamark-manifest.json")                                  # package.py --page-copy: names, sizes and addresses of the downloads
+SB_GEO = _dm_json("sandbox/geo_release.json")                                 # geo_check.py --release: the spread over Denmark
+SB_DESIGNS = _dm_json("sandbox/loop/benchmarks/results/published.json")       # run.py --published, then figures.py: the four figures
+SB_PLANT = _dm_json("sandbox/planted_100k/results.json")                      # the planted effect as judged and measured
+if SANDBOX:
+    _v, _bad = SANDBOX["version"], []
+    if (SANDBOX["start"], SANDBOX.get("is_planted")) != (DM_FULL_N, True):
+        _bad.append(f"data/sandbox.json is not the full version of {DM_FULL_N:,} people with the planted effect")
+    if not DM or DM["version"] != _v or not {"100k", "10k"} <= set(DM["sizes"]):
+        _bad.append(f"data/datamark-manifest.json is missing or not the manifest of both sizes of {_v}")
+    elif not DM["sizes"]["100k"]["is_planted"] or DM["sizes"]["10k"]["is_planted"] or not all(z["url"] for z in DM["files"] + DM["other_files"]):
+        _bad.append("data/datamark-manifest.json: the full version must be planted, the quick one not, and every file must have an address")
+    for _d, _f in ((SB_GEO, "sandbox/geo_release.json"), (SB_DESIGNS, "sandbox/loop/benchmarks/results/published.json")):
+        if not _d or [_d.get("build", {}).get(k) for k in ("version", "start", "is_planted")] != [_v, DM_FULL_N, True]:
+            _bad.append(f"{_f} is missing or was not made from the full version of {_v}")
+    if _bad:
+        raise SystemExit("The Datamark pages cannot be built (sandbox/README.md, \"Run it\"):\n  " + "\n  ".join(_bad))
+# The people of the municipalities on 31 December 2008, counted from BEF200812. Count these again when the build changes.
 SB_SMALL = {"largest": 9384, "median": 790, "under100": 3, "under500": 21, "Læsø": 38, "Fanø": 60, "Samsø": 76}
 SB_GEO_REPORT = "https://github.com/Zhurt0/beautiful-danish-data/blob/main/sandbox/GEO_RESULTS.md"
+SB_PLANT_REPORT = "https://github.com/Zhurt0/beautiful-danish-data/blob/main/sandbox/planted_100k/RESULTS.md"
 SB_LIMITS = [
     "{n} registers so far. Hospital visits and housing are not there yet, and firm accounts only in outline.",
     "Unemployment is laid over incomes that were drawn first. The totals follow the published tables, but benefit amounts are not modelled.",
@@ -2114,16 +2132,27 @@ if (_SBL / "scoreboard.json").exists() and (_SBL / "definitions_summary.json").e
     SB_LOOP = {"papers": len(_b), "low": min(_r), "high": max(_r), "defs": _d["definitions"], "computes": _d["computes"],
                "conditions": sum(v["conditions"] for v in _b.values()), "alive": sum(v["conditions_alive"] for v in _b.values())}
 SB_REPORT = "https://github.com/Zhurt0/beautiful-danish-data/blob/main/sandbox/loop/PHASE1.md"
-SB_BENCH = [
-    ("child-penalty", "Earnings of mothers and fathers around the birth of a first child",
-     "A first child. Mothers' earnings fall in the birth year and the next, which is the leave the simulation gives them, and then nearly return."),
-    ("firm-movers", "Wages of people who change workplace, by the pay level of the workplace left and joined",
-     "A new workplace. Moving to a better-paying workplace raises wages no more than moving to a worse-paying one."),
-    ("job-loss", "Earnings and prescriptions around the loss of a long-held job",
-     "A lost job. Earnings do not drop when the job is lost. The slow drift is chance: averaged over 20 populations built with other seeds, earnings move by less than 5%."),
-    ("bunching", "Number of wage earners around the top-tax threshold",
-     "The top-tax threshold. Wage earners do not bunch at it."),
-]
+
+
+def sb_bench():
+    """The four figures: file, text for a screen reader, caption. The numbers are those of the build the figures were drawn from."""
+    D = SB_DESIGNS
+    p, m, l, x = D["child_penalty"], D["firm_movers"]["cells"], D["job_loss"]["earnings"], D["bunching"]
+    k = p["t"].index(10)
+    se = (p["women"]["alpha_se"][k] ** 2 + p["men"]["alpha_se"][k] ** 2) ** 0.5 / p["women"]["counterfactual"][k]
+    pc = lambda v: f"{100 * v:.1f}%".replace("-", "−")
+    return [
+        ("child-penalty", "Earnings of mothers and fathers around the birth of a first child",
+         zh_dyn("A first child. Planted, after Kleven, Landais and Søgaard (2019). Ten years on, the gap between fathers and mothers is {a} (standard error {se}).", {"a": pc(p["penalty_year_10"]), "se": f"{100 * se:.1f}"})),
+        ("firm-movers", "Wages of people who change workplace, by the pay level of the workplace left and joined",
+         zh_dyn("A new workplace. Not planted. The hourly wage changes by {a} on a move from the lowest-paid to the highest-paid quarter of workplaces, and by {b} the other way.", {"a": pc(m["1->4"]["change"]), "b": pc(m["4->1"]["change"])})),
+        ("job-loss", "Earnings and prescriptions around the loss of a long-held job",
+         zh_dyn("A lost job. Not planted. Against three years before the loss, earnings differ by {a} in the year of the loss and by {b} five years later.", {"a": pc(l["delta_share"][5]), "b": pc(l["delta_share"][10])})),
+        ("bunching", "Number of wage earners around the top-tax threshold",
+         zh_dyn("The top-tax threshold. Not planted. The excess mass at the threshold is {b} (standard error {se}).", {"b": f"{x['b']:.2f}".replace("-", "−"), "se": f"{x['b_se']:.2f}"})),
+    ]
+
+
 
 
 SB_NAME = "Datamark"   # the sandbox's own name, with a subtitle in English and in Danish
@@ -2297,26 +2326,103 @@ def sb_firms(S):
 """
 
 
-def dm_link(key):
-    """A download, or the placeholder that stands where it will be while DM_LINKS has no address for it."""
-    what = {"full": DM_FULL, "quick": DM_QUICK, "dashboard": ("The numbers behind the charts", "图表背后的数字")}[key]
-    if DM_LINKS[key]:
-        label = zh_dyn("{what} for Stata", {"what": what[0]}, {"what": what[1]}) if key != "dashboard" else what[0]
-        return f'<a class="dl-btn" href="{DM_LINKS[key]}">{label}</a>'
-    return '<span class="dl-draft">' + zh_dyn("[Draft: download to come: {what}]", {"what": what[0]}, {"what": what[1]}) + "</span>"
+def dm_zip(size, group, fmt="stata"):
+    """The manifest's entry of one download."""
+    return next(z for z in DM["files"] if (z["size"], z["group"], z["format"]) == (size, group, fmt))
+
+
+def dm_file(size, tag):
+    """The manifest's entry of one of the files that are no zip."""
+    return next(z for z in DM["other_files"] if z["size"] == size and z["name"].endswith(f"-{tag}.csv"))
+
+
+def dm_mb(z):
+    mb = z["bytes"] / 1e6
+    return f"{mb:,.0f} MB" if mb >= 10 else f"{max(mb, 0.1):.1f} MB"
+
+
+def dm_button(size, group, en, zh):
+    z = dm_zip(size, group)
+    return f'<a class="dl-btn" href="{z["url"]}">' + zh_dyn("{what} for Stata ({mb})", {"what": en, "mb": dm_mb(z)}, {"what": zh}) + "</a>"
+
+
+def sb_download():
+    """Every download with its size, by group of registers, both versions."""
+    def cell(size, g):
+        return "<td>" + "<br>".join(f'<a href="{z["url"]}">{lab}</a> <span class="muted">{dm_mb(z)}</span>' for lab, z in (("Stata", dm_zip(size, g)), ("CSV", dm_zip(size, g, "csv")))) + "</td>"
+    rows = "".join(f'<tr><td>{e(d["what"])}</td><td>{" ".join(f"<code>{r}</code>" for r in d["registers"])}</td>{cell("100k", g)}{cell("10k", g)}</tr>\n' for g, d in DM["groups"].items())
+    rows += f'<tr><td><b>All of the above</b></td><td></td>{cell("100k", "all")}{cell("10k", "all")}</tr>'
+    base = DM["files"][0]["url"].rsplit("/", 1)[0]
+    more = zh_dyn('The answer to the planted effect is kept apart: <a href="{key}">for each mother and year</a> ({mb}) and <a href="{sum}">summed up</a>. For scripts and AI assistants, <a href="{base}/manifest.json">manifest.json</a> lists what is in every file; <a href="{base}/SHA256SUMS">SHA256SUMS</a> has the checksums.',
+                  {"key": dm_file("100k", "answer-key")["url"], "mb": dm_mb(dm_file("100k", "answer-key")), "sum": dm_file("100k", "planted_child_penalty")["url"], "base": base})
+    return f"""    <section class="section" id="download">
+        <div class="container">
+            <h2 class="section-title">Download</h2>
+            <p class="blurb">Fetch only the registers you need. Every group needs the first one, the population, to add age, sex, municipality or family. Each zip unpacks into a folder of its own; put the files you use together in one folder.</p>
+            <div class="table-wrap">
+            <table class="sb-fit sb-dl">
+                <thead><tr><th>Group</th><th>Registers</th><th>Datamark 1.0</th><th>Datamark quick</th></tr></thead>
+                <tbody>{rows}</tbody>
+            </table>
+            </div>
+            <p class="note">{more}</p>
+        </div>
+    </section>
+"""
+
+
+SB_PLANT_ROWS = {   # row of planted_100k/results.json: (what, the paper's words or number)
+    1: ("Taking part in work, penalty in year 10", "0.130 (Figure 1C, p. 190)"),
+    2: ("Hours of those who work, penalty in year 10", "0.097 (Figure 1B, p. 190)"),
+    3: ("Hourly wage of those who work, penalty in year 10", "0.091 (Figure 1D, p. 190)"),
+    4: ("These three summed, over the penalty in earnings", "1.64 (our sum from Figure 1, p. 190)"),
+    5: ("Change of the penalty from years 3 to 5 to years 8 to 10, mean of seven populations", "&ldquo;very stable&rdquo; (p. 189)"),
+    6: ("Drop in mothers&rsquo; earnings in the birth year", "&ldquo;almost 30 percent&rdquo; (p. 189)"),
+    7: ("Drop in fathers&rsquo; earnings in the birth year", "&ldquo;no visible change&rdquo; (p. 189)"),
+    8: ("Penalty per child in year 10", "&ldquo;7-10 percentage points&rdquo; (p. 191)"),
+    9: ("Fathers in year 10", "&ldquo;essentially unaffected&rdquo; (p. 189)"),
+}
+
+
+def sb_planted():
+    """What is built in on purpose, what it means, and how the results nobody aimed at came out, misses included."""
+    Q, ev = SB_PLANT, SB_PLANT["what_an_event_study_reads"]
+    by_t = {r["event_time"]: r for r in Q["corrections_after_review"]["the_plant_moves_wages_among_women"]["by_event_time"]}
+    scored = [r for r in Q["rows"] if r["scored"]]
+    band = lambda r: r["pass_band"].replace("sum / total between ", "").replace(" and ", " to ").replace("difference ", "")
+    rows = "".join(f'<tr><td>{SB_PLANT_ROWS[r["id"]][0]}</td><td>{SB_PLANT_ROWS[r["id"]][1]}</td><td>{band(r)}</td><td class="num">{r["value"]:.3f}</td><td>{"pass" if r["passed"] else "<b>miss</b>"}</td></tr>'.replace(">-", ">−") for r in scored)
+    n_pass = sum(r["passed"] for r in scored)
+    return f"""    <section class="section" id="planted">
+        <div class="container">
+            <h2 class="section-title">What is planted</h2>
+            <p class="blurb">One effect is in Datamark 1.0 on purpose: the child penalty of <a href="papers.html#kleven2019">Kleven, Landais and Søgaard (2019)</a>. The program lowers what a mother can earn for each child she has, and one number was set so that the long-run penalty in earnings comes out near the paper's {100 * ev['paper']:.1f}%. Datamark quick has nothing planted.</p>
+            <p class="blurb">So you can test whether your code finds an effect that is known to be there. That is all it shows. The people are made up and the effect was written in: nothing in Datamark is evidence about Denmark.</p>
+            <p class="blurb">The effect moves wages between women of the same age and leaves the total as it was. Ten years after a first birth mothers earn {-by_t[10]['percent']:.1f}% less than in the same population without the effect, and women in the year before the birth {by_t[-1]['percent']:.1f}% more. An event study reads a penalty of {100 * ev['penalty']:.1f}% (standard error {100 * ev['standard_error']:.1f}). It lies this close to the paper partly because two errors nearly cancel: with nothing planted, the same code reads {100 * ev['same_event_study_with_the_switch_off']:.1f}%.</p>
+            <h3 class="sb-h3">Results of the same paper that were not aimed at</h3>
+            <div class="table-wrap">
+            <table class="sb-fit">
+                <thead><tr><th>Result</th><th>Paper</th><th>Allowed range</th><th>Datamark 1.0</th><th></th></tr></thead>
+                <tbody>{rows}</tbody>
+            </table>
+            </div>
+            <p class="note">{n_pass} pass and {len(scored) - n_pass} miss. The limits were fixed before the first planted population of this size was built, and the misses were expected. The first row passes by two mothers of 3,360. Two earlier tests with 10,000 people asked whether an event study finds the planted number; both failed and stay failed. The later test that passed asks a narrower question. <a href="{SB_PLANT_REPORT}" target="_blank" rel="noopener">The full record</a> is on GitHub.</p>
+        </div>
+    </section>
+"""
 
 
 def sb_places():
     """How the people are spread over the 98 municipalities, what the smallest ones hold, and what is not as in Denmark."""
-    if not SB_GEO:
-        return ""
     v = {(r["id"], r["year"]): r for r in SB_GEO["rows"]}   # the jobs of "2025" are those of November 2023, the last year of IDAS
     n, t = SB_SMALL, SB_GEO["summary"]
+    other = sorted({r["id"] for r in SB_GEO["rows"] if r["verdict"] == "miss"} - {"work_pairs_filled", "origin_level"})
+    if other:
+        raise SystemExit(f"sandbox/geo_release.json has misses the page does not name: {other}; write them into sb_places() first")
     out_, pairs, o0, o1 = v["work_outside_kom", 2025], v["work_pairs_filled", 2025], v["origin_level", 2008], v["origin_level", 2025]
     return f"""    <section class="section" id="places">
         <div class="container">
             <h2 class="section-title">Spread over Denmark</h2>
-            <p class="blurb">One made-up person stands for about 55 residents. Every municipality gets its published share of people of each age, and people move and travel to work between municipalities as the published tables say: in {out_['data_year']}, {out_['sandbox']:.1f}% of those with a job worked outside the municipality they live in, against {out_['published']:.1f}% in Denmark. Of {sum(t.values())} values tested against limits fixed before the first build, {t['pass']} pass and {t['miss']} miss; the misses are the first two points below. <a href="{SB_GEO_REPORT}" target="_blank" rel="noopener">All the results</a> are on GitHub.</p>
+            <p class="blurb">One made-up person stands for about 55 residents. Every municipality gets its published share of people of each age, and people move and travel to work between municipalities as the published tables say: in {out_['data_year']}, {out_['sandbox']:.1f}% of those with a job worked outside the municipality they live in, against {out_['published']:.1f}% in Denmark. Of {sum(t.values())} values tested against limits fixed before the first build, {t['pass']} pass and {t['miss']} miss; the misses are the first two points below. The <a href="{SB_GEO_REPORT}" target="_blank" rel="noopener">report</a> on GitHub was made before the effect was planted.</p>
             <p class="blurb">Some municipalities have very few people. At the end of 2008 Copenhagen has {n['largest']:,} and the median municipality {n['median']}; {n['under500']} have fewer than 500 and {n['under100']} fewer than 100: Læsø {n['Læsø']}, Fanø {n['Fanø']} and Samsø {n['Samsø']}. Use the small ones to test that your code runs. A number computed for one of them means nothing. In the quick version they are ten times smaller, and Læsø is empty in 2020 and 2021.</p>
             <h3 class="sb-h3">What will not be as in Denmark</h3>
             <ul class="sb-limits">
@@ -2340,10 +2446,10 @@ def build_sandbox():
     rows_all = sum(S["rows"].values())
     stats = [(f"{S['start']:,}", "People at the start"), (f"{S['people_ever']:,}", "People in all"), (str(n_years), "Years"), (str(S["n_files"]), "Files"), (f"{rows_all:,}", "Rows")]
     st = "".join(f"<div><dt>{e(l)}</dt><dd>{v}</dd></div>" for v, l in stats)
-    sizes = zh_dyn("There are two sizes: {full}, with {n_full} people, and {quick}, with {n_quick}, for a fast first run. The files have the same names and variables, but the people are others: never combine the two.",
+    sizes = zh_dyn("There are two versions: {full}, with {n_full} people and one <a href=\"#planted\">planted effect</a>, and {quick}, with {n_quick} people and nothing planted, for a fast first run. The files have the same names and variables, but the people are others: never combine the two.",
                    {"full": DM_FULL[0], "n_full": f"{DM_FULL_N:,}", "quick": DM_QUICK[0], "n_quick": f"{DM_QUICK_N:,}"}, {"full": DM_FULL[1], "quick": DM_QUICK[1]})
-    ver = zh_dyn('Version {version}: {files} Stata files, {mb} MB. The <a href="{code}" target="_blank" rel="noopener">code that makes them</a> is on GitHub.',
-                 {"version": S["version"], "files": S["n_files"], "mb": S["stata"]["zip_mb"], "code": SB_CODE})
+    ver = zh_dyn('Version {version}. <a href="#download">Single registers and CSV files</a> are below. The <a href="{code}" target="_blank" rel="noopener">code that makes them</a> is on GitHub.',
+                 {"version": S["version"], "code": SB_CODE})
     out = head(
         f"{SB_NAME} | Beautiful Danish Data",
         f"{SB_NAME}, the parallel universe of DST's registers: {S['start']:,} made-up people spread over all 98 Danish municipalities, in files shaped like Statistics Denmark's research registers, for writing the first version of code that will then run on the real data.",
@@ -2354,14 +2460,14 @@ def build_sandbox():
     one_in = 10
     born, gone = L["born"][::one_in], L["gone"][::one_in]
     counts = ",".join(str(x) for x in [S["start"]] + [r["population"] for r in S["by_year"]])
-    jump = "".join(f'<a href="#{i}">{e(l)}</a>' for i, l in (("fit", "Next to Denmark"), ("places", "Municipalities"), ("firms", "Jobs and firms"), ("lives", "One person"), ("files", "The files"), ("usage", "What papers use"), ("code", "Against real code"), ("limits", "Limits")) if i != "code" or SB_LOOP)
+    jump = "".join(f'<a href="#{i}">{e(l)}</a>' for i, l in (("download", "Download"), ("planted", "What is planted"), ("fit", "Next to Denmark"), ("places", "Municipalities"), ("firms", "Jobs and firms"), ("lives", "One person"), ("files", "The files"), ("usage", "What papers use"), ("code", "Against real code"), ("limits", "Limits")) if i != "code" or SB_LOOP)
     out += f"""    <section class="hero sb-hero">
         <div class="container hero-grid">
             <div class="hero-text intro">
                 <h2 class="hero-title sb-name" translate="no"><em>{SB_NAME[:4]}</em>{SB_NAME[4:]}</h2>
                 <p class="sb-sub">{e(SB_SUB)}</p>
                 <p class="hero-lead">Datamark is where the first version of your code gets written. The real registers can only be opened on Statistics Denmark's research machines, so Datamark is {S['start']:,} made-up people, spread over all 98 Danish municipalities in proportion to the real population and living through {y0} to {y1}, written out in files with the real dataset names, variable names and codes. Write and test your code here, on your own or with an AI assistant, then take the code to the research machine and run it on the real data.</p>
-                <p class="dl">{dm_link("full")} {dm_link("quick")}</p>
+                <p class="dl">{dm_button("100k", "all", *DM_FULL)} {dm_button("10k", "all", *DM_QUICK)}</p>
                 <p class="muted sb-ver">{sizes}</p>
                 <p class="muted sb-ver">{ver}</p>
                 <dl class="stats sb-stats">{st}</dl>
@@ -2381,6 +2487,7 @@ def build_sandbox():
         </div>
     </section>
 {SB_LIGHTS_JS}"""
+    out += sb_download() + sb_planted()
     # the sandbox next to Denmark: the dashboard, then the older table of single comparisons
     fit = "".join(f'<tr><td>{e(f["what"])}</td><td>{e(f["when"])}</td><td class="num">{f["sandbox"]}{"%" if f["unit"] == "%" else ""}</td><td class="num">{f["denmark"]}{"%" if f["unit"] == "%" else ""}</td></tr>' for f in S["fit"])
     out += f"""    <section class="section" id="fit">
@@ -2388,7 +2495,7 @@ def build_sandbox():
             <h2 class="section-title">How close to Denmark</h2>
             <p class="blurb">Each chart shows the sandbox, counted from its own files, next to Denmark, from Statistics Denmark's published tables. Pick a type of municipality (Statistics Denmark's five groups, from urban to rural) or a region to split the country.</p>
 {sb_dashboard(S)}            <p class="note">{sb_note}</p>
-            <p>{dm_link("dashboard")}</p>
+            <p><a class="dl-btn" href="{dm_file('100k', 'dashboard')['url']}">The numbers behind the charts</a></p>
             <details class="defs sb-more">
                 <summary>More comparisons</summary>
                 <p class="muted">The population starts as a scaled copy of Denmark on 1 January {y0} and then runs on its own. Incomes are in thousand kroner.</p>
@@ -2511,18 +2618,18 @@ def build_sandbox():
               (f"{K['computes']} / {K['defs']}", "Derived variables that compute"), (f"{K['alive']} / {K['conditions']}", "Conditions that fire")]
         kst = "".join(f"<div><dt>{e(l)}</dt><dd>{v}</dd></div>" for v, l in ks)
         figs = "".join(f"""                <figure><a href="files/sandbox/benchmark-{k}.png"><img src="files/sandbox/benchmark-{k}.png" width="1170" height="754" loading="lazy" alt="{e(alt)}"></a><figcaption>{e(cap)}</figcaption></figure>
-""" for k, alt, cap in SB_BENCH)
+""" for k, alt, cap in sb_bench())
         code = f"""    <section class="section" id="code">
         <div class="container">
             <h2 class="section-title">Against real code</h2>
-            <p class="blurb">The test of a sandbox is whether code written for the real registers runs on it. The code that builds the data of {K['papers']} papers on this site was read line by line and checked against the files. It was read, not run. These checks, and the four designs below, were made on earlier versions with 10,000 people (0.9 and 0.7.1) and have not been made again for this one.</p>
+            <p class="blurb">The test of a sandbox is whether code written for the real registers runs on it. The code that builds the data of {K['papers']} papers on this site was read line by line and checked against the files. It was read, not run. These checks were made on version 0.9, with 10,000 people, and have not been made again for this one.</p>
             <dl class="stats sb-stats sb-code">{kst}</dl>
             <p class="blurb">No script runs to its end yet. The usual first stop is a file from before {y0} or a variable under an older name. About half the conditions never fire, because the sandbox has no duplicates, no missing values and none of the odd codes that cleaning code is written for. The next versions work on these gaps.</p>
-            <h3 class="sb-h3">Four designs, nothing planted</h3>
-            <p class="blurb">Four well-known research designs were run on the made-up people as they are. Apart from parental leave around a birth, no effect has been built in, so each should find nothing lasting. If your own code finds an effect, it is chance.</p>
+            <h3 class="sb-h3">Four designs, one planted effect</h3>
+            <p class="blurb">Four well-known research designs were run on Datamark 1.0. The first should find the effect that is planted. No effect has been built in for the other three: what they show is chance, or a side effect of the way the population is made.</p>
             <div class="sb-bench">
 {figs}            </div>
-            <p class="note">The reading of the code is imperfect: in a check of 101 sampled facts 94 were right, and about one in five of the cleaning steps in the code were missed. The <a href="{SB_REPORT}" target="_blank" rel="noopener">full report</a> has the tables and the same figures averaged over 20 populations built with other seeds.</p>
+            <p class="note">The reading of the code is imperfect: in a check of 101 sampled facts 94 were right, and about one in five of the cleaning steps in the code were missed. The <a href="{SB_REPORT}" target="_blank" rel="noopener">full report</a> has the tables, and the same four designs on version 0.6, averaged over 20 populations of 10,000 people built with other seeds.</p>
         </div>
     </section>
 """
@@ -2538,7 +2645,7 @@ def build_sandbox():
             <p class="blurb">{n_reg} registers so far. Open one to see its variables.</p>
             <div class="sb-regs">
 {regs}            </div>
-            <p class="note">Both downloads also list the municipalities with their region and Statistics Denmark's group of municipalities (capital, metropolitan, provincial, commuter or rural). Merge it on <code>KOM</code> to split anything into urban and rural.</p>
+            <p class="note">The population files also list the municipalities with their region and Statistics Denmark's group of municipalities (capital, metropolitan, provincial, commuter or rural). Merge it on <code>KOM</code> to split anything into urban and rural.</p>
         </div>
     </section>
 {usage}{code}    <section class="section" id="limits">
@@ -2575,12 +2682,13 @@ TEACHING = [
             ("Method", "An event study. For each parent, years are counted from the birth of the first child: year 0 is the year of the birth, year &minus;1 the year before. Earnings in each of these years are compared with year &minus;1, for mothers and for fathers apart, after taking out what age and the calendar year explain (equation 1, pp. 187&ndash;188). The child penalty is the gap that opens between fathers and mothers, as a share of what mothers would have earned without the child (equation 2, p. 188)."),
             ("Registers used", "<code>BEF</code>, the population register: who is whose child, dates of birth, sex. <code>IND</code>, the income register: wages of the year before tax (<code>LOENMV_13</code>)."),
             ("Not as in the paper", "The paper has all of Denmark and keeps only parents who are seen in every year from 5 before the birth to 10 after (p. 187). Datamark covers 2008 to 2025, so that rule would leave first births of three years only, too few to tell the effect of the child from age and calendar year. The exercise therefore uses every year it has for each parent. The handout lists the other differences."),
-            ("What to expect", "Not the paper&rsquo;s result, unless the version of Datamark you use says that this result was put into it. A box in the handout says what its version shows and gives numbers to check your code against."),
+            ("What to expect", "In Datamark 1.0, a lasting gap near the paper&rsquo;s 19.4 percent, because it was <a href=\"sandbox.html#planted\">put there on purpose</a>. Finding it says something about the code and nothing about Denmark. A box in the handout gives numbers to check the code against. Datamark quick has nothing planted, so the gap is not there."),
             ("Time", "90 minutes in class, and half a page of writing as homework."),
-            ("You need", "Stata, a first course in regression, and the Datamark download."),
+            ("You need", "Stata, a first course in regression, and two downloads of Datamark 1.0: the population files and the income files, put together in one folder."),
         ],
         "files": [("handout.pdf", "Handout"), ("student.do", "Stata file to complete"), ("solution.do", "Solution in Stata"), ("solution.R", "Solution in R"), ("teacher_notes.pdf", "Notes for teachers, with answers")],
-        "box": "0.12.0-dev",
+        "box": "1.0.0",
+        "groups": [("population", "Data: population", "数据：人口"), ("income", "Data: income", "数据：收入")],
     },
 ]
 
@@ -2597,11 +2705,13 @@ def build_teaching():
         </div>
     </section>
 """
-    data = dm_link("full") + " " + dm_link("quick")
     for n, x in enumerate(TEACHING, 1):
         rows = "".join(f"<div><dt>{label}</dt><dd>{text}</dd></div>" for label, text in x["rows"])
         files = "".join(f'<a class="dl-btn" href="{TEACH_DIR}{x["key"]}/{name}" download>{label}</a>'
                         for name, label in x["files"] if (ROOT / TEACH_DIR / x["key"] / name).exists())
+        if x["box"] != S["version"]:
+            raise SystemExit(f"the handout of {x['key']} is for version {x['box']}, and the files are {S['version']}: run the exercise again and renew its box")
+        data = " ".join(dm_button("100k", g, en, zh) for g, en, zh in x["groups"])
         checks = zh_dyn("The data are the same files as on the Sandbox page. The check numbers in the handout are for version {version}, with {people} people; on any other version or size your numbers will differ.",
                         {"version": x["box"], "people": f"{DM_FULL_N:,}"})
         out += f"""    <section class="section idea" id="{x['key']}">
@@ -2614,7 +2724,8 @@ def build_teaching():
                     {rows}
                 </dl>
             </div>
-            <p class="dl">{files}{data}</p>
+            <p class="dl">{files}</p>
+            <p class="dl">{data}</p>
             <p class="muted">{checks}</p>
         </div>
     </section>
@@ -2622,15 +2733,15 @@ def build_teaching():
     out += f"""    <section class="section" id="course">
         <div class="container">
             <h2 class="section-title">How to use this in a course</h2>
-            <p class="blurb">An exercise fills one session of 90 minutes: about 60 for the code and 20 for the discussion. Students get a handout, a Stata file that loads the data and leaves four steps for them to write, and the Datamark download. The file stops with a message at the first step that is not finished or not right. They hand in their code file, which must run from the raw files to the figure, the figure, and half a page on what they found, how sure they are, and where their steps differ from the paper.</p>
-            <p class="blurb">Run the exercise yourself before class, on the version of Datamark your students will download. The solutions are public, so if you grade the exercise, know that students can find them.</p>
+            <p class="blurb">An exercise fills one session of 90 minutes: about 60 for the code and 20 for the discussion. Students get a handout, a Stata file that loads the data and leaves four steps for them to write, and the two data files. The file stops with a message at the first step that is not finished or not right. They hand in their code file, which must run from the raw files to the figure, the figure, and half a page on what they found, how sure they are, and where their steps differ from the paper.</p>
+            <p class="blurb">Run the exercise yourself before class, on the files your students will download. The solutions are public, so if you grade the exercise, know that students can find them.</p>
         </div>
     </section>
     <section class="section" id="honest">
         <div class="container">
             <h2 class="section-title">What Datamark can and cannot show</h2>
             <p class="blurb">Datamark is made up. Its people, their children, their jobs and their wages are written by a computer program that was given published tables of Statistics Denmark. No data about real people were used.</p>
-            <p class="blurb">An effect is in Datamark only if the program put it there. The <a href="sandbox.html">Sandbox page</a> says what the current version holds. Finding such an effect is a good sign for your code, not proof that it is right. It tells you nothing about Denmark: for that, read the paper.</p>
+            <p class="blurb">An effect is in Datamark only if the program put it there. The <a href="sandbox.html#planted">Sandbox page</a> says what the current version holds. Finding such an effect is a good sign for your code, not proof that it is right. It tells you nothing about Denmark: for that, read the paper.</p>
             <p class="blurb">Datamark is also much smaller than Denmark. An estimate moves by chance, most of all in the quick version of {DM_QUICK_N:,} people, and an effect can be hard to see even when it is there. Saying how sure you are is part of every exercise.</p>
         </div>
     </section>
