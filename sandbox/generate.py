@@ -5,8 +5,8 @@ Nobody in these files exists. The simulation starts from the published age, sex 
 on 1 January 2008 and moves year by year to 2025: people die, are born, move in together, marry, divorce, move between
 municipalities, finish school, earn incomes, hold jobs and are out of work. The rates come from published StatBank tables (calibration.json, made by
 fetch_calibration.py). Where a household lives and where it moves to is decided in where.py, where a workplace lies and where
-somebody finds a job in work_geo.py, both from the published tables in geography.json (fetch_geography.py); a move does not
-change the job. Where no table is used the parameter is marked STYLISED here and listed in README.md.
+somebody finds a job in work_geo.py, both from the published tables in geography.json (fetch_geography.py); somebody
+who moves home keeps the job with the chance the home-to-work table gives (work_geo.keeps_job). Where no table is used the parameter is marked STYLISED here and listed in README.md.
 
 Output: sandbox/out/*.csv, files/sandbox/dst-sandbox-v<version>.zip and data/sandbox.json (for the page). The files carry
 the dataset and variable names of Statistics Denmark's research registers (BEF, UDDA, IND, IDAN, IDAS, IDAP, AKM, LMDB, DOD).
@@ -47,11 +47,17 @@ if N0 < 1000:
     sys.exit(f"DATAMARK_N is {N0}: the sandbox needs at least 1,000 people")
 N_QUICK = 10_000   # up to this size a build is the quick version, above it the full one: the two give out different personal and family numbers
 Y0, Y1 = C["years"]
+# The streams keep a NEW REGISTER from changing the files that were there before. They do not keep the lives apart from
+# where people live, and since the new geography they cannot: a partner is drawn from R with weights that read the two
+# municipalities (WHERE.near in year()), so any change of a number in where.py changes who lives with whom, and through
+# the number of draws that follow, who dies, who is born and what everyone earns. Every number of where.py is therefore
+# part of the population: change one and it is another population, with another null registration.
+# sandbox/loop/geo_streams.py builds twice and prints how much survives a changed number.
 R = random.Random(SEED)
 RX = random.Random(SEED + 2)   # everything added after version 0.1 draws from here, so the people, events and incomes of 0.1 stay the same
 RJ = random.Random(SEED + 3)   # jobs and firms (version 0.3) have their own draws for the same reason
 RL = random.Random(SEED + 4)   # and so do prescriptions (version 0.4)
-RU = random.Random(SEED + 5)   # where people live (version 0.5; from the new geography all its draws are made in where.py)
+RU = random.Random(SEED + 5)   # where people live (version 0.5): the draws of where.py and the date of a yearly move; NOT the partner (R) nor the dates of the other moves (R)
 RV = random.Random(SEED + 6)   # unemployment (version 0.5)
 RN = random.Random(SEED + 7)   # who is without a job at the end of November (version 0.6)
 RI = random.Random(SEED + 16)  # institutions of education (version 0.8); 10 to 15 are the registers of version 0.7
@@ -379,7 +385,7 @@ def new_fam():
 
 class P:
     __slots__ = ("pnr", "sex", "born", "died", "mor", "far", "mom", "dad", "kids", "kom", "bop", "civ", "civd", "partner", "spouse", "aegte",
-                 "home", "fam", "ie", "land", "ez", "level", "path", "perm", "emp", "tr", "se", "own", "cap", "pens", "n", "w", "stb", "hfk", "debt", "inc", "job", "occ", "freg", "inst", "occl", "nonemp", "selfw", "med", "drug", "led", "ledn", "bfl", "w0", "ld")
+                 "home", "fam", "ie", "land", "ez", "level", "path", "perm", "emp", "tr", "se", "own", "cap", "pens", "n", "w", "stb", "hfk", "debt", "inc", "job", "occ", "freg", "inst", "occl", "nonemp", "selfw", "med", "drug", "led", "ledn", "bfl", "w0", "ld", "jobhome")
 
     def __init__(s, sex, born):
         s.pnr, s.sex, s.born, s.died = new_pnr(sex), sex, born, None
@@ -393,6 +399,7 @@ class P:
         s.w = 0.5   # had wages last year: 1 yes, 0 no, 0.5 not known yet
         s.w0, s.ld = 0.5, 0   # planted effect: the same without her own load (the answer key), and this year's load (her children, counted to a maximum)
         s.stb = s.hfk = s.debt = None   # citizenship, source of education and a taste for borrowing, drawn when first needed
+        s.jobhome = None   # the municipality the person lived in when the job was taken, or last kept after a move home
         s.inc = s.job = s.occ = s.occl = s.nonemp = s.selfw = None   # this year's incomes, workplace, occupation, status without work
         s.freg, s.inst = None, {}   # where the birth was registered (FOEDREG_KODE); the institution of each education in progress
         s.med = s.drug = None   # how prone the person is to each type of medicine, and the usual drug of each type
@@ -526,7 +533,7 @@ def move(p, kom, d, y):
     """Move a person and the children living with them."""
     for q in [p] + [k for k in p.kids if k.home is p]:
         WHERE.moved(q, kom, y)   # the shortages of the two municipalities, and the year's count of moves
-        q.kom, q.bop = kom, d
+        q.kom, q.bop = kom, max(d, q.born)   # a child born later in the year than the household's move has lived there since birth
 
 
 def init():
@@ -665,7 +672,7 @@ def init():
     for p in ALL:
         if p.home is None and p.kom is None:
             ms = household(p)
-            k = WHERE.settle(ms, next((q for q in ms[:2] if q.sex == 2), p), Y0 - 1)
+            k = WHERE.settle(ms, next((q for q in ms[:2] if q.sex == 2), p), Y0 - 1, kin=WHERE.kin(ms))
             WHERE.placed(ms, k, Y0 - 1)
             for q in ms:
                 q.kom = k
@@ -842,7 +849,7 @@ def year(y, living):
     # moves between municipalities: one draw per family, at the rate for the identifying person's age and sex, less the
     # moves of the year that have been made already (leaving home, breaking up, moving in together): see where.py
     for p in WHERE.who_moves(y, living):
-        d = rdate(y)
+        d = date(y, 1, 1) + days(RU.randrange((date(y + 1, 1, 1) - date(y, 1, 1)).days))   # from the stream of where people live
         k = WHERE.settle(household(p), p, y, origin=p.kom)
         for q in (p, p.partner):
             if q is not None:
@@ -1238,23 +1245,33 @@ def open_workplaces(jobs_needed, y):
     industries and between municipalities, as in the published tables: each new workplace goes to the industry that is
     furthest below its share, and to the municipality that is furthest below its share of the year's jobs and still
     lacks as many jobs as the workplace has (work_geo.workplace_kom, which also says what happens when none does).
+    The workplaces of 100 or more are spread by themselves: each municipality gets its share of the jobs at large
+    workplaces, so that one large workplace does not take all the jobs of a municipality.
     A workplace of 100 or more has no fixed cap: it is as large as the published average size asks for."""
     sz, sec_n = C["workplace_size"], C["industry"][str(y)]
     secs = [k for k in sec_n if k in DB07]
     tot_s, tot_j = sum(sec_n[k] for k in secs), sum(v["ANSATTE"] for v in sz.values())
     big = sz["130"]["ANSATTE"] / sz["130"]["ARBSTED"]
-    room, by_sec, by_kom = Counter(), Counter(), Counter()
+    room, by_sec, by_kom, big_kom = Counter(), Counter(), Counter(), Counter()
     for w in WPS:
         room[size_class(w.target)] += w.target
         by_sec[w.sec] += w.target
         by_kom[w.kom] += w.target
+        if w.target >= 100:
+            big_kom[w.kom] += w.target
+    more = 1.0   # what the smaller classes get on top when large workplaces could not be opened
     for c in sorted(SIZES, key=lambda c: -SIZES[c][0]):   # the largest first, so they spread over the large industries
         lo, hi = SIZES[c]
-        quota = jobs_needed * sz[c]["ANSATTE"] / tot_j
+        quota = jobs_needed * sz[c]["ANSATTE"] / tot_j * (more if hi else 1.0)
         while room[c] < quota - (lo if hi else big) / 2:   # STYLISED: a large workplace is opened when half an average one is missing
             t = RJ.randint(lo, hi) if hi else int(100 + RJ.expovariate(1 / (big - 100)))   # no fixed cap on a large workplace, and it is not cut to what the year still lacks
-            kom, t = WG.workplace_kom(t, t if hi else big / 2, jobs_needed, by_kom, y, RJ)   # a large one may be cut to the jobs its municipality lacks, not below half an average one
+            kom, t = WG.workplace_kom(t, t if hi else big / 2, jobs_needed, by_kom, y, RJ, None if hi else (big_kom, quota))   # a large one may be cut to the jobs of its size class that its municipality lacks, not below half an average one
+            if kom is None:   # a workplace of 100 or more that no municipality can hold (a small sandbox): its jobs go to the smaller classes, in proportion
+                more = 1 + max(0.0, quota - room[c]) / (jobs_needed - quota)
+                break
             t = t if hi else max(100, t)
+            if not hi:
+                big_kom[kom] += t
             total = sum(by_sec.values()) + t
             sec = max(secs, key=lambda k: sec_n[k] / tot_s * total - by_sec[k] + RJ.random())
             cvr = None
@@ -1364,8 +1381,11 @@ def jobs(y, living):
 
     Somebody who looks for a job draws the municipality of work from the published home-to-work table of the year, from
     the row of the municipality they live in, among the municipalities with a free place, and then a workplace there by
-    its free places (work_geo.choose_workplace). People keep their
-    job when they move home: only a first job, a change of workplace and a closed workplace draw from the table."""
+    its free places (work_geo.choose_workplace). Somebody who has moved home to another municipality keeps the job with
+    the chance the table gives (work_geo.keeps_job: the share of the new home's residents who work in that municipality
+    over the share of the old home's), and otherwise looks for a job from the row of the new home. A place is free for
+    others from the start of the year if its holder leaves before the end of November; no workplace has more main jobs
+    at the end of November than it has places (checked below)."""
     START.clear()
     for w in list(WPS):   # some workplaces close
         if y > Y0 and RJ.random() < CLOSE(w.target):
@@ -1375,33 +1395,55 @@ def jobs(y, living):
     for p in living:
         if p.job is not None and (id(p.job) not in alive or p.inc is None or p.inc["LOENMV_13"] <= 0):
             p.job = None if (p.inc is None or p.inc["LOENMV_13"] <= 0) else p.job   # a closed workplace is handled below as a move
-    open_workplaces(round(len(workers) * 1.02), y)
+    open_workplaces(round(len(workers) * 1.02), y)   # STYLISED: 2 places in 100 more than people with wages, so that somebody who looks finds a free one
     for w in WPS:
         w.staff, w.pay = 0, 0
     for p in workers:
         if p.job is not None and id(p.job) in alive:
             p.job.staff += 1
     places = WG.Places(WPS)   # the open workplaces by municipality, with their free places
-    going = set()   # who looks for a job this year: their places are free before anybody chooses
+    going, when, other = set(), {}, {}   # who looks for a job this year, the day they change, and the row of somebody who moved home
     for p in workers:
-        if p.job is None or id(p.job) not in alive or RJ.random() < SEP(p.age(y)):
+        here = p.job is not None and id(p.job) in alive
+        look = not here or RJ.random() < SEP(p.age(y))
+        if here and not look and p.jobhome is not None and p.jobhome != p.kom:   # moved home since the job was taken or last kept
+            if WG.keeps_job(p.jobhome, p.kom, p.job.kom, y, RJ):
+                LOG[y]["kept_job_after_move"] += 1
+            else:
+                look, other[id(p)] = True, WG.residual(p.jobhome, p.kom, y)
+                LOG[y]["new_job_after_move"] += 1
+        if look:
             going.add(id(p))
-            if p.job is not None and id(p.job) in alive:
-                places.leave(p.job)
+            if here:   # their places are free before anybody chooses; not the place of somebody who leaves after the end of November
+                when[id(p)] = RJ.randint(15, 350)
+                if when[id(p)] <= 334:
+                    places.leave(p.job)
+        p.jobhome = p.kom
     idan, moved = [], 0
     for p in workers:
         occupation(p, y)
         old = p.job
         stay = id(p) not in going
         spells = []
+        if not stay:
+            new = WG.choose_workplace(places, p.kom, old, y, RJ, other.get(id(p)))
+            if new is None:   # every place in the country is taken (a small sandbox in its first year): one place is added
+                LOG[y]["no_place_left"] += 1
+                if id(p) in when:   # they stay where they are
+                    stay = True
+                    if when[id(p)] <= 334:
+                        WG.add_place(places, old)
+                        places.take(old)
+                else:
+                    new = WG.any_workplace(places, p.kom, old, y, RJ)
+                    WG.add_place(places, new)
         if stay:
             spells.append((old, "H", 365))
         else:
-            new = WG.choose_workplace(places, p.kom, old, y, RJ)
             places.take(new)
             p.job = new
             if old is not None:   # a change of workplace during the year: the job held on 30 November is the main one
-                d = RJ.randint(15, 350 if id(old) in alive else 330)   # a workplace that closed was gone before November
+                d = when[id(p)] if id(p) in when else RJ.randint(15, 330)   # a workplace that closed was gone before November
                 spells += [(old, "E", d), (new, "H", 365 - d)] if d <= 334 else [(old, "H", d), (new, "E", 365 - d)]
                 moved += 1
             else:
@@ -1430,6 +1472,7 @@ def jobs(y, living):
             idan.append([p.pnr, w.arbnr, w.cvr, w.lbnr, kind, int(w.db07), p.occ, amount, hours, round(amount / hours, 2), d])
             START[id(idan[-1])] = begin.get(kind, 0)
             WPKOM[w.lbnr] = w.kom
+    LOG[y]["places_added"] = places.added   # a resident drew the home municipality and it was full, or no place was left anywhere
     for p in living:   # the self-employed: a firm of their own
         if p.inc is not None and p.inc["NETOVSKUD_13"] > max(p.inc["LOENMV_13"], 0):
             if p.selfw is None:
@@ -1446,6 +1489,8 @@ def jobs(y, living):
     in_work = {r[0] for r in idan if r[4] in ("H", "S")}   # a job at the end of November, or a firm of their own
     firm_n = Counter(w.cvr for w in WPS if w.staff > 0)
     nov = Counter(r[3] for r in idan if r[4] == "H")
+    over = [(w.lbnr, nov[w.lbnr], w.target) for w in WPS if nov[w.lbnr] > w.target]
+    assert not over, f"{y}: {len(over)} workplaces have more main jobs at the end of November than places, the first {over[0]}"
     idas = sorted([w.lbnr, w.arbnr, w.cvr, w.kom, int(w.db07), nov[w.lbnr], w.pay, min(9, firm_n[w.cvr])] for w in WPS if nov[w.lbnr] > 0)
     akm = []
     for p in living:
@@ -2069,6 +2114,9 @@ def summary(files, living, zpath, conf=None, truth=None, about=None):
     with open(about or os.path.join(ROOT, "data", "sandbox.json"), "w", encoding="utf-8") as fh:
         json.dump(S, fh, ensure_ascii=False, indent=1)
     print(f"people ever: {len(ALL):,} | living at the end: {len(living):,} | files: {len(files)} | zip: {S['zip_mb']} MB | rows: {S['rows']}")
+    jm = {k: sum(LOG[y][k] for y in LOG) for k in ("kept_job_after_move", "new_job_after_move", "places_added", "no_place_left")}
+    print(f"   jobs and moves home, all years: {jm['kept_job_after_move']:,} people kept the job after a move to another municipality, {jm['new_job_after_move']:,} looked for a new one; "
+          f"{jm['places_added']:,} places added to a full workplace, of them {jm['no_place_left']:,} because no place was left in the country")
     for r in S["by_year"][::4] + [S["by_year"][-1]]:
         print("  ", r)
     for f in fit:

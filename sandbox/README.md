@@ -57,17 +57,42 @@ daily dates, and text or numbers as described under "Checked against real code".
 `kom.csv` (`kom.dta`) gives each municipality's group in Statistics Denmark's classification of municipalities
 (`KOMGRP`: 1 capital, 2 metropolitan, 3 provincial, 4 commuter, 5 rural). Merge it on `KOM` to split anything into urban
 and rural. People with more education and higher earnings potential lean towards the groups where education and incomes
-are higher. Employment at the end of November and unemployment follow the published rates of each group and each region.
+are higher. How well that fits is not registered, and it is not exact: in the build of 100,000 the metropolitan group
+has 38.7% with a higher education in 2025 where Denmark has 44.8%, and the gap has grown over the years (29.3%
+against 29.6% in 2008, 33.0% against 37.5% in 2016); disposable
+income in the rural group is 4.6 thousand kr. below the published one on average over the years; the other groups are
+within 2.6 thousand kr. and 1.8 points on average (`GEO_RESULTS.md`, "Education and income by group").
+Employment at the end of November and unemployment follow the published rates of each group and each region.
 
 From the development version 0.12.0 people are placed municipality by municipality (`where.py`): each of the 98
 municipalities gets its published share of every five-year age band in every year (FOLK1A), a household that moves
 goes where the published moves from its municipality go, for its age band (FLY66), all moves between municipalities
 together follow the published rate by sex and age (FLY), and immigrants and descendants live where the published ones
-do (FOLK1C). A new workplace goes to the municipality that is furthest below its published share of jobs, and somebody
+do (FOLK1C). At the start a household is also placed near its closest relatives (parents, children, the other parent
+of a child). A new workplace goes to the municipality that is furthest below its published share of jobs, the
+workplaces of 100 or more spread by themselves so that each municipality has large and small ones, and somebody
 who looks for a job draws the municipality of work from the published home-to-work table of the year, from the row of
-the municipality they live in (PEND100; `work_geo.py`). All of these tables are in `geography.json`
-(`fetch_geography.py`, with each table's address and date). How close the result is to Denmark is measured by
-`geo_check.py` against bands fixed in advance (`GEO_TESTS.md`); every result, pass or miss, is in `GEO_RESULTS.md`.
+the municipality they live in (PEND100; `work_geo.py`). Somebody who moves home to another municipality keeps the job
+with the chance the same table gives, and otherwise looks for a new one from the new home. All of these tables are in
+`geography.json` (`fetch_geography.py`, with each table's address and date). How close the result is to Denmark is
+measured by `geo_check.py` against bands fixed in advance (`GEO_TESTS.md`); every result, pass or miss, is in
+`GEO_RESULTS.md`, with further measures that have no band (`geo_extra.py`). The bands are for 100,000 people. Of the
+138 tested values of the build of 100,000, 132 pass and 6 miss; the six, all said in advance to miss:
+
+| Measure | Year | Sandbox | Denmark | Band at 100,000 |
+|---|---|---|---|---|
+| Pairs of different municipalities with at least one commuter, of 9,506 | 2008 | 2,642 | 8,159 | 7,262 to 9,056 |
+| Pairs of different municipalities with at least one commuter, of 9,506 | 2016 | 2,754 | 8,245 | 7,337 to 9,153 |
+| Pairs of different municipalities with at least one commuter, of 9,506 | 2025 (jobs 2023) | 2,907 | 8,426 | 7,494 to 9,358 |
+| Denmark as a whole, share of immigrants and descendants, % | 2008 | 6.9 | 9.5 | 8.3 to 10.8 |
+| Denmark as a whole, share of immigrants and descendants, % | 2016 | 6.6 | 12.9 | 11.3 to 14.5 |
+| Denmark as a whole, share of immigrants and descendants, % | 2025 | 6.2 | 16.8 | 14.7 to 18.8 |
+
+The first build with the new geography missed six more, all about where people work after 2008 (51.0% and 54.6%
+worked outside the home municipality in 2016 and 2023 against 43.1% and 44.7% in Denmark, 14.4% and 16.1% across a
+region border against 9.2% and 9.8%, and the correlation of the flows between municipalities was 0.976 and 0.974
+against floors of 0.977 and 0.980). Those builds were never published. After the review the same six are 41.8% and
+44.4%, 8.7% and 9.7%, 0.9901 and 0.9900.
 `files/sandbox/dst-sandbox-v0.12.0-dev-dashboard.csv` holds the yearly rates shown on the page (unemployment, employment,
 income, births, deaths, marriages, age and education), for the sandbox and for Denmark, by group and by region.
 
@@ -194,30 +219,58 @@ This is a check of names, types and values. No package's code has been run on th
   function.
 - Jobs and firms: no hours table behind the paid hours, and no link between a person's occupation and the industry of
   the workplace. Firms have no accounts.
-- Where people work: people keep their job when they move home; only a first job, a change of workplace and a closed
-  workplace draw from the home-to-work table. So the share who work outside the home municipality, and across a region
-  border, drifts above the published one after 2008 (the numbers are in `GEO_RESULTS.md`). A job knows no distance
-  beyond the published table. An industry has no map: the industry of a workplace is drawn for the country. A second
-  job is at any workplace in the country. Work outside Denmark is left out. Most pairs of a home and a work
-  municipality are empty in any year: do not use pair flows. A municipality is drawn only if it has a free place, so
-  people who live where the table sends more workers than there are places work outside a little more often than the
-  table says. A workplace of 100 or more that opens after 2008 can put its municipality above its share of jobs for a
-  few years. Set by hand: a workplace of 100 or more is opened when half a published average one is missing, and is
-  not cut below half an average one.
+- Where people work: somebody who moves home to another municipality keeps the job with the chance min(1, b/a), where
+  a and b are the shares of the old and the new home's employed residents who work in the job's municipality in the
+  published table; otherwise they look for a job from the new home. Nobody moves because of a job. In the build of
+  100,000, 13,297 people kept the job after such a move over the 18 years and 31,759 looked for a new one. A resident
+  who draws the home municipality always gets a job there: if every place is taken, a workplace there gets one place
+  more (4,790 places in 18 years at 100,000, about 5 in 1,000 jobs a year). Another municipality is drawn only if it
+  has a free place. A job knows no distance beyond the published table. An industry has no map: the industry of a
+  workplace is drawn for the country. A second job is at any workplace in the country. Work outside Denmark is left
+  out. Most pairs of a home and a work municipality are empty in any year (the three misses above): do not use pair
+  flows. A municipality with few employed residents is noise: on Bornholm 5.6% of 305 employed residents work off the
+  island in 2023 (published 6.4%), on Ærø 2.0% of 50 (12.4%), on Fanø 60.9% of 23 (47.6%).
+- Workplaces of 100 or more: each municipality should have its published share of all jobs also of the jobs at large
+  workplaces. A large workplace that fits in no municipality by that rule goes only where it is at most a third of
+  the municipality's published jobs and the large workplaces together stay within half of them; one that fits nowhere
+  is not opened, and its jobs go to smaller workplaces. At 100,000 people 34.3% of the main November jobs of 2023 are
+  at workplaces of 100 or more (Denmark 36.0%), 62 of the 98 municipalities have one, and in the four municipalities
+  with the most jobs the share is 43.7%. One workplace has more than half of a municipality's jobs only on Fanø and
+  Læsø (14 and 13 jobs in 2023); in the first build with the new geography that was so in 20 municipalities. THE SIZE OF A
+  WORKPLACE BY MUNICIPALITY IS NOT USABLE BELOW ABOUT 100,000 PEOPLE: at 10,000 only two municipalities can hold a
+  workplace of 100 by these rules, 8.1% of jobs are at such workplaces (3 workplaces), there are 7.3 jobs per
+  workplace against 10.4 in Denmark, and in 33 small municipalities one workplace has more than half of the jobs.
+  Set by hand: the third and the half; a workplace of 100 or more is opened when half a published average one is
+  missing, and is not cut below half an average one; the workplaces have 2 places in 100 more than there are people
+  with wages. Large workplaces are smaller than in Denmark: 93 of them hold the 34.3%, 193 jobs each on average,
+  where the published average is 270.
 - Who is without a job at the end of November is a guess: people unemployed for more of the year and people who earned
   less than a year's pay come first. Their days and hours in the job are cut to fit; there are no dated spells.
 - Unemployment is laid over incomes that were drawn first. Who is unemployed is a guess: people with public transfers
   and less than a full year's wages, more often those unemployed the year before. Benefit amounts are not modelled,
   there are no dated spells, and time in activation is given to a random part of the unemployed.
-- Where people live: incomes do not depend on the place itself, only on who settles there. Children change
-  municipality more often than the published rate for their age, because they follow the adults. A move never knows
-  the job, the school or the family it leaves. The table of moves between municipalities is a sum over several years,
+- Where people live: incomes do not depend on the place itself, only on who settles there. Children follow the
+  adults; every member of a household that moves is counted against the published rate of his or her own age band
+  (in 2020 to 2025 children under 18 are 12.3% of the changes of municipality, and 13.5% of the published moves).
+  Relatives: at the start a household is placed near its parents, children and a child's other parent, by how many
+  people move between the two municipalities in the published table. No published figure on how far relatives live
+  from each other is used; the repository has none. At 100,000 people, of the adults aged 25 to 34 who do not live
+  with their mother, 19.8% live in her municipality on 31 December 2008 and 48.2% in another region (3.2% and 76.5%
+  when relatives were placed as strangers, as before the review). A move never knows the school or the family it
+  leaves, so this fades: among those aged 35 to 49 it is 18.5% and 50.3% in 2008 and 8.0% and 59.4% in 2025. Do not
+  study how far relatives live from each other. The table of moves between municipalities is a sum over several years,
   so the fall from 2008 to 2025 in the share of moves that cross a region border is not followed. Nobody immigrates, so
   the share of immigrants and descendants is below Denmark's and falls; only where they live is steered. A small
   municipality has very few people (the fewest are printed in `GEO_RESULTS.md`): use it to test that code runs, a
   number computed for it means nothing. Nobody lives on Christiansø, which is in no municipality.
-- Set by hand in where people live (`where.py`, each marked STYLISED there): two strengths, 1.2 and 6.5, so that
-  education and income differ between the groups of municipalities about as much as in the published tables; a
+- Every number in `where.py` is part of the population. A partner is drawn with weights that read where the two
+  live, so changing one number there changes who lives with whom and, through the random draws that follow, who dies
+  and what everyone earns: in a build of 10,000, after the scale of a shortage was changed from 0.5 to 0.6, 116 of 1,835
+  deaths and 2,358 of 8,187 wages of 2008 were the same (`loop/geo_streams.py` repeats the test). The numbers are
+  therefore frozen before a null registration of the planted effect; a change is a new population.
+- Set by hand in where people live (`where.py`, each marked STYLISED there): two strengths, 1.2 and 6.5, for how
+  much education and income differ between the groups of municipalities (unchanged from version 0.5; how the result
+  compares with the published tables is said under "Urban and rural"); a
   municipality that is short of people of a household's ages is more likely to be chosen, by e for every "scale" it is
   short, a scale being 0.5 times the square root of the people the cell should have and at least 1 person, and no
   shortage counts for more than 3 scales; a move draws its region first, and the first scale of a region's shortage
@@ -225,8 +278,11 @@ This is a check of names, types and values. No package's code has been run on th
   immigrants and descendants towards the municipalities where they are common is proportional (power 1); a partner in
   the same municipality is 3 times as likely as one in the nearest other municipality; no household's chance of moving
   in the yearly draw is above 0.9; 45% of those who leave home and 25% of those who break up go to another
-  municipality. Choices with no number: the yearly draw is per household, the destination follows the age band of the
-  identifying person, and the region is drawn before the group of municipalities.
+  municipality; three floors that keep a weight above nothing (two municipalities between which the table has no
+  move are a millionth as near as the nearest pair of the row; a municipality without immigrants or descendants
+  counts as a millionth of the country's share; an education level held by less than 0.05% of a group counts as
+  0.05%). Choices with no number: the yearly draw is per household, the destination follows the age band of the
+  identifying person, the region is drawn before the group of municipalities, and relatives count at the start only.
 - Numbers of the quick and the full size: a build of up to 10,000 at the start gives personal numbers whose third
   digit is 0 and family numbers that start with 1; a larger build gives 1 to 9 and 2 to 9. The two sizes are different
   people: never combine them. Workplace, firm, pension contract, loan, property and case numbers are not kept apart in
@@ -364,10 +420,10 @@ This is a check of names, types and values. No package's code has been run on th
   follows the documentation of `t_tumor`.
 - Industry codes: jobs are spread over DB07's 19 sections as in the published table of employees; within a section
   every industry code is equally likely, so small industries have too many jobs and large ones too few. A workplace
-  keeps its industry, and one large workplace is several per cent of a small town's jobs, so a section can lie two or
-  three percentage points from its published share: education does in the published town.
-- Large workplaces: about 31% of jobs are at workplaces with 100 or more jobs, against 36% in Denmark, on average over
-  towns built with other seeds. The published town of 0.6 happened to lie at 35%.
+  keeps its industry, and one large workplace is several per cent of the jobs of a build of 10,000, so a section can
+  lie two or three percentage points from its published share.
+- Large workplaces: see "Workplaces of 100 or more" above (34.3% of jobs at 100,000 people, 8.1% at 10,000, against
+  36.0% in Denmark).
 - Many variables of the real registers are missing, and so are all other registers.
 
 ## What decides the next variables
@@ -382,6 +438,12 @@ for and does not find (`sandbox/loop/gaps.csv`), where the variable is in Statis
 ## Versions
 
 - 0.12.0-dev (development, not released): the new geography described under "Urban and rural". Every file changed.
+  After a review of the first build (23 December 2026) every file changed again: somebody who moves home keeps the job
+  only with the chance the home-to-work table gives; a resident always finds a job in the home municipality when the
+  table sends them there; workplaces of 100 or more are spread over the municipalities by themselves; relatives start
+  near each other; every member of a household counts against the published moves of his or her own age;
+  `BOP_VFRA` of a child is never before `FOED_DAG` (in the files of 0.11.1 it was for 104 children, an older fault);
+  no workplace has more main November jobs than places.
   Also: a property number (`EJDNR` in `REAL`) no longer belongs to two loans; the cancer register finds the person of a
   tumour by trial instead of a walk through everyone, with the same chances; the size is set with `DATAMARK_N`. With
   the planted effect switched off the files are no longer those of 0.11.1 (`GEO_NOTE.md`).

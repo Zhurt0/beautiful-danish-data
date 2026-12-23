@@ -35,3 +35,22 @@ That changes every register file, at every size, on purpose.
   of 0.11.1 and were not replaced. The name and number of the release are the owner's to confirm.
 - `calibrate_planted.py` and `measure_planted.py` were not changed; they build planted towns and must not be run
   before the new registration.
+
+## After the review (23 December 2026, commit "Geography: fixes after review")
+
+The first build with the new geography was reviewed and the generator was changed again (the list is in
+`GEO_RESULTS.md`, "What the review changed"). What that means for this note:
+
+- **Every register file changed once more.** The files of the commit above (`e926e37`) were never published; the
+  candidates kept from it were replaced. With the switch off, a build of 10,000 people with the generator of this
+  commit gives 295 CSVs of which 292 differ from `null_md5.json`; the same three lists are the same (measured on
+  `sandbox/out` on 23 December 2026, seed 20080101). Points 1 to 3 above stand as written.
+- **`sandbox/out` and `sandbox/out_stata` are now a build of this commit's generator** (10,000 people, version
+  `0.12.0-dev`), and `data/sandbox.json` in the working folder describes it. The page of the site was not built from
+  it (`build.py` was not run), `data/sandbox.json` was not committed, and `files/sandbox` in git still holds the
+  released 0.11.1. Until this commit `sandbox/out` still held the files of 0.11.1, so the results of the first build
+  could not be checked against it.
+- **Every number in `where.py` is part of the population.** A partner is drawn with weights that read where the two
+  live, so a changed number there is another population (`sandbox/loop/geo_streams.py` measures it: at 10,000
+  people, after `SHORT_SD` 0.5 -> 0.6, 5 of 295 files, 116 of 1,835 deaths and 2,358 of 8,187 wages of 2008 are the
+  same). The numbers of `where.py` and `work_geo.py` must be frozen before the md5 of a new null build is registered.

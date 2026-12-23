@@ -22,6 +22,12 @@ WHAT IT DOES
    is drawn first, by the sum of the weights of its municipalities, then the municipality inside the group.
    The starting population is placed household by household in this way; there the shortage of a cell is counted
    against the people placed so far, so that every municipality fills at the same pace.
+   At the start a household is also drawn near its closest relatives who have a municipality already (kin(): the
+   parents and the children of its adults, and the other parent of a child in it): the weight is multiplied by the
+   nearness of 5 below, the mean over those relatives. No published table of how far relatives live from each other
+   is used: the only numbers in it are the table of moves and TOGETHER_SAME. Measured at 30,000 people: of the adults
+   who do not live with their mother, 18 to 21 in 100 start in her municipality and 44 to 53 in another region
+   (2 to 3 and 76 to 78 when relatives are placed as strangers, as before the review of 23 December 2026).
 
 2. Moves have a distance. When a household leaves a municipality, base is instead the published row of that
    municipality in FLY66: the moves from it to every other municipality by people in the age band of the head, in the
@@ -41,7 +47,9 @@ WHAT IT DOES
    A household whose municipality has too many people of its ages (or of its origin) leaves with a chance of
    LEAVE_SHARE times the share that is too many; the rest of the expected moves is shared among all households in
    proportion to the mean of the published rates of their members, each at their own age and sex, and less where the
-   municipality is short of them. Children move with their household.
+   municipality is short of them. Children move with their household, and every member of a household that moves
+   is counted in his or her own age band, the children too (until the review of 23 December 2026 both adults were
+   counted in the band of the identifying person and the children not at all): who_moves() says how.
 
 4. Origin on the map. For the members of a household who are immigrants or descendants, a municipality's weight is
    also multiplied by how much more common immigrants and descendants are there than in the country (FOLK1C of the
@@ -65,12 +73,20 @@ STYLISED (set by hand, no table behind them; for the README):
                          municipality (FLY66 has no moves inside a municipality to say what it should be)
     MOVE_CAP = 0.9       no household's chance of moving in the yearly draw is above this
     EDU_PULL = 1.2, INC_PULL = 6.5   the education and income tilt of the groups, unchanged from version 0.5
+    1e-6 (twice)         floors that keep a weight above nothing: in setup(), the nearness of two municipalities between
+                         which the table has no move is a millionth of the largest nearness of the row; in need_table(), a
+                         municipality without a single immigrant or descendant counts as a millionth of the country's share
+    0.05 (in edu_tilt)   a group of municipalities or the country with less than 0.05 per cent of people at an education
+                         level counts as 0.05 per cent, so that the ratio of the two is never a division by nothing
 Also by hand, in generate.py as before: 45% of those who leave home and 25% of those who break up go to another
 municipality. Choices of the model with no number: the yearly draw is per household; the destination is chosen by the
-age band of the identifying person; surplus is what asks a household to leave; the region is drawn before the group.
+age band of the identifying person; surplus is what asks a household to leave; the region is drawn before the group;
+relatives count at the start only, and all of them alike.
 
 Not as in Denmark, for the README: children change municipality more often than the published rate for their age
-(they follow the adults); a move never knows the job, the school or the family it leaves; the rows of FLY66 are sums
+(they follow the adults, although they are now counted: see moves by age in GEO_RESULTS.md); a move never knows the
+school or the family it leaves, so relatives who start near each other drift apart over the years (for the job see
+work_geo.keeps_job); the rows of FLY66 are sums
 over six years, so the fall in the share of moves that cross a region border from 2008 to 2025 is not followed; no
 moves inside a municipality, no addresses, no parishes; nobody lives on Christiansø (no municipality)."""
 import json, math, os
@@ -80,6 +96,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SHORT_FLOOR, SHORT_SD, CLIP, REGION_FREE = 1.0, 0.5, 3.0, 1.0
 ORIGIN_PULL, TOGETHER_SAME, MOVE_CAP, LEAVE_SHARE = 1.0, 3.0, 0.9, 0.5
 EDU_PULL, INC_PULL = 1.2, 6.5
+FIT_ROUNDS = 30                            # rounds of the fitting in who_moves(); a setting of the arithmetic, not of the model
 NB = 19                                    # five-year age bands; 90 and over together
 BAND = lambda a: min(a // 5, 18)
 MOVE_FROM = (0, 18, 21, 25, 30, 40, 50, 67)   # the first age of each of FLY66's age bands as geography.json keeps them
@@ -210,9 +227,21 @@ def surplus(i, bands, foreign):
     return s + (foreign * over(S["fshare"][i] * S["fall"], S["fhave"][i]) if foreign else 0.0)
 
 
-def settle(ms, head, y, origin=None):
+def kin(ms):
+    """Where the closest relatives of the household ms live who are not in it and have a municipality already: the
+    parents and the children of its adults, and the other parent of a child in it. For settle() at the start."""
+    inside, idx, out = set(map(id, ms)), S["idx"], []
+    for q in ms:
+        for r in [q.mom, q.dad] + (q.kids if q.home is None else []):
+            if r is not None and r.kom is not None and id(r) not in inside:
+                out.append(idx[r.kom])
+    return out
+
+
+def settle(ms, head, y, origin=None, kin=None):
     """A municipality for the household ms. Without origin: a household that is placed for the first time. With
-    origin: a household that leaves that municipality, and goes to another one."""
+    origin: a household that leaves that municipality, and goes to another one. kin: the municipalities of relatives
+    who are placed already (kin()); the household is then drawn near them, by the nearness near() uses."""
     g, n = S["g"], S["n"]
     assert S["y"] == y, "need_table() has not counted this year"
     bands = [BAND(q.age(y)) for q in ms]
@@ -230,6 +259,9 @@ def settle(ms, head, y, origin=None):
     oratio, grp = S["oratio"], S["grp"]
     tilt = {gr: edu_tilt(y, gr, head) for gr in g.GROUPS}
     fixed = [base[i] * tilt[grp[i]] * (oratio[i] ** foreign if foreign else 1.0) for i in range(n)]   # what the tables say about this household
+    if kin:   # near the relatives: the mean over them of how many people move between their municipality and this one, per person living here
+        nr = S["near"][y]
+        fixed = [x * sum(nr[k][i] for k in kin) / len(kin) for i, x in enumerate(fixed)]
     among = range(n)
     if origin is not None:   # the region first: by the published row, and by what the region as a whole is short of
         rw = [sum(fixed[i] for i in S["within"][r]) * math.exp(rpull(r)) for r in S["regions"]]
@@ -284,33 +316,53 @@ def near(w, m, y):
 def who_moves(y, living):
     """The households that move to another municipality in the yearly draw, by their identifying person (a single
     person, or the woman of a couple). In each age band of the table of moves: the people expected to move at the
-    published rate, less those who moved already this year (left home, broke up, moved in with a partner). A household
-    whose municipality has too many people of its ages or its origin leaves with a chance of LEAVE_SHARE times the
-    share that is too many (less, if that alone would be more moves than expected); what is left of the expected moves is shared among
-    all households in proportion to the mean of the published rates of their members, each at their own age and sex
-    (so a family with children moves less than a couple without), less where the municipality is short of their ages."""
+    published rate, less those who moved already this year (left home, broke up, moved in with a partner). That is the
+    band's room, and every member of a household that moves is counted against the room of his or her own band, the
+    children too. A household whose municipality has too many people of its ages or its origin leaves with a chance of
+    LEAVE_SHARE times the share that is too many (less, if in one of its members' bands that alone would be more moves
+    than there is room for). What is left of the room is shared among all households: a household's chance is the mean
+    of the published rates of its members, each at their own age and sex (less where the municipality is short of
+    their ages), times a factor for each member's age band (the geometric mean over the members). The eight factors are
+    found by iterative proportional fitting, so that the expected number of movers of every band is its room where
+    that is possible: a family with children moves less than a couple without because the children's rate is lower,
+    and less again if the children's band has little room left."""
     g, idx = S["g"], S["idx"]
     assert S["y"] == y, "need_table() has not counted this year"
+    nb = len(MOVE_FROM)
     expected = Counter()
     for p in living:
         a = p.age(y)
         expected[MB(a)] += g.move_rate(y, p.sex, a)
-    heads, asked, pushed = [], Counter(), Counter()
+    heads, pushed = [], [0.0] * nb
     for p in living:
         if p.home is None and (p.partner is None or p.sex == 2):
-            a = p.age(y)
             ms = [p] + ([p.partner] if p.partner is not None else [])
-            adults = len(ms)
-            ms += [k for q in ms[:adults] for k in q.kids if k.home is q]
+            ms += [k for q in ms[:2] for k in q.kids if k.home is q]
             i, bands = idx[p.kom], [BAND(q.age(y)) for q in ms]
             r = sum(g.move_rate(y, q.sex, q.age(y)) for q in ms) / len(ms) * math.exp(-max(0.0, pull(i, bands)))
             s = LEAVE_SHARE * surplus(i, bands, sum(q.ie != 1 for q in ms) / len(ms))
-            c = MB(a)
-            heads.append((p, r, s, c))
-            asked[c] += r * adults
-            pushed[c] += s * adults
-    room = {c: max(0.0, expected[c] - S["moved"][c]) for c in range(len(MOVE_FROM))}
-    push = {c: min(1.0, room[c] / pushed[c]) if pushed[c] else 0.0 for c in room}          # never more moves than the published rate gives
-    left = {c: (room[c] - push[c] * pushed[c]) / asked[c] if asked[c] else 0.0 for c in room}
-    left[0] = push[0] = 1.0   # a child with no parent at home moves at the plain rate; children at home follow their household
-    return [p for p, r, s, c in heads if g.RU.random() < min(MOVE_CAP, r * left[c] + s * push[c])]
+            sig = [0] * nb
+            for q in ms:
+                sig[MB(q.age(y))] += 1
+            heads.append((p, r, s, tuple(sig)))
+            if s:
+                for c in range(nb):
+                    pushed[c] += s * sig[c]
+    room = [max(0.0, expected[c] - S["moved"][c]) for c in range(nb)]
+    push = [min(1.0, room[c] / pushed[c]) if pushed[c] else 0.0 for c in range(nb)]          # never more moves than the published rate gives
+    asked = Counter()                                                                        # the households of each mix of age bands: the sum of their rates
+    for p, r, s, sig in heads:
+        asked[sig] += r
+        if s:
+            f = min(push[c] for c in range(nb) if sig[c])
+            for c in range(nb):
+                room[c] -= s * f * sig[c]
+    room = [max(0.0, x) for x in room]
+    lam = [1.0] * nb
+    sigs = [(sig, sum(sig), rs) for sig, rs in asked.items()]
+    for _ in range(FIT_ROUNDS):
+        for c in range(nb):
+            got = sum(rs * sig[c] * math.prod(lam[d] ** (sig[d] / m) for d in range(nb) if sig[d]) for sig, m, rs in sigs if sig[c])
+            lam[c] = lam[c] * room[c] / got if got > 0 else 0.0
+    fac = {sig: math.prod(lam[d] ** (sig[d] / m) for d in range(nb) if sig[d]) for sig, m, rs in sigs}
+    return [p for p, r, s, sig in heads if g.RU.random() < min(MOVE_CAP, r * fac[sig] + (s * min(push[c] for c in range(nb) if sig[c]) if s else 0.0))]

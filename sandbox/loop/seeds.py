@@ -33,9 +33,9 @@ def build(scratch, seed, planted=None):
             os.symlink(os.path.join(SB, f), link)
     t0 = time.time()
     r = subprocess.run([sys.executable, os.path.join(town, "sandbox", "generate.py")], capture_output=True, text=True)
-    mem = resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss / 1024
+    mem = resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss / (1024 ** 2 if sys.platform == "darwin" else 1024)   # macOS counts bytes, Linux kilobytes
     ok = r.returncode == 0
-    print(f"seed {seed}: {'ok' if ok else 'FAILED'} in {time.time() - t0:.0f} s, peak memory of the largest build so far {mem:.0f} MB" + ("" if ok else " | " + r.stderr.strip().splitlines()[-1][:200]), flush=True)
+    print(f"seed {seed}: {'ok' if ok else 'FAILED'} in {time.time() - t0:.0f} s, peak memory of the largest build so far {f'{mem / 1024:.2f} GB' if mem > 1024 else f'{mem:.0f} MB'}" + ("" if ok else " | " + r.stderr.strip().splitlines()[-1][:200]), flush=True)
     return ok
 
 
