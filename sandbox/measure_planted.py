@@ -2,7 +2,7 @@
 
 TWO REGISTRATIONS (see check_planted.py):
 
-  python3 sandbox/measure_planted.py <scratch folder> --registration 100k [--planted <file>] [--reuse] [--keep] [--size <people>]
+  python3 sandbox/measure_planted.py <scratch folder> --registration 100k [--planted <file>] [--reuse] [--keep] [--size <people>] [--extracts <folder>]
         the rows of sandbox/planted_100k/registration.json: the twelve rows of the closed registration with the same paper
         values and bands, the fathers' coefficient beside rows 2 and 3 as the noise floor, and the balanced sample as an
         extra row that is reported and not judged. Built one population at a time: the published seed, the development
@@ -132,7 +132,14 @@ def main_100k():
     more = [s for s in REG["development_seeds"] if s != SEED] + (judged_seeds if len(judged_seeds) == len(REG["judgment_seeds"]) else [])
     waiting = [s for s in REG["judgment_seeds"] if s not in more]
     R = {}
+    extracts = CP._arg("--extracts")   # a folder of numbers taken from pairs that were built, measured with one() and balanced() and deleted (untargeted_seed_<seed>_<people>.json)
     for s in [SEED] + more:
+        kept = extracts and os.path.join(extracts, f"untargeted_seed_{s}_{CP.PEOPLE}.json")
+        if kept and os.path.exists(kept):
+            R[s] = json.load(open(kept))
+            assert R[s]["seed"] == s and R[s]["kappa"] == entry["value"] and R[s]["people"] == CP.PEOPLE, f"the extract of seed {s} is of another seed, kappa or size"
+            print(f"seed {s}: read from {kept}", flush=True)
+            continue
         ok = CP.build_one(scratch, "null", s, reuse=reuse) and CP.build_one(scratch, "planted", s, doc=doc, reuse=reuse)
         assert ok, f"a population of seed {s} did not build"
         used = [e for e in json.load(open(os.path.join(os.path.dirname(os.path.dirname(out(scratch, "planted", s))), "sandbox", "planted.json")))["effects"] if e["parameter"] == "kappa"][0]["value"]

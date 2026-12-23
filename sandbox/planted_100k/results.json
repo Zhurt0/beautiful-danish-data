@@ -1,0 +1,748 @@
+{
+ "what": "The planted child penalty at 100,000 people after the judgment: the untargeted rows of REGISTRATION.md section 9 on the published seed, the same numbers on the six other pairs built, the acceptance checks on the published seed, and what an event study reads. Passes and misses alike. The table itself is untargeted_results.json, written by measure_planted.py --registration 100k; this file adds the per-seed numbers and the checks.",
+ "date": "2026-12-23",
+ "people": 100000,
+ "kappa": 0.2329,
+ "published_seed": 20080101,
+ "judgment": "PASSED on all four judgment seeds (judgment.json)",
+ "what_an_event_study_reads": {
+  "where": "the benchmark's event study child_penalty() of sandbox/loop/benchmarks/designs.py, default arguments, on the planted files of the published seed, event time 10",
+  "penalty": 0.19658609238786504,
+  "standard_error": 0.022166382741652713,
+  "standard_error_how": "sqrt(se(women's coefficient)^2 + se(men's coefficient)^2) / women's counterfactual, with the regression's own standard errors clustered by person; women and men are separate regressions and are treated as independent; the counterfactual is taken as fixed. Computed here, not by child_penalty().",
+  "women_alone": {
+   "coefficient_over_counterfactual": 0.19050039440687563,
+   "standard_error": 0.011434005797933761
+  },
+  "men_alone": {
+   "coefficient_over_counterfactual": -0.005106462179598716,
+   "standard_error": 0.015934184176174794
+  },
+  "key_value_calibrated_sample": 0.19328882514475354,
+  "key_plain_ratio_on_the_event_study_sample": 0.18604411124607256,
+  "paper": 0.194,
+  "paper_page": "Kleven, Landais and Søgaard 2019, Figure 1 panel A, p. 190",
+  "same_event_study_with_the_switch_off": 0.014957297519577082,
+  "paired": 0.18162879486828795,
+  "over_the_seven_planted_populations": {
+   "mean": 0.19548520133341665,
+   "sd_over_the_7": 0.012152962836157608,
+   "min": 0.1733410194690568,
+   "max": 0.2085013759159033
+  }
+ },
+ "published_seed_at_the_calibrated_kappa": {
+  "T": 0.002100261662134984,
+  "T_bootstrap_se": 0.0025905623106669516,
+  "T_is": "described, not a test: a development seed",
+  "check_1_null_files_equal_null_md5": true,
+  "null_files": {
+   "built": 295,
+   "in_null_md5": 295,
+   "differ": []
+  },
+  "structure": {
+   "2": {
+    "holds": true,
+    "words": "144 files of BEF, UDDA, DOD, LMDB, KRSI, KRAF, KRKO, KRAN, T_TUMOR, UDFK, REAL: 144 byte-identical to the null population; IND files whose wealth columns are identical: 18 of 18"
+   },
+   "3": {
+    "holds": true,
+    "words": "file list the same: True (295 files; the planted population adds ['planted_child_penalty.csv']); 148 files changed, headers differ in 0; IND files with another list of PNR: 0; variables.csv, stored types and the comparison with replication code the same: True. Not checked at this size: the kinds of value column by column (test 3 of the closed registration did)"
+   },
+   "4": {
+    "holds": true,
+    "words": "504 cells of sex, age group and year: the sorted wages differ from the null population's in 0; 742,848 man-years: LOENMV_13, PERINDKIALT_13, SKATMVIALT_13, DISPON_13 differ in 0"
+   },
+   "5 (the key is exact)": {
+    "holds": true,
+    "words": "the key lists 504,542 mother-years, all women with a load of 1 or more and the wages of IND: True; the generator compared key and wages for 742,848 man-years and 258,585 years of women without a load (1,001,433 person-years of IND are not in the key) and found 0 that differ"
+   },
+   "5 (the value)": {
+    "holds": true,
+    "words": "value on the key at year 10 over 3720 mothers: 0.1933, target 0.194 (within 0.005: True). Judged at the calibrated kappa only; at the kappa of the development builds it is printed and means nothing"
+   },
+   "7": {
+    "holds": false,
+    "words": "3 entries complete: True; planted numbers found as literals in generate.py: none; KAPPA, LOAD_SEX and LOAD_MAX are read from planted.json only: True; entry ids missing from sandbox/README.md: ['kleven2019_child_penalty', 'kleven2019_women_only', 'kleven2019_per_child']"
+   }
+  },
+  "estimator_as_registered": true,
+  "generator_files_that_differ_from_the_registration": [],
+  "check_8_both_built_to_the_end": true,
+  "holds_before_a_release": "1, 2, 3, 4, 5 and 8 hold. 7 does NOT hold: sandbox/README.md does not name the entries of planted.json (nothing planted is published)."
+ },
+ "named_test": {
+  "rows": [
+   1,
+   2,
+   3
+  ],
+  "passes_if": "all three have the right sign and at least two lie in their band",
+  "right_sign": 3,
+  "in_band": 3,
+  "passed": true
+ },
+ "rows": [
+  {
+   "id": 1,
+   "result": "Participation penalty, year 10 (any wages in the year)",
+   "paper_value": 0.13,
+   "paper_text": null,
+   "paper_page": "Figure 1C, p. 190",
+   "measured": "K",
+   "pass_band": "0.065 to 0.260",
+   "scored": true,
+   "counts_as": "the named test",
+   "value": 0.0658,
+   "passed": true,
+   "other_seeds": [
+    0.0627,
+    0.0768
+   ],
+   "note": "3139 of the 3720 mothers have wages; 3360 would without their own load",
+   "what_the_result_is_worth": "Counts as part of the named test. In band by 0.0008: the band starts at 0.065 and the value is 0.0658. On the six other seeds it is 0.063 to 0.077, and seed 4 (0.0627) lies below the band. A pass on the published seed that another seed would not have given. About half the paper's 0.130."
+  },
+  {
+   "id": 2,
+   "result": "Hours penalty among those working, year 10 (IDAN.LOENTIMER, all jobs)",
+   "paper_value": 0.097,
+   "paper_text": null,
+   "paper_page": "Figure 1B, p. 190",
+   "measured": "P",
+   "pass_band": "0.049 to 0.194",
+   "scored": true,
+   "counts_as": "the named test",
+   "value": 0.0703,
+   "passed": true,
+   "other_seeds": [
+    0.0596,
+    0.0738
+   ],
+   "note": "penalty 0.1001 in the planted population, 0.0298 in the null population; 6898 mothers at year 10; noise floor (fathers, planted minus null): -0.0038; mean over the 7 pairs built 0.0676 (standard error 0.0018)",
+   "fathers_noise_floor": -0.0038,
+   "mean_over_pairs": 0.0676,
+   "se_over_pairs": 0.0018,
+   "pairs": 7,
+   "what_the_result_is_worth": "Counts as part of the named test. In band on all seven pairs (0.060 to 0.074), 0.021 above the lower end, against a fathers' noise floor of 0.004 in absolute value: not a verdict that noise could turn. The paper's hours are another measure (capped pension hours), and the row carries selection."
+  },
+  {
+   "id": 3,
+   "result": "Wage-rate penalty among those working, year 10 (wages / hours)",
+   "paper_value": 0.091,
+   "paper_text": null,
+   "paper_page": "Figure 1D, p. 190",
+   "measured": "P",
+   "pass_band": "0.046 to 0.182",
+   "scored": true,
+   "counts_as": "the named test",
+   "value": 0.0806,
+   "passed": true,
+   "other_seeds": [
+    0.0745,
+    0.091
+   ],
+   "note": "penalty 0.0730 in the planted population, -0.0076 in the null population; 6898 mothers at year 10; noise floor (fathers, planted minus null): +0.0036; mean over the 7 pairs built 0.0824 (standard error 0.0020)",
+   "fathers_noise_floor": 0.0036,
+   "mean_over_pairs": 0.0824,
+   "se_over_pairs": 0.002,
+   "pairs": 7,
+   "what_the_result_is_worth": "Counts as part of the named test. In band on all seven pairs (0.074 to 0.091), 0.035 above the lower end, noise floor 0.004. Same limits as row 2."
+  },
+  {
+   "id": 4,
+   "result": "The three margins sum to more than the total",
+   "paper_value": 1.6391752577319587,
+   "paper_text": "0.318 against 0.194",
+   "paper_page": "footnote 7, p. 189",
+   "measured": "from rows 1 to 3",
+   "pass_band": "sum / total between 1.3 and 2.0",
+   "scored": true,
+   "counts_as": "a test",
+   "value": 1.1211,
+   "passed": false,
+   "other_seeds": [
+    1.0911,
+    1.1467
+   ],
+   "note": "(0.0658 + 0.0703 + 0.0806) / 0.1933; the paper: 0.318 / 0.194 = 1.64",
+   "what_the_result_is_worth": "A test, expected to miss before the first run, and it misses on all seven seeds (1.09 to 1.15 against 1.3 to 2.0): the population's margins multiply nearly exactly, the paper's overlap."
+  },
+  {
+   "id": 5,
+   "result": "Flat from year 3: mean penalty of years 3 to 5 against years 8 to 10, earnings, planted town as a user sees it",
+   "paper_value": null,
+   "paper_text": "very stable from around event time three",
+   "paper_page": "p. 189",
+   "measured": "event study, mean over the seed towns built",
+   "pass_band": "difference within 0.05",
+   "scored": true,
+   "counts_as": "a test",
+   "value": 0.002,
+   "passed": true,
+   "other_seeds": [
+    -0.0085,
+    0.0207
+   ],
+   "note": "mean of the 7 planted populations built (seeds [20080101, 1, 3, 4, 5, 6, 7]); published seed alone 0.0089",
+   "what_the_result_is_worth": "A test. Passes (mean over seven planted populations 0.002; single seeds -0.009 to 0.021; band 0.05). The mechanism is a step per child, so flatness after the last birth is close to built in."
+  },
+  {
+   "id": 6,
+   "result": "Mothers, birth year",
+   "paper_value": null,
+   "paper_text": "almost 30 percent",
+   "paper_page": "p. 189",
+   "measured": "event study",
+   "pass_band": "0.20 to 0.40",
+   "scored": true,
+   "counts_as": "a test, expected to miss",
+   "value": 0.4938,
+   "passed": false,
+   "other_seeds": [
+    0.4857,
+    0.4979
+   ],
+   "note": "",
+   "what_the_result_is_worth": "A test, expected to miss, and it misses on all seven (0.49 to 0.50 against 0.20 to 0.40). The drop in the birth year is in the null population too (penalty 0.259 at event time 0 on the published seed with the switch off): it comes from the generator's leave, not from the plant."
+  },
+  {
+   "id": 7,
+   "result": "Fathers, birth year",
+   "paper_value": null,
+   "paper_text": "no visible change",
+   "paper_page": "p. 189",
+   "measured": "event study",
+   "pass_band": "within 0.05 of zero",
+   "scored": true,
+   "counts_as": "a test, expected to miss",
+   "value": 0.1372,
+   "passed": false,
+   "other_seeds": [
+    0.1333,
+    0.1474
+   ],
+   "note": "",
+   "what_the_result_is_worth": "A test, expected to miss, and it misses on all seven (0.13 to 0.15 against 0.05). Fathers lose earnings in the birth year in this population; the plant does not touch men."
+  },
+  {
+   "id": 8,
+   "result": "Step per child at year 10",
+   "paper_value": null,
+   "paper_text": "7-10 percentage points per child",
+   "paper_page": "p. 191",
+   "measured": "K, by number of children",
+   "pass_band": "0.07 to 0.10",
+   "scored": true,
+   "counts_as": "weak: nearly mechanical (0.194 / 2.03 children = 0.096, rough, from design A)",
+   "value": 0.0957,
+   "passed": true,
+   "other_seeds": [
+    0.0938,
+    0.0983
+   ],
+   "note": "1 child: 0.093 (759 mothers); 2 children: 0.191 (2107 mothers); 3 children: 0.289 (782 mothers); 4 children: 0.380 (72 mothers)",
+   "what_the_result_is_worth": "Weak: nearly mechanical. The step per child is what kappa times load does; a pass says the code does what it says."
+  },
+  {
+   "id": 9,
+   "result": "Fathers, long run",
+   "paper_value": null,
+   "paper_text": "essentially unaffected",
+   "paper_page": "p. 189",
+   "measured": "event study",
+   "pass_band": "within 2 standard errors of zero",
+   "scored": true,
+   "counts_as": "placebo for code, not evidence",
+   "value": -0.0051,
+   "passed": true,
+   "other_seeds": [
+    0.0038,
+    0.0222
+   ],
+   "note": "standard error 0.0159; two standard errors 0.0319",
+   "what_the_result_is_worth": "Placebo for code, not evidence. On the published seed -0.005 with standard error 0.016. On the six other seeds 0.004 to 0.022, the largest 1.5 standard errors (seed 5); the sign is positive on six of the seven, mean 0.010."
+  },
+  {
+   "id": 10,
+   "result": "Comparison with women without children",
+   "paper_value": 0.206,
+   "paper_text": "20.6 percent",
+   "paper_page": "p. 195",
+   "measured": "not scored",
+   "pass_band": null,
+   "scored": false,
+   "counts_as": "the planted number seen twice",
+   "value": null,
+   "passed": null,
+   "other_seeds": null,
+   "note": "not measured",
+   "what_the_result_is_worth": "Not scored."
+  },
+  {
+   "id": 11,
+   "result": "Public sector",
+   "paper_value": 0.12,
+   "paper_text": "12 percent",
+   "paper_page": "p. 194",
+   "measured": "not scored",
+   "pass_band": null,
+   "scored": false,
+   "counts_as": "no mechanism: reported as absent",
+   "value": null,
+   "passed": null,
+   "other_seeds": null,
+   "note": "absent: the population has no mechanism for it",
+   "what_the_result_is_worth": "Not scored: no mechanism."
+  },
+  {
+   "id": 12,
+   "result": "Wage rates diverge and hours converge after year 10",
+   "paper_value": null,
+   "paper_text": "in words",
+   "paper_page": "p. 190",
+   "measured": "not scored",
+   "pass_band": null,
+   "scored": false,
+   "counts_as": "cannot appear: a step, and 18 years",
+   "value": null,
+   "passed": null,
+   "other_seeds": null,
+   "note": "cannot appear: the effect is a step per child, and the population has 18 years",
+   "what_the_result_is_worth": "Not scored: cannot appear."
+  }
+ ],
+ "extra_reported_row": {
+  "id": "B",
+  "result": "The earnings penalty at year 10 on the paper's own kind of sample: a balanced panel",
+  "paper": "first childbirths 1985 to 2003, parents observed in every year from five years before to ten years after the birth (p. 186); 0.194 (Figure 1 panel A, p. 190)",
+  "here": "parents with a first birth in 2013, 2014 or 2015 (the only birth years with all of event times -5 to 10 inside 2008 to 2025) who have an IND row in each of the 16 years; no limit on age; outcome ERHVERVSINDK_13; child_penalty() with births (2013, 2015), ages None, on those parents' rows. Printed: the event study on the planted population, on the null population, their difference, the key's plain ratio on the same women at year 10, and the same regression on the key's gaps.",
+  "scored": false,
+  "why_not": "it was not registered before the first planted town existed; with three birth years the year and event-time dummies are told apart only by age at birth, so it is expected to be noisy",
+  "value": 0.0845,
+  "passed": null,
+  "other_seeds": [
+   0.1176,
+   0.1831
+  ],
+  "note": "event study 0.5136 in the planted population, 0.4290 in the null population, paired 0.0845; the key's plain ratio on the same 1246 mothers 0.1872; the key's gaps through the same regression 0.1045; 1283 fathers"
+ },
+ "passes": [
+  1,
+  2,
+  3,
+  5,
+  8,
+  9
+ ],
+ "misses": [
+  4,
+  6,
+  7
+ ],
+ "per_seed": [
+  {
+   "seed": 20080101,
+   "role": "published seed",
+   "key_value_year_10": 0.19328882514475354,
+   "key_mothers": 3720,
+   "event_study_planted_year_10": 0.19658609238786504,
+   "event_study_planted_se": 0.022166382741652713,
+   "event_study_null_year_10": 0.014957297519577082,
+   "paired": 0.18162879486828795,
+   "key_plain_ratio_event_study_sample": 0.18604411124607256,
+   "women_coefficient_over_counterfactual": 0.19050039440687563,
+   "women_se": 0.011434005797933761,
+   "men_coefficient_over_counterfactual": -0.005106462179598716,
+   "men_se": 0.015934184176174794,
+   "women_at_year_10": 8706,
+   "men_at_year_10": 8621,
+   "T": 0.002100261662134984,
+   "T_bootstrap_se": 0.0025905623106669516,
+   "row1_participation": 0.06577380952380951,
+   "row2_hours": 0.07027956094428771,
+   "row2_fathers_floor": -0.0037717001051836047,
+   "row3_rate": 0.08064671319452672,
+   "row3_fathers_floor": 0.0036107808704520395,
+   "row4_sum_over_total": 1.1211206002226863,
+   "row5_flat": 0.008905236764145452,
+   "row6_mothers_birth_year": 0.4937587766319395,
+   "row7_fathers_birth_year": 0.1372393579411991,
+   "row8_step": 0.09571469789642778,
+   "row9_fathers_long_run": -0.005106462179598716,
+   "row9_se": 0.015934184176174794,
+   "rowB": {
+    "planted": 0.5135824853018656,
+    "null": 0.4290375658610275,
+    "paired": 0.08454491944083808,
+    "key_plain_ratio": 0.18722948317965424,
+    "key_gaps_through_the_regression": 0.10449413122486043,
+    "T_on_this_sample": 0.01960836370770941,
+    "mothers": 1246,
+    "fathers": 1283
+   }
+  },
+  {
+   "seed": 1,
+   "role": "development seed",
+   "key_value_year_10": 0.1981581868274102,
+   "key_mothers": 3644,
+   "event_study_planted_year_10": 0.20752719634121733,
+   "event_study_planted_se": 0.020345215175537452,
+   "event_study_null_year_10": 0.03005053936222917,
+   "paired": 0.17747665697898815,
+   "key_plain_ratio_event_study_sample": 0.18841861152820233,
+   "women_coefficient_over_counterfactual": 0.21996191571546841,
+   "women_se": 0.011188569521743451,
+   "men_coefficient_over_counterfactual": 0.010847381394230382,
+   "men_se": 0.014823309440306848,
+   "women_at_year_10": 8679,
+   "men_at_year_10": 8642,
+   "T": 0.007238262626252465,
+   "T_bootstrap_se": 0.002777196163963378,
+   "row1_participation": 0.06602900339401419,
+   "row2_hours": 0.06519844447508263,
+   "row2_fathers_floor": 0.0017435628998910212,
+   "row3_rate": 0.08731236747054548,
+   "row3_fathers_floor": -0.002823993179809233,
+   "row4_sum_over_total": 1.1028553442002569,
+   "row5_flat": -0.0006382432651324543,
+   "row6_mothers_birth_year": 0.4926179204592224,
+   "row7_fathers_birth_year": 0.14001240534037793,
+   "row8_step": 0.09650154010471035,
+   "row9_fathers_long_run": 0.010847381394230382,
+   "row9_se": 0.014823309440306848,
+   "rowB": {
+    "planted": -0.10708242426659223,
+    "null": -0.24846745192585348,
+    "paired": 0.14138502765926125,
+    "key_plain_ratio": 0.193499449219658,
+    "key_gaps_through_the_regression": 0.15761782839783428,
+    "T_on_this_sample": -0.034655677755675504,
+    "mothers": 1303,
+    "fathers": 1349
+   }
+  },
+  {
+   "seed": 3,
+   "role": "development seed",
+   "key_value_year_10": 0.1961158581017698,
+   "key_mothers": 3691,
+   "event_study_planted_year_10": 0.20079440514694433,
+   "event_study_planted_se": 0.020866559492735366,
+   "event_study_null_year_10": 0.02304000358233635,
+   "paired": 0.17775440156460798,
+   "key_plain_ratio_event_study_sample": 0.18805097605276228,
+   "women_coefficient_over_counterfactual": 0.20542237022747742,
+   "women_se": 0.011903029049819184,
+   "men_coefficient_over_counterfactual": 0.003945734015392992,
+   "men_se": 0.014612104703962991,
+   "women_at_year_10": 8740,
+   "men_at_year_10": 8605,
+   "T": 0.0031390266169491394,
+   "T_bootstrap_se": 0.0029379503453257423,
+   "row1_participation": 0.07021276595744685,
+   "row2_hours": 0.07383284658587996,
+   "row2_fathers_floor": -0.006325255768241615,
+   "row3_rate": 0.07977897346044226,
+   "row3_fathers_floor": 0.008626574403028522,
+   "row4_sum_over_total": 1.1412875438539014,
+   "row5_flat": -0.008493808933575875,
+   "row6_mothers_birth_year": 0.4914057824032387,
+   "row7_fathers_birth_year": 0.13441511149999116,
+   "row8_step": 0.09712596391510994,
+   "row9_fathers_long_run": 0.003945734015392992,
+   "row9_se": 0.014612104703962991,
+   "rowB": {
+    "planted": 0.19755052172719068,
+    "null": 0.07093602508520397,
+    "paired": 0.1266144966419867,
+    "key_plain_ratio": 0.18573425714689143,
+    "key_gaps_through_the_regression": 0.120570597075071,
+    "T_on_this_sample": 0.013154286524297343,
+    "mothers": 1300,
+    "fathers": 1366
+   }
+  },
+  {
+   "seed": 4,
+   "role": "judgment seed",
+   "key_value_year_10": 0.19455865384660823,
+   "key_mothers": 3695,
+   "event_study_planted_year_10": 0.19288506872192446,
+   "event_study_planted_se": 0.020197661687099952,
+   "event_study_null_year_10": 0.017605445038341105,
+   "paired": 0.17527962368358335,
+   "key_plain_ratio_event_study_sample": 0.18783658267239733,
+   "women_coefficient_over_counterfactual": 0.2145949238666398,
+   "women_se": 0.011339160763242605,
+   "men_coefficient_over_counterfactual": 0.018631116135254942,
+   "men_se": 0.014344024924844876,
+   "women_at_year_10": 8766,
+   "men_at_year_10": 8672,
+   "T": -0.0001769470266915729,
+   "T_bootstrap_se": 0.0027341804246304854,
+   "row1_participation": 0.06270827022114511,
+   "row2_hours": 0.07083951054712702,
+   "row2_fathers_floor": -0.00479997897820697,
+   "row3_rate": 0.08004132870321709,
+   "row3_fathers_floor": 0.008760755489170402,
+   "row4_sum_over_total": 1.0978134626686138,
+   "row5_flat": -0.007900115520403955,
+   "row6_mothers_birth_year": 0.4941414396247356,
+   "row7_fathers_birth_year": 0.13326068466679014,
+   "row8_step": 0.09378204543154013,
+   "row9_fathers_long_run": 0.018631116135254942,
+   "row9_se": 0.014344024924844876,
+   "rowB": {
+    "planted": -0.11532825094956958,
+    "null": -0.2450818345231957,
+    "paired": 0.12975358357362612,
+    "key_plain_ratio": 0.18259021169271075,
+    "key_gaps_through_the_regression": 0.17020154369496518,
+    "T_on_this_sample": -0.0584858504570913,
+    "mothers": 1291,
+    "fathers": 1338
+   }
+  },
+  {
+   "seed": 5,
+   "role": "judgment seed",
+   "key_value_year_10": 0.19775908436693715,
+   "key_mothers": 3727,
+   "event_study_planted_year_10": 0.1733410194690568,
+   "event_study_planted_se": 0.020901060790921584,
+   "event_study_null_year_10": -0.009202311309963051,
+   "paired": 0.18254333077901985,
+   "key_plain_ratio_event_study_sample": 0.1904657533131105,
+   "women_coefficient_over_counterfactual": 0.2000189101884257,
+   "women_se": 0.011569908773296965,
+   "men_coefficient_over_counterfactual": 0.022217233057247494,
+   "men_se": 0.014496185647677901,
+   "women_at_year_10": 8683,
+   "men_at_year_10": 8571,
+   "T": 0.0004918722751479835,
+   "T_bootstrap_se": 0.0025729016030717413,
+   "row1_participation": 0.07614515169541936,
+   "row2_hours": 0.05963705460582135,
+   "row2_fathers_floor": 0.004039994103798537,
+   "row3_rate": 0.09097990603865819,
+   "row3_fathers_floor": -0.0017994981868250347,
+   "row4_sum_over_total": 1.146658385205442,
+   "row5_flat": 0.020736714178004934,
+   "row6_mothers_birth_year": 0.48567805082223703,
+   "row7_fathers_birth_year": 0.14276431931471126,
+   "row8_step": 0.09603005522721653,
+   "row9_fathers_long_run": 0.022217233057247494,
+   "row9_se": 0.014496185647677901,
+   "rowB": {
+    "planted": 0.24214195214556916,
+    "null": 0.10140774814580879,
+    "paired": 0.1407342039997604,
+    "key_plain_ratio": 0.1918057985622107,
+    "key_gaps_through_the_regression": 0.1281442723132483,
+    "T_on_this_sample": 0.024335593910386893,
+    "mothers": 1257,
+    "fathers": 1344
+   }
+  },
+  {
+   "seed": 6,
+   "role": "judgment seed",
+   "key_value_year_10": 0.2010979579855077,
+   "key_mothers": 3679,
+   "event_study_planted_year_10": 0.18876125135100524,
+   "event_study_planted_se": 0.020425752493922814,
+   "event_study_null_year_10": 0.005292674237135218,
+   "paired": 0.18346857711387002,
+   "key_plain_ratio_event_study_sample": 0.18954687124703107,
+   "women_coefficient_over_counterfactual": 0.20627520840540095,
+   "women_se": 0.011689989805652569,
+   "men_coefficient_over_counterfactual": 0.01479281671907963,
+   "men_se": 0.014147379125732676,
+   "women_at_year_10": 8743,
+   "men_at_year_10": 8629,
+   "T": 0.0023774993850122113,
+   "T_bootstrap_se": 0.002859543504559079,
+   "row1_participation": 0.07675970873786409,
+   "row2_hours": 0.06812522482089753,
+   "row2_fathers_floor": -0.0009067747646503074,
+   "row3_rate": 0.0745301244591074,
+   "row3_fathers_floor": 0.003480810696099271,
+   "row4_sum_over_total": 1.091085460120293,
+   "row5_flat": 0.006712373244846276,
+   "row6_mothers_birth_year": 0.49787918664031594,
+   "row7_fathers_birth_year": 0.14737514351035297,
+   "row8_step": 0.09834688451741534,
+   "row9_fathers_long_run": 0.01479281671907963,
+   "row9_se": 0.014147379125732676,
+   "rowB": {
+    "planted": -0.08426324612965146,
+    "null": -0.26737342573414347,
+    "paired": 0.183110179604492,
+    "key_plain_ratio": 0.19886228514998233,
+    "key_gaps_through_the_regression": 0.19994829308618736,
+    "T_on_this_sample": -0.04518744026039437,
+    "mothers": 1274,
+    "fathers": 1348
+   }
+  },
+  {
+   "seed": 7,
+   "role": "judgment seed",
+   "key_value_year_10": 0.19576432880607078,
+   "key_mothers": 3759,
+   "event_study_planted_year_10": 0.2085013759159033,
+   "event_study_planted_se": 0.020631045651862353,
+   "event_study_null_year_10": 0.0335293488373448,
+   "paired": 0.1749720270785585,
+   "key_plain_ratio_event_study_sample": 0.18744075927140239,
+   "women_coefficient_over_counterfactual": 0.21291595832333507,
+   "women_se": 0.01129265279671677,
+   "men_coefficient_over_counterfactual": 0.00378874609702007,
+   "men_se": 0.014818305487599366,
+   "women_at_year_10": 8738,
+   "men_at_year_10": 8656,
+   "T": 0.0016511505851344187,
+   "T_bootstrap_se": 0.0026391266473776024,
+   "row1_participation": 0.07198096371207618,
+   "row2_hours": 0.06552315868773695,
+   "row2_fathers_floor": -0.006524792870369785,
+   "row3_rate": 0.08338300183993497,
+   "row3_fathers_floor": 0.01006172485637079,
+   "row4_sum_over_total": 1.1283318344404032,
+   "row5_flat": -0.005138844092580058,
+   "row6_mothers_birth_year": 0.4894048743921846,
+   "row7_fathers_birth_year": 0.14478790714306766,
+   "row8_step": 0.09665361729000027,
+   "row9_fathers_long_run": 0.00378874609702007,
+   "row9_se": 0.014818305487599366,
+   "rowB": {
+    "planted": 0.11515480106089505,
+    "null": -0.0024536640363088183,
+    "paired": 0.11760846509720388,
+    "key_plain_ratio": 0.18653679697584802,
+    "key_gaps_through_the_regression": 0.1354538418752783,
+    "T_on_this_sample": -0.018040735993667747,
+    "mothers": 1221,
+    "fathers": 1305
+   }
+  }
+ ],
+ "spread_over_the_seven_pairs": {
+  "key_value_year_10": {
+   "mean": 0.19667755643986534,
+   "sd_over_the_7": 0.00258278456162472,
+   "min": 0.19328882514475354,
+   "max": 0.2010979579855077
+  },
+  "event_study_planted_year_10": {
+   "mean": 0.19548520133341665,
+   "sd_over_the_7": 0.012152962836157608,
+   "min": 0.1733410194690568,
+   "max": 0.2085013759159033
+  },
+  "event_study_null_year_10": {
+   "mean": 0.016467571038142954,
+   "sd_over_the_7": 0.014754632161519222,
+   "min": -0.009202311309963051,
+   "max": 0.0335293488373448
+  },
+  "paired": {
+   "mean": 0.17901763029527368,
+   "sd_over_the_7": 0.003496894248568907,
+   "min": 0.1749720270785585,
+   "max": 0.18346857711387002
+  },
+  "key_plain_ratio_event_study_sample": {
+   "mean": 0.18825766647585407,
+   "sd_over_the_7": 0.0014347355371447145,
+   "min": 0.18604411124607256,
+   "max": 0.1904657533131105
+  },
+  "T": {
+   "mean": 0.0024030180177056614,
+   "sd_over_the_7": 0.0024113486547940864,
+   "min": -0.0001769470266915729,
+   "max": 0.007238262626252465
+  },
+  "row1_participation": {
+   "mean": 0.06994423903453932,
+   "sd_over_the_7": 0.005388306727201534,
+   "min": 0.06270827022114511,
+   "max": 0.07675970873786409
+  },
+  "row2_hours": {
+   "mean": 0.0676336858095476,
+   "sd_over_the_7": 0.004659756934014942,
+   "min": 0.05963705460582135,
+   "max": 0.07383284658587996
+  },
+  "row2_fathers_floor": {
+   "mean": -0.002363563640423246,
+   "sd_over_the_7": 0.004101342773037213,
+   "min": -0.006524792870369785,
+   "max": 0.004039994103798537
+  },
+  "row3_rate": {
+   "mean": 0.08238177359520459,
+   "sd_over_the_7": 0.005418366529085584,
+   "min": 0.0745301244591074,
+   "max": 0.09097990603865819
+  },
+  "row3_fathers_floor": {
+   "mean": 0.004273879278355251,
+   "sd_over_the_7": 0.0051786667195997844,
+   "min": -0.002823993179809233,
+   "max": 0.01006172485637079
+  },
+  "row4_sum_over_total": {
+   "mean": 1.1184503758159423,
+   "sd_over_the_7": 0.021755946187253357,
+   "min": 1.091085460120293,
+   "max": 1.146658385205442
+  },
+  "row5_flat": {
+   "mean": 0.0020261874821863313,
+   "sd_over_the_7": 0.010700499597544183,
+   "min": -0.008493808933575875,
+   "max": 0.020736714178004934
+  },
+  "row6_mothers_birth_year": {
+   "mean": 0.4921265758534105,
+   "sd_over_the_7": 0.0038636852637784188,
+   "min": 0.48567805082223703,
+   "max": 0.49787918664031594
+  },
+  "row7_fathers_birth_year": {
+   "mean": 0.13997927563092719,
+   "sd_over_the_7": 0.005310145958031194,
+   "min": 0.13326068466679014,
+   "max": 0.14737514351035297
+  },
+  "row8_step": {
+   "mean": 0.09630782919748862,
+   "sd_over_the_7": 0.001401946925147672,
+   "min": 0.09378204543154013,
+   "max": 0.09834688451741534
+  },
+  "row9_fathers_long_run": {
+   "mean": 0.009873795034089541,
+   "sd_over_the_7": 0.009581002157348436,
+   "min": -0.005106462179598716,
+   "max": 0.022217233057247494
+  },
+  "rowB_paired": {
+   "mean": 0.13196441085959548,
+   "sd_over_the_7": 0.029636007484377166,
+   "min": 0.08454491944083808,
+   "max": 0.183110179604492
+  }
+ },
+ "limits": [
+  "The paper's hours are capped pension hours; the town's are LOENTIMER with a different cap that binds for about a quarter of mothers' jobs. Even a perfect town would not give 0.097 and 0.091. Participation is the cleanest row.",
+  "Rows 2 and 3 are measured among those working, so they carry selection: the mothers pushed out of work are those with low potential.",
+  "The plan's expectation, written before any run and not a result: participation low but possibly in band, hours in band, wage rate uncertain because of the cap, row 4 a miss (the town's margins multiply nearly exactly), row 5 a pass, rows 6 and 7 misses."
+ ],
+ "not_released": "sandbox/planted.json says on: false, kappa 0.0; VERSION and the download files are unchanged. Releasing is the owner's step."
+}
