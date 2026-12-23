@@ -31,6 +31,7 @@ import pensions_register as PEN # and the register of pension wealth
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
+OUT = os.path.join(HERE, "out")   # the folder the CSV files are written to
 C = json.load(open(os.path.join(HERE, "calibration.json")))
 VERSION, N0, SEED = "0.11.1", 10_000, 20080101
 N0 = int(os.environ.get("DATAMARK_N", N0))   # the size can be set from outside; the line above keeps its form, other scripts read it by pattern
@@ -1532,9 +1533,10 @@ def poisson(mean):
     return k
 
 
-def lmdb(y, living):
+def lmdb(y, living, path):
     """Prescriptions redeemed in the year. For each type of medicine the share of people who redeem one, and how many,
-    follow the published table by age (and by sex for adults). The table starts in 2020; earlier years use 2020 (STYLISED)."""
+    follow the published table by age (and by sex for adults). The table starts in 2020; earlier years use 2020 (STYLISED).
+    The file is written to `path` at once; the number of rows is returned."""
     yy = str(min(max(y, min(map(int, C["medicine"]))), max(map(int, C["medicine"]))))
     cal, sexes = C["medicine"][yy], C["medicine_sex"]
     dk = Counter()   # Denmark's population by age group and sex in the table's year
@@ -1575,8 +1577,10 @@ def lmdb(y, living):
                 lines.append((p.pnr, d.isoformat(), code, apk, p.kom))
     lines.sort()
     LOG[y]["prescriptions"] = len(lines)
-    head = ",".join(v[0] for v in SCHEMA["LMDB"][3])
-    return head + "\n" + "".join(f"{a},{b},{c},{c[0]},{c[:3]},{c[:4]},{c[:5]},{k},{m}\n" for a, b, c, k, m in lines), len(lines)
+    with open(path, "w") as fh:
+        fh.write(",".join(v[0] for v in SCHEMA["LMDB"][3]) + "\n")
+        fh.writelines(f"{a},{b},{c},{c[0]},{c[:3]},{c[:4]},{c[:5]},{k},{m}\n" for a, b, c, k, m in lines)
+    return len(lines)
 
 
 # ---------- run, check, write ----------
@@ -1649,7 +1653,7 @@ def checks(files):
     return True
 
 
-BIG = {}
+BIG = {}   # the files with too many rows to keep (BFL, LMDB): name -> number of rows; each is in OUT from the moment it is made
 
 
 def name_of(name):
@@ -1659,6 +1663,10 @@ def name_of(name):
 
 
 def main():
+    os.makedirs(OUT, exist_ok=True)
+    for f in os.listdir(OUT):                                     # emptied first: the largest files are written while the years run
+        if not f.startswith("."):    # on an exFAT drive macOS keeps a ._ file beside each file and removes it with the file
+            os.remove(os.path.join(OUT, f))
     init()
     living = list(ALL)
     files = {f"BEF{Y0 - 1}12": bef(Y0 - 1, living)}
@@ -1705,7 +1713,7 @@ def main():
             broad = BROAD.get(id(r), r[7])
             r += [broad, round(broad / r[8], 2) if r[8] else "", home[r[0]]]
         if MED:
-            BIG[f"LMDB{y}12"] = lmdb(y, living)   # too many rows to keep as lists: kept as the finished text
+            BIG[f"LMDB{y}12"] = lmdb(y, living, os.path.join(OUT, f"LMDB{y}12.csv"))   # too many rows to keep: written now
         LOG[y]["population"] = len(living)
     for y in range(Y0, Y1 + 1):                                   # ENDNEDL: no employees in November of any later year
         if f"IDAS{y}" in files:
@@ -1727,53 +1735,34 @@ def main():
         if name.startswith("AKM") and int(name[3:7]) < 2010:
             files[name] = [[r[0], r[1], r[3], r[4]] for r in files[name]]
     conf = conformance(files)
-    out = os.path.join(HERE, "out")
-    os.makedirs(out, exist_ok=True)
-    for f in os.listdir(out):
-        if not f.startswith("."):    # on an exFAT drive macOS keeps a ._ file beside each file and removes it with the file
-            os.remove(os.path.join(out, f))
     header = lambda name: [v[0] for v in SCHEMA[name_of(name)[0]][3] if in_file(v, name_of(name)[1])]
-    texts = {}
+    written = [name + ".csv" for name in BIG]                     # every file is written as it is made; none is kept as text
+
+    def table(name, head, rows):
+        with open(os.path.join(OUT, name), "w") as fh:
+            w = csv.writer(fh, lineterminator="\n")
+            w.writerow(head)
+            w.writerows(rows)
+        written.append(name)
+
     for name, rows in files.items():
-        buf = io.StringIO()
-        w = csv.writer(buf, lineterminator="\n")
-        w.writerow(header(name))
-        w.writerows(rows)
-        texts[name + ".csv"] = buf.getvalue()
-    for name, (text, _) in BIG.items():
-        texts[name + ".csv"] = text
-    buf = io.StringIO()
-    w = csv.writer(buf, lineterminator="\n")
-    w.writerow(["register", "variable", "stored_as", "label_dst", "in_the_sandbox", "last_year"])
-    for reg, (_, _, _, vs) in SCHEMA.items():
-        w.writerows([reg, v[0], kind(v[0]), v[1], v[2], v[3][1] if len(v) > 3 else ""] for v in vs)
-    texts["variables.csv"] = buf.getvalue()
-    buf = io.StringIO()
-    w = csv.writer(buf, lineterminator="\n")
-    w.writerow(["HFAUDD", "title", "level", "level_name"])
-    for lv, codes in EDU.items():
-        w.writerows([c, t, lv, LEVEL_NAME[lv]] for c, t in codes)
-    texts["hfaudd_levels.csv"] = buf.getvalue()
-    buf = io.StringIO()
-    w = csv.writer(buf, lineterminator="\n")
-    w.writerow(["KOM", "name", "REG", "KOMGRP", "group"])   # KOMGRP: Statistics Denmark's groups of municipalities, 1 capital ... 5 rural
-    w.writerows([k, C["kom"][k][0], C["kom"][k][2], GRP.get(k, ""), C["groups"].get(GRP.get(k), "")] for k in KOMS)
-    texts["kom.csv"] = buf.getvalue()
-    texts["README.md"] = open(os.path.join(HERE, "README.md")).read()
+        table(name + ".csv", header(name), rows)
+    table("variables.csv", ["register", "variable", "stored_as", "label_dst", "in_the_sandbox", "last_year"],
+          ([reg, v[0], kind(v[0]), v[1], v[2], v[3][1] if len(v) > 3 else ""] for reg, (_, _, _, vs) in SCHEMA.items() for v in vs))
+    table("hfaudd_levels.csv", ["HFAUDD", "title", "level", "level_name"], ([c, t, lv, LEVEL_NAME[lv]] for lv, codes in EDU.items() for c, t in codes))
+    # KOMGRP: Statistics Denmark's groups of municipalities, 1 capital ... 5 rural
+    table("kom.csv", ["KOM", "name", "REG", "KOMGRP", "group"], ([k, C["kom"][k][0], C["kom"][k][2], GRP.get(k, ""), C["groups"].get(GRP.get(k), "")] for k in KOMS))
+    open(os.path.join(OUT, "README.md"), "w").write(open(os.path.join(HERE, "README.md")).read())
+    written.append("README.md")
     truth = planted_truth() if PLANT else None
     if PLANT:   # documentation, not a register: what the planted effect is in this town, by years since the first child
-        buf = io.StringIO()
-        w = csv.writer(buf, lineterminator="\n")
-        w.writerow(["years_since_first_child", "mothers", "mean_wages", "mean_wages_without_her_load", "earnings_penalty", "with_wages", "with_wages_without_her_load", "participation_penalty"])
-        w.writerows([r["t"], r["mothers"], r["mean_wages"], r["mean_key"], r["penalty"], r["with_wages"], r["with_key"], r["participation"]] for r in truth["by_event_time"])
-        texts["planted_child_penalty.csv"] = buf.getvalue()
-    for name, t in texts.items():
-        open(os.path.join(out, name), "w").write(t)
+        table("planted_child_penalty.csv", ["years_since_first_child", "mothers", "mean_wages", "mean_wages_without_her_load", "earnings_penalty", "with_wages", "with_wages_without_her_load", "participation_penalty"],
+              ([r["t"], r["mothers"], r["mean_wages"], r["mean_key"], r["penalty"], r["with_wages"], r["with_key"], r["participation"]] for r in truth["by_event_time"]))
     zpath = os.path.join(ROOT, "files", "sandbox", f"dst-sandbox-v{VERSION}.zip")
     os.makedirs(os.path.dirname(zpath), exist_ok=True)
     with zipfile.ZipFile(zpath, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
-        for name in sorted(texts):   # fixed dates so that the same run gives the same zip
-            z.writestr(zipfile.ZipInfo(f"dst-sandbox-v{VERSION}/{name}", date_time=(2026, 1, 1, 0, 0, 0)), texts[name], zipfile.ZIP_DEFLATED, 9)
+        for name in sorted(written):   # read back one file at a time; fixed dates so that the same run gives the same zip
+            z.writestr(zipfile.ZipInfo(f"dst-sandbox-v{VERSION}/{name}", date_time=(2026, 1, 1, 0, 0, 0)), open(os.path.join(OUT, name), "rb").read(), zipfile.ZIP_DEFLATED, 9)
     if PLANT:   # the answer key per mother and year: beside the downloads, never inside the register files
         with open(os.path.join(ROOT, "files", "sandbox", f"dst-sandbox-v{VERSION}-answer-key.csv"), "w") as fh:
             w = csv.writer(fh, lineterminator="\n")
@@ -1948,7 +1937,7 @@ def firm_side(files):
 def summary(files, living, zpath, conf=None, truth=None):
     """Numbers for the page, and the comparison with the published tables printed to the screen."""
     S = {"version": VERSION, "seed": SEED, "start": N0, "years": [Y0, Y1], "people_ever": len(ALL), "zip_mb": round(os.path.getsize(zpath) / 1e6, 1),
-         "rows": {k: sum(len(v) for n, v in files.items() if n.startswith(k)) + sum(n_ for n, (_, n_) in BIG.items() if n.startswith(k)) for k in SCHEMA},
+         "rows": {k: sum(len(v) for n, v in files.items() if n.startswith(k)) + sum(n_ for n, n_ in BIG.items() if n.startswith(k)) for k in SCHEMA},
          "n_files": len(files) + len(BIG),
          "tables": {**C["tables"], **MORE.M["tables"]}, "retrieved": C["retrieved"], "conformance": conf, "types": {v[0]: kind(v[0]) for d in SCHEMA.values() for v in d[3]},
          "by_year": [{"year": y, **{k: LOG[y][k] for k in ("population", "births", "deaths", "weddings", "divorces", "moved_in_together", "moved_apart", "left_home", "moves", "job_changes", "workplaces", "prescriptions")}}
@@ -1999,7 +1988,7 @@ def summary(files, living, zpath, conf=None, truth=None):
         ym = str(max(map(int, C["medicine"])))
         dk_n = sum(c["n"] for g in C["medicine"][ym].values() for t, c in g.items() if t in MED and c.get("n"))
         dk_p = sum(sum(C["pop"][ym][s][c_]) for s in ("1", "2") for c_ in "UGEF")
-        fit.append({"what": "Prescriptions per person", "when": ym, "sandbox": round(BIG[f"LMDB{ym}12"][1] / len(files[f"BEF{ym}12"]), 1), "denmark": round(dk_n / dk_p, 1), "unit": ""})
+        fit.append({"what": "Prescriptions per person", "when": ym, "sandbox": round(BIG[f"LMDB{ym}12"] / len(files[f"BEF{ym}12"]), 1), "denmark": round(dk_n / dk_p, 1), "unit": ""})
     S["fit"] = fit
     S["dashboard"] = dashboard(files)
     S["firms"] = firm_side(files)

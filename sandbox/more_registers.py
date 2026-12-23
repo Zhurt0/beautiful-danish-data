@@ -236,10 +236,11 @@ def ras(G, y, living, idan, akm, rnd):
 D6 = defaultdict(list)   # four-digit occupation -> its six-digit codes
 
 
-def bfl(G, y, living, idan, rnd):
+def bfl(G, y, living, idan, rnd, path):
     """Every employee job in IDAN cut into calendar months. Wages and hours follow the days in each month and add up to
     the job's year in IDAN exactly. STYLISED: a job runs without breaks from its first day to its last, a person's share
-    of pension and benefits on top of the narrow wage is the same all year, and hours are imputed for 3 in 100 jobs."""
+    of pension and benefits on top of the narrow wage is the same all year, and hours are imputed for 3 in 100 jobs.
+    The file is written to `path` at once; the number of rows is returned."""
     if not D6:
         for c, lvl, _ in G.K["disco08"]:
             if len(c) == 6:
@@ -290,8 +291,10 @@ def bfl(G, y, living, idan, rnd):
                     "0.00" if imputed else f"{h:.2f}", 0 if imputed else 1, f"{h / 160.33:.4f}", six[r[6]]]
             lines.append(line + ([r[1]] if arbnr_too else []))
     lines.sort(key=lambda l: (l[0], l[1], l[5]))
-    text = ",".join(cols) + "\n" + "".join(",".join(map(str, l)) + "\n" for l in lines)
-    return text, len(lines)
+    with open(path, "w") as fh:
+        fh.write(",".join(cols) + "\n")
+        fh.writelines(",".join(map(str, l)) + "\n" for l in lines)
+    return len(lines)
 
 
 # ---------- FIRM: one row per firm ----------
@@ -657,7 +660,7 @@ def year(G, y, living, idan, idas, akm, files, big):
     if in_range("RAS", y):
         files[f"RAS{y}11"] = ras(G, y, living, idan, akm, rng(G, "ras", 10))
     if in_range("BFL", y):
-        big[f"BFL{y}12"] = bfl(G, y, living, idan, rng(G, "bfl", 11))
+        big[f"BFL{y}12"] = bfl(G, y, living, idan, rng(G, "bfl", 11), os.path.join(G.OUT, f"BFL{y}12.csv"))
     if in_range("FIRM", y):
         files[f"FIRM{y}"] = firm(G, y, living, idan, idas, rng(G, "firm", 12))
     if in_range("REAL", y):
@@ -725,17 +728,19 @@ def checks(G, files, big):
             for r in rows:
                 per[r[1]].add(r[0])
             assert all(1 <= len(v) <= 2 for v in per.values()), f"{name}: a loan with no or more than two borrowers"
-    for name, (text, n) in big.items():
+    for name, n in big.items():                                   # the file is read back from disk, a row at a time
         if name.startswith("BFL") and f"IDAN{name[3:7]}" in files:
             y = name[3:7]
             pay, hours = defaultdict(int), defaultdict(int)
-            head, *lines = text.rstrip("\n").split("\n")
-            assert len(lines) == n
-            for l in lines:
-                c = l.split(",")
-                pay[(c[0], c[1])] += int(c[7])
-                hours[(c[0], c[1])] += round(float(c[9]) * 100)
-                assert c[5][:7] == c[6][:7] and c[5] <= c[6] and c[5][:4] == y, f"{name}: a row runs over more than one month, or outside the year"
+            with open(os.path.join(G.OUT, name + ".csv")) as fh:
+                next(fh)                                          # the line of variable names
+                for l in fh:
+                    n -= 1
+                    c = l.rstrip("\n").split(",")
+                    pay[(c[0], c[1])] += int(c[7])
+                    hours[(c[0], c[1])] += round(float(c[9]) * 100)
+                    assert c[5][:7] == c[6][:7] and c[5] <= c[6] and c[5][:4] == y, f"{name}: a row runs over more than one month, or outside the year"
+            assert n == 0, f"{name}: the file does not have the rows that were made"
             want_pay, want_hours = defaultdict(int), defaultdict(int)
             for r in files[f"IDAN{y}"]:
                 if r[4] != "S" and r[7] > 0:
