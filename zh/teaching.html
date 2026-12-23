@@ -49,7 +49,7 @@
             <div class="selection">
                 <dl>
                     <div><dt>论文</dt><dd translate="no"><a href="papers.html#kleven2019">Kleven, Landais and Søgaard (2019)</a>, &ldquo;Children and Gender Inequality: Evidence from Denmark&rdquo;, <em>American Economic Journal: Applied Economics</em> 11(4): 181&ndash;209. <a href="https://doi.org/10.1257/app.20180010" target="_blank" rel="noopener">doi:10.1257/app.20180010</a></dd></div>
-                    <div><dt>方法</dt><dd>事件研究法。对每位家长，以第一个孩子出生的那一年为起点来数年份：出生当年是第 0 年，前一年是第 &minus;1 年。先扣除年龄和日历年份能解释的部分，再把这些年份的劳动收入逐年与第 &minus;1 年相比，母亲和父亲分开做（公式 1，第 187&ndash;188 页）。生育惩罚就是父亲与母亲之间拉开的差距，表示为它占母亲在没有孩子时本应挣到的收入的比例（公式 2，第 188 页）。</dd></div><div><dt>所用登记库</dt><dd><code>BEF</code>，人口登记库：谁是谁的孩子、出生日期、性别。<code>IND</code>，收入登记库：当年的税前工资（<code>LOENMV_13</code>）。</dd></div><div><dt>与论文不同之处</dt><dd>论文用的是全丹麦的数据，并且只保留从孩子出生前 5 年到出生后 10 年每一年都能观察到的家长（第 187 页）。Datamark 覆盖 2008 年到 2025 年，按这条规则就只剩下三个年份的第一胎，年份太少，无法把孩子的影响与年龄、日历年份的影响分开。所以这个练习使用每位家长现有的全部年份。其余差别列在讲义里。</dd></div><div><dt>会看到什么</dt><dd>在 Datamark 1.0 里会看到一个持久的差距，接近论文的 19.4%，因为它是<a href="sandbox.html#planted">有意放进去的</a>。找到它说明的是代码，不是丹麦。讲义里有一个方框，给出用来核对代码的数字。Datamark 快速版没有植入任何效应，所以看不到这个差距。</dd></div><div><dt>用时</dt><dd>课堂上 90 分钟，另有半页文字作为课后作业。</dd></div><div><dt>需要准备</dt><dd>Stata，学过一门入门的回归课程，以及 Datamark 1.0 的两个下载：人口文件和收入文件，放在同一个文件夹里。</dd></div>
+                    <div><dt>方法</dt><dd>事件研究法。对每位家长，以第一个孩子出生的那一年为起点来数年份：出生当年是第 0 年，前一年是第 &minus;1 年。先扣除年龄和日历年份能解释的部分，再把这些年份的劳动收入逐年与第 &minus;1 年相比，母亲和父亲分开做（公式 1，第 187&ndash;188 页）。生育惩罚就是父亲与母亲之间拉开的差距，表示为它占母亲在没有孩子时本应挣到的收入的比例（公式 2，第 188 页）。</dd></div><div><dt>所用登记库</dt><dd><code>BEF</code>，人口登记库：谁是谁的孩子、出生日期、性别。<code>IND</code>，收入登记库：当年的税前工资（<code>LOENMV_13</code>）。</dd></div><div><dt>与论文不同之处</dt><dd>论文用的是全丹麦的数据，并且只保留从孩子出生前 5 年到出生后 10 年每一年都能观察到的家长（第 187 页）。Datamark 覆盖 2008 年到 2025 年，按这条规则就只剩下三个年份的第一胎，年份太少，无法把孩子的影响与年龄、日历年份的影响分开。所以这个练习使用每位家长现有的全部年份。其余差别列在讲义里。</dd></div><div><dt>会看到什么</dt><dd>在 Datamark 1.0 里会看到一个持久的差距，接近论文的 19.4%，因为它是<a href="sandbox.html#planted">有意放进去的</a>。找到它说明的是代码，不是丹麦。讲义里有一个方框，给出用来核对代码的数字。Datamark 快速版没有有意放入生育惩罚；但由于偶然，或由于程序生成人口的方式，那里的估计值仍可能不为零。两个版本里，生育后头几年的收入都会下降，因为程序给父母安排了休假。</dd></div><div><dt>用时</dt><dd>课堂上 90 分钟，另有半页文字作为课后作业。</dd></div><div><dt>需要准备</dt><dd>Stata，学过一门入门的回归课程，以及 Datamark 1.0 的两个下载：人口文件和收入文件，放在同一个文件夹里。</dd></div>
                 </dl>
             </div>
             <p class="dl"><a class="dl-btn" href="../files/teaching/child-penalty/handout.pdf" download>讲义</a><a class="dl-btn" href="../files/teaching/child-penalty/student.do" download>待完成的 Stata 文件</a><a class="dl-btn" href="../files/teaching/child-penalty/solution.do" download>参考答案（Stata）</a><a class="dl-btn" href="../files/teaching/child-penalty/solution.R" download>参考答案（R）</a><a class="dl-btn" href="../files/teaching/child-penalty/teacher_notes.pdf" download>教师说明（含答案）</a></p>
@@ -67,8 +67,8 @@
     <section class="section" id="honest">
         <div class="container">
             <h2 class="section-title">Datamark 能说明什么，不能说明什么</h2>
-            <p class="blurb">Datamark 是虚构的。里面的人、他们的孩子、工作和工资，都由一个计算机程序写出来，程序拿到的只有丹麦统计局公布的表格。没有用到任何真实个人的数据。</p>
-            <p class="blurb">Datamark 里的效应，只有程序放进去的才会有。<a href="sandbox.html#planted">沙盒页</a>写明当前版本里有什么。找到这样的效应，对你的代码是个好迹象，但不能证明代码没错。它不能说明丹麦的任何情况：想了解丹麦，请读论文。</p>
+            <p class="blurb">Datamark 是虚构的。里面的人、他们的孩子、工作和工资，都由一个计算机程序写出来。程序依据的是公开发布的统计数据和文档（大部分来自丹麦统计局），以及一些人工设定的规则。没有用到任何真实个人的数据。</p>
+            <p class="blurb">你在 Datamark 里发现的东西来自程序，不是来自丹麦。<a href="sandbox.html#planted">沙盒页</a>写明了哪些是有意放进去的；其他差距来自偶然，或来自程序生成人口的方式。找到植入的效应，对你的代码是个好迹象，但不能证明代码没错。它不能说明丹麦的任何情况：想了解丹麦，请读论文。</p>
             <p class="blurb">Datamark 也比丹麦小得多。估计值会因为偶然而波动，在 10,000 人的快速版里最明显，即使效应确实存在，也可能不容易看出来。说明自己有多大把握，是每个练习的一部分。</p>
         </div>
     </section>

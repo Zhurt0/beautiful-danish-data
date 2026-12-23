@@ -2111,8 +2111,9 @@ if SANDBOX:
             _bad.append(f"{_f} is missing or was not made from the full version of {_v}")
     if _bad:
         raise SystemExit("The Datamark pages cannot be built (sandbox/README.md, \"Run it\"):\n  " + "\n  ".join(_bad))
-# The people of the municipalities on 31 December 2008, counted from BEF200812. Count these again when the build changes.
+# The people of the municipalities on 31 December 2008, counted from BEF200812. Count these, and SB_MOVED, again when the build changes.
 SB_SMALL = {"largest": 9384, "median": 790, "under100": 3, "under500": 21, "Læsø": 38, "Fanø": 60, "Samsø": 76}
+SB_MOVED = 92_501   # people whose KOM differs between two consecutive BEF files, BEF200712 to BEF202512, summed. The log's "moves" are only the yearly draw per household.
 SB_GEO_REPORT = "https://github.com/Zhurt0/beautiful-danish-data/blob/main/sandbox/GEO_RESULTS.md"
 SB_PLANT_REPORT = "https://github.com/Zhurt0/beautiful-danish-data/blob/main/sandbox/planted_100k/RESULTS.md"
 SB_LIMITS = [
@@ -2141,13 +2142,22 @@ def sb_bench():
     k = p["t"].index(10)
     se = (p["women"]["alpha_se"][k] ** 2 + p["men"]["alpha_se"][k] ** 2) ** 0.5 / p["women"]["counterfactual"][k]
     pc = lambda v: f"{100 * v:.1f}%".replace("-", "−")
+    up, down = m["1->4"]["change"], m["4->1"]["change"]
+    if up * down <= 0 or abs(up - down) >= 0.005:
+        raise SystemExit("published.json: the hourly wage no longer changes by the same amount on a move up and on a move down; write the firm-movers caption in sb_bench() again")
+    rise, zh_rise = ("rises", "上升") if up > 0 else ("falls", "下降")
+    hi = lambda v: ("higher", "高") if v > 0 else ("lower", "低")
+    l0, l5 = l["delta_share"][5], l["delta_share"][10]
+    size = lambda v: f"{100 * abs(v):.1f}%"
     return [
         ("child-penalty", "Earnings of mothers and fathers around the birth of a first child",
          zh_dyn("A first child. Planted, after Kleven, Landais and Søgaard (2019). Ten years on, the gap between fathers and mothers is {a} (standard error {se}).", {"a": pc(p["penalty_year_10"]), "se": f"{100 * se:.1f}"})),
         ("firm-movers", "Wages of people who change workplace, by the pay level of the workplace left and joined",
-         zh_dyn("A new workplace. Not planted. The hourly wage changes by {a} on a move from the lowest-paid to the highest-paid quarter of workplaces, and by {b} the other way.", {"a": pc(m["1->4"]["change"]), "b": pc(m["4->1"]["change"])})),
+         zh_dyn("A new workplace. Not planted. The hourly wage {rise} by {a} on a move from the lowest-paid to the highest-paid quarter of workplaces, and {rise} by {b} on the opposite move too: here the direction of the move makes no difference.",
+                {"rise": rise, "a": size(up), "b": size(down)}, {"rise": zh_rise})),
         ("job-loss", "Earnings and prescriptions around the loss of a long-held job",
-         zh_dyn("A lost job. Not planted. Against three years before the loss, earnings differ by {a} in the year of the loss and by {b} five years later.", {"a": pc(l["delta_share"][5]), "b": pc(l["delta_share"][10])})),
+         zh_dyn("A lost job. Not planted. Against the third year before the loss, earnings are {a} {w0} in the year of the loss and {b} {w5} five years later.",
+                {"a": size(l0), "w0": hi(l0)[0], "b": size(l5), "w5": hi(l5)[0]}, {"w0": hi(l0)[1], "w5": hi(l5)[1]})),
         ("bunching", "Number of wage earners around the top-tax threshold",
          zh_dyn("The top-tax threshold. Not planted. The excess mass at the threshold is {b} (standard error {se}).", {"b": f"{x['b']:.2f}".replace("-", "−"), "se": f"{x['b_se']:.2f}"})),
     ]
@@ -2355,10 +2365,14 @@ def sb_download():
     base = DM["files"][0]["url"].rsplit("/", 1)[0]
     more = zh_dyn('The answer to the planted effect is kept apart: <a href="{key}">for each mother and year</a> ({mb}) and <a href="{sum}">summed up</a>. For scripts and AI assistants, <a href="{base}/manifest.json">manifest.json</a> lists what is in every file; <a href="{base}/SHA256SUMS">SHA256SUMS</a> has the checksums.',
                   {"key": dm_file("100k", "answer-key")["url"], "mb": dm_mb(dm_file("100k", "answer-key")), "sum": dm_file("100k", "planted_child_penalty")["url"], "base": base})
+    k = next(x for x in SANDBOX["planted"]["effects"] if x["parameter"] == "kappa")
+    by_t = {r["event_time"]: r for r in SB_PLANT["corrections_after_review"]["the_plant_moves_wages_among_women"]["by_event_time"]}
+    key = zh_dyn('In the file by mother and year, <code>LOENMV_13</code> is what she earns and <code>LOENMV_13_WITHOUT_HER_LOAD</code> what she would earn if she alone did not carry the effect. The gap of {gap}% in the summary is for mothers with a first birth in {b0} to {b1}, {t} years on. It is not the {less}% under <a href="#planted">What is planted</a>, which compares with a population where no mother carries the effect.',
+                 {"gap": f"{100 * k['value_reached']:.1f}", "b0": k["sample"]["first_births"][0], "b1": k["sample"]["first_births"][1], "t": k["sample"]["event_time"], "less": f"{-by_t[10]['percent']:.1f}"})
     return f"""    <section class="section" id="download">
         <div class="container">
             <h2 class="section-title">Download</h2>
-            <p class="blurb">Fetch only the registers you need. Every group needs the first one, the population, to add age, sex, municipality or family. Each zip unpacks into a folder of its own; put the files you use together in one folder.</p>
+            <p class="blurb">Fetch only the registers you need. Every group needs the first one, the population, to add age, sex, municipality or family. Each zip unpacks into a folder of its own; put the files you use together in one folder. The CSV files do not say which version they are, so keep the two versions in separate folders.</p>
             <div class="table-wrap">
             <table class="sb-fit sb-dl">
                 <thead><tr><th>Group</th><th>Registers</th><th>Datamark 1.0</th><th>Datamark quick</th></tr></thead>
@@ -2366,6 +2380,7 @@ def sb_download():
             </table>
             </div>
             <p class="note">{more}</p>
+            <p class="note">{key}</p>
         </div>
     </section>
 """
@@ -2397,7 +2412,8 @@ def sb_planted():
             <h2 class="section-title">What is planted</h2>
             <p class="blurb">One effect is in Datamark 1.0 on purpose: the child penalty of <a href="papers.html#kleven2019">Kleven, Landais and Søgaard (2019)</a>. The program lowers what a mother can earn for each child she has, and one number was set so that the long-run penalty in earnings comes out near the paper's {100 * ev['paper']:.1f}%. Datamark quick has nothing planted.</p>
             <p class="blurb">So you can test whether your code finds an effect that is known to be there. That is all it shows. The people are made up and the effect was written in: nothing in Datamark is evidence about Denmark.</p>
-            <p class="blurb">The effect moves wages between women of the same age and leaves the total as it was. Ten years after a first birth mothers earn {-by_t[10]['percent']:.1f}% less than in the same population without the effect, and women in the year before the birth {by_t[-1]['percent']:.1f}% more. An event study reads a penalty of {100 * ev['penalty']:.1f}% (standard error {100 * ev['standard_error']:.1f}). It lies this close to the paper partly because two errors nearly cancel: with nothing planted, the same code reads {100 * ev['same_event_study_with_the_switch_off']:.1f}%.</p>
+            <p class="blurb">The effect moves wages between women in the same five-year age group (from 80 on, one group) and leaves the total as it was. Ten years after a first birth mothers earn {-by_t[10]['percent']:.1f}% less than in the same population without the effect, and women in the year before the birth {by_t[-1]['percent']:.1f}% more. An event study reads a penalty of {100 * ev['penalty']:.1f}% (standard error {100 * ev['standard_error']:.1f}). It lies this close to the paper partly because two errors nearly cancel: with nothing planted, the same code reads {100 * ev['same_event_study_with_the_switch_off']:.1f}%.</p>
+            <p class="blurb">Both versions, planted or not, also lower wages for leave, with values set by hand: in the year of every birth, and for mothers in the year after too. That is most of the reason why the drop in the birth year is too large, for fathers too.</p>
             <h3 class="sb-h3">Results of the same paper that were not aimed at</h3>
             <div class="table-wrap">
             <table class="sb-fit">
@@ -2471,7 +2487,7 @@ def build_sandbox():
                 <p class="muted sb-ver">{sizes}</p>
                 <p class="muted sb-ver">{ver}</p>
                 <dl class="stats sb-stats">{st}</dl>
-                <p class="note">Nobody in these files exists, and results from them say nothing about Denmark. The simulation runs on published StatBank tables only; no microdata were used.</p>
+                <p class="note">Nobody in these files exists, and results from them say nothing about Denmark. The simulation runs on published statistics and documentation, and on assumptions set by hand where nothing is published; no microdata were used.</p>
             </div>
             <div class="sb-town">
                 <canvas id="sb-lights" width="1400" height="1400" role="img" aria-label="The people of the sandbox as points of light, year by year" title="Play again" data-born="{born}" data-gone="{gone}" data-n="{counts}" data-y0="{y0 - 1}"></canvas>
@@ -2482,7 +2498,7 @@ def build_sandbox():
     </section>
     <section class="section sb-after">
         <div class="container">
-            <p class="sb-sum">Over the {n_years} years there are {ev['births']:,} births, {ev['deaths']:,} deaths, {ev['weddings']:,} weddings, {ev['divorces']:,} divorces and {ev['moves']:,} moves between municipalities, and people change workplace {ev['job_changes']:,} times and redeem {ev['prescriptions']:,} prescriptions.</p>
+            <p class="sb-sum">Over the {n_years} years there are {ev['births']:,} births, {ev['deaths']:,} deaths, {ev['weddings']:,} weddings and {ev['divorces']:,} divorces. In {SB_MOVED:,} cases a person lives in another municipality at the end of a year than at the end of the year before. People change workplace {ev['job_changes']:,} times and redeem {ev['prescriptions']:,} prescriptions.</p>
             <p class="sb-jump">{jump}</p>
         </div>
     </section>
@@ -2656,7 +2672,7 @@ def build_sandbox():
             <details class="defs sb-src">
                 <summary>Sources</summary>
                 <p class="note">{sb_src}</p>
-                <p class="note">The cancer register follows the Danish Health Data Authority's documentation of its table and its yearly reports of new cancer cases.</p>
+                <p class="note">The cancer register follows the Danish Health Data Authority's documentation of its table and its yearly reports of new cancer cases. The school grades also use figures published by the Ministry of Children and Education.</p>
             </details>
         </div>
     </section>
@@ -2682,7 +2698,7 @@ TEACHING = [
             ("Method", "An event study. For each parent, years are counted from the birth of the first child: year 0 is the year of the birth, year &minus;1 the year before. Earnings in each of these years are compared with year &minus;1, for mothers and for fathers apart, after taking out what age and the calendar year explain (equation 1, pp. 187&ndash;188). The child penalty is the gap that opens between fathers and mothers, as a share of what mothers would have earned without the child (equation 2, p. 188)."),
             ("Registers used", "<code>BEF</code>, the population register: who is whose child, dates of birth, sex. <code>IND</code>, the income register: wages of the year before tax (<code>LOENMV_13</code>)."),
             ("Not as in the paper", "The paper has all of Denmark and keeps only parents who are seen in every year from 5 before the birth to 10 after (p. 187). Datamark covers 2008 to 2025, so that rule would leave first births of three years only, too few to tell the effect of the child from age and calendar year. The exercise therefore uses every year it has for each parent. The handout lists the other differences."),
-            ("What to expect", "In Datamark 1.0, a lasting gap near the paper&rsquo;s 19.4 percent, because it was <a href=\"sandbox.html#planted\">put there on purpose</a>. Finding it says something about the code and nothing about Denmark. A box in the handout gives numbers to check the code against. Datamark quick has nothing planted, so the gap is not there."),
+            ("What to expect", "In Datamark 1.0, a lasting gap near the paper&rsquo;s 19.4 percent, because it was <a href=\"sandbox.html#planted\">put there on purpose</a>. Finding it says something about the code and nothing about Denmark. A box in the handout gives numbers to check the code against. Datamark quick has no child penalty put in on purpose; an estimate there can still differ from zero, by chance or because of how the program makes its people. In both versions earnings drop in the years right after a birth, because the program gives parents leave."),
             ("Time", "90 minutes in class, and half a page of writing as homework."),
             ("You need", "Stata, a first course in regression, and two downloads of Datamark 1.0: the population files and the income files, put together in one folder."),
         ],
@@ -2740,8 +2756,8 @@ def build_teaching():
     <section class="section" id="honest">
         <div class="container">
             <h2 class="section-title">What Datamark can and cannot show</h2>
-            <p class="blurb">Datamark is made up. Its people, their children, their jobs and their wages are written by a computer program that was given published tables of Statistics Denmark. No data about real people were used.</p>
-            <p class="blurb">An effect is in Datamark only if the program put it there. The <a href="sandbox.html#planted">Sandbox page</a> says what the current version holds. Finding such an effect is a good sign for your code, not proof that it is right. It tells you nothing about Denmark: for that, read the paper.</p>
+            <p class="blurb">Datamark is made up. Its people, their children, their jobs and their wages are written by a computer program that was given published statistics and documentation, most of them from Statistics Denmark, and some rules set by hand. No data about real people were used.</p>
+            <p class="blurb">What you find in Datamark comes from the program, not from Denmark. The <a href="sandbox.html#planted">Sandbox page</a> says what was put there on purpose; any other gap comes from chance or from the way the program makes its people. Finding the planted effect is a good sign for your code, not proof that it is right. It tells you nothing about Denmark: for that, read the paper.</p>
             <p class="blurb">Datamark is also much smaller than Denmark. An estimate moves by chance, most of all in the quick version of {DM_QUICK_N:,} people, and an effect can be hard to see even when it is there. Saying how sure you are is part of every exercise.</p>
         </div>
     </section>
