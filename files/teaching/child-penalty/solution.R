@@ -64,12 +64,24 @@ read_register <- function(register, year, keep) {
   d
 }
 
-# The label inside the Stata files says which version they are.
+# The label inside the Stata files says which version they are. The CSV
+# files have no label, so there the number of people in the first file
+# tells the two downloads apart.
 datalabel <- ""
 if (kind == "dta") {
   lab <- attr(haven::read_dta(file.path(data, "bef2007.dta"), n_max = 1), "label")
   if (!is.null(lab)) datalabel <- lab
+} else {
+  n0 <- length(readLines(file.path(data, "BEF200712.csv"))) - 1
+  datalabel <- if (n0 == 100000) {
+    "CSV, 100,000 people: Datamark 1.0, child penalty PLANTED"
+  } else if (n0 == 10000) {
+    "CSV, 10,000 people: Datamark quick, nothing planted"
+  } else {
+    paste("CSV,", n0, "people: not one of the two downloads")
+  }
 }
+cat("Version:", datalabel, "\n")
 
 # ---------------------------------------------------------------------
 # 1. THE PEOPLE. bef is the population register: one file per year, one
