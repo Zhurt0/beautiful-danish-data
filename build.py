@@ -2797,8 +2797,6 @@ def build_sandbox():
     rows_all = sum(S["rows"].values())
     stats = [(f"{S['start']:,}", "People at the start"), (f"{S['people_ever']:,}", "People in all"), (str(n_years), "Years"), (str(S["n_files"]), "Files"), (f"{rows_all:,}", "Rows")]
     st = "".join(f"<div><dt>{e(l)}</dt><dd>{v}</dd></div>" for v, l in stats)
-    ver = zh_dyn('Version {version}. <a href="#download">Single registers and CSV files</a> are below. The <a href="{code}" target="_blank" rel="noopener">code that makes them</a> is on GitHub.',
-                 {"version": S["version"], "code": SB_CODE})
     out = head(
         f"{SB_NAME} | Beautiful Danish Data",
         f"{SB_NAME}, the parallel universe of DST's registers: {S['start']:,} made-up people spread over all 98 Danish municipalities, in files shaped like Statistics Denmark's research registers, for writing the first version of code that will then run on the real data.",
@@ -2822,7 +2820,6 @@ def build_sandbox():
                     <p class="sb-town-cap">Illustration of Denmark. Dots do not represent individual locations.</p>
                 </div>
                 """
-    starts = zh_dyn('{full} starts with {n_full} people and includes one <a href="#planted">planted effect</a>.', {"full": DM_FULL[0], "n_full": f"{DM_FULL_N:,}"}, {"full": DM_FULL[1]})
     out += f"""    <section class="hero sb-hero">
         <div class="container hero-grid">
             <div class="hero-text intro">
@@ -2830,8 +2827,6 @@ def build_sandbox():
                 <p class="sb-sub">{e(SB_SUB)}</p>
                 <p class="hero-lead"><b>Datamark is where the first version of your code gets written.</b> The real registers can only be opened on Statistics Denmark's research machines, so Datamark is {S['start']:,} made-up people, spread over all 98 Danish municipalities in proportion to the real population and living through {y0} to {y1}, written out in files with the real dataset names, variable names and codes. Write and test your code here, on your own or with an AI assistant, then take the code to the research machine and run it on the real data.</p>
                 <p class="dl">{dm_button("100k", "all", *DM_FULL)}</p>
-                <p class="sb-ver">{starts}</p>
-                <p class="sb-ver">{ver}</p>
             </div>
             <div class="sb-town">
                 {switch}
