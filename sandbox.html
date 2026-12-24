@@ -198,6 +198,18 @@
             <p class="note">Turnover per full-time employee lies below Denmark's. One reason is size: firms with 100 or more full-time employees have 36% of all full-time employees here and 61% in Denmark (2021), and in manufacturing and transport such firms sell more per employee. Jobs by industry are main jobs at the end of November. Public sector, education and health are left out of the turnover chart, because the published turnover covers only the private firms there, and finance has no published turnover. Denmark's numbers are from StatBank tables LBESK20 (employees by industry), ERHV3A (jobs by size of workplace, all its years together) and GF3 (firms' turnover and full-time employees).</p>
         </div>
     </section>
+    <section class="section" id="designs">
+        <div class="container">
+            <h2 class="section-title">Four designs, one planted effect</h2>
+            <p class="blurb">Four well-known research designs were run on Datamark 1.0. The first should find the effect that is planted. No effect has been built in for the other three: what they show is chance, or a side effect of the way the population is made.</p>
+            <div class="sb-bench">
+                <figure><a href="files/sandbox/benchmark-child-penalty.png"><img src="files/sandbox/benchmark-child-penalty.png" width="1170" height="754" loading="lazy" alt="Earnings of mothers and fathers around the birth of a first child"></a><figcaption>A first child. Planted, after Kleven, Landais and Søgaard (2019). Ten years on, the gap between fathers and mothers is 19.7% (standard error 2.2).</figcaption></figure>
+                <figure><a href="files/sandbox/benchmark-firm-movers.png"><img src="files/sandbox/benchmark-firm-movers.png" width="1170" height="754" loading="lazy" alt="Wages of people who change workplace, by the pay level of the workplace left and joined"></a><figcaption>A new workplace. Not planted. The hourly wage rises by 5.0% on a move from the lowest-paid to the highest-paid quarter of workplaces, and rises by 5.0% on the opposite move too: here the direction of the move makes no difference.</figcaption></figure>
+                <figure><a href="files/sandbox/benchmark-job-loss.png"><img src="files/sandbox/benchmark-job-loss.png" width="1170" height="754" loading="lazy" alt="Earnings and prescriptions around the loss of a long-held job"></a><figcaption>A lost job. Not planted. Against the third year before the loss, earnings are 1.0% higher in the year of the loss and 1.3% lower five years later.</figcaption></figure>
+                <figure><a href="files/sandbox/benchmark-bunching.png"><img src="files/sandbox/benchmark-bunching.png" width="1170" height="754" loading="lazy" alt="Number of wage earners around the top-tax threshold"></a><figcaption>The top-tax threshold. Not planted. The excess mass at the threshold is 0.09 (standard error 0.26).</figcaption></figure>
+            </div>
+        </div>
+    </section>
     <section class="section" id="download">
         <div class="container">
             <h2 class="section-title">Download</h2>
@@ -685,14 +697,6 @@
             <p class="blurb">The test of a sandbox is whether code written for the real registers runs on it. The code that builds the data of 5 papers on this site was read line by line and checked against the files. It was read, not run. These checks were made on version 0.9, with 10,000 people, and have not been made again for this one.</p>
             <dl class="stats sb-stats sb-code"><div><dt>Papers checked</dt><dd>5</dd></div><div><dt>Register statements that would run</dt><dd>50–96%</dd></div><div><dt>Derived variables that compute</dt><dd>58 / 137</dd></div><div><dt>Conditions that fire</dt><dd>166 / 395</dd></div></dl>
             <p class="blurb">No script runs to its end yet. The usual first stop is a file from before 2008 or a variable under an older name. About half the conditions never fire, because the sandbox has no duplicates, no missing values and none of the odd codes that cleaning code is written for. The next versions work on these gaps.</p>
-            <h3 class="sb-h3">Four designs, one planted effect</h3>
-            <p class="blurb">Four well-known research designs were run on Datamark 1.0. The first should find the effect that is planted. No effect has been built in for the other three: what they show is chance, or a side effect of the way the population is made.</p>
-            <div class="sb-bench">
-                <figure><a href="files/sandbox/benchmark-child-penalty.png"><img src="files/sandbox/benchmark-child-penalty.png" width="1170" height="754" loading="lazy" alt="Earnings of mothers and fathers around the birth of a first child"></a><figcaption>A first child. Planted, after Kleven, Landais and Søgaard (2019). Ten years on, the gap between fathers and mothers is 19.7% (standard error 2.2).</figcaption></figure>
-                <figure><a href="files/sandbox/benchmark-firm-movers.png"><img src="files/sandbox/benchmark-firm-movers.png" width="1170" height="754" loading="lazy" alt="Wages of people who change workplace, by the pay level of the workplace left and joined"></a><figcaption>A new workplace. Not planted. The hourly wage rises by 5.0% on a move from the lowest-paid to the highest-paid quarter of workplaces, and rises by 5.0% on the opposite move too: here the direction of the move makes no difference.</figcaption></figure>
-                <figure><a href="files/sandbox/benchmark-job-loss.png"><img src="files/sandbox/benchmark-job-loss.png" width="1170" height="754" loading="lazy" alt="Earnings and prescriptions around the loss of a long-held job"></a><figcaption>A lost job. Not planted. Against the third year before the loss, earnings are 1.0% higher in the year of the loss and 1.3% lower five years later.</figcaption></figure>
-                <figure><a href="files/sandbox/benchmark-bunching.png"><img src="files/sandbox/benchmark-bunching.png" width="1170" height="754" loading="lazy" alt="Number of wage earners around the top-tax threshold"></a><figcaption>The top-tax threshold. Not planted. The excess mass at the threshold is 0.09 (standard error 0.26).</figcaption></figure>
-            </div>
             <p class="note">The reading of the code is imperfect: in a check of 101 sampled facts 94 were right, and about one in five of the cleaning steps in the code were missed. The <a href="https://github.com/Zhurt0/beautiful-danish-data/blob/main/sandbox/loop/PHASE1.md" target="_blank" rel="noopener">full report</a> has the tables, and the same four designs on version 0.6, averaged over 20 populations of 10,000 people built with other seeds.</p>
         </div>
     </section>

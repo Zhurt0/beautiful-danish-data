@@ -2844,7 +2844,20 @@ def build_sandbox():
         </div>
     </section>
 {SB_DASH_JS}"""
-    out += sb_firms(S) + sb_download() + sb_planted()
+    designs = ""   # four research designs run on the files: the first finds what is planted, the others have nothing to find
+    if SB_LOOP:
+        figs = "".join(f"""                <figure><a href="files/sandbox/benchmark-{k}.png"><img src="files/sandbox/benchmark-{k}.png" width="1170" height="754" loading="lazy" alt="{e(alt)}"></a><figcaption>{e(cap)}</figcaption></figure>
+""" for k, alt, cap in sb_bench())
+        designs = f"""    <section class="section" id="designs">
+        <div class="container">
+            <h2 class="section-title">Four designs, one planted effect</h2>
+            <p class="blurb">Four well-known research designs were run on Datamark 1.0. The first should find the effect that is planted. No effect has been built in for the other three: what they show is chance, or a side effect of the way the population is made.</p>
+            <div class="sb-bench">
+{figs}            </div>
+        </div>
+    </section>
+"""
+    out += sb_firms(S) + designs + sb_download() + sb_planted()
     # six lives, one table each
     sex = {1: "Man", 2: "Woman"}
     origin = {1: "Danish origin", 2: "Immigrant", 3: "Descendant"}
@@ -2954,18 +2967,12 @@ def build_sandbox():
         ks = [(str(K["papers"]), "Papers checked"), (f"{K['low']}–{K['high']}%", "Register statements that would run"),
               (f"{K['computes']} / {K['defs']}", "Derived variables that compute"), (f"{K['alive']} / {K['conditions']}", "Conditions that fire")]
         kst = "".join(f"<div><dt>{e(l)}</dt><dd>{v}</dd></div>" for v, l in ks)
-        figs = "".join(f"""                <figure><a href="files/sandbox/benchmark-{k}.png"><img src="files/sandbox/benchmark-{k}.png" width="1170" height="754" loading="lazy" alt="{e(alt)}"></a><figcaption>{e(cap)}</figcaption></figure>
-""" for k, alt, cap in sb_bench())
         code = f"""    <section class="section" id="code">
         <div class="container">
             <h2 class="section-title">Against real code</h2>
             <p class="blurb">The test of a sandbox is whether code written for the real registers runs on it. The code that builds the data of {K['papers']} papers on this site was read line by line and checked against the files. It was read, not run. These checks were made on version 0.9, with 10,000 people, and have not been made again for this one.</p>
             <dl class="stats sb-stats sb-code">{kst}</dl>
             <p class="blurb">No script runs to its end yet. The usual first stop is a file from before {y0} or a variable under an older name. About half the conditions never fire, because the sandbox has no duplicates, no missing values and none of the odd codes that cleaning code is written for. The next versions work on these gaps.</p>
-            <h3 class="sb-h3">Four designs, one planted effect</h3>
-            <p class="blurb">Four well-known research designs were run on Datamark 1.0. The first should find the effect that is planted. No effect has been built in for the other three: what they show is chance, or a side effect of the way the population is made.</p>
-            <div class="sb-bench">
-{figs}            </div>
             <p class="note">The reading of the code is imperfect: in a check of 101 sampled facts 94 were right, and about one in five of the cleaning steps in the code were missed. The <a href="{SB_REPORT}" target="_blank" rel="noopener">full report</a> has the tables, and the same four designs on version 0.6, averaged over 20 populations of 10,000 people built with other seeds.</p>
         </div>
     </section>

@@ -196,6 +196,18 @@
             <p class="note">每名全职雇员的营业额低于丹麦。原因之一是规模：全职雇员在 100 人及以上的企业，在这里占全部全职雇员的 36%，在丹麦占 61%（2021 年），而在制造业和运输业，这类企业的人均销售额更高。按行业划分的工作指 11 月底的主要工作。营业额图中没有公共部门、教育和卫生，因为公开发布的营业额只涵盖其中的私营企业；金融业则没有公开发布的营业额。丹麦的数字来自 StatBank 表 LBESK20（按行业划分的雇员）、ERHV3A（按工作场所规模划分的工作，各年合并）和 GF3（企业的营业额和全职雇员数）。</p>
         </div>
     </section>
+    <section class="section" id="designs">
+        <div class="container">
+            <h2 class="section-title">四个研究设计，其中一个效应是植入的</h2>
+            <p class="blurb">我们在 Datamark 1.0 上运行了四个知名的研究设计。第一个应当找到植入的效应。另外三个没有植入任何效应：它们显示的是偶然，或者是人口生成方式的副作用。图中文字为英文。</p>
+            <div class="sb-bench">
+                <figure><a href="../files/sandbox/benchmark-child-penalty.png"><img src="../files/sandbox/benchmark-child-penalty.png" width="1170" height="754" loading="lazy" alt="第一个孩子出生前后父母的劳动收入"></a><figcaption>第一个孩子。植入的效应，依据 Kleven、Landais 和 Søgaard（2019）。十年后父亲与母亲之间的差距是 19.7%（标准误 2.2）。</figcaption></figure>
+                <figure><a href="../files/sandbox/benchmark-firm-movers.png"><img src="../files/sandbox/benchmark-firm-movers.png" width="1170" height="754" loading="lazy" alt="更换工作场所者的工资，按离开和加入的工作场所的工资水平分组"></a><figcaption>换工作场所。没有植入。从工资最低的四分之一工作场所换到最高的四分之一，小时工资上升 5.0%；反过来换，同样上升 5.0%：在这里，换工作的方向对工资没有影响。</figcaption></figure>
+                <figure><a href="../files/sandbox/benchmark-job-loss.png"><img src="../files/sandbox/benchmark-job-loss.png" width="1170" height="754" loading="lazy" alt="失去长期工作前后的劳动收入和处方"></a><figcaption>失去工作。没有植入。以失去工作之前的第三年为基准，失去工作当年的劳动收入高 1.0%，五年后低 1.3%。</figcaption></figure>
+                <figure><a href="../files/sandbox/benchmark-bunching.png"><img src="../files/sandbox/benchmark-bunching.png" width="1170" height="754" loading="lazy" alt="最高税率门槛附近的工薪者人数"></a><figcaption>最高税率门槛。没有植入。门槛处的超额聚集为 0.09（标准误 0.26）。</figcaption></figure>
+            </div>
+        </div>
+    </section>
     <section class="section" id="download">
         <div class="container">
             <h2 class="section-title">下载</h2>
@@ -683,14 +695,6 @@
             <p class="blurb">检验沙盒的标准，是为真实登记数据写的代码能不能在它上面运行。我们逐行读了本站 5 篇论文构建数据的代码，并与沙盒文件逐条核对。代码只是读，没有运行。这些核对是在 10,000 人的 0.9 版上做的，还没有在这一版上重做。</p>
             <dl class="stats sb-stats sb-code"><div><dt>核对的论文</dt><dd>5</dd></div><div><dt>可运行的登记数据语句</dt><dd>50–96%</dd></div><div><dt>能算出的派生变量</dt><dd>58 / 137</dd></div><div><dt>会触发的条件</dt><dd>166 / 395</dd></div></dl>
             <p class="blurb">目前还没有一个脚本能跑到底。最常见的第一个卡点是 2008 年以前的文件，或者用旧名字的变量。大约一半的条件从不触发，因为沙盒里没有重复记录、没有缺失值，也没有清洗代码专门处理的那些异常代码。接下来的版本会补上这些缺口。</p>
-            <h3 class="sb-h3">四个研究设计，其中一个效应是植入的</h3>
-            <p class="blurb">我们在 Datamark 1.0 上运行了四个知名的研究设计。第一个应当找到植入的效应。另外三个没有植入任何效应：它们显示的是偶然，或者是人口生成方式的副作用。图中文字为英文。</p>
-            <div class="sb-bench">
-                <figure><a href="../files/sandbox/benchmark-child-penalty.png"><img src="../files/sandbox/benchmark-child-penalty.png" width="1170" height="754" loading="lazy" alt="第一个孩子出生前后父母的劳动收入"></a><figcaption>第一个孩子。植入的效应，依据 Kleven、Landais 和 Søgaard（2019）。十年后父亲与母亲之间的差距是 19.7%（标准误 2.2）。</figcaption></figure>
-                <figure><a href="../files/sandbox/benchmark-firm-movers.png"><img src="../files/sandbox/benchmark-firm-movers.png" width="1170" height="754" loading="lazy" alt="更换工作场所者的工资，按离开和加入的工作场所的工资水平分组"></a><figcaption>换工作场所。没有植入。从工资最低的四分之一工作场所换到最高的四分之一，小时工资上升 5.0%；反过来换，同样上升 5.0%：在这里，换工作的方向对工资没有影响。</figcaption></figure>
-                <figure><a href="../files/sandbox/benchmark-job-loss.png"><img src="../files/sandbox/benchmark-job-loss.png" width="1170" height="754" loading="lazy" alt="失去长期工作前后的劳动收入和处方"></a><figcaption>失去工作。没有植入。以失去工作之前的第三年为基准，失去工作当年的劳动收入高 1.0%，五年后低 1.3%。</figcaption></figure>
-                <figure><a href="../files/sandbox/benchmark-bunching.png"><img src="../files/sandbox/benchmark-bunching.png" width="1170" height="754" loading="lazy" alt="最高税率门槛附近的工薪者人数"></a><figcaption>最高税率门槛。没有植入。门槛处的超额聚集为 0.09（标准误 0.26）。</figcaption></figure>
-            </div>
             <p class="note">对代码的解读并不完美：抽查 101 条，94 条正确，代码里的清洗步骤约有五分之一没有读到。<a href="https://github.com/Zhurt0/beautiful-danish-data/blob/main/sandbox/loop/PHASE1.md" target="_blank" rel="noopener">完整报告</a>（英文）里有各项表格，以及同样四个设计在 0.6 版上的结果（用其他种子生成的 20 个 10,000 人人口的平均）。</p>
         </div>
     </section>
