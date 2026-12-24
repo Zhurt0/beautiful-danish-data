@@ -1,0 +1,4391 @@
+{
+ "made_by": "sandbox/people.py",
+ "build": "Datamark 1.0",
+ "people_at_start": 100000,
+ "years": [
+  2008,
+  2025
+ ],
+ "rule_years": {
+  "child": 2009,
+  "graduate": [
+   2010,
+   2019
+  ],
+  "run": 12,
+  "job_by": 2021,
+  "pensioner": [
+   2015,
+   2021
+  ]
+ },
+ "people": [
+  {
+   "key": "child",
+   "label": "The child",
+   "PNR": "9939833409",
+   "relatives": [
+    {
+     "role": "mother",
+     "PNR": "9994105922"
+    },
+    {
+     "role": "father",
+     "PNR": "9977934723"
+    }
+   ],
+   "registers": [
+    "BEF",
+    "IND",
+    "AKM",
+    "LMDB",
+    "BFL",
+    "UDFK",
+    "UDDA"
+   ],
+   "rule": {
+    "fits": 214,
+    "funnel": [
+     [
+      "born in 2009",
+      1101
+     ],
+     [
+      "both parents in every BEF file, the child in every file from the birth",
+      1037
+     ],
+     [
+      "lives with both parents at the end of the birth year",
+      867
+     ],
+     [
+      "the first child of both parents",
+      306
+     ],
+     [
+      "both parents have wages in 2008",
+      239
+     ],
+     [
+      "a grade in a fixed exam in UDFK and a row in UDDA202509",
+      214
+     ]
+    ],
+    "measures": [
+     {
+      "name": "mother_age",
+      "unit": "years",
+      "value": 28.4,
+      "median": 28.8,
+      "rank": 98,
+      "of": 214
+     },
+     {
+      "name": "mother_wages",
+      "unit": "kroner",
+      "value": 240639.0,
+      "median": 225053.5,
+      "rank": 117,
+      "of": 214
+     },
+     {
+      "name": "father_wages",
+      "unit": "kroner",
+      "value": 275524.0,
+      "median": 297746.0,
+      "rank": 92,
+      "of": 214
+     }
+    ]
+   },
+   "facts": {
+    "sex": {
+     "value": 1,
+     "src": {
+      "files": [
+       "BEF200912"
+      ],
+      "where": {
+       "PNR": "9939833409"
+      },
+      "var": "KOEN",
+      "op": "value"
+     }
+    },
+    "born": {
+     "value": "2009-06-08",
+     "src": {
+      "files": [
+       "BEF200912"
+      ],
+      "where": {
+       "PNR": "9939833409"
+      },
+      "var": "FOED_DAG",
+      "op": "value"
+     }
+    },
+    "kom_birth": {
+     "value": "253",
+     "src": {
+      "files": [
+       "BEF200912"
+      ],
+      "where": {
+       "PNR": "9939833409"
+      },
+      "var": "KOM",
+      "op": "value"
+     }
+    },
+    "kom_birth_name": {
+     "value": "Greve",
+     "how": "kom.csv"
+    },
+    "mother": {
+     "value": "9994105922",
+     "src": {
+      "files": [
+       "BEF200912"
+      ],
+      "where": {
+       "PNR": "9939833409"
+      },
+      "var": "MOR_ID",
+      "op": "value"
+     }
+    },
+    "father": {
+     "value": "9977934723",
+     "src": {
+      "files": [
+       "BEF200912"
+      ],
+      "where": {
+       "PNR": "9939833409"
+      },
+      "var": "FAR_ID",
+      "op": "value"
+     }
+    },
+    "mother_born": {
+     "value": "1981-01-04",
+     "src": {
+      "files": [
+       "BEF200812"
+      ],
+      "where": {
+       "PNR": "9994105922"
+      },
+      "var": "FOED_DAG",
+      "op": "value"
+     }
+    },
+    "father_born": {
+     "value": "1974-07-15",
+     "src": {
+      "files": [
+       "BEF200812"
+      ],
+      "where": {
+       "PNR": "9977934723"
+      },
+      "var": "FOED_DAG",
+      "op": "value"
+     }
+    },
+    "mother_age": {
+     "value": 28,
+     "how": "whole years from mother_born to born"
+    },
+    "father_age": {
+     "value": 34,
+     "how": "whole years from father_born to born"
+    },
+    "family_type_before": {
+     "value": "1",
+     "src": {
+      "files": [
+       "BEF200812"
+      ],
+      "where": {
+       "PNR": "9994105922"
+      },
+      "var": "FAMILIE_TYPE",
+      "op": "value"
+     }
+    },
+    "family_type_before_means": {
+     "value": "married couple",
+     "how": "variables.csv"
+    },
+    "parents_from": {
+     "value": 2007,
+     "how": "the first BEF file"
+    },
+    "year_before": {
+     "value": 2008,
+     "how": "born - 1"
+    },
+    "birth_year": {
+     "value": 2009,
+     "how": "born"
+    },
+    "path": {
+     "value": [
+      "101",
+      "330",
+      "253"
+     ],
+     "src": {
+      "files": [
+       "BEF200712",
+       "BEF200812",
+       "BEF200912"
+      ],
+      "where": {
+       "PNR": "9994105922"
+      },
+      "var": "KOM",
+      "op": "changes"
+     }
+    },
+    "path_names": {
+     "value": [
+      "Copenhagen",
+      "Slagelse",
+      "Greve"
+     ],
+     "how": "kom.csv"
+    },
+    "together_before": {
+     "value": true,
+     "how": "the parents share FAMILIE_ID in every BEF file up to the birth year"
+    },
+    "mother_wages_before": {
+     "value": 240639,
+     "src": {
+      "files": [
+       "IND200812"
+      ],
+      "where": {
+       "PNR": "9994105922"
+      },
+      "var": "LOENMV_13",
+      "op": "value"
+     }
+    },
+    "mother_wages_birth": {
+     "value": 35223,
+     "src": {
+      "files": [
+       "IND200912"
+      ],
+      "where": {
+       "PNR": "9994105922"
+      },
+      "var": "LOENMV_13",
+      "op": "value"
+     }
+    },
+    "father_wages_before": {
+     "value": 275524,
+     "src": {
+      "files": [
+       "IND200812"
+      ],
+      "where": {
+       "PNR": "9977934723"
+      },
+      "var": "LOENMV_13",
+      "op": "value"
+     }
+    },
+    "father_wages_birth": {
+     "value": 251282,
+     "src": {
+      "files": [
+       "IND200912"
+      ],
+      "where": {
+       "PNR": "9977934723"
+      },
+      "var": "LOENMV_13",
+      "op": "value"
+     }
+    },
+    "mother_back": {
+     "value": 2011,
+     "how": "the first of the five years after the birth in which the mother's LOENMV_13 is at least that of the year before the birth; null if none"
+    },
+    "siblings": {
+     "value": 2,
+     "src": {
+      "files": [
+       "BEF200712",
+       "BEF200812",
+       "BEF200912",
+       "BEF201012",
+       "BEF201112",
+       "BEF201212",
+       "BEF201312",
+       "BEF201412",
+       "BEF201512",
+       "BEF201612",
+       "BEF201712",
+       "BEF201812",
+       "BEF201912",
+       "BEF202012",
+       "BEF202112",
+       "BEF202212",
+       "BEF202312",
+       "BEF202412",
+       "BEF202512"
+      ],
+      "where": {
+       "MOR_ID": "9994105922"
+      },
+      "var": "PNR",
+      "op": "distinct less one"
+     }
+    },
+    "last_sibling": {
+     "value": 2015,
+     "how": "birth year of the youngest other child of the mother"
+    },
+    "leaves_both": {
+     "value": 2021,
+     "how": "the first year in which FM_MARK of the child is not 1; null if none"
+    },
+    "fm_then": {
+     "value": "3",
+     "src": {
+      "files": [
+       "BEF202112"
+      ],
+      "where": {
+       "PNR": "9939833409"
+      },
+      "var": "FM_MARK",
+      "op": "value"
+     }
+    },
+    "fm_then_means": {
+     "value": "lives with a single mother",
+     "how": "variables.csv"
+    },
+    "parents_civst_then": {
+     "value": "F",
+     "src": {
+      "files": [
+       "BEF202112"
+      ],
+      "where": {
+       "PNR": "9994105922"
+      },
+      "var": "CIVST",
+      "op": "value"
+     }
+    },
+    "parents_civ_date": {
+     "value": "2021-06-19",
+     "src": {
+      "files": [
+       "BEF202112"
+      ],
+      "where": {
+       "PNR": "9994105922"
+      },
+      "var": "CIV_VFRA",
+      "op": "value"
+     }
+    },
+    "first_prescription": {
+     "value": "2010-06-25",
+     "src": {
+      "files": [
+       "LMDB200812",
+       "LMDB200912",
+       "LMDB201012",
+       "LMDB201112",
+       "LMDB201212",
+       "LMDB201312",
+       "LMDB201412",
+       "LMDB201512",
+       "LMDB201612",
+       "LMDB201712",
+       "LMDB201812",
+       "LMDB201912",
+       "LMDB202012",
+       "LMDB202112",
+       "LMDB202212",
+       "LMDB202312",
+       "LMDB202412",
+       "LMDB202512"
+      ],
+      "where": {
+       "PNR": "9939833409"
+      },
+      "var": "EKSD",
+      "op": "min"
+     }
+    },
+    "prescriptions": {
+     "value": 17,
+     "src": {
+      "files": [
+       "LMDB200812",
+       "LMDB200912",
+       "LMDB201012",
+       "LMDB201112",
+       "LMDB201212",
+       "LMDB201312",
+       "LMDB201412",
+       "LMDB201512",
+       "LMDB201612",
+       "LMDB201712",
+       "LMDB201812",
+       "LMDB201912",
+       "LMDB202012",
+       "LMDB202112",
+       "LMDB202212",
+       "LMDB202312",
+       "LMDB202412",
+       "LMDB202512"
+      ],
+      "where": {
+       "PNR": "9939833409"
+      },
+      "var": "EKSD",
+      "op": "count"
+     }
+    },
+    "first_pay": {
+     "value": "2024-01-01",
+     "src": {
+      "files": [
+       "BFL200812",
+       "BFL200912",
+       "BFL201012",
+       "BFL201112",
+       "BFL201212",
+       "BFL201312",
+       "BFL201412",
+       "BFL201512",
+       "BFL201612",
+       "BFL201712",
+       "BFL201812",
+       "BFL201912",
+       "BFL202012",
+       "BFL202112",
+       "BFL202212",
+       "BFL202312",
+       "BFL202412",
+       "BFL202512"
+      ],
+      "where": {
+       "PNR": "9939833409"
+      },
+      "var": "AJO_JOB_START_DATO",
+      "op": "min"
+     }
+    },
+    "school_year": {
+     "value": "2024/2025",
+     "how": "SKOLEAAR of the fixed exams of grade 9"
+    },
+    "class_year": {
+     "value": "09",
+     "src": {
+      "files": [
+       "UDFK202607"
+      ],
+      "where": {
+       "PNR": "9939833409",
+       "SKOLEAAR": "2024/2025",
+       "KLTRIN": "09",
+       "PROEVEFORM": "Bundne prøvefag"
+      },
+      "var": "KLTRIN",
+      "op": "set"
+     }
+    },
+    "fixed_exams": {
+     "value": 8,
+     "src": {
+      "files": [
+       "UDFK202607"
+      ],
+      "where": {
+       "PNR": "9939833409",
+       "SKOLEAAR": "2024/2025",
+       "KLTRIN": "09",
+       "PROEVEFORM": "Bundne prøvefag"
+      },
+      "var": "GRUNDSKOLEKARAKTER",
+      "op": "count"
+     }
+    },
+    "mean_grade": {
+     "value": "6.6",
+     "src": {
+      "files": [
+       "UDFK202607"
+      ],
+      "where": {
+       "PNR": "9939833409",
+       "SKOLEAAR": "2024/2025",
+       "KLTRIN": "09",
+       "PROEVEFORM": "Bundne prøvefag"
+      },
+      "var": "GRUNDSKOLEKARAKTER",
+      "op": "mean1"
+     }
+    },
+    "school_done": {
+     "value": "2025-06-19",
+     "src": {
+      "files": [
+       "UDDA202509"
+      ],
+      "where": {
+       "PNR": "9939833409"
+      },
+      "var": "HF_VFRA",
+      "op": "value"
+     }
+    },
+    "school_code": {
+     "value": "1009",
+     "src": {
+      "files": [
+       "UDDA202509"
+      ],
+      "where": {
+       "PNR": "9939833409"
+      },
+      "var": "HFAUDD",
+      "op": "value"
+     }
+    },
+    "school_title": {
+     "value": "9. klasse",
+     "how": "hfaudd_levels.csv"
+    },
+    "next_code": {
+     "value": "1010",
+     "src": {
+      "files": [
+       "UDDA202509"
+      ],
+      "where": {
+       "PNR": "9939833409"
+      },
+      "var": "UDD",
+      "op": "value"
+     }
+    },
+    "next_title": {
+     "value": "10. klasse",
+     "how": "hfaudd_levels.csv"
+    },
+    "next_start": {
+     "value": "2025-09-01",
+     "src": {
+      "files": [
+       "UDDA202509"
+      ],
+      "where": {
+       "PNR": "9939833409"
+      },
+      "var": "IG_VFRA",
+      "op": "value"
+     }
+    },
+    "last_year": {
+     "value": 2025,
+     "how": "the last BEF file"
+    }
+   },
+   "timeline": [
+    {
+     "when": "2008-02-13",
+     "who": [
+      "mother",
+      "father"
+     ],
+     "register": "BEF",
+     "variable": "KOM",
+     "kind": "code",
+     "from": "101",
+     "to": "330",
+     "what": "Municipality of residence",
+     "from_means": "Copenhagen",
+     "to_means": "Slagelse",
+     "from_src": [
+      {
+       "files": [
+        "BEF200712"
+       ],
+       "where": {
+        "PNR": "9994105922"
+       },
+       "var": "KOM",
+       "op": "value"
+      },
+      {
+       "files": [
+        "BEF200712"
+       ],
+       "where": {
+        "PNR": "9977934723"
+       },
+       "var": "KOM",
+       "op": "value"
+      }
+     ],
+     "to_src": [
+      {
+       "files": [
+        "BEF200812"
+       ],
+       "where": {
+        "PNR": "9994105922"
+       },
+       "var": "KOM",
+       "op": "value"
+      },
+      {
+       "files": [
+        "BEF200812"
+       ],
+       "where": {
+        "PNR": "9977934723"
+       },
+       "var": "KOM",
+       "op": "value"
+      }
+     ]
+    },
+    {
+     "when": "2009-05-16",
+     "who": [
+      "mother",
+      "father"
+     ],
+     "register": "BEF",
+     "variable": "KOM",
+     "kind": "code",
+     "from": "330",
+     "to": "253",
+     "what": "Municipality of residence",
+     "from_means": "Slagelse",
+     "to_means": "Greve",
+     "from_src": [
+      {
+       "files": [
+        "BEF200812"
+       ],
+       "where": {
+        "PNR": "9994105922"
+       },
+       "var": "KOM",
+       "op": "value"
+      },
+      {
+       "files": [
+        "BEF200812"
+       ],
+       "where": {
+        "PNR": "9977934723"
+       },
+       "var": "KOM",
+       "op": "value"
+      }
+     ],
+     "to_src": [
+      {
+       "files": [
+        "BEF200912"
+       ],
+       "where": {
+        "PNR": "9994105922"
+       },
+       "var": "KOM",
+       "op": "value"
+      },
+      {
+       "files": [
+        "BEF200912"
+       ],
+       "where": {
+        "PNR": "9977934723"
+       },
+       "var": "KOM",
+       "op": "value"
+      }
+     ]
+    },
+    {
+     "when": "2009-06-08",
+     "who": [
+      "child"
+     ],
+     "register": "BEF",
+     "variable": "MOR_ID",
+     "kind": "id",
+     "from": null,
+     "to": "9994105922",
+     "what": "Person number of the mother",
+     "from_means": "",
+     "to_means": "",
+     "from_src": null,
+     "to_src": {
+      "files": [
+       "BEF200912"
+      ],
+      "where": {
+       "PNR": "9939833409"
+      },
+      "var": "MOR_ID",
+      "op": "value"
+     }
+    },
+    {
+     "when": "2009-06-08",
+     "who": [
+      "child"
+     ],
+     "register": "BEF",
+     "variable": "FAR_ID",
+     "kind": "id",
+     "from": null,
+     "to": "9977934723",
+     "what": "Person number of the father",
+     "from_means": "",
+     "to_means": "",
+     "from_src": null,
+     "to_src": {
+      "files": [
+       "BEF200912"
+      ],
+      "where": {
+       "PNR": "9939833409"
+      },
+      "var": "FAR_ID",
+      "op": "value"
+     }
+    },
+    {
+     "when": "2009-06-08",
+     "who": [
+      "child"
+     ],
+     "register": "BEF",
+     "variable": "FM_MARK",
+     "kind": "code",
+     "from": null,
+     "to": "1",
+     "what": "Which parents a child lives with",
+     "from_means": "",
+     "to_means": "lives with both parents",
+     "from_src": null,
+     "to_src": {
+      "files": [
+       "BEF200912"
+      ],
+      "where": {
+       "PNR": "9939833409"
+      },
+      "var": "FM_MARK",
+      "op": "value"
+     }
+    },
+    {
+     "when": "2009",
+     "who": [
+      "mother",
+      "father"
+     ],
+     "register": "BEF",
+     "variable": "ANTPERSF",
+     "kind": "count",
+     "from": "2",
+     "to": "3",
+     "what": "People in the family",
+     "from_means": "",
+     "to_means": "",
+     "from_src": [
+      {
+       "files": [
+        "BEF200812"
+       ],
+       "where": {
+        "PNR": "9994105922"
+       },
+       "var": "ANTPERSF",
+       "op": "value"
+      },
+      {
+       "files": [
+        "BEF200812"
+       ],
+       "where": {
+        "PNR": "9977934723"
+       },
+       "var": "ANTPERSF",
+       "op": "value"
+      }
+     ],
+     "to_src": [
+      {
+       "files": [
+        "BEF200912"
+       ],
+       "where": {
+        "PNR": "9994105922"
+       },
+       "var": "ANTPERSF",
+       "op": "value"
+      },
+      {
+       "files": [
+        "BEF200912"
+       ],
+       "where": {
+        "PNR": "9977934723"
+       },
+       "var": "ANTPERSF",
+       "op": "value"
+      }
+     ]
+    },
+    {
+     "when": "2009",
+     "who": [
+      "mother"
+     ],
+     "register": "IND",
+     "variable": "LOENMV_13",
+     "kind": "amount",
+     "from": "240639",
+     "to": "35223",
+     "what": "Wages in the year, kroner",
+     "from_means": "",
+     "to_means": "",
+     "from_src": {
+      "files": [
+       "IND200812"
+      ],
+      "where": {
+       "PNR": "9994105922"
+      },
+      "var": "LOENMV_13",
+      "op": "value"
+     },
+     "to_src": {
+      "files": [
+       "IND200912"
+      ],
+      "where": {
+       "PNR": "9994105922"
+      },
+      "var": "LOENMV_13",
+      "op": "value"
+     }
+    },
+    {
+     "when": "2009",
+     "who": [
+      "mother"
+     ],
+     "register": "AKM",
+     "variable": "SOCIO13",
+     "kind": "code",
+     "from": "134",
+     "to": "220",
+     "what": "Main status in the year",
+     "from_means": "employee",
+     "to_means": "sickness or leave",
+     "from_src": {
+      "files": [
+       "AKM200812"
+      ],
+      "where": {
+       "PNR": "9994105922"
+      },
+      "var": "SOCIO13",
+      "op": "value"
+     },
+     "to_src": {
+      "files": [
+       "AKM200912"
+      ],
+      "where": {
+       "PNR": "9994105922"
+      },
+      "var": "SOCIO13",
+      "op": "value"
+     }
+    },
+    {
+     "when": "2009",
+     "who": [
+      "father"
+     ],
+     "register": "IND",
+     "variable": "LOENMV_13",
+     "kind": "amount",
+     "from": "275524",
+     "to": "251282",
+     "what": "Wages in the year, kroner",
+     "from_means": "",
+     "to_means": "",
+     "from_src": {
+      "files": [
+       "IND200812"
+      ],
+      "where": {
+       "PNR": "9977934723"
+      },
+      "var": "LOENMV_13",
+      "op": "value"
+     },
+     "to_src": {
+      "files": [
+       "IND200912"
+      ],
+      "where": {
+       "PNR": "9977934723"
+      },
+      "var": "LOENMV_13",
+      "op": "value"
+     }
+    },
+    {
+     "when": "2009",
+     "who": [
+      "mother"
+     ],
+     "register": "IND",
+     "variable": "DAGPENGE_KONTANT_13",
+     "kind": "amount",
+     "from": "50415",
+     "to": "97759",
+     "what": "Unemployment, cash, sickness and leave benefits in the year, kroner",
+     "from_means": "",
+     "to_means": "",
+     "from_src": {
+      "files": [
+       "IND200812"
+      ],
+      "where": {
+       "PNR": "9994105922"
+      },
+      "var": "DAGPENGE_KONTANT_13",
+      "op": "value"
+     },
+     "to_src": {
+      "files": [
+       "IND200912"
+      ],
+      "where": {
+       "PNR": "9994105922"
+      },
+      "var": "DAGPENGE_KONTANT_13",
+      "op": "value"
+     }
+    },
+    {
+     "when": "2010-06-25",
+     "who": [
+      "child"
+     ],
+     "register": "LMDB",
+     "variable": "EKSD",
+     "kind": "date",
+     "from": null,
+     "to": "2010-06-25",
+     "what": "First prescription redeemed",
+     "from_means": "",
+     "to_means": "",
+     "note": {
+      "key": "rx",
+      "atc": "J01DE51",
+      "n": 17,
+      "src": {
+       "n": {
+        "files": [
+         "LMDB200812",
+         "LMDB200912",
+         "LMDB201012",
+         "LMDB201112",
+         "LMDB201212",
+         "LMDB201312",
+         "LMDB201412",
+         "LMDB201512",
+         "LMDB201612",
+         "LMDB201712",
+         "LMDB201812",
+         "LMDB201912",
+         "LMDB202012",
+         "LMDB202112",
+         "LMDB202212",
+         "LMDB202312",
+         "LMDB202412",
+         "LMDB202512"
+        ],
+        "where": {
+         "PNR": "9939833409"
+        },
+        "var": "EKSD",
+        "op": "count"
+       },
+       "atc": {
+        "files": [
+         "LMDB201012"
+        ],
+        "where": {
+         "PNR": "9939833409",
+         "EKSD": "2010-06-25"
+        },
+        "var": "ATC",
+        "op": "first"
+       }
+      }
+     },
+     "from_src": null,
+     "to_src": {
+      "files": [
+       "LMDB200812",
+       "LMDB200912",
+       "LMDB201012",
+       "LMDB201112",
+       "LMDB201212",
+       "LMDB201312",
+       "LMDB201412",
+       "LMDB201512",
+       "LMDB201612",
+       "LMDB201712",
+       "LMDB201812",
+       "LMDB201912",
+       "LMDB202012",
+       "LMDB202112",
+       "LMDB202212",
+       "LMDB202312",
+       "LMDB202412",
+       "LMDB202512"
+      ],
+      "where": {
+       "PNR": "9939833409"
+      },
+      "var": "EKSD",
+      "op": "min"
+     }
+    },
+    {
+     "when": "2010",
+     "who": [
+      "mother"
+     ],
+     "register": "AKM",
+     "variable": "SOCIO13",
+     "kind": "code",
+     "from": "220",
+     "to": "410",
+     "what": "Main status in the year",
+     "from_means": "sickness or leave",
+     "to_means": "other",
+     "from_src": {
+      "files": [
+       "AKM200912"
+      ],
+      "where": {
+       "PNR": "9994105922"
+      },
+      "var": "SOCIO13",
+      "op": "value"
+     },
+     "to_src": {
+      "files": [
+       "AKM201012"
+      ],
+      "where": {
+       "PNR": "9994105922"
+      },
+      "var": "SOCIO13",
+      "op": "value"
+     }
+    },
+    {
+     "when": "2010",
+     "who": [
+      "father"
+     ],
+     "register": "IND",
+     "variable": "LOENMV_13",
+     "kind": "amount",
+     "from": "251282",
+     "to": "288619",
+     "what": "Wages in the year, kroner",
+     "from_means": "",
+     "to_means": "",
+     "from_src": {
+      "files": [
+       "IND200912"
+      ],
+      "where": {
+       "PNR": "9977934723"
+      },
+      "var": "LOENMV_13",
+      "op": "value"
+     },
+     "to_src": {
+      "files": [
+       "IND201012"
+      ],
+      "where": {
+       "PNR": "9977934723"
+      },
+      "var": "LOENMV_13",
+      "op": "value"
+     }
+    },
+    {
+     "when": "2011",
+     "who": [
+      "mother"
+     ],
+     "register": "IND",
+     "variable": "LOENMV_13",
+     "kind": "amount",
+     "from": "59962",
+     "to": "256120",
+     "what": "Wages in the year, kroner",
+     "from_means": "",
+     "to_means": "",
+     "from_src": {
+      "files": [
+       "IND201012"
+      ],
+      "where": {
+       "PNR": "9994105922"
+      },
+      "var": "LOENMV_13",
+      "op": "value"
+     },
+     "to_src": {
+      "files": [
+       "IND201112"
+      ],
+      "where": {
+       "PNR": "9994105922"
+      },
+      "var": "LOENMV_13",
+      "op": "value"
+     }
+    },
+    {
+     "when": "2011",
+     "who": [
+      "mother"
+     ],
+     "register": "AKM",
+     "variable": "SOCIO13",
+     "kind": "code",
+     "from": "410",
+     "to": "134",
+     "what": "Main status in the year",
+     "from_means": "other",
+     "to_means": "employee",
+     "from_src": {
+      "files": [
+       "AKM201012"
+      ],
+      "where": {
+       "PNR": "9994105922"
+      },
+      "var": "SOCIO13",
+      "op": "value"
+     },
+     "to_src": {
+      "files": [
+       "AKM201112"
+      ],
+      "where": {
+       "PNR": "9994105922"
+      },
+      "var": "SOCIO13",
+      "op": "value"
+     }
+    },
+    {
+     "when": "2013",
+     "who": [
+      "mother",
+      "father"
+     ],
+     "register": "BEF",
+     "variable": "ANTPERSF",
+     "kind": "count",
+     "from": "3",
+     "to": "4",
+     "what": "People in the family",
+     "from_means": "",
+     "to_means": "",
+     "from_src": [
+      {
+       "files": [
+        "BEF201212"
+       ],
+       "where": {
+        "PNR": "9994105922"
+       },
+       "var": "ANTPERSF",
+       "op": "value"
+      },
+      {
+       "files": [
+        "BEF201212"
+       ],
+       "where": {
+        "PNR": "9977934723"
+       },
+       "var": "ANTPERSF",
+       "op": "value"
+      }
+     ],
+     "to_src": [
+      {
+       "files": [
+        "BEF201312"
+       ],
+       "where": {
+        "PNR": "9994105922"
+       },
+       "var": "ANTPERSF",
+       "op": "value"
+      },
+      {
+       "files": [
+        "BEF201312"
+       ],
+       "where": {
+        "PNR": "9977934723"
+       },
+       "var": "ANTPERSF",
+       "op": "value"
+      }
+     ]
+    },
+    {
+     "when": "2015",
+     "who": [
+      "mother",
+      "father"
+     ],
+     "register": "BEF",
+     "variable": "FAMILIE_TYPE",
+     "kind": "code",
+     "from": "1",
+     "to": "7",
+     "what": "Family type",
+     "from_means": "married couple",
+     "to_means": "married couple",
+     "note": {
+      "key": "same_meaning"
+     },
+     "from_src": [
+      {
+       "files": [
+        "BEF201412"
+       ],
+       "where": {
+        "PNR": "9994105922"
+       },
+       "var": "FAMILIE_TYPE",
+       "op": "value"
+      },
+      {
+       "files": [
+        "BEF201412"
+       ],
+       "where": {
+        "PNR": "9977934723"
+       },
+       "var": "FAMILIE_TYPE",
+       "op": "value"
+      }
+     ],
+     "to_src": [
+      {
+       "files": [
+        "BEF201512"
+       ],
+       "where": {
+        "PNR": "9994105922"
+       },
+       "var": "FAMILIE_TYPE",
+       "op": "value"
+      },
+      {
+       "files": [
+        "BEF201512"
+       ],
+       "where": {
+        "PNR": "9977934723"
+       },
+       "var": "FAMILIE_TYPE",
+       "op": "value"
+      }
+     ]
+    },
+    {
+     "when": "2015",
+     "who": [
+      "mother",
+      "father"
+     ],
+     "register": "BEF",
+     "variable": "ANTPERSF",
+     "kind": "count",
+     "from": "4",
+     "to": "5",
+     "what": "People in the family",
+     "from_means": "",
+     "to_means": "",
+     "from_src": [
+      {
+       "files": [
+        "BEF201412"
+       ],
+       "where": {
+        "PNR": "9994105922"
+       },
+       "var": "ANTPERSF",
+       "op": "value"
+      },
+      {
+       "files": [
+        "BEF201412"
+       ],
+       "where": {
+        "PNR": "9977934723"
+       },
+       "var": "ANTPERSF",
+       "op": "value"
+      }
+     ],
+     "to_src": [
+      {
+       "files": [
+        "BEF201512"
+       ],
+       "where": {
+        "PNR": "9994105922"
+       },
+       "var": "ANTPERSF",
+       "op": "value"
+      },
+      {
+       "files": [
+        "BEF201512"
+       ],
+       "where": {
+        "PNR": "9977934723"
+       },
+       "var": "ANTPERSF",
+       "op": "value"
+      }
+     ]
+    },
+    {
+     "when": "2021-06-19",
+     "who": [
+      "mother",
+      "father"
+     ],
+     "register": "BEF",
+     "variable": "CIVST",
+     "kind": "code",
+     "from": "G",
+     "to": "F",
+     "what": "Marital status",
+     "from_means": "married",
+     "to_means": "divorced",
+     "from_src": [
+      {
+       "files": [
+        "BEF202012"
+       ],
+       "where": {
+        "PNR": "9994105922"
+       },
+       "var": "CIVST",
+       "op": "value"
+      },
+      {
+       "files": [
+        "BEF202012"
+       ],
+       "where": {
+        "PNR": "9977934723"
+       },
+       "var": "CIVST",
+       "op": "value"
+      }
+     ],
+     "to_src": [
+      {
+       "files": [
+        "BEF202112"
+       ],
+       "where": {
+        "PNR": "9994105922"
+       },
+       "var": "CIVST",
+       "op": "value"
+      },
+      {
+       "files": [
+        "BEF202112"
+       ],
+       "where": {
+        "PNR": "9977934723"
+       },
+       "var": "CIVST",
+       "op": "value"
+      }
+     ]
+    },
+    {
+     "when": "2021",
+     "who": [
+      "mother",
+      "father"
+     ],
+     "register": "BEF",
+     "variable": "FAMILIE_TYPE",
+     "kind": "code",
+     "from": "7",
+     "to": "9",
+     "what": "Family type",
+     "from_means": "married couple",
+     "to_means": "single",
+     "from_src": [
+      {
+       "files": [
+        "BEF202012"
+       ],
+       "where": {
+        "PNR": "9994105922"
+       },
+       "var": "FAMILIE_TYPE",
+       "op": "value"
+      },
+      {
+       "files": [
+        "BEF202012"
+       ],
+       "where": {
+        "PNR": "9977934723"
+       },
+       "var": "FAMILIE_TYPE",
+       "op": "value"
+      }
+     ],
+     "to_src": [
+      {
+       "files": [
+        "BEF202112"
+       ],
+       "where": {
+        "PNR": "9994105922"
+       },
+       "var": "FAMILIE_TYPE",
+       "op": "value"
+      },
+      {
+       "files": [
+        "BEF202112"
+       ],
+       "where": {
+        "PNR": "9977934723"
+       },
+       "var": "FAMILIE_TYPE",
+       "op": "value"
+      }
+     ]
+    },
+    {
+     "when": "2021",
+     "who": [
+      "mother"
+     ],
+     "register": "BEF",
+     "variable": "ANTPERSF",
+     "kind": "count",
+     "from": "5",
+     "to": "4",
+     "what": "People in the family",
+     "from_means": "",
+     "to_means": "",
+     "from_src": {
+      "files": [
+       "BEF202012"
+      ],
+      "where": {
+       "PNR": "9994105922"
+      },
+      "var": "ANTPERSF",
+      "op": "value"
+     },
+     "to_src": {
+      "files": [
+       "BEF202112"
+      ],
+      "where": {
+       "PNR": "9994105922"
+      },
+      "var": "ANTPERSF",
+      "op": "value"
+     }
+    },
+    {
+     "when": "2021",
+     "who": [
+      "father"
+     ],
+     "register": "BEF",
+     "variable": "ANTPERSF",
+     "kind": "count",
+     "from": "5",
+     "to": "1",
+     "what": "People in the family",
+     "from_means": "",
+     "to_means": "",
+     "from_src": {
+      "files": [
+       "BEF202012"
+      ],
+      "where": {
+       "PNR": "9977934723"
+      },
+      "var": "ANTPERSF",
+      "op": "value"
+     },
+     "to_src": {
+      "files": [
+       "BEF202112"
+      ],
+      "where": {
+       "PNR": "9977934723"
+      },
+      "var": "ANTPERSF",
+      "op": "value"
+     }
+    },
+    {
+     "when": "2021",
+     "who": [
+      "child"
+     ],
+     "register": "BEF",
+     "variable": "FM_MARK",
+     "kind": "code",
+     "from": "1",
+     "to": "3",
+     "what": "Which parents a child lives with",
+     "from_means": "lives with both parents",
+     "to_means": "lives with a single mother",
+     "from_src": {
+      "files": [
+       "BEF202012"
+      ],
+      "where": {
+       "PNR": "9939833409"
+      },
+      "var": "FM_MARK",
+      "op": "value"
+     },
+     "to_src": {
+      "files": [
+       "BEF202112"
+      ],
+      "where": {
+       "PNR": "9939833409"
+      },
+      "var": "FM_MARK",
+      "op": "value"
+     }
+    },
+    {
+     "when": "2024-01-01",
+     "who": [
+      "child"
+     ],
+     "register": "BFL",
+     "variable": "AJO_JOB_START_DATO",
+     "kind": "date",
+     "from": null,
+     "to": "2024-01-01",
+     "what": "First day with pay",
+     "from_means": "",
+     "to_means": "",
+     "note": {
+      "key": "first_pay",
+      "ARBNR": "7186114540",
+      "KOM": "169",
+      "kom_name": "Høje-Taastrup",
+      "src": {
+       "ARBNR": {
+        "files": [
+         "BFL202412"
+        ],
+        "where": {
+         "PNR": "9939833409",
+         "AJO_JOB_START_DATO": "2024-01-01"
+        },
+        "var": "AJO_ARBNR_SENR",
+        "op": "value"
+       },
+       "KOM": {
+        "files": [
+         "BFL202412"
+        ],
+        "where": {
+         "PNR": "9939833409",
+         "AJO_JOB_START_DATO": "2024-01-01"
+        },
+        "var": "AJO_ARB_KOMKODE",
+        "op": "value"
+       }
+      }
+     },
+     "from_src": null,
+     "to_src": {
+      "files": [
+       "BFL200812",
+       "BFL200912",
+       "BFL201012",
+       "BFL201112",
+       "BFL201212",
+       "BFL201312",
+       "BFL201412",
+       "BFL201512",
+       "BFL201612",
+       "BFL201712",
+       "BFL201812",
+       "BFL201912",
+       "BFL202012",
+       "BFL202112",
+       "BFL202212",
+       "BFL202312",
+       "BFL202412",
+       "BFL202512"
+      ],
+      "where": {
+       "PNR": "9939833409"
+      },
+      "var": "AJO_JOB_START_DATO",
+      "op": "min"
+     }
+    },
+    {
+     "when": "2023/2024",
+     "who": [
+      "child"
+     ],
+     "register": "UDFK",
+     "variable": "KLTRIN",
+     "kind": "code",
+     "from": null,
+     "to": "08",
+     "what": "First rows in the grades file, by class year",
+     "from_means": "",
+     "to_means": "",
+     "note": {
+      "key": "grade_rows",
+      "n": 1,
+      "src": {
+       "n": {
+        "files": [
+         "UDFK202607"
+        ],
+        "where": {
+         "PNR": "9939833409",
+         "SKOLEAAR": "2023/2024"
+        },
+        "var": "KLTRIN",
+        "op": "count"
+       }
+      }
+     },
+     "from_src": null,
+     "to_src": {
+      "files": [
+       "UDFK202607"
+      ],
+      "where": {
+       "PNR": "9939833409",
+       "SKOLEAAR": "2023/2024"
+      },
+      "var": "KLTRIN",
+      "op": "set"
+     }
+    },
+    {
+     "when": "2024",
+     "who": [
+      "child"
+     ],
+     "register": "AKM",
+     "variable": "SOCIO13",
+     "kind": "code",
+     "from": "420",
+     "to": "135",
+     "what": "Main status in the year",
+     "from_means": "child under 15",
+     "to_means": "employee",
+     "from_src": {
+      "files": [
+       "AKM202312"
+      ],
+      "where": {
+       "PNR": "9939833409"
+      },
+      "var": "SOCIO13",
+      "op": "value"
+     },
+     "to_src": {
+      "files": [
+       "AKM202412"
+      ],
+      "where": {
+       "PNR": "9939833409"
+      },
+      "var": "SOCIO13",
+      "op": "value"
+     }
+    },
+    {
+     "when": "2024",
+     "who": [
+      "child"
+     ],
+     "register": "IND",
+     "variable": "LOENMV_13",
+     "kind": "amount",
+     "from": null,
+     "to": "39978",
+     "what": "Wages in the year, kroner",
+     "from_means": "",
+     "to_means": "",
+     "from_src": null,
+     "to_src": {
+      "files": [
+       "IND202412"
+      ],
+      "where": {
+       "PNR": "9939833409"
+      },
+      "var": "LOENMV_13",
+      "op": "value"
+     }
+    },
+    {
+     "when": "2024/2025",
+     "who": [
+      "child"
+     ],
+     "register": "UDFK",
+     "variable": "GRUNDSKOLEKARAKTER",
+     "kind": "mean",
+     "from": null,
+     "to": "6.6",
+     "what": "Mean grade in the fixed exams of grade 9",
+     "from_means": "",
+     "to_means": "",
+     "note": {
+      "key": "grades",
+      "n": 8,
+      "rows": 27,
+      "src": {
+       "n": {
+        "files": [
+         "UDFK202607"
+        ],
+        "where": {
+         "PNR": "9939833409",
+         "SKOLEAAR": "2024/2025",
+         "KLTRIN": "09",
+         "PROEVEFORM": "Bundne prøvefag"
+        },
+        "var": "GRUNDSKOLEKARAKTER",
+        "op": "count"
+       },
+       "rows": {
+        "files": [
+         "UDFK202607"
+        ],
+        "where": {
+         "PNR": "9939833409",
+         "SKOLEAAR": "2024/2025"
+        },
+        "var": "KLTRIN",
+        "op": "count"
+       }
+      }
+     },
+     "from_src": null,
+     "to_src": {
+      "files": [
+       "UDFK202607"
+      ],
+      "where": {
+       "PNR": "9939833409",
+       "SKOLEAAR": "2024/2025",
+       "KLTRIN": "09",
+       "PROEVEFORM": "Bundne prøvefag"
+      },
+      "var": "GRUNDSKOLEKARAKTER",
+      "op": "mean1"
+     }
+    },
+    {
+     "when": "2025-06-19",
+     "who": [
+      "child"
+     ],
+     "register": "UDDA",
+     "variable": "HFAUDD",
+     "kind": "code",
+     "from": null,
+     "to": "1009",
+     "what": "Highest completed education",
+     "from_means": "",
+     "to_means": "9. klasse",
+     "from_level": "",
+     "to_level": "Primary school",
+     "from_src": null,
+     "to_src": {
+      "files": [
+       "UDDA202509"
+      ],
+      "where": {
+       "PNR": "9939833409"
+      },
+      "var": "HFAUDD",
+      "op": "value"
+     }
+    },
+    {
+     "when": "2025-09-01",
+     "who": [
+      "child"
+     ],
+     "register": "UDDA",
+     "variable": "UDD",
+     "kind": "code",
+     "from": null,
+     "to": "1010",
+     "what": "Education in progress",
+     "from_means": "",
+     "to_means": "10. klasse",
+     "from_level": "",
+     "to_level": "Primary school",
+     "note": {
+      "key": "institution",
+      "IGINSTNR": "253101",
+      "src": {
+       "IGINSTNR": {
+        "files": [
+         "UDDA202509"
+        ],
+        "where": {
+         "PNR": "9939833409"
+        },
+        "var": "IGINSTNR",
+        "op": "value"
+       }
+      }
+     },
+     "from_src": null,
+     "to_src": {
+      "files": [
+       "UDDA202509"
+      ],
+      "where": {
+       "PNR": "9939833409"
+      },
+      "var": "UDD",
+      "op": "value"
+     }
+    },
+    {
+     "when": "2025",
+     "who": [
+      "child"
+     ],
+     "register": "AKM",
+     "variable": "SOCIO13",
+     "kind": "code",
+     "from": "135",
+     "to": "310",
+     "what": "Main status in the year",
+     "from_means": "employee",
+     "to_means": "in education",
+     "from_src": {
+      "files": [
+       "AKM202412"
+      ],
+      "where": {
+       "PNR": "9939833409"
+      },
+      "var": "SOCIO13",
+      "op": "value"
+     },
+     "to_src": {
+      "files": [
+       "AKM202512"
+      ],
+      "where": {
+       "PNR": "9939833409"
+      },
+      "var": "SOCIO13",
+      "op": "value"
+     }
+    }
+   ]
+  },
+  {
+   "key": "graduate",
+   "label": "The graduate",
+   "PNR": "9912555123",
+   "relatives": [
+    {
+     "role": "workplace",
+     "ARBNR": "8010159605",
+     "LBNR": "769687549"
+    },
+    {
+     "role": "firm",
+     "CVRNR": "62910277"
+    }
+   ],
+   "registers": [
+    "UDDA",
+    "RAS",
+    "IND",
+    "IDAP",
+    "AKM",
+    "BFL",
+    "IDAN",
+    "IDAS",
+    "FIRM",
+    "BEF"
+   ],
+   "rule": {
+    "fits": 40,
+    "funnel": [
+     [
+      "a vocational or higher education finished in 2010 to 2019",
+      12836
+     ],
+     [
+      "no education in progress in that year or later",
+      9615
+     ],
+     [
+      "a student the year before (AKM 310)",
+      6693
+     ],
+     [
+      "no pay in BFL in the year of the degree",
+      1732
+     ],
+     [
+      "then a job with pay in 12 months in a row, starting by 2021",
+      784
+     ],
+     [
+      "registered as unemployed in IDAP in every year of the spell",
+      40
+     ]
+    ],
+    "measures": [
+     {
+      "name": "months",
+      "unit": "months",
+      "value": 18.0,
+      "median": 18.0,
+      "rank": 25,
+      "of": 40
+     },
+     {
+      "name": "first_wages",
+      "unit": "kroner",
+      "value": 170351.0,
+      "median": 205331.0,
+      "rank": 16,
+      "of": 40
+     },
+     {
+      "name": "age",
+      "unit": "years",
+      "value": 25.0,
+      "median": 25.0,
+      "rank": 25,
+      "of": 40
+     }
+    ],
+    "months_seen": [
+     6,
+     18,
+     30,
+     42,
+     66,
+     78
+    ],
+    "job_starts_in_month": [
+     1
+    ]
+   },
+   "facts": {
+    "sex": {
+     "value": 1,
+     "src": {
+      "files": [
+       "BEF201512"
+      ],
+      "where": {
+       "PNR": "9912555123"
+      },
+      "var": "KOEN",
+      "op": "value"
+     }
+    },
+    "born": {
+     "value": "1990-07-15",
+     "src": {
+      "files": [
+       "BEF201512"
+      ],
+      "where": {
+       "PNR": "9912555123"
+      },
+      "var": "FOED_DAG",
+      "op": "value"
+     }
+    },
+    "degree_date": {
+     "value": "2015-06-21",
+     "src": {
+      "files": [
+       "UDDA201509"
+      ],
+      "where": {
+       "PNR": "9912555123"
+      },
+      "var": "HF_VFRA",
+      "op": "value"
+     }
+    },
+    "degree_code": {
+     "value": "5703",
+     "src": {
+      "files": [
+       "UDDA201509"
+      ],
+      "where": {
+       "PNR": "9912555123"
+      },
+      "var": "HFAUDD",
+      "op": "value"
+     }
+    },
+    "degree_title": {
+     "value": "Erhvervsøkonomi, cand.merc.",
+     "how": "hfaudd_levels.csv"
+    },
+    "degree_level": {
+     "value": "Master",
+     "how": "hfaudd_levels.csv"
+    },
+    "before_code": {
+     "value": "3304",
+     "src": {
+      "files": [
+       "UDDA201409"
+      ],
+      "where": {
+       "PNR": "9912555123"
+      },
+      "var": "HFAUDD",
+      "op": "value"
+     }
+    },
+    "age": {
+     "value": 25,
+     "src": {
+      "files": [
+       "BEF201512"
+      ],
+      "where": {
+       "PNR": "9912555123"
+      },
+      "var": "ALDER",
+      "op": "value"
+     }
+    },
+    "degree_year": {
+     "value": 2015,
+     "how": "year of degree_date"
+    },
+    "job_year": {
+     "value": 2017,
+     "how": "year of job_start"
+    },
+    "months_without_pay": {
+     "value": 18,
+     "how": "whole calendar months after the month of degree_date and before the month of job_start"
+    },
+    "no_pay_from": {
+     "value": "2015-07",
+     "how": "the month after degree_date"
+    },
+    "no_pay_to": {
+     "value": "2016-12",
+     "how": "the month before job_start"
+    },
+    "job_start": {
+     "value": "2017-01-01",
+     "src": {
+      "files": [
+       "BFL200812",
+       "BFL200912",
+       "BFL201012",
+       "BFL201112",
+       "BFL201212",
+       "BFL201312",
+       "BFL201412",
+       "BFL201512",
+       "BFL201612",
+       "BFL201712",
+       "BFL201812",
+       "BFL201912",
+       "BFL202012",
+       "BFL202112",
+       "BFL202212",
+       "BFL202312",
+       "BFL202412",
+       "BFL202512"
+      ],
+      "where": {
+       "PNR": "9912555123"
+      },
+      "var": "AJO_JOB_START_DATO",
+      "op": "min after 2015-06-21"
+     }
+    },
+    "benefits": {
+     "value": 142050,
+     "src": {
+      "files": [
+       "IND201512",
+       "IND201612"
+      ],
+      "where": {
+       "PNR": "9912555123"
+      },
+      "var": "DAGPENGE_KONTANT_13",
+      "op": "sum"
+     }
+    },
+    "spell_first": {
+     "value": 2015,
+     "how": "degree_year"
+    },
+    "spell_last": {
+     "value": 2016,
+     "how": "job_year - 1"
+    },
+    "unemployed_share": {
+     "value": 450,
+     "src": {
+      "files": [
+       "IDAP2015"
+      ],
+      "where": {
+       "PNR": "9912555123"
+      },
+      "var": "ARLEDGR_BRUTTO",
+      "op": "value"
+     }
+    },
+    "ras_code": {
+     "value": "200",
+     "src": {
+      "files": [
+       "RAS201511"
+      ],
+      "where": {
+       "PNR": "9912555123",
+       "PRIMAER_STATUS_KODE": "1"
+      },
+      "var": "SOC_STATUS_KODE",
+      "op": "value"
+     }
+    },
+    "ras_means": {
+     "value": "unemployed",
+     "how": "variables.csv"
+    },
+    "workplace": {
+     "value": "8010159605",
+     "src": {
+      "files": [
+       "IDAN2017"
+      ],
+      "where": {
+       "PNR": "9912555123",
+       "TYPE_2008": "H"
+      },
+      "var": "ARBNR",
+      "op": "value"
+     }
+    },
+    "workplace_serial": {
+     "value": "769687549",
+     "src": {
+      "files": [
+       "IDAN2017"
+      ],
+      "where": {
+       "PNR": "9912555123",
+       "TYPE_2008": "H"
+      },
+      "var": "LBNR",
+      "op": "value"
+     }
+    },
+    "firm": {
+     "value": "62910277",
+     "src": {
+      "files": [
+       "IDAN2017"
+      ],
+      "where": {
+       "PNR": "9912555123",
+       "TYPE_2008": "H"
+      },
+      "var": "CVRNR",
+      "op": "value"
+     }
+    },
+    "work_kom": {
+     "value": "101",
+     "src": {
+      "files": [
+       "IDAS2017"
+      ],
+      "where": {
+       "LBNR": "769687549"
+      },
+      "var": "KOM",
+      "op": "value"
+     }
+    },
+    "work_kom_name": {
+     "value": "Copenhagen",
+     "how": "kom.csv"
+    },
+    "home_kom": {
+     "value": "101",
+     "src": {
+      "files": [
+       "BEF201712"
+      ],
+      "where": {
+       "PNR": "9912555123"
+      },
+      "var": "KOM",
+      "op": "value"
+     }
+    },
+    "home_kom_name": {
+     "value": "Copenhagen",
+     "how": "kom.csv"
+    },
+    "first_wages": {
+     "value": 170351,
+     "src": {
+      "files": [
+       "IND201712"
+      ],
+      "where": {
+       "PNR": "9912555123"
+      },
+      "var": "LOENMV_13",
+      "op": "value"
+     }
+    },
+    "last_wages": {
+     "value": 536052,
+     "src": {
+      "files": [
+       "IND202512"
+      ],
+      "where": {
+       "PNR": "9912555123"
+      },
+      "var": "LOENMV_13",
+      "op": "value"
+     }
+    },
+    "last_year": {
+     "value": 2025,
+     "how": "the last IND file"
+    },
+    "years_after": {
+     "value": 9,
+     "how": "AKM files from job_year on"
+    },
+    "years_employee": {
+     "value": 8,
+     "src": {
+      "files": [
+       "AKM201712",
+       "AKM201812",
+       "AKM201912",
+       "AKM202012",
+       "AKM202112",
+       "AKM202212",
+       "AKM202312",
+       "AKM202412",
+       "AKM202512"
+      ],
+      "where": {
+       "PNR": "9912555123"
+      },
+      "var": "SOCIO13",
+      "op": "count in 131 132 133 134 135 139"
+     }
+    }
+   },
+   "timeline": [
+    {
+     "when": "2015-06-21",
+     "who": [
+      "graduate"
+     ],
+     "register": "UDDA",
+     "variable": "HFAUDD",
+     "kind": "code",
+     "from": "3304",
+     "to": "5703",
+     "what": "Highest completed education",
+     "from_means": "Erhvervsøkonomi, bach.",
+     "to_means": "Erhvervsøkonomi, cand.merc.",
+     "from_level": "Bachelor",
+     "to_level": "Master",
+     "from_src": {
+      "files": [
+       "UDDA201409"
+      ],
+      "where": {
+       "PNR": "9912555123"
+      },
+      "var": "HFAUDD",
+      "op": "value"
+     },
+     "to_src": {
+      "files": [
+       "UDDA201509"
+      ],
+      "where": {
+       "PNR": "9912555123"
+      },
+      "var": "HFAUDD",
+      "op": "value"
+     }
+    },
+    {
+     "when": "2015",
+     "who": [
+      "graduate"
+     ],
+     "register": "UDDA",
+     "variable": "UDD",
+     "kind": "code",
+     "from": "5703",
+     "to": "",
+     "what": "Education in progress",
+     "from_means": "Erhvervsøkonomi, cand.merc.",
+     "to_means": "",
+     "from_level": "Master",
+     "to_level": "",
+     "from_src": {
+      "files": [
+       "UDDA201409"
+      ],
+      "where": {
+       "PNR": "9912555123"
+      },
+      "var": "UDD",
+      "op": "value"
+     },
+     "to_src": {
+      "files": [
+       "UDDA201509"
+      ],
+      "where": {
+       "PNR": "9912555123"
+      },
+      "var": "UDD",
+      "op": "value"
+     }
+    },
+    {
+     "when": "2015",
+     "who": [
+      "graduate"
+     ],
+     "register": "RAS",
+     "variable": "SOC_STATUS_KODE",
+     "kind": "code",
+     "from": "511",
+     "to": "200",
+     "what": "Status at the end of November",
+     "from_means": "in education",
+     "to_means": "unemployed",
+     "from_src": {
+      "files": [
+       "RAS201411"
+      ],
+      "where": {
+       "PNR": "9912555123",
+       "PRIMAER_STATUS_KODE": "1"
+      },
+      "var": "SOC_STATUS_KODE",
+      "op": "value"
+     },
+     "to_src": {
+      "files": [
+       "RAS201511"
+      ],
+      "where": {
+       "PNR": "9912555123",
+       "PRIMAER_STATUS_KODE": "1"
+      },
+      "var": "SOC_STATUS_KODE",
+      "op": "value"
+     }
+    },
+    {
+     "when": "2015",
+     "who": [
+      "graduate"
+     ],
+     "register": "IND",
+     "variable": "STIP",
+     "kind": "amount",
+     "from": "17586",
+     "to": "0",
+     "what": "Student grants in the year, kroner",
+     "from_means": "",
+     "to_means": "",
+     "from_src": {
+      "files": [
+       "IND201412"
+      ],
+      "where": {
+       "PNR": "9912555123"
+      },
+      "var": "STIP",
+      "op": "value"
+     },
+     "to_src": {
+      "files": [
+       "IND201512"
+      ],
+      "where": {
+       "PNR": "9912555123"
+      },
+      "var": "STIP",
+      "op": "value"
+     }
+    },
+    {
+     "when": "2015",
+     "who": [
+      "graduate"
+     ],
+     "register": "IND",
+     "variable": "DAGPENGE_KONTANT_13",
+     "kind": "amount",
+     "from": "0",
+     "to": "62451",
+     "what": "Unemployment, cash, sickness and leave benefits in the year, kroner",
+     "from_means": "",
+     "to_means": "",
+     "from_src": {
+      "files": [
+       "IND201412"
+      ],
+      "where": {
+       "PNR": "9912555123"
+      },
+      "var": "DAGPENGE_KONTANT_13",
+      "op": "value"
+     },
+     "to_src": {
+      "files": [
+       "IND201512"
+      ],
+      "where": {
+       "PNR": "9912555123"
+      },
+      "var": "DAGPENGE_KONTANT_13",
+      "op": "value"
+     }
+    },
+    {
+     "when": "2015",
+     "who": [
+      "graduate"
+     ],
+     "register": "IDAP",
+     "variable": "ARLEDGR_BRUTTO",
+     "kind": "count",
+     "from": "0",
+     "to": "450",
+     "what": "Share of the year unemployed, in thousandths",
+     "from_means": "",
+     "to_means": "",
+     "from_src": {
+      "files": [
+       "IDAP2014"
+      ],
+      "where": {
+       "PNR": "9912555123"
+      },
+      "var": "ARLEDGR_BRUTTO",
+      "op": "value"
+     },
+     "to_src": {
+      "files": [
+       "IDAP2015"
+      ],
+      "where": {
+       "PNR": "9912555123"
+      },
+      "var": "ARLEDGR_BRUTTO",
+      "op": "value"
+     }
+    },
+    {
+     "when": "2015",
+     "who": [
+      "graduate"
+     ],
+     "register": "AKM",
+     "variable": "SOCIO13",
+     "kind": "code",
+     "from": "310",
+     "to": "330",
+     "what": "Main status in the year",
+     "from_means": "in education",
+     "to_means": "cash benefits",
+     "from_src": {
+      "files": [
+       "AKM201412"
+      ],
+      "where": {
+       "PNR": "9912555123"
+      },
+      "var": "SOCIO13",
+      "op": "value"
+     },
+     "to_src": {
+      "files": [
+       "AKM201512"
+      ],
+      "where": {
+       "PNR": "9912555123"
+      },
+      "var": "SOCIO13",
+      "op": "value"
+     }
+    },
+    {
+     "when": "2016",
+     "who": [
+      "graduate"
+     ],
+     "register": "RAS",
+     "variable": "SOC_STATUS_KODE",
+     "kind": "code",
+     "from": "200",
+     "to": "318",
+     "what": "Status at the end of November",
+     "from_means": "unemployed",
+     "to_means": "cash benefits",
+     "from_src": {
+      "files": [
+       "RAS201511"
+      ],
+      "where": {
+       "PNR": "9912555123",
+       "PRIMAER_STATUS_KODE": "1"
+      },
+      "var": "SOC_STATUS_KODE",
+      "op": "value"
+     },
+     "to_src": {
+      "files": [
+       "RAS201611"
+      ],
+      "where": {
+       "PNR": "9912555123",
+       "PRIMAER_STATUS_KODE": "1"
+      },
+      "var": "SOC_STATUS_KODE",
+      "op": "value"
+     }
+    },
+    {
+     "when": "2016",
+     "who": [
+      "graduate"
+     ],
+     "register": "IDAP",
+     "variable": "ARLEDGR_BRUTTO",
+     "kind": "count",
+     "from": "450",
+     "to": "191",
+     "what": "Share of the year unemployed, in thousandths",
+     "from_means": "",
+     "to_means": "",
+     "from_src": {
+      "files": [
+       "IDAP2015"
+      ],
+      "where": {
+       "PNR": "9912555123"
+      },
+      "var": "ARLEDGR_BRUTTO",
+      "op": "value"
+     },
+     "to_src": {
+      "files": [
+       "IDAP2016"
+      ],
+      "where": {
+       "PNR": "9912555123"
+      },
+      "var": "ARLEDGR_BRUTTO",
+      "op": "value"
+     }
+    },
+    {
+     "when": "2017-01-01",
+     "who": [
+      "graduate"
+     ],
+     "register": "BFL",
+     "variable": "AJO_JOB_START_DATO",
+     "kind": "date",
+     "from": null,
+     "to": "2017-01-01",
+     "what": "First day with pay",
+     "from_means": "",
+     "to_means": "",
+     "note": {
+      "key": "gap",
+      "months": 18,
+      "last_before": "2009-12-31",
+      "src": {
+       "last_before": {
+        "files": [
+         "BFL200812",
+         "BFL200912",
+         "BFL201012",
+         "BFL201112",
+         "BFL201212",
+         "BFL201312",
+         "BFL201412",
+         "BFL201512",
+         "BFL201612",
+         "BFL201712",
+         "BFL201812",
+         "BFL201912",
+         "BFL202012",
+         "BFL202112",
+         "BFL202212",
+         "BFL202312",
+         "BFL202412",
+         "BFL202512"
+        ],
+        "where": {
+         "PNR": "9912555123"
+        },
+        "var": "AJO_JOB_SLUT_DATO",
+        "op": "max before 2015-06-21"
+       }
+      }
+     },
+     "from_src": null,
+     "to_src": {
+      "files": [
+       "BFL200812",
+       "BFL200912",
+       "BFL201012",
+       "BFL201112",
+       "BFL201212",
+       "BFL201312",
+       "BFL201412",
+       "BFL201512",
+       "BFL201612",
+       "BFL201712",
+       "BFL201812",
+       "BFL201912",
+       "BFL202012",
+       "BFL202112",
+       "BFL202212",
+       "BFL202312",
+       "BFL202412",
+       "BFL202512"
+      ],
+      "where": {
+       "PNR": "9912555123"
+      },
+      "var": "AJO_JOB_START_DATO",
+      "op": "min after 2015-06-21"
+     }
+    },
+    {
+     "when": "2017",
+     "who": [
+      "graduate"
+     ],
+     "register": "RAS",
+     "variable": "SOC_STATUS_KODE",
+     "kind": "code",
+     "from": "318",
+     "to": "132",
+     "what": "Status at the end of November",
+     "from_means": "cash benefits",
+     "to_means": "employee",
+     "from_src": {
+      "files": [
+       "RAS201611"
+      ],
+      "where": {
+       "PNR": "9912555123",
+       "PRIMAER_STATUS_KODE": "1"
+      },
+      "var": "SOC_STATUS_KODE",
+      "op": "value"
+     },
+     "to_src": {
+      "files": [
+       "RAS201711"
+      ],
+      "where": {
+       "PNR": "9912555123",
+       "PRIMAER_STATUS_KODE": "1"
+      },
+      "var": "SOC_STATUS_KODE",
+      "op": "value"
+     }
+    },
+    {
+     "when": "2017",
+     "who": [
+      "graduate"
+     ],
+     "register": "IDAN",
+     "variable": "ARBNR",
+     "kind": "id",
+     "from": null,
+     "to": "8010159605",
+     "what": "Workplace of the main job in November",
+     "from_means": "",
+     "to_means": "",
+     "note": {
+      "key": "job",
+      "CVRNR": "62910277",
+      "LBNR": "769687549",
+      "days": 365,
+      "since": null,
+      "src": {
+       "CVRNR": {
+        "files": [
+         "IDAN2017"
+        ],
+        "where": {
+         "PNR": "9912555123",
+         "TYPE_2008": "H"
+        },
+        "var": "CVRNR",
+        "op": "value"
+       },
+       "LBNR": {
+        "files": [
+         "IDAN2017"
+        ],
+        "where": {
+         "PNR": "9912555123",
+         "TYPE_2008": "H"
+        },
+        "var": "LBNR",
+        "op": "value"
+       },
+       "days": {
+        "files": [
+         "IDAN2017"
+        ],
+        "where": {
+         "PNR": "9912555123",
+         "TYPE_2008": "H"
+        },
+        "var": "ANSDAGE_2008",
+        "op": "value"
+       }
+      }
+     },
+     "from_src": {
+      "files": [
+       "IDAN2016"
+      ],
+      "where": {
+       "PNR": "9912555123",
+       "TYPE_2008": "H"
+      },
+      "var": "ARBNR",
+      "op": "value"
+     },
+     "to_src": {
+      "files": [
+       "IDAN2017"
+      ],
+      "where": {
+       "PNR": "9912555123",
+       "TYPE_2008": "H"
+      },
+      "var": "ARBNR",
+      "op": "value"
+     }
+    },
+    {
+     "when": "2017",
+     "who": [
+      "workplace"
+     ],
+     "register": "IDAS",
+     "variable": "KOM",
+     "kind": "code",
+     "from": null,
+     "to": "101",
+     "what": "Municipality of the workplace",
+     "from_means": "",
+     "to_means": "Copenhagen",
+     "note": {
+      "key": "home",
+      "KOM": "101",
+      "kom_name": "Copenhagen",
+      "src": {
+       "KOM": {
+        "files": [
+         "BEF201712"
+        ],
+        "where": {
+         "PNR": "9912555123"
+        },
+        "var": "KOM",
+        "op": "value"
+       }
+      }
+     },
+     "from_src": null,
+     "to_src": {
+      "files": [
+       "IDAS2017"
+      ],
+      "where": {
+       "LBNR": "769687549"
+      },
+      "var": "KOM",
+      "op": "value"
+     }
+    },
+    {
+     "when": "2017",
+     "who": [
+      "workplace"
+     ],
+     "register": "IDAS",
+     "variable": "ANTNOV",
+     "kind": "count",
+     "from": null,
+     "to": "165",
+     "what": "Employees with their main job at the workplace in November",
+     "from_means": "",
+     "to_means": "",
+     "from_src": null,
+     "to_src": {
+      "files": [
+       "IDAS2017"
+      ],
+      "where": {
+       "LBNR": "769687549"
+      },
+      "var": "ANTNOV",
+      "op": "value"
+     }
+    },
+    {
+     "when": "2017",
+     "who": [
+      "firm"
+     ],
+     "register": "FIRM",
+     "variable": "JUR_VIRK_FORM",
+     "kind": "code",
+     "from": null,
+     "to": "250",
+     "what": "Legal form of the firm",
+     "from_means": "",
+     "to_means": "municipality",
+     "from_src": null,
+     "to_src": {
+      "files": [
+       "FIRM2017"
+      ],
+      "where": {
+       "CVRNR": "62910277"
+      },
+      "var": "JUR_VIRK_FORM",
+      "op": "value"
+     }
+    },
+    {
+     "when": "2017",
+     "who": [
+      "firm"
+     ],
+     "register": "FIRM",
+     "variable": "GF_ANSATTE",
+     "kind": "count",
+     "from": null,
+     "to": "357",
+     "what": "Employees of the firm in November",
+     "from_means": "",
+     "to_means": "",
+     "from_src": null,
+     "to_src": {
+      "files": [
+       "FIRM2017"
+      ],
+      "where": {
+       "CVRNR": "62910277"
+      },
+      "var": "GF_ANSATTE",
+      "op": "value"
+     }
+    },
+    {
+     "when": "2017",
+     "who": [
+      "graduate"
+     ],
+     "register": "IDAP",
+     "variable": "ARLEDGR_BRUTTO",
+     "kind": "count",
+     "from": "191",
+     "to": "0",
+     "what": "Share of the year unemployed, in thousandths",
+     "from_means": "",
+     "to_means": "",
+     "from_src": {
+      "files": [
+       "IDAP2016"
+      ],
+      "where": {
+       "PNR": "9912555123"
+      },
+      "var": "ARLEDGR_BRUTTO",
+      "op": "value"
+     },
+     "to_src": {
+      "files": [
+       "IDAP2017"
+      ],
+      "where": {
+       "PNR": "9912555123"
+      },
+      "var": "ARLEDGR_BRUTTO",
+      "op": "value"
+     }
+    },
+    {
+     "when": "2017",
+     "who": [
+      "graduate"
+     ],
+     "register": "AKM",
+     "variable": "SOCIO13",
+     "kind": "code",
+     "from": "330",
+     "to": "132",
+     "what": "Main status in the year",
+     "from_means": "cash benefits",
+     "to_means": "employee",
+     "from_src": {
+      "files": [
+       "AKM201612"
+      ],
+      "where": {
+       "PNR": "9912555123"
+      },
+      "var": "SOCIO13",
+      "op": "value"
+     },
+     "to_src": {
+      "files": [
+       "AKM201712"
+      ],
+      "where": {
+       "PNR": "9912555123"
+      },
+      "var": "SOCIO13",
+      "op": "value"
+     }
+    },
+    {
+     "when": "2017",
+     "who": [
+      "graduate"
+     ],
+     "register": "IND",
+     "variable": "LOENMV_13",
+     "kind": "amount",
+     "from": "0",
+     "to": "170351",
+     "what": "Wages in the year, kroner",
+     "from_means": "",
+     "to_means": "",
+     "from_src": {
+      "files": [
+       "IND201612"
+      ],
+      "where": {
+       "PNR": "9912555123"
+      },
+      "var": "LOENMV_13",
+      "op": "value"
+     },
+     "to_src": {
+      "files": [
+       "IND201712"
+      ],
+      "where": {
+       "PNR": "9912555123"
+      },
+      "var": "LOENMV_13",
+      "op": "value"
+     }
+    },
+    {
+     "when": "2017",
+     "who": [
+      "graduate"
+     ],
+     "register": "IND",
+     "variable": "DAGPENGE_KONTANT_13",
+     "kind": "amount",
+     "from": "79599",
+     "to": "4680",
+     "what": "Unemployment, cash, sickness and leave benefits in the year, kroner",
+     "from_means": "",
+     "to_means": "",
+     "from_src": {
+      "files": [
+       "IND201612"
+      ],
+      "where": {
+       "PNR": "9912555123"
+      },
+      "var": "DAGPENGE_KONTANT_13",
+      "op": "value"
+     },
+     "to_src": {
+      "files": [
+       "IND201712"
+      ],
+      "where": {
+       "PNR": "9912555123"
+      },
+      "var": "DAGPENGE_KONTANT_13",
+      "op": "value"
+     }
+    },
+    {
+     "when": "2018",
+     "who": [
+      "graduate"
+     ],
+     "register": "AKM",
+     "variable": "SOCIO13",
+     "kind": "code",
+     "from": "132",
+     "to": "210",
+     "what": "Main status in the year",
+     "from_means": "employee",
+     "to_means": "unemployed for more than half the year",
+     "from_src": {
+      "files": [
+       "AKM201712"
+      ],
+      "where": {
+       "PNR": "9912555123"
+      },
+      "var": "SOCIO13",
+      "op": "value"
+     },
+     "to_src": {
+      "files": [
+       "AKM201812"
+      ],
+      "where": {
+       "PNR": "9912555123"
+      },
+      "var": "SOCIO13",
+      "op": "value"
+     }
+    },
+    {
+     "when": "2019",
+     "who": [
+      "graduate"
+     ],
+     "register": "AKM",
+     "variable": "SOCIO13",
+     "kind": "code",
+     "from": "210",
+     "to": "132",
+     "what": "Main status in the year",
+     "from_means": "unemployed for more than half the year",
+     "to_means": "employee",
+     "from_src": {
+      "files": [
+       "AKM201812"
+      ],
+      "where": {
+       "PNR": "9912555123"
+      },
+      "var": "SOCIO13",
+      "op": "value"
+     },
+     "to_src": {
+      "files": [
+       "AKM201912"
+      ],
+      "where": {
+       "PNR": "9912555123"
+      },
+      "var": "SOCIO13",
+      "op": "value"
+     }
+    },
+    {
+     "when": "2024-05-27",
+     "who": [
+      "graduate"
+     ],
+     "register": "BEF",
+     "variable": "KOM",
+     "kind": "code",
+     "from": "101",
+     "to": "630",
+     "what": "Municipality of residence",
+     "from_means": "Copenhagen",
+     "to_means": "Vejle",
+     "from_src": {
+      "files": [
+       "BEF202312"
+      ],
+      "where": {
+       "PNR": "9912555123"
+      },
+      "var": "KOM",
+      "op": "value"
+     },
+     "to_src": {
+      "files": [
+       "BEF202412"
+      ],
+      "where": {
+       "PNR": "9912555123"
+      },
+      "var": "KOM",
+      "op": "value"
+     }
+    },
+    {
+     "when": "2024",
+     "who": [
+      "graduate"
+     ],
+     "register": "IDAN",
+     "variable": "ARBNR",
+     "kind": "id",
+     "from": "8010159605",
+     "to": "7260731280",
+     "what": "Workplace of the main job in November",
+     "from_means": "",
+     "to_means": "",
+     "note": {
+      "key": "job",
+      "CVRNR": "69839374",
+      "LBNR": "647358447",
+      "days": 288,
+      "since": null,
+      "src": {
+       "CVRNR": {
+        "files": [
+         "IDAN2024"
+        ],
+        "where": {
+         "PNR": "9912555123",
+         "TYPE_2008": "H"
+        },
+        "var": "CVRNR",
+        "op": "value"
+       },
+       "LBNR": {
+        "files": [
+         "IDAN2024"
+        ],
+        "where": {
+         "PNR": "9912555123",
+         "TYPE_2008": "H"
+        },
+        "var": "LBNR",
+        "op": "value"
+       },
+       "days": {
+        "files": [
+         "IDAN2024"
+        ],
+        "where": {
+         "PNR": "9912555123",
+         "TYPE_2008": "H"
+        },
+        "var": "ANSDAGE_2008",
+        "op": "value"
+       }
+      }
+     },
+     "from_src": {
+      "files": [
+       "IDAN2023"
+      ],
+      "where": {
+       "PNR": "9912555123",
+       "TYPE_2008": "H"
+      },
+      "var": "ARBNR",
+      "op": "value"
+     },
+     "to_src": {
+      "files": [
+       "IDAN2024"
+      ],
+      "where": {
+       "PNR": "9912555123",
+       "TYPE_2008": "H"
+      },
+      "var": "ARBNR",
+      "op": "value"
+     }
+    },
+    {
+     "when": "2025",
+     "who": [
+      "graduate"
+     ],
+     "register": "IND",
+     "variable": "LOENMV_13",
+     "kind": "amount",
+     "from": "170351",
+     "to": "536052",
+     "what": "Wages in the year, kroner",
+     "from_means": "",
+     "to_means": "",
+     "from_when": "2017",
+     "from_src": {
+      "files": [
+       "IND201712"
+      ],
+      "where": {
+       "PNR": "9912555123"
+      },
+      "var": "LOENMV_13",
+      "op": "value"
+     },
+     "to_src": {
+      "files": [
+       "IND202512"
+      ],
+      "where": {
+       "PNR": "9912555123"
+      },
+      "var": "LOENMV_13",
+      "op": "value"
+     }
+    }
+   ]
+  },
+  {
+   "key": "pensioner",
+   "label": "The pensioner",
+   "PNR": "9980296590",
+   "relatives": [
+    {
+     "role": "spouse",
+     "PNR": "9914371513"
+    }
+   ],
+   "registers": [
+    "BEF",
+    "DOD",
+    "PENSFORM",
+    "BFL",
+    "RAS",
+    "IND",
+    "AKM",
+    "UDDA",
+    "IDAN"
+   ],
+   "rule": {
+    "fits": 746,
+    "funnel": [
+     [
+      "an employee in AKM in every year before a year from 2015 to 2021, old-age pension from then on",
+      1542
+     ],
+     [
+      "no wages in any later year",
+      903
+     ],
+     [
+      "RAS: an employee the November before, old-age pension every November after the year",
+      746
+     ]
+    ],
+    "measures": [
+     {
+      "name": "age",
+      "unit": "years",
+      "value": 65.0,
+      "median": 65.0,
+      "rank": 293,
+      "of": 746
+     },
+     {
+      "name": "last_wages",
+      "unit": "kroner",
+      "value": 322778.0,
+      "median": 328945.0,
+      "rank": 362,
+      "of": 746
+     },
+     {
+      "name": "public_pension",
+      "unit": "kroner",
+      "value": 128135.0,
+      "median": 122831.0,
+      "rank": 409,
+      "of": 746
+     },
+     {
+      "name": "private_pension",
+      "unit": "kroner",
+      "value": 74310.0,
+      "median": 65612.5,
+      "rank": 394,
+      "of": 746
+     }
+    ]
+   },
+   "facts": {
+    "sex": {
+     "value": 2,
+     "src": {
+      "files": [
+       "BEF201812"
+      ],
+      "where": {
+       "PNR": "9980296590"
+      },
+      "var": "KOEN",
+      "op": "value"
+     }
+    },
+    "born": {
+     "value": "1953-09-30",
+     "src": {
+      "files": [
+       "BEF201812"
+      ],
+      "where": {
+       "PNR": "9980296590"
+      },
+      "var": "FOED_DAG",
+      "op": "value"
+     }
+    },
+    "first_year": {
+     "value": 2008,
+     "how": "the first IND file"
+    },
+    "retires": {
+     "value": 2018,
+     "how": "the first year with SOCIO13 322"
+    },
+    "last_work_year": {
+     "value": 2017,
+     "how": "retires - 1"
+    },
+    "age": {
+     "value": 65,
+     "src": {
+      "files": [
+       "BEF201812"
+      ],
+      "where": {
+       "PNR": "9980296590"
+      },
+      "var": "ALDER",
+      "op": "value"
+     }
+    },
+    "education_code": {
+     "value": "5440",
+     "src": {
+      "files": [
+       "UDDA201809"
+      ],
+      "where": {
+       "PNR": "9980296590"
+      },
+      "var": "HFAUDD",
+      "op": "value"
+     }
+    },
+    "education_title": {
+     "value": "Folkeskolelærer, prof.bach.",
+     "how": "hfaudd_levels.csv"
+    },
+    "workplaces": {
+     "value": 2,
+     "src": {
+      "files": [
+       "IDAN2008",
+       "IDAN2009",
+       "IDAN2010",
+       "IDAN2011",
+       "IDAN2012",
+       "IDAN2013",
+       "IDAN2014",
+       "IDAN2015",
+       "IDAN2016",
+       "IDAN2017"
+      ],
+      "where": {
+       "PNR": "9980296590"
+      },
+      "var": "ARBNR",
+      "op": "distinct"
+     }
+    },
+    "last_wages": {
+     "value": 322778,
+     "src": {
+      "files": [
+       "IND201712"
+      ],
+      "where": {
+       "PNR": "9980296590"
+      },
+      "var": "LOENMV_13",
+      "op": "value"
+     }
+    },
+    "wages_then": {
+     "value": 0,
+     "src": {
+      "files": [
+       "IND201812"
+      ],
+      "where": {
+       "PNR": "9980296590"
+      },
+      "var": "LOENMV_13",
+      "op": "value"
+     }
+    },
+    "public_pension": {
+     "value": 162664,
+     "src": {
+      "files": [
+       "IND201812"
+      ],
+      "where": {
+       "PNR": "9980296590"
+      },
+      "var": "OFFPENS_EFTERLON_13",
+      "op": "value"
+     }
+    },
+    "private_pension": {
+     "value": 76128,
+     "src": {
+      "files": [
+       "IND201812"
+      ],
+      "where": {
+       "PNR": "9980296590"
+      },
+      "var": "PRIVAT_PENSION_13",
+      "op": "value"
+     }
+    },
+    "disposable_before": {
+     "value": 225009,
+     "src": {
+      "files": [
+       "IND201712"
+      ],
+      "where": {
+       "PNR": "9980296590"
+      },
+      "var": "DISPON_13",
+      "op": "value"
+     }
+    },
+    "disposable_then": {
+     "value": 175463,
+     "src": {
+      "files": [
+       "IND201812"
+      ],
+      "where": {
+       "PNR": "9980296590"
+      },
+      "var": "DISPON_13",
+      "op": "value"
+     }
+    },
+    "akm_before": {
+     "value": "132",
+     "src": {
+      "files": [
+       "AKM201712"
+      ],
+      "where": {
+       "PNR": "9980296590"
+      },
+      "var": "SOCIO13",
+      "op": "value"
+     }
+    },
+    "akm_before_means": {
+     "value": "employee",
+     "how": "variables.csv"
+    },
+    "akm_then": {
+     "value": "322",
+     "src": {
+      "files": [
+       "AKM201812"
+      ],
+      "where": {
+       "PNR": "9980296590"
+      },
+      "var": "SOCIO13",
+      "op": "value"
+     }
+    },
+    "akm_then_means": {
+     "value": "old-age pension",
+     "how": "variables.csv"
+    },
+    "ras_then": {
+     "value": "414",
+     "src": {
+      "files": [
+       "RAS201811"
+      ],
+      "where": {
+       "PNR": "9980296590",
+       "PRIMAER_STATUS_KODE": "1"
+      },
+      "var": "SOC_STATUS_KODE",
+      "op": "value"
+     }
+    },
+    "ras_then_means": {
+     "value": "old-age pension",
+     "how": "variables.csv"
+    },
+    "last_pay": {
+     "value": "2017-12-31",
+     "src": {
+      "files": [
+       "BFL200812",
+       "BFL200912",
+       "BFL201012",
+       "BFL201112",
+       "BFL201212",
+       "BFL201312",
+       "BFL201412",
+       "BFL201512",
+       "BFL201612",
+       "BFL201712",
+       "BFL201812",
+       "BFL201912",
+       "BFL202012",
+       "BFL202112",
+       "BFL202212",
+       "BFL202312",
+       "BFL202412",
+       "BFL202512"
+      ],
+      "where": {
+       "PNR": "9980296590"
+      },
+      "var": "AJO_JOB_SLUT_DATO",
+      "op": "max"
+     }
+    },
+    "schemes": {
+     "value": 2,
+     "src": {
+      "files": [
+       "PENSFORM2018"
+      ],
+      "where": {
+       "PNR": "9980296590"
+      },
+      "var": "PF_FORMUE",
+      "op": "count"
+     }
+    },
+    "pension_wealth": {
+     "value": 1344348,
+     "src": {
+      "files": [
+       "PENSFORM2018"
+      ],
+      "where": {
+       "PNR": "9980296590"
+      },
+      "var": "PF_FORMUE",
+      "op": "sum"
+     }
+    },
+    "moves": {
+     "value": [
+      [
+       "151",
+       "190",
+       2010
+      ]
+     ],
+     "src": {
+      "files": [
+       "BEF200712",
+       "BEF200812",
+       "BEF200912",
+       "BEF201012",
+       "BEF201112",
+       "BEF201212",
+       "BEF201312",
+       "BEF201412",
+       "BEF201512",
+       "BEF201612",
+       "BEF201712",
+       "BEF201812",
+       "BEF201912",
+       "BEF202012",
+       "BEF202112",
+       "BEF202212",
+       "BEF202312",
+       "BEF202412",
+       "BEF202512"
+      ],
+      "where": {
+       "PNR": "9980296590"
+      },
+      "var": "KOM",
+      "op": "moves"
+     }
+    },
+    "move_names": {
+     "value": [
+      [
+       "Ballerup",
+       "Furesø"
+      ]
+     ],
+     "how": "kom.csv"
+    },
+    "widowed": {
+     "value": "2013-01-26",
+     "src": {
+      "files": [
+       "BEF201312"
+      ],
+      "where": {
+       "PNR": "9980296590"
+      },
+      "var": "CIV_VFRA",
+      "op": "value"
+     }
+    },
+    "spouse": {
+     "value": "9914371513",
+     "how": "AEGTE_ID in the first BEF file that has one"
+    },
+    "spouse_died": {
+     "value": "2013-01-26",
+     "src": {
+      "files": [
+       "DOD2025"
+      ],
+      "where": {
+       "PNR": "9914371513"
+      },
+      "var": "DODDATO",
+      "op": "value"
+     }
+    }
+   },
+   "timeline": [
+    {
+     "when": "2010-08-22",
+     "who": [
+      "pensioner"
+     ],
+     "register": "BEF",
+     "variable": "KOM",
+     "kind": "code",
+     "from": "151",
+     "to": "190",
+     "what": "Municipality of residence",
+     "from_means": "Ballerup",
+     "to_means": "Furesø",
+     "from_src": {
+      "files": [
+       "BEF200912"
+      ],
+      "where": {
+       "PNR": "9980296590"
+      },
+      "var": "KOM",
+      "op": "value"
+     },
+     "to_src": {
+      "files": [
+       "BEF201012"
+      ],
+      "where": {
+       "PNR": "9980296590"
+      },
+      "var": "KOM",
+      "op": "value"
+     }
+    },
+    {
+     "when": "2013-01-26",
+     "who": [
+      "pensioner"
+     ],
+     "register": "BEF",
+     "variable": "CIVST",
+     "kind": "code",
+     "from": "G",
+     "to": "E",
+     "what": "Marital status",
+     "from_means": "married",
+     "to_means": "widowed",
+     "from_src": {
+      "files": [
+       "BEF201212"
+      ],
+      "where": {
+       "PNR": "9980296590"
+      },
+      "var": "CIVST",
+      "op": "value"
+     },
+     "to_src": {
+      "files": [
+       "BEF201312"
+      ],
+      "where": {
+       "PNR": "9980296590"
+      },
+      "var": "CIVST",
+      "op": "value"
+     }
+    },
+    {
+     "when": "2013-01-26",
+     "who": [
+      "spouse"
+     ],
+     "register": "DOD",
+     "variable": "DODDATO",
+     "kind": "date",
+     "from": null,
+     "to": "2013-01-26",
+     "what": "Date of death",
+     "from_means": "",
+     "to_means": "",
+     "from_src": null,
+     "to_src": {
+      "files": [
+       "DOD2025"
+      ],
+      "where": {
+       "PNR": "9914371513"
+      },
+      "var": "DODDATO",
+      "op": "value"
+     }
+    },
+    {
+     "when": "2013",
+     "who": [
+      "pensioner"
+     ],
+     "register": "BEF",
+     "variable": "FAMILIE_TYPE",
+     "kind": "code",
+     "from": "1",
+     "to": "5",
+     "what": "Family type",
+     "from_means": "married couple",
+     "to_means": "single",
+     "from_src": {
+      "files": [
+       "BEF201212"
+      ],
+      "where": {
+       "PNR": "9980296590"
+      },
+      "var": "FAMILIE_TYPE",
+      "op": "value"
+     },
+     "to_src": {
+      "files": [
+       "BEF201312"
+      ],
+      "where": {
+       "PNR": "9980296590"
+      },
+      "var": "FAMILIE_TYPE",
+      "op": "value"
+     }
+    },
+    {
+     "when": "2014",
+     "who": [
+      "pensioner"
+     ],
+     "register": "PENSFORM",
+     "variable": "SSKTYPKOD",
+     "kind": "code",
+     "from": null,
+     "to": "A L",
+     "what": "Who holds the pension schemes, by type of company",
+     "from_means": "",
+     "to_means": "A ATP; L insurance company",
+     "note": {
+      "key": "first_file"
+     },
+     "from_src": null,
+     "to_src": {
+      "files": [
+       "PENSFORM2014"
+      ],
+      "where": {
+       "PNR": "9980296590"
+      },
+      "var": "SSKTYPKOD",
+      "op": "set"
+     }
+    },
+    {
+     "when": "2015",
+     "who": [
+      "pensioner"
+     ],
+     "register": "BEF",
+     "variable": "FAMILIE_TYPE",
+     "kind": "code",
+     "from": "5",
+     "to": "9",
+     "what": "Family type",
+     "from_means": "single",
+     "to_means": "single",
+     "note": {
+      "key": "same_meaning"
+     },
+     "from_src": {
+      "files": [
+       "BEF201412"
+      ],
+      "where": {
+       "PNR": "9980296590"
+      },
+      "var": "FAMILIE_TYPE",
+      "op": "value"
+     },
+     "to_src": {
+      "files": [
+       "BEF201512"
+      ],
+      "where": {
+       "PNR": "9980296590"
+      },
+      "var": "FAMILIE_TYPE",
+      "op": "value"
+     }
+    },
+    {
+     "when": "2017-12-31",
+     "who": [
+      "pensioner"
+     ],
+     "register": "BFL",
+     "variable": "AJO_JOB_SLUT_DATO",
+     "kind": "date",
+     "from": "2017-12-31",
+     "to": null,
+     "what": "Last day with pay",
+     "from_means": "",
+     "to_means": "",
+     "note": {
+      "key": "last_pay",
+      "ARBNR": "4448678138",
+      "src": {
+       "ARBNR": {
+        "files": [
+         "BFL201712"
+        ],
+        "where": {
+         "PNR": "9980296590",
+         "AJO_JOB_SLUT_DATO": "2017-12-31"
+        },
+        "var": "AJO_ARBNR_SENR",
+        "op": "value"
+       }
+      }
+     },
+     "from_src": {
+      "files": [
+       "BFL200812",
+       "BFL200912",
+       "BFL201012",
+       "BFL201112",
+       "BFL201212",
+       "BFL201312",
+       "BFL201412",
+       "BFL201512",
+       "BFL201612",
+       "BFL201712",
+       "BFL201812",
+       "BFL201912",
+       "BFL202012",
+       "BFL202112",
+       "BFL202212",
+       "BFL202312",
+       "BFL202412",
+       "BFL202512"
+      ],
+      "where": {
+       "PNR": "9980296590"
+      },
+      "var": "AJO_JOB_SLUT_DATO",
+      "op": "max"
+     },
+     "to_src": {
+      "files": [
+       "BFL201812"
+      ],
+      "where": {
+       "PNR": "9980296590"
+      },
+      "var": "AJO_JOB_SLUT_DATO",
+      "op": "count"
+     }
+    },
+    {
+     "when": "2018",
+     "who": [
+      "pensioner"
+     ],
+     "register": "RAS",
+     "variable": "SOC_STATUS_KODE",
+     "kind": "code",
+     "from": "132",
+     "to": "414",
+     "what": "Status at the end of November",
+     "from_means": "employee",
+     "to_means": "old-age pension",
+     "from_src": {
+      "files": [
+       "RAS201711"
+      ],
+      "where": {
+       "PNR": "9980296590",
+       "PRIMAER_STATUS_KODE": "1"
+      },
+      "var": "SOC_STATUS_KODE",
+      "op": "value"
+     },
+     "to_src": {
+      "files": [
+       "RAS201811"
+      ],
+      "where": {
+       "PNR": "9980296590",
+       "PRIMAER_STATUS_KODE": "1"
+      },
+      "var": "SOC_STATUS_KODE",
+      "op": "value"
+     }
+    },
+    {
+     "when": "2018",
+     "who": [
+      "pensioner"
+     ],
+     "register": "IND",
+     "variable": "LOENMV_13",
+     "kind": "amount",
+     "from": "322778",
+     "to": "0",
+     "what": "Wages in the year, kroner",
+     "from_means": "",
+     "to_means": "",
+     "from_src": {
+      "files": [
+       "IND201712"
+      ],
+      "where": {
+       "PNR": "9980296590"
+      },
+      "var": "LOENMV_13",
+      "op": "value"
+     },
+     "to_src": {
+      "files": [
+       "IND201812"
+      ],
+      "where": {
+       "PNR": "9980296590"
+      },
+      "var": "LOENMV_13",
+      "op": "value"
+     }
+    },
+    {
+     "when": "2018",
+     "who": [
+      "pensioner"
+     ],
+     "register": "IND",
+     "variable": "OFFPENS_EFTERLON_13",
+     "kind": "amount",
+     "from": "0",
+     "to": "162664",
+     "what": "Public pensions and early retirement pay in the year, kroner",
+     "from_means": "",
+     "to_means": "",
+     "from_src": {
+      "files": [
+       "IND201712"
+      ],
+      "where": {
+       "PNR": "9980296590"
+      },
+      "var": "OFFPENS_EFTERLON_13",
+      "op": "value"
+     },
+     "to_src": {
+      "files": [
+       "IND201812"
+      ],
+      "where": {
+       "PNR": "9980296590"
+      },
+      "var": "OFFPENS_EFTERLON_13",
+      "op": "value"
+     }
+    },
+    {
+     "when": "2018",
+     "who": [
+      "pensioner"
+     ],
+     "register": "IND",
+     "variable": "PRIVAT_PENSION_13",
+     "kind": "amount",
+     "from": "0",
+     "to": "76128",
+     "what": "Private and labour-market pensions paid out in the year, kroner",
+     "from_means": "",
+     "to_means": "",
+     "from_src": {
+      "files": [
+       "IND201712"
+      ],
+      "where": {
+       "PNR": "9980296590"
+      },
+      "var": "PRIVAT_PENSION_13",
+      "op": "value"
+     },
+     "to_src": {
+      "files": [
+       "IND201812"
+      ],
+      "where": {
+       "PNR": "9980296590"
+      },
+      "var": "PRIVAT_PENSION_13",
+      "op": "value"
+     }
+    },
+    {
+     "when": "2018",
+     "who": [
+      "pensioner"
+     ],
+     "register": "IND",
+     "variable": "DISPON_13",
+     "kind": "amount",
+     "from": "225009",
+     "to": "175463",
+     "what": "Disposable income in the year, kroner",
+     "from_means": "",
+     "to_means": "",
+     "from_src": {
+      "files": [
+       "IND201712"
+      ],
+      "where": {
+       "PNR": "9980296590"
+      },
+      "var": "DISPON_13",
+      "op": "value"
+     },
+     "to_src": {
+      "files": [
+       "IND201812"
+      ],
+      "where": {
+       "PNR": "9980296590"
+      },
+      "var": "DISPON_13",
+      "op": "value"
+     }
+    },
+    {
+     "when": "2018",
+     "who": [
+      "pensioner"
+     ],
+     "register": "AKM",
+     "variable": "SOCIO13",
+     "kind": "code",
+     "from": "132",
+     "to": "322",
+     "what": "Main status in the year",
+     "from_means": "employee",
+     "to_means": "old-age pension",
+     "from_src": {
+      "files": [
+       "AKM201712"
+      ],
+      "where": {
+       "PNR": "9980296590"
+      },
+      "var": "SOCIO13",
+      "op": "value"
+     },
+     "to_src": {
+      "files": [
+       "AKM201812"
+      ],
+      "where": {
+       "PNR": "9980296590"
+      },
+      "var": "SOCIO13",
+      "op": "value"
+     }
+    },
+    {
+     "when": "2018",
+     "who": [
+      "pensioner"
+     ],
+     "register": "AKM",
+     "variable": "BESKST13",
+     "kind": "code",
+     "from": "04",
+     "to": "07",
+     "what": "Main source of income in the year",
+     "from_means": "employee",
+     "to_means": "pensioner",
+     "from_src": {
+      "files": [
+       "AKM201712"
+      ],
+      "where": {
+       "PNR": "9980296590"
+      },
+      "var": "BESKST13",
+      "op": "value"
+     },
+     "to_src": {
+      "files": [
+       "AKM201812"
+      ],
+      "where": {
+       "PNR": "9980296590"
+      },
+      "var": "BESKST13",
+      "op": "value"
+     }
+    },
+    {
+     "when": "2018",
+     "who": [
+      "pensioner"
+     ],
+     "register": "PENSFORM",
+     "variable": "PF_FORMUE",
+     "kind": "amount",
+     "from": "1148606",
+     "to": "1344348",
+     "what": "Pension wealth before tax, all schemes together, kroner",
+     "from_means": "",
+     "to_means": "",
+     "from_src": {
+      "files": [
+       "PENSFORM2017"
+      ],
+      "where": {
+       "PNR": "9980296590"
+      },
+      "var": "PF_FORMUE",
+      "op": "sum"
+     },
+     "to_src": {
+      "files": [
+       "PENSFORM2018"
+      ],
+      "where": {
+       "PNR": "9980296590"
+      },
+      "var": "PF_FORMUE",
+      "op": "sum"
+     }
+    },
+    {
+     "when": "2025",
+     "who": [
+      "pensioner"
+     ],
+     "register": "PENSFORM",
+     "variable": "PF_FORMUE",
+     "kind": "amount",
+     "from": "1344348",
+     "to": "1255546",
+     "what": "Pension wealth before tax, all schemes together, kroner",
+     "from_means": "",
+     "to_means": "",
+     "from_when": "2018",
+     "from_src": {
+      "files": [
+       "PENSFORM2018"
+      ],
+      "where": {
+       "PNR": "9980296590"
+      },
+      "var": "PF_FORMUE",
+      "op": "sum"
+     },
+     "to_src": {
+      "files": [
+       "PENSFORM2025"
+      ],
+      "where": {
+       "PNR": "9980296590"
+      },
+      "var": "PF_FORMUE",
+      "op": "sum"
+     }
+    },
+    {
+     "when": "2025",
+     "who": [
+      "pensioner"
+     ],
+     "register": "PENSFORM",
+     "variable": "PF_KTRAKNR_DST",
+     "kind": "id",
+     "from": "993435231924",
+     "to": "997530404519",
+     "what": "Contract number of the scheme at the insurance company, pension fund or bank",
+     "from_means": "",
+     "to_means": "",
+     "note": {
+      "key": "new_number",
+      "type": "L",
+      "type_means": "insurance company"
+     },
+     "from_src": {
+      "files": [
+       "PENSFORM2024"
+      ],
+      "where": {
+       "PNR": "9980296590",
+       "SSKTYPKOD": "L"
+      },
+      "var": "PF_KTRAKNR_DST",
+      "op": "set"
+     },
+     "to_src": {
+      "files": [
+       "PENSFORM2025"
+      ],
+      "where": {
+       "PNR": "9980296590",
+       "SSKTYPKOD": "L"
+      },
+      "var": "PF_KTRAKNR_DST",
+      "op": "set"
+     }
+    }
+   ]
+  }
+ ]
+}

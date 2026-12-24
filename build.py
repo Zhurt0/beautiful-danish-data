@@ -122,9 +122,11 @@ def head(title, description, canonical):
 """
 
 
-NAV_MAIN = [("index.html", "Summary"), ("sandbox.html", "Sandbox")]
+SB_NAME_NAV = "Datamark"
+NAV_MAIN = [("index.html", "Summary")]
 # Two themes: the people in the data (what the registers record) and the people who work on the data (the economists)
 NAV_GROUPS = [
+    ("Sandbox", [("sandbox.html", SB_NAME_NAV)]),   # the teaching page joins it below, when its files are there
     ("Registers", [("lifecycle.html", "Life course"), ("survey.html", "Survey"), ("variables.html", "Variables"), ("samples.html", "Data & samples")]),
     ("Economists", [("papers.html", "Papers"), ("network.html", "Author network"), ("schools.html", "Places and fields"), ("publication.html", "Publication analysis"), ("ideas.html", "Ideas to work on")]),
 ]
@@ -2080,7 +2082,7 @@ def home_hero():
 _SB = ROOT / "data" / "sandbox.json"
 SANDBOX = json.loads(_SB.read_text()) if _SB.exists() else None
 if SANDBOX:   # the Teaching page links to the Datamark download, so it exists only with the sandbox
-    NAV_MAIN.append(("teaching.html", "Teaching"))
+    NAV_GROUPS[0][1].append(("teaching.html", "Teaching"))
 SB_CODE = "https://github.com/Zhurt0/beautiful-danish-data/tree/main/sandbox"
 SB_COUNT = {8: "Eight", 9: "Nine", 10: "Ten", 11: "Eleven", 12: "Twelve", 13: "Thirteen", 14: "Fourteen", 15: "Fifteen", 16: "Sixteen", 17: "Seventeen", 18: "Eighteen", 19: "Nineteen", 20: "Twenty"}
 # The names of the two versions (English, Chinese), and what a release build leaves for this page. All of it has to be of one
@@ -2122,6 +2124,11 @@ SB_LIMITS = [
     "The files start in 2008. Many papers use earlier years, and registers that ended before then, such as FAIN.",
     "Some behaviour has no published table behind it and is set by hand, for example when young adults leave home and when couples move in together.",
 ]
+SB_PEOPLE = _dm_json("data/people.json")                                      # sandbox/people.py: three people followed across the registers
+_SBM = ROOT / "data" / "denmark-map.json"                                    # sandbox/denmark_map.py: Denmark in dots, a decoration (outline: Natural Earth, public domain)
+SB_MAP = json.loads(_SBM.read_text()) if _SBM.exists() else None
+SB_MAP_R = (3.3, 4.1, 4.9)                                                    # radius of a dot by size class, in units of the frame
+SB_MAP_LEFT = {"Esbjerg"}                                                     # cities whose name stands to the left of the marker
 _SBU = ROOT / "sandbox" / "usage.json"
 SB_USAGE = json.loads(_SBU.read_text()) if _SBU.exists() else None
 # How the sandbox stands against real code (made by sandbox/loop): five papers' build code read line by line
@@ -2200,8 +2207,29 @@ SB_LIGHTS_JS = """    <script>
             draw(t);
             timer = setInterval(function () { t++; draw(t); if (t >= last) clearInterval(timer); }, 650);
         }
+        var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        function start() { if (still) draw(last); else play(); }
         c.addEventListener('click', play);
-        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) draw(last); else play();
+        // the switch above the picture: the map of dots or the population; the years play when the population is shown
+        var town = c.closest('.sb-town'), buttons = town.querySelectorAll('.sb-switch button'), views = town.querySelectorAll('.sb-view');
+        function show(v) {
+            buttons.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-v') === v ? 'true' : 'false'); });
+            views.forEach(function (d) { d.hidden = d.getAttribute('data-v') !== v; });
+            if (v === 'pop') start(); else clearInterval(timer);
+        }
+        buttons.forEach(function (b) { b.addEventListener('click', function () { show(b.getAttribute('data-v')); }); });
+        var m = document.getElementById('sb-map');
+        if (m && m.getContext) {
+            var d = m.getAttribute('data-dots'), g = m.getContext('2d'), shade = ['#242E70', '#4967AA', '#6793D6', '#C9E0F5'], rad = m.getAttribute('data-r').split(',');
+            for (var j = 0; j < d.length; j += 5) {
+                var k = parseInt(d.charAt(j + 4), 36);
+                g.fillStyle = shade[(k / 3) | 0];
+                g.beginPath();
+                g.arc(2 * parseInt(d.substr(j, 2), 36) + 1, 2 * parseInt(d.substr(j + 2, 2), 36) + 1, +rad[k % 3], 0, 6.2832);
+                g.fill();
+            }
+            show('map');
+        } else show('pop');
     })();
     </script>
 """
@@ -2369,9 +2397,12 @@ def sb_download():
     by_t = {r["event_time"]: r for r in SB_PLANT["corrections_after_review"]["the_plant_moves_wages_among_women"]["by_event_time"]}
     key = zh_dyn('In the file by mother and year, <code>LOENMV_13</code> is what she earns and <code>LOENMV_13_WITHOUT_HER_LOAD</code> what she would earn if she alone did not carry the effect. The gap of {gap}% in the summary is for mothers with a first birth in {b0} to {b1}, {t} years on. It is not the {less}% under <a href="#planted">What is planted</a>, which compares with a population where no mother carries the effect.',
                  {"gap": f"{100 * k['value_reached']:.1f}", "b0": k["sample"]["first_births"][0], "b1": k["sample"]["first_births"][1], "t": k["sample"]["event_time"], "less": f"{-by_t[10]['percent']:.1f}"})
+    sizes = zh_dyn("There are two versions: {full}, with {n_full} people and one <a href=\"#planted\">planted effect</a>, and {quick}, with {n_quick} people and nothing planted, for a fast first run. The files have the same names and variables, but the people are others: never combine the two.",
+                   {"full": DM_FULL[0], "n_full": f"{DM_FULL_N:,}", "quick": DM_QUICK[0], "n_quick": f"{DM_QUICK_N:,}"}, {"full": DM_FULL[1], "quick": DM_QUICK[1]})
     return f"""    <section class="section" id="download">
         <div class="container">
             <h2 class="section-title">Download</h2>
+            <p class="blurb">{sizes}</p>
             <p class="blurb">Fetch only the registers you need. Every group needs the first one, the population, to add age, sex, municipality or family. Each zip unpacks into a folder of its own; put the files you use together in one folder. The CSV files do not say which version they are, so keep the two versions in separate folders.</p>
             <div class="table-wrap">
             <table class="sb-fit sb-dl">
@@ -2427,6 +2458,256 @@ def sb_planted():
 """
 
 
+PP_MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
+PP_WHO = {"child": "The child", "mother": "The mother", "father": "The father", "mother father": "Both parents", "graduate": "The graduate", "workplace": "The workplace",
+          "firm": "The firm", "pensioner": "The pensioner", "spouse": "The spouse"}
+PP_LEVEL_ZH = {"Primary school": "基础教育", "Upper secondary": "高中", "Vocational": "职业教育", "Short higher education": "短期高等教育", "Professional bachelor": "专业学士",
+               "Bachelor": "学士", "Master": "硕士", "PhD": "博士"}
+PP_MEANS_ZH = {"married couple": "已婚夫妇", "couple with a joint child": "有共同子女的同居伴侣", "other couple living together": "其他同居伴侣", "single": "单身",
+               "unemployed": "失业", "employee": "雇员", "old-age pension": "老年养老金",
+               "lives with a single mother": "与单身母亲同住", "lives with the mother, who has a new partner": "与有新伴侣的母亲同住",
+               "lives with a single father": "与单身父亲同住", "lives with the father, who has a new partner": "与有新伴侣的父亲同住", "does not live with a parent": "不与父母同住"}
+
+
+def pp_day(d):
+    """A date of the files in words, English and Chinese: a day, or a month for 2015-07."""
+    y, m, day = (d.split("-") + [""])[:3]
+    return (f"{int(day)} {PP_MONTHS[int(m) - 1]} {y}", f"{y} 年 {int(m)} 月 {int(day)} 日") if day else (f"{PP_MONTHS[int(m) - 1]} {y}", f"{y} 年 {int(m)} 月")
+
+
+def pp_list(items, zh=False):
+    return ("、".join(items[:-1]) + " 和 " + items[-1] if zh else ", ".join(items[:-1]) + " and " + items[-1]) if len(items) > 1 else items[0]
+
+
+def pp_bio(p):
+    """The biography of one of the three people, written from data/people.json: every number, date, code and place is a fact read from the files."""
+    F = {k: v["value"] for k, v in p["facts"].items()}
+    kr = lambda v: f"{v:,}"
+    name = e                                              # place names stay as they are; no translate="no" here: zh_page takes such an element out before it looks up the paragraph
+    da = lambda t: f'<span lang="da">{e(t)}</span>'
+    en, zh = {}, {}
+
+    def put(k, a, z=None):
+        en[k] = a
+        if z is not None:
+            zh[k] = z
+
+    def day(k, d):
+        put(k, *pp_day(d))
+
+    if p["key"] == "child":
+        put("sex", *{1: ("boy", "男孩"), 2: ("girl", "女孩")}[F["sex"]])
+        day("born", F["born"]); put("kom", name(F["kom_birth_name"]))
+        put("couple", F["family_type_before_means"], PP_MEANS_ZH[F["family_type_before_means"]])
+        for k in ("mother_age", "father_age", "parents_from", "year_before", "birth_year", "fixed_exams", "mean_grade", "school_year"):
+            put(k, str(F[k]))
+        put("class_year", str(int(F["class_year"])))
+        for k in ("mother_wages_before", "father_wages_before", "mother_wages_birth", "father_wages_birth"):
+            put(k, kr(F[k]))
+        path = " → ".join(name(n) for n in F["path_names"])
+        if len(F["path"]) == 1:
+            put("moves", "", "")
+        elif F["together_before"]:
+            put("moves", f" ({path})", f"（{path}）")
+        else:
+            put("moves", f" (the mother: {path})", f"（母亲：{path}）")
+        a, z = [], []
+        if F["siblings"] == 1:
+            a.append(f"then one more child follows in {F['last_sibling']}"); z.append(f"{F['last_sibling']} 年家里又添了一个孩子")
+        elif F["siblings"]:
+            a.append(f"then {({2: 'two', 3: 'three', 4: 'four'}.get(F['siblings'], F['siblings']))} more children follow by {F['last_sibling']}"); z.append(f"到 {F['last_sibling']} 年家里又添了 {F['siblings']} 个孩子")
+        if F["leaves_both"]:
+            fm_en, fm_zh = F["fm_then_means"], PP_MEANS_ZH[F["fm_then_means"]]
+            divorce = F["parents_civst_then"] == "F" and F["parents_civ_date"][:4] == str(F["leaves_both"])
+            if divorce:
+                d_en, d_zh = pp_day(F["parents_civ_date"])
+                a.append(f"the parents divorce on {d_en}"); z.append(f"父母于 {d_zh}离婚")
+            a.append(("" if divorce else f"from {F['leaves_both']} ") + f"<code>FM_MARK</code> {'then ' if divorce else ''}says the child {fm_en}")
+            z.append(("此后" if divorce else f"从 {F['leaves_both']} 年起") + f" <code>FM_MARK</code> 显示孩子{fm_zh}")
+        else:
+            a.append(f"the child lives with both parents through {F['last_year']}"); z.append(f"直到 {F['last_year']} 年孩子一直与父母双方同住")
+        s_en = pp_list(a) if len(a) < 3 else ", ".join(a[:-1]) + ", and " + a[-1]
+        put("later", " " + s_en[0].upper() + s_en[1:] + ".", "，".join(z) + "。")
+        day("rx", F["first_prescription"])
+        day("done", F["school_done"])
+        if F["next_code"]:
+            put("next", f" and starts {da(F['next_title'])}", f"，接着开始读 {da(F['next_title'])}")
+        else:
+            put("next", "", "")
+        return zh_dyn('The child is a {sex}, born on {born} in {kom}. <code>MOR_ID</code> and <code>FAR_ID</code> in <code>BEF</code> lead to the parents, a {couple} aged {mother_age} and {father_age} at the birth, in the files from {parents_from}{moves}. '
+                      'In {year_before} the mother earns {mother_wages_before} kroner and the father {father_wages_before}; in the birth year she earns {mother_wages_birth} and he {father_wages_birth}. '
+                      'This fall is no finding but the hand-set leave rule and, for her, the <a href="#planted">planted child penalty</a>.{later} '
+                      'The child redeems a first prescription on {rx}, sits {fixed_exams} fixed exams in {school_year} (mean {mean_grade}), finishes grade {class_year} on {done}{next}.', en, zh)
+    if p["key"] == "graduate":
+        put("sex", *{1: ("man", "男性"), 2: ("woman", "女性")}[F["sex"]])
+        put("born", F["born"][:4]); day("degree", F["degree_date"])
+        put("title", da(F["degree_title"])); put("level", F["degree_level"], PP_LEVEL_ZH[F["degree_level"]])
+        for k in ("before_code", "degree_code", "age", "months_without_pay", "unemployed_share", "degree_year", "job_year", "ras_code", "workplace", "firm", "last_year", "years_after", "years_employee"):
+            put(k, str(F[k]))
+        for k in ("benefits", "first_wages", "last_wages"):
+            put(k, kr(F[k]))
+        day("from", F["no_pay_from"]); day("to", F["no_pay_to"]); day("start", F["job_start"])
+        put("ras_means", F["ras_means"], PP_MEANS_ZH[F["ras_means"]])
+        a, b = F["spell_first"], F["spell_last"]
+        put("span", *((f"in {a}", f"{a} 年") if a == b else (f"in {a} and {b}", f"{a} 和 {b} 两年") if b == a + 1 else (f"from {a} to {b}", f"{a} 至 {b} 年")))
+        put("kom", name(F["work_kom_name"]))
+        if F["work_kom"] == F["home_kom"]:
+            put("home", "where the graduate also lives", "毕业生也住在这个市镇")
+        else:
+            put("home", f"while the home is in {name(F['home_kom_name'])}", f"而住在 {name(F['home_kom_name'])}")
+        return zh_dyn('The graduate is a {sex} born in {born}. On {degree}, <code>UDDA</code> moves the highest education from {before_code} to {degree_code}: {title}, level {level}. Then nobody pays wages for {months_without_pay} months. '
+                      '<code>BFL</code> has no row from {from} to {to}, <code>IND</code> shows {benefits} kroner of benefits {span}, <code>IDAP</code> counts {unemployed_share} thousandths of {degree_year} as unemployment, '
+                      'and <code>RAS</code> has status {ras_code} ({ras_means}) at the end of November {degree_year}. The job starts on {start}, at workplace {workplace} in {kom} (firm {firm}), {home}. '
+                      'Wages are {first_wages} kroner in {job_year} and {last_wages} in {last_year}; <code>AKM</code> has employee as the main status in {years_employee} of these {years_after} years.', en, zh)
+    put("sex", *{1: ("man", "男性"), 2: ("woman", "女性")}[F["sex"]])
+    day("born", F["born"]); day("last_pay", F["last_pay"])
+    put("title", da(F["education_title"]))
+    for k in ("first_year", "last_work_year", "retires", "age", "workplaces", "akm_before", "akm_then", "ras_then", "schemes"):
+        put(k, str(F[k]))
+    for k in ("last_wages", "public_pension", "private_pension", "disposable_before", "disposable_then", "pension_wealth"):
+        put(k, kr(F[k]))
+    put("akm_before_means", F["akm_before_means"], PP_MEANS_ZH[F["akm_before_means"]]); put("akm_then_means", F["akm_then_means"], PP_MEANS_ZH[F["akm_then_means"]])
+    put("ras_then_means", F["ras_then_means"], PP_MEANS_ZH[F["ras_then_means"]])
+    put("stop", *(("wages stop", "工资停发") if F["wages_then"] == 0 else (f"wages fall to {kr(F['wages_then'])} kroner", f"工资降到 {kr(F['wages_then'])} 克朗")))
+    a, z = "", ""
+    if len(F["moves"]) == 1:
+        (m0, m1), y = F["move_names"][0], F["moves"][0][2]
+        a += f" The home moves from {name(m0)} to {name(m1)} in {y}."; z += f"{y} 年从 {name(m0)} 搬到 {name(m1)}。"
+    elif F["moves"]:
+        (m0, m1), y = F["move_names"][-1], F["moves"][-1][2]
+        a += f" The home moves {len(F['moves'])} times, last to {name(m1)} in {y}."; z += f"共搬家 {len(F['moves'])} 次，最后一次是 {y} 年搬到 {name(m1)}。"
+    if F["widowed"]:
+        d_en, d_zh = pp_day(F["widowed"])
+        same = F["spouse_died"] == F["widowed"]
+        a += f" <code>CIVST</code> turns to E, widowed, on {d_en}" + (", the day the spouse dies in <code>DOD</code>." if same else ".")
+        z += f"{d_zh}，<code>CIVST</code> 变为 E（丧偶）" + ("，<code>DOD</code> 记录的配偶死亡日期正是这一天。" if same else "。")
+    put("events", a, z)
+    return zh_dyn('The pensioner, a {sex} born on {born}, has the education {title} in <code>UDDA</code>. <code>AKM</code> says employee in every year from {first_year} to {last_work_year}, at {workplaces} workplaces in <code>IDAN</code>; '
+                  'wages are {last_wages} kroner in {last_work_year}. In {retires}, the year of turning {age}, {stop}: the last day with pay in <code>BFL</code> is {last_pay}. '
+                  '<code>IND</code> then shows {public_pension} kroner of public pension and {private_pension} of private pension, and disposable income goes from {disposable_before} to {disposable_then} kroner. '
+                  '<code>AKM</code> changes from {akm_before} ({akm_before_means}) to {akm_then} ({akm_then_means}) and <code>RAS</code> has {ras_then} ({ras_then_means}) in November. '
+                  '<code>PENSFORM</code> lists {schemes} schemes at the end of {retires}, worth {pension_wealth} kroner before tax.{events}', en, zh)
+
+
+def pp_how(p, P):
+    """One line on how the person was chosen and where to find them in the downloads."""
+    F, R = {k: v["value"] for k, v in p["facts"].items()}, p["rule"]
+    regs = [f"<code>{r}</code>" for r in p["registers"] if r not in ("IDAS", "FIRM", "DOD")]
+    en = {"n": f"{R['fits']:,}", "pnr": p["PNR"], "regs": pp_list(regs)}
+    zh = {"regs": pp_list(regs, zh=True)}
+    if p["key"] == "child":
+        en.update(born=F["birth_year"], before=F["year_before"], mother=F["mother"], father=F["father"])
+        return zh_dyn('Chosen as the one closest to the middle, in the age of the mother at the birth and the wages of each parent in {before}, of {n} children born in {born} who are the first child of both parents, live with both at the end of that year, '
+                      'have school grades, and whose parents are in every file and both earned wages in {before}. '
+                      'To find the family in the downloads, keep <code>PNR</code> {pnr} (child), {mother} (mother) and {father} (father) in {regs}.', en, zh)
+    if p["key"] == "graduate":
+        g0, g1 = P["rule_years"]["graduate"]
+        seen = [str(m) for m in R["months_seen"]]
+        en.update(g0=g0, g1=g1, run=P["rule_years"]["run"], months=pp_list(seen), lbnr=F["workplace_serial"], cvr=F["firm"])
+        zh.update(months=pp_list(seen, zh=True))
+        jan = (" Their spells last {months} months: in these files a job after such a spell starts in January.", "这些人没有工资的时间分别为 {months} 个月：在这些文件里，这样一段空档之后的工作都从 1 月开始。") if R["job_starts_in_month"] == [1] else \
+              (" Their spells last {months} months.", "这些人没有工资的时间分别为 {months} 个月。")
+        en["jan"], zh["jan"] = jan[0].format(**en), jan[1].format(**{**en, **zh})
+        return zh_dyn('Chosen as the one closest to the middle, in months without pay, wages in the first year of the job and age, of {n} people who finished a vocational or higher education in {g0} to {g1} as students, had no pay in that year, '
+                      'were registered as unemployed in every year until a job, and then had pay in at least {run} months in a row.{jan} '
+                      'To find this person in the downloads, keep <code>PNR</code> {pnr} in {regs}; the workplace is <code>LBNR</code> {lbnr} in <code>IDAS</code>, the firm <code>CVRNR</code> {cvr} in <code>FIRM</code>.', en, zh)
+    r0, r1 = P["rule_years"]["pensioner"]
+    en.update(y0=F["first_year"], r0=r0, r1=r1)
+    sp = next((x["PNR"] for x in p["relatives"] if x["role"] == "spouse"), None)
+    en["spouse"], zh["spouse"] = (f"; the spouse is {sp}, also in <code>DOD</code>", f"；配偶是 {sp}，在 <code>DOD</code> 里也有记录") if sp and F["spouse_died"] else ("", "")
+    return zh_dyn('Chosen as the one closest to the middle, in age in the year the pension begins, wages the year before, and public and private pension the year after, of {n} people who are employees in <code>AKM</code> in every year from {y0} '
+                  'until old-age pension begins in a year from {r0} to {r1}, have no wages afterwards and make the same change in <code>RAS</code>. '
+                  'To find this person in the downloads, keep <code>PNR</code> {pnr} in {regs}{spouse}.', en, zh)
+
+
+def pp_table(p, last_year):
+    """The timeline of one person: only what changes."""
+    name = lambda n: f'<span translate="no">{e(n)}</span>'
+
+    def value(v, r, when=None):
+        if v is None:
+            return '<td><span class="muted">no row</span></td>'
+        if v == "":
+            return '<td><span class="muted">empty</span></td>'
+        w = f' <span class="muted">({when})</span>' if when else ""
+        if r["kind"] in ("amount", "count"):
+            return f'<td class="num">{int(v):,}{w}</td>'
+        return f"<td>{v}{w}</td>" if r["kind"] in ("date", "mean") else f"<td><code>{v}</code>{w}</td>"
+
+    def meaning(v, m, level, r):
+        if not m:
+            return ""
+        if r["variable"] in ("KOM",):
+            return name(m)
+        if r["variable"] in ("HFAUDD", "UDD"):
+            return f'<span lang="da" translate="no">{e(m)}</span> <span class="pp-l">{e(level)}</span>'
+        if r["variable"] == "SSKTYPKOD":   # several types of company: a code and its meaning each
+            return ", ".join(f"<code>{c}</code> <span{' translate=\"no\"' if t == 'ATP' else ''}>{e(t)}</span>" for c, t in (x.split(" ", 1) for x in m.split("; ")))
+        return f"<span>{e(m)}</span>"
+
+    rows = ""
+    for r in p["timeline"]:
+        a, b = meaning(r["from"], r["from_means"], r.get("from_level"), r), meaning(r["to"], r["to_means"], r.get("to_level"), r)
+        n = r.get("note") or {}
+        if n.get("key") == "same_meaning":
+            a = ""
+        elif a and not b:
+            b = "<span>none</span>"
+        what = f'<span{" class=\"pp-k\"" if b else ""}>{e(r["what"])}</span>' + (f" {a} → {b}" if a else f" {b}" if b else "")
+        note = {
+            "same_meaning": lambda: "the same as before, under the code used from BEF201512 on",
+            "rx": lambda: zh_dyn("ATC code {atc}; {n} prescriptions by the end of {y}", {"atc": n["atc"], "n": n["n"], "y": last_year}),
+            "first_pay": lambda: zh_dyn("at workplace {arbnr} in {kom}", {"arbnr": n["ARBNR"], "kom": n["kom_name"]}),
+            "grade_rows": lambda: zh_dyn("rows of that school year: {n}", {"n": n["n"]}),
+            "grades": lambda: zh_dyn("{n} exams; the school year has {rows} rows in the file", {"n": n["n"], "rows": n["rows"]}),
+            "institution": lambda: zh_dyn("at institution {inst}", {"inst": n["IGINSTNR"]}),
+            "gap": lambda: zh_dyn("{m} months after the degree; no row in BFL since {d}", {"m": n["months"], "d": n["last_before"]}) if n["last_before"] else zh_dyn("{m} months after the degree; no row in BFL before it", {"m": n["months"]}),
+            "job": lambda: zh_dyn("firm {cvr}, serial number of the workplace {lbnr}, {days} days in the job in the year", {"cvr": n["CVRNR"], "lbnr": n["LBNR"], "days": n["days"]}),
+            "home": lambda: zh_dyn("the home is in {kom} (BEF.KOM {code})", {"kom": n["kom_name"], "code": n["KOM"]}),
+            "last_pay": lambda: zh_dyn("at workplace {arbnr}; no row in BFL after that", {"arbnr": n["ARBNR"]}),
+            "first_file": lambda: "the first file of this register",
+            "new_number": lambda: "the same scheme under a new number, which a share of contracts get every year",
+        }.get(n.get("key"))
+        if note:
+            what += f'<br><span class="muted">{e(note())}</span>'
+        rows += (f'<tr><td>{r["when"]}</td><td>{PP_WHO[" ".join(r["who"])]}</td><td><code>{r["register"]}</code></td><td><code>{r["variable"]}</code></td>'
+                 f'{value(r["from"], r, r.get("from_when"))}{value(r["to"], r)}<td>{what}</td></tr>\n                    ')
+    return f"""                <details class="sb-more sb-rows">
+                <summary>What changes, row by row</summary>
+                <div class="table-wrap">
+                <table class="sb-table sb-tl">
+                    <thead><tr><th>When</th><th>Who</th><th>Register</th><th>Variable</th><th>From</th><th>To</th><th>What it means</th></tr></thead>
+                    <tbody>
+                    {rows.rstrip()}
+                    </tbody>
+                </table>
+                </div>
+                </details>
+"""
+
+
+def sb_people(S, six):
+    """Three people followed from register to register (data/people.json, made by sandbox/people.py), and below them the six lives year by year."""
+    P = SB_PEOPLE
+    if not P or P["people_at_start"] != S["start"] or P["years"] != S["years"]:
+        raise SystemExit("data/people.json is missing or not made from this build: run sandbox/people.py")
+    out = ""
+    for p in P["people"]:
+        out += f"""            <div class="sb-person" id="person-{p["key"]}">
+                <h3 class="sb-h3">{e(p["label"])} <code>{p["PNR"]}</code></h3>
+                <p class="blurb">{pp_bio(p)}</p>
+{pp_table(p, P["years"][1])}                <p class="note">{pp_how(p, P)}</p>
+            </div>
+"""
+    return f"""    <section class="section" id="people">
+        <div class="container">
+            <h2 class="section-title">Three people</h2>
+            <p class="blurb">Three of the made-up people of {DM_FULL[0]}, each picked by a fixed rule as the most typical of a kind. The same person can be followed from register to register by <code>PNR</code>, which is the point of register data. The table under each lists only what changes: a dated row comes from a date in the files, a row with a year from the file of that year.</p>
+{out}{six}        </div>
+    </section>
+"""
+
+
 def sb_places():
     """How the people are spread over the 98 municipalities, what the smallest ones hold, and what is not as in Denmark."""
     v = {(r["id"], r["year"]): r for r in SB_GEO["rows"]}   # the jobs of "2025" are those of November 2023, the last year of IDAS
@@ -2462,8 +2743,6 @@ def build_sandbox():
     rows_all = sum(S["rows"].values())
     stats = [(f"{S['start']:,}", "People at the start"), (f"{S['people_ever']:,}", "People in all"), (str(n_years), "Years"), (str(S["n_files"]), "Files"), (f"{rows_all:,}", "Rows")]
     st = "".join(f"<div><dt>{e(l)}</dt><dd>{v}</dd></div>" for v, l in stats)
-    sizes = zh_dyn("There are two versions: {full}, with {n_full} people and one <a href=\"#planted\">planted effect</a>, and {quick}, with {n_quick} people and nothing planted, for a fast first run. The files have the same names and variables, but the people are others: never combine the two.",
-                   {"full": DM_FULL[0], "n_full": f"{DM_FULL_N:,}", "quick": DM_QUICK[0], "n_quick": f"{DM_QUICK_N:,}"}, {"full": DM_FULL[1], "quick": DM_QUICK[1]})
     ver = zh_dyn('Version {version}. <a href="#download">Single registers and CSV files</a> are below. The <a href="{code}" target="_blank" rel="noopener">code that makes them</a> is on GitHub.',
                  {"version": S["version"], "code": SB_CODE})
     out = head(
@@ -2476,28 +2755,44 @@ def build_sandbox():
     one_in = 10
     born, gone = L["born"][::one_in], L["gone"][::one_in]
     counts = ",".join(str(x) for x in [S["start"]] + [r["population"] for r in S["by_year"]])
-    jump = "".join(f'<a href="#{i}">{e(l)}</a>' for i, l in (("download", "Download"), ("planted", "What is planted"), ("fit", "Next to Denmark"), ("places", "Municipalities"), ("firms", "Jobs and firms"), ("lives", "One person"), ("files", "The files"), ("usage", "What papers use"), ("code", "Against real code"), ("limits", "Limits")) if i != "code" or SB_LOOP)
+    jump = "".join(f'<a href="#{i}">{e(l)}</a>' for i, l in (("download", "Download"), ("planted", "What is planted"), ("fit", "Next to Denmark"), ("places", "Municipalities"), ("firms", "Jobs and firms"), ("people", "Three people"), ("files", "The files"), ("usage", "What papers use"), ("code", "Against real code"), ("limits", "Limits")) if i != "code" or SB_LOOP)
+    b36 = lambda v: "0123456789abcdefghijklmnopqrstuvwxyz"[v // 36] + "0123456789abcdefghijklmnopqrstuvwxyz"[v % 36]
+    town_map = switch = ""
+    if SB_MAP:   # Denmark in dots: two characters each for x and y in half units of the frame, one for shade and size
+        mw, mh = SB_MAP["width"], SB_MAP["height"]
+        dots = "".join(b36(x // 2) + b36(y // 2) + b36(3 * sh + sz)[1] for x, y, sh, sz in SB_MAP["dots"])
+        cities = "".join(f'<span class="sb-city{" l" if c in SB_MAP_LEFT else ""}" style="left:{100 * x / mw:.2f}%;top:{100 * y / mh:.2f}%" translate="no">{e(c)}</span>' for c, (x, y) in SB_MAP["cities"].items())
+        switch = '<div class="sb-switch"><button type="button" data-v="pop" aria-pressed="false">Population</button><button type="button" data-v="map" aria-pressed="true">Map</button></div>'
+        town_map = f"""<div class="sb-view" data-v="map">
+                    <div class="sb-map"><canvas id="sb-map" width="{mw}" height="{mh}" role="img" aria-label="Denmark drawn in dots, with five cities marked" data-r="{",".join(str(r) for r in SB_MAP_R)}" data-dots="{dots}"></canvas>{cities}</div>
+                    <p class="sb-town-cap">Illustration of Denmark. Dots do not represent individual locations.</p>
+                </div>
+                """
+    starts = zh_dyn('{full} starts with {n_full} people and includes one <a href="#planted">planted effect</a>.', {"full": DM_FULL[0], "n_full": f"{DM_FULL_N:,}"}, {"full": DM_FULL[1]})
     out += f"""    <section class="hero sb-hero">
         <div class="container hero-grid">
             <div class="hero-text intro">
                 <h2 class="hero-title sb-name" translate="no"><em>{SB_NAME[:4]}</em>{SB_NAME[4:]}</h2>
                 <p class="sb-sub">{e(SB_SUB)}</p>
-                <p class="hero-lead">Datamark is where the first version of your code gets written. The real registers can only be opened on Statistics Denmark's research machines, so Datamark is {S['start']:,} made-up people, spread over all 98 Danish municipalities in proportion to the real population and living through {y0} to {y1}, written out in files with the real dataset names, variable names and codes. Write and test your code here, on your own or with an AI assistant, then take the code to the research machine and run it on the real data.</p>
-                <p class="dl">{dm_button("100k", "all", *DM_FULL)} {dm_button("10k", "all", *DM_QUICK)}</p>
-                <p class="muted sb-ver">{sizes}</p>
-                <p class="muted sb-ver">{ver}</p>
-                <dl class="stats sb-stats">{st}</dl>
-                <p class="note">Nobody in these files exists, and results from them say nothing about Denmark. The simulation runs on published statistics and documentation, and on assumptions set by hand where nothing is published; no microdata were used.</p>
+                <p class="hero-lead"><b>Datamark is where the first version of your code gets written.</b> The real registers can only be opened on Statistics Denmark's research machines, so Datamark is {S['start']:,} made-up people, spread over all 98 Danish municipalities in proportion to the real population and living through {y0} to {y1}, written out in files with the real dataset names, variable names and codes. Write and test your code here, on your own or with an AI assistant, then take the code to the research machine and run it on the real data.</p>
+                <p class="dl">{dm_button("100k", "all", *DM_FULL)}</p>
+                <p class="sb-ver">{starts}</p>
+                <p class="sb-ver">{ver}</p>
             </div>
             <div class="sb-town">
-                <canvas id="sb-lights" width="1400" height="1400" role="img" aria-label="The people of the sandbox as points of light, year by year" title="Play again" data-born="{born}" data-gone="{gone}" data-n="{counts}" data-y0="{y0 - 1}"></canvas>
-                <p class="sb-town-read"><b id="sb-lights-year">{y1}</b> <span id="sb-lights-n">{S['by_year'][-1]['population']:,}</span> people</p>
-                <p class="sb-town-cap">Each light is a person, and one person in {one_in} is shown: the oldest in the middle, newborns at the rim. A light goes out when the person dies.</p>
+                {switch}
+                {town_map}<div class="sb-view" data-v="pop"{" hidden" if SB_MAP else ""}>
+                    <canvas id="sb-lights" width="1400" height="1400" role="img" aria-label="The people of the sandbox as points of light, year by year" title="Play again" data-born="{born}" data-gone="{gone}" data-n="{counts}" data-y0="{y0 - 1}"></canvas>
+                    <p class="sb-town-read"><b id="sb-lights-year">{y1}</b> <span id="sb-lights-n">{S['by_year'][-1]['population']:,}</span> people</p>
+                    <p class="sb-town-cap">Each light is a person, and one person in {one_in} is shown: the oldest in the middle, newborns at the rim. A light goes out when the person dies.</p>
+                </div>
             </div>
         </div>
     </section>
     <section class="section sb-after">
         <div class="container">
+            <dl class="stats sb-stats">{st}</dl>
+            <p class="note">Nobody in these files exists, and results from them say nothing about Denmark. The simulation runs on published statistics and documentation, and on assumptions set by hand where nothing is published; no microdata were used.</p>
             <p class="sb-sum">Over the {n_years} years there are {ev['births']:,} births, {ev['deaths']:,} deaths, {ev['weddings']:,} weddings and {ev['divorces']:,} divorces. In {SB_MOVED:,} cases a person lives in another municipality at the end of a year than at the end of the year before. People change workplace {ev['job_changes']:,} times and redeem {ev['prescriptions']:,} prescriptions.</p>
             <p class="sb-jump">{jump}</p>
         </div>
@@ -2538,7 +2833,7 @@ def build_sandbox():
         dl = "".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in who)
         edu = "".join(f"<li>{d[:4]}: <code>{c}</code> <span lang=\"da\">{e(t)}</span></li>" for d, c, t in l["edu"])
         body = "".join(
-            f'<tr><td>{r["year"]}</td><td>{r["ALDER"]}</td><td><code>{r["KOM"]}</code> <span class="muted">{e(r["kom_name"])}</span></td><td><code>{r["CIVST"]}</code></td>'
+            f'<tr><td>{r["year"]}</td><td>{r["ALDER"]}</td><td><code>{r["KOM"]}</code> <span class="muted" translate="no">{e(r["kom_name"])}</span></td><td><code>{r["CIVST"]}</code></td>'
             f'<td>{r["FAMILIE_TYPE"]}</td><td>{r["PLADS"]}</td><td>{r["ANTBOERNF"]}</td><td>{r["HFAUDD"]}</td><td class="num">{kr(r["LOENMV_13"])}</td><td class="num">{kr(r["OFF_OVERFORSEL_13"])}</td><td class="num">{kr(r["DISPON_13"])}</td></tr>'
             for r in l["rows"])
         lives += f"""            <div class="sb-life" data-i="{i}">
@@ -2554,20 +2849,21 @@ def build_sandbox():
             </div>
 """
     out += sb_places() + sb_firms(S)
-    out += f"""    <section class="section" id="lives">
-        <div class="container">
-            <h2 class="section-title">Follow one person</h2>
-            <p class="blurb">Six of the people, as the registers see them: one row per year, with the population, education and income files joined on <code>PNR</code>.</p>
-            <p><select id="sb-pick" class="net-input" aria-label="Choose a person">{opts}</select></p>
-{lives}            <p class="note"><code>CIVST</code>: U never married, G married, F divorced, E widowed. <code>FAMILIE_TYPE</code>: married couple is 1 up to 2014 and 7 from 2015, single is 5 and then 9; 3 and 4 are couples living together unmarried. <code>PLADS</code>: 1 identifying person, 2 partner, 3 child living at home. Amounts are in kroner.</p>
-        </div>
-    </section>
-    <script>
-    (function () {{
+    # the six lives stay, folded under the three people: they show the other shape of the same data, one row per person and year
+    out += sb_people(S, f"""            <details class="sb-more sb-six" id="lives">
+                <summary>Six more people, year by year</summary>
+                <p class="muted">Six of the people, as the registers see them: one row per year, with the population, education and income files joined on <code>PNR</code>.</p>
+                <p><select id="sb-pick" class="net-input" aria-label="Choose a person">{opts}</select></p>
+{lives}                <p class="note"><code>CIVST</code>: U never married, G married, F divorced, E widowed. <code>FAMILIE_TYPE</code>: married couple is 1 up to 2014 and 7 from 2015, single is 5 and then 9; 3 and 4 are couples living together unmarried. <code>PLADS</code>: 1 identifying person, 2 partner, 3 child living at home. Amounts are in kroner.</p>
+            </details>
+""")
+    out += """    <script>
+    (function () {
         var pick = document.getElementById('sb-pick'), lives = document.querySelectorAll('.sb-life');
-        function show() {{ lives.forEach(function (d) {{ d.hidden = d.getAttribute('data-i') !== pick.value; }}); }}
+        function show() { lives.forEach(function (d) { d.hidden = d.getAttribute('data-i') !== pick.value; }); }
         document.body.classList.add('sb-js'); pick.addEventListener('change', show); show();
-    }})();
+        if (location.hash === '#lives') document.getElementById('lives').open = true;
+    })();
     </script>
 """
     # the files, register by register
@@ -2728,7 +3024,7 @@ def build_teaching():
         if x["box"] != S["version"]:
             raise SystemExit(f"the handout of {x['key']} is for version {x['box']}, and the files are {S['version']}: run the exercise again and renew its box")
         data = " ".join(dm_button("100k", g, en, zh) for g, en, zh in x["groups"])
-        checks = zh_dyn("The data are the same files as on the Sandbox page. The check numbers in the handout are for version {version}, with {people} people; on any other version or size your numbers will differ.",
+        checks = zh_dyn("The data are the same files as on the Datamark page. The check numbers in the handout are for version {version}, with {people} people; on any other version or size your numbers will differ.",
                         {"version": x["box"], "people": f"{DM_FULL_N:,}"})
         out += f"""    <section class="section idea" id="{x['key']}">
         <div class="container">
@@ -2757,7 +3053,7 @@ def build_teaching():
         <div class="container">
             <h2 class="section-title">What Datamark can and cannot show</h2>
             <p class="blurb">Datamark is made up. Its people, their children, their jobs and their wages are written by a computer program that was given published statistics and documentation, most of them from Statistics Denmark, and some rules set by hand. No data about real people were used.</p>
-            <p class="blurb">What you find in Datamark comes from the program, not from Denmark. The <a href="sandbox.html#planted">Sandbox page</a> says what was put there on purpose; any other gap comes from chance or from the way the program makes its people. Finding the planted effect is a good sign for your code, not proof that it is right. It tells you nothing about Denmark: for that, read the paper.</p>
+            <p class="blurb">What you find in Datamark comes from the program, not from Denmark. The <a href="sandbox.html#planted">Datamark page</a> says what was put there on purpose; any other gap comes from chance or from the way the program makes its people. Finding the planted effect is a good sign for your code, not proof that it is right. It tells you nothing about Denmark: for that, read the paper.</p>
             <p class="blurb">Datamark is also much smaller than Denmark. An estimate moves by chance, most of all in the quick version of {DM_QUICK_N:,} people, and an effect can be hard to see even when it is there. Saying how sure you are is part of every exercise.</p>
         </div>
     </section>
