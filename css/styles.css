@@ -1015,11 +1015,10 @@ html[lang^="zh"] .sb-hero ~ .section .section-title, html[lang^="zh"] .sb-hero ~
 html[lang^="zh"] .sb-hero .hero-title { font-family: var(--cbs-serif); font-weight: 700; text-transform: uppercase; }
 
 /* Datamark page, after the opening: from a research question to a do-file, five steps with an arrow between them. */
-.flow { --navy: #242E70; --blue: #4967AA; --flow-text: #415575; --flow-serif: "Heuristica", "Utopia", Georgia, serif; --flow-sans: "Inter", -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; padding: 46px 0 40px; background: #fff; border-bottom: 1px solid var(--border-color); text-align: center; }
+.flow { --navy: #242E70; --blue: #4967AA; --flow-text: #415575; --flow-serif: "Heuristica", "Utopia", Georgia, serif; --flow-sans: "Inter", -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; padding: 34px 0 36px; background: #fff; border-bottom: 1px solid var(--border-color); text-align: center; }
 .flow > .container { max-width: 1240px; }
 .flow-title .nw { white-space: nowrap; }
-.flow-title { font-family: var(--flow-serif); font-weight: 700; font-size: clamp(1.9rem, 4.6vw, 3.5rem); line-height: 1.1; letter-spacing: -0.01em; color: var(--navy); margin-bottom: 16px; }
-.flow-lead { font-family: var(--flow-sans); font-size: clamp(0.98rem, 1.5vw, 1.14rem); color: var(--flow-text); max-width: none; margin: 0 auto 30px; }
+.flow-title { font-family: var(--flow-serif); font-weight: 700; font-size: clamp(1.3rem, 2.2vw, 1.6rem); line-height: 1.2; color: var(--navy); margin-bottom: 22px; }
 .flow-steps { list-style: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0 58px; margin: 0; padding: 0; }
 .flow-steps li { position: relative; display: flex; flex-direction: column; align-items: center; min-width: 0; }
 .flow-steps li + li::before { content: "\2192"; position: absolute; left: -44px; top: calc(2.6rem + 72px); font-family: var(--flow-sans); font-size: 1.7rem; line-height: 1; color: var(--blue); }
@@ -1045,7 +1044,6 @@ html[lang^="zh"] .flow-steps h3[translate="no"] { font-family: var(--flow-serif)
 }
 @media (max-width: 520px) {
     .flow { padding: 30px 0 28px; }
-    .flow-lead { margin-bottom: 22px; }
     .flow-steps { grid-template-columns: minmax(0, 1fr); gap: 20px; }
     .flow-steps li { display: grid; grid-template-columns: 92px minmax(0, 1fr); column-gap: 16px; align-items: start; text-align: left; }
     .flow-steps li:last-child { grid-column: auto; }

@@ -2081,7 +2081,6 @@ def home_flow():
     return f"""    <section class="flow" id="workflow">
         <div class="container">
             <h2 class="flow-title">From a research question to a Stata <span class="nw">do-file</span></h2>
-            <p class="flow-lead">The researcher asks the question. A coding agent uses Datamark to prepare the analysis for Statistics Denmark.</p>
             <ol class="flow-steps">{steps}
             </ol>
         </div>
