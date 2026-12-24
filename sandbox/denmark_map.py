@@ -1,4 +1,4 @@
-"""The dot map of Denmark on the Datamark page (sandbox.html): data/denmark-map.json.
+"""The dot map of Denmark on the Datamark page (datamark/index.html): data/denmark-map.json.
 
 A picture, not data. The outline of Denmark is filled with small dots that keep an even distance from each other, and
 each dot gets one of four shades of blue and one of three sizes. The page draws the dots and puts five red markers on

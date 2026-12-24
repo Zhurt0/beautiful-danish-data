@@ -101,23 +101,33 @@
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://zhurt0.github.io/beautiful-danish-data/zh/publication.html"/>
   </url>
   <url>
-    <loc>https://zhurt0.github.io/beautiful-danish-data/sandbox.html</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://zhurt0.github.io/beautiful-danish-data/sandbox.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://zhurt0.github.io/beautiful-danish-data/zh/sandbox.html"/>
+    <loc>https://zhurt0.github.io/beautiful-danish-data/datamark/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zhurt0.github.io/beautiful-danish-data/datamark/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://zhurt0.github.io/beautiful-danish-data/zh/datamark/"/>
   </url>
   <url>
-    <loc>https://zhurt0.github.io/beautiful-danish-data/zh/sandbox.html</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://zhurt0.github.io/beautiful-danish-data/sandbox.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://zhurt0.github.io/beautiful-danish-data/zh/sandbox.html"/>
+    <loc>https://zhurt0.github.io/beautiful-danish-data/zh/datamark/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zhurt0.github.io/beautiful-danish-data/datamark/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://zhurt0.github.io/beautiful-danish-data/zh/datamark/"/>
   </url>
   <url>
-    <loc>https://zhurt0.github.io/beautiful-danish-data/teaching.html</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://zhurt0.github.io/beautiful-danish-data/teaching.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://zhurt0.github.io/beautiful-danish-data/zh/teaching.html"/>
+    <loc>https://zhurt0.github.io/beautiful-danish-data/datamark/teaching.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zhurt0.github.io/beautiful-danish-data/datamark/teaching.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://zhurt0.github.io/beautiful-danish-data/zh/datamark/teaching.html"/>
   </url>
   <url>
-    <loc>https://zhurt0.github.io/beautiful-danish-data/zh/teaching.html</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://zhurt0.github.io/beautiful-danish-data/teaching.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://zhurt0.github.io/beautiful-danish-data/zh/teaching.html"/>
+    <loc>https://zhurt0.github.io/beautiful-danish-data/zh/datamark/teaching.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zhurt0.github.io/beautiful-danish-data/datamark/teaching.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://zhurt0.github.io/beautiful-danish-data/zh/datamark/teaching.html"/>
+  </url>
+  <url>
+    <loc>https://zhurt0.github.io/beautiful-danish-data/datamark/review.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zhurt0.github.io/beautiful-danish-data/datamark/review.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://zhurt0.github.io/beautiful-danish-data/zh/datamark/review.html"/>
+  </url>
+  <url>
+    <loc>https://zhurt0.github.io/beautiful-danish-data/zh/datamark/review.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zhurt0.github.io/beautiful-danish-data/datamark/review.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://zhurt0.github.io/beautiful-danish-data/zh/datamark/review.html"/>
   </url>
 </urlset>

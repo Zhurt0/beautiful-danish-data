@@ -95,7 +95,7 @@ def scholar(title):
     return "https://scholar.google.com/scholar?q=" + urllib.parse.quote_plus(title)
 
 
-def head(title, description, canonical):
+def head(title, description, canonical, site="Beautiful Danish Data", body=""):
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -109,7 +109,7 @@ def head(title, description, canonical):
     <link rel="alternate" hreflang="zh-Hans" href="{SITE}zh/{canonical}">
     <link rel="alternate" hreflang="x-default" href="{SITE}{canonical}">
     <meta property="og:type" content="website">
-    <meta property="og:site_name" content="Beautiful Danish Data">
+    <meta property="og:site_name" content="{site}">
     <meta property="og:title" content="{e(title)}">
     <meta property="og:description" content="{e(description)}">
     <meta property="og:url" content="{SITE}{canonical}">
@@ -118,15 +118,14 @@ def head(title, description, canonical):
     <link rel="stylesheet" href="css/styles.css?v={CSS_VERSION}">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 </head>
-<body>
+<body{f' class="{body}"' if body else ""}>
 """
 
 
-SB_NAME_NAV = "Datamark"
+SB_NAME_NAV = "Datamark Sandbox"   # what the field guide calls it in its navigation; the site itself is Datamark
 NAV_MAIN = [("index.html", "Summary")]
 # Two themes: the people in the data (what the registers record) and the people who work on the data (the economists)
 NAV_GROUPS = [
-    ("Sandbox", [("sandbox.html", SB_NAME_NAV)]),   # the teaching page joins it below, when its files are there
     ("Registers", [("lifecycle.html", "Life course"), ("survey.html", "Survey"), ("variables.html", "Variables"), ("samples.html", "Data & samples")]),
     ("Economists", [("papers.html", "Papers"), ("network.html", "Author network"), ("schools.html", "Places and fields"), ("publication.html", "Publication analysis"), ("ideas.html", "Ideas to work on")]),
 ]
@@ -159,6 +158,64 @@ def nav(active):
         </div>
     </header>
 """ + NAV_SCRIPT
+
+
+# ---------- Datamark is a site of its own inside this one: its pages are written to datamark/ and have their own header ----------
+# In this file its pages keep the names sandbox.html and teaching.html, and every link is written as if all pages lay side
+# by side; place() turns the links into the real ones when a page is written. The old addresses redirect (REDIRECTS).
+DM_DIR = "datamark"
+DM_PAGES = {"sandbox.html": "index.html", "teaching.html": "teaching.html", "review.html": "review.html"}
+DM_NAV = [("sandbox.html", "Overview"), ("sandbox.html#download", "Download"), ("sandbox.html#files", "The files"), ("review.html", "Pre-upload review"), ("teaching.html", "Teaching")]
+
+
+def dm_nav(active):
+    lis = "".join(f'<li><a href="{h}"' + (' class="active"' if h == active else "") + f">{l}</a></li>" for h, l in DM_NAV)
+    return f"""    <header class="dm-head">
+        <div class="container head-row">
+            <div class="brand">
+                <p class="eyebrow"><a href="{HOME}">Rentian Zhu</a> &rsaquo; Useful links</p>
+                <h1><a href="sandbox.html" translate="no"><em>Data</em>mark</a></h1>
+            </div>
+            <div class="head-right">
+                <p class="lang-switch"><span class="cur">EN</span><a href="zh/{active}" lang="zh-Hans" hreflang="zh-Hans">中文</a></p>
+                <nav aria-label="Pages">
+                    <ul>{lis}<li class="dm-out"><a href="index.html">Beautiful Danish Data</a></li></ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+"""
+
+
+DM_FOOTER = f"""    <footer>
+        <div class="container">
+            <p>Datamark is made by <a href="{HOME}">Rentian Zhu</a>, Copenhagen Business School. It grew out of <a href="index.html">Beautiful Danish Data</a>, a field guide to economics published with Danish administrative data. The code is on <a href="https://github.com/Zhurt0/beautiful-danish-data/tree/main/sandbox" target="_blank" rel="noopener">GitHub</a>.</p>
+        </div>
+    </footer>
+</body>
+</html>
+"""
+
+
+def place(src, inside):
+    """A page as it is written to disk. `inside` is true for a page of Datamark, which lies one folder down in datamark/:
+    its links to the rest of the site get ../ in front. A link to a page of Datamark leads into datamark/ from anywhere."""
+    def url(m):
+        u = m.group(2)
+        if not u or re.match(r"(?:[a-z][a-z0-9+.-]*:|//|#)", u):
+            return m.group(0)
+        d = re.match(r"(|zh/|\.\./)(" + "|".join(n[:-5] for n in DM_PAGES) + r")\.html(.*)$", u)
+        if d:
+            to, name, rest = d.group(1), DM_PAGES[d.group(2) + ".html"], d.group(3)
+            name = "" if name == "index.html" else name
+            if inside and not to:
+                u = (name or "./") + rest
+            else:
+                u = ("../" if inside else "") + to + DM_DIR + "/" + name + rest
+        elif inside:
+            u = "../" + u
+        return f'{m.group(1)}="{u}"'
+    return re.sub(r'\b(href|src)="([^"]*)"', url, src)
 
 
 FOOTER = f"""    <footer>
@@ -2135,8 +2192,8 @@ def home_hero():
 # ---------- Sandbox: a made-up population in files shaped like the registers (made by sandbox/generate.py) ----------
 _SB = ROOT / "data" / "sandbox.json"
 SANDBOX = json.loads(_SB.read_text()) if _SB.exists() else None
-if SANDBOX:   # the Teaching page links to the Datamark download, so it exists only with the sandbox
-    NAV_GROUPS[0][1].append(("teaching.html", "Teaching"))
+if SANDBOX:   # Datamark is a site of its own in datamark/ (DM_PAGES); the field guide links to it once
+    NAV_MAIN.append(("sandbox.html", SB_NAME_NAV))
 SB_CODE = "https://github.com/Zhurt0/beautiful-danish-data/tree/main/sandbox"
 SB_COUNT = {8: "Eight", 9: "Nine", 10: "Ten", 11: "Eleven", 12: "Twelve", 13: "Thirteen", 14: "Fourteen", 15: "Fifteen", 16: "Sixteen", 17: "Seventeen", 18: "Eighteen", 19: "Nineteen", 20: "Twenty"}
 # The names of the two versions (English, Chinese), and what a release build leaves for this page. All of it has to be of one
@@ -2227,7 +2284,8 @@ def sb_bench():
 
 
 SB_NAME = "Datamark"   # the sandbox's own name, with a subtitle in English and in Danish
-SB_SUB, SB_SUB_DA = "The parallel universe of DST's registers", "DST-registrenes parallelunivers"
+SB_TAG = "Write locally. Test synthetically. Run at DST."   # the line under the name
+SB_SUB, SB_SUB_DA = "The parallel universe of DST's registers", "DST-registrenes parallelunivers"   # the story, told further down the page
 # The picture at the top: one person in ten a point of light on a sunflower spiral, in order of birth, so the oldest sit in
 # the middle and each year's newborns form the rim; with every person of the full version the disc would be solid. The
 # number under it counts everybody (data-n). The years play once; a click plays them again.
@@ -2793,11 +2851,11 @@ def build_sandbox():
     sb_note = ('Births, deaths and marriages jump more from year to year than in Denmark, most in the smaller areas. Nobody moves in from abroad, so the sandbox grows older than Denmark, with fewer births and more deaths per 1,000 people in the later years. '
                'Employment is a job at the end of November or a firm of one\'s own. Unemployment is full-time unemployment, with people in activation counted, over the people in work and the unemployed. Both lines end in 2024, where the job file <code>IDAN</code> and the unemployment file <code>IDAP</code> end, as the real ones do.')
     out = head(
-        f"{SB_NAME} | Beautiful Danish Data",
+        f"{SB_NAME} | {SB_TAG}",
         f"{SB_NAME}, the parallel universe of DST's registers: {S['start']:,} made-up people spread over all 98 Danish municipalities, in files shaped like Statistics Denmark's research registers, for writing the first version of code that will then run on the real data.",
-        "sandbox.html",
+        DM_DIR + "/", site=SB_NAME, body="dm",
     )
-    out += nav("sandbox.html")
+    out += dm_nav("sandbox.html")
     L = S["lights"]
     one_in = 10
     born, gone = L["born"][::one_in], L["gone"][::one_in]
@@ -2818,7 +2876,7 @@ def build_sandbox():
         <div class="container hero-grid">
             <div class="hero-text intro">
                 <h2 class="hero-title sb-name" translate="no"><em>{SB_NAME[:4]}</em>{SB_NAME[4:]}</h2>
-                <p class="sb-sub">{e(SB_SUB)}</p>
+                <p class="sb-sub">{e(SB_TAG)}</p>
                 <p class="hero-lead"><b>Datamark is where the first version of your code gets written.</b> The real registers can only be opened on Statistics Denmark's research machines, so Datamark is {S['start']:,} made-up people, spread over all 98 Danish municipalities in proportion to the real population and living through {y0} to {y1}, written out in files with the real dataset names, variable names and codes. Write and test your code here, on your own or with an AI assistant, then take the code to the research machine and run it on the real data.</p>
                 <p class="dl">{dm_button("100k", "all", *DM_FULL)}</p>
             </div>
@@ -2837,6 +2895,7 @@ def build_sandbox():
     # then the downloads
     out += f"""    <section class="section" id="fit">
         <div class="container">
+            <p class="sb-sub sb-story">{e(SB_SUB)}</p>
             <h2 class="section-title">How close to Denmark</h2>
             <p class="blurb">Each chart shows the sandbox, counted from its own files, next to Denmark, from Statistics Denmark's published tables. Pick a type of municipality (Statistics Denmark's five groups, from urban to rural) or a region to split the country.</p>
 {sb_dashboard(S)}            <p class="note">{sb_note}</p>
@@ -2951,14 +3010,17 @@ def build_sandbox():
         usage = f"""    <section class="section" id="usage">
         <div class="container">
             <h2 class="section-title">What the papers use</h2>
-            <p class="blurb">The replication code of {U["packages"]} papers on this site was read to see which registers it loads and which of their variables it names; {U["with_register"]} of them name a register. This decides what the sandbox gets next. The share shows how much of the papers' use of a register's variables the sandbox already has.</p>
+            <p class="blurb">The replication code of {U["packages"]} papers in <a href="index.html">Beautiful Danish Data</a> was read to see which registers it loads and which of their variables it names; {U["with_register"]} of them name a register. This decides what the sandbox gets next. The share shows how much of the papers' use of a register's variables the sandbox already has.</p>
+            <details class="sb-more sb-rows">
+                <summary>Register by register</summary>
 {conf}            <div class="table-wrap">
             <table class="sb-fit sb-use">
                 <thead><tr><th>Register</th><th>Papers</th><th>In the sandbox</th><th>Variables used most</th></tr></thead>
                 <tbody>{rows_u}</tbody>
             </table>
             </div>
-{old_names}        </div>
+{old_names}            </details>
+        </div>
     </section>
 """
     code = ""
@@ -2970,7 +3032,7 @@ def build_sandbox():
         code = f"""    <section class="section" id="code">
         <div class="container">
             <h2 class="section-title">Against real code</h2>
-            <p class="blurb">The test of a sandbox is whether code written for the real registers runs on it. The code that builds the data of {K['papers']} papers on this site was read line by line and checked against the files. It was read, not run. These checks were made on version 0.9, with 10,000 people, and have not been made again for this one.</p>
+            <p class="blurb">The test of a sandbox is whether code written for the real registers runs on it. The code that builds the data of {K['papers']} papers in <a href="index.html">Beautiful Danish Data</a> was read line by line and checked against the files. It was read, not run. These checks were made on version 0.9, with 10,000 people, and have not been made again for this one.</p>
             <dl class="stats sb-stats sb-code">{kst}</dl>
             <p class="blurb">No script runs to its end yet. The usual first stop is a file from before {y0} or a variable under an older name. About half the conditions never fire, because the sandbox has no duplicates, no missing values and none of the odd codes that cleaning code is written for. The next versions work on these gaps.</p>
             <p class="note">The reading of the code is imperfect: in a check of 101 sampled facts 94 were right, and about one in five of the cleaning steps in the code were missed. The <a href="{SB_REPORT}" target="_blank" rel="noopener">full report</a> has the tables, and the same four designs on version 0.6, averaged over 20 populations of 10,000 people built with other seeds.</p>
@@ -3006,7 +3068,7 @@ def build_sandbox():
         </div>
     </section>
 """
-    out += FOOTER
+    out += DM_FOOTER
     return out
 
 
@@ -3040,8 +3102,8 @@ TEACHING = [
 
 def build_teaching():
     S = SANDBOX
-    out = head("Teaching | Beautiful Danish Data", TEACH_DESC, "teaching.html")
-    out += nav("teaching.html")
+    out = head(f"Teaching | {SB_NAME}", TEACH_DESC, DM_DIR + "/teaching.html", site=SB_NAME, body="dm")
+    out += dm_nav("teaching.html")
     out += f"""    <section class="section intro">
         <div class="container">
             <h2 class="section-title">Teaching</h2>
@@ -3091,7 +3153,7 @@ def build_teaching():
         </div>
     </section>
 """
-    out += FOOTER
+    out += DM_FOOTER
     return out
 
 
@@ -3142,6 +3204,63 @@ PUB_ROWS = [
     ("th_labor", "Labour", "Theme on this site"), ("th_health", "Health", "Theme on this site"), ("th_family", "Family", "Theme on this site"),
     ("th_firms", "Firms", "Theme on this site"), ("th_children", "Children", "Theme on this site"),
 ]
+
+
+# ---------- Datamark: a skill for coding agents, shown as the agent reads it ----------
+SKILL_FILE = "files/skills/datamark-pre-upload-review/SKILL.md"
+SKILL_DST = "https://www.dst.dk/en/TilSalg/data-til-forskning/databestilling/tilknytning-af-eksterne-data"
+SKILL_READ = date(2026, 12, 24)   # the day the skill's statements on sending program files were compared with Statistics Denmark's page
+
+
+def md_html(text):
+    """The little Markdown a skill file uses: headings, paragraphs, lists, one table, links."""
+    inline = lambda t: re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)", r'<a href="\2" target="_blank" rel="noopener">\1</a>', e(t))
+    out = ""
+    for block in re.split(r"\n\s*\n", text.strip()):
+        lines = block.strip().split("\n")
+        if lines[0].startswith("#"):
+            level, title = len(lines[0]) - len(lines[0].lstrip("#")), lines[0].lstrip("#").strip()
+            out += f"<h{level + 2}>{inline(title)}</h{level + 2}>\n"
+        elif all(re.match(r"\d+\. ", l) for l in lines):
+            out += "<ol>\n" + "".join(f"<li>{inline(l.split('. ', 1)[1])}</li>\n" for l in lines) + "</ol>\n"
+        elif all(l.startswith("- ") for l in lines):
+            out += "<ul>\n" + "".join(f"<li>{inline(l[2:])}</li>\n" for l in lines) + "</ul>\n"
+        elif all(l.startswith("|") for l in lines) and len(lines) > 2:
+            cells = lambda l: [c.strip() for c in l.strip().strip("|").split("|")]
+            out += ('<div class="table-wrap"><table>\n<thead><tr>' + "".join(f"<th>{inline(c)}</th>" for c in cells(lines[0])) + "</tr></thead>\n<tbody>\n"
+                    + "".join("<tr>" + "".join(f"<td>{inline(c)}</td>" for c in cells(l)) + "</tr>\n" for l in lines[2:]) + "</tbody>\n</table></div>\n")
+        else:
+            out += f"<p>{inline(' '.join(l.strip() for l in lines))}</p>\n"
+    return out
+
+
+def build_review():
+    raw = (ROOT / SKILL_FILE).read_text()
+    front, body = re.match(r"---\n(.*?)\n---\n(.*)$", raw, re.S).groups()
+    meta = dict(l.split(": ", 1) for l in front.split("\n"))
+    out = head(f"Pre-upload review | {SB_NAME}",
+               "A skill for AI coding agents that reviews Stata do-files against Datamark before they are sent to Statistics Denmark: what the code computes, a test run, a screen for microdata, and what stays unknown.",
+               DM_DIR + "/review.html", site=SB_NAME, body="dm")
+    out += dm_nav("review.html")
+    out += f"""    <section class="section intro dm-doc">
+        <div class="container">
+            <h2 class="section-title">Pre-upload review</h2>
+            <p class="blurb">A skill for AI coding agents. Before a do-file goes to Statistics Denmark, the agent reads it as an independent replication reviewer and tests it on Datamark: what the code computes, whether it runs unchanged on the made-up registers, whether anything to be sent holds microdata, and what stays unknown on the research machine.</p>
+            <p><a class="dl-btn" href="{SKILL_FILE}" download>SKILL.md</a></p>
+            <p class="blurb">To use it, save the file as <code>{meta["name"]}/SKILL.md</code> in the skills folder of your agent (for Claude Code, <code>~/.claude/skills/</code>), then ask the agent to review your do-file before you send it.</p>
+            <p class="note">{zh_dyn('The skill reviews and reports; it sends nothing. What Statistics Denmark asks the sender to confirm (that the files were checked and hold no microdata, what they are for, where they are to be put) is the researcher&rsquo;s to confirm. What the skill says about sending program files follows <a href="{dst}" target="_blank" rel="noopener">Statistics Denmark&rsquo;s guidance</a>, read on {day}.', {"dst": SKILL_DST, "day": f"{SKILL_READ.day} {SKILL_READ:%B %Y}"}, {"day": f"{SKILL_READ.year} 年 {SKILL_READ.month} 月 {SKILL_READ.day} 日"})}</p>
+        </div>
+    </section>
+    <section class="section dm-doc">
+        <div class="container">
+            <h2 class="section-title">The skill, as the agent reads it</h2>
+            <p class="muted dm-skill-meta" translate="no"><code>name: {e(meta["name"])}</code><br><code>description: {e(meta["description"])}</code></p>
+            <article class="dm-skill" lang="en" translate="no">
+{md_html(body)}            </article>
+        </div>
+    </section>
+"""
+    return out + DM_FOOTER
 
 
 def build_publication():
@@ -3527,7 +3646,7 @@ def zh_page(page, src, tm, js):
     out = out.replace('<html lang="en">', '<html lang="zh-Hans">', 1)
     out = out.replace(f'<link rel="canonical" href="{SITE}', f'<link rel="canonical" href="{SITE}zh/', 1)
     out = out.replace(f'<meta property="og:url" content="{SITE}', f'<meta property="og:url" content="{SITE}zh/', 1)
-    out = out.replace('<meta property="og:site_name" content="Beautiful Danish Data">', '<meta property="og:site_name" content="Beautiful Danish Data">\n    <meta property="og:locale" content="zh_CN">', 1)
+    out = re.sub(r'(<meta property="og:site_name" content="[^"]*">)', r'\1\n    <meta property="og:locale" content="zh_CN">', out, count=1)
     # no Google Fonts on the Chinese pages (not reachable everywhere); system serif fonts are set in the stylesheet
     out = re.sub(r'\s*<link rel="preconnect" href="https://fonts\.g[^>]*>', "", out)
     out = re.sub(r'\s*<link href="https://fonts\.googleapis\.com[^>]*>', "", out)
@@ -3539,13 +3658,17 @@ def zh_page(page, src, tm, js):
     return out
 
 
-def build_zh(pages):
+def build_zh(pages, datamark):
     tm, js = zh_table()
     if not tm:
         return 0
     (ROOT / "zh").mkdir(exist_ok=True)
     for page, src in pages.items():
-        (ROOT / "zh" / page).write_text(zh_page(page, src, tm, js))
+        (ROOT / "zh" / page).write_text(place(zh_page(page, src, tm, js), False))
+    for page, src in datamark.items():
+        (ROOT / "zh" / DM_DIR).mkdir(exist_ok=True)
+        (ROOT / "zh" / DM_DIR / DM_PAGES[page]).write_text(place(zh_page(page, src, tm, js), True))
+    pages = {**pages, **datamark}
     missing = [p["id"] for p in PAPERS if zh_col(e(p["summary"])) not in tm]
     if missing:
         print(f"zh: {len(missing)} papers have no Chinese summary and are shown in English: {', '.join(missing[:8])}{' ...' if len(missing) > 8 else ''}")
@@ -3556,14 +3679,14 @@ def sitemap(pages, with_zh):
     """Every page, with its Chinese twin as an alternate, for submission in Google Search Console."""
     out = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
     for name in pages:
-        path = "" if name == "index.html" else name
+        path = name[:-len("index.html")] if name.endswith("index.html") else name
         alts = f'    <xhtml:link rel="alternate" hreflang="en" href="{SITE}{path}"/>\n    <xhtml:link rel="alternate" hreflang="zh-Hans" href="{SITE}zh/{path}"/>\n' if with_zh else ""
         for loc in [SITE + path] + ([SITE + "zh/" + path] if with_zh else []):
             out += f"  <url>\n    <loc>{loc}</loc>\n{alts}  </url>\n"
     return out + "</urlset>\n"
 
 
-REDIRECTS = {"themes.html": "lifecycle.html", "codebook.html": "variables.html", "assistants.html": "publication.html#assistants", "acknowledgments.html": "publication.html#funding"}
+REDIRECTS = {"sandbox.html": DM_DIR + "/", "teaching.html": DM_DIR + "/teaching.html", "themes.html": "lifecycle.html", "codebook.html": "variables.html", "assistants.html": "publication.html#assistants", "acknowledgments.html": "publication.html#funding"}
 
 
 def redirect_page(target):
@@ -3584,16 +3707,20 @@ if __name__ == "__main__":
         built["network.html"] = build_network(); built["schools.html"] = build_schools()
     if PUB:
         built["publication.html"] = build_publication()
-    if SANDBOX:
-        built["sandbox.html"] = build_sandbox()
-        built["teaching.html"] = build_teaching()
+    datamark = {"sandbox.html": build_sandbox(), "teaching.html": build_teaching(), "review.html": build_review()} if SANDBOX else {}
     # "Papers per researcher" (build_productivity) is not published for now
     variables_workbook()
-    for old, new in REDIRECTS.items():   # pages that were merged into others keep working as links
+    for old, new in REDIRECTS.items():   # pages that were merged into others, or moved, keep working as links
+        if DM_DIR in new and not datamark:
+            continue
         for d in ("", "zh/"):
             (ROOT / (d + old)).write_text(redirect_page(new))
     for name, src in built.items():
-        (ROOT / name).write_text(src)
-    n_zh = build_zh(built)
-    (ROOT / "sitemap.xml").write_text(sitemap(built, n_zh))
+        (ROOT / name).write_text(place(src, False))
+    for name, src in datamark.items():
+        (ROOT / DM_DIR).mkdir(exist_ok=True)
+        (ROOT / DM_DIR / DM_PAGES[name]).write_text(place(src, True))
+    n_zh = build_zh(built, datamark)
+    (ROOT / "sitemap.xml").write_text(sitemap(list(built) + [DM_DIR + "/" + DM_PAGES[n] for n in datamark], n_zh))
+    built.update(datamark)
     print(f"built {len(built)} pages from {len(PAPERS)} papers and {len(VARS['individual']) + len(VARS['firm'])} registers" + (f", plus {n_zh} Chinese pages in zh/" if n_zh else ""))

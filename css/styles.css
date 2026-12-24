@@ -1062,3 +1062,41 @@ html[lang^="zh"] .flow-steps h3[translate="no"] { font-family: var(--flow-serif)
 /* Datamark page: a paragraph under a heading is as wide as the charts and tables below it; a button keeps its white words. */
 .sb-hero ~ .section .blurb { max-width: none; }
 .sb-hero ~ .section a.dl-btn, .sb-hero ~ .section a.dl-btn:hover { color: #fff; }
+
+/* Datamark is a site of its own (pages in datamark/, body class dm): its header carries its name in its own colours and
+   faces, and its pages use the palette of the Datamark page throughout. */
+body.dm { --cbs: "Inter", -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; --sans: var(--cbs); --navy: #242E70; --blue: #4967AA; --sky: #6793D6; --pale: #C9E0F5; --mist: #E4EFFA; --ink: #242E70; --accent-color: #4967AA; --border-color: #D5E3F3; --section-bg: #EEF4FB; }
+body.dm header.dm-head { margin-bottom: 0; background: #fff; font-family: var(--cbs); }
+body.dm header.dm-head h1 { font-family: "Heuristica", "Utopia", Georgia, serif; font-size: 1.7rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; line-height: 1.1; margin-top: 2px; }
+body.dm header.dm-head h1 a { color: var(--blue); }
+body.dm header.dm-head h1 em { font-style: normal; color: var(--navy); }
+body.dm header.dm-head nav li a { font-family: var(--cbs); font-size: 0.9rem; color: var(--navy); padding: 6px 9px; }
+body.dm header.dm-head nav li a:hover, body.dm header.dm-head nav li a.active { color: var(--blue); border-bottom-color: var(--blue); }
+body.dm header.dm-head nav li.dm-out { margin-left: 10px; padding-left: 12px; border-left: 1px solid var(--border-color); }
+body.dm header.dm-head nav li.dm-out a { color: var(--secondary-color); font-size: 0.84rem; }
+body.dm header.dm-head nav li.dm-out a::after { content: "\00a0\2197"; font-size: 0.8em; }
+body.dm .lang-switch .cur { background: var(--navy); }
+body.dm footer { font-family: var(--cbs); }
+/* Datamark: a skill file shown as the agent reads it */
+.dm-skill { max-width: 84ch; padding: 22px 26px 10px; border: 1px solid var(--border-color); border-left: 4px solid var(--blue); border-radius: 8px; background: #fff; font-family: var(--cbs); font-size: 0.96rem; line-height: 1.6; }
+.dm-skill h3 { font-family: "Heuristica", "Utopia", Georgia, serif; font-size: 1.4rem; color: var(--navy); margin: 0 0 10px; }
+.dm-skill h4 { font-family: var(--cbs); font-size: 0.82rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--blue); margin: 24px 0 8px; }
+.dm-skill p, .dm-skill ol, .dm-skill ul { margin: 0 0 12px; max-width: none; }
+.dm-skill ol, .dm-skill ul { padding-left: 1.3em; }
+.dm-skill li { margin-bottom: 7px; }
+.dm-skill table { font-size: 0.9rem; margin-bottom: 12px; }
+.dm-skill-meta { max-width: 84ch; font-size: 0.86rem; line-height: 1.7; margin-bottom: 12px; }
+.dm-skill-meta code { background: none; padding: 0; }
+/* Datamark's pages share the faces of its first page: Heuristica for headings and running text, Inter for the rest */
+body.dm { --cbs-serif: "Heuristica", "Utopia", Georgia, serif; font-family: var(--cbs); }
+body.dm .section h3, body.dm .section h4, body.dm .section p, body.dm .section li, body.dm .section summary, body.dm .section td, body.dm .section th, body.dm .section dt, body.dm .section dd, body.dm .section figcaption { font-family: var(--cbs); }
+body.dm .section .section-title, body.dm .section .blurb, body.dm .section.intro > .container > p:not(.note):not(.muted) { font-family: var(--cbs-serif); }
+body.dm .section .section-title { font-weight: 700; letter-spacing: 0; }
+body.dm .section .blurb, body.dm .section.intro > .container > p:not(.note):not(.muted) { font-size: 1.1rem; line-height: 1.55; }
+html[lang^="zh"] body.dm .section .blurb, html[lang^="zh"] body.dm .section.intro > .container > p:not(.note):not(.muted) { font-family: var(--zh-sans); font-size: 1rem; line-height: 1.8; }
+html[lang^="zh"] body.dm .section .section-title { font-family: var(--zh-serif); }
+body.dm .section a { color: var(--blue); }
+body.dm .section a.dl-btn, body.dm .section a.dl-btn:hover { color: #fff; }
+.dm-doc .blurb, .dm-doc .note { max-width: 84ch; }
+/* the story line above a section keeps the small spaced capitals of the line under the name, whatever the section sets for paragraphs */
+.sb-story { margin-bottom: 6px; font-family: var(--cbs) !important; font-size: 0.82rem !important; line-height: 1.4 !important; }

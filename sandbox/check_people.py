@@ -4,9 +4,9 @@ Three links are checked, each with code that shares nothing with people.py and b
   1. data/people.json against sandbox/out: every value before and after in a timeline, every number in a note and every
      fact of a biography is read again from the CSV file its "src" names; facts without a file (ages, months between two
      dates, names of municipalities and educations, meanings of codes) are worked out again here.
-  2. sandbox.html against data/people.json: every row of the three tables, cell by cell (on the English page also who
+  2. datamark/index.html against data/people.json: every row of the three tables, cell by cell (on the English page also who
      the row is about), and every number in the biographies and in the lines on how a person was chosen.
-  3. zh/sandbox.html: the same numbers, and no English sentence left in the section.
+  3. zh/datamark/index.html: the same numbers, and no English sentence left in the section.
 Not checked here: how many people fit a rule (the counts are in the "funnel" of each person in data/people.json), and
 the running text sentence by sentence: a number in it must occur in that person's data, which finds an invented number
 but not two true numbers in each other's place or a wrong word. The sentences were read against the files
@@ -341,8 +341,8 @@ def check_page(P, page, zh=False):
 def main():
     P = json.loads((ROOT / "data" / "people.json").read_text(encoding="utf-8"))
     check_json(P)
-    check_page(P, "sandbox.html")
-    check_page(P, "zh/sandbox.html", zh=True)
+    check_page(P, "datamark/index.html")
+    check_page(P, "zh/datamark/index.html", zh=True)
     for k, n in DONE.items():
         print(f"{n:5d}  {k}")
     if BAD:
@@ -350,7 +350,7 @@ def main():
         for b in BAD:
             print("  " + b)
         sys.exit(1)
-    print("all agree: people.json with the CSV files, the tables of sandbox.html with people.json, no number in the text that is not in the data, and zh/sandbox.html has the same numbers and no English sentence in the section")
+    print("all agree: people.json with the CSV files, the tables of datamark/index.html with people.json, no number in the text that is not in the data, and zh/datamark/index.html has the same numbers and no English sentence in the section")
 
 
 if __name__ == "__main__":
