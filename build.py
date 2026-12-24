@@ -2792,8 +2792,6 @@ def build_sandbox():
     y0, y1 = S["years"]
     sb_note = ('Births, deaths and marriages jump more from year to year than in Denmark, most in the smaller areas. Nobody moves in from abroad, so the sandbox grows older than Denmark, with fewer births and more deaths per 1,000 people in the later years. '
                'Employment is a job at the end of November or a firm of one\'s own. Unemployment is full-time unemployment, with people in activation counted, over the people in work and the unemployed. Both lines end in 2024, where the job file <code>IDAN</code> and the unemployment file <code>IDAP</code> end, as the real ones do.')
-    n_years = y1 - y0 + 1
-    ev = {k: sum(r[k] for r in S["by_year"]) for k in S["by_year"][0] if k != "year"}
     out = head(
         f"{SB_NAME} | Beautiful Danish Data",
         f"{SB_NAME}, the parallel universe of DST's registers: {S['start']:,} made-up people spread over all 98 Danish municipalities, in files shaped like Statistics Denmark's research registers, for writing the first version of code that will then run on the real data.",
@@ -2804,7 +2802,6 @@ def build_sandbox():
     one_in = 10
     born, gone = L["born"][::one_in], L["gone"][::one_in]
     counts = ",".join(str(x) for x in [S["start"]] + [r["population"] for r in S["by_year"]])
-    jump = "".join(f'<a href="#{i}">{e(l)}</a>' for i, l in (("fit", "Next to Denmark"), ("firms", "Jobs and firms"), ("download", "Download"), ("planted", "What is planted"), ("places", "Municipalities"), ("people", "Three people"), ("files", "The files"), ("usage", "What papers use"), ("code", "Against real code"), ("limits", "Limits")) if i != "code" or SB_LOOP)
     b36 = lambda v: "0123456789abcdefghijklmnopqrstuvwxyz"[v // 36] + "0123456789abcdefghijklmnopqrstuvwxyz"[v % 36]
     town_map = switch = ""
     if SB_MAP:   # Denmark in dots: two characters each for x and y in half units of the frame, one for shade and size
@@ -2835,14 +2832,7 @@ def build_sandbox():
             </div>
         </div>
     </section>
-{home_flow()}    <section class="section sb-after">
-        <div class="container">
-            <p class="note">Nobody in these files exists, and results from them say nothing about Denmark. The simulation runs on published statistics and documentation, and on assumptions set by hand where nothing is published; no microdata were used.</p>
-            <p class="sb-sum">Over the {n_years} years there are {ev['births']:,} births, {ev['deaths']:,} deaths, {ev['weddings']:,} weddings and {ev['divorces']:,} divorces. In {SB_MOVED:,} cases a person lives in another municipality at the end of a year than at the end of the year before. People change workplace {ev['job_changes']:,} times and redeem {ev['prescriptions']:,} prescriptions.</p>
-            <p class="sb-jump">{jump}</p>
-        </div>
-    </section>
-{SB_LIGHTS_JS}"""
+{home_flow()}{SB_LIGHTS_JS}"""
     # first what shows how good the files are: the sandbox next to Denmark (the dashboard, then the older table of single
     # comparisons), and jobs, workplaces and firms; then the downloads
     fit = "".join(f'<tr><td>{e(f["what"])}</td><td>{e(f["when"])}</td><td class="num">{f["sandbox"]}{"%" if f["unit"] == "%" else ""}</td><td class="num">{f["denmark"]}{"%" if f["unit"] == "%" else ""}</td></tr>' for f in S["fit"])
@@ -3009,6 +2999,7 @@ def build_sandbox():
 {usage}{code}    <section class="section" id="limits">
         <div class="container">
             <h2 class="section-title">What it does not do yet</h2>
+            <p class="note">Nobody in these files exists, and results from them say nothing about Denmark. The simulation runs on published statistics and documentation, and on assumptions set by hand where nothing is published; no microdata were used.</p>
             <ul class="sb-limits">
 {"".join(f"                <li>{e(x.format(n=n_reg))}</li>" + chr(10) for x in SB_LIMITS)}            </ul>
             <details class="defs sb-src">

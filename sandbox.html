@@ -17,7 +17,7 @@
     <meta property="og:url" content="https://zhurt0.github.io/beautiful-danish-data/sandbox.html">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="css/styles.css?v=a6cc2bdf">
+    <link rel="stylesheet" href="css/styles.css?v=dccec947">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 </head>
 <body>
@@ -69,13 +69,6 @@
                 <li class="flow-do-file"><h3 translate="no"><code>analysis.do</code></h3><span class="flow-pic"><img src="files/workflow/do-file.webp" alt="A do-file"></span><p>Test the file locally, then send it to your DST project contact.</p></li>
                 <li class="flow-dst"><h3>Statistics Denmark</h3><span class="flow-pic"><img src="files/workflow/dst.webp" alt="The building of Statistics Denmark"></span><span class="flow-tag" translate="no">Danmarks Statistik &middot; DST</span><p>Run the same script on approved register data when the inputs match.</p></li>
             </ol>
-        </div>
-    </section>
-    <section class="section sb-after">
-        <div class="container">
-            <p class="note">Nobody in these files exists, and results from them say nothing about Denmark. The simulation runs on published statistics and documentation, and on assumptions set by hand where nothing is published; no microdata were used.</p>
-            <p class="sb-sum">Over the 18 years there are 17,778 births, 18,427 deaths, 9,410 weddings and 4,409 divorces. In 92,501 cases a person lives in another municipality at the end of a year than at the end of the year before. People change workplace 199,847 times and redeem 16,441,353 prescriptions.</p>
-            <p class="sb-jump"><a href="#fit">Next to Denmark</a><a href="#firms">Jobs and firms</a><a href="#download">Download</a><a href="#planted">What is planted</a><a href="#places">Municipalities</a><a href="#people">Three people</a><a href="#files">The files</a><a href="#usage">What papers use</a><a href="#code">Against real code</a><a href="#limits">Limits</a></p>
         </div>
     </section>
     <script>
@@ -716,6 +709,7 @@
     <section class="section" id="limits">
         <div class="container">
             <h2 class="section-title">What it does not do yet</h2>
+            <p class="note">Nobody in these files exists, and results from them say nothing about Denmark. The simulation runs on published statistics and documentation, and on assumptions set by hand where nothing is published; no microdata were used.</p>
             <ul class="sb-limits">
                 <li>Twenty registers so far. Hospital visits and housing are not there yet, and firm accounts only in outline.</li>
                 <li>Unemployment is laid over incomes that were drawn first. The totals follow the published tables, but benefit amounts are not modelled.</li>

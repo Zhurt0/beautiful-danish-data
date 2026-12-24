@@ -1059,3 +1059,4 @@ html[lang^="zh"] .flow-steps h3[translate="no"] { font-family: var(--flow-serif)
 .sb-town .sb-view[hidden] { display: block; visibility: hidden; }
 .sb-view[data-v="pop"] canvas { max-width: 400px; }
 .sb-after { padding-top: 30px; }
+#limits .note { margin-bottom: 16px; }
