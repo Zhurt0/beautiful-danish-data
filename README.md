@@ -16,7 +16,7 @@ Nine pages, each also in Chinese under `zh/`. The header shows five and puts the
 1. **Places and fields** (`schools.html`): the share of papers on each theme for authors in Copenhagen, Aarhus and Odense.
 1. **Publication analysis** (`publication.html`): Top 5 papers against the other journals on the site (labelled Top 6-10): author teams, research assistants, funding and thanks.
 
-`themes.html`, `codebook.html`, `assistants.html` and `acknowledgments.html` were merged into the pages above and now only redirect. "Papers per researcher" (`build_productivity`) is not published for now. The build needs Python 3.12 or later.
+`themes.html`, `codebook.html`, `assistants.html` and `acknowledgments.html` were merged into the pages above and now only redirect. Datamark is a site of its own in `datamark/`, with its own header: `sandbox.html` and `teaching.html` redirect there, and in `build.py` its pages keep the names `sandbox.html`, `teaching.html` and `review.html` (`DM_PAGES`); `datamark/review.html` shows the pre-upload review skill from `files/skills/datamark-pre-upload-review/SKILL.md`. "Papers per researcher" (`build_productivity`) is not published for now. The build needs Python 3.12 or later.
 
 All content lives in JSON files under `data/`. The HTML pages are generated from them.
 
@@ -27,8 +27,8 @@ All content lives in JSON files under `data/`. The HTML pages are generated from
 - `data/network.json`: authors (`name`, `papers`, `primary` and all `institutions` as listed on these papers in OpenAlex, colour `group`) and co-author `links` with the joint papers. Research networks such as NBER, CEPR, IZA and CESifo are dropped from affiliations.
 - `data/variables.json`: registers under `individual` and `firm`, each with a short description, a list of `[variable, meaning]` pairs and the ids of papers that use it.
 - `sandbox/`: Datamark, made-up people written out as files shaped like the research registers. Datamark 1.0 has 100,000 people and one effect planted on purpose, a child penalty after Kleven, Landais and Søgaard (2019); Datamark quick has 10,000 other people and nothing planted. Nothing in either is evidence about Denmark. The files are assets of the [release v1.0.0](https://github.com/Zhurt0/beautiful-danish-data/releases/tag/v1.0.0), not of the repository. `sandbox/README.md` says what is in them and how they are made.
-- `data/sandbox.json` and `data/datamark-manifest.json`: the numbers and the list of downloads that `sandbox.html` and `teaching.html` show, both left by a build of Datamark 1.0. `build.py` stops if they are not of one version.
-- `teaching.html`: classroom exercises on Datamark. The cards are the list `TEACHING` in `build.py`; the files students download are in `files/teaching/`.
+- `data/sandbox.json` and `data/datamark-manifest.json`: the numbers and the list of downloads that the Datamark pages (`datamark/index.html`, `datamark/teaching.html`) show, both left by a build of Datamark 1.0. `build.py` stops if they are not of one version.
+- `datamark/teaching.html`: classroom exercises on Datamark. The cards are the list `TEACHING` in `build.py`; the files students download are in `files/teaching/`.
 
 After editing, regenerate the pages and commit everything:
 

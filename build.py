@@ -3010,10 +3010,11 @@ def build_sandbox():
         usage = f"""    <section class="section" id="usage">
         <div class="container">
             <h2 class="section-title">What the papers use</h2>
-            <p class="blurb">The replication code of {U["packages"]} papers in <a href="index.html">Beautiful Danish Data</a> was read to see which registers it loads and which of their variables it names; {U["with_register"]} of them name a register. This decides what the sandbox gets next. The share shows how much of the papers' use of a register's variables the sandbox already has.</p>
+            <p class="blurb">The replication code of {U["packages"]} papers in <a href="index.html">Beautiful Danish Data</a> was read to see which registers it loads and which of their variables it names; {U["with_register"]} of them name a register. This decides what the sandbox gets next.</p>
             <details class="sb-more sb-rows">
                 <summary>Register by register</summary>
-{conf}            <div class="table-wrap">
+{conf}            <p class="muted">The share shows how much of the papers' use of a register's variables the sandbox already has.</p>
+            <div class="table-wrap">
             <table class="sb-fit sb-use">
                 <thead><tr><th>Register</th><th>Papers</th><th>In the sandbox</th><th>Variables used most</th></tr></thead>
                 <tbody>{rows_u}</tbody>
@@ -3119,7 +3120,7 @@ def build_teaching():
         if x["box"] != S["version"]:
             raise SystemExit(f"the handout of {x['key']} is for version {x['box']}, and the files are {S['version']}: run the exercise again and renew its box")
         data = " ".join(dm_button("100k", g, en, zh) for g, en, zh in x["groups"])
-        checks = zh_dyn("The data are the same files as on the Datamark page. The check numbers in the handout are for version {version}, with {people} people; on any other version or size your numbers will differ.",
+        checks = zh_dyn("The data are the same files as under <a href=\"sandbox.html#download\">Download</a>. The check numbers in the handout are for version {version}, with {people} people; on any other version or size your numbers will differ.",
                         {"version": x["box"], "people": f"{DM_FULL_N:,}"})
         out += f"""    <section class="section idea" id="{x['key']}">
         <div class="container">
@@ -3148,7 +3149,7 @@ def build_teaching():
         <div class="container">
             <h2 class="section-title">What Datamark can and cannot show</h2>
             <p class="blurb">Datamark is made up. Its people, their children, their jobs and their wages are written by a computer program that was given published statistics and documentation, most of them from Statistics Denmark, and some rules set by hand. No data about real people were used.</p>
-            <p class="blurb">What you find in Datamark comes from the program, not from Denmark. The <a href="sandbox.html#planted">Datamark page</a> says what was put there on purpose; any other gap comes from chance or from the way the program makes its people. Finding the planted effect is a good sign for your code, not proof that it is right. It tells you nothing about Denmark: for that, read the paper.</p>
+            <p class="blurb">What you find in Datamark comes from the program, not from Denmark. <a href="sandbox.html#planted">What is planted</a> says what was put there on purpose; any other gap comes from chance or from the way the program makes its people. Finding the planted effect is a good sign for your code, not proof that it is right. It tells you nothing about Denmark: for that, read the paper.</p>
             <p class="blurb">Datamark is also much smaller than Denmark. An estimate moves by chance, most of all in the quick version of {DM_QUICK_N:,} people, and an effect can be hard to see even when it is there. Saying how sure you are is part of every exercise.</p>
         </div>
     </section>

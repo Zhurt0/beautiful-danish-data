@@ -17,7 +17,7 @@
     <meta property="og:url" content="https://zhurt0.github.io/beautiful-danish-data/datamark/">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="../css/styles.css?v=86ec1188">
+    <link rel="stylesheet" href="../css/styles.css?v=7b318799">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 </head>
 <body class="dm">
@@ -679,10 +679,11 @@
     <section class="section" id="usage">
         <div class="container">
             <h2 class="section-title">What the papers use</h2>
-            <p class="blurb">The replication code of 83 papers in <a href="../index.html">Beautiful Danish Data</a> was read to see which registers it loads and which of their variables it names; 58 of them name a register. This decides what the sandbox gets next. The share shows how much of the papers' use of a register's variables the sandbox already has.</p>
+            <p class="blurb">The replication code of 83 papers in <a href="../index.html">Beautiful Danish Data</a> was read to see which registers it loads and which of their variables it names; 58 of them name a register. This decides what the sandbox gets next.</p>
             <details class="sb-more sb-rows">
                 <summary>Register by register</summary>
             <p class="blurb">The same code decides how each variable is stored, so that code written here runs unchanged on the research machine. The code compares, converts or applies date functions to 92 of the sandbox variables; 86 are stored the way it treats them, as text, number or date. Different papers treat <code>FAMILIE_ID</code> and <code>GF_NACE_DB07</code> and <code>HOVEDKNT</code> and <code>RESTOBL</code> and <code>TERMINER</code> and <code>UDD</code> both ways. The Stata files use lower-case variable names and names like <code>bef2008.dta</code>, as 769 of the 800 Stata files in that code do. Values the code tests for that the sandbox never has: <code>CIVST</code> P, L, O; <code>TYPE_2008</code> A.</p>
+            <p class="muted">The share shows how much of the papers' use of a register's variables the sandbox already has.</p>
             <div class="table-wrap">
             <table class="sb-fit sb-use">
                 <thead><tr><th>Register</th><th>Papers</th><th>In the sandbox</th><th>Variables used most</th></tr></thead>

@@ -16,7 +16,7 @@
     <meta property="og:title" content="教学 | Datamark">
     <meta property="og:description" content="课堂练习：用 Datamark 复现基于丹麦登记数据的知名论文。Datamark 是一个虚构的人口，文件结构与丹麦统计局的研究用登记数据一致。第一个练习是生育惩罚。">
     <meta property="og:url" content="https://zhurt0.github.io/beautiful-danish-data/zh/datamark/teaching.html">
-    <link rel="stylesheet" href="../../css/styles.css?v=86ec1188">
+    <link rel="stylesheet" href="../../css/styles.css?v=7b318799">
 </head>
 <body class="dm">
     <header class="dm-head">
@@ -52,7 +52,7 @@
             </div>
             <p class="dl"><a class="dl-btn" href="../../files/teaching/child-penalty/handout.pdf" download>讲义</a><a class="dl-btn" href="../../files/teaching/child-penalty/student.do" download>待完成的 Stata 文件</a><a class="dl-btn" href="../../files/teaching/child-penalty/solution.do" download>参考答案（Stata）</a><a class="dl-btn" href="../../files/teaching/child-penalty/solution.R" download>参考答案（R）</a><a class="dl-btn" href="../../files/teaching/child-penalty/teacher_notes.pdf" download>教师说明（含答案）</a></p>
             <p class="dl"><a class="dl-btn" href="https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.0.0/datamark-v1.0.0-100k-population-stata.zip">数据：人口，Stata 版（77 MB）</a> <a class="dl-btn" href="https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.0.0/datamark-v1.0.0-100k-income-stata.zip">数据：收入，Stata 版（86 MB）</a></p>
-            <p class="muted">数据与 Datamark 页上的文件相同。讲义里的核对数字对应 1.0.0 版（100,000 人）；换一个版本或规模，你的数字会不一样。</p>
+            <p class="muted">数据与<a href="./#download">下载</a>一节里的文件相同。讲义里的核对数字对应 1.0.0 版（100,000 人）；换一个版本或规模，你的数字会不一样。</p>
         </div>
     </section>
     <section class="section" id="course">
@@ -66,13 +66,13 @@
         <div class="container">
             <h2 class="section-title">Datamark 能说明什么，不能说明什么</h2>
             <p class="blurb">Datamark 是虚构的。里面的人、他们的孩子、工作和工资，都由一个计算机程序写出来。程序依据的是公开发布的统计数据和文档（大部分来自丹麦统计局），以及一些人工设定的规则。没有用到任何真实个人的数据。</p>
-            <p class="blurb">你在 Datamark 里发现的东西来自程序，不是来自丹麦。<a href="./#planted">Datamark 页</a>写明了哪些是有意放进去的；其他差距来自偶然，或来自程序生成人口的方式。找到植入的效应，对你的代码是个好迹象，但不能证明代码没错。它不能说明丹麦的任何情况：想了解丹麦，请读论文。</p>
+            <p class="blurb">你在 Datamark 里发现的东西来自程序，不是来自丹麦。<a href="./#planted">“植入了什么”一节</a>写明了哪些是有意放进去的；其他差距来自偶然，或来自程序生成人口的方式。找到植入的效应，对你的代码是个好迹象，但不能证明代码没错。它不能说明丹麦的任何情况：想了解丹麦，请读论文。</p>
             <p class="blurb">Datamark 也比丹麦小得多。估计值会因为偶然而波动，在 10,000 人的快速版里最明显，即使效应确实存在，也可能不容易看出来。说明自己有多大把握，是每个练习的一部分。</p>
         </div>
     </section>
     <footer>
         <div class="container">
-            <p>Datamark 由 <a href="https://zhurt0.github.io/rentianzhu/">Rentian Zhu</a>（哥本哈根商学院）制作，脱胎于 <a href="../index.html">Beautiful Danish Data</a>，一份用丹麦行政数据做出来的经济学研究指南。代码在 <a href="https://github.com/Zhurt0/beautiful-danish-data/tree/main/sandbox" target="_blank" rel="noopener">GitHub</a> 上。</p>
+            <p>Datamark 由哥本哈根商学院的 <a href="https://zhurt0.github.io/rentianzhu/">Rentian Zhu（朱任天）</a> 制作，脱胎于 <a href="../index.html">Beautiful Danish Data</a>，一份用丹麦行政数据做出来的经济学研究指南。代码在 <a href="https://github.com/Zhurt0/beautiful-danish-data/tree/main/sandbox" target="_blank" rel="noopener">GitHub</a> 上。中文版译自英文版，如有出入以英文版为准。</p>
         </div>
     </footer>
 </body>

@@ -1075,6 +1075,7 @@ body.dm header.dm-head nav li a:hover, body.dm header.dm-head nav li a.active { 
 body.dm header.dm-head nav li.dm-out { margin-left: 10px; padding-left: 12px; border-left: 1px solid var(--border-color); }
 body.dm header.dm-head nav li.dm-out a { color: var(--secondary-color); font-size: 0.84rem; }
 body.dm header.dm-head nav li.dm-out a::after { content: "\00a0\2197"; font-size: 0.8em; }
+@media (max-width: 720px) { body.dm header.dm-head nav li.dm-out { margin-left: 0; padding-left: 0; border-left: 0; } }
 body.dm .lang-switch .cur { background: var(--navy); }
 body.dm footer { font-family: var(--cbs); }
 /* Datamark: a skill file shown as the agent reads it */
