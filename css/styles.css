@@ -1053,3 +1053,9 @@ html[lang^="zh"] .flow-steps h3[translate="no"] { font-family: var(--flow-serif)
     .flow-steps p { margin-top: 4px; max-width: none; }
 }
 .sb-hero { margin-bottom: 0; }
+/* The two pictures of the opening lie on top of each other, so the page below does not move when one is exchanged for the other. */
+.sb-town { display: grid; grid-template-columns: minmax(0, 1fr); }
+.sb-town .sb-view { grid-column: 1; grid-row: 2; }
+.sb-town .sb-view[hidden] { display: block; visibility: hidden; }
+.sb-view[data-v="pop"] canvas { max-width: 400px; }
+.sb-after { padding-top: 30px; }

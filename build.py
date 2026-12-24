@@ -2794,9 +2794,6 @@ def build_sandbox():
                'Employment is a job at the end of November or a firm of one\'s own. Unemployment is full-time unemployment, with people in activation counted, over the people in work and the unemployed. Both lines end in 2024, where the job file <code>IDAN</code> and the unemployment file <code>IDAP</code> end, as the real ones do.')
     n_years = y1 - y0 + 1
     ev = {k: sum(r[k] for r in S["by_year"]) for k in S["by_year"][0] if k != "year"}
-    rows_all = sum(S["rows"].values())
-    stats = [(f"{S['start']:,}", "People at the start"), (f"{S['people_ever']:,}", "People in all"), (str(n_years), "Years"), (str(S["n_files"]), "Files"), (f"{rows_all:,}", "Rows")]
-    st = "".join(f"<div><dt>{e(l)}</dt><dd>{v}</dd></div>" for v, l in stats)
     out = head(
         f"{SB_NAME} | Beautiful Danish Data",
         f"{SB_NAME}, the parallel universe of DST's registers: {S['start']:,} made-up people spread over all 98 Danish municipalities, in files shaped like Statistics Denmark's research registers, for writing the first version of code that will then run on the real data.",
@@ -2840,7 +2837,6 @@ def build_sandbox():
     </section>
 {home_flow()}    <section class="section sb-after">
         <div class="container">
-            <dl class="stats sb-stats">{st}</dl>
             <p class="note">Nobody in these files exists, and results from them say nothing about Denmark. The simulation runs on published statistics and documentation, and on assumptions set by hand where nothing is published; no microdata were used.</p>
             <p class="sb-sum">Over the {n_years} years there are {ev['births']:,} births, {ev['deaths']:,} deaths, {ev['weddings']:,} weddings and {ev['divorces']:,} divorces. In {SB_MOVED:,} cases a person lives in another municipality at the end of a year than at the end of the year before. People change workplace {ev['job_changes']:,} times and redeem {ev['prescriptions']:,} prescriptions.</p>
             <p class="sb-jump">{jump}</p>
