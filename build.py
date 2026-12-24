@@ -338,7 +338,7 @@ def build_index():
         "",
     )
     out += nav("index.html")
-    out += home_flow() + home_hero()
+    out += home_hero()
     out += f"""    <section class="section intro">
         <div class="container">
             <h2 class="section-title">Papers by journal</h2>
@@ -2034,7 +2034,7 @@ def thumb_datamark():
             f'<path d="{d}" fill="none" stroke="{PALE}" stroke-width="2.4" stroke-linecap="round"/></svg>')
 
 
-# The first section of the front page: the way from a question to a do-file, in five steps. A picture of a step is the file
+# On the Datamark page, between the opening and the band of numbers: the way from a question to a do-file, in five steps. A picture of a step is the file
 # files/workflow/<key>.svg (or .webp, .png) when it is there; Datamark's own picture and a plain sheet stand in for two of them.
 FLOW_STEPS = [
     ("researcher", "Researcher", "How do average earnings vary with age?"),
@@ -2074,7 +2074,7 @@ def home_flow():
     for key, name, text in FLOW_STEPS:
         f = next((x for x in (ROOT / "files" / "workflow" / f"{key}.{ext}" for ext in ("svg", "webp", "png")) if x.exists()), None)
         pic = (f'<img src="files/workflow/{f.name}" alt="{FLOW_ALT.get(key, "")}">' if f else flow_disc() if key == "datamark" else FLOW_SHEET if key == "do-file" else "")
-        head_ = (f'<h3 translate="no"><a href="sandbox.html">{name}</a></h3>' if key == "datamark" else f'<h3 translate="no"><code>{name}</code></h3>' if key == "do-file" else f"<h3>{name}</h3>")
+        head_ = (f'<h3 translate="no">{name}</h3>' if key == "datamark" else f'<h3 translate="no"><code>{name}</code></h3>' if key == "do-file" else f"<h3>{name}</h3>")
         tag = '<span class="flow-tag" translate="no">Danmarks Statistik &middot; DST</span>' if key == "dst" else ""
         steps += f"""
                 <li class="flow-{key}">{head_}<span class="flow-pic">{pic}</span>{tag}<p>{text}</p></li>"""
@@ -2844,7 +2844,7 @@ def build_sandbox():
             </div>
         </div>
     </section>
-    <section class="section sb-after">
+{home_flow()}    <section class="section sb-after">
         <div class="container">
             <dl class="stats sb-stats">{st}</dl>
             <p class="note">Nobody in these files exists, and results from them say nothing about Denmark. The simulation runs on published statistics and documentation, and on assumptions set by hand where nothing is published; no microdata were used.</p>

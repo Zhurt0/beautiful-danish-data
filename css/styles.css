@@ -1014,8 +1014,7 @@ html[lang^="zh"] .sb-hero ~ .section .section-title, html[lang^="zh"] .sb-hero ~
 @media (max-width: 700px) { .sb-after .sb-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); } .sb-city { font-size: 0.7rem; } .sb-map { margin-left: 9%; } .sb-hero .dl .dl-btn { padding: 15px 16px; letter-spacing: 0.08em; } }
 html[lang^="zh"] .sb-hero .hero-title { font-family: var(--cbs-serif); font-weight: 700; text-transform: uppercase; }
 
-/* Front page, first section: from a research question to a do-file, five steps with an arrow between them. In the
-   colours and faces of the Datamark page. */
+/* Datamark page, after the opening: from a research question to a do-file, five steps with an arrow between them. */
 .flow { --navy: #242E70; --blue: #4967AA; --flow-text: #415575; --flow-serif: "Heuristica", "Utopia", Georgia, serif; --flow-sans: "Inter", -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; padding: 46px 0 40px; background: #fff; border-bottom: 1px solid var(--border-color); text-align: center; }
 .flow > .container { max-width: 1240px; }
 .flow-title .nw { white-space: nowrap; }
@@ -1055,3 +1054,4 @@ html[lang^="zh"] .flow-steps h3[translate="no"] { font-family: var(--flow-serif)
     .flow-tag, .flow-steps p { grid-column: 2; }
     .flow-steps p { margin-top: 4px; max-width: none; }
 }
+.sb-hero { margin-bottom: 0; }

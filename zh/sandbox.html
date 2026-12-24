@@ -16,7 +16,7 @@
     <meta property="og:title" content="Datamark | Beautiful Danish Data">
     <meta property="og:description" content="Datamark，DST 登记库的平行宇宙：100,000 个虚构的人分布在丹麦全部 98 个市镇，文件结构与丹麦统计局的研究用登记数据一致，用来写出第一版代码，之后再在真实数据上运行。">
     <meta property="og:url" content="https://zhurt0.github.io/beautiful-danish-data/zh/sandbox.html">
-    <link rel="stylesheet" href="../css/styles.css?v=d41f759c">
+    <link rel="stylesheet" href="../css/styles.css?v=1a1f5296">
 </head>
 <body>
     <header>
@@ -57,6 +57,19 @@
                     <p class="sb-town-cap">每盏灯是一个人，每 10 人显示一人：最年长的在中心，新生儿在边缘。人去世，灯就熄灭。</p>
                 </div>
             </div>
+        </div>
+    </section>
+    <section class="flow" id="workflow">
+        <div class="container">
+            <h2 class="flow-title">从一个研究问题到一份 <span class="nw">Stata do 文件</span></h2>
+            <p class="flow-lead">研究者提出问题，编程智能体用 Datamark 准备好要拿到丹麦统计局去跑的分析。</p>
+            <ol class="flow-steps">
+                <li class="flow-researcher"><h3>研究者</h3><span class="flow-pic"><img src="../files/workflow/researcher.webp" alt="经济学家的研究灵感"></span><p>平均劳动收入如何随年龄变化？</p></li>
+                <li class="flow-datamark"><h3 translate="no">DATAMARK</h3><span class="flow-pic"><img src="../files/workflow/datamark.svg" alt="Datamark 的人组成的圆点图"></span><p>浏览虚构的人口登记库（BEF）和收入登记库（IND）。</p></li>
+                <li class="flow-agent"><h3>编程智能体</h3><span class="flow-pic"><img src="../files/workflow/agent.webp" alt="放大镜下的一页页数据表"></span><p>智能体读 Datamark 的变量字典，写出合并数据和画图的 Stata 代码。</p></li>
+                <li class="flow-do-file"><h3 translate="no"><code>analysis.do</code></h3><span class="flow-pic"><img src="../files/workflow/do-file.webp" alt="一份 do 文件"></span><p>先在本地测试这个文件，再发给你的 DST 项目联系人。</p></li>
+                <li class="flow-dst"><h3>丹麦统计局</h3><span class="flow-pic"><img src="../files/workflow/dst.webp" alt="丹麦统计局大楼"></span><span class="flow-tag" translate="no">Danmarks Statistik &middot; DST</span><p>只要输入一致，同一份脚本就能在获批使用的登记数据上运行。</p></li>
+            </ol>
         </div>
     </section>
     <section class="section sb-after">

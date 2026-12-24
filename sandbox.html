@@ -17,7 +17,7 @@
     <meta property="og:url" content="https://zhurt0.github.io/beautiful-danish-data/sandbox.html">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="css/styles.css?v=d41f759c">
+    <link rel="stylesheet" href="css/styles.css?v=1a1f5296">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 </head>
 <body>
@@ -59,6 +59,19 @@
                     <p class="sb-town-cap">Each light is a person, and one person in 10 is shown: the oldest in the middle, newborns at the rim. A light goes out when the person dies.</p>
                 </div>
             </div>
+        </div>
+    </section>
+    <section class="flow" id="workflow">
+        <div class="container">
+            <h2 class="flow-title">From a research question to a Stata <span class="nw">do-file</span></h2>
+            <p class="flow-lead">The researcher asks the question. A coding agent uses Datamark to prepare the analysis for Statistics Denmark.</p>
+            <ol class="flow-steps">
+                <li class="flow-researcher"><h3>Researcher</h3><span class="flow-pic"><img src="files/workflow/researcher.webp" alt="An economist with a research idea"></span><p>How do average earnings vary with age?</p></li>
+                <li class="flow-datamark"><h3 translate="no">DATAMARK</h3><span class="flow-pic"><img src="files/workflow/datamark.svg" alt="Datamark's people as a disc of dots"></span><p>Explore the synthetic population (BEF) and income (IND) registers.</p></li>
+                <li class="flow-agent"><h3>Coding agent</h3><span class="flow-pic"><img src="files/workflow/agent.webp" alt="A magnifying glass over pages of tables"></span><p>The agent reads Datamark's dictionary and writes Stata code to merge and plot.</p></li>
+                <li class="flow-do-file"><h3 translate="no"><code>analysis.do</code></h3><span class="flow-pic"><img src="files/workflow/do-file.webp" alt="A do-file"></span><p>Test the file locally, then send it to your DST project contact.</p></li>
+                <li class="flow-dst"><h3>Statistics Denmark</h3><span class="flow-pic"><img src="files/workflow/dst.webp" alt="The building of Statistics Denmark"></span><span class="flow-tag" translate="no">Danmarks Statistik &middot; DST</span><p>Run the same script on approved register data when the inputs match.</p></li>
+            </ol>
         </div>
     </section>
     <section class="section sb-after">
