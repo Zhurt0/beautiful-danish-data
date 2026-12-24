@@ -2833,25 +2833,14 @@ def build_sandbox():
         </div>
     </section>
 {home_flow()}{SB_LIGHTS_JS}"""
-    # first what shows how good the files are: the sandbox next to Denmark (the dashboard, then the older table of single
-    # comparisons), and jobs, workplaces and firms; then the downloads
-    fit = "".join(f'<tr><td>{e(f["what"])}</td><td>{e(f["when"])}</td><td class="num">{f["sandbox"]}{"%" if f["unit"] == "%" else ""}</td><td class="num">{f["denmark"]}{"%" if f["unit"] == "%" else ""}</td></tr>' for f in S["fit"])
+    # first what shows how good the files are: the sandbox next to Denmark (the dashboard), and jobs, workplaces and firms;
+    # then the downloads
     out += f"""    <section class="section" id="fit">
         <div class="container">
             <h2 class="section-title">How close to Denmark</h2>
             <p class="blurb">Each chart shows the sandbox, counted from its own files, next to Denmark, from Statistics Denmark's published tables. Pick a type of municipality (Statistics Denmark's five groups, from urban to rural) or a region to split the country.</p>
 {sb_dashboard(S)}            <p class="note">{sb_note}</p>
             <p><a class="dl-btn" href="{dm_file('100k', 'dashboard')['url']}">The numbers behind the charts</a></p>
-            <details class="defs sb-more">
-                <summary>More comparisons</summary>
-                <p class="muted">The population starts as a scaled copy of Denmark on 1 January {y0} and then runs on its own. Incomes are in thousand kroner.</p>
-                <div class="table-wrap">
-                <table class="sb-fit">
-                    <thead><tr><th>Measure</th><th>When</th><th>Sandbox</th><th>Denmark</th></tr></thead>
-                    <tbody>{fit}</tbody>
-                </table>
-                </div>
-            </details>
         </div>
     </section>
 {SB_DASH_JS}"""

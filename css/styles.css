@@ -1060,3 +1060,6 @@ html[lang^="zh"] .flow-steps h3[translate="no"] { font-family: var(--flow-serif)
 .sb-view[data-v="pop"] canvas { max-width: 400px; }
 .sb-after { padding-top: 30px; }
 #limits .note { margin-bottom: 16px; }
+/* Datamark page: a paragraph under a heading is as wide as the charts and tables below it; a button keeps its white words. */
+.sb-hero ~ .section .blurb { max-width: none; }
+.sb-hero ~ .section a.dl-btn, .sb-hero ~ .section a.dl-btn:hover { color: #fff; }
