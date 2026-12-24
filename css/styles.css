@@ -1013,3 +1013,45 @@ html[lang^="zh"] .sb-hero ~ .section .section-title, html[lang^="zh"] .sb-hero ~
 }
 @media (max-width: 700px) { .sb-after .sb-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); } .sb-city { font-size: 0.7rem; } .sb-map { margin-left: 9%; } .sb-hero .dl .dl-btn { padding: 15px 16px; letter-spacing: 0.08em; } }
 html[lang^="zh"] .sb-hero .hero-title { font-family: var(--cbs-serif); font-weight: 700; text-transform: uppercase; }
+
+/* Front page, first section: from a research question to a do-file, five steps with an arrow between them. In the
+   colours and faces of the Datamark page. */
+.flow { --navy: #242E70; --blue: #4967AA; --flow-text: #415575; --flow-serif: "Heuristica", "Utopia", Georgia, serif; --flow-sans: "Inter", -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; padding: 46px 0 40px; background: #fff; border-bottom: 1px solid var(--border-color); text-align: center; }
+.flow > .container { max-width: 1240px; }
+.flow-title .nw { white-space: nowrap; }
+.flow-title { font-family: var(--flow-serif); font-weight: 700; font-size: clamp(1.9rem, 4.6vw, 3.5rem); line-height: 1.1; letter-spacing: -0.01em; color: var(--navy); margin-bottom: 16px; }
+.flow-lead { font-family: var(--flow-sans); font-size: clamp(0.98rem, 1.5vw, 1.14rem); color: var(--flow-text); max-width: none; margin: 0 auto 30px; }
+.flow-steps { list-style: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0 58px; margin: 0; padding: 0; }
+.flow-steps li { position: relative; display: flex; flex-direction: column; align-items: center; min-width: 0; }
+.flow-steps li + li::before { content: "\2192"; position: absolute; left: -44px; top: calc(2.6rem + 72px); font-family: var(--flow-sans); font-size: 1.7rem; line-height: 1; color: var(--blue); }
+.flow-steps h3 { font-family: var(--flow-serif); font-weight: 700; font-size: 1.36rem; line-height: 1.2; color: var(--navy); height: 2.6rem; margin: 0; white-space: nowrap; }
+.flow-steps h3 a { color: inherit; letter-spacing: 0.02em; }
+.flow-steps h3 code { font-size: 1.22rem; font-weight: 700; color: var(--navy); background: none; border: 0; padding: 0; }
+.flow-pic { display: flex; align-items: center; justify-content: center; width: 100%; height: 170px; }
+.flow-pic img, .flow-pic svg { display: block; max-width: 100%; max-height: 100%; width: auto; height: 100%; object-fit: contain; }
+.flow-datamark .flow-pic img, .flow-datamark .flow-pic svg { height: 90%; }
+.flow-agent .flow-pic img { height: 78%; }
+.flow-do-file .flow-pic img, .flow-do-file .flow-pic svg { height: 72%; }
+.flow-dst .flow-pic img { height: 84%; }
+.flow-tag { font-family: var(--flow-sans); font-size: 0.66rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--navy); margin-top: 4px; }
+.flow-steps p { font-family: var(--flow-sans); font-size: 1rem; line-height: 1.4; color: var(--flow-text); max-width: 15.5em; margin: 12px 0 0; }
+.flow-dst p { margin-top: 2px; }
+html[lang^="zh"] .flow-title, html[lang^="zh"] .flow-steps h3 { font-family: var(--zh-serif); }
+html[lang^="zh"] .flow-steps h3[translate="no"] { font-family: var(--flow-serif); }
+@media (max-width: 1000px) {
+    .flow-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 24px; }
+    .flow-steps li + li::before { content: none; }
+    .flow-steps li:last-child { grid-column: 1 / -1; }
+    .flow-pic { height: 150px; }
+}
+@media (max-width: 520px) {
+    .flow { padding: 30px 0 28px; }
+    .flow-lead { margin-bottom: 22px; }
+    .flow-steps { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+    .flow-steps li { display: grid; grid-template-columns: 92px minmax(0, 1fr); column-gap: 16px; align-items: start; text-align: left; }
+    .flow-steps li:last-child { grid-column: auto; }
+    .flow-steps h3 { grid-column: 2; height: auto; font-size: 1.16rem; white-space: normal; }
+    .flow-pic { grid-column: 1; grid-row: 1 / span 3; height: 84px; }
+    .flow-tag, .flow-steps p { grid-column: 2; }
+    .flow-steps p { margin-top: 4px; max-width: none; }
+}

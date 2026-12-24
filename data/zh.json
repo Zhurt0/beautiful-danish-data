@@ -2582,7 +2582,22 @@
   "1999 survey and later updates": "1999 年调查及其后的更新",
   "as used by Rossin-Slater and Wüst (2018)": "同 Rossin-Slater and Wüst (2018) 所用",
   ", pp. 27–28.": "，第 27–28 页。",
-  "Not listed": "未列出"
+  "Not listed": "未列出",
+  "The researcher asks the question. A coding agent uses Datamark to prepare the analysis for Statistics Denmark.": "研究者提出问题，编程智能体用 Datamark 准备好要拿到丹麦统计局去跑的分析。",
+  "Researcher": "研究者",
+  "Coding agent": "编程智能体",
+  "Statistics Denmark": "丹麦统计局",
+  "How do average earnings vary with age?": "平均劳动收入如何随年龄变化？",
+  "Explore the synthetic population (BEF) and income (IND) registers.": "浏览虚构的人口登记库（BEF）和收入登记库（IND）。",
+  "The agent reads Datamark's dictionary and writes Stata code to merge and plot.": "智能体读 Datamark 的变量字典，写出合并数据和画图的 Stata 代码。",
+  "Test the file locally, then send it to your DST project contact.": "先在本地测试这个文件，再发给你的 DST 项目联系人。",
+  "Run the same script on approved register data when the inputs match.": "只要输入一致，同一份脚本就能在获批使用的登记数据上运行。",
+  "A do-file": "一份 do 文件",
+  "From a research question to a Stata <span class=\"nw\">do-file</span>": "从一个研究问题到一份 <span class=\"nw\">Stata do 文件</span>",
+  "An economist with a research idea": "经济学家的研究灵感",
+  "A magnifying glass over pages of tables": "放大镜下的一页页数据表",
+  "The building of Statistics Denmark": "丹麦统计局大楼",
+  "Datamark's people as a disc of dots": "Datamark 的人组成的圆点图"
  },
  "js": {
   "Age": "年龄",

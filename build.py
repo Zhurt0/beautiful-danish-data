@@ -338,7 +338,7 @@ def build_index():
         "",
     )
     out += nav("index.html")
-    out += home_hero()
+    out += home_flow() + home_hero()
     out += f"""    <section class="section intro">
         <div class="container">
             <h2 class="section-title">Papers by journal</h2>
@@ -2032,6 +2032,61 @@ def thumb_datamark():
             d += f"M{W / 2 + r * math.cos(a):.1f} {H / 2 + r * math.sin(a):.1f}h0"
     return (f'<svg viewBox="0 0 {W} {H}" role="img" aria-hidden="true"><rect width="{W}" height="{H}" rx="10" fill="{NAVY}"/>'
             f'<path d="{d}" fill="none" stroke="{PALE}" stroke-width="2.4" stroke-linecap="round"/></svg>')
+
+
+# The first section of the front page: the way from a question to a do-file, in five steps. A picture of a step is the file
+# files/workflow/<key>.svg (or .webp, .png) when it is there; Datamark's own picture and a plain sheet stand in for two of them.
+FLOW_STEPS = [
+    ("researcher", "Researcher", "How do average earnings vary with age?"),
+    ("datamark", "DATAMARK", "Explore the synthetic population (BEF) and income (IND) registers."),
+    ("agent", "Coding agent", "The agent reads Datamark's dictionary and writes Stata code to merge and plot."),
+    ("do-file", "analysis.do", "Test the file locally, then send it to your DST project contact."),
+    ("dst", "Statistics Denmark", "Run the same script on approved register data when the inputs match."),
+]
+FLOW_ALT = {"researcher": "An economist with a research idea", "datamark": "Datamark's people as a disc of dots", "agent": "A magnifying glass over pages of tables", "do-file": "A do-file", "dst": "The building of Statistics Denmark"}   # what a picture shows, for readers who do not see it
+FLOW_SHEET = ('<svg viewBox="0 0 120 150" role="img" aria-label="A do-file"><path d="M14 8h62l30 30v98a8 8 0 0 1-8 8H14a8 8 0 0 1-8-8V16a8 8 0 0 1 8-8z" fill="#EEF4FB" stroke="#4967AA" stroke-width="3" stroke-linejoin="round"/>'
+              '<path d="M76 8v22a8 8 0 0 0 8 8h22" fill="#C9E0F5" stroke="#4967AA" stroke-width="3" stroke-linejoin="round"/><rect x="18" y="2" width="34" height="10" rx="4" fill="#E66A57"/>'
+              '<path d="M44 62 30 76l14 14M76 62l14 14-14 14M66 56 54 96" fill="none" stroke="#242E70" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>'
+              '<path d="M28 112h64M28 124h40" stroke="#242E70" stroke-width="4" stroke-linecap="round"/></svg>')
+
+
+def flow_disc():
+    """Datamark's people as dots on a sunflower spiral, on white: the oldest in the middle, the newborns of the last year in red at the rim."""
+    L = SANDBOX["lights"]
+    n, m, R = len(L["born"]), 1300, 96
+    golden, last = math.pi * (3 - math.sqrt(5)), max(int(c, 36) for c in L["born"])
+    d = ""
+    for k in range(m):
+        i = k * n // m
+        born, gone = int(L["born"][i], 36), int(L["gone"][i], 36)
+        if gone:
+            continue
+        r, a = R * math.sqrt((k + 0.5) / m), k * golden
+        fresh = born == last
+        d += f'<circle cx="{100 + r * math.cos(a):.1f}" cy="{100 + r * math.sin(a):.1f}" r="{2.1 if fresh else 1.5}" fill="{"#E66A57" if fresh else "#242E70" if k % 5 == 0 else "#4967AA"}"/>'
+    return f'<svg viewBox="0 0 200 200" role="img" aria-label="The people of the sandbox as points of light, year by year">{d}</svg>'
+
+
+def home_flow():
+    if not SANDBOX:
+        return ""
+    steps = ""
+    for key, name, text in FLOW_STEPS:
+        f = next((x for x in (ROOT / "files" / "workflow" / f"{key}.{ext}" for ext in ("svg", "webp", "png")) if x.exists()), None)
+        pic = (f'<img src="files/workflow/{f.name}" alt="{FLOW_ALT.get(key, "")}">' if f else flow_disc() if key == "datamark" else FLOW_SHEET if key == "do-file" else "")
+        head_ = (f'<h3 translate="no"><a href="sandbox.html">{name}</a></h3>' if key == "datamark" else f'<h3 translate="no"><code>{name}</code></h3>' if key == "do-file" else f"<h3>{name}</h3>")
+        tag = '<span class="flow-tag" translate="no">Danmarks Statistik &middot; DST</span>' if key == "dst" else ""
+        steps += f"""
+                <li class="flow-{key}">{head_}<span class="flow-pic">{pic}</span>{tag}<p>{text}</p></li>"""
+    return f"""    <section class="flow" id="workflow">
+        <div class="container">
+            <h2 class="flow-title">From a research question to a Stata <span class="nw">do-file</span></h2>
+            <p class="flow-lead">The researcher asks the question. A coding agent uses Datamark to prepare the analysis for Statistics Denmark.</p>
+            <ol class="flow-steps">{steps}
+            </ol>
+        </div>
+    </section>
+"""
 
 
 def home_hero():
