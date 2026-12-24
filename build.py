@@ -2807,7 +2807,7 @@ def build_sandbox():
     one_in = 10
     born, gone = L["born"][::one_in], L["gone"][::one_in]
     counts = ",".join(str(x) for x in [S["start"]] + [r["population"] for r in S["by_year"]])
-    jump = "".join(f'<a href="#{i}">{e(l)}</a>' for i, l in (("download", "Download"), ("planted", "What is planted"), ("fit", "Next to Denmark"), ("places", "Municipalities"), ("firms", "Jobs and firms"), ("people", "Three people"), ("files", "The files"), ("usage", "What papers use"), ("code", "Against real code"), ("limits", "Limits")) if i != "code" or SB_LOOP)
+    jump = "".join(f'<a href="#{i}">{e(l)}</a>' for i, l in (("fit", "Next to Denmark"), ("firms", "Jobs and firms"), ("download", "Download"), ("planted", "What is planted"), ("places", "Municipalities"), ("people", "Three people"), ("files", "The files"), ("usage", "What papers use"), ("code", "Against real code"), ("limits", "Limits")) if i != "code" or SB_LOOP)
     b36 = lambda v: "0123456789abcdefghijklmnopqrstuvwxyz"[v // 36] + "0123456789abcdefghijklmnopqrstuvwxyz"[v % 36]
     town_map = switch = ""
     if SB_MAP:   # Denmark in dots: two characters each for x and y in half units of the frame, one for shade and size
@@ -2847,8 +2847,8 @@ def build_sandbox():
         </div>
     </section>
 {SB_LIGHTS_JS}"""
-    out += sb_download() + sb_planted()
-    # the sandbox next to Denmark: the dashboard, then the older table of single comparisons
+    # first what shows how good the files are: the sandbox next to Denmark (the dashboard, then the older table of single
+    # comparisons), and jobs, workplaces and firms; then the downloads
     fit = "".join(f'<tr><td>{e(f["what"])}</td><td>{e(f["when"])}</td><td class="num">{f["sandbox"]}{"%" if f["unit"] == "%" else ""}</td><td class="num">{f["denmark"]}{"%" if f["unit"] == "%" else ""}</td></tr>' for f in S["fit"])
     out += f"""    <section class="section" id="fit">
         <div class="container">
@@ -2869,6 +2869,7 @@ def build_sandbox():
         </div>
     </section>
 {SB_DASH_JS}"""
+    out += sb_firms(S) + sb_download() + sb_planted()
     # six lives, one table each
     sex = {1: "Man", 2: "Woman"}
     origin = {1: "Danish origin", 2: "Immigrant", 3: "Descendant"}
@@ -2897,7 +2898,7 @@ def build_sandbox():
                 </div>
             </div>
 """
-    out += sb_places() + sb_firms(S)
+    out += sb_places()
     # the six lives stay, folded under the three people: they show the other shape of the same data, one row per person and year
     out += sb_people(S, f"""            <details class="sb-more sb-six" id="lives">
                 <summary>Six more people, year by year</summary>
