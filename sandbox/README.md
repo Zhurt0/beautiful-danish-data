@@ -36,6 +36,8 @@ The files are in the release `v1.0.0` on GitHub. An address is `https://github.c
 - `datamark-v1.0.0-<size>-dashboard.csv`: the yearly rates behind the charts of the page.
 - `manifest.json`: what is in every zip, with sizes and checksums, for a script or an agent (`package.py` describes it).
   `SHA256SUMS`: check with `shasum -a 256 -c SHA256SUMS`.
+- From version 1.1, two zips that are the same for both sizes: `datamark-v<version>-tools.zip` ("Tools" below) and
+  `datamark-v<version>-education-tables.zip` ("Education tables" below).
 
 Each zip has a short `README-<name of the zip>.txt` that says which version its files are. The Stata files say it in their
 data label too; the CSV files do not, and their names are the same in both sizes. Keep the two in separate folders.
@@ -158,6 +160,86 @@ contract, as in the real register: count them once per `PF_KTRAKNR_DST` and year
 The Stata download holds the same content as `.dta` files, shaped the way most replication code expects: variable
 names in lower case, one file per register and year named `bef2008.dta`, `ind2008.dta` and so on, dates as Stata
 daily dates, and text or numbers as described under "Checked against real code".
+
+## Tools
+
+Not in 1.0.0; from version 1.1 in `datamark-v<version>-tools.zip`, here in `tools/`. No data is in them.
+
+| File | What it does |
+|---|---|
+| `datamark_stack.do` | Stata: joins the yearly files of a register into one, with a year column. For example `do datamark_stack.do "C:/datamark/stata" "C:/datamark/stacked" "bef ind udda"` |
+| `datamark_stack.R` | The same in R, from the Stata or the CSV files: `source("datamark_stack.R"); bef <- datamark_stack("C:/datamark/stata", "bef")` (needs `data.table`, and `haven` for `.dta`) |
+| `datamark_import.sas` | Reads the CSV files into SAS under Statistics Denmark's names (`BEF200812`), and makes stacked views. **Not run in SAS** |
+| `make_sas_import.py` | Writes that program from the CSV files of a build |
+| `older_names.csv` | 18 names that older code uses, what the variable is called today, and where that is written |
+
+Statistics Denmark hands out one dataset per period and no stacked one, so the stacked files are not in the download: code that
+opens `bef.dta` stops there, code that stacks the yearly files runs. The column is called `aar` and is a number, as in
+Statistics Denmark's own example programs; the scripts can also use the names of older projects (`befupdv` with
+`befupdsourceyear`). `DOD`, `T_TUMOR`, `UDFK`, `DODSAASG`, `FTBARN` and `IEPE` are one file already.
+
+The SAS program: a script took it apart and compared the names, their order, the types and the declared lengths with every CSV file
+(`check_sas_import.py`). That SAS accepts it, its macros and its views are not verified. Reading the Stata files with
+`PROC IMPORT` is another way; it may need an additional SAS product, and lengths can then differ from year to year.
+
+**Dates and types to know before you write code**
+
+- **`BEF` is 31 December of the year in its name.** `BEF200812` (`bef2008.dta`) is the population on 31 December 2008, which StatBank
+  publishes as 1 January 2009; the row counts of the real files `BEF200712` to `BEF202609` equal StatBank's population of the next day. Merge it
+  with the income of 2008. Some older code reads a file called `bef2008` that held 1 January 2008: here that is `BEF200712`
+  (`bef2007.dta`). Such code runs on `bef2008.dta` without an error, and everybody's age, family and address is a year late. `FAIN`, which
+  ended in 2007 and is not here, was dated 1 January of the year in its name.
+- **The name of `DOD` changes with every delivery**, as those of `UDFK` and `DODSAASG` do: it is `DOD2025` here. Write it in one place.
+- **`KOM` and `REG` in `BEF` and `PSOC_STATUS_KODE` in `IDAP` are text at Statistics Denmark** (its update histories: length 3 and 2,
+  and text). In Datamark's Stata files they are numbers, so `keep if kom == 101` runs here and stops there with a type mismatch. In your
+  code, bring them to one type first (`capture destring kom, replace`, or `capture tostring kom, replace`): that works in both places. The SAS program declares them as text.
+- **`PNR` has 10 characters here.** The code of six papers assumes 12: one drops every number of another length, others write a number
+  back as text of 12 with zeros in front, and then nobody is left or matched here. Which length the
+  files on the research machine have is not verified; take it from the file and do not write it into the code.
+- Names in older code that are not here, and mostly no longer at Statistics Denmark (`EFALLE`, `PNRM`, `HFPRIA`, `ATP_AAR` and others), are in `older_names.csv`.
+  They are not offered as columns, because code that uses them stops on today's registers.
+
+## Education tables
+
+Not in 1.0.0; from version 1.1 in `datamark-v<version>-education-tables.zip`, made by `education_tables.py`. A register gives an education as a
+code of four digits. What it means (title, level, field, months of schooling) stands in lookup tables, which many papers' code reads from
+Statistics Denmark's own folder on the research machine. These are such tables for **all** codes, made from the education register that
+Statistics Denmark publishes (https://www.dst.dk/da/Statistik/dokumentation/metode/uddannelsesregistret, read on 25 December 2026; the addresses and hashes are in
+`education/sources.json`). Source: Statistics Denmark, own processing; free reuse with source (https://www.dst.dk/da/presse/kildeangivelse).
+
+| File (CSV and Stata) | Rows | What it is |
+|---|---|---|
+| `audd_klassifikation` | 5,656 | One row per completed education (`AUDD`): title, months (`PRIA`), main area, level, type, field, ISCED 2011, the older 8-digit code of 2015 (`AFSP1E`), `MARK`. Merge it on `HFAUDD` in `UDDA` |
+| `udd_klassifikation` | 4,470 | The same for programmes (`UDD`) |
+| `n_...`, `c_...` | | 66 small tables under the names that papers' code uses, for example `n_audd_pria_l1lx_k` and `n_audd_hoved_l1l5_k`; `n_` has the code as a number, `c_` as text |
+| `uddan_2008_audd` and five more | 4,137 or 2,937 | The older classification in one wide table |
+| `education_texts`, `audd_versions` | | The texts of all groups; the main area in the versions of 2018 and 2024 |
+
+`education_tables.py`, in the zip too, makes any other table of this kind: `python3 education_tables.py make n_audd_hoved_l1l3_kt`. Its first
+lines explain the names. `education_formats.sas` turns the small tables into SAS formats; it is **not run in SAS**.
+
+```
+* years of schooling in Stata
+use udda2015, clear
+rename hfaudd start
+merge m:1 start using n_audd_pria_l1lx_k, keep(master match) nogenerate
+destring AUDD_PRIA_L1LX_K, replace
+generate years = AUDD_PRIA_L1LX_K / 12
+```
+
+- **Grade 9 is 120 months, not 108**: Statistics Denmark counts from grade 0. The level (`niveau`) is not the main area (`hoved`): upper secondary and vocational
+  education are both level 30, medium higher education and a bachelor both 60. A bachelor (192 months) is shorter than a medium higher education (198 or 204).
+- STYLISED, seven codes (`MARK` = 1): 1199, 3080, 3248, 3304, 3342, 3379 and 6033 were created after the older classification was frozen on 26 February 2015, and
+  Datamark uses them in every year. So that these people (about 8 per cent of the rows of 2008) are not lost in the older tables, each code got the row of an older code for
+  the same education. The first two digits are safe, the last six are our choice, least sure for 3304.
+- STYLISED, one state for all years: the older tables of 2008 to 2014 are copies of the one of 2015, the only one published. The real ones differ for some codes.
+- In the tables of 2018 the codes 3379 and 6033 are missing, and in that of 2024 the code 6033, because they are younger. That is right.
+- `UDD` in Datamark holds the code of the education the programme leads to. For five values that goes wrong with the tables for programmes: 4060, 4283, 4424 and 4978 are no programme at all
+  (the programmes are 5640 or 5641, 4158, 4164 and 4190), and 3248 is a master's programme in public health there, not the electricians' programme (4112).
+  These are 7.1 per cent of the rows with a `UDD`. Leave them out, or change them first. For 3080, 3304, 3342, 3379 and 6033 the programme tables of 2011 and 2015 have no row.
+- Not verified, because no public page describes the folder on the research machine and all of it is read from papers' code: that `n_` means a number and `c_` a text, the blank
+  between code and text in the tables ending in `_kt`, the number of digits at steps no paper's code shows, that the English tables ending in `_k` equal the Danish ones, and how the older
+  tables differed from year to year. English texts are there only where Statistics Denmark publishes them; none is translated by us.
 
 ## Spread over Denmark
 
@@ -781,6 +863,7 @@ for and does not find (`sandbox/loop/gaps.csv`), where the variable is in Statis
   Twenty-five income variables at the end of `IND` (22 from 2014): `QPENSNY`, `EFTLOEN`, `BESKST02`, `ATPSAML`, `SLUTBID`, `FRADRAGBES`, `QRENTIND`, `AKTIEINDK`, `RENTEINDK`, `RENTUPRI`, `RUDGBANK`, `RENTUDIO`,
   `QTILPENS`, `QTJPENS`, `QANDPENS`, `QPENSPRI`, `ARBLHUMV`, `ARBLHU`, `KONTHJ`, `ADAGP`, `BDAGP`, `LIGNFRDP`, `KAPINDKP`, `PERINDKP` and `QSPLINDK`. Code that reads a CSV file by
   the number of the column still works. Nothing else in the CSV files changed; `variables.csv` has 53 more lines, and its text on `BRUTTO` has a warning. The Stata files have a new data label.
+  Two downloads that hold no data on people: tools to stack the files in Stata and R and to read them into SAS, and tables of the education codes.
 - 1.0.0: two sizes, Datamark 1.0 (100,000 people) and Datamark quick (10,000), as assets of a GitHub release and by
   group of registers. A child penalty is planted in Datamark 1.0 ("What is planted"). The new geography described under
   "Spread over Denmark". Every file changed: do not combine these files with those of 0.11.1. Compared with earlier versions somebody who
@@ -865,6 +948,7 @@ python3 sandbox/fetch_pensions.py      # pension wealth: value sets, the rules f
 python3 sandbox/fetch_deaths.py <dir>  # causes of death: published tables, the groups and the codes (needs openpyxl, xlrd and pdftotext; it says which files <dir> has to hold)
 python3 sandbox/fetch_experience.py    # the job variables of 1.1: published tables of experience, ATP and hiring years
 python3 sandbox/fetch_income_parts.py  # the income variables of 1.1: published benefits, pensions, interest rates and deductions, and the rates of law
+python3 sandbox/fetch_education.py     # the education register, for the education tables; other bytes every day, so check_education.py's row counts change with it
 ```
 
 **Datamark 1.0** (100,000 people, the child penalty planted; it took 15 minutes and 5.1 GiB of memory on the machine
@@ -885,7 +969,7 @@ of 100,000, the size it was calibrated at. `DATAMARK_PLANT=0` leaves it out ther
 another size, where nobody has judged it (its data label then says "not calibrated"); in the repository the program refuses both, and any other size, so that a
 release build is not overwritten: use a copy without `.git`, where every build goes to `sandbox/out/`.
 
-The Stata files and the downloads (pandas needed for the first two):
+The Stata files and the downloads (pandas needed):
 
 ```
 python3 sandbox/export_stata.py                    # sandbox/out_stata/
@@ -894,6 +978,18 @@ U=https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.0.0
 C=<the commit the files were built at; it is "commit" in the release's manifest.json>
 python3 sandbox/package.py sandbox/out sandbox/out_stata <empty folder> --all --base-url $U --commit $C
 python3 sandbox/package.py sandbox/out-10k sandbox/out_stata-10k <the same folder> --meta data/sandbox-10k.json --all --add --base-url $U --commit $C
+```
+
+From 1.1 `package.py` also packs `tools/` and makes the education tables (this needs pandas). The SAS program is made from the full version, so write it
+again when a register gains a variable, and check the tools and the tables:
+
+```
+python3 sandbox/tools/make_sas_import.py sandbox/out sandbox/tools/datamark_import.sas
+python3 sandbox/check_sas_import.py sandbox/tools/datamark_import.sas sandbox/out          # and with out-10k and out_stata-10k
+python3 sandbox/check_older_names.py sandbox/out
+python3 sandbox/education_tables.py all <empty folder>
+python3 sandbox/check_education.py <that folder> sandbox/out sandbox/out-10k               # check_education.do and .R: the merges in Stata and R
+Rscript sandbox/check_stack.R sandbox/tools sandbox/out_stata sandbox/out                  # check_stack.do: the same in Stata, called inside Stata
 ```
 
 The page needs four things from these builds, and `build.py` stops if they are not of one version:

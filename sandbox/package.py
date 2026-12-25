@@ -7,6 +7,8 @@ changes neither, and writes into an empty output folder:
     datamark-v<version>-<size>-dashboard.csv               the yearly rates behind the charts of the page
     datamark-v<version>-<size>-answer-key.csv              only if an effect is planted: per mother and year, her wages with and without it
     datamark-v<version>-<size>-planted_child_penalty.csv   only if an effect is planted: the same summed up by years since the first child
+    datamark-v<version>-tools.zip                          from 1.1, one for all sizes: the stacking scripts, the SAS program, the older names (COMMON below)
+    datamark-v<version>-education-tables.zip               from 1.1, one for all sizes: the education codes, made by education_tables.py (needs pandas)
     manifest.json                                          what is in every zip (below)
     SHA256SUMS                                             check with: shasum -a 256 -c SHA256SUMS
 
@@ -73,6 +75,8 @@ THE MANIFEST, for a script or an agent that wants only what an exercise needs
             "contents": [{"file": "ind2008.dta", "register": "IND", "year": 2008,
                           "rows": ..., "bytes": ..., "sha256": "..."}, ...]}, ...],
  "other_files": [{"name": "datamark-v1.0.0-100k-dashboard.csv", "size": "100k", "what": "...", "bytes", "sha256", "url"}, ...]     not zips
+ "common_files": [{"name": "datamark-v1.1.0-tools.zip", "what": "...", "bytes", "sha256", "url", "folder",     from 1.1: zips that belong to every size and
+                   "contents": [{"file": "datamark_stack.do", "bytes", "sha256"}, ...]}, ...]                  hold no data on people
 }
 Each zip has a note of its own, README-<name of the zip>.txt, which says the version: unpacked into one folder, the notes of
 several zips do not overwrite each other. The names of the CSV files are the same in every size.
@@ -104,6 +108,11 @@ GROUPS = {   # name: (what it holds, registers); every group but the first requi
 }
 _POPULATION_1_0 = "Everyone living in the sandbox, deaths, and the lists of municipalities, education codes and variables"
 ADDED = {"DODSAASG": ((1, 1), "Prescriptions and cancer"), "FTBARN": ((1, 1), _POPULATION_1_0), "IEPE": ((1, 1), _POPULATION_1_0)}   # registers that came after 1.0: (first version, what their group holds without them)
+COMMON = {   # from 1.1: zips without people in them, the same for every size: (first version, what they hold)
+    "tools": ((1, 1), "Scripts that stack the yearly files in Stata and R, a program that reads the CSV files into SAS (not run in SAS), and a list of the names older code uses"),
+    "education-tables": ((1, 1), "Lookup tables for the Danish education codes: titles, levels, fields and months of schooling, for all codes. Source: Statistics Denmark, own processing"),
+}
+TOOLS = ("datamark_stack.do", "datamark_stack.R", "datamark_import.sas", "make_sas_import.py", "older_names.csv")     # in sandbox/tools
 BASE = "population"
 GROUP_OF = {r: g for g, (_, regs) in GROUPS.items() for r in regs}
 LISTS = {"csv": {"kom.csv", "hfaudd_levels.csv", "variables.csv"}, "stata": {"kom.dta", "hfaudd_levels.dta", "variables.dta"}}   # not registers; they go with the population
@@ -127,9 +136,13 @@ def size_tag(people):
     return f"{people // 1000}k" if people >= 1000 and people % 1000 == 0 else str(people)
 
 
+def number(version):
+    return tuple(int(x) for x in version.split("-")[0].split(".")[:2])
+
+
 def groups_in(version):
     """GROUPS as they are in a version ("1.0.0", "1.1.0-dev"), so that a build of an earlier one can still be packed."""
-    now = tuple(int(x) for x in version.split("-")[0].split(".")[:2])
+    now = number(version)
     out = {}
     for g, (what, regs) in GROUPS.items():
         later = [r for r in regs if r in ADDED and now < ADDED[r][0]]
@@ -275,6 +288,52 @@ def make_zip(job):
             "bytes": os.path.getsize(part), "sha256": sha256(part),
             "url": f"{info['base_url'].rstrip('/')}/{name}.zip" if info["base_url"] else None,
             "folder": name, "contents": contents}
+
+
+def common(version, out, base_url, index):
+    """The zips that belong to every size (COMMON), and their manifest entries; none before 1.1."""
+    import shutil, tempfile
+    made = []
+    for tag, (since, what) in COMMON.items():
+        if number(version) < since:
+            continue
+        name = f"datamark-v{version}-{tag}"
+        lines = [f"Datamark {version}: {what[0].lower() + what[1:]}.", "The same for every size of this version. Nobody's data is in it.", ""]
+        work = tempfile.mkdtemp(prefix="datamark-")
+        try:
+            if tag == "tools":
+                files = [(f, os.path.join(HERE, "tools", f)) for f in TOOLS]
+                lines += ["Each script says at its top how to run it. The SAS program is marked NOT RUN IN SAS: it was compared with the CSV files by a program, no more.",
+                          "older_names.csv: names in older code, what Statistics Denmark calls them today, and where that is written.", ""]
+                program = open(files[2][1], encoding="ascii").read()
+                fits = {tuple(v.split()[0] for v in re.findall(r"(\w+(?: \$)?)", body)) for body in re.findall(r"\n  input ([^;]*);", program)}
+                stale = [r for r, d in index.items() if any(tuple(v for v in d["variables"] if y in d["not_every_year"].get(v, d["years"])) not in fits for y in d["years"])]
+                if stale:                  # said, not stopped: check_sas_import.py is the test
+                    print(f"NOTE: tools/datamark_import.sas does not fit the files of {', '.join(stale)}; run tools/make_sas_import.py on this build before a release")
+            else:
+                import education_tables
+                education_tables.build(work)
+                files = [("education_tables.py", os.path.join(HERE, "education_tables.py")), ("education_formats.sas", os.path.join(work, "education_formats.sas"))]
+                files += [("sources.json", os.path.join(HERE, "education", "sources.json"))]
+                files += [(f"{d}/{f}", os.path.join(work, d, f)) for d in ("csv", "stata") for f in sorted(os.listdir(os.path.join(work, d))) if not f.startswith(".")]
+                lines += ["Start with audd_klassifikation: one row per education code (AUDD), to merge on HFAUDD in UDDA. The top of education_tables.py explains every file,",
+                          "what we set by hand (the seven rows with MARK = 1; one state of 2015 for the older tables of all years) and what is not verified.",
+                          "Source: Statistics Denmark, https://www.dst.dk/da/Statistik/dokumentation/metode/uddannelsesregistret; the day and the addresses are in sources.json.", ""]
+            text = "\n".join(lines).encode()
+            contents = []
+            with zipfile.ZipFile(os.path.join(out, name + ".zip.part"), "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
+                for file, path in [(f"README-{name}.txt", None), *files]:
+                    data = text if path is None else open(path, "rb").read()
+                    item = zipfile.ZipInfo(f"{name}/{file}", date_time=STAMP)
+                    item.compress_type, item.create_system, item.external_attr = zipfile.ZIP_DEFLATED, 3, 0o644 << 16
+                    z.writestr(item, data, zipfile.ZIP_DEFLATED, 9)
+                    contents.append({"file": file, "bytes": len(data), "sha256": hashlib.sha256(data).hexdigest()})
+        finally:
+            shutil.rmtree(work)
+        part = os.path.join(out, name + ".zip.part")
+        made.append({"name": name + ".zip", "what": what, "bytes": os.path.getsize(part), "sha256": sha256(part),
+                     "url": f"{base_url.rstrip('/')}/{name}.zip" if base_url else None, "folder": name, "contents": contents})
+    return made
 
 
 def loose(S, about, csv_dir, extras, info, out):
@@ -436,7 +495,7 @@ def package(csv_dir, stata_dir, out, version=None, seed=None, all_in_one=False, 
             stop("--add: the manifest in the output folder differs in " + (", ".join(differ) or "its registers, years or variables"))
         if size in old["sizes"]:
             stop(f"--add: the size {size} is already there")
-        for z in old["files"] + old["other_files"]:                 # what the manifest already offers must be there, and as it says
+        for z in old["files"] + old["other_files"] + old.get("common_files", []):                 # what the manifest already offers must be there, and as it says
             path = os.path.join(out, z["name"])
             if not os.path.exists(path) or os.path.getsize(path) != z["bytes"] or sha256(path) != z["sha256"]:
                 stop(f"--add: {z['name']} is listed in the manifest and is missing or not the file it describes; pack that size again in an empty folder")
@@ -475,6 +534,9 @@ def package(csv_dir, stata_dir, out, version=None, seed=None, all_in_one=False, 
         if wrong:
             stop(f"the Stata folder was made from other CSVs than these (SHA-256 in {MARK}): {wrong[:5]}")
         others = loose(S, about, csv_dir, extras, info, out)
+        shared = common(version, out, base_url, index)
+        if add and old.get("common_files", []) != shared:
+            stop("--add: the tools or the education tables are not those packed with the other size; pack that size again in an empty folder")
         big = [z["name"] for z in made + others if z["bytes"] >= LIMIT]
         if big:
             stop(f"too large for a release (2 GB): {big}")
@@ -495,11 +557,12 @@ def package(csv_dir, stata_dir, out, version=None, seed=None, all_in_one=False, 
                 "groups": {g: {"what": what, "registers": regs, "requires": [] if g == BASE else [BASE]} for g, (what, regs) in has.items()},
                 "registers": index,
                 "files": sorted(old["files"] + made, key=lambda z: (sizes[z["size"]]["people_at_start"], order.index(z["group"]), z["format"])),
-                "other_files": sorted(old["other_files"] + others, key=lambda z: (sizes[z["size"]]["people_at_start"], z["name"]))}
+                "other_files": sorted(old["other_files"] + others, key=lambda z: (sizes[z["size"]]["people_at_start"], z["name"])),
+                **({"common_files": shared} if shared else {})}
     with open(os.path.join(out, "manifest.json.part"), "w", encoding="utf-8", newline="\n") as fh:
         json.dump(manifest, fh, ensure_ascii=False, indent=1)
         fh.write("\n")
-    sums = {z["name"]: z["sha256"] for z in manifest["files"] + manifest["other_files"]}
+    sums = {z["name"]: z["sha256"] for z in manifest["files"] + manifest["other_files"] + shared}
     sums["manifest.json"] = sha256(os.path.join(out, "manifest.json.part"))
     with open(os.path.join(out, "SHA256SUMS.part"), "w", encoding="utf-8", newline="\n") as fh:
         fh.writelines(f"{sums[f]}  {f}\n" for f in sorted(sums))
@@ -507,7 +570,7 @@ def package(csv_dir, stata_dir, out, version=None, seed=None, all_in_one=False, 
     # checksums describes other files than those beside it; the new one comes last and says the folder is whole.
     if os.path.exists(os.path.join(out, "SHA256SUMS")):
         os.remove(os.path.join(out, "SHA256SUMS"))
-    for z in made + others:
+    for z in made + others + shared:
         os.replace(os.path.join(out, z["name"] + ".part"), os.path.join(out, z["name"]))
     for f in ("manifest.json", "SHA256SUMS"):
         os.replace(os.path.join(out, f + ".part"), os.path.join(out, f))
@@ -517,7 +580,7 @@ def package(csv_dir, stata_dir, out, version=None, seed=None, all_in_one=False, 
 def page_copy(path):
     """data/datamark-manifest.json: the manifest without the list of files inside each zip, for the page (build.py)."""
     m = json.load(open(path, encoding="utf-8"))
-    for z in m["files"]:
+    for z in m["files"] + m.get("common_files", []):
         z["n_files"] = len(z.pop("contents"))
     for d in m["sizes"].values():
         d.pop("municipalities")
@@ -550,6 +613,8 @@ def main():
     o = a.parse_args()
     m = package(o.csv_dir, o.stata_dir, o.out, o.version, o.seed, o.all or o.only_all, not o.only_all, o.add, o.jobs, o.base_url, o.released, o.commit, o.licence, o.meta, o.extras)
     for z in m["files"]:
+        print(f"{z['name']:58s} {len(z['contents']):4d} files {z['bytes'] / 1e6:8.1f} MB")
+    for z in m.get("common_files", []):
         print(f"{z['name']:58s} {len(z['contents']):4d} files {z['bytes'] / 1e6:8.1f} MB")
     for z in m["other_files"]:
         print(f"{z['name']:58s}            {z['bytes'] / 1e6:8.1f} MB")
