@@ -15,8 +15,8 @@ codes before you sit at the research machine.
 
 File names inside the downloads, variables and codes are the same in both; the people are others, so never combine the two.
 
-The code in this folder is at version 1.1.0-dev, a version in preparation and not published. It adds to 1.0.0 one
-register, the causes of death (`DODSAASG`), ten job variables at the end of `IDAN`, `IDAP` and `RAS` (experience, ATP
+The code in this folder is at version 1.1.0-dev, a version in preparation and not published. It adds to 1.0.0 three
+registers, the causes of death (`DODSAASG`), children and their parents (`FTBARN`) and origin (`IEPE`), ten job variables at the end of `IDAN`, `IDAP` and `RAS` (experience, ATP
 contributions, year of hiring, full time and others) and 25 income variables at the end of `IND` (the kinds of pensions, benefits
 and interest, share income, the labour market contribution and taxable income; see "How it is made"). The people are those of 1.0.0. The CSV files of
 the other registers are the same byte for byte, and in `IDAN`, `IDAP`, `RAS` and `IND` every older column is. The Stata files hold the same data but are not the same bytes, because their data label names the version.
@@ -26,7 +26,7 @@ the other registers are the same byte for byte, and in `IDAN`, `IDAP`, `RAS` and
 The files are in the release `v1.0.0` on GitHub. An address is `https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.0.0/` followed by the name of the file:
 
 - `datamark-v1.0.0-<size>-<group>-<format>.zip`, with size `100k` or `10k`, format `stata` or `csv`, and group
-  `population` (`BEF`, `DOD`, and the lists), `income` (`IND`), `jobs` (`IDAN`, `IDAP`, `IDAS`, `RAS`, `AKM`, `FIRM`),
+  `population` (`BEF`, `DOD`, and the lists; from 1.1 also `FTBARN` and `IEPE`), `income` (`IND`), `jobs` (`IDAN`, `IDAP`, `IDAS`, `RAS`, `AKM`, `FIRM`),
   `payroll` (`BFL`), `education` (`UDDA`, `UDFK`), `wealth` (`PENSFORM`, `REAL`), `health` (`LMDB`, `T_TUMOR`; from 1.1 also `DODSAASG`), `crime`
   (`KRAN`, `KRSI`, `KRAF`, `KRKO`), or `all`. Every group needs `population` to add age, sex, municipality or family.
 - `datamark-v1.0.0-100k-answer-key.csv` and `datamark-v1.0.0-100k-planted_child_penalty.csv`: the answer to the planted
@@ -119,6 +119,8 @@ The text below calls it the sandbox. Do not use it to learn about Denmark. Resul
 | `REAL2012.csv` ... `REAL2025.csv` | Mortgage-credit loans | one per borrower and loan |
 | `T_TUMOR2025.csv` | The cancer register: tumours diagnosed 2008 to 2025 | one per tumour |
 | `DODSAASG2022.csv` (not in 1.0.0) | Causes of death: deaths of 2008 to 2022 | one per death, at most one per person |
+| `FTBARN2025.csv` (not in 1.0.0) | Children and their parents: everyone ever in `BEF` who has a mother or a father there | one per child |
+| `IEPE2025.csv` (not in 1.0.0) | Origin: everyone ever in `BEF` | one per person |
 | `UDFK202607.csv` | Grades in primary and lower secondary school, school years 2007/2008 to 2024/2025 | one per pupil, school year, exam and kind of assessment |
 | `PENSFORM2014.csv` ... `PENSFORM2025.csv` | Pension wealth on 31 December, people aged 18 or more | one per pension scheme of a person at a provider |
 | `variables.csv` (`variables.dta`) | Every variable, Statistics Denmark's label and what the sandbox puts there | |
@@ -131,7 +133,7 @@ Every register comes as one file per year, as at Statistics Denmark. What differ
 a firm for the year (`BEF`, `IND`, `AKM`, `IDAP`, `UDDA`, `FIRM`), a job or a loan for the year (`IDAN`, `REAL`), a
 person's status at the end of November (`RAS`), a job in one calendar month (`BFL`), or a dated event (`LMDB`, `DOD`,
 `KRSI`, `KRAF`, `KRAN`, `T_TUMOR`), a grade (`UDFK`), or a pension scheme at the end of the year (`PENSFORM`). In the real registers `BEF` also comes quarterly; the sandbox writes only the file for
-December. `DOD`, `T_TUMOR`, `UDFK` and `DODSAASG` are one file for all years. `UDFK202607` is the name of the real file at the end of 2026;
+December. `DOD`, `T_TUMOR`, `UDFK`, `DODSAASG`, `FTBARN` and `IEPE` are one file for all years. `UDFK202607` is the name of the real file at the end of 2026;
 it changes with every delivery, so write it in one place in the code (in Stata the file is `udfk2026.dta`). The real cancer table is `t_tumor`, with no year in its name.
 `RAS`, `BFL`, `KRSI`, `KRAF`, `KRKO`, `REAL`, `T_TUMOR`, `UDFK` and `PENSFORM` have more than one row per person in a file.
 `DODSAASG2022` ends with the deaths of 2022, like the real file, which is closed (the register `DODSAARSAGER` takes over; it is
@@ -142,6 +144,12 @@ deaths up to 2001, which is not here because no death in Datamark is that old; o
 which a lower-case Stata file does not answer to, and one renames `ALDER_HAEND` in `DOD`, which is not here either. That the real file holds all its years together is inferred from its number of rows; no
 page says so. Merge it on `PNR` to `DOD` and keep the deaths without a match: those of 2023 to 2025, and 88 of the 15,154 deaths
 of 2008 to 2022 in the full version (9 of 1,523 in the quick one), have no row.
+`FTBARN2025` and `IEPE2025` are copies of what `BEF` says, one row per person. They are there so that code that opens them finds them.
+In `FTBARN` the row is the child: `MOR1` and `FAR1` are `MOR_ID` and `FAR_ID` in `BEF`, so to count a mother's children, group by `MOR1`.
+Statistics Denmark's list shows only the files of 2025. Papers' code names earlier ones (`ftbarn2018`, `iepe2010`, one `iepe` file per year or a view of
+all years with a column for the year): change the name to the 2025 file. `IE_TYPE` and `OPR_LAND` never change for a person here,
+so that file serves for every year, but it has no year in it. One paper's code keeps only person numbers of 12 digits; those here have 10,
+so that line empties the file.
 `PENSFORM` starts in 2014, the first year of the real register; there is no file for 2008 to 2013. Its three bonus
 amounts (`ANDAKKRGUBLB`, `ANDKOLBONUSBLB`, `ANDSAEBONUSBLB`) are given per contract and repeated on every row of the
 contract, as in the real register: count them once per `PF_KTRAKNR_DST` and year, or use `PF_BONUS_DST` and `PF_FORMUE`, which can be summed.
@@ -347,6 +355,11 @@ stroke at 85 and over in 2008 to 2010 (N24: 68, where 94 are expected and 70 is 
 give 90 on average. The same draws show one more flaw that this build happens to hide: ischaemic heart disease is about 17 per cent too
 common in Region Hovedstaden (N39), since the register knows no regions. Nothing was changed because of a result.
 
+Children and their parents (`FTBARN`) and origin (`IEPE`) are made by `children_register.py`. Nothing is drawn and no published number is used:
+every value is the one in `BEF`, and the run stops if a row differs from any year's `BEF`, if the children per mother or father are not those counted
+from `BEF`, or if somebody born from 2008 on has no row. Names and labels are those of Statistics Denmark's lists, the meanings those of its pages
+(https://www.dst.dk/da/Statistik/dokumentation/Times/fertilitetsdatabasen and .../Times/cpr-oplysninger).
+
 The school grades (`UDFK`) are made by `grades_register.py` from what `fetch_grades.py` puts in `grades.json`: the value
 sets on Statistics Denmark's documentation pages, the mean grade of each exam from the notes of the Ministry of
 Children and Education, the shares of the seven grades in Danish and mathematics (2010/2011 to 2014/2015), the
@@ -376,7 +389,7 @@ the way it stores a variable disagrees with that evidence.
 
 - 92 sandbox variables are handled in the code in a way that shows their type; 86 are stored that way here. The other six
   (`FAMILIE_ID`, `GF_NACE_DB07`, `HOVEDKNT`, `RESTOBL`, `TERMINER`, `UDD`) are treated both ways by different papers.
-- Identifiers (`PNR`, `MOR_ID`, `FAR_ID`, `CVRNR`, `ARBNR`, `LBNR`) are text, as are `CIVST`, `TYPE_2008`, occupation and
+- Identifiers (`PNR`, `MOR_ID`, `FAR_ID`, `MOR1`, `FAR1`, `CVRNR`, `ARBNR`, `LBNR`) are text, as are `CIVST`, `TYPE_2008`, occupation and
   ATC codes. Municipality, country, education and industry codes are numbers, so an industry code has no leading zero.
 - 769 of the 800 Stata files in the packages write variable names in lower case, and most build file names from the
   register and the year. The Stata download follows both.
@@ -732,6 +745,16 @@ script reached its end (`loop/DYNAMIC.md`).
     numbers for 2008 to 2014 found), the causes on the certificate and the autopsy (no published numbers by cause), and
     names without documented values.
   - The papers' code differs in the case of the names: in the Stata file they are lower case, like everywhere else here.
+- `FTBARN` has 5 of the real 34 variables and `IEPE` 3 of 6. The numbers here are those of the full version.
+  - Who has a row is set by hand (STYLISED): everyone with a mother or a father in `BEF`, 111,758 of 117,778 people. That the real file asks for a link to a parent is
+    known only of the older database that ended in 2012. Everybody of Danish origin has a mother here, however old (53,398 rows are of people born before
+    1973, the first year of the real register); immigrants have no parents (14 exceptions) and so no row, while the real register
+    takes in immigrant and adopted children who get a parent in it.
+  - Of the 111,758 children 31,937 have a mother who is in no other file, because she died before 2008. Children who died before 2008 are missing, so
+    counts of children are too low for older parents. All 17,778 births of 2008 to 2025 are there with a mother who is in `BEF`; 359 have no father.
+  - No twins, stillbirths, adoptions or same-sex parents are simulated, so `FLERFOLD`, `LEVENDE_ELLER_DOEDFOEDT`, `MOR2`, `FAR2`, `MOR_FOED_ADOP`, `INDDAG`
+    and the like are left out. Among people born before 2008 there are 25 pairs with one mother and one birthday; that is chance, not twins.
+  - That the real `IEPE` file has everyone who ever lived in Denmark, and not only the people of its year, is not verified. `GENERATION` is left out.
 - Industry codes: jobs are spread over DB07's 19 sections as in the published table of employees; within a section
   every industry code is equally likely, so small industries have too many jobs and large ones too few. A workplace
   keeps its industry, and one large workplace is several per cent of the jobs of a build of 10,000, so a section can
@@ -751,12 +774,13 @@ for and does not find (`sandbox/loop/gaps.csv`), where the variable is in Statis
 
 ## Versions
 
-- 1.1.0-dev (in preparation, not published): one more register, `DODSAASG` (causes of death, one file, deaths of 2008 to 2022).
+- 1.1.0-dev (in preparation, not published): three more registers: `DODSAASG` (causes of death, one file, deaths of 2008 to 2022),
+  `FTBARN` (children and their parents) and `IEPE` (origin), one file each, copied from `BEF`.
   Ten job variables at the end of three registers: `ANSAAR` and `ATP_BELOEB` (`IDAN`); `ERHVER`, `ERHVER79`, `ATPXX`, `LEDIGHED_BRUTTO`,
   `LEDIGHED_NETTO` and `SAMLET_BREDT_LOEN_BELOEB` (`IDAP`); `BREDT_LOENBELOEB` and `HELTID_32_KODE` (`RAS`).
   Twenty-five income variables at the end of `IND` (22 from 2014): `QPENSNY`, `EFTLOEN`, `BESKST02`, `ATPSAML`, `SLUTBID`, `FRADRAGBES`, `QRENTIND`, `AKTIEINDK`, `RENTEINDK`, `RENTUPRI`, `RUDGBANK`, `RENTUDIO`,
   `QTILPENS`, `QTJPENS`, `QANDPENS`, `QPENSPRI`, `ARBLHUMV`, `ARBLHU`, `KONTHJ`, `ADAGP`, `BDAGP`, `LIGNFRDP`, `KAPINDKP`, `PERINDKP` and `QSPLINDK`. Code that reads a CSV file by
-  the number of the column still works. Nothing else in the CSV files changed; `variables.csv` has 45 more lines, and its text on `BRUTTO` has a warning. The Stata files have a new data label.
+  the number of the column still works. Nothing else in the CSV files changed; `variables.csv` has 53 more lines, and its text on `BRUTTO` has a warning. The Stata files have a new data label.
 - 1.0.0: two sizes, Datamark 1.0 (100,000 people) and Datamark quick (10,000), as assets of a GitHub release and by
   group of registers. A child penalty is planted in Datamark 1.0 ("What is planted"). The new geography described under
   "Spread over Denmark". Every file changed: do not combine these files with those of 0.11.1. Compared with earlier versions somebody who

@@ -53,7 +53,8 @@ THE MANIFEST, for a script or an agent that wants only what an exercise needs
                     "people_at_end": ..., "end_year": 2025,
                     "covers": {"DOD": {"variable": "DODDATO", "first": "2008-01-02", "last": "2025-12-30"}, ...},
                                                 the registers kept as one file: the smallest and largest value of the
-                                                variable that dates a row (SKOLEAAR for UDFK), since "years" is only a name
+                                                variable that dates a row (SKOLEAAR for UDFK), since "years" is only a name;
+                                                IEPE has no such variable and is not listed
                     "municipalities": {"start": {"101": 9735, ...}, "end": {...}}}},   people by municipality code
  "groups": {"income": {"what": "...", "registers": ["IND"], "requires": ["population"]}, ...},
  "registers": {"IND": {"group": "income",
@@ -92,7 +93,7 @@ from concurrent.futures import ProcessPoolExecutor
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 GROUPS = {   # name: (what it holds, registers); every group but the first requires the first
-    "population": ("Everyone living in the sandbox, deaths, and the lists of municipalities, education codes and variables", ["BEF", "DOD"]),
+    "population": ("Everyone living in the sandbox, children and their parents, origin, deaths, and the lists of municipalities, education codes and variables", ["BEF", "DOD", "FTBARN", "IEPE"]),
     "income": ("Income, taxes, transfers and wealth on 31 December", ["IND"]),
     "jobs": ("Jobs, workplaces, firms, labour-market status and unemployment", ["IDAN", "IDAP", "IDAS", "RAS", "AKM", "FIRM"]),
     "payroll": ("Monthly pay records", ["BFL"]),
@@ -101,7 +102,8 @@ GROUPS = {   # name: (what it holds, registers); every group but the first requi
     "health": ("Prescriptions, cancer and causes of death", ["LMDB", "T_TUMOR", "DODSAASG"]),
     "crime": ("Reported offences, charges and decisions in criminal cases", ["KRAN", "KRSI", "KRAF", "KRKO"]),
 }
-ADDED = {"DODSAASG": ((1, 1), "Prescriptions and cancer")}   # registers that came after 1.0: (first version, what their group holds without them)
+_POPULATION_1_0 = "Everyone living in the sandbox, deaths, and the lists of municipalities, education codes and variables"
+ADDED = {"DODSAASG": ((1, 1), "Prescriptions and cancer"), "FTBARN": ((1, 1), _POPULATION_1_0), "IEPE": ((1, 1), _POPULATION_1_0)}   # registers that came after 1.0: (first version, what their group holds without them)
 BASE = "population"
 GROUP_OF = {r: g for g, (_, regs) in GROUPS.items() for r in regs}
 LISTS = {"csv": {"kom.csv", "hfaudd_levels.csv", "variables.csv"}, "stata": {"kom.dta", "hfaudd_levels.dta", "variables.dta"}}   # not registers; they go with the population
@@ -110,7 +112,7 @@ TRUTH = "planted_child_penalty.csv"       # what is planted, by years since the 
 LIMIT = 2 * 10 ** 9                       # bytes; a file of a GitHub release must stay under 2 GiB
 NEEDED = {"csv": {"kom.csv", "hfaudd_levels.csv", "variables.csv", "README.md"}, "stata": {"kom.dta", "hfaudd_levels.dta", "variables.dta"}}   # a build without them is not whole
 MARK = "stata_of.json"                    # export_stata.py: the CSVs the Stata folder was made of; read, not packed
-ONE_FILE = {"DOD": "DODDATO", "T_TUMOR": "D_DIAGNOSEDATO", "UDFK": "SKOLEAAR", "DODSAASG": "D_STATDATO"}     # one file for all years, named after the last: the variable that dates a row
+ONE_FILE = {"DOD": "DODDATO", "T_TUMOR": "D_DIAGNOSEDATO", "UDFK": "SKOLEAAR", "DODSAASG": "D_STATDATO", "FTBARN": "FOED_DAG", "IEPE": None}     # one file for all years, named after the last: the variable that dates a row (None: no row has a date)
 EXT = {"csv": ".csv", "stata": ".dta"}
 STAMP = (2026, 1, 1, 0, 0, 0)             # as in generate.py and export_stata.py
 WARNING = "The sizes are different made-up people, and the quick version is not a part of the full one. Do not combine the two."
@@ -476,7 +478,7 @@ def package(csv_dir, stata_dir, out, version=None, seed=None, all_in_one=False, 
         big = [z["name"] for z in made + others if z["bytes"] >= LIMIT]
         if big:
             stop(f"too large for a release (2 GB): {big}")
-        covers = {r: span(next(e["path"] for e in files["csv"] if e["register"] == r), v) for r, v in sorted(ONE_FILE.items()) if r in index}
+        covers = {r: span(next(e["path"] for e in files["csv"] if e["register"] == r), v) for r, v in sorted(ONE_FILE.items()) if r in index and v}
     except BaseException:
         for f in os.listdir(out):
             if f.endswith((".zip.part", ".csv.part")) and not f.startswith("."):

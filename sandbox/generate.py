@@ -38,6 +38,7 @@ import cancer_register as CAN   # and the cancer register
 import grades_register as GRA   # and the register of school grades
 import pensions_register as PEN # and the register of pension wealth
 import deaths_register as DEA   # and the causes of death
+import children_register as CHI # and two copies of what BEF says: children and their parents, and origin
 import experience as EXP        # and the job variables added at the end of IDAN, IDAP and RAS
 import income_parts as INP      # and the parts of income added at the end of IND
 import where as WHERE           # and the municipality every household lives in (the new geography)
@@ -295,9 +296,10 @@ SCHEMA.update(CAN.SCHEMA)
 SCHEMA.update(GRA.SCHEMA)
 SCHEMA.update(PEN.SCHEMA)
 SCHEMA.update(DEA.SCHEMA)
+SCHEMA.update(CHI.SCHEMA)
 EXP.extend(SCHEMA)   # version 1.1: new variables go at the end of a register, so the columns before them stay as they were
 INP.extend(SCHEMA)
-TEXT = MORE.TEXT | CAN.TEXT | GRA.TEXT | PEN.TEXT | DEA.TEXT | INP.TEXT | {"PNR", "DISCO08_LOEN_INDK", "FOEDREG_KODE", "IGINSTNR", "BESKST13", "MOR_ID", "FAR_ID", "AEGTE_ID", "E_FAELLE_ID", "CIVST", "ARBNR", "CVRNR", "LBNR", "TYPE_2008", "DISCO_KODE", "DISCO08_ALLE_INDK_13",
+TEXT = MORE.TEXT | CAN.TEXT | GRA.TEXT | PEN.TEXT | DEA.TEXT | CHI.TEXT | INP.TEXT | {"PNR", "DISCO08_LOEN_INDK", "FOEDREG_KODE", "IGINSTNR", "BESKST13", "MOR_ID", "FAR_ID", "AEGTE_ID", "E_FAELLE_ID", "CIVST", "ARBNR", "CVRNR", "LBNR", "TYPE_2008", "DISCO_KODE", "DISCO08_ALLE_INDK_13",
         "ATC", "ATC1", "ATC2", "ATC3", "ATC4"}
 DATES = MORE.DATES | CAN.DATES | GRA.DATES | PEN.DATES | DEA.DATES | {"FOED_DAG", "ALM_VFRA", "ERH_VFRA", "BOP_VFRA", "CIV_VFRA", "HF_VFRA", "IG_VFRA", "DODDATO", "EKSD"}
 MIXED = {"KOM": "number here; about as many papers treat it as text", "FAMILIE_ID": "number here; some papers destring it",
@@ -1808,6 +1810,7 @@ def main():
     GRA.after(sys.modules[__name__], files, MORE.rng(sys.modules[__name__], "grades", 18))
     PEN.after(sys.modules[__name__], files, MORE.rng(sys.modules[__name__], "pensions", 19))
     DEA.after(sys.modules[__name__], files, MORE.rng(sys.modules[__name__], "causes", 22))   # after CAN.after: it reads T_TUMOR; 20 and 21 are the numbers drawn again
+    CHI.after(sys.modules[__name__], files)                       # nothing is drawn: FTBARN and IEPE are read off BEF
     EXP.after(sys.modules[__name__], files, MORE.rng(sys.modules[__name__], "experience", 23), MORE.rng(sys.modules[__name__], "hiring", 24))   # new columns only; it reads the monthly file BFL from disk
     INP.after(sys.modules[__name__], files, MORE.rng(sys.modules[__name__], "income", 25), MORE.rng(sys.modules[__name__], "benefits", 26))   # after EXP.after and PEN.after: it reads ATPXX and PENSFORM
     checks(files)
@@ -1818,6 +1821,7 @@ def main():
     GRA.checks(sys.modules[__name__], files)
     PEN.checks(sys.modules[__name__], files)
     DEA.checks(sys.modules[__name__], files)
+    CHI.checks(sys.modules[__name__], files)
     EXP.checks(sys.modules[__name__], files)
     INP.checks(sys.modules[__name__], files)
     for name in files:                                            # the occupation codes of 2010 are not in the files before

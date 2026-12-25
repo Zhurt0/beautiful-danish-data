@@ -45,6 +45,8 @@ class SB:
         if reg == "DODSAASG" and year < self.years[reg][-1]:
             year = self.years[reg][-1]     # one cumulative file too, up to 2022. For adapted code only: code
             # that opens DODSAASG2017 finds no such file here, and harness.py counts it as not found
+        if reg in ("FTBARN", "IEPE"):
+            year = self.years[reg][-1]     # one file each, and nothing in it changes over the years; the same holds for code that opens FTBARN2018
         if year not in self.years[reg]:
             raise Missing(f"{reg}{year}: no file for that year (files run {self.years[reg][0]} to {self.years[reg][-1]})")
         return os.path.join(self.folder, f"{reg}{year}{SUFFIX.get(reg, '')}.csv")
