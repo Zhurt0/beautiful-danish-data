@@ -16,7 +16,7 @@
     <meta property="og:title" content="与真实代码对照 | Datamark">
     <meta property="og:description" content="Datamark 与已发表论文的代码对照：论文用到哪些登记库和变量，哪些能运行、哪些还不能，以及沙盒目前做不到的事。">
     <meta property="og:url" content="https://zhurt0.github.io/beautiful-danish-data/zh/datamark/code.html">
-    <link rel="stylesheet" href="../../css/styles.css?v=68e5aff5">
+    <link rel="stylesheet" href="../../css/styles.css?v=38ba0197">
 </head>
 <body class="dm">
     <header class="dm-head">
@@ -58,7 +58,7 @@
             <p class="blurb">检验沙盒的标准，是为真实登记数据写的代码能不能在它上面运行。我们逐行读了 <a href="../index.html">Beautiful Danish Data</a> 所收论文中 5 篇构建数据的代码，并与沙盒文件逐条核对。代码只是读，没有运行。这些核对是在 10,000 人的 0.9 版上做的，还没有在这一版上重做。</p>
             <dl class="stats sb-stats sb-code"><div><dt>核对的论文</dt><dd>5</dd></div><div><dt>可运行的登记数据语句</dt><dd>50–96%</dd></div><div><dt>能算出的派生变量</dt><dd>58 / 137</dd></div><div><dt>会触发的条件</dt><dd>166 / 395</dd></div></dl>
             <p class="blurb">目前还没有一个脚本能跑到底。最常见的第一个卡点是 2008 年以前的文件，或者用旧名字的变量。大约一半的条件从不触发，因为沙盒里没有重复记录、没有缺失值，也没有清洗代码专门处理的那些异常代码。接下来的版本会补上这些缺口。</p>
-            <p class="note">对代码的解读并不完美：抽查 101 条，94 条正确，代码里的清洗步骤约有五分之一没有读到。<a href="https://github.com/Zhurt0/beautiful-danish-data/blob/main/sandbox/loop/PHASE1.md" target="_blank" rel="noopener">完整报告</a>（英文）里有各项表格，以及同样四个设计在 0.6 版上的结果（用其他种子生成的 20 个 10,000 人人口的平均）。</p>
+            <p class="note">对代码的解读并不完美：抽查 101 条，94 条正确，代码里的清洗步骤约有五分之一没有读到。<a href="https://github.com/Zhurt0/beautiful-danish-data/blob/main/sandbox/loop/PHASE1.md" target="_blank" rel="noopener">完整报告</a>（英文）里有各项表格，以及四个这样的设计在 0.6 版上的结果（用其他种子生成的 20 个 10,000 人人口的平均）。</p>
         </div>
     </section>
     <section class="section" id="limits">

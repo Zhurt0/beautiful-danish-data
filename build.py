@@ -2275,6 +2275,11 @@ if (_SBL / "scoreboard.json").exists() and (_SBL / "definitions_summary.json").e
 SB_REPORT = "https://github.com/Zhurt0/beautiful-danish-data/blob/main/sandbox/loop/PHASE1.md"
 
 
+# The designs whose figures the page shows. The lost job and the top-tax threshold are still run and drawn (run.py,
+# figures.py) but are left off the page for now.
+SB_BENCH_SHOWN = ("child-penalty", "firm-movers")
+
+
 def sb_bench():
     """The four figures: file, text for a screen reader, caption. The numbers are those of the build the figures were drawn from."""
     D = SB_DESIGNS
@@ -2924,14 +2929,21 @@ def build_sandbox():
         </div>
     </section>
 {SB_DASH_JS}"""
-    designs = ""   # four research designs run on the files: the first finds what is planted, the others have nothing to find
+    designs = ""   # research designs run on the files: the first finds what is planted, the others have nothing to find
     if SB_LOOP:
+        shown = [x for x in sb_bench() if x[0] in SB_BENCH_SHOWN]
         figs = "".join(f"""                <figure><a href="files/sandbox/benchmark-{k}.png"><img src="files/sandbox/benchmark-{k}.png" width="1170" height="754" loading="lazy" alt="{e(alt)}"></a><figcaption>{e(cap)}</figcaption></figure>
-""" for k, alt, cap in sb_bench())
+""" for k, alt, cap in shown)
+        n_en, n_zh = {2: ("Two", "两"), 3: ("Three", "三"), 4: ("Four", "四"), 5: ("Five", "五")}[len(shown)]
+        rest = {1: ("the other", "另外一个", "it shows", "它显示"), 2: ("the other two", "另外两个", "they show", "它们显示"), 3: ("the other three", "另外三个", "they show", "它们显示"),
+                4: ("the other four", "另外四个", "they show", "它们显示")}[len(shown) - 1]
+        d_title = zh_dyn("{n} designs, one planted effect", {"n": n_en}, {"n": n_zh})
+        d_blurb = zh_dyn("{n} well-known research designs were run on {full}. The first should find the effect that is planted. No effect has been built in for {rest}: what {show} is chance, or a side effect of the way the population is made.",
+                         {"n": n_en, "full": DM_FULL[0], "rest": rest[0], "show": rest[2]}, {"n": n_zh, "full": DM_FULL[1], "rest": rest[1], "show": rest[3]})
         designs = f"""    <section class="section" id="designs">
         <div class="container">
-            <h2 class="section-title">Four designs, one planted effect</h2>
-            <p class="blurb">Four well-known research designs were run on Datamark 1.0. The first should find the effect that is planted. No effect has been built in for the other three: what they show is chance, or a side effect of the way the population is made.</p>
+            <h2 class="section-title">{d_title}</h2>
+            <p class="blurb">{d_blurb}</p>
             <div class="sb-bench">
 {figs}            </div>
         </div>
@@ -3058,7 +3070,7 @@ def build_sandbox():
             <p class="blurb">The test of a sandbox is whether code written for the real registers runs on it. The code that builds the data of {K['papers']} papers in <a href="index.html">Beautiful Danish Data</a> was read line by line and checked against the files. It was read, not run. These checks were made on version 0.9, with 10,000 people, and have not been made again for this one.</p>
             <dl class="stats sb-stats sb-code">{kst}</dl>
             <p class="blurb">No script runs to its end yet. The usual first stop is a file from before {y0} or a variable under an older name. About half the conditions never fire, because the sandbox has no duplicates, no missing values and none of the odd codes that cleaning code is written for. The next versions work on these gaps.</p>
-            <p class="note">The reading of the code is imperfect: in a check of 101 sampled facts 94 were right, and about one in five of the cleaning steps in the code were missed. The <a href="{SB_REPORT}" target="_blank" rel="noopener">full report</a> has the tables, and the same four designs on version 0.6, averaged over 20 populations of 10,000 people built with other seeds.</p>
+            <p class="note">The reading of the code is imperfect: in a check of 101 sampled facts 94 were right, and about one in five of the cleaning steps in the code were missed. The <a href="{SB_REPORT}" target="_blank" rel="noopener">full report</a> has the tables, and four such designs on version 0.6, averaged over 20 populations of 10,000 people built with other seeds.</p>
         </div>
     </section>
 """
