@@ -38,6 +38,7 @@ import cancer_register as CAN   # and the cancer register
 import grades_register as GRA   # and the register of school grades
 import pensions_register as PEN # and the register of pension wealth
 import deaths_register as DEA   # and the causes of death
+import experience as EXP        # and the job variables added at the end of IDAN, IDAP and RAS
 import where as WHERE           # and the municipality every household lives in (the new geography)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -293,6 +294,7 @@ SCHEMA.update(CAN.SCHEMA)
 SCHEMA.update(GRA.SCHEMA)
 SCHEMA.update(PEN.SCHEMA)
 SCHEMA.update(DEA.SCHEMA)
+EXP.extend(SCHEMA)   # version 1.1: new variables go at the end of a register, so the columns before them stay as they were
 TEXT = MORE.TEXT | CAN.TEXT | GRA.TEXT | PEN.TEXT | DEA.TEXT | {"PNR", "DISCO08_LOEN_INDK", "FOEDREG_KODE", "IGINSTNR", "BESKST13", "MOR_ID", "FAR_ID", "AEGTE_ID", "E_FAELLE_ID", "CIVST", "ARBNR", "CVRNR", "LBNR", "TYPE_2008", "DISCO_KODE", "DISCO08_ALLE_INDK_13",
         "ATC", "ATC1", "ATC2", "ATC3", "ATC4"}
 DATES = MORE.DATES | CAN.DATES | GRA.DATES | PEN.DATES | DEA.DATES | {"FOED_DAG", "ALM_VFRA", "ERH_VFRA", "BOP_VFRA", "CIV_VFRA", "HF_VFRA", "IG_VFRA", "DODDATO", "EKSD"}
@@ -1804,6 +1806,7 @@ def main():
     GRA.after(sys.modules[__name__], files, MORE.rng(sys.modules[__name__], "grades", 18))
     PEN.after(sys.modules[__name__], files, MORE.rng(sys.modules[__name__], "pensions", 19))
     DEA.after(sys.modules[__name__], files, MORE.rng(sys.modules[__name__], "causes", 22))   # after CAN.after: it reads T_TUMOR; 20 and 21 are the numbers drawn again
+    EXP.after(sys.modules[__name__], files, MORE.rng(sys.modules[__name__], "experience", 23), MORE.rng(sys.modules[__name__], "hiring", 24))   # new columns only; it reads the monthly file BFL from disk
     checks(files)
     if PLANT:   # the answer key must be the wage already dealt for every man and every woman without a load
         assert KEYCHECK["men"] and KEYCHECK["women without a load"] and not KEYCHECK["differ"], f"answer key: {dict(KEYCHECK)}"
@@ -1812,6 +1815,7 @@ def main():
     GRA.checks(sys.modules[__name__], files)
     PEN.checks(sys.modules[__name__], files)
     DEA.checks(sys.modules[__name__], files)
+    EXP.checks(sys.modules[__name__], files)
     for name in files:                                            # the occupation codes of 2010 are not in the files before
         if name.startswith("AKM") and int(name[3:7]) < 2010:
             files[name] = [[r[0], r[1], r[3], r[4]] for r in files[name]]

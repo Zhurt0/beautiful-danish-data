@@ -15,9 +15,10 @@ codes before you sit at the research machine.
 
 File names inside the downloads, variables and codes are the same in both; the people are others, so never combine the two.
 
-The code in this folder is at version 1.1.0-dev, a version in preparation and not published. It adds one register to
-1.0.0, the causes of death (`DODSAASG`). The people are those of 1.0.0, and the CSV files of the other registers are the
-same byte for byte. The Stata files hold the same data but are not the same bytes, because their data label names the version.
+The code in this folder is at version 1.1.0-dev, a version in preparation and not published. It adds to 1.0.0 one
+register, the causes of death (`DODSAASG`), and ten job variables at the end of `IDAN`, `IDAP` and `RAS` (experience, ATP
+contributions, year of hiring, full time and others; see "How it is made"). The people are those of 1.0.0. The CSV files of
+the other registers are the same byte for byte, and in `IDAN`, `IDAP` and `RAS` every older column is. The Stata files hold the same data but are not the same bytes, because their data label names the version.
 
 ## Downloads
 
@@ -101,13 +102,13 @@ The text below calls it the sandbox. Do not use it to learn about Denmark. Resul
 | `BEF200712.csv` ... `BEF202512.csv` | Population, everyone living in the sandbox on 31 December | one per person |
 | `UDDA200809.csv` ... `UDDA202509.csv` | Highest completed education on 30 September | one per person with an education |
 | `IND200812.csv` ... `IND202512.csv` | Income in the calendar year and wealth on 31 December, people aged 15 or more | one per person |
-| `IDAN2008.csv` ... `IDAN2024.csv` | Jobs held in the year | one per job |
+| `IDAN2008.csv` ... `IDAN2024.csv` | Jobs held in the year; from 1.1 also the year of hiring and ATP contributions | one per job |
 | `IDAS2008.csv` ... `IDAS2023.csv` | Workplaces with employees in November | one per workplace |
-| `IDAP2008.csv` ... `IDAP2024.csv` | Share of the year unemployed, gross and net; sex, age in November and the year's wages | one per person |
+| `IDAP2008.csv` ... `IDAP2024.csv` | Share of the year unemployed, gross and net; sex, age in November and the year's wages; from 1.1 also work experience, ATP contributions and weeks unemployed | one per person |
 | `AKM200812.csv` ... `AKM202512.csv` | Labour-market status, occupation and industry | one per person |
 | `LMDB200812.csv` ... `LMDB202512.csv` | Prescriptions redeemed at a pharmacy | one per prescription |
 | `DOD2025.csv` | Deaths 2008 to 2025 | one per death |
-| `RAS200811.csv` ... `RAS202411.csv` | Labour-market status at the end of November | one per person for the main status, plus one per further job |
+| `RAS200811.csv` ... `RAS202411.csv` | Labour-market status at the end of November; from 1.1 also full time or part time | one per person for the main status, plus one per further job |
 | `BFL200812.csv` ... `BFL202512.csv` | Employee jobs month by month | one per job and calendar month |
 | `FIRM2008.csv` ... `FIRM2022.csv` | Firms | one per firm |
 | `KRSI200812.csv` ... `KRSI202512.csv` | Charges | one per charge |
@@ -250,6 +251,33 @@ Their published tables are downloaded by `fetch_more.py` into `calibration_more.
 employees, turnover and accounts by industry, size and legal form), STRAF40 (decisions by offence, age, sex and kind of
 decision) and DNRUDDKS (mortgage loans by kind of rate and instalments). The code lists they use are
 the value sets on Statistics Denmark's documentation pages, saved with each page's address in `more_codes.json`.
+
+Ten job variables (version 1.1) are added at the end of `IDAN` (`ANSAAR`, `ATP_BELOEB`), `IDAP` (`ERHVER`, `ERHVER79`, `ATPXX`,
+`LEDIGHED_BRUTTO`, `LEDIGHED_NETTO`, `SAMLET_BREDT_LOEN_BELOEB`) and `RAS` (`BREDT_LOENBELOEB`, `HELTID_32_KODE`) by `experience.py`,
+from what `fetch_experience.py` puts in `experience.json`. **From 2008 on nothing about them is drawn**: ATP contributions follow from the paid
+hours of each month in `BFL` by the statutory steps (39, 78 and 117 hours a month give a third, two thirds and all of 97.20
+kroner; from the month of the 16th birthday), a year's experience follows from the ATP contributions, the year of hiring from
+the workplace number, full time from the hours in November, and the rest are sums and conversions of variables that were there before.
+**What lies before 2008 is laid out (STYLISED).** Experience at the end of 2007 (`ERHVER`) and before 1980 (`ERHVER79`) has the
+published distribution. Who has much and who little comes from a year-by-year run through 1964 to 2007 with the published shares of employed and
+unemployed people by sex and age, the published deciles of ATP contributions, years since immigration for immigrants, and
+a lasting score that depends on the person's earnings potential and on chance. The hiring years of the main jobs of 2008 are drawn from
+the published ones. The sources are the tables that Statistics Denmark attaches to its pages on high-quality variables
+(`ERHVER`, `ERHVER79`, `ATPXX`, `ANSAAR`; https://www.dst.dk/da/TilSalg/data-til-forskning/generelt-om-data/dokumentation-af-data/hoejkvalitetsvariable)
+and StatBank tables RAS1Z, RAS3, RAS206 and FOLK1A (terms: https://www.dst.dk/da/presse/kildeangivelse; the figures here are our own calculations based on
+them). The ATP rates are cited from ATP's pages on virk.dk; every address is in `experience.json`.
+
+`check_additions.py` compares the full version with published numbers that are not used to make these variables: `tests_1_1.csv`, 145 tests
+with bands, written and committed before the code of the variables. (Most of the published numbers on experience had been seen before, in a trial of the
+rule.) Of the 48 tests of the job variables **10 pass and 38 miss**; 33 were expected to miss when the list was written, of which 28 do,
+and ten of the twelve called "at risk" miss too. What misses:
+- ATP: 46 to 49 per cent of people have contributions in 2008 to 2011, 0.4 to 0.9 points fewer than published, and too few of them small ones.
+- Experience: 71 to 72 per cent have some, 0.5 to 1.1 points too many; from 2009 on too few people have very little, and in every year too few have very much. The
+  medians of 2008 to 2010 pass. The share with experience before 1980 passes in all three years.
+- Year of hiring: 24 to 26 per cent of main jobs are new in 2009 to 2011 (published 27 to 31), and too few are older than 10 or 20 years.
+- Full time: 14 to 27 points too low.
+
+The other 97 tests are about variables that are not made yet. Nothing was changed because of a result.
 
 The cancer register (`T_TUMOR`) is not one of Statistics Denmark's registers: it belongs to the Danish Health Data
 Authority. `cancer_register.py` makes it from three public files of the authority, read by `fetch_cancer.py` into
@@ -472,6 +500,28 @@ script reached its end (`loop/DYNAMIC.md`).
   the 44 status codes are used. The people are those in `BEF` on 31 December without children born in December, so
   people who died in December are missing. Employment at the end of November is exactly that of `IDAN`, and wages and
   hours are `IDAN`'s; the real registers do not agree that neatly.
+- Experience (`ERHVER`, `ERHVER79` in `IDAP`): up to 2007 it is laid out, from 2008 it is lived. A result that rests on experience
+  before 2008 is a result about the recipe in `experience.py`. `ERHVER` never falls, because nobody leaves Denmark and returns;
+  in the real register it starts again at zero for them, and papers' code drops people whose experience falls. It drops nobody here.
+  The step from ATP contributions to a year's experience is a straight line up to a full year; Statistics Denmark does not publish
+  the exact conversion. The limit of 750 a year for people insured part time is not there. `ERHVER79` is empty for people born
+  before 1921 or after 1971, as the documentation defines it; the published counts suggest that some of them have 0 in the real
+  register, and which is not verified. The known impossible values of 16 years are not imitated.
+- `ATPXX`: a full year is 1,166 here, as in the published deciles of 2006 to 2011; in many earlier years it was 1,167, so code that asks for 1,167
+  or more finds only people with more than one job. Small contributions are too rare, because short jobs have too many hours in
+  Datamark. No published level was found for the years after 2011.
+- `ANSAAR`: nobody is hired in 2008, because every main job of 2008 lasts the whole year, so the file for 2008 has no tenure of 0 years and
+  the file for 2009 none of 1 year. Hiring years before 2008 are drawn, at the age of 15 or more, not before an immigrant's arrival, and
+  with no more than 1 + 2.5 times the years of experience as tenure (the 2.5 is set by hand and leaves room for part time). People who turn 15 in 2008 and have a job from 1 January get 2007 (782 in the full version, 81 in the quick one), at 14. The link to experience shortens the
+  tenures: 40 per cent of the main jobs of 2008 were taken in 2007, against 28 per cent of the published ones that were not taken in 2008 itself. Long tenures thin out in later years,
+  because people leave at a rate that does not depend on tenure. The value 0 (workplace unknown) does not occur. Statistics Denmark's list
+  gives no years for this variable; that it is there after 2011 is not verified.
+- `HELTID_32_KODE`: 50.5 per cent of employees are full time in 2022 (men 53.0, women 47.8), against 71.1 per cent (76.6 and 65.2)
+  published (StatBank RAS305), because paid
+  hours are too low in Datamark. The limit was not moved to hide that: the code would then contradict `BFL`. Use it to write the step, not to study full time.
+  It counts the hours in November of the jobs held on 30 November, so somebody who started during November counts as part time.
+- `LEDIGHED_BRUTTO` and `LEDIGHED_NETTO` are 52 times `ARLEDGR` over 1,000, the link that papers' code uses the other way
+  round; that Statistics Denmark computes them so, and that they have decimals, is not verified.
 - `BFL`: a job runs without breaks from its first day to its last, and wages and hours are spread evenly over its days,
   so every month looks alike. A job's months add up to its year in `IDAN` exactly, which Statistics Denmark does not
   promise for the real registers. Occupations are DISCO-08 in every year; the real registers use older codes before 2010. The broad wage is the narrow wage plus a share set by hand, and hours are imputed for 3
@@ -655,7 +705,9 @@ for and does not find (`sandbox/loop/gaps.csv`), where the variable is in Statis
 ## Versions
 
 - 1.1.0-dev (in preparation, not published): one more register, `DODSAASG` (causes of death, one file, deaths of 2008 to 2022).
-  Nothing in the other registers' CSV files changed; `variables.csv` has ten more lines. The Stata files have a new data label.
+  Ten job variables at the end of three registers: `ANSAAR` and `ATP_BELOEB` (`IDAN`); `ERHVER`, `ERHVER79`, `ATPXX`, `LEDIGHED_BRUTTO`,
+  `LEDIGHED_NETTO` and `SAMLET_BREDT_LOEN_BELOEB` (`IDAP`); `BREDT_LOENBELOEB` and `HELTID_32_KODE` (`RAS`). Code that reads a CSV file by
+  the number of the column still works. Nothing else in the CSV files changed; `variables.csv` has twenty more lines. The Stata files have a new data label.
 - 1.0.0: two sizes, Datamark 1.0 (100,000 people) and Datamark quick (10,000), as assets of a GitHub release and by
   group of registers. A child penalty is planted in Datamark 1.0 ("What is planted"). The new geography described under
   "Spread over Denmark". Every file changed: do not combine these files with those of 0.11.1. Compared with earlier versions somebody who
@@ -738,6 +790,7 @@ python3 sandbox/fetch_cancer.py <dir>  # the cancer register's documentation and
 python3 sandbox/fetch_grades.py        # the school grades: value sets and published means
 python3 sandbox/fetch_pensions.py      # pension wealth: value sets, the rules for the amounts and the published tables
 python3 sandbox/fetch_deaths.py <dir>  # causes of death: published tables, the groups and the codes (needs openpyxl, xlrd and pdftotext; it says which files <dir> has to hold)
+python3 sandbox/fetch_experience.py    # the job variables of 1.1: published tables of experience, ATP and hiring years
 ```
 
 **Datamark 1.0** (100,000 people, the child penalty planted; it took 15 minutes and 5.1 GiB of memory on the machine
