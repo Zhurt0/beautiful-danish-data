@@ -2,7 +2,8 @@
 #   source("datamark_stack.R"); bef <- datamark_stack("<folder>", "bef")                  # reads bef2008.dta ... or BEF200812.csv ...
 #   datamark_stack(folder, "bef", col = "befupdsourceyear", bef_date = "jan1")            # as older project views seem to carry it
 # col = name of the year column (default aar, the name in DST's own example programs). The years come from the file names.
-# Needs data.table, and haven for .dta. variables = the shipped variables.csv, needed for .csv (types). select = only these variables.
+# Needs data.table, and haven for .dta. variables = the shipped variables.csv, needed for .csv (types). select = only these variables;
+# a year that has none of them keeps its rows, with missing values.
 # bef_date = "jan1" adds one to the year: BEF200812 is 31 December 2008, which StatBank publishes as 1 January 2009.
 datamark_stack <- function(folder, register, col = "aar", years = NULL, bef_date = c("file", "jan1"),
                            format = c("dta", "csv"), variables = file.path(folder, "variables.csv"), select = NULL) {
@@ -25,12 +26,15 @@ datamark_stack <- function(folder, register, col = "aar", years = NULL, bef_date
       for (k in names(which(type[h] == "character"))) data.table::set(d, which(is.na(d[[k]])), k, "")
       data.table::setnames(d, tolower(names(d)))
     }
+    n <- nrow(d); year <- y[i] + as.integer(r == "bef" && bef_date == "jan1")
     if (!is.null(select)) d <- d[, intersect(tolower(select), names(d)), with = FALSE]
+    if (!ncol(d)) return(data.table::setnames(data.table::data.table(rep(year, n)), col))   # none of the selected variables is in this year: its rows stay, the values are missing
     if (col %in% names(d)) stop(f[i], " already has a column ", col)
-    d[, (col) := y[i] + as.integer(r == "bef" && bef_date == "jan1")]
+    d[, (col) := year]
     d
   }
   out <- data.table::rbindlist(lapply(seq_along(f), one), use.names = TRUE, fill = TRUE)   # fill: some variables are not in every year
+  if (!is.null(select) && ncol(out) == 1) stop("none of the variables ", paste(select, collapse = ", "), " is in the files of ", register, " asked for")
   data.table::setcolorder(out, c(setdiff(names(out), col), col))
   if ("pnr" %in% names(out)) data.table::setorderv(out, c("pnr", col)) else data.table::setorderv(out, col)
   out[]
