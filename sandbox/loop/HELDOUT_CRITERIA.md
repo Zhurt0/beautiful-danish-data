@@ -13,6 +13,8 @@ Marks. **(paper)**: read by me, with the PDF page of the copy named. **(computed
 - **No test statistic was computed.** I counted people only, so that the criteria are fixed without knowing how the town scores.
 - **Page numbers are PDF pages** of the copy named.
 
+- **Added 25 December 2026, jensen2026aer:** from version 1.1 the files have a cause-of-death register, `DODSAASG`. Its `D_STATDATO` was known from this paper's code when the register was designed, so a match on it does not count as a blind success. The variable is in because the official documentation recommends it for counts over time. The entries below are as written on 22 December.
+
 ## Summary
 
 | Paper | Core result | Class | Reason or sample |

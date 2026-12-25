@@ -34,7 +34,7 @@ def run(*args):
     return subprocess.run([sys.executable, os.path.join(HERE, "package.py"), *args], capture_output=True, text=True)
 
 
-def small(folder, people):
+def small(folder, people, version="9.9.9", without=()):
     """A made-up build with one person per row and one year per register, just enough for package.py: the CSVs, real Stata
     files, the sandbox.json that generate.py writes last and the stata_of.json that export_stata.py writes last."""
     import pandas as pd
@@ -51,11 +51,12 @@ def small(folder, people):
             mark()
     def mark():
         regs = [f for f in names(c, ".csv") if f[:-4] not in ("variables", "kom", "hfaudd_levels")]
-        json.dump({"version": "9.9.9", "seed": 1, "start": people, "n_files": len(regs), "name": "Datamark", "is_planted": False, "plant_note": "Nothing is planted.", "variant": "", "label": "small"}, open(meta, "w"))
-        json.dump({"version": "9.9.9", "seed": 1, "start": people, "csv": {f: hashlib.sha256(open(os.path.join(c, f), "rb").read()).hexdigest() for f in regs + ["kom.csv", "hfaudd_levels.csv", "variables.csv"]}}, open(os.path.join(s, P.MARK), "w"))
-    for r in P.GROUP_OF:
+        json.dump({"version": version, "seed": 1, "start": people, "n_files": len(regs), "name": "Datamark", "is_planted": False, "plant_note": "Nothing is planted.", "variant": "", "label": "small"}, open(meta, "w"))
+        json.dump({"version": version, "seed": 1, "start": people, "csv": {f: hashlib.sha256(open(os.path.join(c, f), "rb").read()).hexdigest() for f in regs + ["kom.csv", "hfaudd_levels.csv", "variables.csv"]}}, open(os.path.join(s, P.MARK), "w"))
+    regs_ = [r for r in P.GROUP_OF if r not in without]
+    for r in regs_:
         put(r, 2008, people, note=False)
-    open(os.path.join(c, "variables.csv"), "w").write("register,variable\n" + "".join(f"{r},{v}\n" for r in P.GROUP_OF for v in ["PNR", "KOM"] + ([date[r]] if r in date else [])))
+    open(os.path.join(c, "variables.csv"), "w").write("register,variable\n" + "".join(f"{r},{v}\n" for r in regs_ for v in ["PNR", "KOM"] + ([date[r]] if r in date else [])))
     open(os.path.join(c, "kom.csv"), "w").write("KOM,name\n101,Copenhagen\n")
     pd.DataFrame({"kom": ["101"], "name": ["Copenhagen"]}).to_stata(os.path.join(s, "kom.dta"), write_index=False, version=118)
     open(os.path.join(c, "hfaudd_levels.csv"), "w").write("HFAUDD,title\n1009,Grade 9\n")
@@ -147,6 +148,16 @@ def main():
     test("... 18 zips of one size and 2 of the other", Counter(z["size"] for z in m2["files"]) == {"1k": 18, "2k": 2})
     test("... and a size packed as one zip gives that zip", [z["group"] for z in P.zips_for(m2, ["IND"], "2k", "csv")] == ["all"])
     test("... and the one-file registers say what they cover", m2["sizes"]["1k"]["covers"]["DOD"] == {"variable": "DODDATO", "first": "2008-05-05", "last": "2008-05-05"})
+    c0, s0, _, m0 = small(os.path.join(made, "old"), 1000, "1.0.0", tuple(P.ADDED))     # a build of 1.0, before the later registers
+    r = run(c0, s0, os.path.join(made, "old_out"), "--meta", m0)
+    head = json.load(open(os.path.join(made, "old_out", "manifest.json"))) if r.returncode == 0 else {"registers": P.ADDED, "groups": {}}
+    test("a build of 1.0.0 without the registers added since is packed", not set(P.ADDED) & set(head["registers"]) and head["groups"]["health"] == {"what": "Prescriptions and cancer", "registers": ["LMDB", "T_TUMOR"], "requires": ["population"]}, r.stderr.strip()[-110:])
+    c0, s0, _, m0 = small(os.path.join(made, "short"), 1000, "1.1.0-dev", tuple(P.ADDED))
+    r = run(c0, s0, os.path.join(made, "short_out"), "--meta", m0)
+    test("... and a build of 1.1 without them is not", r.returncode != 0 and "no files for DODSAASG" in r.stderr, r.stderr.strip()[-110:])
+    c0, s0, _, m0 = small(os.path.join(made, "long"), 1000, "1.0.0")
+    r = run(c0, s0, os.path.join(made, "long_out"), "--meta", m0)
+    test("... nor a build of 1.0.0 with them", r.returncode != 0 and "came later" in r.stderr, r.stderr.strip()[-110:])
     test("nothing is left under a temporary name", not [f for f in names(two[0]) if f.endswith(".part")])
 
     def stops(name, why, *args, out=None, meta=v1):

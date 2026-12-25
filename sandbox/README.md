@@ -15,13 +15,17 @@ codes before you sit at the research machine.
 
 File names inside the downloads, variables and codes are the same in both; the people are others, so never combine the two.
 
+The code in this folder is at version 1.1.0-dev, a version in preparation and not published. It adds one register to
+1.0.0, the causes of death (`DODSAASG`). The people are those of 1.0.0, and the CSV files of the other registers are the
+same byte for byte. The Stata files hold the same data but are not the same bytes, because their data label names the version.
+
 ## Downloads
 
 The files are in the release `v1.0.0` on GitHub. An address is `https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.0.0/` followed by the name of the file:
 
 - `datamark-v1.0.0-<size>-<group>-<format>.zip`, with size `100k` or `10k`, format `stata` or `csv`, and group
   `population` (`BEF`, `DOD`, and the lists), `income` (`IND`), `jobs` (`IDAN`, `IDAP`, `IDAS`, `RAS`, `AKM`, `FIRM`),
-  `payroll` (`BFL`), `education` (`UDDA`, `UDFK`), `wealth` (`PENSFORM`, `REAL`), `health` (`LMDB`, `T_TUMOR`), `crime`
+  `payroll` (`BFL`), `education` (`UDDA`, `UDFK`), `wealth` (`PENSFORM`, `REAL`), `health` (`LMDB`, `T_TUMOR`; from 1.1 also `DODSAASG`), `crime`
   (`KRAN`, `KRSI`, `KRAF`, `KRKO`), or `all`. Every group needs `population` to add age, sex, municipality or family.
 - `datamark-v1.0.0-100k-answer-key.csv` and `datamark-v1.0.0-100k-planted_child_penalty.csv`: the answer to the planted
   effect, per mother and year and summed up. They are in no zip. In the first, `LOENMV_13` is what the mother earns and
@@ -112,6 +116,7 @@ The text below calls it the sandbox. Do not use it to learn about Denmark. Resul
 | `KRKO200812.csv` ... `KRKO202512.csv` | Further charges decided with a main case | one per further charge |
 | `REAL2012.csv` ... `REAL2025.csv` | Mortgage-credit loans | one per borrower and loan |
 | `T_TUMOR2025.csv` | The cancer register: tumours diagnosed 2008 to 2025 | one per tumour |
+| `DODSAASG2022.csv` (not in 1.0.0) | Causes of death: deaths of 2008 to 2022 | one per death, at most one per person |
 | `UDFK202607.csv` | Grades in primary and lower secondary school, school years 2007/2008 to 2024/2025 | one per pupil, school year, exam and kind of assessment |
 | `PENSFORM2014.csv` ... `PENSFORM2025.csv` | Pension wealth on 31 December, people aged 18 or more | one per pension scheme of a person at a provider |
 | `variables.csv` (`variables.dta`) | Every variable, Statistics Denmark's label and what the sandbox puts there | |
@@ -124,9 +129,17 @@ Every register comes as one file per year, as at Statistics Denmark. What differ
 a firm for the year (`BEF`, `IND`, `AKM`, `IDAP`, `UDDA`, `FIRM`), a job or a loan for the year (`IDAN`, `REAL`), a
 person's status at the end of November (`RAS`), a job in one calendar month (`BFL`), or a dated event (`LMDB`, `DOD`,
 `KRSI`, `KRAF`, `KRAN`, `T_TUMOR`), a grade (`UDFK`), or a pension scheme at the end of the year (`PENSFORM`). In the real registers `BEF` also comes quarterly; the sandbox writes only the file for
-December. `DOD`, `T_TUMOR` and `UDFK` are one file for all years. `UDFK202607` is the name of the real file at the end of 2026;
+December. `DOD`, `T_TUMOR`, `UDFK` and `DODSAASG` are one file for all years. `UDFK202607` is the name of the real file at the end of 2026;
 it changes with every delivery, so write it in one place in the code (in Stata the file is `udfk2026.dta`). The real cancer table is `t_tumor`, with no year in its name.
 `RAS`, `BFL`, `KRSI`, `KRAF`, `KRKO`, `REAL`, `T_TUMOR`, `UDFK` and `PENSFORM` have more than one row per person in a file.
+`DODSAASG2022` ends with the deaths of 2022, like the real file, which is closed (the register `DODSAARSAGER` takes over; it is
+not here). The year in the name is the last year in the file, so code that names an earlier delivery (`DODSAASG2017`) needs
+the year changed. The code of the two papers that were read for this register does not run unchanged
+here: both name earlier deliveries of `DODSAASG` and `DOD` and first open `DODSAARS2001`, the register of the
+deaths up to 2001, which is not here because no death in Datamark is that old; one also writes the cause in upper case,
+which a lower-case Stata file does not answer to, and one renames `ALDER_HAEND` in `DOD`, which is not here either. That the real file holds all its years together is inferred from its number of rows; no
+page says so. Merge it on `PNR` to `DOD` and keep the deaths without a match: those of 2023 to 2025, and 88 of the 15,154 deaths
+of 2008 to 2022 in the full version (9 of 1,523 in the quick one), have no row.
 `PENSFORM` starts in 2014, the first year of the real register; there is no file for 2008 to 2013. Its three bonus
 amounts (`ANDAKKRGUBLB`, `ANDKOLBONUSBLB`, `ANDSAEBONUSBLB`) are given per contract and repeated on every row of the
 contract, as in the real register: count them once per `PF_KTRAKNR_DST` and year, or use `PF_BONUS_DST` and `PF_FORMUE`, which can be summed.
@@ -243,6 +256,37 @@ Authority. `cancer_register.py` makes it from three public files of the authorit
 `cancer.json`: its documentation of the table `t_tumor` (variables, code lists and the ICD-10 codes in use, with the
 dates each code is valid) and its yearly reports "Nye kræfttilfælde i Danmark" for 2016 and 2024 (new cases by sex,
 group of cancers and year, 2007 to 2024, by age for 2024, and by primary site, with each site's ICD-10 codes).
+
+The causes of death (`DODSAASG`) are made by `deaths_register.py` from what `fetch_deaths.py` puts in `deaths.json`. How many
+die of each of 26 causes (the 24 groups of the register's A list, Covid-19, and cause not stated), by year, sex and age, is StatBank
+table DODA1 (as updated on 13 May 2026; it is revised every year). How they are spread over the 108 groups of the B list, by sex
+and five years, is StatBank table DODB1, with the ages that Eurostat's table hlth_cd_aro gives for 2011 to 2022. DODA1's open age
+band 85+ is split in three so that StatBank table DOD's deaths by age and DODA1's causes both hold, starting from
+Eurostat's pattern (STYLISED). The ICD-10 code inside a B group follows what the Danish Health Data Authority has published: the
+deaths by year in 93 categories, the most frequent codes, the unknown causes and the certificates checked by hand, for 2002
+to 2014. Five totals of StatBank table DOD1 split a few groups further. **All other codes are shared out by rule (STYLISED)**: cancers by primary site
+like the new cases, other categories by how many codes they have, and half of a category to the code that ends in 9, "not
+specified". So use the groups; do not study the finer codes. The codes that exist, the ICD-10 ranges of the A and B lists, the form of the code and the key from cause
+to manner of death are the authority's, which keeps the register.
+
+Sources of this register, all free to reuse with the source named: Statistics Denmark, StatBank tables DODA1, DODB1, DOD and DOD1
+(https://www.statistikbanken.dk/; terms: https://www.dst.dk/en/presse/kildeangivelse); Eurostat, table hlth_cd_aro
+(https://ec.europa.eu/eurostat/databrowser/view/hlth_cd_aro/default/table, accessed 25 December 2026; terms: https://ec.europa.eu/eurostat/help/copyright-notice);
+the Danish Health Data Authority (Sundhedsdatastyrelsen), workbook "Dødsårsager, 2002-2025", yearly report for 2019, documentation of the register, list of causes
+of death (http://www.medinfo.dk/daars/) and reports on new cancers (terms: https://www.esundhed.dk/Anvendelsesvilkaar). The figures here are our own
+calculations based on them; none of the three is responsible for the result.
+
+`check_deaths.py` compares the full version with 45 published numbers that are not used to make it: causes by age, mostly for
+2008 to 2010, and by region, from StatBank tables DOD1 and FOD507. **This is the second list.** An earlier version of the register,
+never published, took the finer codes from the WHO Mortality Database, whose terms do not allow that without written
+permission, and was tested against 46 numbers from DODB1 and Eurostat. The WHO data were taken out, those two tables went
+into the draw in their place, and a number that is used cannot be a test, so all 46 were given up. The new list and its bands follow a fixed rule and
+were committed before the new draw was written. 42 of the 45 pass. Three
+miss: too many die of cancer of the larynx, windpipe and lung at 85 and over (N5: 115, where 84 are expected and 107 is the limit) and too few of prostate cancer at that
+age (N10: 46, where 77 are expected and 55 is the limit), because the tumours in `T_TUMOR` decide who dies of which cancer; and too few of
+stroke at 85 and over in 2008 to 2010 (N24: 68, where 94 are expected and 70 is the limit), which is chance: 40 other draws on the same people
+give 90 on average. The same draws show one more flaw that this build happens to hide: ischaemic heart disease is about 17 per cent too
+common in Region Hovedstaden (N39), since the register knows no regions. Nothing was changed because of a result.
 
 The school grades (`UDFK`) are made by `grades_register.py` from what `fetch_grades.py` puts in `grades.json`: the value
 sets on Statistics Denmark's documentation pages, the mean grade of each exam from the notes of the Ministry of
@@ -545,6 +589,52 @@ script reached its end (`loop/DYNAMIC.md`).
   cancers the yearly report counts are there; the real table also holds basal cell skin cancer, carcinoma in situ and
   other tumours. The authority has announced a new data model for the register with new variable names; the sandbox
   follows the documentation of `t_tumor`.
+- `DODSAASG`: how many die of each group of causes follows the published numbers by year, sex and age, apart from chance.
+  Everything about who dies of what is set by hand (STYLISED):
+  - Who has a cause is drawn at random among the dead of the same year, sex and age band, except for cancer, Covid-19 and
+    childbirth. There is no link to prescriptions, education, income or region: someone who died of diabetes need not have
+    had insulin.
+  - Cancer goes first to the people who have a malignant tumour in `T_TUMOR` on the day they die, at a rate for each
+    site taken from the deaths by site. The cause is then a cancer of the tumour's primary site (the 73 sites of
+    the cancer reports), but the code inside the site is drawn anew, because `T_TUMOR` makes every code of a site equally likely:
+    with its own codes far too many people would die of cancer of the windpipe, of which the authority counts at most 5 deaths a year. So do not expect the code in `DODSAASG` to equal the one in `T_TUMOR`. When a cell of year, sex and age band has
+    more cancer deaths than people with such a tumour, the rest go to others. In the full version, of 4,370 cancer deaths:
+
+    | Nearest malignant tumour of the person in `T_TUMOR` | 2008-2012 | 2013-2017 | 2018-2022 |
+    |---|---|---|---|
+    | the same code | 199 | 299 | 377 |
+    | the same first three characters | 305 | 569 | 674 |
+    | another code of the same primary site | 53 | 128 | 137 |
+    | another code of the same B group | 0 | 0 | 0 |
+    | only another cancer | 5 | 5 | 4 |
+    | none | 927 | 461 | 227 |
+    | cancer deaths | 1,489 | 1,462 | 1,419 |
+
+    Two exceptions, set by hand too: someone whose only tumour is other skin cancer (C44) counts as having none once the
+    people with other tumours are used up, and someone with a secondary cancer (C77 to C79) dies of one of unknown origin (`C80`),
+    because a secondary cancer is not an underlying cause. In the quick version, where the cells are small, many more have no tumour or only C44
+    (221 of 442). The first years are as they should be, because `T_TUMOR` starts in 2008. The last are a flaw
+    of `T_TUMOR`, which draws every site six times as often for people who will soon die; for the same reason 82 per cent of
+    the dead with a malignant tumour other than C44 die of cancer. No published number was found to test the link.
+  - The start of the split of 85+, the ages of a group for which Eurostat has no line, `R999` by age (Eurostat's `R96` to `R99` less the certificates
+    not received), and every code without a published number (see "How it is made"). The codes inside a group have the same shares in all five years of a period.
+  - Covid-19 occurs only from 1 March 2020, a cause in pregnancy or childbirth only within 365 days of a birth (none
+    occurs), and nobody has died of a condition of the first weeks of life at age 0, because the only two infants who die
+    here are older than that. So the causes of infant deaths cannot be studied.
+  - `D_DODSDATO` is empty for someone who was found dead, as the authority's documentation says, and `D_STATDATO` has the
+    date; take the year from `D_STATDATO`. The people found dead are those whose drawn cause is `R989` ("causa ignota, found
+    dead"): 165 in the full version, 12 in the quick one. That nobody with another cause was found dead is set by hand; the real file may differ. The
+    National Archives' description of the years 2002 to 2011 says instead that the date found stands in `D_DODSDATO`. `D_STATDATO` is always `DODDATO` in `DOD` here.
+  - Not verified: that the file is cumulative; how the real file stores `C_LISTEA` and `C_LISTEB` (the values are those of
+    the official code sheet, the documentation gives a length that cannot hold them), so build groups from
+    `C_DODTILGRUNDL_ACME`; the group and the manner of Covid-19 deaths, taken from the documentation of the later register and from
+    the meaning of natural death; the last digit 9 of accidents, violence and influenza, which the authority's list prints with three characters; that every code was in force in every year (the list is today's); the codes of `C_REGION`. `C_DODSMAADE` is empty for causes from
+    `Y40` on (16 deaths in the full version), which the documented key does not cover.
+  - Ten of the real 41 variables are there. Left out: `C_SEX` (two official texts give different letters for women; use
+    `KOEN` in `BEF`), the groups of the 14 and 49 lists (no official ICD-10 ranges found), place of death (no published
+    numbers for 2008 to 2014 found), the causes on the certificate and the autopsy (no published numbers by cause), and
+    names without documented values.
+  - The papers' code differs in the case of the names: in the Stata file they are lower case, like everywhere else here.
 - Industry codes: jobs are spread over DB07's 19 sections as in the published table of employees; within a section
   every industry code is equally likely, so small industries have too many jobs and large ones too few. A workplace
   keeps its industry, and one large workplace is several per cent of the jobs of a build of 10,000, so a section can
@@ -564,6 +654,8 @@ for and does not find (`sandbox/loop/gaps.csv`), where the variable is in Statis
 
 ## Versions
 
+- 1.1.0-dev (in preparation, not published): one more register, `DODSAASG` (causes of death, one file, deaths of 2008 to 2022).
+  Nothing in the other registers' CSV files changed; `variables.csv` has ten more lines. The Stata files have a new data label.
 - 1.0.0: two sizes, Datamark 1.0 (100,000 people) and Datamark quick (10,000), as assets of a GitHub release and by
   group of registers. A child penalty is planted in Datamark 1.0 ("What is planted"). The new geography described under
   "Spread over Denmark". Every file changed: do not combine these files with those of 0.11.1. Compared with earlier versions somebody who
@@ -645,6 +737,7 @@ python3 sandbox/fetch_more.py          # the same for the registers added in 0.7
 python3 sandbox/fetch_cancer.py <dir>  # the cancer register's documentation and published counts (needs openpyxl and pdftotext)
 python3 sandbox/fetch_grades.py        # the school grades: value sets and published means
 python3 sandbox/fetch_pensions.py      # pension wealth: value sets, the rules for the amounts and the published tables
+python3 sandbox/fetch_deaths.py <dir>  # causes of death: published tables, the groups and the codes (needs openpyxl, xlrd and pdftotext; it says which files <dir> has to hold)
 ```
 
 **Datamark 1.0** (100,000 people, the child penalty planted; it took 15 minutes and 5.1 GiB of memory on the machine
@@ -662,7 +755,7 @@ DATAMARK_N=10000 python3 sandbox/generate.py       # sandbox/out-10k/, data/sand
 
 The first line a run prints says how many people and whether anything is planted. The effect is planted only in a build
 of 100,000, the size it was calibrated at. `DATAMARK_PLANT=0` leaves it out there and `DATAMARK_PLANT=1` plants it at
-another size, where nobody has judged it; in the repository the program refuses both, and any other size, so that a
+another size, where nobody has judged it (its data label then says "not calibrated"); in the repository the program refuses both, and any other size, so that a
 release build is not overwritten: use a copy without `.git`, where every build goes to `sandbox/out/`.
 
 The Stata files and the downloads (pandas needed for the first two):

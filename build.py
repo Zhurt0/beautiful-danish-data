@@ -2218,7 +2218,7 @@ SANDBOX = json.loads(_SB.read_text()) if _SB.exists() else None
 if SANDBOX:   # Datamark is a site of its own in datamark/ (DM_PAGES); the field guide links to it once
     NAV_MAIN.append(("sandbox.html", SB_NAME_NAV))
 SB_CODE = "https://github.com/Zhurt0/beautiful-danish-data/tree/main/sandbox"
-SB_COUNT = {8: "Eight", 9: "Nine", 10: "Ten", 11: "Eleven", 12: "Twelve", 13: "Thirteen", 14: "Fourteen", 15: "Fifteen", 16: "Sixteen", 17: "Seventeen", 18: "Eighteen", 19: "Nineteen", 20: "Twenty"}
+SB_COUNT = {8: "Eight", 9: "Nine", 10: "Ten", 11: "Eleven", 12: "Twelve", 13: "Thirteen", 14: "Fourteen", 15: "Fifteen", 16: "Sixteen", 17: "Seventeen", 18: "Eighteen", 19: "Nineteen", 20: "Twenty", 21: "Twenty-one", 22: "Twenty-two", 23: "Twenty-three"}
 # The names of the two versions (English, Chinese), and what a release build leaves for this page. All of it has to be of one
 # version; sandbox/README.md, "Run it", has the commands in order.
 DM_FULL, DM_QUICK = ("Datamark 1.0", "Datamark 1.0"), ("Datamark quick", "Datamark 快速版")

@@ -136,7 +136,7 @@ def check_fact(f, town):
     if op in ("load", "merge") and not var:
         yr = year_range(f["file_year"])
         lo, hi = town.sb.years[reg][0], town.sb.years[reg][-1]
-        if yr and reg != "DOD" and (yr[0] < lo or yr[1] > hi):
+        if yr and reg != "DOD" and (yr[0] < lo or yr[1] > hi):   # a paper that names an earlier delivery of a one-file register (DODSAASG2017) does stop: the name has to be changed
             return "file not found", f"{reg} asked for {f['file_year']}, sandbox has {lo}-{hi}"
         return "", ""
     keys = var.split() if (op.startswith("merge ") or op.startswith("isid") or "duplicates" in op) else [var]

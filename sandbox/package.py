@@ -98,9 +98,10 @@ GROUPS = {   # name: (what it holds, registers); every group but the first requi
     "payroll": ("Monthly pay records", ["BFL"]),
     "education": ("Highest completed education and school grades", ["UDDA", "UDFK"]),
     "wealth": ("Pension wealth and mortgage loans", ["PENSFORM", "REAL"]),
-    "health": ("Prescriptions and cancer", ["LMDB", "T_TUMOR"]),
+    "health": ("Prescriptions, cancer and causes of death", ["LMDB", "T_TUMOR", "DODSAASG"]),
     "crime": ("Reported offences, charges and decisions in criminal cases", ["KRAN", "KRSI", "KRAF", "KRKO"]),
 }
+ADDED = {"DODSAASG": ((1, 1), "Prescriptions and cancer")}   # registers that came after 1.0: (first version, what their group holds without them)
 BASE = "population"
 GROUP_OF = {r: g for g, (_, regs) in GROUPS.items() for r in regs}
 LISTS = {"csv": {"kom.csv", "hfaudd_levels.csv", "variables.csv"}, "stata": {"kom.dta", "hfaudd_levels.dta", "variables.dta"}}   # not registers; they go with the population
@@ -109,7 +110,7 @@ TRUTH = "planted_child_penalty.csv"       # what is planted, by years since the 
 LIMIT = 2 * 10 ** 9                       # bytes; a file of a GitHub release must stay under 2 GiB
 NEEDED = {"csv": {"kom.csv", "hfaudd_levels.csv", "variables.csv", "README.md"}, "stata": {"kom.dta", "hfaudd_levels.dta", "variables.dta"}}   # a build without them is not whole
 MARK = "stata_of.json"                    # export_stata.py: the CSVs the Stata folder was made of; read, not packed
-ONE_FILE = {"DOD": "DODDATO", "T_TUMOR": "D_DIAGNOSEDATO", "UDFK": "SKOLEAAR"}     # one file for all years, named after the last: the variable that dates a row
+ONE_FILE = {"DOD": "DODDATO", "T_TUMOR": "D_DIAGNOSEDATO", "UDFK": "SKOLEAAR", "DODSAASG": "D_STATDATO"}     # one file for all years, named after the last: the variable that dates a row
 EXT = {"csv": ".csv", "stata": ".dta"}
 STAMP = (2026, 1, 1, 0, 0, 0)             # as in generate.py and export_stata.py
 WARNING = "The sizes are different made-up people, and the quick version is not a part of the full one. Do not combine the two."
@@ -122,6 +123,16 @@ def stop(why):
 
 def size_tag(people):
     return f"{people // 1000}k" if people >= 1000 and people % 1000 == 0 else str(people)
+
+
+def groups_in(version):
+    """GROUPS as they are in a version ("1.0.0", "1.1.0-dev"), so that a build of an earlier one can still be packed."""
+    now = tuple(int(x) for x in version.split("-")[0].split(".")[:2])
+    out = {}
+    for g, (what, regs) in GROUPS.items():
+        later = [r for r in regs if r in ADDED and now < ADDED[r][0]]
+        out[g] = (ADDED[later[0]][1] if later else what, [r for r in regs if r not in later])
+    return out
 
 
 def scan(folder, fmt):
@@ -207,7 +218,7 @@ def span(path, variable):
 
 def readme(name, info, group, fmt, entries):
     regs = sorted({e["register"] for e in entries if e["register"]})
-    what = "every register" if group == "all" else GROUPS[group][0]
+    what = "every register" if group == "all" else info["groups"][group][0]
     lines = [f"{info['name']} {info['version']}, {info['size']}: made-up data on {info['people']:,} people. Nobody in these files exists.", info["plant_note"], "",
              f"{name}.zip: {what[0].lower() + what[1:]}.", f"Registers: {', '.join(regs)}.", ""]
     if group not in ("all", BASE):
@@ -305,7 +316,7 @@ def people(path):
         return Counter(r["KOM"] for r in csv.DictReader(fh))
 
 
-def registers_of(files):
+def registers_of(files, groups):
     """The index of registers: group, years, variables and the name of each year's file in both formats."""
     variables = {}
     path = next((e["path"] for e in files["csv"] if e["file"] == "variables.csv"), None)
@@ -340,9 +351,12 @@ def registers_of(files):
         if set(years) != set(d["variables"]):
             stop(f"{r}: variables.csv and the files do not have the same variables: {sorted(set(years) ^ set(d['variables']))}")
         d["not_every_year"] = {v: years[v] for v in d["variables"] if len(years[v]) < len(d["years"])}
-    gone = sorted(set(GROUP_OF) - set(index))
+    want = {r for _, regs in groups.values() for r in regs}
+    gone, early = sorted(want - set(index)), sorted(set(index) - want)
     if gone:
         stop(f"no files for {', '.join(gone)}")
+    if early:
+        stop(f"{', '.join(early)} came later than the version of this build")
     return dict(sorted(index.items()))
 
 
@@ -392,7 +406,8 @@ def package(csv_dir, stata_dir, out, version=None, seed=None, all_in_one=False, 
         stop(f"{about} is not there, so these files are not a finished build (generate.py writes it last); build again, or give --meta")
     S = json.load(open(about, encoding="utf-8"))
     files = {"csv": scan(csv_dir, "csv"), "stata": scan(stata_dir, "stata")}
-    index = registers_of(files)
+    has = groups_in(S["version"])
+    index = registers_of(files, has)
     bef = sorted((e for e in files["csv"] if e["register"] == "BEF"), key=lambda e: e["year"])
     start, end = people(bef[0]["path"]), people(bef[-1]["path"])
     n = sum(start.values())
@@ -430,7 +445,7 @@ def package(csv_dir, stata_dir, out, version=None, seed=None, all_in_one=False, 
         stop(f"{about} does not say whether an effect is planted; it is of an older generator")
     if S["is_planted"] != os.path.exists(os.path.join(csv_dir, TRUTH)):
         stop(f"{about} says planted: {S['is_planted']}, and {TRUTH} in the CSV folder says otherwise")
-    info = {"version": version, "size": size, "people": n, "base_url": base_url, "name": S["name"], "plant_note": S["plant_note"],
+    info = {"version": version, "size": size, "people": n, "base_url": base_url, "name": S["name"], "plant_note": S["plant_note"], "groups": has,
             "stem": f"datamark-v{version}-{size}" + (f"-{S['variant']}" if S["variant"] else "")}
     todo = []
     for fmt in EXT:
@@ -461,7 +476,7 @@ def package(csv_dir, stata_dir, out, version=None, seed=None, all_in_one=False, 
         big = [z["name"] for z in made + others if z["bytes"] >= LIMIT]
         if big:
             stop(f"too large for a release (2 GB): {big}")
-        covers = {r: span(next(e["path"] for e in files["csv"] if e["register"] == r), v) for r, v in sorted(ONE_FILE.items())}
+        covers = {r: span(next(e["path"] for e in files["csv"] if e["register"] == r), v) for r, v in sorted(ONE_FILE.items()) if r in index}
     except BaseException:
         for f in os.listdir(out):
             if f.endswith((".zip.part", ".csv.part")) and not f.startswith("."):
@@ -475,7 +490,7 @@ def package(csv_dir, stata_dir, out, version=None, seed=None, all_in_one=False, 
                                     "municipalities": {"start": codes(start), "end": codes(end)}}}
     order = [*GROUPS, "all"]
     manifest = {**head, "sizes": dict(sorted(sizes.items(), key=lambda s: s[1]["people_at_start"])),
-                "groups": {g: {"what": what, "registers": regs, "requires": [] if g == BASE else [BASE]} for g, (what, regs) in GROUPS.items()},
+                "groups": {g: {"what": what, "registers": regs, "requires": [] if g == BASE else [BASE]} for g, (what, regs) in has.items()},
                 "registers": index,
                 "files": sorted(old["files"] + made, key=lambda z: (sizes[z["size"]]["people_at_start"], order.index(z["group"]), z["format"])),
                 "other_files": sorted(old["other_files"] + others, key=lambda z: (sizes[z["size"]]["people_at_start"], z["name"]))}

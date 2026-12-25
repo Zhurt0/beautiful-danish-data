@@ -37,13 +37,14 @@ import more_registers as MORE   # the registers added in version 0.7
 import cancer_register as CAN   # and the cancer register
 import grades_register as GRA   # and the register of school grades
 import pensions_register as PEN # and the register of pension wealth
+import deaths_register as DEA   # and the causes of death
 import where as WHERE           # and the municipality every household lives in (the new geography)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 OUT = os.path.join(HERE, "out")   # the folder of the CSV files; while a build runs, main() points this at out.part, and out is replaced only by a finished build
 C = json.load(open(os.path.join(HERE, "calibration.json")))
-VERSION, N0, SEED = "1.0.0", 100_000, 20080101   # Datamark 1.0; other scripts read this line by pattern
+VERSION, N0, SEED = "1.1.0-dev", 100_000, 20080101   # after Datamark 1.0; other scripts read this line by pattern
 N_OWN = N0   # the size the files in the repository are built at
 try:
     N0 = int(os.environ.get("DATAMARK_N") or N0)   # the size can be set from outside
@@ -115,7 +116,7 @@ if PLANT:   # the child penalty (Kleven, Landais and Søgaard 2019): the three n
 # not planted as its size normally is, so that two downloads of one name never differ in this.
 SIZE = f"{N0 // 1000}k" if N0 % 1000 == 0 else str(N0)
 NAME = "Datamark quick" if N0 == N_QUICK else "Datamark"
-LABEL = f"{NAME} {VERSION}, {SIZE}, made-up: " + ("child penalty PLANTED (Kleven et al. 2019)" if PLANT else "nothing planted")
+LABEL = f"{NAME} {VERSION}, {SIZE}, made-up: " + ("nothing planted" if not PLANT else "child penalty PLANTED (Kleven et al. 2019)" if PLANT_FITS else "child penalty PLANTED, not calibrated")
 VARIANT = "" if PLANT == PLANT_FITS else "planted" if PLANT else "not-planted"
 if PLANT:
     PLANT_NOTE = (f"One effect is planted in these files on purpose: a child penalty in earnings, after {PLANTED['kappa']['citation']}, doi:{PLANTED['kappa']['doi']}. "
@@ -291,9 +292,10 @@ SCHEMA.update(MORE.SCHEMA)
 SCHEMA.update(CAN.SCHEMA)
 SCHEMA.update(GRA.SCHEMA)
 SCHEMA.update(PEN.SCHEMA)
-TEXT = MORE.TEXT | CAN.TEXT | GRA.TEXT | PEN.TEXT | {"PNR", "DISCO08_LOEN_INDK", "FOEDREG_KODE", "IGINSTNR", "BESKST13", "MOR_ID", "FAR_ID", "AEGTE_ID", "E_FAELLE_ID", "CIVST", "ARBNR", "CVRNR", "LBNR", "TYPE_2008", "DISCO_KODE", "DISCO08_ALLE_INDK_13",
+SCHEMA.update(DEA.SCHEMA)
+TEXT = MORE.TEXT | CAN.TEXT | GRA.TEXT | PEN.TEXT | DEA.TEXT | {"PNR", "DISCO08_LOEN_INDK", "FOEDREG_KODE", "IGINSTNR", "BESKST13", "MOR_ID", "FAR_ID", "AEGTE_ID", "E_FAELLE_ID", "CIVST", "ARBNR", "CVRNR", "LBNR", "TYPE_2008", "DISCO_KODE", "DISCO08_ALLE_INDK_13",
         "ATC", "ATC1", "ATC2", "ATC3", "ATC4"}
-DATES = MORE.DATES | CAN.DATES | GRA.DATES | PEN.DATES | {"FOED_DAG", "ALM_VFRA", "ERH_VFRA", "BOP_VFRA", "CIV_VFRA", "HF_VFRA", "IG_VFRA", "DODDATO", "EKSD"}
+DATES = MORE.DATES | CAN.DATES | GRA.DATES | PEN.DATES | DEA.DATES | {"FOED_DAG", "ALM_VFRA", "ERH_VFRA", "BOP_VFRA", "CIV_VFRA", "HF_VFRA", "IG_VFRA", "DODDATO", "EKSD"}
 MIXED = {"KOM": "number here; about as many papers treat it as text", "FAMILIE_ID": "number here; some papers destring it",
          "UDD": "number here; one paper compares it with text", "LBNR": "text here; one paper compares it with a number",
          "E_FAELLE_ID": "text here; one paper compares it with a number", "AEGTE_ID": "text here, as the papers that destring it imply"}
@@ -1801,6 +1803,7 @@ def main():
     CAN.after(sys.modules[__name__], files, MORE.rng(sys.modules[__name__], "cancer", 15))
     GRA.after(sys.modules[__name__], files, MORE.rng(sys.modules[__name__], "grades", 18))
     PEN.after(sys.modules[__name__], files, MORE.rng(sys.modules[__name__], "pensions", 19))
+    DEA.after(sys.modules[__name__], files, MORE.rng(sys.modules[__name__], "causes", 22))   # after CAN.after: it reads T_TUMOR; 20 and 21 are the numbers drawn again
     checks(files)
     if PLANT:   # the answer key must be the wage already dealt for every man and every woman without a load
         assert KEYCHECK["men"] and KEYCHECK["women without a load"] and not KEYCHECK["differ"], f"answer key: {dict(KEYCHECK)}"
@@ -1808,6 +1811,7 @@ def main():
     CAN.checks(sys.modules[__name__], files, files[f"T_TUMOR{Y1}"])
     GRA.checks(sys.modules[__name__], files)
     PEN.checks(sys.modules[__name__], files)
+    DEA.checks(sys.modules[__name__], files)
     for name in files:                                            # the occupation codes of 2010 are not in the files before
         if name.startswith("AKM") and int(name[3:7]) < 2010:
             files[name] = [[r[0], r[1], r[3], r[4]] for r in files[name]]
@@ -2041,7 +2045,7 @@ def summary(files, living, zpath, conf=None, truth=None, about=None):
     S = {"name": NAME, "version": VERSION, "size": SIZE, "label": LABEL, "is_planted": PLANT, "plant_note": PLANT_NOTE, "variant": VARIANT,
          "working_files": {"dashboard": os.path.basename(WORK) + "-dashboard.csv", "answer_key": os.path.basename(WORK) + "-answer-key.csv" if PLANT else None},
          "seed": SEED, "start": N0, "years": [Y0, Y1], "people_ever": len(ALL), "zip_mb": round(os.path.getsize(zpath) / 1e6, 1),
-         "rows": {k: sum(len(v) for n, v in files.items() if n.startswith(k)) + sum(n_ for n, n_ in BIG.items() if n.startswith(k)) for k in SCHEMA},
+         "rows": {k: sum(len(v) for n, v in files.items() if name_of(n)[0] == k) + sum(n_ for n, n_ in BIG.items() if name_of(n)[0] == k) for k in SCHEMA},
          "n_files": len(files) + len(BIG),
          "tables": {**C["tables"], **MORE.M["tables"]}, "retrieved": C["retrieved"], "conformance": conf, "types": {v[0]: kind(v[0]) for d in SCHEMA.values() for v in d[3]},
          "by_year": [{"year": y, **{k: LOG[y][k] for k in ("population", "births", "deaths", "weddings", "divorces", "moved_in_together", "moved_apart", "left_home", "moves", "job_changes", "workplaces", "prescriptions")}}
