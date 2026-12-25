@@ -40,5 +40,12 @@ cat(files, "yearly files\n")
 s <- datamark_stack(a[2], "bef", col = "befupdsourceyear", years = 2010:2012, bef_date = "jan1")     # the options
 stopifnot(identical(sort(unique(s$befupdsourceyear)), 2011:2013), names(s)[ncol(s)] == "befupdsourceyear")
 s <- datamark_stack(a[2], "ind", years = 2010, select = c("PNR", "LOENMV_13")); stopifnot(identical(names(s), c("pnr", "loenmv_13", "aar")))
+# select = only variables that one of the years does not have (QPENSNY ends in 2013): that year keeps all its rows, with missing values
+rows <- vapply(2013:2014, function(k) nrow(haven::read_dta(file.path(a[2], paste0("ind", k, ".dta")), col_select = "pnr")), 0L)
+for (fmt in c("dta", "csv")) for (sel in list("QPENSNY", c("PNR", "QPENSNY"))) {
+  s <- datamark_stack(if (fmt == "dta") a[2] else a[3], "ind", years = 2013:2014, select = sel, format = fmt)
+  stopifnot(identical(names(s), c(tolower(sel), "aar")), identical(as.integer(table(factor(s$aar, 2013:2014))), rows), all(is.na(s[aar == 2014]$qpensny)), !anyNA(s[aar == 2013]$qpensny))
+}
+stopifnot(inherits(try(datamark_stack(a[2], "ind", years = 2014, select = "QPENSNY"), silent = TRUE), "try-error"))      # in none of the files asked for
 stopifnot(inherits(try(datamark_stack(a[2], "nothing"), silent = TRUE), "try-error"))
 cat("all tests pass\n")
