@@ -190,6 +190,7 @@ def dm_nav(active):
 DM_FOOTER = f"""    <footer>
         <div class="container">
             <p>Datamark is made by <a href="{HOME}">Rentian Zhu</a>, Copenhagen Business School. It grew out of <a href="index.html">Beautiful Danish Data</a>, a field guide to economics published with Danish administrative data. The code is on <a href="https://github.com/Zhurt0/beautiful-danish-data/tree/main/sandbox" target="_blank" rel="noopener">GitHub</a>.</p>
+            <p>AI tokens and funding were supported by Moira Daly and Anders Humlum.</p>
         </div>
     </footer>
 </body>
