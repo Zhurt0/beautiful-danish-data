@@ -39,6 +39,7 @@ import grades_register as GRA   # and the register of school grades
 import pensions_register as PEN # and the register of pension wealth
 import deaths_register as DEA   # and the causes of death
 import experience as EXP        # and the job variables added at the end of IDAN, IDAP and RAS
+import income_parts as INP      # and the parts of income added at the end of IND
 import where as WHERE           # and the municipality every household lives in (the new geography)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -210,7 +211,7 @@ SCHEMA = {
         ("PERSONINDK", "Personindkomst i alt uden formueindkomst, og før fradrag af arbejdsmarkedsbidrag og særlig pensionsbidrag.", "Personal income without capital income. Here ERHVERVSINDK_13 + OFF_OVERFORSEL_13 + PRIVAT_PENSION_13, the documented sum from 2014 without its residual income (RESUINK_13), which the sandbox does not have."),
         ("INDESTPI", "Indestående i pengeinstitutter mv., kursværdi af obligationer og pantebreve i depot pr. 31. december", "Bank deposits, bonds and mortgage deeds together: BANKAKT + OBLAKT + PANTAKT, as documented from 2013."),
         ("RESUINK_13", "Restindkomst inkl. børnebidrag", "Residual income: PERINDKIALT_13 less earnings, public transfers, private pensions and gross capital income, as documented. Always 0 here, because the sandbox's total has no other income."),
-        ("BRUTTO", "Skattepligtig bruttoindkomst før fradrag", "Old gross income, up to 2013 only. Equal to PERINDKIALT_13 here; the real variable leaves out share income and tax-free income, which the sandbox does not separate.", (None, 2013)),
+        ("BRUTTO", "Skattepligtig bruttoindkomst før fradrag", "Old gross income, up to 2013 only. Equal to PERINDKIALT_13 here. The real variable leaves out share income and tax-free income: adding AKTIEINDK to it counts share income twice here.", (None, 2013)),
         ("PERINDKIALT", "Personindkomst i alt ekskl. beregnet lejeværdi af egen bolig og før fradrag af renteudgifter", "Old total income, up to 2013 only. Equal to PERINDKIALT_13 here; in the real register the two differ by business interest, the green cheque and repaid benefits.", (None, 2013)),
         ("ERHVERVSINDK_GL", "Erhvervsindkomst, løn og nettooverskud af selvstændig virksomhed", "Old earnings, up to 2013 only: LOENMV + NETOVSKUD_GL, as documented. Equal to ERHVERVSINDK_13 here.", (None, 2013)),
         ("NETOVSKUD_GL", "Nettooverskud af selvstændig virksomhed før kapitalindtægter og udgifter", "Old profit from self-employment, up to 2013 only. Equal to NETOVSKUD_13 here: the sandbox has no capital income or interest in a business.", (None, 2013)),
@@ -295,7 +296,8 @@ SCHEMA.update(GRA.SCHEMA)
 SCHEMA.update(PEN.SCHEMA)
 SCHEMA.update(DEA.SCHEMA)
 EXP.extend(SCHEMA)   # version 1.1: new variables go at the end of a register, so the columns before them stay as they were
-TEXT = MORE.TEXT | CAN.TEXT | GRA.TEXT | PEN.TEXT | DEA.TEXT | {"PNR", "DISCO08_LOEN_INDK", "FOEDREG_KODE", "IGINSTNR", "BESKST13", "MOR_ID", "FAR_ID", "AEGTE_ID", "E_FAELLE_ID", "CIVST", "ARBNR", "CVRNR", "LBNR", "TYPE_2008", "DISCO_KODE", "DISCO08_ALLE_INDK_13",
+INP.extend(SCHEMA)
+TEXT = MORE.TEXT | CAN.TEXT | GRA.TEXT | PEN.TEXT | DEA.TEXT | INP.TEXT | {"PNR", "DISCO08_LOEN_INDK", "FOEDREG_KODE", "IGINSTNR", "BESKST13", "MOR_ID", "FAR_ID", "AEGTE_ID", "E_FAELLE_ID", "CIVST", "ARBNR", "CVRNR", "LBNR", "TYPE_2008", "DISCO_KODE", "DISCO08_ALLE_INDK_13",
         "ATC", "ATC1", "ATC2", "ATC3", "ATC4"}
 DATES = MORE.DATES | CAN.DATES | GRA.DATES | PEN.DATES | DEA.DATES | {"FOED_DAG", "ALM_VFRA", "ERH_VFRA", "BOP_VFRA", "CIV_VFRA", "HF_VFRA", "IG_VFRA", "DODDATO", "EKSD"}
 MIXED = {"KOM": "number here; about as many papers treat it as text", "FAMILIE_ID": "number here; some papers destring it",
@@ -1096,7 +1098,7 @@ def ind(y, living):
         if p.age(y) >= 15:
             cells[(p.sex, g5(p.age(y)))].append(p)
     rows, done = [], []
-    cols = [v[0] for v in SCHEMA["IND"][3][1:] if in_file(v, y) and v[0] not in PARTS]
+    cols = [v[0] for v in SCHEMA["IND"][3][1:] if in_file(v, y) and v[0] not in PARTS and v[0] not in INP.NEW]   # INP.after adds those at the end
     for (sex, g), L in cells.items():
         cal = C["income"][str(y)][SX[sex]][g]
         v = {p.pnr: dict.fromkeys(INC, 0) for p in L}
@@ -1807,6 +1809,7 @@ def main():
     PEN.after(sys.modules[__name__], files, MORE.rng(sys.modules[__name__], "pensions", 19))
     DEA.after(sys.modules[__name__], files, MORE.rng(sys.modules[__name__], "causes", 22))   # after CAN.after: it reads T_TUMOR; 20 and 21 are the numbers drawn again
     EXP.after(sys.modules[__name__], files, MORE.rng(sys.modules[__name__], "experience", 23), MORE.rng(sys.modules[__name__], "hiring", 24))   # new columns only; it reads the monthly file BFL from disk
+    INP.after(sys.modules[__name__], files, MORE.rng(sys.modules[__name__], "income", 25), MORE.rng(sys.modules[__name__], "benefits", 26))   # after EXP.after and PEN.after: it reads ATPXX and PENSFORM
     checks(files)
     if PLANT:   # the answer key must be the wage already dealt for every man and every woman without a load
         assert KEYCHECK["men"] and KEYCHECK["women without a load"] and not KEYCHECK["differ"], f"answer key: {dict(KEYCHECK)}"
@@ -1816,6 +1819,7 @@ def main():
     PEN.checks(sys.modules[__name__], files)
     DEA.checks(sys.modules[__name__], files)
     EXP.checks(sys.modules[__name__], files)
+    INP.checks(sys.modules[__name__], files)
     for name in files:                                            # the occupation codes of 2010 are not in the files before
         if name.startswith("AKM") and int(name[3:7]) < 2010:
             files[name] = [[r[0], r[1], r[3], r[4]] for r in files[name]]

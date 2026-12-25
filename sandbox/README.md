@@ -16,9 +16,10 @@ codes before you sit at the research machine.
 File names inside the downloads, variables and codes are the same in both; the people are others, so never combine the two.
 
 The code in this folder is at version 1.1.0-dev, a version in preparation and not published. It adds to 1.0.0 one
-register, the causes of death (`DODSAASG`), and ten job variables at the end of `IDAN`, `IDAP` and `RAS` (experience, ATP
-contributions, year of hiring, full time and others; see "How it is made"). The people are those of 1.0.0. The CSV files of
-the other registers are the same byte for byte, and in `IDAN`, `IDAP` and `RAS` every older column is. The Stata files hold the same data but are not the same bytes, because their data label names the version.
+register, the causes of death (`DODSAASG`), ten job variables at the end of `IDAN`, `IDAP` and `RAS` (experience, ATP
+contributions, year of hiring, full time and others) and 25 income variables at the end of `IND` (the kinds of pensions, benefits
+and interest, share income, the labour market contribution and taxable income; see "How it is made"). The people are those of 1.0.0. The CSV files of
+the other registers are the same byte for byte, and in `IDAN`, `IDAP`, `RAS` and `IND` every older column is. The Stata files hold the same data but are not the same bytes, because their data label names the version.
 
 ## Downloads
 
@@ -101,7 +102,7 @@ The text below calls it the sandbox. Do not use it to learn about Denmark. Resul
 |---|---|---|
 | `BEF200712.csv` ... `BEF202512.csv` | Population, everyone living in the sandbox on 31 December | one per person |
 | `UDDA200809.csv` ... `UDDA202509.csv` | Highest completed education on 30 September | one per person with an education |
-| `IND200812.csv` ... `IND202512.csv` | Income in the calendar year and wealth on 31 December, people aged 15 or more | one per person |
+| `IND200812.csv` ... `IND202512.csv` | Income in the calendar year and wealth on 31 December, people aged 15 or more; from 1.1 also the kinds of pensions, benefits and interest, share income and taxable income | one per person |
 | `IDAN2008.csv` ... `IDAN2024.csv` | Jobs held in the year; from 1.1 also the year of hiring and ATP contributions | one per job |
 | `IDAS2008.csv` ... `IDAS2023.csv` | Workplaces with employees in November | one per workplace |
 | `IDAP2008.csv` ... `IDAP2024.csv` | Share of the year unemployed, gross and net; sex, age in November and the year's wages; from 1.1 also work experience, ATP contributions and weeks unemployed | one per person |
@@ -267,6 +268,26 @@ the published ones. The sources are the tables that Statistics Denmark attaches 
 and StatBank tables RAS1Z, RAS3, RAS206 and FOLK1A (terms: https://www.dst.dk/da/presse/kildeangivelse; the figures here are our own calculations based on
 them). The ATP rates are cited from ATP's pages on virk.dk; every address is in `experience.json`.
 
+Twenty-five income variables (version 1.1) are added at the end of `IND` by `income_parts.py`, from what `fetch_income_parts.py` puts in
+`income_parts.json`. They split sums the file already has, or are worked out from them, so the sums hold to the krone:
+- `FORMUEINDK_BRUTTO` = `QRENTIND` (interest received) + `AKTIEINDK` (share income). A shareholder's interest is the person's deposits and bonds times
+  one rate a year; people without shares have only interest. `RENTEINDK` (to 2013) equals `QRENTIND`.
+- `RENTUDGPR` = `RENTUPRI` (mortgages) + `RUDGBANK` (banks) + `RENTUDIO` (other), shared out by the person's own debts and the published average rates.
+- `PRIVAT_PENSION_13` = `QTILPENS` (ATP) + `QTJPENS` (civil servants) + `QANDPENS` (the rest). The number of people with the first two and their averages are
+  the published ones by sex and age, and both last: nobody loses a civil servant's pension. `QPENSPRI` equals `QANDPENS`.
+- `DAGPENGE_KONTANT_13` holds `ARBLHUMV` (unemployment benefit; `ARBLHU` is equal to it), `KONTHJ` (cash benefit), `ADAGP` and `BDAGP` (sickness and parental benefit, the
+  latter to the self-employed) and a rest. They follow the unemployment, births and status the person already has; whether somebody
+  is insured against unemployment follows one draw for life against the published share of the year.
+- `OFFPENS_EFTERLON_13` = `QPENSNY` (to 2013) + `EFTLOEN`. `BESKST02` (to 2013) is `BESKST13` of `AKM`. `ATPSAML` is `ATPXX` of `IDAP` at the A rate.
+- `SLUTBID` is 8 per cent of earnings, `FRADRAGBES` the employment allowance by the year's rate and maximum, `LIGNFRDP` all deductions.
+  `PERINDKP` + `KAPINDKP` - `LIGNFRDP` = `QSPLINDK`, taxable income.
+
+**Who has which kind is laid out (STYLISED)**; every choice is listed at the top of `income_parts.py` and marked in `variables.csv`. An amount can never be more than the sum it is
+part of. So the largest drawn amount goes to the person with the most to split; in a trial without that, two fifths of the money for sickness and parental benefit was lost.
+The sources are StatBank tables INDKP201 (incomes), AUL01 (unemployment), MPK18 (average interest rates, compiled by Danmarks Nationalbank) and PSKAT2 (income and deductions at
+assessment), from https://www.statistikbanken.dk/ (terms: https://www.dst.dk/da/presse/kildeangivelse; the figures here are our own calculations based on them). The rates and
+maxima of the employment allowance are cited from the tax ministry's pages (svmn.dk) and the ATP rates from ATP's; every address is in `income_parts.json`.
+
 `check_additions.py` compares the full version with published numbers that are not used to make these variables: `tests_1_1.csv`, 145 tests
 with bands, written and committed before the code of the variables. (Most of the published numbers on experience had been seen before, in a trial of the
 rule.) Of the 48 tests of the job variables **10 pass and 38 miss**; 33 were expected to miss when the list was written, of which 28 do,
@@ -277,7 +298,17 @@ and ten of the twelve called "at risk" miss too. What misses:
 - Year of hiring: 24 to 26 per cent of main jobs are new in 2009 to 2011 (published 27 to 31), and too few are older than 10 or 20 years.
 - Full time: 14 to 27 points too low.
 
-The other 97 tests are about variables that are not made yet. Nothing was changed because of a result.
+Of the 93 tests of the income variables, which are about 2010, 2016 and 2022, **14 pass and 79 miss**; 18 were expected to miss when the list was written, of which 16 do,
+and 63 of the 75 called "at risk" miss too. The bands are narrow (often half a point). The averages are not tested, because most of them are in the draw; they
+fit better than the spread. What misses:
+- `QANDPENS`: all 12. Too many have it (16 to 22 per cent, published 11 to 16), many of them small amounts, because many former civil servants (19 per cent of them in 2008, 84 in 2025) and many people with a pension from ATP have something left over.
+- `QTJPENS` and `QTILPENS`: all 12. The spread is too narrow: 80 to 89 per cent of people lie at or below the published third quartile. The averages run from 15 per cent too low (civil servants, 2008) to 3 per cent too high.
+- `ARBLHUMV`: the number of people passes in 2010 and is 0.3 to 0.8 points too low in 2016 and 2022; the amounts are too small. `KONTHJ`: too few large amounts, and the number of people passes only for men in 2016 and 2022. Sickness and parental benefit: slightly too few large amounts.
+- `QRENTIND` and `AKTIEINDK`: all 17. Too few people have interest in 2010 and 2016, and too many share income, because small losses of people without shares count as share income; in 2022 it is the other way round.
+- `SLUTBID`: the three medians pass; 1.3 to 1.6 points too few people are at or below the third quartile, and up to 1.3 points too few people have it (women pass in 2010 and 2016). `QSPLINDK`: 2 to 3 points too many people at or below the median, and in 2016 and 2022 half a point too few at or below the third quartile.
+- `QPENSNY` (2010): the number of people passes, the amounts are a little too high.
+
+The other four tests are about the register `UDG`, which is not made. Nothing was changed because of a result.
 
 The cancer register (`T_TUMOR`) is not one of Statistics Denmark's registers: it belongs to the Danish Health Data
 Authority. `cancer_register.py` makes it from three public files of the authority, read by `fetch_cancer.py` into
@@ -383,13 +414,29 @@ script reached its end (`loop/DYNAMIC.md`).
 - The parts of the public transfers (`DAGPENGE_KONTANT_13`, `OFFPENS_EFTERLON_13`, `OVRIG_OVERFORSEL_13`) add up to
   `OFF_OVERFORSEL_13`, but a person has only one of them, chosen by status and age; in the real register a pensioner
   can have housing benefit and a wage earner child benefit. `BESKST13` has 8 of the real variable's 13 values.
+- What is left of `DAGPENGE_KONTANT_13` after `ARBLHUMV`, `KONTHJ`, `ADAGP` and `BDAGP` (11,200 kroner per adult in 2008, 17,100 in 2025, about two thirds of the sum) is mostly child and housing
+  benefit, which belongs to `OVRIG_OVERFORSEL_13` in the real register. Do not call it unemployment or cash benefit. It counts as tax-free in `PERINDKP`.
+- `BRUTTO` (to 2013) still equals `PERINDKIALT_13` and so contains share income, which the real variable leaves out: code that adds `BRUTTO` and `AKTIEINDK` counts share income twice.
+- `SLUTBID` is larger than the total tax `SKATMVIALT_13` in 1.2 to 1.5 per cent of rows, because the total is a flat rate above an allowance; do not compute an income tax as the difference.
+- Variables of `IND` that equal another column here, and why: `RENTEINDK` = `QRENTIND` (no interest in a business), `QPENSPRI` = `QANDPENS` (nobody has worked abroad, and pensions from former employers
+  have no table), `ARBLHU` = `ARBLHUMV` (the training allowance has no table), `EFTLOEN` = `QEFTLON` (true from 2009; in 2008 the real two differ by flexible benefit).
+- `QRENTIND` is never negative except in 2021 and 2022, the years in which the published lower quartile is; in the other years the small losses of people without shares (8 to 23 per cent of adults,
+  typically a few hundred kroner) are in `AKTIEINDK`. Other property income is not separate. `KAPINDKP` lacks business and other capital income.
+- `RENTUPRI` does not equal interest worked out from `REAL` (`RENTE` times `RESTOBL`), whose rates are set by hand. There are no student loans.
+- `BDAGP`: one adult in a thousand has it (63 to 139 people a year in the full version); in 2025 StatBank table SYGEDP01 counts four self-employed recipients of sickness benefit per thousand adults.
+- The planted child penalty changes wages and with them unemployment and benefits, as it should. It also changes who has `QTILPENS` for 20 to 50 people a year from 2009 on, and `QTJPENS` for 6 to 22, because a pension from ATP
+  needs an ATP scheme in `PENSFORM`, and that depends on having had wages. Nobody's pension of 2008 changes.
+- `ATPSAML` has everybody on the A rate, though parts of the public sector have lower ones; whether the real variable includes contributions paid on benefits is not verified. `FRADRAGBES` is without the
+  extra allowance for single parents. Nobody has a mileage or union deduction of their own in `LIGNFRDP`, and `QSPLINDK` lacks pension contributions and deficits carried forward.
+- No published figure by person exists for the split of interest paid, for `FRADRAGBES` or for `BESKST02`, so these cannot be tested. `PERINDKP`, `KAPINDKP` and `LIGNFRDP` have only a label in Statistics Denmark's
+  list; their formulas are ours, from the lines of the tax statistics.
 - `KRAN` has the share of reports with a charge that follows from the sandbox's decisions (about one in five), not
   the published one (about one in three). It is lower still in 2025, because charges decided after 2025 are not in the
   sandbox. For some rare offences the charges alone are more than the published number of reports, scaled; they all
   stay. `ANM_UNGKRIM`, the real register's second sign of a charge, and `ANM_GER9`, `ANM_KORINHK`, the times of day and
   the weekdays are left out.
 - The old income names are equal to the new ones wherever the difference lies in items the sandbox does not have
-  (business interest, the green cheque, share income, tax-free income); `RESUINK_13` is always 0.
+  (business interest, the green cheque, tax-free income) or, for `BRUTTO`, does not take out (share income); `RESUINK_13` is always 0.
 - Institutions of education (`IGINSTNR`) and places of birth registration (`FOEDREG_KODE`) are made up: there is no
   institution register and there are no parishes. An institution has the students of one level in one municipality.
 - The published wealth table starts in 2014. Wealth in 2008 to 2013 is the 2014 distribution scaled by average
@@ -706,8 +753,10 @@ for and does not find (`sandbox/loop/gaps.csv`), where the variable is in Statis
 
 - 1.1.0-dev (in preparation, not published): one more register, `DODSAASG` (causes of death, one file, deaths of 2008 to 2022).
   Ten job variables at the end of three registers: `ANSAAR` and `ATP_BELOEB` (`IDAN`); `ERHVER`, `ERHVER79`, `ATPXX`, `LEDIGHED_BRUTTO`,
-  `LEDIGHED_NETTO` and `SAMLET_BREDT_LOEN_BELOEB` (`IDAP`); `BREDT_LOENBELOEB` and `HELTID_32_KODE` (`RAS`). Code that reads a CSV file by
-  the number of the column still works. Nothing else in the CSV files changed; `variables.csv` has twenty more lines. The Stata files have a new data label.
+  `LEDIGHED_NETTO` and `SAMLET_BREDT_LOEN_BELOEB` (`IDAP`); `BREDT_LOENBELOEB` and `HELTID_32_KODE` (`RAS`).
+  Twenty-five income variables at the end of `IND` (22 from 2014): `QPENSNY`, `EFTLOEN`, `BESKST02`, `ATPSAML`, `SLUTBID`, `FRADRAGBES`, `QRENTIND`, `AKTIEINDK`, `RENTEINDK`, `RENTUPRI`, `RUDGBANK`, `RENTUDIO`,
+  `QTILPENS`, `QTJPENS`, `QANDPENS`, `QPENSPRI`, `ARBLHUMV`, `ARBLHU`, `KONTHJ`, `ADAGP`, `BDAGP`, `LIGNFRDP`, `KAPINDKP`, `PERINDKP` and `QSPLINDK`. Code that reads a CSV file by
+  the number of the column still works. Nothing else in the CSV files changed; `variables.csv` has 45 more lines, and its text on `BRUTTO` has a warning. The Stata files have a new data label.
 - 1.0.0: two sizes, Datamark 1.0 (100,000 people) and Datamark quick (10,000), as assets of a GitHub release and by
   group of registers. A child penalty is planted in Datamark 1.0 ("What is planted"). The new geography described under
   "Spread over Denmark". Every file changed: do not combine these files with those of 0.11.1. Compared with earlier versions somebody who
@@ -791,6 +840,7 @@ python3 sandbox/fetch_grades.py        # the school grades: value sets and publi
 python3 sandbox/fetch_pensions.py      # pension wealth: value sets, the rules for the amounts and the published tables
 python3 sandbox/fetch_deaths.py <dir>  # causes of death: published tables, the groups and the codes (needs openpyxl, xlrd and pdftotext; it says which files <dir> has to hold)
 python3 sandbox/fetch_experience.py    # the job variables of 1.1: published tables of experience, ATP and hiring years
+python3 sandbox/fetch_income_parts.py  # the income variables of 1.1: published benefits, pensions, interest rates and deductions, and the rates of law
 ```
 
 **Datamark 1.0** (100,000 people, the child penalty planted; it took 15 minutes and 5.1 GiB of memory on the machine
