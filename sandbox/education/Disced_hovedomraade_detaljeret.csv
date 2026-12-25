@@ -1,0 +1,967 @@
+HOVEDOMRAADE_DETALJERET,TEKST
+05101010,Vuggestue
+05102010,Børnehave
+05103010,Dagpleje
+10011010,Ingen uddannelse Indv.udd
+10101010,0. klasse
+10101011,1. klasse
+10101012,2. klasse
+10101013,3. klasse
+10101014,4. klasse
+10101015,5. klasse
+10101016,6. klasse
+10101020,Grundskole til og med 6. årgang
+10201010,7. klasse
+10201011,8.klasse
+10201012,9. klasse
+10201020,Grundskole 7.-9. årgang
+10301010,10. klasse
+10301020,Grundskole 10. årgang
+10401010,"Almen voksenuddannelse, enkeltfag"
+10402010,"Forberedende voksenuddannelse, enkeltfag"
+10403010,Ordblindeundervisning for voksne
+15101010,Daghøjskoler
+15101020,Ungdomshøjskolekursus
+15101030,"Folkehøjskolekursus, alment"
+15101040,"Folkehøjskolekursus, gymnastik / idræt"
+15101050,Folkehøjskolekursus for handicappede
+15101060,"Folkehøjskolekursus, andre"
+15201010,"Husholdningskursus, alment"
+15201020,"Husholdningskursus, andre"
+15201030,Håndarbejdskursus
+15202010,Tx-enkeltfag
+15203010,Tf-kurser mv.
+15204010,Særlige ungdomsuddannelser
+15205010,"Kreativ basis, grafisk åben uddannelse"
+15205020,Produktionsskole
+15205030,"Erhvervsintroduktion, kurser"
+20101010,Stx
+20101011,"Gymnasiet uden linieopdeling, 1.g."
+20101012,"Gymnasiet uden linieopdeling, 2.g."
+20101013,"Gymnasiet uden linieopdeling, 3.g."
+20101020,Matematisk gymnasium
+20101021,"Matematisk gymnasium, 1.g."
+20101022,"Matematisk gymnasium, 2.g."
+20101023,"Matematisk gymnasium, 3.g."
+20101030,Sproglig gymnasium
+20101031,Sproglig gymnasium 1.g.
+20101032,Sproglig gymnasium 2.g.
+20101033,Sproglig gymnasium 3.g.
+20102010,Hf 2-årig
+20102011,"HF 2-årig, 1. år"
+20102012,"HF 2-årig, 2. år"
+20102020,Hf 3-årig
+20102021,"HF 3-årig, 1. år"
+20102022,"HF 3-årig, 2. år"
+20102023,"HF 3-årig, 3. år"
+20103010,Studenterkursus uden linieopdeling
+20103011,Studenterkursus uden linieopdeling 1. år
+20103012,Studenterkursus uden linieopdeling 2. år
+20103020,Matematisk studenterkursus
+20103021,Matematisk studenterkursus 1. år
+20103022,Matematisk studenterkursus 2. år
+20103030,Sproglig studenterkursus
+20103031,Sproglig studenterkursus 1. år
+20103032,Sproglig studenterkursus 2. år
+20201010,Hhx 1-årig
+20203010,Hhx 3-årig
+20203011,"Hhx 3-årig, 1. år"
+20203012,"Hhx 3-årig, 2. år"
+20203013,"Hhx 3-årig, 3. år"
+20204010,Htx
+20204011,"Htx, 1. år"
+20204012,"Htx, 2. år"
+20204013,"Htx, 3. år"
+20301010,Pre International Baccalaureate
+20302020,International Baccalaureate
+20302021,"International Baccalaureate, 1. år"
+20302022,"International Baccalaureate, 2. år"
+20303010,Dansk-Tysk studentereksamen
+20304010,Dansk-Fransk Bacalaurétte
+20305010,Andre udenlandske gymnasiale uddannelser
+20306010,European Baccalaureate
+25101111,Danskundervisning  Dansk 1
+25101212,"Danskundervisning, Dansk 2"
+25101313,"Danskundervisning, Dansk 3"
+25102020,"Danskundervisning, Arbejdsmarkedsrettet Dansk"
+25103030,"Danskundervisning, Dansk uoplyst"
+29101010,"Sundhed, omsorg og pædagogik, grundforløb"
+29151010,"Det merkantile område, grundforløb"
+29151510,"Bygnings- og brugerservice, grundforløb"
+29201010,"Fra jord til bord, grundforløb"
+29201015,"Mad til mennesker, grundforløb"
+29201020,"Dyr, planter og natur, grundforløb"
+29201025,"Krop og stil, grundforløb"
+29251010,"Bil, fly og andre transportmidler, grundforløb"
+29251015,"Bygge og anlæg, grundforløb"
+29251020,"Håndværk og teknik, grundforløb"
+29251025,"Medieproduktion, grundforløb"
+29251030,"Mekanik, transport og logistik, grundforløb"
+29251035,"Produktion og udvikling, grundforløb"
+29251040,"Service, grundforløb"
+29251045,"Strøm, styring og it, grundforløb"
+29251050,"Teknologi og kommunikation, grundforløb"
+29251055,"Transport og logistik, grundforløb"
+30101010,"Sundhed, omsorg og pædagogik uden nærmere angivelse"
+30101510,Pædagogisk assistentuddannelse
+30102010,Social- og sundhedsuddannelse uden nærmere angivelse
+30102015,Social- og sundhedshjælper
+30102020,Social- og sundhedsassistent
+30102510,Hospitalsteknisk assistent
+30103010,Tandklinikassistent
+30103510,"Sundhed, omsorg og pædagogik i øvrigt"
+30151010,Merkantile uddannelser uden nærmere angivelse
+30151510,"Kontoruddannelse, generel og med speciale"
+30152010,Finansuddannelse
+30152510,Detailhandelsuddannelse
+30153010,Handelsuddannelse
+30153510,Kundekontaktcenteruddannelse
+30154010,Sundhedsservicesekretær
+30154510,Merkantile uddannelser i øvrigt
+30155010,Ejendoms- og anden service uden nærmere angivelse
+30155510,Ejendomsservicetekniker
+30156010,Serviceassistentuddannelse
+30156510,Sikkerhedsvagt
+30201010,Bager og konditor
+30201510,Detailslagter
+30201515,Industrislagter
+30202010,Tarmrenser
+30202510,Mejeriuddannelse
+30203010,Ernæringsassistenter
+30203510,Gastronomuddannelse
+30203515,Gastronomuddannelser i øvrigt
+30204010,Tjener
+30204510,Receptionist
+30205010,Fødevareuddannelser i øvrigt
+30251010,Landbrugsuddannelse
+30251015,Landbrugets lederuddannelse
+30251020,"Landmand, efteruddannelse"
+30251510,Anlægsgartner
+30251515,Produktionsgartner
+30251520,Væksthusgartner
+30251525,Gartner efteruddannelse
+30251526,Gartnerassistent
+30251527,Planteskolegartner
+30251528,Havecentergartner
+30252010,Greenkeeper og groundman
+30252510,Skov- og naturtekniker
+30252515,Herregårdsskytte
+30252520,"Skovbrug, efteruddannelse"
+30253010,Dyrepasser
+30253510,Veterinærsygepleje
+30254010,Jordbrug og natur i øvrigt
+30301010,Eventkoordinator
+30301510,Fitnessinstruktør
+30302010,Frisør
+30302510,Kosmetikeruddannelser
+30351010,Bygge og anlæg uden nærmere angivelse
+30351510,Brolægger og struktør mv.
+30352010,Bygningsmaler
+30352510,Glarmester
+30353010,Murer
+30353510,Snedker mv.
+30353515,Maskinsnedker mv.
+30354010,Tømrer mv.
+30354510,Vvs-teknik
+30355010,Tagdækker
+30355510,Boligmontering og møbelpolstring mv.
+30355515,Byggemontagetekniker
+30355520,Skorstensfejer og kedelanlægstekniker
+30355525,Stenhugger
+30355530,Stukkatør
+30355535,Teknisk isolatør
+30401010,Strøm og elektronik uden nærmere angivelse
+30401510,Automatik og automationsproces
+30402010,Data- og kommunikationsteknik
+30402510,Elektriker
+30403010,Elektronikoperatør
+30403015,Forsyningsoperatør
+30403020,Procesoperatør
+30403510,Elektronik- og svagstrømsuddannelsen
+30404010,Frontline pc-supporter
+30404015,Frontline radio-tv-supporter
+30404020,"Teater-, udstillings- og eventteknik"
+30451010,Grafisk teknik og medieproduktion uden nærmere angivelse
+30451510,Film- og tv-produktion
+30452010,Fotograf
+30452510,Digital media
+30452515,Web-integrator
+30452520,Mediegrafiker
+30453010,Grafisk tekniker
+30453510,Skiltetekniker
+30501010,"Cykel-, auto- og skibsmekanikere uden nærmere angivelse"
+30501510,Cykel- og motorcykelmekaniker
+30501515,Person- og lastvognsmekaniker
+30501520,Entreprenør- og landbrugsmaskinmekaniker
+30501525,Flymekaniker
+30501530,Bådmekaniker
+30501535,Skibsmekaniker
+30502010,Karosseriuddannelse
+30502510,Vognmaler
+30551010,Maskinteknik og produktion uden nærmere angivelse
+30551510,Industriteknikeruddannelsen
+30551515,Cnc-teknikuddannelsen
+30552010,Industrioperatør
+30552015,Produktør
+30552510,Vindmølleoperatør
+30553010,Køletekniker
+30553015,Oliefyrstekniker
+30553510,Beslagsmed
+30553515,Guld- og sølvsmedeuddannelsen
+30553520,Metalsmed
+30553525,Smed
+30554010,Støberitekniker
+30554510,Værktøjsuddannelser
+30555010,Plastmager
+30555510,Maritime håndværksfag
+30556010,Skibstekniske uddannelser
+30556015,Skibsmontør
+30556510,Finmekaniker
+30556515,Urmager
+30557010,Tekstil- og beklædningshåndværk
+30557510,Laboratorietandtekniker
+30558010,Ortopædist
+30558510,Skomager og ortopædiskomager
+30559010,Modelsnedker
+30559015,Overfladebehandler
+30559020,Teknisk designer
+30559025,NDT-tekniker
+30601010,Glasmager
+30601015,Porcelænsmaler
+30601020,Pottemager
+30601025,Teknik- og industriuddannelser i øvrigt
+30651010,Transport og logistik uden nærmere angivelse
+30651510,Havne- og terminaluddannelser
+30651515,Lager- og terminaluddannelser
+30652010,Lufthavnsuddannelser
+30652510,Togklargøringsuddannelser
+30653010,Redderuddannelser
+30653510,"Chauffør mv., personbefordring"
+30653515,"Chauffør mv., vejgodstransport"
+30653520,Postoperatører
+30654010,Transport- og logistik i øvrigt
+30901010,Erhvervsfiskeri mv.
+30901510,Maritime uddannelser
+30902010,Forsvaret
+30902510,Øvrige erhvervsfaglige uddannelser
+30902511,fiktiv grundforløb
+30911111,Grundforløb
+30971010,Erhvervsfaglige uddannelser uden nærmere angivelse
+35101010,Flygtninge adgangskursus til videregående udd.
+35101020,Gymnasial indslusning for flygtninge GIF
+35101030,Gymnasial suppleringskursus GSK
+35201010,Adgangseksamen - videregående uddannelse
+35301010,Adgangsgivende værkstedsskoleforløb
+39101010,"Sundhed og omsorg, AMU"
+39101510,"Pædagogisk arbejde med børn og unge i øvrigt, AMU"
+39151010,"Ledelse, AMU"
+39151510,"Kontorområdet, AMU"
+39151520,"Finans, AMU"
+39152510,"Engros- og detailhandel, AMU"
+39153010,"Personlige tjenesteydelser, AMU"
+39155010,"Ejendoms- og anden service, AMU"
+39156510,"Fængsel og politi, AMU"
+39201010,"Bager og konditor, AMU"
+39202010,"Kødbranchen, AMU"
+39202020,"Mejeriområdet, AMU"
+39202030,"Fødevarer i øvrigt, AMU"
+39203510,"Køkken, hotel og restaurant, AMU"
+39251010,"Landbrug, AMU"
+39251020,"Dyrepasser, AMU"
+39251510,"Gartneri, AMU"
+39252510,"Skov- og natur, AMU"
+39254010,"Jordbrug og natur i øvrigt, AMU"
+39351010,"Bygge og anlæg uden nærmere angivelse, AMU"
+39352010,"Bygningsmaler, AMU"
+39353010,"Murer, AMU"
+39354010,"Tømrer mv., AMU"
+39354510,"Vvs-teknik, AMU"
+39355010,"Tagdækker, AMU"
+39355510,"Byggeriområdet i øvrigt, AMU"
+39401010,"Strøm og elektronik uden nærmere angivelse, AMU"
+39401510,"Automatik og automationsproces, AMU"
+39402010,"Data- og kommunikationsteknik, AMU"
+39404020,"Teater-, udstillings- og eventteknik, AMU"
+39404030,"Maritime, AMU"
+39451510,"Film- og tv-produktion, AMU"
+39453010,"Grafisk teknik, AMU"
+39501510,"Auto, cykel- og motorcykelmekanik, AMU"
+39501520,"Entreprenør- og landbrugsmaskinmekanik, AMU"
+39501525,"Flymekanik, AMU"
+39501535,"Skibsmekanik, AMU"
+39501540,"Karosseriteknik, AMU"
+39551060,"Maskinteknik og produktion uden nærmere angivelse, AMU"
+39552010,"Laboratorieteknik - kemisk industri, AMU"
+39552020,"Tekstil- og beklædningshåndværk, AMU"
+39553010,"Køleteknik, AMU"
+39553515,"Guld- og sølvsmede, AMU"
+39553525,"Jern og metal, AMU"
+39554510,"Værktøjsuddannelser, AMU"
+39555010,"Plastområdet, AMU"
+39559010,"Maritime håndværksfag, AMU"
+39559020,"Låseteknik, AMU"
+39559030,"Urmager, AMU"
+39559040,"Optikerfag, AMU"
+39559050,"Støberiteknik, AMU"
+39651010,"Transport og logistik uden nærmere angivelse, AMU"
+39651510,"Havne- og terminalområdet, AMU"
+39653510,"Chauffør mv., personbefordring, AMU"
+39653515,"Chauffør mv., vejgodstransport, AMU"
+39654010,"Transport- og logistik i øvrigt, AMU"
+39901010,"Erhvervsfiskeri mv., AMU"
+39902510,"Kompetenceafklaring, AMU"
+39903010,"Uden nærmere angivelse, AMU"
+39981030,"Tandpleje og assistance i tandklinik, AMU"
+39981510,"Offentlig- og privat administration og ledelse, AMU"
+39981515,"Kontorområdet, AMU"
+39981520,"Finans, AMU"
+39981525,"Engros- og detailhandel, AMU"
+39981530,"Personlige tjenesteydelser, AMU"
+39981545,"Merkantilt i øvrigt, AMU"
+39981550,"Ejendoms- og anden service, AMU"
+39982010,"Bager og konditor, AMU"
+39982020,"Kødbranchen, AMU"
+39982025,"Mejeriområdet, AMU"
+39982035,"Køkken, hotel og restaurant, AMU"
+39982050,"Fødevarer i øvrigt, AMU"
+39982510,"Landbrug, AMU"
+39982515,"Gartneri, AMU"
+39983510,"Bygge og anlæg uden nærmere angivelse, AMU"
+39983520,"Bygningsmaler, AMU"
+39983525,"Glarmester, AMU"
+39983530,"Murer, AMU"
+39983540,"Tømrer mv., AMU"
+39983545,"Vvs-teknik, AMU"
+39983550,"Tagdækker, AMU"
+39983555,"Andre bygge- og anlægsuddannelser, AMU"
+39984010,"Strøm og elektronik uden nærmere angivelse, AMU"
+39984020,"Data- og kommunikationsteknik, AMU"
+39984515,"Film- og tv-produktion, AMU"
+39984530,"Grafisk teknik, AMU"
+39984535,"Skilteteknik, AMU"
+39985015,"Cykel-, auto- og skibsmekanik mv., AMU"
+39985020,"Karosseri, AMU"
+39985025,"Vognmaler, AMU"
+39985510,"Maskinteknik og produktion uden nærmere angivelse, AMU"
+39985520,"Industrioperatører og produktører, AMU"
+39985535,"Smede, AMU"
+39985545,"Værktøjsområdet, AMU"
+39985550,"Plastområdet, AMU"
+39985565,"Finmekanik og urmager, AMU"
+39985570,"Tekstil- og beklædningshåndværk, AMU"
+39985575,"Optikerfag, AMU"
+39985585,"Skomagerområdet, AMU"
+39986010,"Teknik- og industriuddannelser i øvrigt, AMU"
+39986510,"Transport og logistik uden nærmere angivelse, AMU"
+39986515,"Lager-, havne- og terminalområdet, AMU"
+39986535,"Chauffør, AMU"
+39986540,"Transport- og logistik i øvrigt, AMU"
+39989010,"Erhvervsfiskeri mv., AMU"
+40201510,"Pædagog, KVU"
+40202515,"Andre pædagogiske uddannelser, KVU"
+40241010,"Kommunikation og formidling uden nærmere angivelse, KVU"
+40241510,"Multimediedesign, KVU"
+40242010,"Grafisk design og kommunikation, KVU"
+40244010,"Medier og kommunikation i øvrigt, KVU"
+40258010,"1 erhverssprog, korrespondent, KVU"
+40259010,"Erhvervssproglig grundstudium, KVU"
+40259015,"Erhvervssprog, begynderprøve, KVU"
+40259020,"Erhvervssprog, øvrige uddannelser, KVU"
+40301010,"Kunstnerisk uden nærmere angivelse, KVU"
+40305510,"Kunsthåndværk, KVU"
+40306555,"Musikuddannelser i øvrigt, KVU"
+40309010,"Kunstnerisk i øvrigt, KVU"
+40381010,"Samfundsfaglig, Økonomisk-Merkantil uden nærmere angivelse, KVU"
+40381510,"Administrationsøkonom mv., KVU"
+40382010,"Finansøkonom mv., KVU"
+40382510,"Handels- og markedsføringsøkonom mv., KVU"
+40383010,"Serviceøkonom mv., KVU"
+40383510,"Transport- og logistikøkonom mv., KVU"
+40581010,"Teknisk uden nærmere angivelse, KVU"
+40581515,"Byggeri- og anlægsteknik i øvrigt, KVU"
+40582010,"Tele-, data- og it-teknologi mv., KVU"
+40582015,"It-uddannelser, KVU"
+40582020,"Elektronik i øvrigt, KVU"
+40582410,"Installatør af stærkstrøms- og vvs-teknik uden nærmere angivelse, KVU"
+40582415,"Installatør af stærkstrømsteknik, KVU"
+40582420,"Installatør af vvs-teknik, KVU"
+40582510,"Energi- og stærkstrømsteknisk, KVU"
+40583015,"Maskinteknisk i øvrigt, KVU"
+40583510,"Miljøteknisk, KVU"
+40584010,"Sundheds- og omsorgsteknologi, KVU"
+40585010,"Designteknolog, KVU"
+40585015,"Teknisk, tekstil- og beklædning, KVU"
+40585020,"Teknisk, produktion og produktudvikling i øvrigt, KVU"
+40589515,"Teknisk offshore, KVU"
+40589530,"Teknisk i øvrigt, KVU"
+40751010,"Fødevarer, bio- og laboratorieteknik uden nærmere angivelse, KVU"
+40751510,"Laboratorie-, fødevare- og procesteknologi, KVU"
+40751590,"Laboratorie-, fødevare- og procesteknologi i øvrigt, KVU"
+40751710,"Laborant, KVU"
+40801010,"Jordbrug, natur og miljø uden nærmere angivelse, KVU"
+40801510,"Jordbrugsteknologisk, KVU"
+40851510,"Skibsførere, KVU"
+40852015,"Juniorofficerer, KVU"
+40859510,"Maritime uddannelser i øvrigt, KVU"
+40891010,"Sundhedsfaglig uddannelse uden nærmere angivelse, KVU"
+40892510,"Omsorgsarbejde, KVU"
+40894010,"Tandplejer og klinisk tandteknik, KVU"
+40894515,"Farmakonom, KVU"
+40894525,"Psykomotorik og afspænding mv., KVU"
+40894590,"Sundhedsfaglige uddannelser i øvrigt, KVU"
+40951010,"Politi og forsvar uden nærmere angivelse, KVU"
+40951510,"Fængselsvæsnet, KVU"
+40971010,"Videregående uddannelser uden nærmere angivelse, KVU"
+50201010,"Pædagogiske uddannelser uden nærmere angivelse, MVU"
+50201510,"Pædagog, MVU"
+50202010,"Folkeskolelærer, MVU"
+50202510,"Underviser i dansk som andetsprog, MVU"
+50202515,"Andre pædagogiske uddannelser, MVU"
+50203015,"Didaktik og undervisningsteori, MVU"
+50203020,"Pædagogik, MVU"
+50241010,"Kommunikation og formidling uden nærmere angivelse, MVU"
+50242010,"Grafisk design og kommunikation, MVU"
+50242510,"Journalist og journalistisk arbejde, MVU"
+50243010,"Fotojournalist, MVU"
+50243510,"Tegnsprogstolk, MVU"
+50244010,"Medier og kommunikation i øvrigt, MVU"
+50253510,Biblioteks- og informationsuddannelser
+50258015,"Flere erhvervssprog, korrespondent, MVU"
+50258210,"Erhvervssprog, afgangseksamen EA, MVU"
+50258215,"Erhvervssprog, diplomprøve ED, MVU"
+50259010,"Erhvervssproglig grundstudium, MVU"
+50259015,"Erhvervssprog, begynderprøve, MVU"
+50259020,"Erhvervssprog, øvrige uddannelser, MVU"
+50301010,"Kunstnerisk uden nærmere angivelse, MVU"
+50303010,"Film og tv uddannelser uden nærmere angivelse, MVU"
+50303015,"Animationsuddannelse, MVU"
+50303020,"Manuskriptuddannelse, film og tv, MVU"
+50303025,"Filmklipper, MVU"
+50303030,"Fotograf, film og tv, MVU"
+50303035,"Tonemester, film og tv, MVU"
+50303040,"Filmproducer, MVU"
+50303045,"Instruktør, film og tv, MVU"
+50303050,"Tv studieproducer og tv-tilrettelægger, MVU"
+50303510,"Teaterteknik, MVU"
+50303515,"Sceneinstruktør, MVU"
+50303520,"Scenograf, MVU"
+50304010,"Danseruddannelser, MVU"
+50304510,"Skuespiller, MVU"
+50305010,"Designuddannelser uden nærmere angivelse, MVU"
+50306510,"Music management, MVU"
+50306540,"Musik og musikpædagogik, MVU"
+50306555,"Musikuddannelser i øvrigt, MVU"
+50381010,"Samfundsfaglig, Økonomisk-Merkantil uden nærmere angivelse, MVU"
+50381510,"Administration mv., MVU"
+50382010,"Finans mv., MVU"
+50382510,"Handel og markedsføring mv., MVU"
+50383010,"Fritid, kultur og sport mv., MVU"
+50384010,"Socialrådgivning og -formidling mv., MVU"
+50384510,"Erhvervsøkonomi, HD, MVU"
+50391510,"Administration, forvaltning og ledelse, MVU"
+50581010,"Teknisk uden nærmere angivelse, MVU"
+50581510,"Bygningskonstruktør, MVU"
+50581515,"Byggeri- og anlægsteknik i øvrigt, MVU"
+50582010,"Tele-, data- og it-teknologi mv., teknisk, MVU"
+50582015,"It-uddannelser, MVU"
+50582020,"Elektronik i øvrigt, teknisk, MVU"
+50582510,"Energi- og stærkstrømsteknisk, MVU"
+50583010,"Maskinmester, MVU"
+50583015,"Maskinteknisk i øvrigt, MVU"
+50584010,"Sundheds- og omsorgsteknologi, MVU"
+50584510,"Teknik-naturvidenskab, kombineret, MVU"
+50585015,"Teknisk, tekstil- og beklædning, MVU"
+50585020,"Teknisk, produktion og produktudvikling i øvrigt, MVU"
+50589510,"Teknik og forretningsudvikling, MVU"
+50589515,"Teknisk offshore, MVU"
+50589520,"Transportteknisk, MVU"
+50589525,"Grafisk-teknisk, MVU"
+50589530,"Teknisk i øvrigt, MVU"
+50591010,"Teknisk videnskab uden nærmere angivelse, MVU"
+50591520,"Kemisk og biokemisk teknologi, MVU"
+50592510,"Bygnings- og anlægsteknik, MVU"
+50593010,"Tele-, data- og it-teknologi mv., teknisk videnskab, MVU"
+50593510,"Elektronik i øvrigt, teknisk videnskab, MVU"
+50594015,"Energiteknologi i øvrigt, MVU"
+50595010,"Maskinteknik og maskinkonstruktion, MVU"
+50597010,"Teknologi, produktion og produktudvikling, MVU"
+50751010,"Fødevarer, Bio- og laboratorieteknik uden nærmere angivelse, MVU"
+50751510,"Laboratorie-, fødevare- og procesteknologi, MVU"
+50752010,"Ernæring og sundhed, MVU"
+50801010,"Jordbrug, natur og miljø uden nærmere angivelse, MVU"
+50802015,"Jordbrugsøkonomi, MVU"
+50802016,"Jordbrugsbiologi, MVU"
+50804510,"Landskabsarkitektur og -forvaltning, MVU"
+50805090,"Naturressourcer og miljø i øvrigt, MVU"
+50851010,"Styrmand, MVU"
+50851510,"Skibsførere, MVU"
+50852010,"Skibsofficerer uden nærmere angivelse, MVU"
+50852015,"Juniorofficerer, MVU"
+50852020,"Seniorofficerer, MVU"
+50859510,"Maritime uddannelser i øvrigt, MVU"
+50891010,"Sundhedsfaglig uddannelse uden nærmere angivelse, MVU"
+50891210,"Bioanalytiker, MVU"
+50891510,"Ergo- og fysioterapeut, MVU"
+50892010,"Jordemoder, MVU"
+50892510,"Omsorgsarbejde, videreuddannelse, MVU"
+50893010,"Radiograf, MVU"
+50893510,"Sygepleje og sundhedspleje, MVU"
+50894010,"Tandplejer og klinisk tandteknik, MVU"
+50894510,"Bandagist, MVU"
+50894520,"Optometrist, MVU"
+50894525,"Psykomotorik og afspænding mv., MVU"
+50894590,"Sundhedsfaglige uddannelser i øvrigt, MVU"
+50951010,"Politi og forsvar uden nærmere angivelse, MVU"
+50952010,"Politivirksomhed, MVU"
+50952510,"Officer i forsvaret uden nærmere angivelse, MVU"
+50952515,"Officer i flyvevåbnet, MVU"
+50952520,"Officer i hæren, MVU"
+50952525,"Officer i søværnet, MVU"
+50952530,"Sprogofficer, MVU"
+50971010,"Videregående uddannelser uden nærmere angivelse, MVU"
+60203010,"Audiologopædi, BACH"
+60203020,"Pædagogik, BACH"
+60251010,"Humanistisk uden nærmere angivelse, BACH"
+60251205,"Arkæologi, BACH"
+60251210,"Arkæologi, forhistorisk, BACH"
+60251215,"Arkæologi, klassisk, BACH"
+60251220,"Arkæologi, middelalder, BACH"
+60251225,"Arkæologi, nærorientalsk, BACH"
+60251505,"Arkæologi, BACH"
+60251510,"Oldtidskundskab, BACH"
+60251710,"Etnologi, BACH"
+60252010,"Filosofi, BACH"
+60252210,"Historie, BACH"
+60252510,"Idehistorie, BACH"
+60252610,"Kunsthistorie, BACH"
+60252615,"Film og medievidenskab, BACH"
+60252620,"Dramaturgi og teatervidenskab, BACH"
+60252625,"Musikvidenskab, BACH"
+60252710,"Litteraturvidenskab, BACH"
+60253010,"Kommunikation og formidling, BACH"
+60253015,"Kultur og sprogmøde, BACH"
+60253210,"Journalistik, BACH"
+60253215,"Retorik, BACH"
+60253510,"Informationsvidenskab mv., BACH"
+60254010,"Oplevelses-design, BACH"
+60254210,"Musikterapi, BACH"
+60254510,"Religion og religionsvidenskab, BACH"
+60255010,"Lingvistik, BACH"
+60255210,"Dansk-nordisk sprog og litteratur, BACH"
+60255510,"Mellemøstens sprog uden nærmere angivelse, BACH"
+60255515,"Arabisk, BACH"
+60255520,"Hebraisk, BACH"
+60255525,"Persisk, BACH"
+60255530,"Tyrkisk, BACH"
+60255710,"Fransk, BACH"
+60255715,"Italiensk, BACH"
+60255720,"Portugisisk og brasilliansk, BACH"
+60255725,"Rumænsk, BACH"
+60255730,"Spansk, BACH"
+60256010,"Slavisk, østeuropa og balkan uden nærmere angivelse, BACH"
+60256210,"Indien og Sydasienstudier, BACH"
+60256215,"Indonesisk, BACH"
+60256220,"Thai, BACH"
+60256310,"Østasiatiske sprog uden nærmere angivelse, BACH"
+60256315,"Japanstudier, BACH"
+60256320,"Kinastudier, BACH"
+60256325,"Koreastudier, BACH"
+60256330,"Tibetologi, BACH"
+60256510,"Engelsk, BACH"
+60256515,"Nederlandsk, BACH"
+60256520,"Tysk, BACH"
+60257010,"Klassisk Indisk - sanskrit, BACH"
+60257025,"Klassisk filologi, BACH"
+60257110,"Oldtidssprog, BACH"
+60257510,"Finsk, BACH"
+60257515,"Indianske sprog og kulturer, BACH"
+60257520,"Indoeuropæisk, BACH"
+60257525,"Ungarsk, BACH"
+60257530,"Sprog - international politik og historie, BACH"
+60258510,"Erhvervssproglige bachelorer, BACH"
+60258910,"Erhvervssprog, kombineret uden nærmere angivelse, BACH"
+60258915,"Erhvervssprog og europæiske studier, BACH"
+60258920,"Sprog og virksomhedskommunikation, BACH"
+60259510,"Eskimologi, BACH"
+60259525,"Humanistiske uddannelser i øvrigt, BACH"
+60259710,"Teologi, BACH"
+60301010,"Kunstnerisk uden nærmere angivelse, BACH"
+60301510,"Arkitektur, BACH"
+60302010,"Bildende kunst, BACH"
+60303510,"Teaterteknik, BACH"
+60303515,"Sceneinstruktør, BACH"
+60303520,"Scenograf, BACH"
+60304010,"Dans, BACH"
+60304510,"Skuespiller, BACH"
+60305010,"Designer uden nærmere angivelse, BACH"
+60305015,"Designer, digitale medier, kommunikation, BACH"
+60305020,"Designer, grafisk design, BACH"
+60305030,"Designer, industriel design, BACH"
+60305035,"Designer, keramik og glas, BACH"
+60305040,"Designer, mode, tekstil, beklædning, BACH"
+60305045,"Designer, møbel, rum, indretning, BACH"
+60305050,"Designer,mode,accessories,BACH"
+60306010,"Konservering - restaurering uden nærmere angivelse, BACH"
+60306015,"Konservering - restaurering, grafisk, BACH"
+60306020,"Konservering - restaurering, kulturhistorisk, BACH"
+60306025,"Konservering - restaurering, kunst, BACH"
+60306030,"Konservering - restaurering, monumental, BACH"
+60306035,"Konservering - restaurering, naturhistorisk, BACH"
+60306510,"Music management, BACH"
+60306515,"Lydteknik, musik, BACH"
+60306520,"Tonemester, musik, BACH"
+60306525,"Sangskrivning, BACH"
+60306530,"Komponist og dirigent, BACH"
+60306540,"Musik og musikpædagogik, BACH"
+60306545,"Musikpædagogik, BACH"
+60306550,"Musikteori, BACH"
+60306555,"Musikuddannelser i øvrigt, BACH"
+60351010,"Naturvidenskab uden nærmere angivelse, BACH"
+60351510,"Biokemi og molekylær biologi, BACH"
+60351710,"Biologi, BACH"
+60351715,"Miljøbiologi, BACH"
+60352010,"Biomedicin, BACH"
+60352015,"Biomedicn og molekylær biomedicin, BACH"
+60352020,"Medicinalbiologi, BACH"
+60352210,"Medicinalkemi mv., BACH"
+60352510,"Nanoscience og nanobioscience, BACH"
+60353010,"Astronomi, BACH"
+60353015,"Fysik, BACH"
+60353020,"Geofysik, BACH"
+60353025,"Fysiske fag i øvrigt, BACH"
+60353510,"Geodæsi og geoinformatik, BACH"
+60353710,"Geografi, BACH"
+60353715,"Kulturgeografi, BACH"
+60354010,"Geologi, BACH"
+60354510,"Idræt, BACH"
+60354710,"Kemi, BACH"
+60355010,"Matematik, BACH"
+60355015,"Matematik og økonomi, BACH"
+60355020,"Forsikringsvidenskab, BACH"
+60355510,"Statistik, BACH"
+60356010,"Datalogi og datahåndtering, BACH"
+60356015,"Softwareudvikling, BACH"
+60356020,"Informatik, BACH"
+60356025,"Digitale medier og design, BACH"
+60356030,"Interaktionsdesign, BACH"
+60356035,"Medialogi, BACH"
+60356040,"Naturvidenskabelige it-uddannelser i øvrigt, BACH"
+60391010,"Samfundsvidenskab uden nærmere angivelse, BACH"
+60391510,"Administration, forvaltning og ledelse, BACH"
+60392010,"Antropologi, BACH"
+60392510,"Globalisering og internationale samfundsstudier, BACH"
+60392515,"EU-studier og europæiske studier, BACH"
+60393010,"Jura, BACH"
+60393510,"Statskundskab, BACH"
+60393515,"Politologiske uddannelser i øvrigt, BACH"
+60394010,"Psykologi, BACH"
+60394510,"Sociologi, BACH"
+60394525,"Sociologiske uddannelser i øvrigt, BACH"
+60395010,"Økonomi, BACH"
+60395510,"Erhvervsøkonomi uden nærmere angivelse, BACH"
+60396510,"Erhvervsøkonomi, HA, BACH"
+60397010,"Erhvervsøkonomi-erhvervssprog mv., negot., BACH"
+60591010,"Teknisk videnskab uden nærmere angivelse, BACH"
+60591510,"Bioteknologi, BACH"
+60591515,"Kemi og bioteknologi, BACH"
+60591520,"Kemisk og biokemisk teknologi, BACH"
+60592010,"Nanoteknologi og nanobioteknologi, BACH"
+60592510,"Bygnings- og anlægsteknik, BACH"
+60592515,"Byudvikling og byplanlægning mv., BACH"
+60593010,"Tele-, data- og it-teknologi mv., BACH"
+60593015,"Teknisk videnskabelige it-uddannelser, BACH"
+60593510,"Elektronik i øvrigt, BACH"
+60594015,"Energiteknologi i øvrigt, BACH"
+60594510,"Landinspektørvidenskab, BACH"
+60595010,"Maskinteknik og maskinkonstruktion, BACH"
+60595510,"Miljøteknologi mv., BACH"
+60596010,"Sundhedsteknologi, BACH"
+60596015,"Velfærdsteknologi, BACH"
+60596020,"Medicin og teknologi, BACH"
+60596510,"Teknologi-naturvidenskab, kombineret, BACH"
+60597010,"Teknologi, produktion og produktudvikling, BACH"
+60599515,"Teknologi og forretningsudvikling, BACH"
+60599530,"Teknisk videnskab i øvrigt, BACH"
+60752510,"Fødevarevidenskab, BACH"
+60752515,"Mejeribrugsvidenskab, BACH"
+60759510,"Fødevare- og ernæringsvidenskab i øvrigt, BACH"
+60801010,"Jordbrug, natur og miljø uden nærmere angivelse, BACH"
+60802010,"Jordbrugsvidenskab, BACH"
+60802015,"Jordbrugsøkonomi, BACH"
+60802510,"Husdyrvidenskab, BACH"
+60803010,"Veterinærmedicin, BACH"
+60803510,"Skovbrugsvidenskab, BACH"
+60804010,"Jordbrug, fødevarer og miljø kombineret, BACH"
+60804510,"Landskabsarkitektur og -forvaltning, BACH"
+60805010,"Miljøkemi, BACH"
+60805020,"Naturvidenskabelig miljøplanlægning, BACH"
+60805090,"Naturressourcer og miljø i øvrigt, BACH"
+60901010,"Sundhedsvidenskab uden nærmere angivelse, BACH"
+60902510,"Farmaci og lægemiddelvidenskab, BACH"
+60903010,"Folkesundhedsvidenskab, BACH"
+60903510,"It og sundhedsvidenskab, BACH"
+60905010,"Medicin, BACH"
+60905510,"Odontologi, BACH"
+60909510,"Kiropraktor, BACH"
+60971010,"Videregående uddannelser uden nærmere angivelse, BACH"
+70201010,"Pædagogiske uddannelser uden nærmere angivelse, LVU"
+70202510,"Underviser i dansk som andetsprog, LVU"
+70203010,"Audiologopædi, LVU"
+70203015,"Didaktik og undervisningsteori, LVU"
+70203020,"Pædagogik, LVU"
+70251010,"Humanistisk uden nærmere angivelse, LVU"
+70251210,"Arkæologi, forhistorisk, LVU"
+70251215,"Arkæologi, klassisk, LVU"
+70251220,"Arkæologi, middelalder, LVU"
+70251225,"Arkæologi, nærorientalsk, LVU"
+70251230,"Marinarkæologi, LVU"
+70251510,"Oldtidskundskab, LVU"
+70251710,"Etnologi, LVU"
+70252010,"Filosofi, LVU"
+70252210,"Historie, LVU"
+70252215,"Europas historie, LVU"
+70252510,"Idehistorie, LVU"
+70252515,"Videnskabshistorie, LVU"
+70252610,"Kunsthistorie, LVU"
+70252615,"Film og medievidenskab, LVU"
+70252620,"Dramaturgi og teatervidenskab, LVU"
+70252625,"Musikvidenskab, LVU"
+70252710,"Litteraturvidenskab, LVU"
+70253010,"Kommunikation og formidling, LVU"
+70253015,"Kultur og sprogmøde, LVU"
+70253210,"Journalistik, LVU"
+70253215,"Retorik, LVU"
+70253510,"Informationsvidenskab mv., LVU"
+70253710,"Digital design og interaktionsdesign, LVU"
+70254010,"Oplevelses-design, LVU"
+70254210,"Musikterapi, LVU"
+70254510,"Religion og religionsvidenskab, LVU"
+70255010,"Lingvistik, LVU"
+70255210,"Dansk-nordisk sprog og litteratur, LVU"
+70255510,"Mellemøstens sprog uden nærmere angivelse, LVU"
+70255515,"Arabisk, LVU"
+70255520,"Hebraisk, LVU"
+70255525,"Persisk, LVU"
+70255530,"Tyrkisk, LVU"
+70255710,"Fransk, LVU"
+70255715,"Italiensk, LVU"
+70255720,"Portugisisk og brasilliansk, LVU"
+70255725,"Rumænsk, LVU"
+70255730,"Spansk, LVU"
+70256010,"Slavisk, østeuropa og balkan uden nærmere angivelse, LVU"
+70256015,"Græsk, LVU"
+70256020,"Polsk, LVU"
+70256025,"Russisk, LVU"
+70256030,"Serbokroatisk, LVU"
+70256035,"Tjekkisk, LVU"
+70256210,"Indien og Sydasienstudier, LVU"
+70256215,"Indonesisk, LVU"
+70256220,"Thai, LVU"
+70256310,"Østasiatiske sprog uden nærmere angivelse, LVU"
+70256315,"Japanstudier, LVU"
+70256320,"Kinastudier, LVU"
+70256325,"Koreastudier, LVU"
+70256330,"Tibetologi, LVU"
+70256510,"Engelsk, LVU"
+70256515,"Nederlandsk, LVU"
+70256520,"Tysk, LVU"
+70257010,"Klassisk Indisk - sanskrit, LVU"
+70257015,"Klassisk græsk-romersk , LVU"
+70257020,"Latin, LVU"
+70257025,"Klassisk filologi, LVU"
+70257110,"Oldtidssprog, LVU"
+70257510,"Finsk, LVU"
+70257515,"Indianske sprog og kulturer, LVU"
+70257520,"Indoeuropæisk, LVU"
+70257525,"Ungarsk, LVU"
+70257530,"Sprog - international politik og historie, LVU"
+70257535,"Tolk i fremmedsprog, LVU"
+70258710,"Erhvervssprog, interpret., LVU"
+70258810,"Erhvervssprog, ling.merc., LVU"
+70258910,"Erhvervssprog, kombineret uden nærmere angivelse, LVU"
+70258920,"Sprog og virksomhedskommunikation, LVU"
+70259510,"Eskimologi, LVU"
+70259515,"Æstetik og kultur, LVU"
+70259520,"Kulturteori og kulturanalyse, LVU"
+70259525,"Humanistiske uddannelser i øvrigt, LVU"
+70259710,"Teologi, LVU"
+70301010,"Kunstnerisk uden nærmere angivelse, LVU"
+70301510,"Arkitektur, LVU"
+70302010,"Bildende kunst, LVU"
+70302015,"Kunstteori og -formidling, LVU"
+70304010,"Danseruddannelser, LVU"
+70305010,"Designer uden nærmere angivelse, LVU"
+70305015,"Designer, digitale medier, kommunikation, LVU"
+70305020,"Designer, grafisk design, LVU"
+70305025,"Designer, guld og sølv, LVU"
+70305030,"Designer, industriel design, LVU"
+70305035,"Designer, keramik og glas, LVU"
+70305040,"Designer, mode, tekstil, beklædning, LVU"
+70305045,"Designer, møbel, rum, indretning, LVU"
+70305050,"Designer, unika design, LVU"
+70306010,"Konservering - restaurering uden nærmere angivelse, LVU"
+70306015,"Konservering - restaurering, grafisk, LVU"
+70306020,"Konservering - restaurering, kulturhistorisk, LVU"
+70306025,"Konservering - restaurering, kunst, LVU"
+70306030,"Konservering - restaurering, monumental, LVU"
+70306035,"Konservering - restaurering, naturhistorisk, LVU"
+70306520,"Tonemester, musik, LVU"
+70306530,"Komponist og dirigent, LVU"
+70306540,"Musik og musikpædagogik, LVU"
+70306545,"Musikpædagogik, LVU"
+70306550,"Musikteori, LVU"
+70306555,"Musikuddannelser i øvrigt, LVU"
+70307010,"Scenekunst, LVU"
+70351010,"Naturvidenskab uden nærmere angivelse, LVU"
+70351510,"Biokemi og molekylær biologi, LVU"
+70351710,"Biologi, LVU"
+70351715,"Miljøbiologi, LVU"
+70351720,"Parasitologi, LVU"
+70352010,"Biomedicin, LVU"
+70352015,"Biomedicin og molekylær biomedicin, LVU"
+70352020,"Medicinalbiologi, LVU"
+70352210,"Medicinalkemi mv., LVU"
+70352510,"Nanoscience og nanobioscience, LVU"
+70353010,"Astronomi, LVU"
+70353015,"Fysik, LVU"
+70353020,"Geofysik, LVU"
+70353025,"Fysiske fag i øvrigt, LVU"
+70353510,"Geodæsi og geoinformatik, LVU"
+70353710,"Geografi, LVU"
+70354010,"Geologi, LVU"
+70354510,"Idræt, LVU"
+70354710,"Kemi, LVU"
+70355010,"Matematik, LVU"
+70355015,"Matematik og økonomi, LVU"
+70355020,"Forsikringsvidenskab, LVU"
+70355510,"Statistik, LVU"
+70356010,"Datalogi og datahåndtering, LVU"
+70356015,"Softwareudvikling, LVU"
+70356020,"Informatik, LVU"
+70356030,"Interaktionsdesign, LVU"
+70356035,"Medialogi, LVU"
+70356040,"Naturvidenskabelige it-uddannelser i øvrigt, LVU"
+70359510,"Bioinformatik, LVU"
+70359515,"Scienceundervisning, LVU"
+70359520,"Naturvidenskab i øvrigt, LVU"
+70391010,"Samfundsvidenskab uden nærmere angivelse, LVU"
+70391510,"Administration, forvaltning og ledelse, LVU"
+70392010,"Antropologi, LVU"
+70392510,"Globalisering og internationale samfundsstudier, LVU"
+70392515,"EU-studier og europæiske studier, LVU"
+70393010,"Jura, LVU"
+70393510,"Statskundskab, LVU"
+70393515,"Politologiske uddannelser i øvrigt, LVU"
+70394010,"Psykologi, LVU"
+70394510,"Sociologi, LVU"
+70394515,"Kultursociologi, LVU"
+70394520,"Socialt entrepreneurskab mv., LVU"
+70394525,"Sociologiske uddannelser i øvrigt, LVU"
+70395010,"Økonomi, LVU"
+70395510,"Erhvervsøkonomi uden nærmere angivelse, LVU"
+70396010,"Erhvervsøkonomi, cand.merc., LVU"
+70397010,"Erhvervsøkonomi-erhvervssprog mv., negot., LVU"
+70591010,"Teknisk videnskab uden nærmere angivelse, LVU"
+70591510,"Bioteknologi, LVU"
+70591515,"Kemi og bioteknologi, LVU"
+70591520,"Kemisk og biokemisk teknologi, LVU"
+70592010,"Nanoteknologi og nanobioteknologi, LVU"
+70592510,"Bygnings- og anlægsteknik, LVU"
+70592515,"Byudvikling og byplanlægning mv., LVU"
+70593010,"Tele-, data- og it-teknologi mv., LVU"
+70593015,"Teknisk videnskabelige it-uddannelser, LVU"
+70593510,"Elektronik i øvrigt, LVU"
+70594010,"Vindenergi, LVU"
+70594015,"Energiteknologi i øvrigt, LVU"
+70594510,"Landinspektørvidenskab, LVU"
+70595010,"Maskinteknik og maskinkonstruktion, LVU"
+70595510,"Miljøteknologi mv., LVU"
+70596010,"Sundhedsteknologi, LVU"
+70596015,"Velfærdsteknologi, LVU"
+70596020,"Medicin og teknologi, LVU"
+70596510,"Teknologi-naturvidenskab, kombineret, LVU"
+70597010,"Teknologi, produktion og produktudvikling, LVU"
+70599510,"Teknisk, beredskab og risikostyring, LVU"
+70599515,"Teknologi og forretningsudvikling, LVU"
+70599520,"Teknologi, råstofudvinding, LVU"
+70599525,"Teknologi, transportteknik og logistik, LVU"
+70599530,"Teknisk videnskab i øvrigt, LVU"
+70752510,"Fødevarevidenskab, LVU"
+70752515,"Mejeribrugsvidenskab, LVU"
+70759510,"Fødevare- og ernæringsvidenskab i øvrigt, LVU"
+70801010,"Jordbrug, natur og miljø uden nærmere angivelse, LVU"
+70802010,"Jordbrugsvidenskab, LVU"
+70802015,"Jordbrugsøkonomi, LVU"
+70802510,"Husdyrvidenskab, LVU"
+70803010,"Veterinærmedicin, LVU"
+70803510,"Skovbrugsvidenskab, LVU"
+70804010,"Jordbrug, fødevarer og miljø kombineret, LVU"
+70804510,"Landskabsarkitektur og -forvaltning, LVU"
+70805010,"Miljøkemi, LVU"
+70805015,"Klimaforandringer, vand og miljø, LVU"
+70805020,"Naturvidenskabelig miljøplanlægning, LVU"
+70805090,"Naturressourcer og miljø i øvrigt, LVU"
+70901010,"Sundhedsvidenskab uden nærmere angivelse, LVU"
+70901510,"Ergoterapi, LVU"
+70902010,"Fysioterapi, LVU"
+70902510,"Farmaci og lægemiddelvidenskab, LVU"
+70903010,"Folkesundhedsvidenskab, LVU"
+70903510,"It og sundhedsvidenskab, LVU"
+70904010,"Jordemodervidenskab, LVU"
+70904510,"Sygeplejevidenskab, LVU"
+70905010,"Medicin, LVU"
+70905510,"Odontologi, LVU"
+70906010,"Speciallæge og specialtandlæge, LVU"
+70909510,"Kiropraktor, LVU"
+70909515,"Ledelse i sundhedssektoren, LVU"
+70909520,"Optometri og synsvidenskab, LVU"
+70909525,"Sundhedsvidenskab i øvrigt, LVU"
+70951010,"Politi og forsvar uden nærmere angivelse, LVU"
+70951510,Militære studier
+70952510,"Officer i forsvaret uden nærmere angivelse, LVU"
+70952515,"Officer i flyvevåbnet, LVU"
+70952520,"Officer i hæren, LVU"
+70952525,"Officer i søværnet, LVU"
+70971010,"Videregående uddannelser uden nærmere angivelse, LVU"
+80201010,"Pædagogiske uddannelser uden nærmere angivelse, Ph.d."
+80203020,"Pædagogik, Ph.d."
+80251010,"Humanistisk uden nærmere angivelse, Ph.d."
+80252010,"Filosofi, Ph.d."
+80253010,"Kommunikation og formidling, Ph.d."
+80253510,"Informationsvidenskab mv., Ph.d."
+80258810,"Erhvervssprog, ling.merc., Ph.d."
+80259710,"Teologi, Ph.d."
+80301010,"Kunstnerisk uden nærmere angivelse, Ph.d."
+80301510,"Arkitektur, Ph.d."
+80306010,"Konservering - restaurering uden nærmere angivelse, Ph.d."
+80306530,"Komponist og dirigent, Ph.d."
+80306540,"Musik og musikpædagogik, Ph.d."
+80306555,"Musikuddannelser i øvrigt, Ph.d."
+80351010,"Naturvidenskab uden nærmere angivelse, Ph.d."
+80355015,"Matematik og økonomi, Ph.d."
+80355020,"Forsikringsvidenskab, Ph.d."
+80391010,"Samfundsvidenskab uden nærmere angivelse, Ph.d."
+80392010,"Antropologi, Ph.d."
+80393010,"Jura, Ph.d."
+80393510,"Statskundskab, Ph.d."
+80394010,"Psykologi, Ph.d."
+80394510,"Sociologi, Ph.d."
+80394515,"Kultursociologi, Ph.d."
+80395010,"Økonomi, Ph.d."
+80395510,"Erhvervsøkonomi uden nærmere angivelse, Ph.d."
+80591010,"Teknisk videnskab uden nærmere angivelse, Ph.d."
+80594510,"Landinspektørvidenskab, Ph.d."
+80801010,"Jordbrug, natur og miljø uden nærmere angivelse, Ph.d."
+80802010,"Jordbrugsvidenskab, Ph.d."
+80803010,"Veterinærmedicin, Ph.d."
+80901010,"Sundhedsvidenskab uden nærmere angivelse, Ph.d."
+80902510,"Farmaci og lægemiddelvidenskab, Ph.d."
+80905010,"Medicin, Ph.d."
+80905510,"Odontologi, Ph.d."
+80971010,"Videregående uddannelser uden nærmere angivelse, Ph.d."
+90991010,Uoplyst (kendt i elevregistret)
+90991020,Uoplyst (indvandrernes uddannelse)
+90991030,Uoplyst (ukendt i elevregistret)
+90992010,Afbrudt
+90993010,Ikke igang
+90994010,Igang

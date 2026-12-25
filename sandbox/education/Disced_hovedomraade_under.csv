@@ -1,0 +1,553 @@
+HOVEDOMRAADE_UNDER,TEKST,HOVEDOMRAADE_MELLEM
+051010,Vuggestue mv.,0510
+051020,Børnehave mv.,0510
+051030,Dagpleje mv.,0510
+100110,Ingen uddannelse Indv.udd,1001
+101010,Grundskole til og med 6. klasse,1010
+102010,Grundskole 7.-9. klasse,1020
+103010,Grundskole 10. klasse,1030
+104010,"Almen voksenuddannelse, enkeltfag",1040
+104020,"Forberedende voksenuddannelse, enkeltfag",1040
+104030,Ordblindeundervisning for voksne,1040
+151010,Folke- og ungdomshøjskolekurser,1510
+152010,Husholdnings- og håndarbejdskurser,1520
+152020,Tekniske enkeltfag,1520
+152030,Tf-kurser mv.,1520
+152040,Særlige ungdomsuddannelser,1520
+152050,Andre erhvervsrettede forløb,1520
+201010,Stx,2010
+201020,Hf,2010
+201030,Studenterkursus,2010
+202010,Hhx 1-årig,2020
+202030,Hhx 3-årig,2020
+202040,Htx,2020
+203010,Pre International Baccalaureate,2030
+203020,International Baccalaureate,2030
+203030,Dansk-Tysk studentereksamen,2030
+203040,Dansk-Fransk Bacalaurétte,2030
+203050,Andre udenlandske gymnasiale uddannelser,2030
+203060,European Baccalaureate,2030
+251011,Danskundervisning  Dansk 1,2510
+251012,"Danskundervisning, Dansk 2",2510
+251013,"Danskundervisning, Dansk 3",2510
+251020,"Danskundervisning, Arbejdsmarkedsrettet Dansk",2510
+251030,"Danskundervisning, Dansk uoplyst",2510
+291010,"Sundhed, omsorg og pædagogik, grundforløb",2910
+291510,"Det merkantile område, grundforløb",2915
+291515,"Bygnings- og brugerservice, grundforløb",2915
+292010,"Fødevarer, jordbrug og oplevelser, grundforløb",2920
+292510,"Teknologi, byggeri og transport, grundforløb",2925
+301010,"Sundhed, omsorg og pædagogik uden nærmere angivelse",3010
+301015,Pædagogiske uddannelser,3010
+301020,Social- og sundhedsuddannelsen,3010
+301025,Hospitalstekniske assistenter,3010
+301030,Tandklinikassistenter,3010
+301035,"Sundhed, omsorg og pædagogik i øvrigt",3010
+301510,Merkantile uddannelser uden nærmere angivelse,3015
+301515,Kontoruddannelser,3015
+301520,Finansuddannelser,3015
+301525,Detailhandelsuddannelser,3015
+301530,Handelsuddannelser,3015
+301535,Kundekontaktcenteruddannelse,3015
+301540,Sundhedsservicesekretær,3015
+301545,Merkantile uddannelser i øvrigt,3015
+301550,Ejendoms- og anden service uden nærmere angivelse,3015
+301555,Ejendomsservicetekniker,3015
+301560,Serviceassistentuddannelser,3015
+301565,Sikkerhedsvagt,3015
+302010,Bager og konditor,3020
+302015,Slagter mv.,3020
+302020,Tarmrenser,3020
+302025,Mejeriuddannelser,3020
+302030,Ernæringsassistenter,3020
+302035,Gastronomuddannelser,3020
+302040,Tjeneruddannelser,3020
+302045,Receptionister,3020
+302050,Fødevareuddannelser i øvrigt,3020
+302510,Landbrugsuddannelser,3025
+302515,Gartneruddannelser,3025
+302520,Greenkeeper mv.,3025
+302525,Skov- og naturteknik,3025
+302530,Dyrepasser,3025
+302535,Veterinærsygepleje,3025
+302540,Jordbrug og natur i øvrigt,3025
+303010,Eventkoordinator,3030
+303015,Fitnessinstruktør,3030
+303020,Frisør,3030
+303025,Kosmetikeruddannelser,3030
+303510,Bygge og anlæg uden nærmere angivelse,3035
+303515,Brolægger og struktør mv.,3035
+303520,Bygningsmaler,3035
+303525,Glarmester,3035
+303530,Murer,3035
+303535,Snedker og maskinsnedker mv.,3035
+303540,Tømrer mv.,3035
+303545,Vvs-teknik,3035
+303550,Tagdækker,3035
+303555,Andre bygge- og anlægsuddannelser,3035
+304010,Strøm og elektronik uden nærmere angivelse,3040
+304015,Automatik og automationsproces,3040
+304020,Data- og kommunikationsteknik,3040
+304025,Elektriker,3040
+304030,Elektronik- og procesoperatører mv.,3040
+304035,Elektronik- og svagstrømsuddannelsen,3040
+304040,Andre strøm- og elektronikuddannelser,3040
+304510,Grafisk teknik og medieproduktion uden nærmere angivelse,3045
+304515,Film- og tv-produktion,3045
+304520,Fotograf,3045
+304525,Digital media og web-integrator,3045
+304530,Grafiker,3045
+304535,Skiltetekniker,3045
+305010,"Cykel-, auto- og skibsmekanik uden nærmere angivelse",3050
+305015,"Cykel-, auto- og skibsmekanikere mv.",3050
+305020,Karosseriuddannelser,3050
+305025,Vognmaler,3050
+305510,Maskinteknik og produktion uden nærmere angivelse,3055
+305515,Industritekniker og cnc-tekniker,3055
+305520,Industrioperatører og produktører,3055
+305525,Vindmølleoperatør,3055
+305530,Køletekniker og oliefyrstekniker,3055
+305535,Smedeuddannelser,3055
+305540,Støberitekniker,3055
+305545,Værktøjsuddannelser,3055
+305550,Plastmager,3055
+305555,Maritime håndværksfag,3055
+305560,Skibsteknik og skibsmontage,3055
+305565,Finmekaniker og urmager,3055
+305570,Tekstil- og beklædningshåndværk,3055
+305575,Laboratorietandtekniker,3055
+305580,Ortopædist,3055
+305585,Skomager og ortopædiskomager,3055
+305590,"Maskinteknik og produktion, andre uddannelser",3055
+306010,Teknik- og industriuddannelser i øvrigt,3060
+306510,Transport og logistik uden nærmere angivelse,3065
+306515,"Lager-, havne- og terminaluddannelser",3065
+306520,Lufthavnsuddannelser,3065
+306525,Togklargøringsuddannelser,3065
+306530,Redderuddannelser,3065
+306535,Chauffør,3065
+306540,Transport- og logistik i øvrigt,3065
+309010,Erhvervsfiskeri mv.,3090
+309015,Maritime uddannelser,3090
+309020,Forsvaret,3090
+309025,Øvrige erhvervsfaglige uddannelser,3090
+309111,Grundforløb,3091
+309710,Erhvervsfaglige uddannelser uden nærmere angivelse,3097
+351010,Gymnasial supplering,3510
+352010,Adgangseksamen - videregående uddannelse,3520
+353010,Adgangsgivende værkstedsskoleforløb,3530
+391010,"Sundhed og omsorg, AMU",3910
+391015,"Pædagogisk, AMU",3910
+391510,"Ledelse, AMU",3915
+391515,"Kontorområdet, AMU",3915
+391525,"Engros- og detailhandel, AMU",3915
+391530,"Personlige tjenesteydelser, AMU",3915
+391550,"Ejendoms- og anden service, AMU",3915
+391565,"Fængsel og politi, AMU",3915
+392010,"Bager og konditor, AMU",3920
+392020,"Forabejdning og produktion af fødevarer, AMU",3920
+392035,"Køkken, hotel og restaurant, AMU",3920
+392510,"Landbrug, AMU",3925
+392515,"Gartneri, AMU",3925
+392525,"Skov- og natur, AMU",3925
+392540,"Jordbrug og natur i øvrigt, AMU",3925
+393510,"Bygge og anlæg uden nærmere angivelse, AMU",3935
+393520,"Bygningsmaler, AMU",3935
+393530,"Murer, AMU",3935
+393540,"Tømrer mv., AMU",3935
+393545,"Vvs-teknik, AMU",3935
+393550,"Tagdækker, AMU",3935
+393555,"Byggeriområdet i øvrigt, AMU",3935
+394010,"Strøm og elektronik uden nærmere angivelse, AMU",3940
+394015,"Automatik og automationsproces, AMU",3940
+394020,"Data- og kommunikationsteknik, AMU",3940
+394040,"Strøm og elektronik i øvrigt, AMU",3940
+394515,"Film- og tv-produktion, AMU",3945
+394530,"Grafisk teknik, AMU",3945
+395015,"Cykel-, auto- og skibsmekanik mv., AMU",3950
+395510,"Maskinteknik og produktion uden nærmere angivelse, AMU",3955
+395520,"Industrioperatører og produktører, AMU",3955
+395530,"Køle- og oliefyrsteknik, AMU",3955
+395535,"Smede, AMU",3955
+395545,"Værktøjsuddannelser, AMU",3955
+395550,"Plastområdet, AMU",3955
+395590,"Maskinteknik og produktion i øvrigt, AMU",3955
+396510,"Transport og logistik uden nærmere angivelse, AMU",3965
+396515,"Lager-, havne- og terminalområdet, AMU",3965
+396535,"Chauffør, AMU",3965
+396540,"Transport- og logistik i øvrigt, AMU",3965
+399010,"Erhvervsfiskeri mv., AMU",3990
+399025,"Kompetenceafklaring, AMU",3990
+399030,"Uden nærmere angivelse, AMU",3990
+399810,"Omsorg, sundhed og pædagogik, AMU",3998
+399815,"Kontor, handel og forretningsservice, AMU",3998
+399820,"Fødevarer, AMU",3998
+399825,"Jordbrug og natur, AMU",3998
+399835,"Byggeriområdet, AMU",3998
+399840,"Teknologiområdet, strøm og elektronik mv., AMU",3998
+399845,"Teknologiområdet, grafisk teknik og medieproduktion, AMU",3998
+399850,"Teknologiområdet, cykel-, auto- og skibsmekanik mv., AMU",3998
+399855,"Teknologiområdet, maskinteknik og produktion, AMU",3998
+399860,"Teknik- og industriuddannelser i øvrigt, AMU",3998
+399865,"Transport og logistikområdet, AMU",3998
+399890,"Andre arbejdsmarkedsuddannelser, AMU",3998
+402015,"Pædagog, KVU",4020
+402025,"Andre pædagogiske uddannelser, KVU",4020
+402410,"Kommunikation og formidling uden nærmere angivelse, KVU",4024
+402415,"Multimediedesign, KVU",4024
+402420,"Grafisk design og kommunikation, KVU",4024
+402440,"Medier og kommunikation i øvrigt, KVU",4024
+402580,"Erhvervssprog, korrespondenter, KVU",4025
+402590,"Erhvervssprog, øvrige uddannelser, KVU",4025
+403010,"Kunstnerisk uden nærmere angivelse, KVU",4030
+403055,"Kunsthåndværk, KVU",4030
+403065,"Musik, KVU",4030
+403090,"Kunstnerisk i øvrigt, KVU",4030
+403810,"Samfundsfaglig, Økonomisk-Merkantil uden nærmere angivelse, KVU",4038
+403815,"Administrationsøkonom mv., KVU",4038
+403820,"Finansøkonom mv., KVU",4038
+403825,"Handels- og markedsføringsøkonom mv., KVU",4038
+403830,"Serviceøkonom mv., KVU",4038
+403835,"Transport- og logistikøkonom mv., KVU",4038
+405810,"Teknisk uden nærmere angivelse, KVU",4058
+405815,"Byggeri- og anlægsteknisk, KVU",4058
+405820,"Elektronik og it, KVU",4058
+405824,"Installatør af stærkstrøms- og vvs-teknik, KVU",4058
+405825,"Energi- og stærkstrømsteknisk, KVU",4058
+405830,"Maskinteknisk, KVU",4058
+405835,"Miljøteknisk, KVU",4058
+405840,"Sundheds- og omsorgsteknologi, KVU",4058
+405850,"Teknisk, produktion og produktudvikling, KVU",4058
+405895,"Teknisk i øvrigt, KVU",4058
+407510,"Fødevarer, bio- og laboratorieteknik uden nærmere angivelse, KVU",4075
+407515,"Laboratorie-, fødevare- og procesteknologi, KVU",4075
+407517,"Laborant, KVU",4075
+408010,"Jordbrug, natur og miljø uden nærmere angivelse, KVU",4080
+408015,"Jordbrugsteknologisk, KVU",4080
+408515,"Skibsførere, KVU",4085
+408520,"Skibsofficerer, KVU",4085
+408595,"Maritime uddannelser i øvrigt, KVU",4085
+408910,"Sundhedsfaglig uddannelse uden nærmere angivelse, KVU",4089
+408925,"Omsorgsarbejde, KVU",4089
+408940,"Tandplejer og klinisk tandteknik, KVU",4089
+408945,"Andre sundhedsfaglige uddannelser, KVU",4089
+409510,"Politi og forsvar uden nærmere angivelse, KVU",4095
+409515,"Fængselsvæsnet, KVU",4095
+409710,"Videregående uddannelser uden nærmere angivelse, KVU",4097
+502010,"Pædagogiske uddannelser uden nærmere angivelse, MVU",5020
+502015,"Pædagog, MVU",5020
+502020,"Folkeskolelærer, MVU",5020
+502025,"Andre pædagogiske uddannelser, MVU",5020
+502030,"Pædagogik, MVU",5020
+502410,"Kommunikation og formidling uden nærmere angivelse, MVU",5024
+502420,"Grafisk design og kommunikation, MVU",5024
+502425,"Journalist og journalistisk arbejde, MVU",5024
+502430,"Fotojournalist, MVU",5024
+502435,"Tegnsprogstolk, MVU",5024
+502440,"Medier og kommunikation i øvrigt, MVU",5024
+502535,Biblioteks- og informationsuddannelser,5025
+502580,"Erhvervssprog, korrespondenter, MVU",5025
+502582,"Erhvervssproglig diplomprøve mv., MVU",5025
+502590,"Erhvervssprog, øvrige uddannelser, MVU",5025
+503010,"Kunstnerisk uden nærmere angivelse, MVU",5030
+503030,"Film og tv, MVU",5030
+503035,"Teater, MVU",5030
+503040,"Dans, MVU",5030
+503045,"Skuespiller, MVU",5030
+503050,"Designuddannelser, MVU",5030
+503065,"Musik, MVU",5030
+503810,"Samfundsfaglig, Økonomisk-Merkantil uden nærmere angivelse, MVU",5038
+503815,"Administration mv., MVU",5038
+503820,"Finans mv., MVU",5038
+503825,"Handel og markedsføring mv., MVU",5038
+503830,"Fritid, kultur og sport mv., MVU",5038
+503840,"Socialrådgivning og -formidling mv., MVU",5038
+503845,"Erhvervsøkonomi, HD, MVU",5038
+503915,"Administration, forvaltning og ledelse, MVU",5039
+505810,"Teknisk uden nærmere angivelse, MVU",5058
+505815,"Byggeri- og anlægsteknisk, MVU",5058
+505820,"Elektronik og it, teknisk, MVU",5058
+505825,"Energi- og stærkstrømsteknisk, MVU",5058
+505830,"Maskinteknisk, MVU",5058
+505840,"Sundheds- og omsorgsteknologi, MVU",5058
+505845,"Teknik-naturvidenskab, kombineret, MVU",5058
+505850,"Teknisk, produktion og produktudvikling, MVU",5058
+505895,"Teknisk i øvrigt, MVU",5058
+505910,"Teknisk videnskab uden nærmere angivelse, MVU",5059
+505915,"Bioteknologi og kemisk teknologi, MVU",5059
+505925,"Bygnings- og anlægsteknisk, MVU",5059
+505930,"Elektronik og it, teknisk videnskab, MVU",5059
+505935,"Elektronik i øvrigt, MVU",5059
+505940,"Energiteknologi, MVU",5059
+505950,"Maskinteknisk, teknisk videnskab, MVU",5059
+505970,"Teknologi, produktion og produktudvikling, MVU",5059
+507510,"Fødevarer, Bio- og laboratorieteknik uden nærmere angivelse, MVU",5075
+507515,"Laboratorie-, fødevare- og procesteknologi, MVU",5075
+507520,"Ernæring og sundhed, MVU",5075
+508010,"Jordbrug, natur og miljø uden nærmere angivelse, MVU",5080
+508020,"Jordbrugsvidenskab, MVU",5080
+508045,"Landskabsarkitektur og -forvaltning, MVU",5080
+508050,"Naturressourcer og miljø, MVU",5080
+508510,"Styrmand, MVU",5085
+508515,"Skibsførere, MVU",5085
+508520,"Skibsofficerer, MVU",5085
+508595,"Maritime uddannelser i øvrigt, MVU",5085
+508910,"Sundhedsfaglig uddannelse uden nærmere angivelse, MVU",5089
+508912,"Bioanalytiker, MVU",5089
+508915,"Ergo- og fysioterapeut, MVU",5089
+508920,"Jordemoder, MVU",5089
+508925,"Omsorgsarbejde, videreuddannelse, MVU",5089
+508930,"Radiograf, MVU",5089
+508935,"Sygepleje og sundhedspleje, MVU",5089
+508940,"Tandplejer og klinisk tandteknik, MVU",5089
+508945,"Andre sundhedsfaglige uddannelser, MVU",5089
+509510,"Politi og forsvar uden nærmere angivelse, MVU",5095
+509520,"Politi, MVU",5095
+509525,"Officer i forsvaret, MVU",5095
+509710,"Videregående uddannelser uden nærmere angivelse, MVU",5097
+602030,"Pædagogik, BACH",6020
+602510,"Humanistisk uden nærmere angivelse, BACH",6025
+602512,"Arkæologi, BACH",6025
+602515,"Oldtidskundskab, BACH",6025
+602517,"Etnologi, BACH",6025
+602520,"Filosofi, BACH",6025
+602522,"Historie, BACH",6025
+602525,"Ide- og videnskabshistorie, BACH",6025
+602526,"Film, teater og musikvidenskab mv., BACH",6025
+602527,"Litteraturvidenskab, BACH",6025
+602530,"Kommunikation og formidling, BACH",6025
+602532,"Journalistik og retorik, BACH",6025
+602535,"Informationsvidenskab mv., BACH",6025
+602540,"Oplevelses-design, BACH",6025
+602542,"Musikterapi, BACH",6025
+602545,"Religion og religionsvidenskab, BACH",6025
+602550,"Lingvistik, BACH",6025
+602552,"Dansk-nordisk sprog og litteratur, BACH",6025
+602555,"Mellemøstens sprog, BACH",6025
+602557,"Romanske sprog, BACH",6025
+602560,"Slavisk, østeuropa og balkan, BACH",6025
+602562,"Sydøstasiatiske sprog, BACH",6025
+602563,"Østasiatiske sprog, BACH",6025
+602565,"Vestgermansk, BACH",6025
+602570,"Klassisk sprog og filologi, BACH",6025
+602571,"Oldtidssprog, BACH",6025
+602575,"Øvrige sproguddannelser, BACH",6025
+602585,"Erhvervssproglige bachelorer, BACH",6025
+602589,"Erhvervssprog, kombineret, BACH",6025
+602595,"Humanistisk i øvrigt, BACH",6025
+602597,"Teologi, BACH",6025
+603010,"Kunstnerisk uden nærmere angivelse, BACH",6030
+603015,"Arkitektur, BACH",6030
+603020,"Bildende kunst, BACH",6030
+603035,"Teater, BACH",6030
+603040,"Dans, BACH",6030
+603045,"Skuespiller, BACH",6030
+603050,"Designer, BACH",6030
+603060,"Konservator, BACH",6030
+603065,"Musik, BACH",6030
+603510,"Naturvidenskab uden nærmere angivelse, BACH",6035
+603515,"Biokemi og molekylær biologi, BACH",6035
+603517,"Biologi, BACH",6035
+603520,"Biomedicn og molekylær medicin, BACH",6035
+603522,"Medicinalkemi mv., BACH",6035
+603525,"Nanoscience og nanobioscience, BACH",6035
+603530,"Fysik og fysiske fag, BACH",6035
+603535,"Geodæsi og geoinformatik, BACH",6035
+603537,"Geografi, BACH",6035
+603540,"Geologi, BACH",6035
+603545,"Idræt, BACH",6035
+603547,"Kemi, BACH",6035
+603550,"Matematik, BACH",6035
+603555,"Statistik, BACH",6035
+603560,"Naturvidenskabelige it-uddannelser, BACH",6035
+603910,"Samfundsvidenskab uden nærmere angivelse, BACH",6039
+603915,"Administration, forvaltning og ledelse, BACH",6039
+603920,"Antropologi, BACH",6039
+603925,"Globalisering og internationale samfundsstudier, BACH",6039
+603930,"Jura, BACH",6039
+603935,"Politologi, BACH",6039
+603940,"Psykologi, BACH",6039
+603945,"Sociologi, BACH",6039
+603950,"Økonomi, BACH",6039
+603955,"Erhvervsøkonomi uden nærmere angivelse, BACH",6039
+603965,"Erhvervsøkonomi, HA, BACH",6039
+603970,"Erhvervsøkonomi-erhvervssprog, negot., BACH",6039
+605910,"Teknisk videnskab uden nærmere angivelse, BACH",6059
+605915,"Bioteknologi og kemisk teknologi, BACH",6059
+605920,"Nanoteknologi og nanobioteknologi, BACH",6059
+605925,"Bygnings- og anlægsteknisk, BACH",6059
+605930,"Elektronik og it, BACH",6059
+605935,"Elektronik i øvrigt, BACH",6059
+605940,"Energiteknologi, BACH",6059
+605945,"Landinspektørvidenskab, BACH",6059
+605950,"Maskinteknisk, BACH",6059
+605955,"Miljøteknologi mv., BACH",6059
+605960,"Sundheds- og velfærdsteknologi mv., BACH",6059
+605965,"Teknologi-naturvidenskab, kombineret, BACH",6059
+605970,"Teknologi, produktion og produktudvikling, BACH",6059
+605995,"Teknisk videnskab i øvrigt, BACH",6059
+607525,"Fødevare- og ernæringsvidenskab, BACH",6075
+607595,"Fødevare- og ernæringsvidenskab i øvrigt, BACH",6075
+608010,"Jordbrug, natur og miljø uden nærmere angivelse, BACH",6080
+608020,"Jordbrugsvidenskab, BACH",6080
+608025,"Husdyrvidenskab, BACH",6080
+608030,"Veterinærmedicin, BACH",6080
+608035,"Skovbrugsvidenskab, BACH",6080
+608040,"Jordbrug, fødevarer og miljø kombineret, BACH",6080
+608045,"Landskabsarkitektur og -forvaltning, BACH",6080
+608050,"Naturressourcer og miljø, BACH",6080
+609010,"Sundhedsvidenskab uden nærmere angivelse, BACH",6090
+609025,"Farmaci og lægemiddelvidenskab, BACH",6090
+609030,"Folkesundhedsvidenskab, BACH",6090
+609035,"It og sundhedsvidenskab, BACH",6090
+609050,"Medicin, BACH",6090
+609055,"Odontologi, BACH",6090
+609095,"Sundhedsvidenskab i øvrigt, BACH",6090
+609710,"Videregående uddannelser uden nærmere angivelse, BACH",6097
+702010,"Pædagogiske uddannelser uden nærmere angivelse, LVU",7020
+702025,"Andre pædagogiske uddannelser, LVU",7020
+702030,"Pædagogik, LVU",7020
+702510,"Humanistisk uden nærmere angivelse, LVU",7025
+702512,"Arkæologi, LVU",7025
+702515,"Oldtidskundskab, LVU",7025
+702517,"Etnologi, LVU",7025
+702520,"Filosofi, LVU",7025
+702522,"Historie, LVU",7025
+702525,"Ide- og videnskabshistorie, LVU",7025
+702526,"Film, teater og musikvidenskab mv., LVU",7025
+702527,"Litteraturvidenskab, LVU",7025
+702530,"Kommunikation og formidling, LVU",7025
+702532,"Journalistik og retorik, LVU",7025
+702535,"Informationsvidenskab mv., LVU",7025
+702537,"Digital design og interaktionsdesign, LVU",7025
+702540,"Oplevelses-design, LVU",7025
+702542,"Musikterapi, LVU",7025
+702545,"Religion og religionsvidenskab, LVU",7025
+702550,"Lingvistik, LVU",7025
+702552,"Dansk-nordisk sprog og litteratur, LVU",7025
+702555,"Mellemøstens sprog, LVU",7025
+702557,"Romanske sprog, LVU",7025
+702560,"Slavisk, østeuropa og balkan, LVU",7025
+702562,"Sydøstasiatiske sprog, LVU",7025
+702563,"Østasiatiske sprog, LVU",7025
+702565,"Vestgermansk, LVU",7025
+702570,"Klassisk sprog og filologi, LVU",7025
+702571,"Oldtidssprog, LVU",7025
+702575,"Øvrige sproguddannelser, LVU",7025
+702587,"Erhvervssprog, interpret., LVU",7025
+702588,"Erhvervssprog, ling.merc., LVU",7025
+702589,"Erhvervssprog, kombineret, LVU",7025
+702595,"Humanistisk i øvrigt, LVU",7025
+702597,"Teologi, LVU",7025
+703010,"Kunstnerisk uden nærmere angivelse, LVU",7030
+703015,"Arkitektur, LVU",7030
+703020,"Bildende kunst, LVU",7030
+703040,"Dans, LVU",7030
+703050,"Designer, LVU",7030
+703060,"Konservator, LVU",7030
+703065,"Musik, LVU",7030
+703070,"Scenekunst, LVU",7030
+703510,"Naturvidenskab uden nærmere angivelse, LVU",7035
+703515,"Biokemi og molekylær biologi, LVU",7035
+703517,"Biologi, LVU",7035
+703520,"Biomedicin og molekylær medicin, LVU",7035
+703522,"Medicinalkemi mv., LVU",7035
+703525,"Nanoscience og nanobioscience, LVU",7035
+703530,"Fysik og fysiske fag, LVU",7035
+703535,"Geodæsi og geoinformatik, LVU",7035
+703537,"Geografi, LVU",7035
+703540,"Geologi, LVU",7035
+703545,"Idræt, LVU",7035
+703547,"Kemi, LVU",7035
+703550,"Matematik, LVU",7035
+703555,"Statistik, LVU",7035
+703560,"Naturvidenskabelige it-uddannelser, LVU",7035
+703595,"Naturvidenskab i øvrigt, LVU",7035
+703910,"Samfundsvidenskab uden nærmere angivelse, LVU",7039
+703915,"Administration, forvaltning og ledelse, LVU",7039
+703920,"Antropologi, LVU",7039
+703925,"Globalisering og internationale samfundsstudier, LVU",7039
+703930,"Jura, LVU",7039
+703935,"Politologi, LVU",7039
+703940,"Psykologi, LVU",7039
+703945,"Sociologi, LVU",7039
+703950,"Økonomi, LVU",7039
+703955,"Erhvervsøkonomi uden nærmere angivelse, LVU",7039
+703960,"Erhvervsøkonomi, cand.merc., LVU",7039
+703970,"Erhvervsøkonomi-erhvervssprog, negot., LVU",7039
+705910,"Teknisk videnskab uden nærmere angivelse, LVU",7059
+705915,"Bioteknologi og kemisk teknologi, LVU",7059
+705920,"Nanoteknologi og nanobioteknologi, LVU",7059
+705925,"Bygnings- og anlægsteknisk, LVU",7059
+705930,"Elektronik og it, LVU",7059
+705935,"Elektronik i øvrigt, LVU",7059
+705940,"Energiteknologi, LVU",7059
+705945,"Landinspektørvidenskab, LVU",7059
+705950,"Maskinteknisk, LVU",7059
+705955,"Miljøteknologi mv., LVU",7059
+705960,"Sundheds- og velfærdsteknologi mv., LVU",7059
+705965,"Teknologi-naturvidenskab, kombineret, LVU",7059
+705970,"Teknologi, produktion og produktudvikling, LVU",7059
+705995,"Teknisk videnskab i øvrigt, LVU",7059
+707525,"Fødevare- og ernæringsvidenskab, LVU",7075
+707595,"Fødevare- og ernæringsvidenskab i øvrigt, LVU",7075
+708010,"Jordbrug, natur og miljø uden nærmere angivelse, LVU",7080
+708020,"Jordbrugsvidenskab, LVU",7080
+708025,"Husdyrvidenskab, LVU",7080
+708030,"Veterinærmedicin, LVU",7080
+708035,"Skovbrugsvidenskab, LVU",7080
+708040,"Jordbrug, fødevarer og miljø kombineret, LVU",7080
+708045,"Landskabsarkitektur og -forvaltning, LVU",7080
+708050,"Naturressourcer og miljø, LVU",7080
+709010,"Sundhedsvidenskab uden nærmere angivelse, LVU",7090
+709015,"Ergoterapi, LVU",7090
+709020,"Fysioterapi, LVU",7090
+709025,"Farmaci og lægemiddelvidenskab, LVU",7090
+709030,"Folkesundhedsvidenskab, LVU",7090
+709035,"It og sundhedsvidenskab, LVU",7090
+709040,"Jordemodervidenskab, LVU",7090
+709045,"Sygeplejevidenskab, LVU",7090
+709050,"Medicin, LVU",7090
+709055,"Odontologi, LVU",7090
+709060,"Speciallæge og specialtandlæge, LVU",7090
+709095,"Sundhedsvidenskab i øvrigt, LVU",7090
+709510,"Politi og forsvar uden nærmere angivelse, LVU",7095
+709515,Forsvar generelt,7095
+709525,"Officer i forsvaret, LVU",7095
+709710,"Videregående uddannelser uden nærmere angivelse, LVU",7097
+802010,"Pædagogiske uddannelser uden nærmere angivelse, Ph.d.",8020
+802030,"Pædagogik, Ph.d.",8020
+802510,"Humanistisk uden nærmere angivelse, Ph.d.",8025
+802520,"Filosofi, Ph.d.",8025
+802530,"Kommunikation og formidling, Ph.d.",8025
+802535,"Informationsvidenskab mv., Ph.d.",8025
+802588,"Erhvervssprog, ling.merc., Ph.d.",8025
+802597,"Teologi, Ph.d.",8025
+803010,"Kunstnerisk uden nærmere angivelse, Ph.d.",8030
+803015,"Arkitektur, Ph.d.",8030
+803060,"Konservator, Ph.d.",8030
+803065,"Musik, Ph.d.",8030
+803510,"Naturvidenskab uden nærmere angivelse, Ph.d.",8035
+803550,"Matematik, Ph.d.",8035
+803910,"Samfundsvidenskab uden nærmere angivelse, Ph.d.",8039
+803920,"Antropologi, Ph.d.",8039
+803930,"Jura, Ph.d.",8039
+803935,"Politologi, Ph.d.",8039
+803940,"Psykologi, Ph.d.",8039
+803945,"Sociologi, Ph.d.",8039
+803950,"Økonomi, Ph.d.",8039
+803955,"Erhvervsøkonomi uden nærmere angivelse, Ph.d.",8039
+805910,"Teknisk videnskab uden nærmere angivelse, Ph.d.",8059
+805945,"Landinspektørvidenskab, Ph.d.",8059
+808010,"Jordbrug, natur og miljø uden nærmere angivelse, Ph.d.",8080
+808020,"Jordbrugsvidenskab, Ph.d.",8080
+808030,"Veterinærmedicin, Ph.d.",8080
+809010,"Sundhedsvidenskab uden nærmere angivelse, Ph.d.",8090
+809025,"Farmaci og lægemiddelvidenskab, Ph.d.",8090
+809050,"Medicin, Ph.d.",8090
+809055,"Odontologi, Ph.d.",8090
+809710,"Videregående uddannelser uden nærmere angivelse, Ph.d.",8097
+909910,Uoplyst,9099
+909920,Afbrudt,9099
+909930,Ikke igang,9099
+909940,Igang,9099

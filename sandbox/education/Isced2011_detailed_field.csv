@@ -1,0 +1,139 @@
+DETAILED_FIELD,DETAILED_FIELD_TEKST,NARROW_FIELD
+0000,Generic programmes and qualifications,000
+0001,Generic programmes and qualifications,000
+0011,Basic programmes and qualifications,001
+0021,Literacy and numeracy,002
+0031,Personal skills and development,003
+0110,Education not further defined,011
+0111,Education science,011
+0112,Training for pre-school teachers,011
+0113,Teacher training without subject specialization,011
+0114,Teacher training with subject specialization,011
+0118,Inter-disciplinary programmes and qualifications involving education,011
+0119,Education not elsewhere classified,011
+0200,Arts and humanities not further defined,020
+0210,Arts not further defined,021
+0211,Audio-visual techniques and media production,021
+0212,"Fashion, interior and industrial design",021
+0213,Fine arts,021
+0214,Handicrafts,021
+0215,Music and performing arts,021
+0218,Inter-disciplinary programmes and qualifications involving arts,021
+0219,Arts not elsewhere classified,021
+0220,Humanities (except languages) not further defined,022
+0221,Religion and theology,022
+0222,History and archaeology,022
+0223,Philosophy and ethics,022
+0228,Inter-disciplinary programmes and qualifications involving humanities,022
+0229,Humanities (except languages) not elsewhere classified,022
+0231,Language acquisition,023
+0232,Literature and linguistics,023
+0238,"Inter-disciplinary programmes, greatest intended learning time is devoted to languages",023
+0300,"Social sciences, journalism and information not further defined",030
+0311,Economics,031
+0312,Political sciences and civics,031
+0313,Psychology,031
+0314,Sociology and cultural studies,031
+0318,Inter-disciplinary programmes and qualifications involving social and behavioural sciences,031
+0319,Social and behavioural sciences not elsewhere classified,031
+0321,Journalism and reporting,032
+0322,"Library, information and archival studies",032
+0328,Inter-disciplinary programmes and qualifications involving journalism and information,032
+0410,Business and administration not further defined,041
+0411,Accounting and taxation,041
+0412,"Finance, banking and insurance",041
+0413,Management and administration,041
+0414,Marketing and advertising,041
+0415,Secretarial and office work,041
+0416,Wholesale and retail sales,041
+0417,Work skills,041
+0418,Inter-disciplinary programmes and qualifications involving business and administration,041
+0419,Business and administration not elsewhere classified,041
+0421,Law,042
+0428,Inter-disciplinary programmes and qualifications involving law,042
+0500,"Natural sciences, mathematics and statistics not further defined",050
+0510,Biological and related sciences not further defined,051
+0511,Biology,051
+0512,Biochemistry,051
+0518,Inter-disciplinary programmes and qualifications involving biological and related sciences,051
+0520,Environment not further defined,052
+0521,Environmental sciences,052
+0522,Natural environments and wildlife,052
+0528,Inter-disciplinary programmes and qualifications involving environment,052
+0530,Physical sciences not further defined,053
+0531,Chemistry,053
+0532,Earth science,053
+0533,Physics,053
+0538,Inter-disciplinary programmes and qualifications involving physical sciences,053
+0539,Physical sciences not elsewhere classified,053
+0541,Mathematics,054
+0542,Statistics,054
+0548,Inter-disciplinary programmes and qualifications involving mathematics and statistics,054
+0610,Information and communication technologies (ICTs) not further defined,061
+0611,Computer use,061
+0612,Software and applications development and analysis,061
+0613,Database and network design and administration,061
+0618,Inter-disciplinary programmes and qualifications involving information and communication technologies (ICTs),061
+0619,Information and communication technologies (ICTs) not elsewhere classified,061
+0700,"Engineering, manufacturing and construction not further defined",070
+0710,Engineering and engineering trades not further defined,071
+0711,Chemical engineering and processes,071
+0712,Environmental protection technology,071
+0713,Electricity and energy,071
+0714,Electronics and automation,071
+0715,Mechanics and metal trades,071
+0716,"Motor vehicles, ships and aircraft",071
+0718,Inter-disciplinary programmes and qualifications involving engineering and engineering trades,071
+0719,Engineering and engineering trades not elsewhere classified,071
+0721,Food processing,072
+0722,"Materials (glass, paper, plastic and wood)",072
+0723,"Textiles (clothes, footwear and leather)",072
+0724,Mining and extraction,072
+0728,Inter-disciplinary programmes and qualifications involving manufacturing and processing,072
+0730,Architecture and construction not further defined,073
+0731,Architecture and town planning,073
+0732,Building and civil engineering,073
+0738,Inter-disciplinary programmes and qualifications involving architecture and construction,073
+0800,"Agriculture, forestry, fisheries  and veterinary not further defined",080
+0811,Crop and livestock production,081
+0812,Horticulture,081
+0818,Inter-disciplinary programmes and qualifications involving agriculture,081
+0821,Forestry,082
+0828,Inter-disciplinary programmes and qualifications involving forestry,082
+0831,Fisheries,083
+0838,Inter-disciplinary programmes and qualifications involving fisheries,083
+0841,Veterinary,084
+0848,Inter-disciplinary programmes and qualifications involving veterinary,084
+0849,Veterinary not elsewhere classified,084
+0900,Health and welfare not further defined,090
+0910,Health not further defined,091
+0911,Dental studies,091
+0912,Medicine,091
+0913,Nursing and midwifery,091
+0914,Medical diagnostic and treatment technology,091
+0915,Therapy and rehabilitation,091
+0916,Pharmacy,091
+0917,Traditional and complementary medicine and therapy,091
+0918,Inter-disciplinary programmes and qualifications involving health,091
+0919,Health studies not elsewhere classified,091
+0921,Care of the elderly and of disabled adults,092
+0922,Child care and youth services,092
+0923,Social work and counselling,092
+0928,Inter-disciplinary programmes and qualifications involving welfare,092
+1000,Services not further defined,100
+1011,Domestic services,101
+1012,Hair and beauty services,101
+1013,"Hotel, restaurant and catering",101
+1014,Sports,101
+1015,"Travel, tourism and leisure",101
+1018,Inter-disciplinary programmes and qualifications involving personal services,101
+1019,Personal services not elsewhere classified,101
+1021,Community sanitation,102
+1022,Occupational health and safety,102
+1028,Inter-disciplinary programmes and qualifications involving safety services,102
+1031,Military and defence,103
+1032,Protection of persons and property,103
+1038,Inter-disciplinary programmes and qualifications involving security services,103
+1041,Transport services,104
+1048,Inter-disciplinary programmes and qualifications involving transport services,104
+9999,Field completely unknown,999

@@ -1,0 +1,439 @@
+FAGOMRAADE_UNDER,TEKST,FAGOMRAADE_MELLEM
+051010,Førskoleuddannelser,0510
+101010,Grundskole 0.-6. klasse,1010
+102010,Grundskole 7. klasse og opefter,1020
+121010,"Almengymnasiale, matematisk",1210
+121020,"Almengymnasiale, sproglig",1210
+121030,"Almengymnasiale, ikke linjeopdelt",1210
+122010,Erhvervsgymnasiale,1220
+123010,HF-enkeltfag,1230
+123020,Gymnasial supplering,1230
+151010,Almen voksenuddannelse,1510
+151020,Danskundervisning ved sprogcentre mv.,1510
+151030,"Højskolekurser, almene forløb",1510
+151040,Forberedende voksenuddannelse i øvrigt,1510
+152010,"Højskolekurser, særlige forløb",1520
+152020,Erhvervsintroduktionskurser,1520
+152030,Produktionsskole,1520
+153010,Fri ungdomsuddannelse,1530
+154010,Særligt tilrettelagt ungdomsuddannelse,1540
+201010,Didaktik og studier i undervisningsmetode mv.,2010
+201015,"Studier i lærings-, udviklings- og forandringsprocesser",2010
+202010,"Pædagogik, teoretisk/videnskabelig u.n.a.",2020
+202020,Tale- og hørepædagogik,2020
+203510,"Læreruddannelse, grundskole",2035
+204010,"Læreruddannelse, erhvervsskole/sprogcenter mv.",2040
+204015,Underviser i ikke-almene specialefag,2040
+209010,"Undervisning og læring, tværfaglige uddannelser u.n.a.",2090
+209015,Humanistisk-pædagogiske uddannelser,2090
+209020,Naturvidenskabelige-pædagogiske uddannelser,2090
+209025,Samfundsvidenskabelige-pædagogiske uddannelser,2090
+251010,Humanistisk u.n.a.,2510
+251510,Teologi,2515
+251515,Religion og religionsvidenskab,2515
+252010,Historie,2520
+252015,Idehistorie,2520
+252020,Videnskabshistorie,2520
+252025,Litteraturhistorie,2520
+253510,Konserverings- og restaureringsteknik,2535
+253515,Konservatoruddannelse,2535
+254005,Arkæologi,2540
+254010,Arkæologi forhistorisk,2540
+254015,Arkæologi klassisk,2540
+254020,Arkæologi middelalder,2540
+254025,Marinarkæologi,2540
+254030,Nærorientalsk arkæologi og oldtidskultur,2540
+254035,Oldtidskundskab,2540
+254510,Filosofi,2545
+255010,Kultur og kulturformidling,2550
+255015,"Humanistisk, tværfaglige uddannelser i øvrigt",2550
+255210,Engelsk,2552
+255215,Tysk,2552
+255220,Nederlandsk,2552
+255410,Spansk,2554
+255415,Portugisisk,2554
+255420,Fransk,2554
+255425,Italiensk,2554
+255430,Rumænsk,2554
+255610,Balkanstudier,2556
+255615,Russisk,2556
+255620,Polsk,2556
+255625,Tjekkisk,2556
+255630,Serbokroatisk,2556
+255635,Bulgarsk,2556
+255640,Nygræsk,2556
+255645,Slavisk sprog og kultur i øvrigt,2556
+256010,Iransk,2560
+256020,Mellemøstens sprog og samfund i øvrigt,2560
+256210,Indisk,2562
+256215,Indonesisk,2562
+256220,Japanstudier,2562
+256225,Kinastudier,2562
+256230,Koreastudier,2562
+256235,Thai,2562
+256240,Tibetologi,2562
+256245,Asiatisk sprog og kultur i øvrigt,2562
+256410,Finsk,2564
+256415,Ungarsk,2564
+256420,Indiansk sprog og kultur,2564
+256425,Grønlandsk,2564
+256430,Eskimologi,2564
+256435,"Indoeuropæiske sprog, slægtskab og lingvistik",2564
+256610,Filologi klassisk,2566
+256615,Græsk,2566
+256620,Latin,2566
+256625,Andre klassiske sprog,2566
+257010,Sprogtolkning,2570
+257015,Tegnsprogstolkning,2570
+257110,Datalingvistik,2571
+257210,"Engelsk, erhvervssproglig",2572
+257215,"Tysk, erhvervssproglig",2572
+257220,"Spansk, erhvervssproglig",2572
+257225,"Fransk, erhvervssproglig",2572
+257230,"Italiensk, erhvervssproglig",2572
+257235,"Russisk, erhvervssproglig",2572
+257240,"Polsk, erhvervssproglig",2572
+257245,"Arabisk, erhvervssproglig",2572
+257250,"Kinesisk, erhvervssproglig",2572
+257410,"Engelsk-tysk, erhvervssproglig",2574
+257415,"Engelsk-spansk, erhvervssproglig",2574
+257420,"Engelsk-portugisisk, erhvervssproglig",2574
+257425,"Engelsk-fransk, erhvervssproglig",2574
+257430,"Engelsk-italiensk, erhvervssproglig",2574
+257435,"Engelsk-russisk, erhvervssproglig",2574
+257440,"Tysk-spansk, erhvervssproglig",2574
+257445,"Tysk-portugisisk, erhvervssproglig",2574
+257450,"Tysk-fransk, erhvervssproglig",2574
+257455,"Tysk-italiensk, erhvervssproglig",2574
+257460,"Tysk-russisk, erhvervssproglig",2574
+257465,"Spansk-portugisisk, erhvervssproglig",2574
+257470,"Spansk-fransk, erhvervssproglig",2574
+257475,"Spansk-italiensk, erhvervssproglig",2574
+257480,"Spansk-russisk, erhvervssproglig",2574
+257482,"Portugisisk-russisk, erhvervssproglig",2574
+257484,"Fransk-portugisisk, erhvervssproglig",2574
+257486,"Fransk-italiensk, erhvervssproglig",2574
+257488,"Fransk-russisk, erhvervssproglig",2574
+257490,"Italiensk-portugisisk, erhvervssproglig",2574
+257492,"Italiensk-russisk, erhvervssproglig",2574
+257494,"To-sproglig, andet erhvervssprog uoplyst",2574
+257610,"Erhverssprog, sprog uoplyst",2576
+257810,Dansk,2578
+257815,Nordisk sprog og litteratur,2578
+257820,Nordisk filologi,2578
+258010,Litteraturvidenskab,2580
+258210,Sprogvidenskab generelt,2582
+258410,Sprog og internationale studier,2584
+258415,"Erhvervssprog, et sprog og virksomhedskommunikation",2584
+258420,"Erhvervssprog, to sprog og virksomhedskommunikation",2584
+258425,"Erhvervssprog, tværfaglige uddannelser i øvrigt",2584
+271010,Grafisk-tekniske uddannelser u.n.a.,2710
+271015,"Grafisk, mediegrafik",2710
+271020,"Grafisk, trykteknik",2710
+271025,"Grafisk, foto",2710
+271030,"Grafisk, bogbinderi",2710
+271035,Skilteteknik,2710
+271040,Grafisk-tekniske uddannelser i øvrigt,2710
+271510,"Film-, tv- og medieproduktion u.n.a.",2715
+271515,"Film, tv og medie, produktionsteknisk",2715
+271520,"Film, tv og medie, instruktion og tilrettelæggelse",2715
+271525,Visuel kommunikation og animation,2715
+271530,"Film-, tv- og medieproduktion i øvrigt",2715
+301010,Kunstnerisk u.n.a.,3010
+301510,"Designer, digital design og kommunikation",3015
+302010,Designer u.n.a.,3020
+302015,"Designer, beklædning og mode",3020
+302020,"Designer, indretning og interiør",3020
+302025,"Designer, industrielt design",3020
+302030,Designer i øvrigt,3020
+302510,Billedkunst,3025
+302515,Bildende kunst i øvrigt,3025
+303010,Kunsthistorie,3030
+303510,"Kunsthåndværk/design, guld og sølv",3035
+303515,"Kunsthåndværk/design, keramik og glas",3035
+303520,Kunsthåndværk i øvrigt,3035
+304010,Musikuddannelse u.n.a.,3040
+304015,Musik og musikpædagogik,3040
+304020,Musik- og bevægelse,3040
+304025,Tonespace,3040
+304030,Komponist og dirigent,3040
+304035,Sang og sangskrivning,3040
+304040,Musikvidenskab og -teori,3040
+304045,Musiske uddannelser i øvrigt,3040
+308010,Teater- og eventteknik mv.,3080
+308015,"Skuespil, teaterinstruktion mv.",3080
+308510,Dans,3085
+309010,Teatervidenskab,3090
+309015,Dramaturgi,3090
+309510,Designteknologi,3095
+309515,Design og business,3095
+309516,Miljø og etik,3095
+309520,Designkultur og designstudier,3095
+309525,Forfatteruddannelse,3095
+351010,Samfundsvidenskab u.n.a.,3510
+351510,Samfundsøkonomi,3515
+352010,Statskundskab mv.,3520
+352510,Europæiske studier,3525
+352515,"Samfundsstudier, andre verdensdele",3525
+352520,Globalisering og udvikling,3525
+352525,International sikkerhed og folkeret,3525
+352530,Politologiske uddannelser i øvrigt,3525
+353010,Psykologi,3530
+353510,Antropologi/etnografi,3535
+353515,Etnologi og folkemindevidenskab,3535
+353520,Kulturgeografi,3535
+354010,Sociologi og kultursociologi mv.,3540
+354015,Socialvidenskab,3540
+354020,Kriminologi,3540
+354025,Socialt arbejde/socialt entreprenørskab,3540
+354030,Film- og medievidenskab,3540
+354035,Sociologi i øvrigt,3540
+354510,Teknologisk-samfundsvidenskabelig planlægning,3545
+354515,Kultur- og sprogmødestudier,3545
+354520,Miljøplanlægning og risikostyring,3545
+354525,"Samfundsvidenskab, tværfaglige uddannelser i øvrigt",3545
+355010,Journalistik,3550
+355015,Kommunikation,3550
+355020,Retorik,3550
+355510,Bibliotekskundskab,3555
+355520,Informationsvidenskab og kulturforvaltning,3555
+355530,Museologi,3555
+401010,Erhvervsøkonomi og administration u.n.a.,4010
+401510,Regnskab og revision,4015
+401515,Skatter og afgifter,4015
+402010,Finans og bank,4020
+402020,Forsikring,4020
+402510,Offentlig- og privat administration og ledelse,4025
+403010,Markedsføring og reklame,4030
+403510,Kontor- og sekretæruddannelser,4035
+404010,Engroshandel,4040
+404015,Detailhandel,4040
+404020,Handel med fast ejendom,4040
+404025,Indkøb og afsætning i engros- og detailhandlen,4040
+404030,Logistik mv. i engros- og detailhandlen,4040
+405010,Jura og erhvervsret,4050
+409010,Erhvervsøkonomi med jura,4090
+409015,Erhvervsøkonomi med sprog og kommunikation,4090
+409020,Erhvervsøkonomi med it og informatik,4090
+409025,Erhvervsøkonomi med teknologi,4090
+409030,"Erhvervsøkonomi mv., andre tværfaglige uddannelser",4090
+451010,Naturvidenskab u.n.a.,4510
+451510,"Biologi, almen biologi",4515
+451515,Miljøbiologi,4515
+451520,Botanik,4515
+451525,Zoologi,4515
+452010,Biokemi og molekylær biologi,4520
+452015,Biomedicin og molekylær biomedicin,4520
+452510,Biologisk laboratorieteknik,4525
+452515,Bioteknologi,4525
+453010,Farmaci og lægemiddelvidenskab,4530
+453015,Fødevarevidenskab,4530
+453020,Nanoscience og nanobioscience,4530
+453025,Biofysiske uddannelser,4530
+453030,Bioteknologiske tværfaglige uddannelser,4530
+453510,"Miljø, tværfaglige uddannelser",4535
+454010,Kemi,4540
+454015,Medicinalkemi,4540
+454510,Geodæsi og geoinformatik,4545
+454515,Geofysik,4545
+455010,Geografi,4550
+455510,Geologi,4555
+455515,Geovidenskab,4555
+456010,Meteorologi,4560
+456510,Astronomi,4565
+457010,Fysik,4570
+457510,Matematik,4575
+458010,Statistik,4580
+458510,Forsikringsmatematik,4585
+458515,Forsikringsvidenskab,4585
+459010,Matematik-økonomi,4590
+501010,Software brugerkurser,5010
+501015,Programmering og softwareudvikling,5010
+501020,IT-administrator,5010
+501025,Datalogi,5010
+501090,"IT og elektronik, tværfaglige uddannelser",5010
+501095,"Informations- og kommunikationsteknologi, tværfaglige i øvrigt",5010
+551010,Teknik og industriel produktion u.n.a.,5510
+551510,Teknologi u.n.a.,5515
+552010,Laboratorieteknik - kemisk industri,5520
+552015,Kemisk teknik og industri,5520
+552510,Miljø- og miljøbeskyttelsesteknik,5525
+553010,El- og energiforsyningsteknik u.n.a.,5530
+553015,Elektrikeruddannelser,5530
+553020,Klima- og køleteknik,5530
+553025,Energiteknologi,5530
+553030,El- og energiforsyningsteknik i øvrigt,5530
+553510,Elektronik og automation u.n.a.,5535
+553515,Automatik og proces,5535
+553520,"Tele-, data- og it-teknologi mv.",5535
+554010,"Medicin-, sundhed- og velfærdsteknologi",5540
+554015,"Teknologi, tværfaglige uddannelser i øvrigt",5540
+554020,Maskinmester,5540
+554510,Nanoteknologi,5545
+555010,Fødevareindustri u.n.a.,5550
+555015,Mejeriindustri,5550
+555020,Kødbranchen,5550
+555025,Bageri og konfekture,5550
+555030,"Proces- og kvalitetsstyring, fødevarer",5550
+555035,Øvrige fødevareindustri,5550
+555040,Træ- og møbelindustri,5550
+555045,"Bådebyggeri, ikke-motordrevne",5550
+555050,Keramik- og porcelænsindustri,5550
+555055,"Proces- og kvalitetsstyring, non-food produkter",5550
+555060,"Øvrig indstri, non-food produkter",5550
+555065,Tekstil- og beklædningsindustri,5550
+555070,"Design- og materialeteknologi, tekstil",5550
+555075,Sadelmageri og auto/møbel polstring,5550
+555080,"Skomager, skoindustri",5550
+555082,Råstofudvinding,5550
+555084,Proces- og kvalitetsstyring u.n.a.,5550
+555086,Produktdesign og innovation mv.,5550
+555087,Konstruktion og projektering,5550
+555088,"Teknisk assistent, industri og byggeri",5550
+555090,"Produktfremstilling og proces, tværfaglige uddannelser",5550
+555111,Grundforløb,5551
+571010,"Mekanik, jern og metal u.n.a.",5710
+571510,Gas- og vvs-teknik,5715
+572010,Urmageri,5720
+572015,Finmekanik i øvrigt,5720
+572510,"Cykel-, knallert- og motorcykelmekanik",5725
+573010,Maskin- og produktionsanlægsteknik u.n.a.,5730
+573015,"Maskinteknik, betjening og vedligeholdelse",5730
+573020,"Maskinteknik, konstruktion og udvikling",5730
+573025,Støberiteknik,5730
+573030,Pladebearbejdende metalindustri mv.,5730
+573035,Værktøjsteknik,5730
+573510,Smede- og svejseuddannelser,5735
+574010,"Motorkøretøjs-, skibs- og flyteknik u.n.a.",5740
+574015,Automekanik mv.,5740
+574020,Karosserismed og karosseriteknik,5740
+574025,Entreprenør- og landbrugsmaskiner,5740
+574030,Skibsbygningsteknik,5740
+574035,Flyteknik,5740
+574510,"Mekanik, jern og metal, tværfaglige uddannelser",5745
+575010,Plastindustri,5750
+581010,Bygge- og anlægsteknik u.n.a.,5810
+581510,Arkitektur og bygningsdesign,5815
+581515,Landinspektøruddannelser,5815
+581520,By- og regionsplanlægning,5815
+581525,Landskabsarkitektur og -forvaltning,5815
+582010,Maleruddannelser,5820
+582015,Mureruddannelser,5820
+582020,Tømrer- og bygningssnedkeruddannelser,5820
+582025,Montering mv. af glas og aluminium,5820
+582030,Tagdækning mv.,5820
+582035,Vejbygning og -belægning,5820
+582040,Kloakering og pilotering mv.,5820
+582045,Bygningskonstruktøruddannelser mv.,5820
+582050,Bygnings- og anlægsingeniøruddannelser,5820
+582055,Øvrige bygge- og anlægsuddannelser,5820
+582060,"Bygge- og anlægskonstruktion, tværfaglige uddannelser",5820
+601010,"Jordbrug, skovbrug og fiskeri u.n.a.",6010
+601510,Landbrug u.n.a.,6015
+601515,Landmand mv.,6015
+601520,"Landbrug, driftsledelse",6015
+601525,Jordbrugsteknologi,6015
+601530,Jordbrugsvidenskab,6015
+601535,Dyrepasning,6015
+602010,Gartneri u.n.a.,6020
+602015,Anlægsgartneri,6020
+602020,Produktionsgartneri,6020
+602025,Væksthusgartneri,6020
+602030,Gartneriteknik,6020
+602035,Gartnerividenskab,6020
+602040,Greenkeeping,6020
+602510,Jordbrugsøkonomi,6025
+602511,Jordbrugsbiologi,6025
+602515,"Jordbrug, tværfaglige uddannelser i øvrigt",6025
+603010,Skov- og naturteknik,6030
+603015,Skovbrugsvidenskab,6030
+603510,Erhvervsfiskeri,6035
+604010,Veterinærsygepleje,6040
+604015,Veterinær og veterinærvidenskab,6040
+651010,Social og sundhed u.n.a.,6510
+651510,Tandpleje og assistance i tandklinik,6515
+651515,Tandteknik og laboratorietandteknik,6515
+651520,Tandlæge og specialtandlæge,6515
+652010,Lægevidenskab,6520
+652510,Jordemoderuddannelser,6525
+652520,Sundhedspleje og sundhedsvidenskab,6525
+652525,Sygepleje og sygeplejevidenskab,6525
+653510,Audiologi- og neurofysiologiassistenter,6535
+653515,Radiografi og billeddiagnostik,6535
+653516,Stråleterapi,6535
+653520,Optometri,6535
+653525,Ortopædi,6535
+653530,Bandagistuddannelser,6535
+654010,Bioanalyse mv.,6540
+654510,Psykomotorik og afspænding,6545
+654515,Ergo- og fysioterapi,6545
+654520,Fodterapi,6545
+654525,Musikterapi,6545
+654530,Sundhed og ernæring,6545
+654535,Biomekanik,6545
+655010,Farmakonom- og apoteksuddannelser,6550
+655510,Folkesundhedsvidenskab,6555
+655515,Idræt og sundhed mv.,6555
+655520,"Sundhed, tværfaglige uddannelser i øvrigt",6555
+656010,Handicap- og ældrepleje u.n.a.,6560
+656015,Social- og sundhedsassistance,6560
+656510,Pædagogiske grunduddannelser,6565
+656515,"Pædagoguddannelser, børn og unge",6565
+656520,Socialpædagoguddannelser,6565
+656525,Pædagogisk arbejde med børn og unge i øvrigt,6565
+657010,Social rådgivning og socialformidling,6570
+657015,Erhvervsvejledning og personlig rådgivning mv.,6570
+701010,Service u.n.a.,7010
+701510,Bygnings- og brugerservice u.n.a.,7015
+701515,Bygningsservice,7015
+701525,Rengørings- og  institutionsservice mv.,7015
+701530,Husholdningskurser,7015
+702010,Frisør- og kosmetikeruddannelser u.n.a.,7020
+702020,Frisøruddannelser,7020
+702025,Kosmetikeruddannelser,7020
+702510,"Hotel, restaurant og catering u.n.a.",7025
+702515,"Gastronomi, køkken og catering",7025
+702525,Tjeneruddannelser,7025
+702530,Hotelreception og -service,7025
+703010,Sportstræning og -teknik,7030
+703015,"Turisme, fritid og events",7030
+703510,"Service, tværfaglige uddannelser",7035
+704010,Spildevands- og affaldshåndtering mv.,7040
+751010,Forsvar u.n.a.,7510
+751015,Forsvar generelt,7510
+751020,Flyvevåbnet,7510
+751025,Hæren,7510
+751030,Søværnet,7510
+751510,Politi og sikkerhed u.n.a.,7515
+751515,Politi,7515
+751520,Fængselsvæsen,7515
+751525,Beredskab og redningstjeneste,7515
+751530,Vagtservice,7515
+751535,Toldvæsen,7515
+801010,Transport u.n.a.,8010
+801510,Søfart u.n.a.,8015
+801515,"Kyst-, fiske- og sætteskipper",8015
+801520,"Skibsassistent, skibsfører",8015
+801525,Skibsofficer,8015
+801530,Maskinist,8015
+802010,"Havne, lager og terminal",8020
+802015,Kranføring,8020
+802510,Luftfart,8025
+802515,Lufthavnsuddannelser,8025
+803010,Chauffør u.n.a.,8030
+803015,"Chauffør, godstransport",8030
+803020,"Chauffør, persontransport",8030
+803025,"Chauffør, transport af dyr",8030
+803030,"Chauffør, flytning og renovation",8030
+803510,Togtransport,8035
+804010,"Post, distribution mv.",8040
+981010,Studiefag uoplyst indv. udd.,9810
+981020,"Studiefag uoplyst, AMU",9810
+981030,"Studiefag uoplyst, andre",9810
+991010,Afbrudt,9910
+992010,Igang,9920
+993010,Ikke igang,9930
+994010,Uoplyst (kendt i elevregistret),9940
+994020,Uoplyst (ukendt i elevregistret),9940
+994030,Uoplyst (indvandrernes uddannelse),9940
+995010,Ingen uddannelse (indvandrernes uddannelse),9950

@@ -1,0 +1,152 @@
+FAGOMRAADE_MELLEM,TEKST,FAGOMRAADE_OVER
+0510,Førskoleuddannelser,05
+1010,Grundskole til og med 6. klasse,10
+1020,Grundskole fra og med 7. klasse,10
+1210,Almengymnasiale uddannelser,12
+1220,Erhvervsgymnasiale uddannelser,12
+1230,Gymnasiale enkeltfag,12
+1510,Forberedende voksenuddannelser,15
+1520,Personlige forberedelseskurser,15
+1530,Fri ungdomsuddannelse,15
+1540,Særlige ungdomsuddannelser,15
+2010,"Undervisning og læring, teori og metode",20
+2020,"Pædagogik, teoretisk/videnskabelig",20
+2035,"Læreruddannelser, grundskolen",20
+2040,Uddannelse og videreuddannelse for lærere,20
+2090,"Undervisning og læring, tværfaglige uddannelser",20
+2510,"Humanistisk, uden nærmere angivelse",25
+2515,Teologi og religion,25
+2520,Historie og litteraturhistorie mv.,25
+2535,Konserverings- og restaureringsteknik,25
+2540,Arkæologi og oldtidskultur,25
+2545,Filosofi og etik,25
+2550,"Humanistisk, tværfaglige uddannelser",25
+2552,"Sprog og kultur, vestgermansk",25
+2554,"Sprog og kultur, romansk",25
+2556,"Sprog og kultur, Østeuropa og Balkan",25
+2560,"Sprog og kultur, Mellemøsten",25
+2562,"Sprog og kultur, asiatisk",25
+2564,Sprog og kultur i øvrigt,25
+2566,Klassisk sprog og filologi,25
+2570,Sprog- og tegnsprogstolkning,25
+2571,Datalingvistik,25
+2572,"Erhverssprog, et sprog",25
+2574,"Erhverssprog, flere sprog",25
+2576,"Erhverssprog, sprog uoplyst",25
+2578,Dansk-nordisk sprog og litteratur,25
+2580,Litteraturvidenskab,25
+2582,Sprogvidenskab generelt,25
+2584,"Sprog, tværfaglige uddannelser",25
+2710,Grafisk-tekniske uddannelser,27
+2715,"Film-, tv- og medieproduktion",27
+3010,"Kunstnerisk, uden nærmere angivelse",30
+3015,Grafisk design og kommunikationsdesign,30
+3020,"Mode, interiør og industrielt design",30
+3025,Bildende kunst,30
+3030,Kunsthistorie,30
+3035,Kunsthåndværk,30
+3040,Musiske uddannelser,30
+3080,"Skuespil, teater- og eventteknik mv.",30
+3085,Dans,30
+3090,Teatervidenskab og dramaturgi,30
+3095,"Kunstnerisk, tværfaglige uddannelser",30
+3510,"Samfundsvidenskab, uden nærmere angivelse",35
+3515,Samfundsøkonomi,35
+3520,Statskundskab,35
+3525,Politologi,35
+3530,Psykologi,35
+3535,Antropologi og kulturanalyse,35
+3540,Sociologi,35
+3545,"Samfundsvidenskab, tværfaglige uddannelser",35
+3550,Journalistik og formidling,35
+3555,"Bibliotek, kulturforvaltning og arkiv",35
+4010,Erhvervsøkonomi og administration uden nærmere angivelse,40
+4015,"Regnskab, revison og skat",40
+4020,"Finans, bank og forsikring",40
+4025,Offentlig- og privat administration og ledelse,40
+4030,Markedsføring,40
+4035,Kontor og administrativ assistance,40
+4040,Engros- og detailhandel,40
+4050,Jura og erhvervsret,40
+4090,"Erhvervsøkonomi mv., tværfaglige uddannelser",40
+4510,"Naturvidenskab, uden nærmere angivelse",45
+4515,Biologi,45
+4520,Biokemiske uddannelser,45
+4525,Bioteknologi,45
+4530,"Biologi, biokemi mv., tværfaglige uddannelser",45
+4535,"Miljø, tværfaglige uddannelser",45
+4540,Kemi og medicinalkemi,45
+4545,Geofysik,45
+4550,Geografi,45
+4555,Geologi,45
+4560,Meteorologi,45
+4565,Astronomi,45
+4570,Fysik,45
+4575,Matematik,45
+4580,Statistik,45
+4585,Forsikringsvidenskab,45
+4590,"Matematik og statistik, tværfaglige uddannelser",45
+5010,Informations- og kommunikationsteknologi,50
+5510,"Teknik og industriel produktion, uden nærmere angivelse",55
+5515,"Teknologi, uden nærmere angivelse",55
+5520,Kemisk teknik og proces,55
+5525,Miljø- og miljøbeskyttelsesteknik,55
+5530,El- og energiforsyningsteknik mv.,55
+5535,Elektronik og automation,55
+5540,"Teknologi, tværfaglige uddannelser",55
+5545,Nanoteknologi,55
+5550,Produktfremstilling og proces,55
+5551,Grundforløb,55
+5710,"Mekanik, jern og metal, uden nærmere angivelse",57
+5715,Gas- og vvs-teknik,57
+5720,Finmekanik,57
+5725,Cykel- og motorcykelmekanik,57
+5730,Maskin- og produktionsanlægsteknik,57
+5735,Smede- og svejseuddannelser,57
+5740,"Auto-, skibs- og flyteknik",57
+5745,"Mekanik, jern og metal, tværfaglige uddannelser",57
+5750,Plastteknik,57
+5810,"Bygge- og anlægsteknik, uden nærmere angivelse",58
+5815,Arkitektur og byplanlægning mv.,58
+5820,Bygge- og anlægskonstruktion mv.,58
+6010,"Jordbrug, skovbrug og fiskeri, uden nærmere angivelse",60
+6015,Landbrug og dyrepasning,60
+6020,Gartneri,60
+6025,"Jordbrug mv., tværfaglige uddannelser",60
+6030,Skovbrug,60
+6035,Fiskeri,60
+6040,Veterinæruddannelser,60
+6510,"Social og sundhed, uden nærmere angivelse",65
+6515,Tandpleje og tandbehandling,65
+6520,Lægevidenskab,65
+6525,Syge- og sundhedspleje,65
+6535,Sundhedsteknik og -hjælpemidler,65
+6540,Hospitalslaboratorieteknik,65
+6545,"Sundhed, terapi og rehabilitering",65
+6550,Farmakonom- og apoteksuddannelser,65
+6555,"Sundhed, tværfaglige uddannelser",65
+6560,Handicap- og ældrepleje,65
+6565,Pædagogisk arbejde med børn og unge,65
+6570,Social rådgivning og vejledning mv.,65
+7010,"Service, uden nærmere angivelse",70
+7015,Bygnings- og brugerservice,70
+7020,Frisør- og kosmetikeruddannelser mv.,70
+7025,"Hotel, restaurant og catering",70
+7030,"Turisme, fritid og events",70
+7035,"Service, tværfaglige uddannelser",70
+7040,Renovation mv.,70
+7510,Forsvar,75
+7515,Politi og sikkerhed,75
+8010,"Transport, uden nærmere angivelse",80
+8015,Søfart og skibsføring,80
+8020,"Havne, lager og terminal mv.",80
+8025,Lufttransport og lufthavn,80
+8030,"Landtransport, chauffør",80
+8035,Togtransport,80
+8040,"Post, distribution mv.",80
+9810,Studiefag ikke oplyst,98
+9910,Afbrudte,99
+9920,Igang,99
+9930,Ikke igang,99
+9940,Uoplyst,99
+9950,Ingen uddannelse,99

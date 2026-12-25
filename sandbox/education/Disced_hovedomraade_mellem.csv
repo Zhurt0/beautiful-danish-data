@@ -1,0 +1,104 @@
+HOVEDOMRAADE_MELLEM,TEKST,HOVEDOMRAADE_OVER
+0510,Førskoleuddannelser,05
+1001,Ingen uddannelse,10
+1010,Grundskole til og med 6. klasse,10
+1020,Grundskole 7.-9. klasse,10
+1030,Grundskole 10. klasse,10
+1040,Grundskolefag for voksne,10
+1510,Højskoleforløb,15
+1520,Introducerende og erhvervsrettede forløb,15
+2010,Alment gymnasiale uddannelser,20
+2020,Erhvervsrettede gymnasiale uddannelser,20
+2030,Internationale gymnasiale uddannelser,20
+2510,Danskundervisning ved sprogcentre,25
+2910,"Omsorg, sundhed og pædagogik (OSP), grundforløb",29
+2915,"Kontor, handel og forretningsservice (KHF), grundforløb",29
+2920,"Fødevarer, jordbrug og oplevelser (FJO), grundforløb",29
+2925,"Teknologi, byggeri og transport (TBT), grundforløb",29
+3010,"Omsorg, sundhed og pædagogik (OSP)",30
+3015,"Kontor, handel og forretningsservice (KHF)",30
+3020,Fødevarer mv. (FJO),30
+3025,Jordbrug og natur (FJO),30
+3030,Oplevelsesområdet (FJO),30
+3035,Byggeriområdet (TBT),30
+3040,"Teknologiområdet, strøm og elektronik mv. (TBT)",30
+3045,"Teknologiområdet, grafisk teknik og medieproduktion (TBT)",30
+3050,"Teknologiområdet, cykel-, auto- og skibsmekanik mv. (TBT)",30
+3055,"Teknologiområdet, maskinteknik og produktion (TBT)",30
+3060,Teknik- og industriuddannelser i øvrigt (TBT),30
+3065,Transport og logistikområdet (TBT),30
+3090,Andre erhvervsfaglige uddannelser,30
+3091,Grundforløb,30
+3097,Erhvervsfaglige uddannelser uden nærmere angivelse,30
+3510,Gymnasial supplering,35
+3520,Adgangseksamen - videregående uddannelse,35
+3530,Adgangsgivende værkstedsskoleforløb,35
+3910,"Omsorg, sundhed og pædagogik, AMU",39
+3915,"Kontor, handel og forretningsservice, AMU",39
+3920,"Fødevarer, AMU",39
+3925,"Jordbrug og natur, AMU",39
+3935,"Byggeriområdet, AMU",39
+3940,"Teknologiområdet, strøm og elektronik mv., AMU",39
+3945,"Teknologiområdet, grafisk teknik og medieproduktion, AMU",39
+3950,"Teknologiområdet, cykel-, auto- og skibsmekanik mv., AMU",39
+3955,"Teknologiområdet, maskinteknik og produktion, AMU",39
+3965,"Transport og logistikområdet, AMU",39
+3990,"Andre arbejdsmarkedsuddannelser, AMU",39
+3998,"Efterudd., specialarb., fagl., andre grupper, AMU",39
+4020,"Pædagogisk, KVU",40
+4024,"Medier og kommunikation, KVU",40
+4025,"Humanistisk og teologisk, KVU",40
+4030,"Kunstnerisk, KVU",40
+4038,"Samfundsfaglig, Økonomisk-Merkantil, KVU",40
+4058,"Teknisk, KVU",40
+4075,"Fødevarer, bio- og laboratorieteknik, KVU",40
+4080,"Jordbrug, natur og miljø, KVU",40
+4085,"Maritimt, KVU",40
+4089,"Sundhedsfaglig, KVU",40
+4095,"Politi og forsvar mv., KVU",40
+4097,"Videregående uddannelser uden nærmere angivelse, KVU",40
+5020,"Pædagogisk, MVU",50
+5024,"Medier og kommunikation, MVU",50
+5025,"Humanistisk og teologisk, MVU",50
+5030,"Kunstnerisk, MVU",50
+5038,"Samfundsfaglig, Økonomisk-Merkantil, MVU",50
+5039,"Samfundsvidenskab, MVU",50
+5058,"Teknisk, MVU",50
+5059,"Teknisk videnskab, MVU",50
+5075,"Fødevarer, Bio- og laboratorieteknik, MVU",50
+5080,"Jordbrug, natur og miljø, MVU",50
+5085,"Maritimt, MVU",50
+5089,"Sundhedsfaglig, MVU",50
+5095,"Politi og forsvar mv., MVU",50
+5097,"Videregående uddannelser uden nærmere angivelse, MVU",50
+6020,"Pædagogisk, BACH",60
+6025,"Humanistisk og teologisk, BACH",60
+6030,"Kunstnerisk, BACH",60
+6035,"Naturvidenskab, BACH",60
+6039,"Samfundsvidenskab, BACH",60
+6059,"Teknisk videnskab, BACH",60
+6075,"Fødevarer, Bio- og laboratorieteknik, BACH",60
+6080,"Jordbrug, natur og miljø, BACH",60
+6090,"Sundhedsvidenskab, BACH",60
+6097,"Videregående uddannelser uden nærmere angivelse, BACH",60
+7020,"Pædagogisk, LVU",70
+7025,"Humanistisk og teologisk, LVU",70
+7030,"Kunstnerisk, LVU",70
+7035,"Naturvidenskab, LVU",70
+7039,"Samfundsvidenskab, LVU",70
+7059,"Teknisk videnskab, LVU",70
+7075,"Fødevarer, Bio- og laboratorieteknik, LVU",70
+7080,"Jordbrug, natur og miljø, LVU",70
+7090,"Sundhedsvidenskab, LVU",70
+7095,"Politi og forsvar mv., LVU",70
+7097,"Videregående uddannelser uden nærmere angivelse, LVU",70
+8020,"Pædagogisk, Ph.d.",80
+8025,"Humanistisk og teologisk, Ph.d.",80
+8030,"Kunstnerisk, Ph.d.",80
+8035,"Naturvidenskab, Ph.d.",80
+8039,"Samfundsvidenskab, Ph.d.",80
+8059,"Teknisk videnskab, Ph.d.",80
+8080,"Jordbrug, natur og miljø, Ph.d.",80
+8090,"Sundhedsvidenskab, Ph.d.",80
+8097,"Videregående uddannelser uden nærmere angivelse, Ph.d.",80
+9099,Uoplyst mv.,90

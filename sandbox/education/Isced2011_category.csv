@@ -1,0 +1,22 @@
+CATEGORY,ENG_TXT,LEVELI
+01,Early childhood educational development,0
+02,Pre-primary,0
+10,Primary,1
+24,General,2
+25,Vocational,2
+34,General,3
+35,Vocational,3
+44,General,4
+45,Vocational,4
+54,General,5
+55,Vocational,5
+64,Academic,6
+65,Professional,6
+66,Orientation unspecified,6
+74,Academic,7
+75,Professional,7
+76,Orientation unspecified,7
+84,Academic,8
+85,Professional,8
+86,Orientation unspecified,8
+99,Not elsewhere classified,9

@@ -1,0 +1,185 @@
+{
+ "retrieved": "2026-12-25",
+ "source": "Statistics Denmark (Danmarks Statistik)",
+ "page": "https://www.dst.dk/da/Statistik/dokumentation/metode/uddannelsesregistret",
+ "terms": "https://www.dst.dk/da/presse/kildeangivelse",
+ "files": {
+  "Audd_klassifikation.csv": {
+   "address": "https://www.dst.dk/extranet/uddannelsesregister/Audd_klassifikation.csv",
+   "sha256": "8a0e1b59b814f8440a7a91621eb4f8061157ee4542fdf1d213f66a84b34e3d45",
+   "bytes": 253018,
+   "encoding": "utf-8"
+  },
+  "audd.csv": {
+   "address": "https://www.dst.dk/extranet/uddannelsesregister/audd.csv",
+   "sha256": "31e8eed60083d5badbd17e8ee4a448ca7a6211ab1b738bfaebe1d99acaf4ae85",
+   "bytes": 295736,
+   "encoding": "cp1252"
+  },
+  "Udd_klassifikation.csv": {
+   "address": "https://www.dst.dk/extranet/uddannelsesregister/Udd_klassifikation.csv",
+   "sha256": "93b390de2faba0bf80d5847598dc6d7f8d67f5b92935d17f1980b3baa87fa430",
+   "bytes": 239193,
+   "encoding": "utf-8"
+  },
+  "udd.csv": {
+   "address": "https://www.dst.dk/extranet/uddannelsesregister/udd.csv",
+   "sha256": "da32472bd4bac0e1930820ac8a2d01a0e1e70a890e41f2d1c7d852e30dacb1f3",
+   "bytes": 244436,
+   "encoding": "cp1252"
+  },
+  "Uddvej.csv": {
+   "address": "https://www.dst.dk/extranet/uddannelsesregister/Uddvej.csv",
+   "sha256": "ce93f04642a17aec5c51ed938331f4f4e3e4beb6b2dade7d5710774dbfe48e5d",
+   "bytes": 138261,
+   "encoding": "utf-8"
+  },
+  "uddannelsesregister.csv": {
+   "address": "https://www.dst.dk/extranet/uddannelsesregister/uddannelsesregister.csv",
+   "sha256": "f84fa3aeac833df1fb078b2f7adda5705369467838c71f0e59e9fd66eb5b9385",
+   "bytes": 1172626,
+   "encoding": "cp1252"
+  },
+  "Disced_hovedomraade_over.csv": {
+   "address": "https://www.dst.dk/extranet/uddannelsesregister/Disced_hovedomraade_over.csv",
+   "sha256": "ee394c298067ac0b73a77adeca2a08ca75b29348a3c0a66d21ec3bc6485044b4",
+   "bytes": 508,
+   "encoding": "cp1252"
+  },
+  "Disced_hovedomraade_mellem.csv": {
+   "address": "https://www.dst.dk/extranet/uddannelsesregister/Disced_hovedomraade_mellem.csv",
+   "sha256": "0bd1a97da21f0796646369b3dd616878a739c3e9cf8ca3b0b9e903f811b59aa5",
+   "bytes": 4363,
+   "encoding": "cp1252"
+  },
+  "Disced_hovedomraade_under.csv": {
+   "address": "https://www.dst.dk/extranet/uddannelsesregister/Disced_hovedomraade_under.csv",
+   "sha256": "9ead8e9b1bef45767902babc0d23de6139b91b884be43ea54242a3331ca74017",
+   "bytes": 23802,
+   "encoding": "cp1252"
+  },
+  "Disced_hovedomraade_detaljeret.csv": {
+   "address": "https://www.dst.dk/extranet/uddannelsesregister/Disced_hovedomraade_detaljeret.csv",
+   "sha256": "db5f317290b075a5a4dd0f4a1fb7a111e719399e48e3949c19fd65e47a0bdca2",
+   "bytes": 37845,
+   "encoding": "cp1252"
+  },
+  "Disced_uddannelsesniveau.csv": {
+   "address": "https://www.dst.dk/extranet/uddannelsesregister/Disced_uddannelsesniveau.csv",
+   "sha256": "1d07fa05d9b1c2740c54c18998432926c8fa76414d388490167d35782b339d05",
+   "bytes": 359,
+   "encoding": "cp1252"
+  },
+  "Disced_uddannelsestype_over.csv": {
+   "address": "https://www.dst.dk/extranet/uddannelsesregister/Disced_uddannelsestype_over.csv",
+   "sha256": "3ec3d51d02149ca2c246e3be1ec9bbba16fc88c93573d5a5230e87e686c90bd6",
+   "bytes": 578,
+   "encoding": "cp1252"
+  },
+  "Disced_uddannelsestype_under.csv": {
+   "address": "https://www.dst.dk/extranet/uddannelsesregister/Disced_uddannelsestype_under.csv",
+   "sha256": "19eb39e547b003b8a1819c9edbdf89476654b66eccc1a1df0cfe0211bb2b6009",
+   "bytes": 1509,
+   "encoding": "cp1252"
+  },
+  "Disced_fagomraade_over.csv": {
+   "address": "https://www.dst.dk/extranet/uddannelsesregister/Disced_fagomraade_over.csv",
+   "sha256": "91b7f38c8633a2017252fc49f51983a0cf3b3a18336f0541e8e3ad2d2459104a",
+   "bytes": 620,
+   "encoding": "cp1252"
+  },
+  "Disced_fagomraade_mellem.csv": {
+   "address": "https://www.dst.dk/extranet/uddannelsesregister/Disced_fagomraade_mellem.csv",
+   "sha256": "f01fc0835f067fdcdbf39b950fdb67a8184177fb9ac0a7da31e57cc1c0b4855c",
+   "bytes": 5516,
+   "encoding": "cp1252"
+  },
+  "Disced_fagomraade_under.csv": {
+   "address": "https://www.dst.dk/extranet/uddannelsesregister/Disced_fagomraade_under.csv",
+   "sha256": "7de8f9700e7ed8c222f11b5ebd61a97d769a358dbc8c64365aa22b056d1d9c47",
+   "bytes": 16824,
+   "encoding": "cp1252"
+  },
+  "Isced2011_level.csv": {
+   "address": "https://www.dst.dk/extranet/uddannelsesregister/Isced2011_level.csv",
+   "sha256": "d97c3ce8017a3f8578d1d130bc453bbea32d9ec7cf01cdba8015dfb4da5b7e51",
+   "bytes": 253,
+   "encoding": "utf-8"
+  },
+  "Isced2011_category.csv": {
+   "address": "https://www.dst.dk/extranet/uddannelsesregister/Isced2011_category.csv",
+   "sha256": "29a72b0a2e5c680820660a3c1048734662ea2e356de8edd859da90bb3ceeaac1",
+   "bytes": 450,
+   "encoding": "utf-8"
+  },
+  "Isced2011_sub_category.csv": {
+   "address": "https://www.dst.dk/extranet/uddannelsesregister/Isced2011_sub_category.csv",
+   "sha256": "63e7214c4a35777947dc2e95f8242ff47a59f0bcea10407876d1679114d98b2d",
+   "bytes": 3199,
+   "encoding": "utf-8"
+  },
+  "Isced2011_broad_field.csv": {
+   "address": "https://www.dst.dk/extranet/uddannelsesregister/Isced2011_broad_field.csv",
+   "sha256": "62b464d1655e58b068cc2257ae5796d41bba28345eb19f2e0c1f8807e028e51c",
+   "bytes": 476,
+   "encoding": "cp1252"
+  },
+  "Isced2011_narrow_field.csv": {
+   "address": "https://www.dst.dk/extranet/uddannelsesregister/Isced2011_narrow_field.csv",
+   "sha256": "67976b34ba3f704f7e07260a5fb4e3618c5102d25310d8997564dfa0c253fde6",
+   "bytes": 1374,
+   "encoding": "cp1252"
+  },
+  "Isced2011_detailed_field.csv": {
+   "address": "https://www.dst.dk/extranet/uddannelsesregister/Isced2011_detailed_field.csv",
+   "sha256": "450ff4ecb268ba39a3bbb3a84131cc3b9583acd9df33aaf61e9e3b66776a1608",
+   "bytes": 6983,
+   "encoding": "cp1252"
+  },
+  "Fsp1h.csv": {
+   "address": "https://www.dst.dk/extranet/uddannelsesregister/Fsp1h.csv",
+   "sha256": "f6f74ccc87c0fb5dadf6fcbeee86bce900240278bb01a370460dc27b91f9ad84",
+   "bytes": 503,
+   "encoding": "cp1252"
+  },
+  "Fsp1m.csv": {
+   "address": "https://www.dst.dk/extranet/uddannelsesregister/Fsp1m.csv",
+   "sha256": "5a98fc873d0c82e6c537ea213293957ad8293254b9b8607ecc864dbc8ff10cc1",
+   "bytes": 3209,
+   "encoding": "cp1252"
+  },
+  "Fsp1u.csv": {
+   "address": "https://www.dst.dk/extranet/uddannelsesregister/Fsp1u.csv",
+   "sha256": "c24cec35f97339f9547658417a88dbca3fc79e5bb56d80bc364ca6e7b4167912",
+   "bytes": 14627,
+   "encoding": "cp1252"
+  },
+  "ISCED1997_d.csv": {
+   "address": "https://www.dst.dk/extranet/uddannelsesregister/ISCED1997_d.csv",
+   "sha256": "6f06a22e6c637f9a3de2793005ee94e96941991d6151f1101c06578d0539cc9b",
+   "bytes": 584,
+   "encoding": "utf-8"
+  },
+  "disced15_2018.csv": {
+   "address": "https://www.dst.dk/klassifikationsbilag/62f56e2b-ff29-4f2c-a1e1-7ec604c94b27csv_da",
+   "page": "https://www.dst.dk/da/Statistik/dokumentation/nomenklaturer/disced15-audd?id=13156f43-f6d2-4f3f-a4f5-fa4bb665897d",
+   "sha256": "fb21a40d89fb314fc155027f05907d1ba0344cd2f883dc178deebca50e3b9f09",
+   "bytes": 314371,
+   "encoding": "utf-8"
+  },
+  "disced15_2024.csv": {
+   "address": "https://www.dst.dk/klassifikationsbilag/eb9c3f6c-5798-43e5-8551-45b897f9777acsv_da",
+   "page": "https://www.dst.dk/da/Statistik/dokumentation/nomenklaturer/disced15-audd?id=d79a8df5-feeb-4e62-92ee-1ca8066b268d",
+   "sha256": "753c14347c177ad15095c3aabfc5df78a62be6eba2caa6219490060e354c91bf",
+   "bytes": 338166,
+   "encoding": "utf-8"
+  },
+  "hfudd11_en.json": {
+   "address": "https://api.statbank.dk/v1/tableinfo/HFUDD11?lang=en&format=JSON",
+   "changed": "the field contacts is taken out",
+   "sha256": "17982d5da6f24123dc017fb8c786123327d121fecb89b9f36815238abd13aa5b",
+   "bytes": 11164,
+   "encoding": "utf-8"
+  }
+ }
+}

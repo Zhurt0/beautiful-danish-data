@@ -1,0 +1,40 @@
+UDDANNELSESTYPE_UNDER,TEKST,UDDANNELSESTYPE_OVER
+1010,Førskoleuddannelse,10
+1510,Grundskoleuddannelse  til og med 6. klasse,15
+1520,Grundskoleuddannelse 7.-9. klasse,15
+1530,Grundskoleuddannelse 10. klasse,15
+2010,Stx,20
+2020,Hf,20
+2030,Studenterkursus,20
+2040,Internationale gymnasiale uddannelser,20
+2050,Gymnasial supplering,20
+2510,Hhx,25
+2520,Htx,25
+2590,Adgangsgivende uddannelsesforløb,25
+3010,Erhvervsfaglige grundforløb,30
+3020,Erhvervsfaglige grundforløb 2 og hovedforløb,30
+3090,Øvrige erhvervsfaglige uddannelser,30
+3510,Særlige ungdomsuddannelser,35
+4010,Erhvervsakademiuddannelser,40
+4510,Øvrige korte videregående uddannelser,45
+5010,Akademisk bacheloruddannelse,50
+5020,Akademisk bacheloruddannelse (civilingeniør),50
+5030,Andre bacheloruddannelser,50
+5510,Professionsbacheloruddannelser,55
+5520,Professionsbacheloruddannelser (diplomingeniør),55
+6010,Øvrige mellemlange videregående uddannelser,60
+6020,Øvrige mellemlange videregående uddannelser (ingeniør),60
+7010,Kandidatuddannelser,70
+7020,Kandidatuddannelser (civilingeniør),70
+7510,Øvrige lange videregående uddannelser,75
+8010,Ph.d. og forskeruddannelser,80
+8510,Almene (AVU) og forberedende (FVU) voksenuddannelser,85
+8515,HF-enkeltfag,85
+8520,Arbejdsmarkedsuddannelser (AMU),85
+8530,Akademiuddannelser,85
+8540,Diplomuddannelser,85
+8550,Masteruddannelser,85
+8590,Øvrige voksenuddannelser og kurser,85
+9510,Øvrige uddannelsestyper,95
+9910,Uddannelsestype ikke oplyst,99
+9920,Ingen uddannelse,99

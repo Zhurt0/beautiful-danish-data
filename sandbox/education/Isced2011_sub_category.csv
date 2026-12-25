@@ -1,0 +1,61 @@
+SUB_CATEGORY,ENG_TXT,CATEGORY
+010,Early childhood educational development,01
+020,Pre-primary,02
+100,Primary,10
+241,"Insuff. f. level/partial level compl., no access upper sec.",24
+242,"Partial level completion, without access to upper secondary",24
+243,"Level completion, without access to upper secondary",24
+244,"Level completion, with direct access to upper secondary",24
+251,"Insuff. f. level/partial level compl., no access upper sec.",25
+252,"Partial level completion, without access to upper secondary",25
+253,"Level completion, without access to upper secondary",25
+254,"Level completion, with direct access to upper secondary",25
+341,"Insuff. f. level/partial level compl., no access to tertiary",34
+342,"Partial level completion, without access to tertiary",34
+343,"Level completion, without access to tertiary",34
+344,"Level completion, with direct access to tertiary",34
+351,"Insuff. f. level/partial level compl., no access to tertiary",35
+352,"Partial level completion, without access to tertiary",35
+353,"Level completion, without access to tertiary",35
+354,"Level completion, with direct access to tertiary",35
+441,"insufficient f. level completion, without access to tertiary",44
+443,"Level completion, without access to tertiary",44
+444,"Level completion, with direct access to tertiary",44
+451,"Insufficient f. level completion, without access to tertiary",45
+453,"Level completion, without access to tertiary",45
+454,"Level completion, with direct access to tertiary",45
+541,Insufficient for level completion,54
+544,Sufficient for level completion,54
+551,Insufficient for level completion,55
+554,Sufficient for level completion,55
+641,Insufficient for level completion,64
+645,First degree (3-4 years),64
+646,Long first degree (more than 4 years),64
+647,Second or further degree (follows bachelor/equiv. programme),64
+651,Insufficient for level completion,65
+655,First degree (3-4 years),65
+656,Long first degree (more than 4 years),65
+657,Second or further degree (follows bachelor/equiv. programme),65
+661,Insufficient for level completion,66
+665,First degree (3-4 years),66
+666,Long first degree (more than 4 years),66
+667,Second or further degree (follows bachelor/equiv. programme),66
+741,Insufficient for level completion,74
+746,Long first degree (at least 5 years),74
+747,Second or further degree (follows bachelor/equiv. programme),74
+748,Second or further degree (follows master/equiv. programme),74
+751,Insufficient for level completion,75
+756,Long first degree (at least 5 years),75
+757,Second or further degree (follows bachelor/equiv. programme),75
+758,Second or further degree (follows master/equiv. programme),75
+761,Insufficient for level completion,76
+766,Long first degree (at least 5 years),76
+767,Second or further degree (follows bachelor/equiv. programme),76
+768,Second or further degree (follows master/equiv. programme),76
+841,Insufficient for level completion,84
+844,Sufficient for level completion,84
+851,Insufficient for level completion,85
+854,Sufficient for level completion,85
+861,Insufficient for level completion,86
+864,Sufficient for level completion,86
+999,Not elsewhere classified,99

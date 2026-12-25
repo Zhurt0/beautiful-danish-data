@@ -1,0 +1,18 @@
+UDDANNELSESTYPE_OVER,TEKST
+10,Førskoleuddannelser
+15,Grundskoleuddannelser
+20,Almengymnasiale uddannelser
+25,Erhvervsgymnasiale uddannelser
+30,Erhvervsfaglige uddannelser
+35,Særlige ungdomsuddannelser
+40,Erhvervsakademiuddannelser
+45,Øvrige korte videregående uddannelser
+50,Bacheloruddannelser
+55,Professionsbacheloruddannelser
+60,Øvrige mellemlange videregående uddannelser
+70,Kandidatuddannelser
+75,Øvrige lange videregående uddannelser
+80,Ph.d. og forskeruddannelser
+85,Voksenuddannelser og kurser
+95,Øvrige uddannelsestyper
+99,Uoplyst uddannelsestype mv.

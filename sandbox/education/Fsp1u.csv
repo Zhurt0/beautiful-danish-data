@@ -1,0 +1,534 @@
+FSP1U,U1TEKST
+51010,Førskoleuddannelser
+100110,Ingen uddannelse Indv.udd.
+100200,Grundskole til og med 6. årgang
+100205,Børnehaveklasse
+100210,1. årgang
+100220,2. årgang
+100230,3. årgang
+100240,4. årgang
+100250,5. årgang
+100260,6. årgang
+100300,Grundskole 7.-10. årgang
+100310,7. årgang
+100320,8. årgang
+100330,9. årgang
+100340,10./11. årgang
+100510,Forberedende voksenuddannelse
+100520,Almen voksenuddannelse
+100610,Danskundervisning dansk 1-2
+100620,Danskundervisning for udlændinge
+151005,Daghøjskoler
+151010,Folkehøjskoler mv.
+151020,Tekniske enkeltfag
+151030,Særlige ungdomsuddannelser
+151105,Kurser for unge og ledige
+151110,Kurser for langtidsledige
+151115,Kurser for kvinder
+151120,Kurser for indvandrere
+151125,Inspirationskurser
+151130,Specialklassekurser
+151140,Hi handel introduktion
+151145,Ti teknisk introduktion
+151150,TF-kurser mv.
+151155,Social og sundhed
+151160,Husholdningskurser
+151165,Produktionsskoler
+151201,Danskundervisning dansk 3
+201500,Studentereksamen u.n.a.
+201510,1. g
+201520,2. g
+201530,3. g
+201580,Gymnasiet
+201620,1. hf
+201630,2. hf
+201635,3. hf
+201680,Hf 2-årig
+201683,Hf 3-årig
+201685,Hf-eksamen kombineret af enkeltfag
+201720,Studenterkurser 1. år
+201730,Studenterkurser 2. år
+201780,Studenterkurser
+201810,"Hf-/studenterfag, enkeltfag"
+201820,Adgangskurser - videregående udd. flygtning
+253900,Hhx
+255100,Htx
+255410,Adgangsgivende værkstedsskoleforløb
+255905,Adgangseksamen - ingeniøruddannelsen
+255910,Adgangskursus til skov- og landskabsingeniør
+303903,Det merkantile område
+304010,Teknologi og kommunikation
+304210,Bygge og anlæg
+304410,Håndværk og teknik
+304610,Fra jord til bord
+304810,"Mekanik, transport og logistik"
+304910,Service
+305010,"Sundhed, omsorg og pædagogik"
+305900,Teknisk forløb u.n.a.
+352000,Pædagogisk u.n.a.
+352010,Pædagogisk grunduddannelse
+353900,Handel og administration u.n.a.
+353904,"Handel og kontor, individuel eud"
+353906,Detailhandel
+353909,Engroshandel
+353926,Kontor generelt
+353929,Tolduddannelser
+353932,Finans
+353935,Eventkoordinator
+353940,IT
+355300,Bygge og anlæg u.n.a.
+355315,Murer mv.
+355320,Brolægger mv.
+355325,Stenhugger
+355335,Tømrer mv.
+355340,Snedker mv.
+355350,Gas- og vvs-teknik
+355355,Maler mv.
+355365,Elektriker
+355375,Bygge og anlæg i øvrigt
+355400,Jern og metal u.n.a.
+355430,Smede- og skibstekniske uddannelser
+355435,Ædelsmed
+355440,Skibstømrer mv.
+355450,Maskinarbejder mv.
+355460,Mekaniker mv.
+355470,Elektronik
+355475,Teknologi og kommunikation
+355480,Automatik- og datamekaniker
+355490,Plast og proces
+355500,Grafisk u.n.a.
+355510,Grafiker mv.
+355520,Digital media
+355530,Grafisk i øvrigt
+355560,"Tv, film og video"
+355570,Fotograf
+355800,Teknik og industri u.n.a.
+355830,Assistent indenfor teknik
+355850,Keramik og porcelæn
+355860,Glas
+355880,Beklædning
+355890,Tekstil
+356000,Service u.n.a.
+356010,"Service, individuel eud"
+356020,Urmager
+356050,"Frisør, wellness mv."
+356080,Sundhedshjælpemidler
+356090,Anden service
+357500,Levnedsmiddel u.n.a.
+357515,Mejeriuddannelser
+357540,Slagter mv.
+357545,Bager mv.
+357555,Ernærings- og serviceassistent mv.
+357560,Kok mv.
+357562,"Levnedsmiddel og husholdning, individuel eud"
+357565,Tjener mv.
+357580,Levnedsmiddel og husholdning i øvrigt
+358000,Jordbrug og fiskeri u.n.a.
+358010,Veterinærsygepleje
+358020,Dyrepasser og landbrug i øvrigt
+358025,Landmand
+358030,Landmand efteruddannelse
+358040,Gartneri
+358045,Gartner efteruddannelse
+358048,Greenkeeper mv
+358050,Skovbrug mv.
+358052,Herregårdsskytte
+358055,Skovbrug efteruddannelse
+358060,Fiskeri
+358500,Transport og logistik u.n.a.
+358540,Søfart
+358550,Luftfart
+358560,Chauffør og redder
+358570,Transport og lager i øvrigt
+359000,Social og sundhed u.n.a.
+359015,Social- og sundhedshjælper
+359020,Social- og sundhedsassistent
+359060,Tandbehandling
+359065,Defektrice
+359095,Sundhed i øvrigt
+359510,Sikkerhedsfunktionær
+359520,Forsvar
+359797,Ikke områdespecifikke uddannelser
+392000,Pædagogisk u.n.a.
+393900,Handel og kontor u.n.a.
+395300,Bygge og anlæg u.n.a.
+395400,Jern og metal u.n.a.
+395500,Grafisk u.n.a.
+395800,Teknik og industri u.n.a.
+396000,Service u.n.a.
+396154,"Jern og metal, AMU ind.arb."
+396158,"Teknik og industri i øvrigt, AMU ind.arb."
+396254,"Jern og metal, AMU metal"
+396354,"Jern og metal, AMU ind/metal"
+396439,"Handel og kontor, AMU hand/adm"
+396455,"Grafisk, foto, film, tv mv. AMU hand/adm"
+396560,"Service, AMU service"
+396653,"Bygge og anlæg, AMU byg/ind"
+396753,"Bygge og anlæg, AMU energi"
+396754,"Jern og metal, AMU energi"
+396858,"Teknik og industri i øvrigt, AMU træind."
+396975,"Levnedsmiddel og husholdning, AMU mej/jord"
+396980,"Jordbrug og fiskeri, AMU mej/jord"
+397075,"Levnedsmiddel og husholdning, AMU lev.mid."
+397180,"Jordbrug og fiskeri, AMU transp."
+397185,"Transport mv., AMU transp."
+397220,"Pædagogisk, AMU pæd/soc"
+397290,"Sundhed, AMU pæd/soc"
+397300,"Øvrige kurser, AMU energi/byg"
+397400,"AMU udd., fælleskatalog-indiv.komp.afklaring"
+397500,Levnedsmiddel u.n.a.
+397654,"Rustfri stålindustri, AMU rustfri"
+398000,Jordbrug og fiskeri u.n.a.
+398500,Transport og logistik u.n.a.
+399000,Social og sundhed u.n.a.
+399839,"Handel og kontor, sp.arb./fagl."
+399853,"Bygge og anlæg, sp.arb./fagl."
+399854,"Jern og metal, sp.arb./fagl."
+399855,"Grafisk, foto, film, tv mv., sp.arb./fagl."
+399858,"Teknik og industri i øvrigt, sp.arb./fagl."
+399860,"Service, sp.arb./fagl."
+399875,"Levnedsmiddel og husholdning, sp.arb./fagl."
+399880,"Jordbrug og fiskeri, sp.arb./fagl."
+399885,"Transport mv., sp.arb./fagl."
+402010,Pædagogiske
+402040,Pædagogisk erhvervsrettede
+402500,Formidling og erhvervssprog u.n.a.
+402530,"Mediedesign, kommunikation og formidling"
+402561,1 erhvervssprog
+402584,Flere erhvervssprog
+403000,Kunstnerisk u.n.a.
+403010,Kunsthåndværk/Design
+403020,Musik
+403080,Museum
+403900,Samfundsfaglig u.n.a.
+403912,Ejendomsmægler
+403915,Markedsføringsøkonomi
+403918,Handelsøkonomi
+403921,"Eksportør, eksamineret"
+403926,Administration generelt
+403930,Administrationsøkonomi
+403932,Finansøkonomi
+403935,Revision
+403940,IT
+403945,Merkonom
+403947,Akademimerkonom
+403951,Serviceøkonomi
+405900,Teknisk u.n.a.
+405910,Teknonom
+405920,Produktions- og maskinteknologi
+405922,Værkstedsfunktionær
+405924,Installationsteknologi
+405925,IT- og elektronikteknologi
+405926,Autoteknologi
+405930,Laboratorie- og bioteknologi
+405950,Bygge- og anlægsteknik
+405955,Maler videreuddannelse
+405985,Designteknologi
+405987,Teknisk offshore
+405990,E-designer
+407500,Levnedsmiddel u.n.a.
+407510,Proces- og fødevareteknologi
+407550,Ernæring
+407560,Gastronomi - videregående
+407570,Husholdningsteknik
+407575,Økonoma
+408000,Jordbrug og fiskeri u.n.a.
+408020,Jordbrugsteknologi
+408052,Vildtforvaltning
+408060,Fiskeri
+408500,Transport og logistik u.n.a.
+408520,Logistik
+408540,Søfart
+408560,Beredskab - offentlig sikkerhed
+409000,Social og sundhed u.n.a.
+409045,Fysiurgisk
+409060,Tandpleje
+409065,Farmakonom
+409500,Politi og forsvar u.n.a.
+409515,Fængsel
+409797,Ikke områdespecifikke uddannelser
+502000,Pædagogisk u.n.a.
+502010,Pædagog mv.
+502020,Folkeskolelærer mv.
+502030,Tekstile fag og formidling
+502040,"Pædagogisk, erhvervsrettede"
+502050,Holistisk afspændingspædagogik
+502500,Formidling og erhvervssprog u.n.a.
+502530,Journalistik og kommunikation
+502535,Bibliotek
+502561,1 erhverssprog
+502575,Tværfaglig diplomuddannelse
+502584,Flere erhvervssprog
+503000,Kunstnerisk u.n.a.
+503015,Design og business
+503020,Musikkonservatorie
+503030,Dans
+503040,Skuespil og teaterteknik
+503050,Billedkunst
+503060,"Film-, tv- og videoproduktion"
+503500,Naturvidenskabelig u.n.a.
+503520,Datalogi
+503530,Webudvikling
+503585,Idræt
+503900,Samfundsvidenskabelig u.n.a.
+503915,Handel og markedsføring
+503921,Eksport og teknologi
+503929,Offentlig administration
+503930,Sportsmanagement
+503935,Revision
+503961,Økonomi/Ledelse
+503970,Turisme
+503974,Socialrådgivning og -formidling
+503975,Tværfaglig diplomuddannelse
+505900,Teknisk u.n.a.
+505910,Teknisk ledelse
+505912,Eksport
+505914,Levnedsmiddelteknologi
+505915,Sundheds- og omsorgsteknologi
+505916,Skov- og landskab
+505920,Maskin- og skibsbygningsteknik
+505925,Elektroteknik-IT
+505930,Kemi
+505945,Bygnings- og anlægsteknik
+505950,Bygningskonstruktion
+505960,Design - innovation
+505980,Grafisk tekniske uddannelser
+505987,Teknisk offshore
+507500,Levnedsmiddel og ernæring u.n.a.
+507570,Ernæring
+508000,Jordbrug og fiskeri u.n.a.
+508020,Jordbrugsvirksomhed
+508040,Gartnerividenskab
+508500,Transport mv. u.n.a.
+508530,Maskinteknisk ledelse og drift
+508540,Maritim transport og skibsledelse
+508560,Beredskab - offentlig sikkerhed
+509000,Sundhed u.n.a.
+509010,Afspændingspædagogik og psykomotorik
+509025,Bioanalytiker
+509030,Sygepleje
+509031,Sygepleje videregående
+509036,Radiograf
+509040,Ergoterapi
+509045,Fysioterapi
+509047,Ergo- fysioterapi videreuddannelse
+509048,Bandagist
+509049,Optometrist
+509050,Jordemoder
+509060,Tandpleje
+509500,Forsvar u.n.a.
+509510,Politi
+509520,Officer
+600200,Bachelor u.n.a.
+602500,Humanistisk u.n.a.
+602502,Humanistisk pædagogik
+602504,Teologi og religion
+602506,Filosofi
+602508,Historie
+602510,Arkæologi og oldtidskultur
+602512,Litteraturvidenskab
+602514,Teatervidenskab
+602518,Musikvidenskab
+602520,Kunsthistorie
+602526,Designkultur og -økonomi
+602530,Journalistik og medievidenskab
+602535,Biblioteks- og informationsvidenskab
+602540,Klassisk sprog
+602542,Dansk-nordisk
+602544,Engelsk
+602546,Germansk i øvrigt
+602548,Romansk
+602550,"Slavisk, østeuropa og balkanistik"
+602552,Orientalsk
+602554,Asiatisk
+602556,Øvrige sprog
+602560,Erhvervssprog - international virksomhedskommunikation
+602571,"Erhvervssprog 1 sprog, negot."
+602584,Erhvervssprog kombineret
+602589,Sprogvidenskab mv.
+603000,Kunstnerisk u.n.a.
+603005,Folkemusik
+603015,Kirkemusik
+603025,Musikuddannelser i øvrigt
+603035,Instrumentalist og sanger
+603040,Musikpædagogik
+603045,Musik og bevægelse/performance
+603050,Komposition og sangskrivning
+603055,"Musik-, kor- og ensembleledelse"
+603070,Bildende kunst
+603080,Museum
+603500,Naturvidenskabelig u.n.a.
+603510,Matematik
+603520,Datalogi-IT
+603525,Statistik
+603530,Forsikringsvidenskab
+603540,Fysik
+603545,Astronomi
+603550,Kemi
+603560,Geografi
+603565,Geologi
+603570,Meteorologi
+603575,Nanoteknologi
+603580,Biologi
+603585,Idræt
+603900,Samfundsvidenskabelig u.n.a.
+603926,Administration og forvaltning
+603961,Erhvervsøkonomi HA
+603968,Samfundsøkonomi
+603976,Jura
+603978,Politologi
+603980,Sociologi
+603982,Antropologi og kulturanalyse
+603984,Kognitionsvidenskab
+603986,Psykologi
+603988,Musikterapi
+605900,Teknisk u.n.a.
+605905,Teknisk-videnskabelige
+605915,Sundhedsteknologi
+605920,Maskinteknik
+605925,Elektroteknik-IT
+605940,Kemiteknik
+605945,Bygge- og anlægsteknik
+605950,Medicin og teknologi
+605955,Bioteknologi
+605960,Design - innovation
+605965,Arkitekt
+605970,Geoteknologi
+605975,Nanoteknologi
+607500,Levnedsmiddel og ernæring u.n.a.
+608000,Naturressourcer u.n.a.
+608010,Veterinær
+608020,Landbrugsvidenskab
+608032,Jordbrugsøkonomi
+608040,Gartnerividenskab
+608050,Skovbrugsvidenskab
+609000,Sundhed u.n.a.
+609052,Biomekanik
+609055,Lægevidenskab
+609060,Tandlæge
+609065,Farmaci - lægemiddelvidenskab
+650200,Kandidat u.n.a.
+652000,Pædagogisk u.n.a.
+652010,"Pædagogik, faglig"
+652040,"Pædagogisk, erhvervsrettede"
+652500,Humanistisk og teologisk u.n.a.
+652502,Humanistisk pædagogik
+652504,Teologi og religion
+652506,Filosofi
+652508,Historie
+652510,Arkæologi og oldtidskultur
+652512,Litteraturvidenskab
+652514,Teatervidenskab
+652516,Filmvidenskab
+652518,Musikvidenskab
+652520,Kunsthistorie
+652525,Kulturstudier og turisme
+652526,Designledelse
+652530,Journalistik og kommunikation
+652535,Biblioteks- og informationsvidenskab
+652540,Klassisk sprog
+652542,Dansk-nordisk
+652544,Engelsk
+652546,Germansk i øvrigt
+652548,Romansk
+652550,"Slavisk, østeuropa og balkanistik"
+652552,Orientalsk
+652554,Asiatisk
+652556,Øvrige sprog
+652560,Erhvervssprog - international virksomhedskommunikation
+652561,"Erhvervssprog 1 sprog, cand.ling.merc."
+652566,Cand.interpret.
+652571,Cand.negot.
+652573,Konferencetolk
+652589,Sprogvidenskab
+652598,"Pædagogikum, humanistisk"
+653000,Kunstnerisk u.n.a.
+653010,Kunsthåndværk/Design
+653019,Musikuddannelse u.n.a.
+653022,Kirkemusik
+653023,Folkemusik
+653025,Musikuddannelser i øvrigt
+653030,Rytmisk musik
+653035,Instrumentalist og sanger
+653040,Musikpædagogik
+653042,Musik og bevægelse/performance
+653045,Komposition og sangskrivning
+653047,"Musik-, kor- og ensembleledelse"
+653050,Bildende kunst
+653080,Museum
+653500,Naturvidenskabelig u.n.a.
+653510,Matematik
+653520,Datalogi-IT
+653525,Statistik
+653530,Forsikringsvidenskab
+653540,Fysik
+653545,Astronomi
+653550,Kemi
+653560,Geografi
+653565,Geologi
+653570,Geofysik
+653575,Nanoteknologi
+653580,Biologi
+653585,Idræt
+653598,"Pædagogikum, naturvidenskabelig"
+653900,Samfundsvidenskabelig u.n.a.
+653926,Administration og forvaltning
+653961,Erhvervsøkonomi og ledelse
+653968,Samfundsøkonomi
+653976,Jura
+653978,Politologi
+653980,Sociologi
+653982,Antropologi og kulturanalyse
+653986,Psykologi
+653988,Musikterapi
+653998,"Pædagogikum, samfundsvidenskabelig"
+655900,Teknisk u.n.a.
+655905,Teknisk-videnskabelig u.n.a.
+655910,Teknisk ledelse
+655914,Fødevareteknologi
+655915,Sundhedsteknologi
+655920,Maskin- og skibsbygningsteknik
+655925,Elektroteknik-IT
+655940,Kemiteknik
+655945,Bygge- og anlægsteknik
+655950,Medicin-teknologi
+655955,Bioteknologi
+655960,Design - innovation
+655965,Arkitekt
+655970,Geoteknologi
+655975,Nanoteknologi
+657500,Levnedsmiddel og ernæring u.n.a.
+658000,Jordbrugsvidenskabelig u.n.a.
+658010,Veterinær
+658020,Landbrugsvidenskab
+658032,Jordbrugsøkonomi
+658040,Gartnerividenskab
+658050,Skovbrugsvidenskab
+659000,Sundhed u.n.a.
+659010,Sundhedsvidenskab
+659030,Sygeplejevidenskab
+659052,Biomekanik
+659055,Medicin
+659060,Tandlæge
+659065,Farmaci
+659070,Speciallæger og specialtandlæger
+659500,Forsvar u.n.a.
+659520,Officer
+700200,Forskerudd. u.n.a.
+702000,Pædagogisk u.n.a.
+702010,Pædagogik
+702500,Humanistisk og teologisk u.n.a.
+702530,Kommunikation
+703000,Kunstnerisk u.n.a.
+703020,Musik
+703080,Museum
+703500,Naturvidenskabelig u.n.a.
+703900,Samfundsvidenskabelig u.n.a.
+705900,Teknisk u.n.a.
+708000,Jordbrugsvidenskabelig u.n.a.
+709000,Sundhed u.n.a.
+903099,Uoplyst
+953099,Afbrudt
+963099,Igang
+973099,Ikke igang
+999999,Oprydning endnu ikke klassificeret

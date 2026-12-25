@@ -1,0 +1,19 @@
+FSP1H,H1TEKST
+5,Førskoleuddannelser
+10,Grundskole
+15,Forberedende uddannelser
+20,Almengymnasiale uddannelser
+25,Erhvervsgymnasiale uddannelser
+30,Erhvervsfaglige grundforløb
+35,Erhvervsfaglige praktik- og hovedforløb
+39,Efteruddannelse af specialarb/faglærte
+40,Korte videregående uddannelser
+50,Mellemlange videregående uddannelser
+60,Bachelor
+65,Lange videregående uddannelser
+70,Forskeruddannelser
+90,Uoplyst
+95,Afbrudt
+96,Igang
+97,Ikke igang
+99,Oprydning endnu ikke klassificeret
