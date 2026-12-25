@@ -1,4 +1,4 @@
-"""Run the four designs on the published population and on populations built with other seeds, and keep the numbers.
+"""Run the designs on the published population and on populations built with other seeds, and keep the numbers.
 
 Run: python3 sandbox/loop/benchmarks/run.py --published [<csv folder> <its sandbox.json>]     (default: sandbox/out, data/sandbox.json)
      python3 sandbox/loop/benchmarks/run.py <folder with populations of other seeds>

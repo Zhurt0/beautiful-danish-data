@@ -2275,9 +2275,23 @@ if (_SBL / "scoreboard.json").exists() and (_SBL / "definitions_summary.json").e
 SB_REPORT = "https://github.com/Zhurt0/beautiful-danish-data/blob/main/sandbox/loop/PHASE1.md"
 
 
+def sb_bench_death():
+    """The fifth figure, a parent's death after Jensen and Zhang (2026), when the results have it."""
+    r = (SB_DESIGNS or {}).get("parental_death") or {}
+    if "sons" not in r:
+        return []
+    hi = lambda v: ("more", "多") if v > 0 else ("less", "少")
+    a, c = r["sons"]["after_less_before_share"], r["daughters"]["after_less_before_share"]
+    size = lambda v: f"{100 * abs(v):.1f}%"
+    return [("parental-death", "Earnings of sons and daughters around the death of a parent",
+             zh_dyn("The death of a parent, after Jensen and Zhang (2026). Not planted. In the year of the death and the {w} after it, sons earn {a} {wa} and daughters {c} {wc} than in the {w} years before, next to people of the same sex and age who lose no parent until {w} years later (in per cent of earnings in the year before the death; standard errors {sa} and {sc} points). The files have no cause of death, so deaths of every cause count, not only the unexpected ones of the paper.",
+                    {"w": r["window"], "a": size(a), "wa": hi(a)[0], "c": size(c), "wc": hi(c)[0], "sa": f"{100 * r['sons']['after_less_before_se_share']:.1f}", "sc": f"{100 * r['daughters']['after_less_before_se_share']:.1f}"},
+                    {"wa": hi(a)[1], "wc": hi(c)[1]}))]
+
+
 # The designs whose figures the page shows. The lost job and the top-tax threshold are still run and drawn (run.py,
 # figures.py) but are left off the page for now.
-SB_BENCH_SHOWN = ("child-penalty", "firm-movers")
+SB_BENCH_SHOWN = ("child-penalty", "firm-movers", "parental-death")
 
 
 def sb_bench():
@@ -2305,7 +2319,7 @@ def sb_bench():
                 {"a": size(l0), "w0": hi(l0)[0], "b": size(l5), "w5": hi(l5)[0]}, {"w0": hi(l0)[1], "w5": hi(l5)[1]})),
         ("bunching", "Number of wage earners around the top-tax threshold",
          zh_dyn("The top-tax threshold. Not planted. The excess mass at the threshold is {b} (standard error {se}).", {"b": f"{x['b']:.2f}".replace("-", "−"), "se": f"{x['b_se']:.2f}"})),
-    ]
+    ] + sb_bench_death()
 
 
 
@@ -2938,7 +2952,7 @@ def build_sandbox():
         rest = {1: ("the other", "另外一个", "it shows", "它显示"), 2: ("the other two", "另外两个", "they show", "它们显示"), 3: ("the other three", "另外三个", "they show", "它们显示"),
                 4: ("the other four", "另外四个", "they show", "它们显示")}[len(shown) - 1]
         d_title = zh_dyn("{n} designs, one planted effect", {"n": n_en}, {"n": n_zh})
-        d_blurb = zh_dyn("{n} well-known research designs were run on {full}. The first should find the effect that is planted. No effect has been built in for {rest}: what {show} is chance, or a side effect of the way the population is made.",
+        d_blurb = zh_dyn("{n} research designs from published papers were run on {full}. The first should find the effect that is planted. No effect has been built in for {rest}: what {show} is chance, or a side effect of the way the population is made.",
                          {"n": n_en, "full": DM_FULL[0], "rest": rest[0], "show": rest[2]}, {"n": n_zh, "full": DM_FULL[1], "rest": rest[1], "show": rest[3]})
         designs = f"""    <section class="section" id="designs">
         <div class="container">

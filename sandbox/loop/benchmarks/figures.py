@@ -231,6 +231,32 @@ def bunching(pub, seeds):
         save(fig, "bunching_" + kind)
 
 
+def parental_death(pub, seeds):
+    """Sons and daughters around the first death of a parent. Only for the published population: the populations of other
+    seeds were not run with this design."""
+    if WHAT != ("published",) or "delta_share" not in pub.get("parental_death", {}).get("sons", {}):
+        return
+    r = pub["parental_death"]
+    t = np.array(r["t"])
+    fig, ax = plt.subplots(figsize=(9, 5.8))
+    fig.subplots_adjust(left=0.09, right=0.97, top=0.8, bottom=0.2)
+    for who, color, label in (("daughters", NAVY, "Daughters"), ("sons", SKY, "Sons")):
+        e, es = 100 * np.array(r[who]["delta_share"]), 100 * np.array(r[who]["se_share"])
+        line(ax, t, e, color, label, e - 1.96 * es, e + 1.96 * es)
+    ref(ax, y=0)
+    ref(ax, x=-0.5, text="a parent dies")
+    ax.set_xticks(t)
+    ax.set_xlabel("Years since the death of the parent")
+    ax.set_ylabel("Earnings, relative to the year before the death")
+    pct(ax)
+    ax.legend(loc="lower left", ncol=2, fontsize=9.5)
+    say = lambda who: f"{100 * r[who]['after_less_before_share']:+.1f}% (±{196 * r[who]['after_less_before_se_share']:.1f})"
+    frame(fig, "Earnings around the death of a parent",
+          f"Earnings in the year of the death and the {r['window']} after it, against the {r['window']} before: sons {say('sons')}, daughters {say('daughters')}. Bands: 95% intervals.",
+          "parental_death", f"{r['events']:,} adult children who lose a parent in {r['death_years'][0]}-{r['death_years'][1]} ({r['sons']['n']:,} sons, {r['daughters']['n']:,} daughters) and {r['controls']:,} people they are compared with.")
+    save(fig, "parental_death_published")
+
+
 if __name__ == "__main__":
     os.makedirs(os.path.join(HERE, "figures"), exist_ok=True)
     pub, seeds = load()
@@ -238,5 +264,5 @@ if __name__ == "__main__":
         if "build" not in pub:
             sys.exit("results/published.json does not say which version it is; run run.py --published first")
         BUILD.update(pub["build"])
-    for f in (child_penalty, firm_movers, job_loss, bunching):
+    for f in (child_penalty, firm_movers, job_loss, bunching, parental_death):
         f(pub, seeds)

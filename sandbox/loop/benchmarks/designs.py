@@ -1,12 +1,13 @@
-"""Four research designs run on a sandbox population as it is. One effect is planted in Datamark 1.0 (the child penalty,
-sandbox/planted.json); the three other designs ask what the population shows by itself.
+"""Five research designs run on a sandbox population as it is. One effect is planted in Datamark 1.0 (the child penalty,
+sandbox/planted.json); the four other designs ask what the population shows by itself.
 
   child_penalty   earnings around the birth of a first child, mothers and fathers (Kleven, Landais and Søgaard 2019)
   firm_movers     wages of people who change workplace, by the pay level of the workplace left and joined (Card, Heining and Kline 2013)
   job_loss        earnings and prescriptions around the loss of a long-held job (Jacobson, LaLonde and Sullivan 1993)
   bunching        the number of wage earners around the top-tax threshold (Chetty, Friedman, Olsen and Pistaferri 2011)
+  parental_death  earnings of adult sons and daughters around the first death of a parent (Jensen and Zhang 2026)
 
-Every event is used (unbalanced panels). Where a threshold from the paper cannot hold in a small population it is adapted, and the adaptation is written in ADAPTED so the figures can say so."""
+Every event is used (unbalanced panels), except in parental_death, which needs all eleven years. Where a threshold from the paper cannot hold in a small population it is adapted, and the adaptation is written in ADAPTED so the figures can say so."""
 import csv, os
 
 import numpy as np
@@ -17,6 +18,7 @@ ADAPTED = {
     "child_penalty": "First births 1998-2025, parents aged 20-45 at the birth, each seen in 2008-2025 only (unbalanced). The paper: births 1985-2003, balanced from 5 years before to 10 after.",
     "firm_movers": "Workplace pay level = mean log hourly wage of the other workers there (2 or more main jobs). Movers: 2 years at the old workplace, then 2 at the new. The paper: all co-workers in full establishments.",
     "job_loss": "Job loss = 3 or more years at a workplace with 5 or more workers, which then closes or sheds 30% or more, and the worker leaves. Ages 24-54. The paper: 6 or more years of tenure, firms of 50 or more.",
+    "parental_death": "Every first death of a parent in the years shown, because the files have no cause of death; child aged 25-50, both parents in the files, earnings in all 11 years; next to people of the same sex and year of birth who lose no parent until 5 years later; kroner of the year. The paper: unexpected deaths 1985-2014, one matched neighbour each, 2020 kroner.",
     "bunching": "Bins of DKK 2,500 (the paper: 1,000), 2008-2024 pooled. Top-tax base approximated: personal income less 8% labour market contribution, plus net capital income above the allowance; no pension deductions.",
 }
 
@@ -230,4 +232,65 @@ def bunching(sb, width=2500, reach=50000):
             "share_by_year_above": {int(y): float((z[d.YEAR == y] > 0).mean()) for y in sorted(thr)}}
 
 
-DESIGNS = {"child_penalty": child_penalty, "firm_movers": firm_movers, "job_loss": job_loss, "bunching": bunching}
+def parental_death(sb, window=5, ages=(25, 50)):
+    """The event study around the first death of a parent, sons and daughters apart. For each year of death there is a
+    stack: the adult children whose first parental death falls in that year, and people who lose no parent until `window`
+    years later, with the same year as their date. Everybody has both parents in the files, is 25 to 50 in that year and
+    has earnings (ERHVERVSINDK_13) in all 2 * window + 1 years. Earnings are capped at the 1st and 99th percentile of
+    these person-years. The estimate at event time k is the difference between the two groups in the change of earnings
+    since the year before the death, inside cells of year of death, sex and year of birth (least squares with a dummy
+    for each cell; a person who serves in several stacks is one cluster)."""
+    ppl = people(sb)
+    born = ppl.FOED_DAG.dt.year
+    dead = sb.load("DOD", sb.years["DOD"][-1], ["PNR", "DODDATO"]).drop_duplicates("PNR").set_index("PNR").DODDATO.dt.year
+    kids = ppl[ppl.MOR_ID.isin(ppl.index) & ppl.FAR_ID.isin(ppl.index)]             # both parents are people of the files
+    first = pd.concat([kids.MOR_ID.map(dead), kids.FAR_ID.map(dead)], axis=1).min(axis=1)   # the year a parent first dies; missing if both live at the end
+    own = pd.Series(kids.index.map(dead), index=kids.index)
+    inc = sb.panel("IND", None, ["PNR", "ERHVERVSINDK_13"])
+    Y = inc[inc.PNR.isin(kids.index)].pivot(index="PNR", columns="YEAR", values="ERHVERVSINDK_13")
+    years = sorted(Y.columns)
+    ts = list(range(-window, window + 1))
+    rows = []
+    for y in range(years[0] + window, years[-1] - window + 1):
+        age = y - born.reindex(kids.index)
+        ok = (age >= ages[0]) & (age <= ages[1]) & ~(own <= y + window)                # alive through the window
+        seen = Y.reindex(kids.index)[[y + k for k in ts]]
+        ok &= seen.notna().all(axis=1)
+        treated, control = ok & (first == y), ok & ~(first <= y + window)
+        for flag, grp in ((1.0, treated), (0.0, control)):
+            d = seen[grp].copy()
+            d.columns = ts
+            d["PNR"], d["T"], d["E"] = d.index, flag, y
+            rows.append(d.reset_index(drop=True))
+    d = pd.concat(rows, ignore_index=True)
+    lo, hi = np.quantile(d[ts].to_numpy(), [0.01, 0.99])
+    d[ts] = d[ts].clip(lo, hi)
+    d["KOEN"], d["B"] = d.PNR.map(ppl.KOEN).astype(int), d.PNR.map(born).astype(int)
+    d["cell"] = d.groupby(["E", "KOEN", "B"]).ngroup()
+    both = d.groupby("cell").T.transform("nunique") == 2                                 # a cell needs somebody of each group
+    d = d[both].copy()
+    out = {"t": ts, "window": window, "death_years": [int(d.E.min()), int(d.E.max())], "events": int(d["T"].sum()), "controls": int(d.PNR[d["T"] == 0].nunique()),
+           "control_rows": int((d["T"] == 0).sum()), "events_by_year": {int(k): int(v) for k, v in d[d["T"] == 1].E.value_counts().sort_index().items()},
+           "capped_at": [float(lo), float(hi)]}
+
+    def gap(g, y):
+        """Treated less control in y, inside the cells: the coefficient and its standard error, clustered by person."""
+        T = g["T"].to_numpy() - g.groupby("cell")["T"].transform("mean").to_numpy()
+        y = y - pd.Series(y, index=g.index).groupby(g.cell).transform("mean").to_numpy()
+        b = float(T @ y / (T @ T))
+        score = pd.Series(T * (y - b * T)).groupby(g.PNR.to_numpy()).sum().to_numpy()
+        return b, float(np.sqrt(score @ score) / (T @ T))
+
+    for sex, name in ((1, "sons"), (2, "daughters")):
+        g = d[d.KOEN == sex]
+        base = float(g.loc[g["T"] == 1, -1].mean())
+        est = [gap(g, (g[k] - g[-1]).to_numpy(float)) if k != -1 else (0.0, 0.0) for k in ts]
+        after, before = [k for k in ts if k >= 0], [k for k in ts if k < 0]
+        did, did_se = gap(g, (g[after].mean(axis=1) - g[before].mean(axis=1)).to_numpy(float))
+        out[name] = {"n": int(g["T"].sum()), "others": int((g["T"] == 0).sum()), "mean_year_before": base,
+                     "delta": [b for b, _ in est], "se": [s for _, s in est], "delta_share": [b / base for b, _ in est], "se_share": [s / base for _, s in est],
+                     "after_less_before": did, "after_less_before_se": did_se, "after_less_before_share": did / base, "after_less_before_se_share": did_se / base}
+    return out
+
+
+DESIGNS = {"child_penalty": child_penalty, "firm_movers": firm_movers, "job_loss": job_loss, "bunching": bunching, "parental_death": parental_death}
