@@ -1,0 +1,146 @@
+test,variable,what,year,group,published,published_pct,people_in_datamark,expected,lowest,highest,said_in_advance,source,lowest_pct,highest_pct
+J1,ATPXX,people with ATP,2008,everybody,"2.744.539 of 5,511,451",49.8,100093,49843.3,49436,50250,miss expected,HQ table (address in jobs_work/published_ida_tables.json),49.39,50.2
+J2,ATPXX,people with ATP,2009,everybody,"2.676.076 of 5,534,738",48.35,100135,48415.8,48009,48823,miss expected,HQ table (address in jobs_work/published_ida_tables.json),47.94,48.76
+J3,ATPXX,people with ATP,2010,everybody,"2.643.014 of 5,560,628",47.53,100178,47615.5,47209,48022,miss expected,HQ table (address in jobs_work/published_ida_tables.json),47.12,47.94
+J4,ATPXX,people with ATP,2011,everybody,"2.630.892 of 5,580,516",47.14,100205,47240.9,46834,47647,miss expected,HQ table (address in jobs_work/published_ida_tables.json),46.74,47.55
+J5,ATPXX,people with ATP at or below the published P20 (616),2009,people with ATP,20%,20.0,48416,9683.2,9457,9909,miss expected,HQ table (address in jobs_work/published_ida_tables.json),19.53,20.47
+J6,ATPXX,people with ATP at or below the published P30 (972),2009,people with ATP,30%,30.0,48416,14524.7,14265,14784,miss expected,HQ table (address in jobs_work/published_ida_tables.json),29.46,30.54
+J7,ATPXX,people with ATP at or below the published P20 (583),2010,people with ATP,20%,20.0,47615,9523.1,9299,9747,miss expected,HQ table (address in jobs_work/published_ida_tables.json),19.53,20.47
+J8,ATPXX,people with ATP at or below the published P30 (940),2010,people with ATP,30%,30.0,47615,14284.6,14028,14542,miss expected,HQ table (address in jobs_work/published_ida_tables.json),29.46,30.54
+J9,ATP_BELOEB,main jobs at or below the published P20 (389),2008,main jobs,20%,20.0,50823,10164.6,9933,10396,miss expected,HQ table (address in jobs_work/published_ida_tables.json); JOBATP is the older name,19.54,20.46
+J10,ATP_BELOEB,main jobs at or below the published P20 (402),2009,main jobs,20%,20.0,48822,9764.4,9537,9992,miss expected,HQ table (address in jobs_work/published_ida_tables.json); JOBATP is the older name,19.53,20.47
+J11,ATP_BELOEB,main jobs at or below the published P20 (569),2010,main jobs,20%,20.0,48273,9654.6,9429,9880,miss expected,HQ table (address in jobs_work/published_ida_tables.json); JOBATP is the older name,19.53,20.47
+J12,ERHVER,people above zero,2008,everybody,"3.905.746 of 5,511,451",70.87,100093,70931.9,70562,71302,miss expected,HQ table (address in jobs_work/published_ida_tables.json),70.5,71.24
+J13,ERHVER,people at or below the published P10 (1.169),2008,people above zero,10%,10.0,70932,7093.2,6888,7299,miss expected,HQ table (address in jobs_work/published_ida_tables.json),9.71,10.29
+J14,ERHVER,people at or below the published P50 (12.069),2008,people above zero,50%,50.0,70932,35466.0,35123,35808,at risk,HQ table (address in jobs_work/published_ida_tables.json),49.52,50.48
+J15,ERHVER,people at or below the published P90 (26.502),2008,people above zero,90%,90.0,70932,63838.7,63633,64044,at risk,HQ table (address in jobs_work/published_ida_tables.json),89.71,90.29
+J16,ERHVER,people above zero,2009,everybody,"3.899.866 of 5,534,738",70.46,100135,70556.7,70185,70928,miss expected,HQ table (address in jobs_work/published_ida_tables.json),70.09,70.83
+J17,ERHVER,people at or below the published P10 (1.342),2009,people above zero,10%,10.0,70557,7055.7,6851,7260,miss expected,HQ table (address in jobs_work/published_ida_tables.json),9.71,10.29
+J18,ERHVER,people at or below the published P50 (12.530),2009,people above zero,50%,50.0,70557,35278.4,34937,35620,at risk,HQ table (address in jobs_work/published_ida_tables.json),49.52,50.48
+J19,ERHVER,people at or below the published P90 (27.191),2009,people above zero,90%,90.0,70557,63501.1,63296,63706,at risk,HQ table (address in jobs_work/published_ida_tables.json),89.71,90.29
+J20,ERHVER,people above zero,2010,everybody,"3.914.553 of 5,560,628",70.4,100178,70523.0,70151,70895,at risk,HQ table (address in jobs_work/published_ida_tables.json),70.03,70.77
+J21,ERHVER,people at or below the published P10 (1.357),2010,people above zero,10%,10.0,70523,7052.3,6848,7257,miss expected,HQ table (address in jobs_work/published_ida_tables.json),9.71,10.29
+J22,ERHVER,people at or below the published P50 (12.882),2010,people above zero,50%,50.0,70523,35261.5,34920,35603,miss expected,HQ table (address in jobs_work/published_ida_tables.json),49.51,50.49
+J23,ERHVER,people at or below the published P90 (27.903),2010,people above zero,90%,90.0,70523,63470.7,63266,63675,at risk,HQ table (address in jobs_work/published_ida_tables.json),89.71,90.29
+J24,ERHVER,people above zero,2011,everybody,"3.935.659 of 5,580,516",70.53,100205,70669.6,70298,71041,at risk,HQ table (address in jobs_work/published_ida_tables.json),70.15,70.9
+J25,ERHVER,people at or below the published P10 (1.335),2011,people above zero,10%,10.0,70670,7067.0,6862,7272,miss expected,HQ table (address in jobs_work/published_ida_tables.json),9.71,10.29
+J26,ERHVER,people at or below the published P50 (13.156),2011,people above zero,50%,50.0,70670,35334.8,34993,35677,miss expected,HQ table (address in jobs_work/published_ida_tables.json),49.52,50.48
+J27,ERHVER,people at or below the published P90 (28.532),2011,people above zero,90%,90.0,70670,63602.6,63398,63808,at risk,HQ table (address in jobs_work/published_ida_tables.json),89.71,90.29
+J28,ERHVER79,people above zero,2009,everybody,"1.931.519 of 5,534,738",34.9,100135,34945.2,34557,35333,pass expected,HQ table (address in jobs_work/published_ida_tables.json),34.51,35.29
+J29,ERHVER79,people above zero,2010,everybody,"1.895.300 of 5,560,628",34.08,100178,34144.9,33759,34531,pass expected,HQ table (address in jobs_work/published_ida_tables.json),33.7,34.47
+J30,ERHVER79,people above zero,2011,everybody,"1.859.225 of 5,580,516",33.32,100205,33384.7,33001,33769,pass expected,HQ table (address in jobs_work/published_ida_tables.json),32.93,33.7
+J31,ANSAAR,main jobs held at most 0 years,2009,main jobs,"650,798 of 2,421,000",26.88,48822,13124.0,12872,13376,miss expected,HQ table (address in jobs_work/published_ida_tables.json),26.36,27.4
+J32,ANSAAR,main jobs held at most 5 years,2009,main jobs,"1,859,368 of 2,421,000",76.8,48822,37496.1,37256,37736,miss expected,HQ table (address in jobs_work/published_ida_tables.json),76.31,77.29
+J33,ANSAAR,main jobs held at most 10 years,2009,main jobs,"2,125,288 of 2,421,000",87.79,48822,42858.7,42673,43045,at risk,HQ table (address in jobs_work/published_ida_tables.json),87.4,88.17
+J34,ANSAAR,main jobs held at most 20 years,2009,main jobs,"2,330,253 of 2,421,000",96.25,48822,46992.0,46884,47100,at risk,HQ table (address in jobs_work/published_ida_tables.json),96.03,96.47
+J35,ANSAAR,main jobs held at most 0 years,2010,main jobs,"688,646 of 2,398,717",28.71,48273,13858.7,13603,14114,miss expected,HQ table (address in jobs_work/published_ida_tables.json),28.18,29.24
+J36,ANSAAR,main jobs held at most 5 years,2010,main jobs,"1,841,085 of 2,398,717",76.75,48273,37050.9,36812,37290,miss expected,HQ table (address in jobs_work/published_ida_tables.json),76.26,77.25
+J37,ANSAAR,main jobs held at most 10 years,2010,main jobs,"2,107,667 of 2,398,717",87.87,48273,42415.8,42231,42600,at risk,HQ table (address in jobs_work/published_ida_tables.json),87.48,88.25
+J38,ANSAAR,main jobs held at most 20 years,2010,main jobs,"2,309,467 of 2,398,717",96.28,48273,46476.9,46370,46584,at risk,HQ table (address in jobs_work/published_ida_tables.json),96.06,96.5
+J39,ANSAAR,main jobs held at most 0 years,2011,main jobs,"765,372 of 2,432,858",31.46,48023,15107.9,14846,15370,miss expected,HQ table (address in jobs_work/published_ida_tables.json),30.91,32.01
+J40,ANSAAR,main jobs held at most 5 years,2011,main jobs,"1,874,507 of 2,432,858",77.05,48023,37001.5,36765,37238,miss expected,HQ table (address in jobs_work/published_ida_tables.json),76.56,77.54
+J41,ANSAAR,main jobs held at most 10 years,2011,main jobs,"2,142,467 of 2,432,858",88.06,48023,42290.9,42108,42473,miss expected,HQ table (address in jobs_work/published_ida_tables.json),87.68,88.44
+J42,ANSAAR,main jobs held at most 20 years,2011,main jobs,"2,346,121 of 2,432,858",96.43,48023,46310.9,46207,46415,miss expected,HQ table (address in jobs_work/published_ida_tables.json),96.22,96.65
+J43,HELTID_32_KODE,employees with 32 hours or more,2010,men,"993,267 of 1,261,025",78.77,24580,19360.8,19196,19526,miss expected,StatBank RAS305,78.09,79.44
+J44,HELTID_32_KODE,employees with 32 hours or more,2010,women,"811,405 of 1,241,909",65.34,23145,15121.9,14936,15308,miss expected,StatBank RAS305,64.53,66.14
+J45,HELTID_32_KODE,employees with 32 hours or more,2016,men,"1,039,262 of 1,342,614",77.41,24992,19345.3,19175,19515,miss expected,StatBank RAS305,76.72,78.09
+J46,HELTID_32_KODE,employees with 32 hours or more,2016,women,"811,537 of 1,267,294",64.04,22925,14680.5,14494,14867,miss expected,StatBank RAS305,63.22,64.85
+J47,HELTID_32_KODE,employees with 32 hours or more,2022,men,"1,143,926 of 1,493,910",76.57,26916,20610.3,20432,20789,miss expected,StatBank RAS305,75.91,77.24
+J48,HELTID_32_KODE,employees with 32 hours or more,2022,women,"918,191 of 1,407,198",65.25,24611,16058.6,15867,16251,miss expected,StatBank RAS305,64.47,66.03
+I1,ARBLHUMV,people with the income,2010,men,"182,417 of 2,214,056",8.24,40504,3337.1,3195,3479,at risk,StatBank INDKP201 type 140,7.89,8.59
+I2,ARBLHUMV,people with the income,2010,women,"137,535 of 2,289,853",6.01,41764,2508.5,2384,2633,at risk,StatBank INDKP201 type 140,5.71,6.31
+I3,ARBLHUMV,"people at or below the published median (50,500 kr.)",2010,people with the income,50%,50.0,5844,2922.1,2824,3020,at risk,StatBank INDKP201 type 140,48.32,51.68
+I4,ARBLHUMV,"people at or below the published third quartile (95,800 kr.)",2010,people with the income,75%,75.0,5844,4383.2,4298,4468,at risk,StatBank INDKP201 type 140,73.54,76.46
+I5,ARBLHUMV,people with the income,2016,men,"118,117 of 2,321,831",5.09,41321,2102.1,1988,2217,at risk,StatBank INDKP201 type 140,4.81,5.37
+I6,ARBLHUMV,people with the income,2016,women,"141,215 of 2,384,712",5.92,42421,2512.0,2387,2637,at risk,StatBank INDKP201 type 140,5.63,6.22
+I7,ARBLHUMV,"people at or below the published median (43,000 kr.)",2016,people with the income,50%,50.0,4614,2307.1,2220,2394,at risk,StatBank INDKP201 type 140,48.1,51.9
+I8,ARBLHUMV,"people at or below the published third quartile (81,200 kr.)",2016,people with the income,75%,75.0,4614,3460.7,3385,3536,at risk,StatBank INDKP201 type 140,73.36,76.64
+I9,ARBLHUMV,people with the income,2022,men,"101,952 of 2,415,202",4.22,41922,1769.6,1664,1875,at risk,StatBank INDKP201 type 140,3.97,4.47
+I10,ARBLHUMV,people with the income,2022,women,"114,463 of 2,474,442",4.63,42930,1985.9,1874,2097,at risk,StatBank INDKP201 type 140,4.36,4.89
+I11,ARBLHUMV,"people at or below the published median (40,900 kr.)",2022,people with the income,50%,50.0,3756,1877.8,1799,1956,at risk,StatBank INDKP201 type 140,47.9,52.1
+I12,ARBLHUMV,"people at or below the published third quartile (80,300 kr.)",2022,people with the income,75%,75.0,3756,2816.7,2749,2885,at risk,StatBank INDKP201 type 140,73.18,76.82
+I13,KONTHJ,people with the income,2010,men,"114,127 of 2,214,056",5.15,40504,2087.8,1974,2202,miss expected,StatBank INDKP201 type 150,4.87,5.44
+I14,KONTHJ,people with the income,2010,women,"106,785 of 2,289,853",4.66,41764,1947.6,1837,2058,miss expected,StatBank INDKP201 type 150,4.4,4.93
+I15,KONTHJ,"people at or below the published median (23,400 kr.)",2010,people with the income,50%,50.0,4035,2017.6,1936,2099,at risk,StatBank INDKP201 type 150,47.97,52.03
+I16,KONTHJ,"people at or below the published third quartile (74,300 kr.)",2010,people with the income,75%,75.0,4035,3026.4,2956,3097,at risk,StatBank INDKP201 type 150,73.24,76.76
+I17,KONTHJ,people with the income,2016,men,"113,619 of 2,321,831",4.89,41321,2022.0,1910,2135,miss expected,StatBank INDKP201 type 150,4.62,5.17
+I18,KONTHJ,people with the income,2016,women,"100,471 of 2,384,712",4.21,42421,1787.3,1681,1893,miss expected,StatBank INDKP201 type 150,3.96,4.46
+I19,KONTHJ,"people at or below the published median (52,600 kr.)",2016,people with the income,50%,50.0,3809,1904.6,1826,1984,at risk,StatBank INDKP201 type 150,47.91,52.09
+I20,KONTHJ,"people at or below the published third quartile (119,500 kr.)",2016,people with the income,75%,75.0,3809,2856.9,2789,2925,at risk,StatBank INDKP201 type 150,73.19,76.81
+I21,KONTHJ,people with the income,2022,men,"83,143 of 2,415,202",3.44,41922,1443.2,1347,1539,miss expected,StatBank INDKP201 type 150,3.21,3.67
+I22,KONTHJ,people with the income,2022,women,"80,649 of 2,474,442",3.26,42930,1399.2,1305,1493,miss expected,StatBank INDKP201 type 150,3.04,3.48
+I23,KONTHJ,"people at or below the published median (40,600 kr.)",2022,people with the income,50%,50.0,2842,1421.2,1353,1489,at risk,StatBank INDKP201 type 150,47.58,52.42
+I24,KONTHJ,"people at or below the published third quartile (112,100 kr.)",2022,people with the income,75%,75.0,2842,2131.8,2073,2191,at risk,StatBank INDKP201 type 150,72.91,77.09
+I25,ADAGP + BDAGP,"people at or below the published median (33,400 kr.)",2010,people with the income,50%,50.0,4668,2333.9,2246,2421,at risk,StatBank INDKP201 type 160,48.11,51.89
+I26,ADAGP + BDAGP,"people at or below the published third quartile (75,700 kr.)",2010,people with the income,75%,75.0,4668,3500.9,3425,3577,at risk,StatBank INDKP201 type 160,73.37,76.63
+I27,ADAGP + BDAGP,"people at or below the published median (36,800 kr.)",2016,people with the income,50%,50.0,3547,1773.5,1697,1850,at risk,StatBank INDKP201 type 160,47.84,52.16
+I28,ADAGP + BDAGP,"people at or below the published third quartile (78,500 kr.)",2016,people with the income,75%,75.0,3547,2660.3,2594,2726,at risk,StatBank INDKP201 type 160,73.13,76.87
+I29,ADAGP + BDAGP,"people at or below the published median (34,400 kr.)",2022,people with the income,50%,50.0,3966,1983.2,1903,2064,at risk,StatBank INDKP201 type 160,47.95,52.05
+I30,ADAGP + BDAGP,"people at or below the published third quartile (77,900 kr.)",2022,people with the income,75%,75.0,3966,2974.8,2905,3045,at risk,StatBank INDKP201 type 160,73.23,76.77
+I31,QPENSNY,people with the income,2010,men,"512,310 of 2,214,056",23.14,40504,9372.2,9154,9590,at risk,StatBank INDKP201 type 200,22.6,23.68
+I32,QPENSNY,people with the income,2010,women,"641,660 of 2,289,853",28.02,41764,11703.1,11467,11939,at risk,StatBank INDKP201 type 200,27.46,28.59
+I33,QPENSNY,"people at or below the published median (108,900 kr.)",2010,people with the income,50%,50.0,21078,10539.2,10353,10726,at risk,StatBank INDKP201 type 200,49.11,50.89
+I34,QPENSNY,"people at or below the published third quartile (144,000 kr.)",2010,people with the income,75%,75.0,21078,15808.7,15647,15970,at risk,StatBank INDKP201 type 200,74.23,75.77
+I35,QTJPENS,"people at or below the published median (139,100 kr.)",2010,people with the income,50%,50.0,3441,1720.5,1645,1796,at risk,StatBank INDKP201 type 210,47.8,52.2
+I36,QTJPENS,"people at or below the published third quartile (189,900 kr.)",2010,people with the income,75%,75.0,3441,2580.7,2516,2646,at risk,StatBank INDKP201 type 210,73.1,76.9
+I37,QTJPENS,"people at or below the published median (148,600 kr.)",2016,people with the income,50%,50.0,3740,1869.8,1792,1948,at risk,StatBank INDKP201 type 210,47.89,52.11
+I38,QTJPENS,"people at or below the published third quartile (201,900 kr.)",2016,people with the income,75%,75.0,3740,2804.7,2737,2872,at risk,StatBank INDKP201 type 210,73.18,76.82
+I39,QTJPENS,"people at or below the published median (169,600 kr.)",2022,people with the income,50%,50.0,3749,1874.7,1796,1953,at risk,StatBank INDKP201 type 210,47.9,52.1
+I40,QTJPENS,"people at or below the published third quartile (227,700 kr.)",2022,people with the income,75%,75.0,3749,2812.0,2744,2880,at risk,StatBank INDKP201 type 210,73.18,76.82
+I41,QTILPENS,"people at or below the published median (11,400 kr.)",2010,people with the income,50%,50.0,14028,7014.1,6862,7166,at risk,StatBank INDKP201 type 215,48.91,51.09
+I42,QTILPENS,"people at or below the published third quartile (16,600 kr.)",2010,people with the income,75%,75.0,14028,10521.1,10389,10653,at risk,StatBank INDKP201 type 215,74.06,75.94
+I43,QTILPENS,"people at or below the published median (14,900 kr.)",2016,people with the income,50%,50.0,17376,8688.0,8519,8857,at risk,StatBank INDKP201 type 215,49.02,50.98
+I44,QTILPENS,"people at or below the published third quartile (19,500 kr.)",2016,people with the income,75%,75.0,17376,13032.0,12885,13179,at risk,StatBank INDKP201 type 215,74.15,75.85
+I45,QTILPENS,"people at or below the published median (16,900 kr.)",2022,people with the income,50%,50.0,17366,8682.9,8514,8852,at risk,StatBank INDKP201 type 215,49.02,50.98
+I46,QTILPENS,"people at or below the published third quartile (21,300 kr.)",2022,people with the income,75%,75.0,17366,13024.3,12878,13171,at risk,StatBank INDKP201 type 215,74.15,75.85
+I47,QANDPENS,people with the income,2010,men,"234,677 of 2,214,056",10.6,40504,4293.2,4134,4452,at risk,StatBank INDKP201 type 220,10.21,10.99
+I48,QANDPENS,people with the income,2010,women,"259,963 of 2,289,853",11.35,41764,4741.4,4575,4908,at risk,StatBank INDKP201 type 220,10.95,11.75
+I49,QANDPENS,"people at or below the published median (40,200 kr.)",2010,people with the income,50%,50.0,9035,4517.5,4396,4639,at risk,StatBank INDKP201 type 220,48.64,51.36
+I50,QANDPENS,"people at or below the published third quartile (96,600 kr.)",2010,people with the income,75%,75.0,9035,6776.3,6671,6882,at risk,StatBank INDKP201 type 220,73.83,76.17
+I51,QANDPENS,people with the income,2016,men,"307,253 of 2,321,831",13.23,41321,5468.1,5291,5645,at risk,StatBank INDKP201 type 220,12.8,13.66
+I52,QANDPENS,people with the income,2016,women,"333,733 of 2,384,712",13.99,42421,5936.7,5753,6120,at risk,StatBank INDKP201 type 220,13.56,14.43
+I53,QANDPENS,"people at or below the published median (44,600 kr.)",2016,people with the income,50%,50.0,11405,5702.4,5565,5839,at risk,StatBank INDKP201 type 220,48.79,51.21
+I54,QANDPENS,"people at or below the published third quartile (104,800 kr.)",2016,people with the income,75%,75.0,11405,8553.6,8435,8672,at risk,StatBank INDKP201 type 220,73.96,76.04
+I55,QANDPENS,people with the income,2022,men,"343,797 of 2,415,202",14.23,41922,5967.5,5784,6151,at risk,StatBank INDKP201 type 220,13.8,14.67
+I56,QANDPENS,people with the income,2022,women,"392,942 of 2,474,442",15.88,42930,6817.3,6623,7012,at risk,StatBank INDKP201 type 220,15.43,16.33
+I57,QANDPENS,"people at or below the published median (53,400 kr.)",2022,people with the income,50%,50.0,12785,6392.5,6247,6538,at risk,StatBank INDKP201 type 220,48.86,51.14
+I58,QANDPENS,"people at or below the published third quartile (115,000 kr.)",2022,people with the income,75%,75.0,12785,9588.7,9463,9714,at risk,StatBank INDKP201 type 220,74.01,75.99
+I59,QRENTIND,people with the income,2010,men,"1,617,798 of 2,214,056",73.07,40504,29596.0,29367,29826,miss expected,StatBank INDKP201 type 230,72.5,73.64
+I60,QRENTIND,people with the income,2010,women,"1,698,319 of 2,289,853",74.17,41764,30975.2,30745,31205,miss expected,StatBank INDKP201 type 230,73.62,74.72
+I61,QRENTIND,"people at or below the published third quartile (2,300 kr.)",2010,people with the income,75%,75.0,60572,45428.9,45155,45703,at risk,StatBank INDKP201 type 230,74.55,75.45
+I62,QRENTIND,people with the income,2016,men,"1,194,918 of 2,321,831",51.46,41321,21265.6,21004,21527,miss expected,StatBank INDKP201 type 230,50.83,52.1
+I63,QRENTIND,people with the income,2016,women,"1,251,921 of 2,384,712",52.5,42421,22270.1,22006,22535,miss expected,StatBank INDKP201 type 230,51.87,53.12
+I64,QRENTIND,people with the income,2022,men,"1,376,342 of 2,415,202",56.99,41922,23889.9,23629,24151,miss expected,StatBank INDKP201 type 230,56.36,57.61
+I65,QRENTIND,people with the income,2022,women,"1,436,162 of 2,474,442",58.04,42930,24916.5,24654,25179,miss expected,StatBank INDKP201 type 230,57.43,58.65
+I66,AKTIEINDK,people with the income,2010,men,"402,244 of 2,214,056",18.17,40504,7358.7,7159,7558,miss expected,StatBank INDKP201 type 235,17.67,18.66
+I67,AKTIEINDK,people with the income,2010,women,"291,851 of 2,289,853",12.75,41764,5323.0,5148,5498,miss expected,StatBank INDKP201 type 235,12.33,13.17
+I68,AKTIEINDK,"people at or below the published third quartile (10,600 kr.)",2010,people with the income,75%,75.0,12678,9508.7,9384,9634,at risk,StatBank INDKP201 type 235,74.01,75.99
+I69,AKTIEINDK,people with the income,2016,men,"627,376 of 2,321,831",27.02,41321,11165.2,10933,11397,miss expected,StatBank INDKP201 type 235,26.46,27.58
+I70,AKTIEINDK,people with the income,2016,women,"533,320 of 2,384,712",22.36,42421,9487.1,9267,9708,miss expected,StatBank INDKP201 type 235,21.84,22.89
+I71,AKTIEINDK,"people at or below the published median (2,400 kr.)",2016,people with the income,50%,50.0,20652,10325.9,10141,10511,at risk,StatBank INDKP201 type 235,49.1,50.9
+I72,AKTIEINDK,"people at or below the published third quartile (16,900 kr.)",2016,people with the income,75%,75.0,20652,15488.9,15329,15649,at risk,StatBank INDKP201 type 235,74.22,75.78
+I73,AKTIEINDK,people with the income,2022,men,"812,320 of 2,415,202",33.63,41922,14099.9,13851,14349,miss expected,StatBank INDKP201 type 235,33.04,34.23
+I74,AKTIEINDK,people with the income,2022,women,"646,442 of 2,474,442",26.12,42930,11215.4,10981,11449,miss expected,StatBank INDKP201 type 235,25.58,26.67
+I75,AKTIEINDK,"people at or below the published third quartile (13,700 kr.)",2022,people with the income,75%,75.0,25314,18985.9,18809,19163,at risk,StatBank INDKP201 type 235,74.3,75.7
+I76,SLUTBID,people with the income,2010,men,"1,548,097 of 2,214,056",69.92,40504,28320.9,28084,28558,at risk,StatBank INDKP201 type 265,69.33,70.51
+I77,SLUTBID,people with the income,2010,women,"1,457,447 of 2,289,853",63.65,41764,26582.0,26329,26835,at risk,StatBank INDKP201 type 265,63.04,64.25
+I78,SLUTBID,"people at or below the published median (22,900 kr.)",2010,people with the income,50%,50.0,54899,27449.5,27148,27751,at risk,StatBank INDKP201 type 265,49.45,50.55
+I79,SLUTBID,"people at or below the published third quartile (30,900 kr.)",2010,people with the income,75%,75.0,54899,41174.2,40913,41435,at risk,StatBank INDKP201 type 265,74.52,75.48
+I80,SLUTBID,people with the income,2016,men,"1,612,643 of 2,321,831",69.46,41321,28699.8,28459,28940,at risk,StatBank INDKP201 type 265,68.87,70.04
+I81,SLUTBID,people with the income,2016,women,"1,489,041 of 2,384,712",62.44,42421,26488.1,26232,26745,at risk,StatBank INDKP201 type 265,61.84,63.05
+I82,SLUTBID,"people at or below the published median (24,800 kr.)",2016,people with the income,50%,50.0,55187,27593.6,27292,27896,at risk,StatBank INDKP201 type 265,49.45,50.55
+I83,SLUTBID,"people at or below the published third quartile (34,100 kr.)",2016,people with the income,75%,75.0,55187,41390.4,41129,41652,at risk,StatBank INDKP201 type 265,74.53,75.47
+I84,SLUTBID,people with the income,2022,men,"1,760,195 of 2,415,202",72.88,41922,30552.7,30319,30787,at risk,StatBank INDKP201 type 265,72.32,73.44
+I85,SLUTBID,people with the income,2022,women,"1,628,926 of 2,474,442",65.83,42930,28260.8,28008,28513,at risk,StatBank INDKP201 type 265,65.24,66.42
+I86,SLUTBID,"people at or below the published median (28,400 kr.)",2022,people with the income,50%,50.0,58813,29406.4,29095,29718,at risk,StatBank INDKP201 type 265,49.47,50.53
+I87,SLUTBID,"people at or below the published third quartile (39,500 kr.)",2022,people with the income,75%,75.0,58813,44109.6,43840,44380,at risk,StatBank INDKP201 type 265,74.54,75.46
+I88,QSPLINDK,"people at or below the published median (188,100 kr.)",2010,people with the income,50%,50.0,79561,39780.3,39417,40143,at risk,StatBank INDKP201 type 290,49.54,50.46
+I89,QSPLINDK,"people at or below the published third quartile (273,200 kr.)",2010,people with the income,75%,75.0,79561,59670.4,59356,59985,at risk,StatBank INDKP201 type 290,74.6,75.4
+I90,QSPLINDK,"people at or below the published median (205,700 kr.)",2016,people with the income,50%,50.0,81225,40612.4,40246,40979,at risk,StatBank INDKP201 type 290,49.55,50.45
+I91,QSPLINDK,"people at or below the published third quartile (298,800 kr.)",2016,people with the income,75%,75.0,81225,60918.5,60601,61236,at risk,StatBank INDKP201 type 290,74.61,75.39
+I92,QSPLINDK,"people at or below the published median (234,200 kr.)",2022,people with the income,50%,50.0,82076,41038.1,40670,41407,at risk,StatBank INDKP201 type 290,49.55,50.45
+I93,QSPLINDK,"people at or below the published third quartile (338,900 kr.)",2022,people with the income,75%,75.0,82076,61557.1,61238,61876,at risk,StatBank INDKP201 type 290,74.61,75.39
+G1,KARAKTER_UDD,"grade below 5, aged 28 to 30",2025,completed a higher education,"18,179 of 106,794",17.02,2238,381.0,336,426,at risk,StatBank STATUSV6,14.98,19.07
+G2,KARAKTER_UDD,"grade 9 or more, aged 28 to 30",2025,completed a higher education,"29,192 of 106,794",27.33,2238,611.8,558,666,at risk,StatBank STATUSV6,24.91,29.76
+G3,KARAKTER_UDD,"grade below 5, aged 28 to 30",2025,no higher education registered,"8,808 of 16,765",52.54,252,132.4,112,152,at risk,StatBank STATUSV6,44.43,60.64
+G4,KARAKTER_UDD,"grade 9 or more, aged 28 to 30",2025,no higher education registered,"892 of 16,765",5.32,252,13.4,5,22,at risk,StatBank STATUSV6,1.68,8.96
