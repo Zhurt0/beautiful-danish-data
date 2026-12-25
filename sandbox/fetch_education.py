@@ -4,7 +4,7 @@ Page with all links: https://www.dst.dk/da/Statistik/dokumentation/metode/uddann
 Terms: free reuse with the source named and further processing stated; Statistics Denmark compares them to CC BY 4.0
 (https://www.dst.dk/da/presse/kildeangivelse). Source of every table made from these files: Statistics Denmark, own processing.
 
-Written to sandbox/education/ exactly as downloaded, byte for byte, and to education/sources.json: for each file its address,
+Written to sandbox/education/ exactly as downloaded, byte for byte (but see hfudd11_en.json), and to education/sources.json: for each file its address,
 the day it was read, its SHA-256, its bytes and its encoding. Statistics Denmark renews most of these files every day, so a later run gives other
 bytes; the row counts in check_education.py are those of the day in sources.json.
 
@@ -15,7 +15,8 @@ bytes; the row counts in check_education.py are those of the day in sources.json
   Disced_*.csv, Isced2011_*.csv         texts of the groups of today's classification
   Fsp1h.csv, Fsp1m.csv, Fsp1u.csv       texts of the groups of the older one; ISCED1997_d.csv: of ISCED 1997
   disced15_2018.csv, disced15_2024.csv  DISCED-15, completed education, the versions of 2018 and 2024
-  hfudd11_en.json                       StatBank's description of table HFUDD11, for its English names of the main areas
+  hfudd11_en.json                       StatBank's description of table HFUDD11, for its English names of the main areas; the only file that is not as
+                                        downloaded: the field "contacts" (name, telephone and e-mail of an employee) is taken out before it is written
 
 Run: python3 sandbox/fetch_education.py          (the build never uses the network)"""
 import datetime, hashlib, json, os, re, ssl, urllib.request
@@ -37,6 +38,13 @@ def get(url):
     return urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"}), timeout=90, context=CTX).read()
 
 
+def without_contacts(raw):
+    """StatBank's answer without the person to ask about the table."""
+    d = json.loads(raw)
+    d.pop("contacts", None)
+    return json.dumps(d, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
     todo = {f + ".csv": (REG + f + ".csv", None) for f in FILES}
@@ -55,9 +63,11 @@ def main():
             code = "utf-8"
         except UnicodeDecodeError:
             code = "cp1252"
+        if url == STATBANK:
+            raw = without_contacts(raw)
         with open(os.path.join(OUT, name), "wb") as fh:
             fh.write(raw)
-        note["files"][name] = {"address": url, **({"page": page} if page else {}), "sha256": hashlib.sha256(raw).hexdigest(), "bytes": len(raw), "encoding": code}
+        note["files"][name] = {"address": url, **({"page": page} if page else {}), **({"changed": "the field contacts is taken out"} if url == STATBANK else {}), "sha256": hashlib.sha256(raw).hexdigest(), "bytes": len(raw), "encoding": code}
         print(name, len(raw), code)
     with open(os.path.join(OUT, "sources.json"), "w", encoding="utf-8", newline="\n") as fh:
         json.dump(note, fh, ensure_ascii=False, indent=1)
