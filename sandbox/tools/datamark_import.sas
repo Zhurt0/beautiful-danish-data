@@ -188,19 +188,35 @@ run;
     %read_FIRM_1(2014) %read_FIRM_1(2015) %read_FIRM_1(2016) %read_FIRM_1(2017) %read_FIRM_1(2018) %read_FIRM_1(2019)
     %read_FIRM_1(2020) %read_FIRM_1(2021) %read_FIRM_1(2022)
 
+%macro read_FTBARN_1(period);
+%if %sysfunc(fileexist(&dm_csv/FTBARN&period..csv)) %then %do;
+data raw.FTBARN&period;
+  infile "&dm_csv/FTBARN&period..csv" dsd dlm=',' firstobs=2 truncover lrecl=32767 encoding='utf-8' termstr=lf;
+  length PNR $10 FOED_DAG 8 KOEN 8 MOR1 $10 FAR1 $10;
+  informat FOED_DAG yymmdd10.;
+  format FOED_DAG yymmdd10.;
+  input PNR $ FOED_DAG KOEN MOR1 $ FAR1 $;
+  label PNR='Personnummer' FOED_DAG='Foedselsdato' KOEN='Koen' MOR1='Tidligste mor' FAR1='Tidligste far registreret';
+run;
+%end;
+%else %put NOTE: FTBARN&period..csv is not in the folder, skipped.;
+%mend;
+%read_FTBARN_1(2025)
+
 %macro read_IDAN_1(period);
 %if %sysfunc(fileexist(&dm_csv/IDAN&period..csv)) %then %do;
 data raw.IDAN&period;
   infile "&dm_csv/IDAN&period..csv" dsd dlm=',' firstobs=2 truncover lrecl=32767 encoding='utf-8' termstr=lf;
   length PNR $10 ARBNR $10 CVRNR $8 LBNR $9 TYPE_2008 $1 ARB_HOVED_BRA_DB07 8 DISCO_KODE $4 SMALT_LOEN_BELOEB 8
-    LOENTIMER 8 SMAL_TIMELOEN 8 ANSDAGE_2008 8 BREDT_LOEN_BELOEB 8 BRED_TIMELOEN 8 KOM 8;
+    LOENTIMER 8 SMAL_TIMELOEN 8 ANSDAGE_2008 8 BREDT_LOEN_BELOEB 8 BRED_TIMELOEN 8 KOM 8 ANSAAR 8 ATP_BELOEB 8;
   input PNR $ ARBNR $ CVRNR $ LBNR $ TYPE_2008 $ ARB_HOVED_BRA_DB07 DISCO_KODE $ SMALT_LOEN_BELOEB LOENTIMER
-    SMAL_TIMELOEN ANSDAGE_2008 BREDT_LOEN_BELOEB BRED_TIMELOEN KOM;
+    SMAL_TIMELOEN ANSDAGE_2008 BREDT_LOEN_BELOEB BRED_TIMELOEN KOM ANSAAR ATP_BELOEB;
   label PNR='Personnummer' ARBNR='Arbejdsgivernummer for virksomheden' CVRNR='CVR-nummer'
     LBNR='Arbejdsstedets loebenummer' TYPE_2008='Type for jobbet' ARB_HOVED_BRA_DB07='Arbejdsstedets branche'
     DISCO_KODE='Disco kode for loenmodtagere' SMALT_LOEN_BELOEB='Smalt loenbeloeb' LOENTIMER='Loentimer i jobbet'
     SMAL_TIMELOEN='Timeloen (smalt loenbeloeb)' ANSDAGE_2008='Antal dage i jobbet' BREDT_LOEN_BELOEB='Bredt loenbeloeb'
-    BRED_TIMELOEN='Timeloen (bredt loenbeloeb)' KOM='Kommunekode';
+    BRED_TIMELOEN='Timeloen (bredt loenbeloeb)' KOM='Kommunekode' ANSAAR='Aar for ansaettelse paa arbejdssted'
+    ATP_BELOEB='ATP-beloeb i aaret';
 run;
 %end;
 %else %put NOTE: IDAN&period..csv is not in the folder, skipped.;
@@ -214,12 +230,17 @@ run;
 data raw.IDAP&period;
   infile "&dm_csv/IDAP&period..csv" dsd dlm=',' firstobs=2 truncover lrecl=32767 encoding='utf-8' termstr=lf;
   length PNR $10 ARLEDGR_BRUTTO 8 ARLEDGR_NETTO 8 KON 8 ALDERNOV 8 SAMLET_SMALT_LOEN_BELOEB 8 PSOC_STATUS_KODE $3
-    SSOC_STATUS_KODE 8;
-  input PNR $ ARLEDGR_BRUTTO ARLEDGR_NETTO KON ALDERNOV SAMLET_SMALT_LOEN_BELOEB PSOC_STATUS_KODE $ SSOC_STATUS_KODE;
+    SSOC_STATUS_KODE 8 ERHVER 8 ERHVER79 8 ATPXX 8 LEDIGHED_BRUTTO 8 LEDIGHED_NETTO 8 SAMLET_BREDT_LOEN_BELOEB 8;
+  input PNR $ ARLEDGR_BRUTTO ARLEDGR_NETTO KON ALDERNOV SAMLET_SMALT_LOEN_BELOEB PSOC_STATUS_KODE $ SSOC_STATUS_KODE
+    ERHVER ERHVER79 ATPXX LEDIGHED_BRUTTO LEDIGHED_NETTO SAMLET_BREDT_LOEN_BELOEB;
   label PNR='Personnummer' ARLEDGR_BRUTTO='Aarsledighedsgrad (bruttoledighed)'
     ARLEDGR_NETTO='Aarsledighedsgrad (nettoledighed)' KON='Koen' ALDERNOV='Alder beregnet ultimo november'
     SAMLET_SMALT_LOEN_BELOEB='Samlet smal loen i aaret' PSOC_STATUS_KODE='Sociooekonomisk status i det primaere job'
-    SSOC_STATUS_KODE='Sociooekonomisk status i det sekundaere job';
+    SSOC_STATUS_KODE='Sociooekonomisk status i det sekundaere job'
+    ERHVER='Et skoen over den samlede erhvervserfaring fra 1980 (angivet i 1.000)'
+    ERHVER79='Erhvervserfaring fra 1964 til ultimo 1979 opgjort ud fra ATP-indbetalinger. Opgjort i antal aar for personer foedt i 1921 - 1971.'
+    ATPXX='ATP omregnet til B-sats' LEDIGHED_BRUTTO='Antal uger med bruttoledighed i aaret'
+    LEDIGHED_NETTO='Antal uger med nettoledighed i aaret' SAMLET_BREDT_LOEN_BELOEB='Samlet bred loen i aaret';
 run;
 %end;
 %else %put NOTE: IDAP&period..csv is not in the folder, skipped.;
@@ -245,6 +266,20 @@ run;
     %read_IDAS_1(2014) %read_IDAS_1(2015) %read_IDAS_1(2016) %read_IDAS_1(2017) %read_IDAS_1(2018) %read_IDAS_1(2019)
     %read_IDAS_1(2020) %read_IDAS_1(2021) %read_IDAS_1(2022) %read_IDAS_1(2023)
 
+%macro read_IEPE_1(period);
+%if %sysfunc(fileexist(&dm_csv/IEPE&period..csv)) %then %do;
+data raw.IEPE&period;
+  infile "&dm_csv/IEPE&period..csv" dsd dlm=',' firstobs=2 truncover lrecl=32767 encoding='utf-8' termstr=lf;
+  length PNR $10 IE_TYPE 8 OPR_LAND 8;
+  input PNR $ IE_TYPE OPR_LAND;
+  label PNR='Personnummer' IE_TYPE='Indvandrere, efterkommere , personer med dansk oprindelse'
+    OPR_LAND='Oprindelsesland';
+run;
+%end;
+%else %put NOTE: IEPE&period..csv is not in the folder, skipped.;
+%mend;
+%read_IEPE_1(2025)
+
 %macro read_IND_1(period);
 %if %sysfunc(fileexist(&dm_csv/IND&period..csv)) %then %do;
 data raw.IND&period;
@@ -254,12 +289,17 @@ data raw.IND&period;
     OBLAKT 8 PANTAKT 8 KOEJD 8 EJENDOMSVURDERING 8 BANKGAELD 8 OBLGAELD 8 PANTGAELD 8 QAKTIVF_NY05 8 QPASSIVN 8
     FORMREST_NY05 8 LOENMV 8 NETOVSKUD 8 ERHVERVSINDK 8 FORMUEINDK_NY 8 DISPON_NY 8 PERSONINDK 8 INDESTPI 8 RESUINK_13 8
     BRUTTO 8 PERINDKIALT 8 ERHVERVSINDK_GL 8 NETOVSKUD_GL 8 OVERFORSINDK 8 QRENTUD2 8 DAGPENGE_KONTANT_13 8
-    OFFPENS_EFTERLON_13 8 OVRIG_OVERFORSEL_13 8 QEFTLON 8 STIP 8 QPENSIALT 8 ANDOVERFORSEL 8;
+    OFFPENS_EFTERLON_13 8 OVRIG_OVERFORSEL_13 8 QEFTLON 8 STIP 8 QPENSIALT 8 ANDOVERFORSEL 8 QPENSNY 8 EFTLOEN 8
+    BESKST02 $2 ATPSAML 8 SLUTBID 8 FRADRAGBES 8 QRENTIND 8 AKTIEINDK 8 RENTEINDK 8 RENTUPRI 8 RUDGBANK 8 RENTUDIO 8
+    QTILPENS 8 QTJPENS 8 QANDPENS 8 QPENSPRI 8 ARBLHUMV 8 ARBLHU 8 KONTHJ 8 ADAGP 8 BDAGP 8 LIGNFRDP 8 KAPINDKP 8
+    PERINDKP 8 QSPLINDK 8;
   input PNR $ LOENMV_13 NETOVSKUD_13 ERHVERVSINDK_13 OFF_OVERFORSEL_13 PRIVAT_PENSION_13 FORMUEINDK_BRUTTO
     PERINDKIALT_13 LEJEV_EGEN_BOLIG RENTUDGPR SKATMVIALT_13 DISPON_13 BANKAKT KURSAKT OBLAKT PANTAKT KOEJD
     EJENDOMSVURDERING BANKGAELD OBLGAELD PANTGAELD QAKTIVF_NY05 QPASSIVN FORMREST_NY05 LOENMV NETOVSKUD ERHVERVSINDK
     FORMUEINDK_NY DISPON_NY PERSONINDK INDESTPI RESUINK_13 BRUTTO PERINDKIALT ERHVERVSINDK_GL NETOVSKUD_GL OVERFORSINDK
-    QRENTUD2 DAGPENGE_KONTANT_13 OFFPENS_EFTERLON_13 OVRIG_OVERFORSEL_13 QEFTLON STIP QPENSIALT ANDOVERFORSEL;
+    QRENTUD2 DAGPENGE_KONTANT_13 OFFPENS_EFTERLON_13 OVRIG_OVERFORSEL_13 QEFTLON STIP QPENSIALT ANDOVERFORSEL QPENSNY
+    EFTLOEN BESKST02 $ ATPSAML SLUTBID FRADRAGBES QRENTIND AKTIEINDK RENTEINDK RENTUPRI RUDGBANK RENTUDIO QTILPENS
+    QTJPENS QANDPENS QPENSPRI ARBLHUMV ARBLHU KONTHJ ADAGP BDAGP LIGNFRDP KAPINDKP PERINDKP QSPLINDK;
   label PNR='Personnummer' LOENMV_13='Loenindkomst i alt' NETOVSKUD_13='Nettooverskud af selvstaendig virksomhed'
     ERHVERVSINDK_13='Erhvervsindkomst' OFF_OVERFORSEL_13='Offentlige overfoersler'
     PRIVAT_PENSION_13='Udbetalte private pensioner'
@@ -293,7 +333,26 @@ data raw.IND&period;
     OFFPENS_EFTERLON_13='foertids- og folkepenion, varmehjaelp, efterloen og fleksydelse.'
     OVRIG_OVERFORSEL_13='Andre overfoersler. SU, boligstoette, groen check og boernetilskud.'
     QEFTLON='Efterloen, overgangsydelse og(fra2008 flexydelse)' STIP='Stipendier fra Statens Uddannelsesstoette - SU'
-    QPENSIALT='Alle pensionsindkomster' ANDOVERFORSEL='Andre overfoersler';
+    QPENSIALT='Alle pensionsindkomster' ANDOVERFORSEL='Andre overfoersler'
+    QPENSNY='Folke- og foertidspension, delpension samt skattefrie tillaeg til foertidspensionister.'
+    EFTLOEN='Efterloen ( fra 2009 ink.l fleksydelse)' BESKST02='Beskaeftigelsesstatus fra 2002 (Indkomst/AKM)'
+    ATPSAML='Samlet ATP-bidrag i aaret' SLUTBID='Samlet arbejdsmarkedsbidrag' FRADRAGBES='Beskaeftigelsesfradrag'
+    QRENTIND='Samlede skattepligtige renteindtaegter fra Danmark undtagen renteindtaegt i selvstaendig virksomhed'
+    AKTIEINDK='Udbytte samt gevinst/tab paa aktier og visse aktiebaserede investeringsforeningsbeviser'
+    RENTEINDK='Samlede skattepligtige renteindtaegter fra Danmark-fra 2010 ekskl. renteindtaegt af pantebreve uden for depot)'
+    RENTUPRI='Renteudgift vedroerende prioritetsgaeld, ekskl. renteudgifter til udlandet, ekskl. renteudgifter i selvstaendig virksomhed'
+    RUDGBANK='Renteudgifter til pengeinstitutter inkl. pantebreve i depot, (ekskl. renteudgifter til studielaan, boligstoettelaan, renteudgifter til udlandet og renteudgifter i selvstaendig virksomhed)'
+    RENTUDIO='Oevrige rentudgifter, ekskl. lempelsesberettigede renteudgifter til udlandet og renteudgift i selvstaendig virksomhed'
+    QTILPENS='Udbetalte pensioner fra ATP (ATP, saerlig og midlertidig pension)'
+    QTJPENS='Tjenestemandspension inkl. pension til efterladte aegtefaeller og boern.'
+    QANDPENS='Udbetalinger fra arbejdsmarkedspensioner( ekskl.tjenestemandspensioner) og private pensioner'
+    QPENSPRI='Udbetalinger fra arbejdsmarkedspensioner(ekskl.tjenestemandspension) og private pensioner fra Danmark'
+    ARBLHUMV='Arbejdsloeshedsdagpenge og uddannelsesgodtgoerelse' ARBLHU='Arbejdsloeshedsdagpenge'
+    KONTHJ='Skattepligtig kontanthjaelp (underhold/forsoergelse)'
+    ADAGP='Syge- og barselsdagpenge udbetalt af kommunerne ekskl. udbetaling til selvstaendige'
+    BDAGP='Syge- og barselsdagpenge udbetalt af kommunerne til selvstaendige' LIGNFRDP='Ligningsmaessige fradrag'
+    KAPINDKP='Skattemaessig kapitalindkomst beregnet af Skat'
+    PERINDKP='Skattemaessig personlig indkomst beregnet af Skat' QSPLINDK='Skattepligtig indkomst';
 run;
 %end;
 %else %put NOTE: IND&period..csv is not in the folder, skipped.;
@@ -308,11 +367,15 @@ data raw.IND&period;
     FORMUEINDK_BRUTTO 8 PERINDKIALT_13 8 LEJEV_EGEN_BOLIG 8 RENTUDGPR 8 SKATMVIALT_13 8 DISPON_13 8 BANKAKT 8 KURSAKT 8
     OBLAKT 8 PANTAKT 8 KOEJD 8 EJENDOMSVURDERING 8 BANKGAELD 8 OBLGAELD 8 PANTGAELD 8 QAKTIVF_NY05 8 QPASSIVN 8
     FORMREST_NY05 8 PERSONINDK 8 INDESTPI 8 RESUINK_13 8 DAGPENGE_KONTANT_13 8 OFFPENS_EFTERLON_13 8
-    OVRIG_OVERFORSEL_13 8 QEFTLON 8 STIP 8;
+    OVRIG_OVERFORSEL_13 8 QEFTLON 8 STIP 8 EFTLOEN 8 ATPSAML 8 SLUTBID 8 FRADRAGBES 8 QRENTIND 8 AKTIEINDK 8 RENTUPRI 8
+    RUDGBANK 8 RENTUDIO 8 QTILPENS 8 QTJPENS 8 QANDPENS 8 QPENSPRI 8 ARBLHUMV 8 ARBLHU 8 KONTHJ 8 ADAGP 8 BDAGP 8
+    LIGNFRDP 8 KAPINDKP 8 PERINDKP 8 QSPLINDK 8;
   input PNR $ LOENMV_13 NETOVSKUD_13 ERHVERVSINDK_13 OFF_OVERFORSEL_13 PRIVAT_PENSION_13 FORMUEINDK_BRUTTO
     PERINDKIALT_13 LEJEV_EGEN_BOLIG RENTUDGPR SKATMVIALT_13 DISPON_13 BANKAKT KURSAKT OBLAKT PANTAKT KOEJD
     EJENDOMSVURDERING BANKGAELD OBLGAELD PANTGAELD QAKTIVF_NY05 QPASSIVN FORMREST_NY05 PERSONINDK INDESTPI RESUINK_13
-    DAGPENGE_KONTANT_13 OFFPENS_EFTERLON_13 OVRIG_OVERFORSEL_13 QEFTLON STIP;
+    DAGPENGE_KONTANT_13 OFFPENS_EFTERLON_13 OVRIG_OVERFORSEL_13 QEFTLON STIP EFTLOEN ATPSAML SLUTBID FRADRAGBES QRENTIND
+    AKTIEINDK RENTUPRI RUDGBANK RENTUDIO QTILPENS QTJPENS QANDPENS QPENSPRI ARBLHUMV ARBLHU KONTHJ ADAGP BDAGP LIGNFRDP
+    KAPINDKP PERINDKP QSPLINDK;
   label PNR='Personnummer' LOENMV_13='Loenindkomst i alt' NETOVSKUD_13='Nettooverskud af selvstaendig virksomhed'
     ERHVERVSINDK_13='Erhvervsindkomst' OFF_OVERFORSEL_13='Offentlige overfoersler'
     PRIVAT_PENSION_13='Udbetalte private pensioner'
@@ -335,7 +398,24 @@ data raw.IND&period;
     RESUINK_13='Restindkomst inkl. boernebidrag' DAGPENGE_KONTANT_13='Dagpenge og kontanthjaelp mv. ialt'
     OFFPENS_EFTERLON_13='foertids- og folkepenion, varmehjaelp, efterloen og fleksydelse.'
     OVRIG_OVERFORSEL_13='Andre overfoersler. SU, boligstoette, groen check og boernetilskud.'
-    QEFTLON='Efterloen, overgangsydelse og(fra2008 flexydelse)' STIP='Stipendier fra Statens Uddannelsesstoette - SU';
+    QEFTLON='Efterloen, overgangsydelse og(fra2008 flexydelse)' STIP='Stipendier fra Statens Uddannelsesstoette - SU'
+    EFTLOEN='Efterloen ( fra 2009 ink.l fleksydelse)' ATPSAML='Samlet ATP-bidrag i aaret'
+    SLUTBID='Samlet arbejdsmarkedsbidrag' FRADRAGBES='Beskaeftigelsesfradrag'
+    QRENTIND='Samlede skattepligtige renteindtaegter fra Danmark undtagen renteindtaegt i selvstaendig virksomhed'
+    AKTIEINDK='Udbytte samt gevinst/tab paa aktier og visse aktiebaserede investeringsforeningsbeviser'
+    RENTUPRI='Renteudgift vedroerende prioritetsgaeld, ekskl. renteudgifter til udlandet, ekskl. renteudgifter i selvstaendig virksomhed'
+    RUDGBANK='Renteudgifter til pengeinstitutter inkl. pantebreve i depot, (ekskl. renteudgifter til studielaan, boligstoettelaan, renteudgifter til udlandet og renteudgifter i selvstaendig virksomhed)'
+    RENTUDIO='Oevrige rentudgifter, ekskl. lempelsesberettigede renteudgifter til udlandet og renteudgift i selvstaendig virksomhed'
+    QTILPENS='Udbetalte pensioner fra ATP (ATP, saerlig og midlertidig pension)'
+    QTJPENS='Tjenestemandspension inkl. pension til efterladte aegtefaeller og boern.'
+    QANDPENS='Udbetalinger fra arbejdsmarkedspensioner( ekskl.tjenestemandspensioner) og private pensioner'
+    QPENSPRI='Udbetalinger fra arbejdsmarkedspensioner(ekskl.tjenestemandspension) og private pensioner fra Danmark'
+    ARBLHUMV='Arbejdsloeshedsdagpenge og uddannelsesgodtgoerelse' ARBLHU='Arbejdsloeshedsdagpenge'
+    KONTHJ='Skattepligtig kontanthjaelp (underhold/forsoergelse)'
+    ADAGP='Syge- og barselsdagpenge udbetalt af kommunerne ekskl. udbetaling til selvstaendige'
+    BDAGP='Syge- og barselsdagpenge udbetalt af kommunerne til selvstaendige' LIGNFRDP='Ligningsmaessige fradrag'
+    KAPINDKP='Skattemaessig kapitalindkomst beregnet af Skat'
+    PERINDKP='Skattemaessig personlig indkomst beregnet af Skat' QSPLINDK='Skattepligtig indkomst';
 run;
 %end;
 %else %put NOTE: IND&period..csv is not in the folder, skipped.;
@@ -475,15 +555,17 @@ data raw.RAS&period;
   infile "&dm_csv/RAS&period..csv" dsd dlm=',' firstobs=2 truncover lrecl=32767 encoding='utf-8' termstr=lf;
   length PNR $10 PRIMAER_STATUS_KODE 8 SOC_STATUS_KODE 8 I_BEFOLKNINGEN_KODE 8 KOEN 8 ALDER_AMR 8 IE_TYPE 8 OPR_LAND 8
     BOPAEL_KOM_KODE 8 ARBNR $10 CVRNR $8 ARB_BEL_KOM_KODE 8 ARB_HOVED_BRA_DB07 8 DISCO_KODE $4 SMALT_LOENBELOEB 8
-    LOENTIMER 8;
+    LOENTIMER 8 BREDT_LOENBELOEB 8 HELTID_32_KODE 8;
   input PNR $ PRIMAER_STATUS_KODE SOC_STATUS_KODE I_BEFOLKNINGEN_KODE KOEN ALDER_AMR IE_TYPE OPR_LAND BOPAEL_KOM_KODE
-    ARBNR $ CVRNR $ ARB_BEL_KOM_KODE ARB_HOVED_BRA_DB07 DISCO_KODE $ SMALT_LOENBELOEB LOENTIMER;
+    ARBNR $ CVRNR $ ARB_BEL_KOM_KODE ARB_HOVED_BRA_DB07 DISCO_KODE $ SMALT_LOENBELOEB LOENTIMER BREDT_LOENBELOEB
+    HELTID_32_KODE;
   label PNR='Personnummer' PRIMAER_STATUS_KODE='Kode for primaer tilknytning til arbejdsmarkedet'
     SOC_STATUS_KODE='Sociooekonomisk status' I_BEFOLKNINGEN_KODE='I befolkningen paa referencetidspunktet' KOEN='Koen'
     ALDER_AMR='Alder ultimo maaneden' IE_TYPE='Indvandrere, efterkommere , personer med dansk oprindelse'
     OPR_LAND='Oprindelsesland' BOPAEL_KOM_KODE='Kommunekode for bopaelen' ARBNR='Arbejdsstedsnummer' CVRNR='CVR-nummer'
     ARB_BEL_KOM_KODE='Arbejdsstedskommune' ARB_HOVED_BRA_DB07='Branchekode' DISCO_KODE='Disco kode for loenmodtagere'
-    SMALT_LOENBELOEB='Smalt loenbeloeb' LOENTIMER='LOENTIMER';
+    SMALT_LOENBELOEB='Smalt loenbeloeb' LOENTIMER='LOENTIMER' BREDT_LOENBELOEB='Bredt loenbeloeb'
+    HELTID_32_KODE='Heltid eller deltidsbeskaeftiget';
 run;
 %end;
 %else %put NOTE: RAS&period..csv is not in the folder, skipped.;

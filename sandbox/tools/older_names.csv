@@ -8,8 +8,8 @@ BEF,OPGIKOM,,gone,no,entrance address inside the municipality; now in BEFADR,htt
 UDDA,UDD_N,UDD,same thing,yes,"number version of UDD, by use in code only",
 UDDA,HFPRIA,,gone,no,months of the highest education; two papers say it ends with 2014; take the months from the education table on HFAUDD,https://www.dst.dk/da/Statistik/dokumentation/Times/uddannelseregister/pria
 UDDA,HFFSP,,gone,no,"8-digit education code; page: the classification no longer exists, replaced by DISCED-15",https://www.dst.dk/da/Statistik/dokumentation/Times/fravaer/hffsp
-IDAP,ATP_AAR,ATPXX,renamed,no,history 18 June 2024: ATP_AAR and ATPAAR in IDAP2008-2022 become ATPXX,https://www.dst.dk/extranet/ForskningVariabellister/Registerhistorik/IDAP.html
-IDAP,ATPAAR,ATPXX,renamed,no,as ATP_AAR,https://www.dst.dk/extranet/ForskningVariabellister/Registerhistorik/IDAP.html
+IDAP,ATP_AAR,ATPXX,renamed,yes,history 18 June 2024: ATP_AAR and ATPAAR in IDAP2008-2022 become ATPXX,https://www.dst.dk/extranet/ForskningVariabellister/Registerhistorik/IDAP.html
+IDAP,ATPAAR,ATPXX,renamed,yes,as ATP_AAR,https://www.dst.dk/extranet/ForskningVariabellister/Registerhistorik/IDAP.html
 IDAN,TYPE,TYPE_2008,renamed,yes,"history 24 September 2018, files from 2008; the value 3 is gone, B is new: change the values too",https://www.dst.dk/extranet/ForskningVariabellister/Registerhistorik/IDAN.html
 IDAN,ANSDAGE,ANSDAGE_2008,renamed,yes,history 24 September 2018 and 22 November 2021,https://www.dst.dk/extranet/ForskningVariabellister/Registerhistorik/IDAN.html
 REAL,RESTKNT,,gone,no,"history 18 September 2017: became RESTKNT_IND, which is not on today's list either",https://www.dst.dk/extranet/ForskningVariabellister/Registerhistorik/REAL.html
