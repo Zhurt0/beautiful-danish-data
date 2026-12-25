@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>下载 | Datamark</title>
+    <meta name="description" content="按登记库分组下载 Datamark 1.0 和 Datamark 快速版，有 Stata 和 CSV 两种格式；并说明完整版里植入了什么。">
+    <meta name="author" content="Rentian Zhu">
+    <link rel="canonical" href="https://zhurt0.github.io/beautiful-danish-data/zh/datamark/download.html">
+    <link rel="alternate" hreflang="en" href="https://zhurt0.github.io/beautiful-danish-data/datamark/download.html">
+    <link rel="alternate" hreflang="zh-Hans" href="https://zhurt0.github.io/beautiful-danish-data/zh/datamark/download.html">
+    <link rel="alternate" hreflang="x-default" href="https://zhurt0.github.io/beautiful-danish-data/datamark/download.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Datamark">
+    <meta property="og:locale" content="zh_CN">
+    <meta property="og:title" content="下载 | Datamark">
+    <meta property="og:description" content="按登记库分组下载 Datamark 1.0 和 Datamark 快速版，有 Stata 和 CSV 两种格式；并说明完整版里植入了什么。">
+    <meta property="og:url" content="https://zhurt0.github.io/beautiful-danish-data/zh/datamark/download.html">
+    <link rel="stylesheet" href="../../css/styles.css?v=295e5a58">
+</head>
+<body class="dm">
+    <header class="dm-head">
+        <div class="container head-row">
+            <div class="brand">
+                <p class="eyebrow"><a href="https://zhurt0.github.io/rentianzhu/">Rentian Zhu</a> &rsaquo; 实用链接</p>
+                <h1><a href="./" translate="no"><em>Data</em>mark</a></h1>
+            </div>
+            <div class="head-right">
+                <p class="lang-switch"><a href="../../datamark/download.html" lang="en" hreflang="en">EN</a><span class="cur">中文</span></p>
+                <nav aria-label="页面">
+                    <ul><li><a href="./">概览</a></li><li><a href="download.html" class="active">下载</a></li><li><a href="files.html">文件内容</a></li><li><a href="code.html">与真实代码对照</a></li><li><a href="review.html">上传前复查</a></li><li><a href="teaching.html">教学</a></li><li class="dm-out"><a href="../index.html">Beautiful Danish Data</a></li></ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+    <div class="dm-sections">
+    <section class="section" id="download">
+        <div class="container">
+            <h2 class="section-title">下载</h2>
+            <p class="blurb">有两个版本：Datamark 1.0，100,000 人，含一个<a href="#planted">人为植入的效应</a>；Datamark 快速版，10,000 人，没有植入任何效应，适合先快速试跑。两者的文件名和变量相同，但里面是不同的人，切勿合并使用。</p>
+            <p class="blurb">只下载你需要的登记库。要加上年龄、性别、市镇或家庭，每一组都需要第一组“人口”。每个压缩包会解压成单独的文件夹；请把要用的文件放到同一个文件夹里。CSV 文件本身不标明版本，所以两个版本要分开放在不同的文件夹里。</p>
+            <div class="table-wrap">
+            <table class="sb-fit sb-dl">
+                <thead><tr><th>组别</th><th>登记数据</th><th>Datamark 1.0</th><th>Datamark 快速版</th></tr></thead>
+                <tbody><tr><td>沙盒里的全部人口、死亡，以及市镇、教育代码和变量的清单</td><td><code>BEF</code> <code>DOD</code></td><td><a href="https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.0.0/datamark-v1.0.0-100k-population-stata.zip">Stata</a> <span class="muted">77 MB</span><br><a href="https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.0.0/datamark-v1.0.0-100k-population-csv.zip">CSV</a> <span class="muted">80 MB</span></td><td><a href="https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.0.0/datamark-v1.0.0-10k-population-stata.zip">Stata</a> <span class="muted">7.4 MB</span><br><a href="https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.0.0/datamark-v1.0.0-10k-population-csv.zip">CSV</a> <span class="muted">7.7 MB</span></td></tr>
+<tr><td>收入、税、转移支付，以及年末（12 月 31 日）的财富</td><td><code>IND</code></td><td><a href="https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.0.0/datamark-v1.0.0-100k-income-stata.zip">Stata</a> <span class="muted">86 MB</span><br><a href="https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.0.0/datamark-v1.0.0-100k-income-csv.zip">CSV</a> <span class="muted">86 MB</span></td><td><a href="https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.0.0/datamark-v1.0.0-10k-income-stata.zip">Stata</a> <span class="muted">8.7 MB</span><br><a href="https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.0.0/datamark-v1.0.0-10k-income-csv.zip">CSV</a> <span class="muted">8.7 MB</span></td></tr>
+<tr><td>工作、工作场所、企业、劳动力市场状态和失业</td><td><code>IDAN</code> <code>IDAP</code> <code>IDAS</code> <code>RAS</code> <code>AKM</code> <code>FIRM</code></td><td><a href="https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.0.0/datamark-v1.0.0-100k-jobs-stata.zip">Stata</a> <span class="muted">124 MB</span><br><a href="https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.0.0/datamark-v1.0.0-100k-jobs-csv.zip">CSV</a> <span class="muted">117 MB</span></td><td><a href="https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.0.0/datamark-v1.0.0-10k-jobs-stata.zip">Stata</a> <span class="muted">12 MB</span><br><a href="https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.0.0/datamark-v1.0.0-10k-jobs-csv.zip">CSV</a> <span class="muted">11 MB</span></td></tr>
+<tr><td>逐月工资记录</td><td><code>BFL</code></td><td><a href="https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.0.0/datamark-v1.0.0-100k-payroll-stata.zip">Stata</a> <span class="muted">155 MB</span><br><a href="https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.0.0/datamark-v1.0.0-100k-payroll-csv.zip">CSV</a> <span class="muted">143 MB</span></td><td><a href="https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.0.0/datamark-v1.0.0-10k-payroll-stata.zip">Stata</a> <span class="muted">15 MB</span><br><a href="https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.0.0/datamark-v1.0.0-10k-payroll-csv.zip">CSV</a> <span class="muted">14 MB</span></td></tr>
+<tr><td>最高学历和学校成绩</td><td><code>UDDA</code> <code>UDFK</code></td><td><a href="https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.0.0/datamark-v1.0.0-100k-education-stata.zip">Stata</a> <span class="muted">26 MB</span><br><a href="https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.0.0/datamark-v1.0.0-100k-education-csv.zip">CSV</a> <span class="muted">23 MB</span></td><td><a href="https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.0.0/datamark-v1.0.0-10k-education-stata.zip">Stata</a> <span class="muted">2.7 MB</span><br><a href="https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.0.0/datamark-v1.0.0-10k-education-csv.zip">CSV</a> <span class="muted">2.3 MB</span></td></tr>
+<tr><td>养老金财富和住房抵押贷款</td><td><code>PENSFORM</code> <code>REAL</code></td><td><a href="https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.0.0/datamark-v1.0.0-100k-wealth-stata.zip">Stata</a> <span class="muted">80 MB</span><br><a href="https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.0.0/datamark-v1.0.0-100k-wealth-csv.zip">CSV</a> <span class="muted">81 MB</span></td><td><a href="https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.0.0/datamark-v1.0.0-10k-wealth-stata.zip">Stata</a> <span class="muted">8.0 MB</span><br><a href="https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.0.0/datamark-v1.0.0-10k-wealth-csv.zip">CSV</a> <span class="muted">8.2 MB</span></td></tr>
+<tr><td>处方药和癌症</td><td><code>LMDB</code> <code>T_TUMOR</code></td><td><a href="https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.0.0/datamark-v1.0.0-100k-health-stata.zip">Stata</a> <span class="muted">116 MB</span><br><a href="https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.0.0/datamark-v1.0.0-100k-health-csv.zip">CSV</a> <span class="muted">125 MB</span></td><td><a href="https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.0.0/datamark-v1.0.0-10k-health-stata.zip">Stata</a> <span class="muted">11 MB</span><br><a href="https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.0.0/datamark-v1.0.0-10k-health-csv.zip">CSV</a> <span class="muted">12 MB</span></td></tr>
+<tr><td>报案、指控和刑事案件处理决定</td><td><code>KRAN</code> <code>KRSI</code> <code>KRAF</code> <code>KRKO</code></td><td><a href="https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.0.0/datamark-v1.0.0-100k-crime-stata.zip">Stata</a> <span class="muted">4.1 MB</span><br><a href="https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.0.0/datamark-v1.0.0-100k-crime-csv.zip">CSV</a> <span class="muted">4.0 MB</span></td><td><a href="https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.0.0/datamark-v1.0.0-10k-crime-stata.zip">Stata</a> <span class="muted">0.5 MB</span><br><a href="https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.0.0/datamark-v1.0.0-10k-crime-csv.zip">CSV</a> <span class="muted">0.4 MB</span></td></tr>
+<tr><td><b>以上全部</b></td><td></td><td><a href="https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.0.0/datamark-v1.0.0-100k-all-stata.zip">Stata</a> <span class="muted">667 MB</span><br><a href="https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.0.0/datamark-v1.0.0-100k-all-csv.zip">CSV</a> <span class="muted">659 MB</span></td><td><a href="https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.0.0/datamark-v1.0.0-10k-all-stata.zip">Stata</a> <span class="muted">66 MB</span><br><a href="https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.0.0/datamark-v1.0.0-10k-all-csv.zip">CSV</a> <span class="muted">65 MB</span></td></tr></tbody>
+            </table>
+            </div>
+            <p class="note">植入效应的答案单独存放：<a href="https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.0.0/datamark-v1.0.0-100k-answer-key.csv">每位母亲每一年</a>（17 MB），以及<a href="https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.0.0/datamark-v1.0.0-100k-planted_child_penalty.csv">汇总表</a>。供脚本和 AI 助手使用：<a href="https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.0.0/manifest.json">manifest.json</a> 列出每个文件里有什么，<a href="https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.0.0/SHA256SUMS">SHA256SUMS</a> 是校验和。</p>
+            <p class="note">在“每位母亲每一年”的文件里，<code>LOENMV_13</code> 是她的实际工资，<code>LOENMV_13_WITHOUT_HER_LOAD</code> 是假如只有她一人不受效应影响时的工资。汇总表里 19.3% 的差距，针对的是在 2008 至 2015 年生第一个孩子的母亲，时间是生育后第 10 年。它不同于<a href="#planted">“植入了什么”</a>一节里的 4.9%，后者是与没有任何母亲受影响的人口相比。</p>
+        </div>
+    </section>
+    <section class="section" id="planted">
+        <div class="container">
+            <h2 class="section-title">植入了什么</h2>
+            <p class="blurb">Datamark 1.0 里有一个有意放进去的效应：<a href="../papers.html#kleven2019">Kleven、Landais 和 Søgaard（2019）</a>的生育惩罚。每多一个孩子，程序就降低母亲能挣到的收入；其中一个数字经过设定，使劳动收入的长期惩罚接近论文的 19.4%。Datamark 快速版没有植入任何效应。</p>
+            <p class="blurb">这样你可以检验自己的代码能不能找到一个已知存在的效应。它能说明的仅此而已。这些人是虚构的，效应是写进去的：Datamark 里的任何内容都不是关于丹麦的证据。</p>
+            <p class="blurb">这个效应只在同一个五岁年龄组的女性之间转移工资（80 岁及以上合为一组），总额不变。与没有植入效应的同一人口相比，第一个孩子出生十年后，母亲的收入低 4.9%，而女性在生育前一年的收入高 9.6%。事件研究得到的惩罚是 19.7%（标准误 2.2）。它与论文如此接近，部分原因是两个误差几乎相互抵消：没有植入效应时，同样的代码得到 1.5%。</p>
+            <p class="blurb">无论有没有植入效应，两个版本都会因育儿假而降低工资，数值是人工设定的：每次生育的当年都会降低，母亲在次年也会降低。出生当年的收入降幅过大，主要就是这个原因，父亲也一样。</p>
+            <h3 class="sb-h3">同一篇论文中没有作为目标的其他结果</h3>
+            <div class="table-wrap">
+            <table class="sb-fit">
+                <thead><tr><th>结果</th><th>论文</th><th>允许范围</th><th>Datamark 1.0</th><th></th></tr></thead>
+                <tbody><tr><td>参加工作，第 10 年的惩罚</td><td>0.130（图 1C，第 190 页）</td><td>0.065 至 0.260</td><td class="num">0.066</td><td>通过</td></tr><tr><td>工作者的工时，第 10 年的惩罚</td><td>0.097（图 1B，第 190 页）</td><td>0.049 至 0.194</td><td class="num">0.070</td><td>通过</td></tr><tr><td>工作者的小时工资，第 10 年的惩罚</td><td>0.091（图 1D，第 190 页）</td><td>0.046 至 0.182</td><td class="num">0.081</td><td>通过</td></tr><tr><td>以上三项之和与劳动收入惩罚之比</td><td>1.64（我们根据图 1 加总，第 190 页）</td><td>1.3 至 2.0</td><td class="num">1.121</td><td><b>未通过</b></td></tr><tr><td>惩罚从第 3 至 5 年到第 8 至 10 年的变化，七个人口的平均</td><td>&ldquo;very stable&rdquo;（非常稳定，第 189 页）</td><td>0.05 以内</td><td class="num">0.002</td><td>通过</td></tr><tr><td>生育当年母亲劳动收入的下降</td><td>&ldquo;almost 30 percent&rdquo;（将近 30%，第 189 页）</td><td>0.20 至 0.40</td><td class="num">0.494</td><td><b>未通过</b></td></tr><tr><td>生育当年父亲劳动收入的下降</td><td>&ldquo;no visible change&rdquo;（看不出变化，第 189 页）</td><td>与零相差 0.05 以内</td><td class="num">0.137</td><td><b>未通过</b></td></tr><tr><td>第 10 年每个孩子的惩罚</td><td>&ldquo;7-10 percentage points&rdquo;（7 至 10 个百分点，第 191 页）</td><td>0.07 至 0.10</td><td class="num">0.096</td><td>通过</td></tr><tr><td>第 10 年的父亲</td><td>&ldquo;essentially unaffected&rdquo;（基本不受影响，第 189 页）</td><td>与零相差 2 个标准误以内</td><td class="num">−0.005</td><td>通过</td></tr></tbody>
+            </table>
+            </div>
+            <p class="note">6 项通过，3 项未通过。界限在生成第一个这种规模的植入人口之前就已定好，未通过的几项都在预料之中。第一行只差两位母亲（共 3,360 位）就不通过。更早的两次检验用 10,000 人，问事件研究能不能找到植入的数字；两次都失败，记录保持不变。后来通过的检验问的是一个更窄的问题。<a href="https://github.com/Zhurt0/beautiful-danish-data/blob/main/sandbox/planted_100k/RESULTS.md" target="_blank" rel="noopener">完整记录</a>（英文）在 GitHub 上。</p>
+        </div>
+    </section>
+    </div>
+    <footer>
+        <div class="container">
+            <p>Datamark 由哥本哈根商学院的 <a href="https://zhurt0.github.io/rentianzhu/">Rentian Zhu（朱任天）</a> 制作，脱胎于 <a href="../index.html">Beautiful Danish Data</a>，一份用丹麦行政数据做出来的经济学研究指南。代码在 <a href="https://github.com/Zhurt0/beautiful-danish-data/tree/main/sandbox" target="_blank" rel="noopener">GitHub</a> 上。中文版译自英文版，如有出入以英文版为准。</p>
+        </div>
+    </footer>
+</body>
+</html>

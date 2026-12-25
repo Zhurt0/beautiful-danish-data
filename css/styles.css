@@ -899,10 +899,10 @@ html[lang^="zh"] .sb-sub { letter-spacing: 0.08em; }
 .sb-jump { gap: 6px 26px; }
 .sb-jump a { padding: 0 0 2px; border: 0; border-bottom: 1px solid var(--border-color); border-radius: 0; background: none; font-size: 0.9rem; color: var(--accent-color); }
 .sb-jump a:hover { border-color: var(--accent-color); }
-.sb-hero ~ .section, .sb-hero ~ .section .section-title, .sb-hero ~ .section h3, .sb-hero ~ .section p, .sb-hero ~ .section li, .sb-hero ~ .section summary, .sb-hero ~ .section figcaption, .sb-hero ~ .section select { font-family: var(--sans); }
-html[lang^="zh"] .sb-hero ~ .section .section-title, html[lang^="zh"] .sb-hero ~ .section h3 { font-family: var(--zh-sans); }
-.sb-hero ~ .section .section-title { font-weight: 700; letter-spacing: -0.01em; }
-.sb-hero ~ .section .blurb, .sb-hero ~ .section .intro p { font-size: 1rem; line-height: 1.6; }
+:is(.sb-hero ~ .section, .dm-sections .section), :is(.sb-hero ~ .section, .dm-sections .section) .section-title, :is(.sb-hero ~ .section, .dm-sections .section) h3, :is(.sb-hero ~ .section, .dm-sections .section) p, :is(.sb-hero ~ .section, .dm-sections .section) li, :is(.sb-hero ~ .section, .dm-sections .section) summary, :is(.sb-hero ~ .section, .dm-sections .section) figcaption, :is(.sb-hero ~ .section, .dm-sections .section) select { font-family: var(--sans); }
+html[lang^="zh"] :is(.sb-hero ~ .section, .dm-sections .section) .section-title, html[lang^="zh"] :is(.sb-hero ~ .section, .dm-sections .section) h3 { font-family: var(--zh-sans); }
+:is(.sb-hero ~ .section, .dm-sections .section) .section-title { font-weight: 700; letter-spacing: -0.01em; }
+:is(.sb-hero ~ .section, .dm-sections .section) .blurb, :is(.sb-hero ~ .section, .dm-sections .section) .intro p { font-size: 1rem; line-height: 1.6; }
 .sb-stats.sb-code { display: flex; flex-wrap: wrap; gap: 0; text-align: left; max-width: none; margin: 18px 0 18px; padding: 0; border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color); }
 .sb-stats.sb-code > div { flex: 1 1 11rem; flex-direction: column-reverse; align-items: flex-start; justify-content: flex-end; padding: 12px 18px 12px 0; }
 .sb-stats.sb-code dd, html[lang^="zh"] .sb-stats.sb-code dd { font-family: var(--sans); font-size: 1.35rem; font-weight: 700; color: var(--navy); font-variant-numeric: tabular-nums; }
@@ -944,9 +944,9 @@ html[lang^="zh"] .sb-hero ~ .section .section-title, html[lang^="zh"] .sb-hero ~
 
 /* Datamark page in CBS's house style (design.cbs.dk): CBS Sans, which is Inter, for text; CBS blue leads, with the
    guide's dark blue, middle blue and light blue. CBS NEW, the headline face, is exclusive to CBS and is not embedded. */
-.sb-hero, .sb-hero ~ .section { --cbs: "Inter", -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; --sans: var(--cbs); --navy: #242E70; --blue: #4967AA; --sky: #6793D6; --pale: #C9E0F5; --mist: #E4EFFA; --ink: #242E70; --accent-color: #4967AA; --border-color: #D5E3F3; --section-bg: #EEF4FB; }
-.sb-hero, .sb-hero ~ .section { font-family: var(--cbs); }
-.sb-hero ~ .section a { color: var(--blue); }
+.sb-hero, :is(.sb-hero ~ .section, .dm-sections .section) { --cbs: "Inter", -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; --sans: var(--cbs); --navy: #242E70; --blue: #4967AA; --sky: #6793D6; --pale: #C9E0F5; --mist: #E4EFFA; --ink: #242E70; --accent-color: #4967AA; --border-color: #D5E3F3; --section-bg: #EEF4FB; }
+.sb-hero, :is(.sb-hero ~ .section, .dm-sections .section) { font-family: var(--cbs); }
+:is(.sb-hero ~ .section, .dm-sections .section) a { color: var(--blue); }
 .sb-hero .hero-title, html[lang^="zh"] .sb-hero .hero-title { color: var(--blue); }
 .sb-hero .hero-title em, html[lang^="zh"] .sb-name em { color: var(--navy); }
 .sb-hero .dl .dl-btn { background: var(--blue); }
@@ -959,14 +959,14 @@ html[lang^="zh"] .sb-hero ~ .section .section-title, html[lang^="zh"] .sb-hero ~
 @font-face { font-family: "Heuristica"; src: url("../vendor/heuristica/Heuristica-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
 @font-face { font-family: "Heuristica"; src: url("../vendor/heuristica/Heuristica-Italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
 @font-face { font-family: "Heuristica"; src: url("../vendor/heuristica/Heuristica-Bold.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
-.sb-hero, .sb-hero ~ .section { --cbs-serif: "Heuristica", "Utopia", Georgia, serif; }
+.sb-hero, :is(.sb-hero ~ .section, .dm-sections .section) { --cbs-serif: "Heuristica", "Utopia", Georgia, serif; }
 .sb-hero .hero-title { font-family: var(--cbs-serif); font-weight: 700; letter-spacing: 0.06em; }
 .sb-hero .hero-lead { font-family: var(--cbs-serif); font-size: 1.16rem; line-height: 1.55; }
-.sb-hero ~ .section .section-title, .sb-hero ~ .section h3.sb-h3, .sb-hero ~ .section .blurb, .sb-hero ~ .section .intro > p, .sb-hero ~ .section > .container > p:not(.note):not(.sb-jump):not(.sb-cap):not(.muted), .sb-hero ~ .section .sb-limits li { font-family: var(--cbs-serif); }
-.sb-hero ~ .section .section-title { font-weight: 700; letter-spacing: 0; }
-.sb-hero ~ .section .blurb, .sb-hero ~ .section > .container > p:not(.note):not(.sb-jump):not(.sb-cap):not(.muted), .sb-hero ~ .section .sb-limits li { font-size: 1.1rem; line-height: 1.55; }
-html[lang^="zh"] .sb-hero .hero-lead, html[lang^="zh"] .sb-hero ~ .section .blurb, html[lang^="zh"] .sb-hero ~ .section > .container > p, html[lang^="zh"] .sb-hero ~ .section .sb-limits li { font-family: var(--zh-sans); font-size: 1rem; line-height: 1.8; }
-html[lang^="zh"] .sb-hero ~ .section .section-title, html[lang^="zh"] .sb-hero ~ .section h3.sb-h3 { font-family: var(--zh-serif); }
+:is(.sb-hero ~ .section, .dm-sections .section) .section-title, :is(.sb-hero ~ .section, .dm-sections .section) h3.sb-h3, :is(.sb-hero ~ .section, .dm-sections .section) .blurb, :is(.sb-hero ~ .section, .dm-sections .section) .intro > p, :is(.sb-hero ~ .section, .dm-sections .section) > .container > p:not(.note):not(.sb-jump):not(.sb-cap):not(.muted), :is(.sb-hero ~ .section, .dm-sections .section) .sb-limits li { font-family: var(--cbs-serif); }
+:is(.sb-hero ~ .section, .dm-sections .section) .section-title { font-weight: 700; letter-spacing: 0; }
+:is(.sb-hero ~ .section, .dm-sections .section) .blurb, :is(.sb-hero ~ .section, .dm-sections .section) > .container > p:not(.note):not(.sb-jump):not(.sb-cap):not(.muted), :is(.sb-hero ~ .section, .dm-sections .section) .sb-limits li { font-size: 1.1rem; line-height: 1.55; }
+html[lang^="zh"] .sb-hero .hero-lead, html[lang^="zh"] :is(.sb-hero ~ .section, .dm-sections .section) .blurb, html[lang^="zh"] :is(.sb-hero ~ .section, .dm-sections .section) > .container > p, html[lang^="zh"] :is(.sb-hero ~ .section, .dm-sections .section) .sb-limits li { font-family: var(--zh-sans); font-size: 1rem; line-height: 1.8; }
+html[lang^="zh"] :is(.sb-hero ~ .section, .dm-sections .section) .section-title, html[lang^="zh"] :is(.sb-hero ~ .section, .dm-sections .section) h3.sb-h3 { font-family: var(--zh-serif); }
 
 /* Datamark hero, 24 December 2026: text on the left; on the right a picture that switches between Denmark in dots and
    the population; the five numbers in a white band below. Replaces the layout of the blocks above, keeps their colours. */
@@ -1060,8 +1060,8 @@ html[lang^="zh"] .flow-steps h3[translate="no"] { font-family: var(--flow-serif)
 .sb-after { padding-top: 30px; }
 #limits .note { margin-bottom: 16px; }
 /* Datamark page: a paragraph under a heading is as wide as the charts and tables below it; a button keeps its white words. */
-.sb-hero ~ .section .blurb { max-width: none; }
-.sb-hero ~ .section a.dl-btn, .sb-hero ~ .section a.dl-btn:hover { color: #fff; }
+:is(.sb-hero ~ .section, .dm-sections .section) .blurb { max-width: none; }
+:is(.sb-hero ~ .section, .dm-sections .section) a.dl-btn, :is(.sb-hero ~ .section, .dm-sections .section) a.dl-btn:hover { color: #fff; }
 
 /* Datamark is a site of its own (pages in datamark/, body class dm): its header carries its name in its own colours and
    faces, and its pages use the palette of the Datamark page throughout. */
@@ -1070,7 +1070,9 @@ body.dm header.dm-head { margin-bottom: 0; background: #fff; font-family: var(--
 body.dm header.dm-head h1 { font-family: "Heuristica", "Utopia", Georgia, serif; font-size: 1.7rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; line-height: 1.1; margin-top: 2px; }
 body.dm header.dm-head h1 a { color: var(--blue); }
 body.dm header.dm-head h1 em { font-style: normal; color: var(--navy); }
-body.dm header.dm-head nav li a { font-family: var(--cbs); font-size: 0.9rem; color: var(--navy); padding: 6px 9px; }
+body.dm header.dm-head nav li a { font-family: var(--cbs); font-size: 0.88rem; color: var(--navy); padding: 6px 7px; }
+body.dm header.dm-head .brand { flex: 0 0 auto; }
+body.dm header.dm-head .eyebrow { white-space: nowrap; }
 body.dm header.dm-head nav li a:hover, body.dm header.dm-head nav li a.active { color: var(--blue); border-bottom-color: var(--blue); }
 body.dm header.dm-head nav li.dm-out { margin-left: 10px; padding-left: 12px; border-left: 1px solid var(--border-color); }
 body.dm header.dm-head nav li.dm-out a { color: var(--secondary-color); font-size: 0.84rem; }
@@ -1101,3 +1103,5 @@ body.dm .section a.dl-btn, body.dm .section a.dl-btn:hover { color: #fff; }
 .dm-doc .blurb, .dm-doc .note { max-width: 84ch; }
 /* the story line above a section keeps the small spaced capitals of the line under the name, whatever the section sets for paragraphs */
 .sb-story { margin-bottom: 6px; font-family: var(--cbs) !important; font-size: 0.82rem !important; line-height: 1.4 !important; }
+/* Datamark's other pages hold sections that used to follow the opening of its first page: .dm-sections wraps them, and the rules above name both places */
+.dm-sections > .section:first-child { padding-top: 34px; }

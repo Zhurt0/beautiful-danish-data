@@ -164,8 +164,8 @@ def nav(active):
 # In this file its pages keep the names sandbox.html and teaching.html, and every link is written as if all pages lay side
 # by side; place() turns the links into the real ones when a page is written. The old addresses redirect (REDIRECTS).
 DM_DIR = "datamark"
-DM_PAGES = {"sandbox.html": "index.html", "teaching.html": "teaching.html", "review.html": "review.html"}
-DM_NAV = [("sandbox.html", "Overview"), ("sandbox.html#download", "Download"), ("sandbox.html#files", "The files"), ("review.html", "Pre-upload review"), ("teaching.html", "Teaching")]
+DM_PAGES = {"sandbox.html": "index.html", "download.html": "download.html", "files.html": "files.html", "code.html": "code.html", "review.html": "review.html", "teaching.html": "teaching.html"}
+DM_NAV = [("sandbox.html", "Overview"), ("download.html", "Download"), ("files.html", "The files"), ("code.html", "Against real code"), ("review.html", "Pre-upload review"), ("teaching.html", "Teaching")]
 
 
 def dm_nav(active):
@@ -195,6 +195,28 @@ DM_FOOTER = f"""    <footer>
 </body>
 </html>
 """
+
+
+def dm_anchors(datamark):
+    """The sections of Datamark are spread over its pages. A link to #planted, or to sandbox.html#planted, is written where
+    the section is quoted and may be on another page than the section. relink(src, own) gives every such link the page
+    that holds the id; it is applied when a page is written, after the translation, which looks sentences up as they were
+    written. The script sends on a visitor who arrives at the first page with the address of a section that has moved."""
+    ids = {n: set(re.findall(r'\bid="([^"]+)"', src)) for n, src in datamark.items()}
+
+    def relink(src, own):
+        def fix(m):
+            page, frag = m.group(1) or own, m.group(2)
+            if page not in datamark or frag in ids[page]:
+                return m.group(0)
+            to = next((n for n in datamark if frag in ids[n]), None)
+            return f'href="{to}#{frag}"' if to else m.group(0)
+        return re.sub(r'href="((?:[a-z]+\.html)?)#([^"]+)"', fix, src)
+    first = next(iter(datamark))
+    moved = {i: n for n in datamark if n != first for i in sorted(ids[n]) if re.fullmatch(r"[a-z][a-z-]*", i) and i not in ids[first]}
+    js = ("    <script>(function () { var to = {" + ", ".join(f"'{i}': '{DM_PAGES[n]}'" for i, n in moved.items())
+          + "}, h = location.hash.slice(1); if (to.hasOwnProperty(h)) location.replace(to[h] + '#' + h); })();</script>\n")
+    return relink, js
 
 
 def place(src, inside):
@@ -2916,7 +2938,8 @@ def build_sandbox():
         </div>
     </section>
 """
-    out += sb_firms(S) + designs + sb_download() + sb_planted()
+    out += sb_firms(S) + designs
+    p_download = sb_download() + sb_planted()
     # six lives, one table each
     sex = {1: "Man", 2: "Woman"}
     origin = {1: "Danish origin", 2: "Immigrant", 3: "Descendant"}
@@ -2945,16 +2968,16 @@ def build_sandbox():
                 </div>
             </div>
 """
-    out += sb_places()
+    p_files = sb_places()
     # the six lives stay, folded under the three people: they show the other shape of the same data, one row per person and year
-    out += sb_people(S, f"""            <details class="sb-more sb-six" id="lives">
+    p_files += sb_people(S, f"""            <details class="sb-more sb-six" id="lives">
                 <summary>Six more people, year by year</summary>
                 <p class="muted">Six of the people, as the registers see them: one row per year, with the population, education and income files joined on <code>PNR</code>.</p>
                 <p><select id="sb-pick" class="net-input" aria-label="Choose a person">{opts}</select></p>
 {lives}                <p class="note"><code>CIVST</code>: U never married, G married, F divorced, E widowed. <code>FAMILIE_TYPE</code>: married couple is 1 up to 2014 and 7 from 2015, single is 5 and then 9; 3 and 4 are couples living together unmarried. <code>PLADS</code>: 1 identifying person, 2 partner, 3 child living at home. Amounts are in kroner.</p>
             </details>
 """)
-    out += """    <script>
+    p_files += """    <script>
     (function () {
         var pick = document.getElementById('sb-pick'), lives = document.querySelectorAll('.sb-life');
         function show() { lives.forEach(function (d) { d.hidden = d.getAttribute('data-i') !== pick.value; }); }
@@ -3046,7 +3069,7 @@ def build_sandbox():
                     {"tabs": tabs, "got": f"{got.day} {got:%B} {got.year}", "readme": SB_CODE},
                     {"tabs": "、".join(S["tables"]), "got": f"{got.year} 年 {got.month} 月 {got.day} 日"})
     n_reg = SB_COUNT[len(S["schema"])]
-    out += f"""    <section class="section" id="files">
+    p_files += f"""    <section class="section" id="files">
         <div class="container">
             <h2 class="section-title">What is in the files</h2>
             <p class="blurb">{n_reg} registers so far. Open one to see its variables.</p>
@@ -3055,7 +3078,8 @@ def build_sandbox():
             <p class="note">The population files also list the municipalities with their region and Statistics Denmark's group of municipalities (capital, metropolitan, provincial, commuter or rural). Merge it on <code>KOM</code> to split anything into urban and rural.</p>
         </div>
     </section>
-{usage}{code}    <section class="section" id="limits">
+"""
+    p_code = usage + code + f"""    <section class="section" id="limits">
         <div class="container">
             <h2 class="section-title">What it does not do yet</h2>
             <p class="note">Nobody in these files exists, and results from them say nothing about Denmark. The simulation runs on published statistics and documentation, and on assumptions set by hand where nothing is published; no microdata were used.</p>
@@ -3069,8 +3093,17 @@ def build_sandbox():
         </div>
     </section>
 """
-    out += DM_FOOTER
-    return out
+    out += "<!--dm-moved-->\n" + DM_FOOTER
+
+    def sub(name, title, description, sections):
+        return (head(f"{title} | {SB_NAME}", description, f"{DM_DIR}/{DM_PAGES[name]}", site=SB_NAME, body="dm") + dm_nav(name)
+                + '    <div class="dm-sections">\n' + sections + "    </div>\n" + DM_FOOTER)
+    return {
+        "sandbox.html": out,
+        "download.html": sub("download.html", "Download", f"Download {DM_FULL[0]} and {DM_QUICK[0]} by group of registers, as Stata or CSV files, and read what is planted in the full version.", p_download),
+        "files.html": sub("files.html", "The files", "What is in Datamark's files: every register with its variables, how the people are spread over the 98 municipalities, and three people followed from register to register.", p_files),
+        "code.html": sub("code.html", "Against real code", "How Datamark stands against the code of published papers: which registers and variables the papers use, what runs and what does not yet, and what the sandbox does not do.", p_code),
+    }
 
 
 # ---------- Teaching: classroom exercises on Datamark ----------
@@ -3659,16 +3692,16 @@ def zh_page(page, src, tm, js):
     return out
 
 
-def build_zh(pages, datamark):
+def build_zh(pages, datamark, put):
     tm, js = zh_table()
     if not tm:
         return 0
     (ROOT / "zh").mkdir(exist_ok=True)
     for page, src in pages.items():
-        (ROOT / "zh" / page).write_text(place(zh_page(page, src, tm, js), False))
+        (ROOT / "zh" / page).write_text(put(zh_page(page, src, tm, js), None, False))
     for page, src in datamark.items():
         (ROOT / "zh" / DM_DIR).mkdir(exist_ok=True)
-        (ROOT / "zh" / DM_DIR / DM_PAGES[page]).write_text(place(zh_page(page, src, tm, js), True))
+        (ROOT / "zh" / DM_DIR / DM_PAGES[page]).write_text(put(zh_page(page, src, tm, js), page, True))
     pages = {**pages, **datamark}
     missing = [p["id"] for p in PAPERS if zh_col(e(p["summary"])) not in tm]
     if missing:
@@ -3708,7 +3741,9 @@ if __name__ == "__main__":
         built["network.html"] = build_network(); built["schools.html"] = build_schools()
     if PUB:
         built["publication.html"] = build_publication()
-    datamark = {"sandbox.html": build_sandbox(), "teaching.html": build_teaching(), "review.html": build_review()} if SANDBOX else {}
+    datamark = {**build_sandbox(), "review.html": build_review(), "teaching.html": build_teaching()} if SANDBOX else {}
+    relink, moved = dm_anchors(datamark) if datamark else ((lambda src, own: src), "")
+    put = lambda src, own, inside: place(relink(src, own).replace("<!--dm-moved-->\n", moved), inside)
     # "Papers per researcher" (build_productivity) is not published for now
     variables_workbook()
     for old, new in REDIRECTS.items():   # pages that were merged into others, or moved, keep working as links
@@ -3717,11 +3752,11 @@ if __name__ == "__main__":
         for d in ("", "zh/"):
             (ROOT / (d + old)).write_text(redirect_page(new))
     for name, src in built.items():
-        (ROOT / name).write_text(place(src, False))
+        (ROOT / name).write_text(put(src, None, False))
     for name, src in datamark.items():
         (ROOT / DM_DIR).mkdir(exist_ok=True)
-        (ROOT / DM_DIR / DM_PAGES[name]).write_text(place(src, True))
-    n_zh = build_zh(built, datamark)
+        (ROOT / DM_DIR / DM_PAGES[name]).write_text(put(src, name, True))
+    n_zh = build_zh(built, datamark, put)
     (ROOT / "sitemap.xml").write_text(sitemap(list(built) + [DM_DIR + "/" + DM_PAGES[n] for n in datamark], n_zh))
     built.update(datamark)
     print(f"built {len(built)} pages from {len(PAPERS)} papers and {len(VARS['individual']) + len(VARS['firm'])} registers" + (f", plus {n_zh} Chinese pages in zh/" if n_zh else ""))

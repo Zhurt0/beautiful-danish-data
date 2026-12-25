@@ -2609,7 +2609,13 @@
   "The data are the same files as under <a href=\"sandbox.html#download\">Download</a>. The check numbers in the handout are for version {version}, with {people} people; on any other version or size your numbers will differ.": "数据与<a href=\"sandbox.html#download\">下载</a>一节里的文件相同。讲义里的核对数字对应 {version} 版（{people} 人）；换一个版本或规模，你的数字会不一样。",
   "What you find in Datamark comes from the program, not from Denmark. <a href=\"sandbox.html#planted\">What is planted</a> says what was put there on purpose; any other gap comes from chance or from the way the program makes its people. Finding the planted effect is a good sign for your code, not proof that it is right. It tells you nothing about Denmark: for that, read the paper.": "你在 Datamark 里发现的东西来自程序，不是来自丹麦。<a href=\"sandbox.html#planted\">“植入了什么”一节</a>写明了哪些是有意放进去的；其他差距来自偶然，或来自程序生成人口的方式。找到植入的效应，对你的代码是个好迹象，但不能证明代码没错。它不能说明丹麦的任何情况：想了解丹麦，请读论文。",
   "The replication code of {0} papers in <a href=\"index.html\">Beautiful Danish Data</a> was read to see which registers it loads and which of their variables it names; {1} of them name a register. This decides what the sandbox gets next.": "我们读了 <a href=\"index.html\">Beautiful Danish Data</a> 所收论文中 {0} 篇的复现代码，看它们加载哪些登记库、提到其中哪些变量；其中 {1} 篇提到了登记库的名称。沙盒下一步加什么由此决定。",
-  "The share shows how much of the papers' use of a register's variables the sandbox already has.": "百分比表示论文对该登记库变量的使用中，沙盒已经具备的部分。"
+  "The share shows how much of the papers' use of a register's variables the sandbox already has.": "百分比表示论文对该登记库变量的使用中，沙盒已经具备的部分。",
+  "Download | Datamark": "下载 | Datamark",
+  "The files | Datamark": "文件内容 | Datamark",
+  "Against real code | Datamark": "与真实代码对照 | Datamark",
+  "Download Datamark 1.0 and Datamark quick by group of registers, as Stata or CSV files, and read what is planted in the full version.": "按登记库分组下载 Datamark 1.0 和 Datamark 快速版，有 Stata 和 CSV 两种格式；并说明完整版里植入了什么。",
+  "What is in Datamark&#x27;s files: every register with its variables, how the people are spread over the 98 municipalities, and three people followed from register to register.": "Datamark 的文件里有什么：每个登记库及其变量，人口在 98 个市镇的分布，以及在各登记库之间追踪的三个人。",
+  "How Datamark stands against the code of published papers: which registers and variables the papers use, what runs and what does not yet, and what the sandbox does not do.": "Datamark 与已发表论文的代码对照：论文用到哪些登记库和变量，哪些能运行、哪些还不能，以及沙盒目前做不到的事。"
  },
  "js": {
   "Age": "年龄",

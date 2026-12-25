@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Against real code | Datamark</title>
+    <meta name="description" content="How Datamark stands against the code of published papers: which registers and variables the papers use, what runs and what does not yet, and what the sandbox does not do.">
+    <meta name="author" content="Rentian Zhu">
+    <link rel="canonical" href="https://zhurt0.github.io/beautiful-danish-data/datamark/code.html">
+    <link rel="alternate" hreflang="en" href="https://zhurt0.github.io/beautiful-danish-data/datamark/code.html">
+    <link rel="alternate" hreflang="zh-Hans" href="https://zhurt0.github.io/beautiful-danish-data/zh/datamark/code.html">
+    <link rel="alternate" hreflang="x-default" href="https://zhurt0.github.io/beautiful-danish-data/datamark/code.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Datamark">
+    <meta property="og:title" content="Against real code | Datamark">
+    <meta property="og:description" content="How Datamark stands against the code of published papers: which registers and variables the papers use, what runs and what does not yet, and what the sandbox does not do.">
+    <meta property="og:url" content="https://zhurt0.github.io/beautiful-danish-data/datamark/code.html">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="../css/styles.css?v=295e5a58">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+</head>
+<body class="dm">
+    <header class="dm-head">
+        <div class="container head-row">
+            <div class="brand">
+                <p class="eyebrow"><a href="https://zhurt0.github.io/rentianzhu/">Rentian Zhu</a> &rsaquo; Useful links</p>
+                <h1><a href="./" translate="no"><em>Data</em>mark</a></h1>
+            </div>
+            <div class="head-right">
+                <p class="lang-switch"><span class="cur">EN</span><a href="../zh/datamark/code.html" lang="zh-Hans" hreflang="zh-Hans">中文</a></p>
+                <nav aria-label="Pages">
+                    <ul><li><a href="./">Overview</a></li><li><a href="download.html">Download</a></li><li><a href="files.html">The files</a></li><li><a href="code.html" class="active">Against real code</a></li><li><a href="review.html">Pre-upload review</a></li><li><a href="teaching.html">Teaching</a></li><li class="dm-out"><a href="../index.html">Beautiful Danish Data</a></li></ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+    <div class="dm-sections">
+    <section class="section" id="usage">
+        <div class="container">
+            <h2 class="section-title">What the papers use</h2>
+            <p class="blurb">The replication code of 83 papers in <a href="../index.html">Beautiful Danish Data</a> was read to see which registers it loads and which of their variables it names; 58 of them name a register. This decides what the sandbox gets next.</p>
+            <details class="sb-more sb-rows">
+                <summary>Register by register</summary>
+            <p class="blurb">The same code decides how each variable is stored, so that code written here runs unchanged on the research machine. The code compares, converts or applies date functions to 92 of the sandbox variables; 86 are stored the way it treats them, as text, number or date. Different papers treat <code>FAMILIE_ID</code> and <code>GF_NACE_DB07</code> and <code>HOVEDKNT</code> and <code>RESTOBL</code> and <code>TERMINER</code> and <code>UDD</code> both ways. The Stata files use lower-case variable names and names like <code>bef2008.dta</code>, as 769 of the 800 Stata files in that code do. Values the code tests for that the sandbox never has: <code>CIVST</code> P, L, O; <code>TYPE_2008</code> A.</p>
+            <p class="muted">The share shows how much of the papers' use of a register's variables the sandbox already has.</p>
+            <div class="table-wrap">
+            <table class="sb-fit sb-use">
+                <thead><tr><th>Register</th><th>Papers</th><th>In the sandbox</th><th>Variables used most</th></tr></thead>
+                <tbody><tr><td><code>BEF</code> <span class="muted" lang="da">Befolkningen</span></td><td class="num">31</td><td class="num sb-cov" style="--cov: 94%">94%</td><td><code>KOEN</code> <code>ALDER</code> <code>KOM</code> <code>CIVST</code> <code>FAR_ID</code></td></tr><tr><td><code>IND</code> <span class="muted" lang="da">Indkomst</span></td><td class="num">27</td><td class="num sb-cov" style="--cov: 61%">61%</td><td><code>QAKTIVF_NY05</code> <code>QPASSIVN</code> <code>LOENMV_13</code> <code>ERHVERVSINDK_13</code> <code>BRUTTO</code></td></tr><tr><td><code>FAIN</code> <span class="muted" lang="da">Husstande og familier</span></td><td class="num">17</td><td class="num sb-cov">not yet</td><td><code>ALDER</code> <code>KOM</code> <code>CIVST</code> <code>KOEN</code> <code>FAR_ID</code></td></tr><tr><td><code>UDDA</code> <span class="muted" lang="da">Uddannelser (BUE)</span></td><td class="num">17</td><td class="num sb-cov" style="--cov: 94%">94%</td><td><code>HFAUDD</code> <code>HF_VFRA</code> <code>UDD</code> <code>HF_KILDE</code> <code>IG_VFRA</code></td></tr><tr><td><code>IDAP</code> <span class="muted" lang="da">IDA persondata</span></td><td class="num">14</td><td class="num sb-cov" style="--cov: 38%">38%</td><td><code>PSTILL</code> <code>ARLEDGR</code> <code>ERHVER</code> <code>ERHVER79</code> <code>LEDIGHED_BRUTTO</code></td></tr><tr><td><code>RAS</code> <span class="muted" lang="da">Registerbaserede arbejdsstyrkestatistik</span></td><td class="num">10</td><td class="num sb-cov" style="--cov: 47%">47%</td><td><code>KOEN</code> <code>NOVPRIO</code> <code>IE_TYPE</code> <code>SOCSTIL_KODE</code> <code>SOC_STATUS_KODE</code></td></tr><tr><td><code>IDAN</code> <span class="muted" lang="da">IDA ansættelser</span></td><td class="num">9</td><td class="num sb-cov" style="--cov: 46%">46%</td><td><code>KOM</code> <code>CVRNR</code> <code>LBNR</code> <code>ARBGNR</code> <code>JOBLON</code></td></tr><tr><td><code>AKM</code> <span class="muted" lang="da">Arbejdsklassifikationsmodulet</span></td><td class="num">8</td><td class="num sb-cov" style="--cov: 42%">42%</td><td><code>SOCIO13</code> <code>SOCIO</code> <code>DISCOALLE_INDK</code> <code>BESKST</code> <code>BESKST13</code></td></tr><tr><td><code>KRAF</code> <span class="muted" lang="da">Kriminalstatistik afgørelser</span></td><td class="num">7</td><td class="num sb-cov" style="--cov: 81%">81%</td><td><code>JOURNR</code> <code>AFG_AFGOEDTO</code> <code>AFG_GER7</code> <code>AFG_UBSTRFLG</code> <code>AFG_UBSTRFKO</code></td></tr><tr><td><code>KRSI</code> <span class="muted" lang="da">Kriminalstatistik sigtelser</span></td><td class="num">7</td><td class="num sb-cov" style="--cov: 87%">87%</td><td><code>JOURNR</code> <code>SIG_GER1DTO</code> <code>SIG_SIGTDTO</code> <code>SIG_GER7</code> <code>SIG_GER2DTO</code></td></tr><tr><td><code>LMDB</code> <span class="muted" lang="da">Lægemiddeldatabasen</span></td><td class="num">7</td><td class="num sb-cov" style="--cov: 64%">64%</td><td><code>ATC</code> <code>EKSD</code> <code>KOM</code> <code>ATC4</code> <code>VOLUME</code></td></tr><tr><td><code>UDFK</code> <span class="muted" lang="da">Grundskolekarakterer</span></td><td class="num">6</td><td class="num sb-cov" style="--cov: 90%">90%</td><td><code>SKOLEAAR</code> <code>GRUNDSKOLEFAG</code> <code>GRUNDSKOLEKARAKTER</code> <code>FAGDISCIPLIN</code> <code>KLTRIN</code></td></tr><tr><td><code>FIRM</code> <span class="muted" lang="da">Generel firmastatistik</span></td><td class="num">6</td><td class="num sb-cov" style="--cov: 51%">51%</td><td><code>CVRNR</code> <code>GF_OMS</code> <code>GF_EGUL</code> <code>JKOD</code> <code>GF_AARSV</code></td></tr><tr><td><code>PENSFORM</code> <span class="muted" lang="da">Pensionsformuer</span></td><td class="num">6</td><td class="num sb-cov" style="--cov: 89%">89%</td><td><code>PENSDEPOTBLB</code> <code>ANDAKKRGUBLB</code> <code>ANDKOLBONUSBLB</code> <code>ANDSAEBONUSBLB</code> <code>GARANYDELSBLB</code></td></tr><tr><td><code>REAL</code> <span class="muted" lang="da">Boligfinansiering</span></td><td class="num">6</td><td class="num sb-cov" style="--cov: 86%">86%</td><td><code>AFSLUT</code> <code>AFSTART</code> <code>BIDRAG</code> <code>EJDKOM</code> <code>EJDNR</code></td></tr><tr><td><code>KRAN</code> <span class="muted" lang="da">Kriminalstatistik anmeldelser</span></td><td class="num">5</td><td class="num sb-cov" style="--cov: 100%">100%</td><td><code>ANM_GER7</code> <code>JOURNR</code> <code>ANM_REGDATO</code> <code>ANM_SIGTDATO</code> <code>ANM_STARTDTO</code></td></tr><tr><td><code>DOD</code> <span class="muted" lang="da">Døde i Danmark</span></td><td class="num">4</td><td class="num sb-cov" style="--cov: 89%">89%</td><td><code>DODDATO</code> <code>ALDER_HAEND</code></td></tr><tr><td><code>BFL</code> <span class="muted" lang="da">Detaljeret lønmodtagerdata fra e-Indkomst</span></td><td class="num">4</td><td class="num sb-cov" style="--cov: 68%">68%</td><td><code>VMO_DISCO_KODE</code> <code>AJO_BREDT_LOENBELOEB</code> <code>AJO_CVR_NR_FRA_PROD_JOB</code> <code>AJO_INDBERETTEDE_LOENTIMER</code> <code>AJO_JOB_START_DATO</code></td></tr><tr><td><code>IDAS</code> <span class="muted" lang="da">IDA arbejdssteder</span></td><td class="num">2</td><td class="num sb-cov" style="--cov: 64%">64%</td><td><code>EJERKO</code> <code>LBNR</code> <code>SMALT_LOEN_BELOEB</code> <code>ANTNOV</code> <code>ARBGNR</code></td></tr><tr><td><code>KRKO</code> <span class="muted" lang="da">Kriminalstatistik konfererede sager</span></td><td class="num">1</td><td class="num sb-cov" style="--cov: 100%">100%</td><td><code>JOURNR</code> <code>KON_AFGTYPKO</code> <code>KON_KONFJOUR</code></td></tr></tbody>
+            </table>
+            </div>
+            <p class="muted">For <code>PENSFORM</code> the share counts today's names only: four of the six papers also name <code>kontraktnr</code>, which Statistics Denmark replaced by <code>PF_KTRAKNR_DST</code> in 2022, so only one paper's code for this register runs here as written.</p>
+            </details>
+        </div>
+    </section>
+    <section class="section" id="code">
+        <div class="container">
+            <h2 class="section-title">Against real code</h2>
+            <p class="blurb">The test of a sandbox is whether code written for the real registers runs on it. The code that builds the data of 5 papers in <a href="../index.html">Beautiful Danish Data</a> was read line by line and checked against the files. It was read, not run. These checks were made on version 0.9, with 10,000 people, and have not been made again for this one.</p>
+            <dl class="stats sb-stats sb-code"><div><dt>Papers checked</dt><dd>5</dd></div><div><dt>Register statements that would run</dt><dd>50–96%</dd></div><div><dt>Derived variables that compute</dt><dd>58 / 137</dd></div><div><dt>Conditions that fire</dt><dd>166 / 395</dd></div></dl>
+            <p class="blurb">No script runs to its end yet. The usual first stop is a file from before 2008 or a variable under an older name. About half the conditions never fire, because the sandbox has no duplicates, no missing values and none of the odd codes that cleaning code is written for. The next versions work on these gaps.</p>
+            <p class="note">The reading of the code is imperfect: in a check of 101 sampled facts 94 were right, and about one in five of the cleaning steps in the code were missed. The <a href="https://github.com/Zhurt0/beautiful-danish-data/blob/main/sandbox/loop/PHASE1.md" target="_blank" rel="noopener">full report</a> has the tables, and the same four designs on version 0.6, averaged over 20 populations of 10,000 people built with other seeds.</p>
+        </div>
+    </section>
+    <section class="section" id="limits">
+        <div class="container">
+            <h2 class="section-title">What it does not do yet</h2>
+            <p class="note">Nobody in these files exists, and results from them say nothing about Denmark. The simulation runs on published statistics and documentation, and on assumptions set by hand where nothing is published; no microdata were used.</p>
+            <ul class="sb-limits">
+                <li>Twenty registers so far. Hospital visits and housing are not there yet, and firm accounts only in outline.</li>
+                <li>Unemployment is laid over incomes that were drawn first. The totals follow the published tables, but benefit amounts are not modelled.</li>
+                <li>The files start in 2008. Many papers use earlier years, and registers that ended before then, such as FAIN.</li>
+                <li>Some behaviour has no published table behind it and is set by hand, for example when young adults leave home and when couples move in together.</li>
+            </ul>
+            <details class="defs sb-src">
+                <summary>Sources</summary>
+                <p class="note">Rates come from StatBank tables FOLK1A, FOLK1C, FOD, HISB8, FLY, FLY33, VIEAND1, SKIAND1, FAM44N, HFUDD11, INDKP201, FORMUE11, FOLK2, LBESK20, ERHV3A, LONS20, MEDI1, PAAROE35, LABY03, BEV107, AUL01, RAS400, AULP01, AUL02, LABY06, LABY19A, RAS201, VIE325, INDKP101, GF2, GF3, GF5, STRAF40, DNRUDDKS, STRAF20, retrieved on 21 December 2026. Variable names, labels and codes follow Statistics Denmark's research variable lists and TIMES documentation; drug codes are from the ATC/DDD Index of the WHO Collaborating Centre for Drug Statistics Methodology. The full list of simplifications is in the <a href="https://github.com/Zhurt0/beautiful-danish-data/tree/main/sandbox" target="_blank" rel="noopener">README</a>.</p>
+                <p class="note">The cancer register follows the Danish Health Data Authority's documentation of its table and its yearly reports of new cancer cases. The school grades also use figures published by the Ministry of Children and Education.</p>
+            </details>
+        </div>
+    </section>
+    </div>
+    <footer>
+        <div class="container">
+            <p>Datamark is made by <a href="https://zhurt0.github.io/rentianzhu/">Rentian Zhu</a>, Copenhagen Business School. It grew out of <a href="../index.html">Beautiful Danish Data</a>, a field guide to economics published with Danish administrative data. The code is on <a href="https://github.com/Zhurt0/beautiful-danish-data/tree/main/sandbox" target="_blank" rel="noopener">GitHub</a>.</p>
+        </div>
+    </footer>
+</body>
+</html>
