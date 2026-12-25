@@ -1,5 +1,6 @@
 * The education tables in Stata, merged with the UDDA files the way the papers' code does it. Written before the tables were made.
-*   stata-se -b do check_education.do "<folder of the tables>/stata" "<folder with udda2008.dta ...>" ["<another build's folder>"]
+*   do check_education.do "<folder of the tables>/stata" "<folder with udda2008.dta ...>" ["<another build's folder>"]
+* (inside Stata: on the command line Stata splits paths with spaces, so call it from a do-file.)
 * Every qualification of every year and every table: each must find its row (3379 and 6033 are younger than the version of
 * 2018, 6033 is younger than that of 2024). It ends with "all tests pass", or stops at the first table that fails.
 version 14

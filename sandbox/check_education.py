@@ -126,9 +126,10 @@ def main():
                 TEXTS[area, v[0].zfill(w)] = v[1].strip()
     for r in raw("Fsp1h.csv") + raw("Fsp1m.csv") + raw("Fsp1u.csv") + raw("ISCED1997_d.csv"):
         k, v = r.items()
-        TEXTS["ISCED97" if k[0] == "FSP4D" else "OLD", k[1].zfill({"FSP1H": 2, "FSP1M": 4, "FSP1U": 6, "FSP4D": 2}[k[0]])] = v[1].strip()
+        for x in ("ISCED97",) if k[0] == "FSP4D" else ("AFSP1E", "FSP1E"):
+            TEXTS[x, k[1].zfill({"FSP1H": 2, "FSP1M": 4, "FSP1U": 6, "FSP4D": 2}[k[0]])] = v[1].strip()
     for r in reg:
-        TEXTS["OLD", r["AFSP1E"]], TEXTS["OLD", r["FSP1E"]] = r["APUBL1"].strip(), r["PUBL1"].strip()
+        TEXTS["AFSP1E", r["AFSP1E"]], TEXTS["FSP1E", r["FSP1E"]] = r["APUBL1"].strip(), r["PUBL1"].strip()     # the texts of qualifications and programmes differ for 466 codes
     version = {}
     for y in YOUNGER:
         version[y], now = {}, None
@@ -147,7 +148,7 @@ def main():
             if {int(r["start"]): r[col] for r in rows} != other or len({len(r["start"]) for r in rows}) != 1:
                 shape.append(n)
             continue
-        m = re.fullmatch(r"(ISCED_)?(AUDD|UDD)(\d{4})?_([A-Z0-9]+?)?(_E)?_?(?:L(\d)L([\dX])_)?(K|T|KT)", col)
+        m = re.fullmatch(r"(ISCED_)?(AUDD|UDD)(\d{4})?_((?!L\d)[A-Z0-9]+?)?(_E)?_?(?:L(\d)L([\dX])_)?(K|T|KT)", col)
         key, year, area, english, lo, hi, kind = m.group(2), m.group(3), m.group(4), m.group(5), m.group(6), m.group(7), m.group(8)
         main = a if key == "AUDD" else u
         fsp = "AFSP1E" if key == "AUDD" else "FSP1E"
@@ -161,7 +162,7 @@ def main():
             want = {k: say(f"{k:04d}", r["ATEXT" if key == "AUDD" else "TEXT"]) for k, r in main.items()}
         elif area is None:
             w = OLD[int(hi) - 2]
-            want = {k: say(r[fsp][:w], TEXTS["OLD", r[fsp][:w]]) for k, r in main.items() if r[fsp]}
+            want = {k: say(r[fsp][:w], TEXTS[fsp, r[fsp][:w]]) for k, r in main.items() if r[fsp]}
         else:
             column, steps = STEPS[area]
             w = steps[int(hi) - 2]
@@ -190,7 +191,7 @@ def main():
         for r in rows:
             code = r[next(x for x in ("afsp1e", "fsp1e") if x in r)]
             ok = ok and code == main[int(r[key])]["AFSP1E" if key == "audd" else "FSP1E"] and (r["u1"], r["m1"], r["h1"]) == (code[:6], code[:4], code[:2])
-            ok = ok and (r["u1tekst"], r["m1tekst"], r["h1tekst"]) == tuple(TEXTS["OLD", code[:w]] for w in (6, 4, 2))
+            ok = ok and (r["u1tekst"], r["m1tekst"], r["h1tekst"]) == tuple(TEXTS["AFSP1E", code[:w]] for w in (6, 4, 2))
         if not ok or key == "audd" and not have <= {int(r[key]) for r in rows}:
             off.append(n)
     test("the wide older tables: codes, groups and texts of the register of 2015, and every qualification of the people", not off, off or big)
