@@ -1,5 +1,6 @@
 * The cut-out test of tools/datamark_stack.do. Written before the tools were put here.
-*   stata-se -b do check_stack.do "<sandbox/tools>" "<folder of .dta files>" "<empty work folder>" ["<registers>"]
+*   do check_stack.do "<sandbox/tools>" "<folder of .dta files>" "<empty work folder>" ["<registers>"]
+* (inside Stata: on the command line Stata splits paths with spaces, so call it from a do-file.)
 * Every register is stacked; then each yearly file is cut out of the stack again and must be the original: the same rows, the same
 * variables with the same values, labels and date formats, and nothing but missing values in the variables that year does not have.
 * The rows of the stack are the sum of the rows of the files. Each stack is erased after its test. Last, the options, with BEF.
