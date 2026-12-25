@@ -2921,7 +2921,6 @@ def build_sandbox():
             <h2 class="section-title">How close to Denmark</h2>
             <p class="blurb">Each chart shows the sandbox, counted from its own files, next to Denmark, from Statistics Denmark's published tables. Pick a type of municipality (Statistics Denmark's five groups, from urban to rural) or a region to split the country.</p>
 {sb_dashboard(S)}            <p class="note">{sb_note}</p>
-            <p><a class="dl-btn" href="{dm_file('100k', 'dashboard')['url']}">The numbers behind the charts</a></p>
         </div>
     </section>
 {SB_DASH_JS}"""
@@ -3136,7 +3135,7 @@ TEACHING = [
 
 def build_teaching():
     S = SANDBOX
-    out = head(f"Teaching | {SB_NAME}", TEACH_DESC, DM_DIR + "/teaching.html", site=SB_NAME, body="dm")
+    out = head(f"Teaching | {SB_NAME}", TEACH_DESC, DM_DIR + "/teaching.html", site=SB_NAME, body="dm dm-read")
     out += dm_nav("teaching.html")
     out += f"""    <section class="section intro">
         <div class="container">
@@ -3274,7 +3273,7 @@ def build_review():
     meta = dict(l.split(": ", 1) for l in front.split("\n"))
     out = head(f"Pre-upload review | {SB_NAME}",
                "A skill for AI coding agents that reviews Stata do-files against Datamark before they are sent to Statistics Denmark: what the code computes, a test run, a screen for microdata, and what stays unknown.",
-               DM_DIR + "/review.html", site=SB_NAME, body="dm")
+               DM_DIR + "/review.html", site=SB_NAME, body="dm dm-read")
     out += dm_nav("review.html")
     out += f"""    <section class="section intro dm-doc">
         <div class="container">
