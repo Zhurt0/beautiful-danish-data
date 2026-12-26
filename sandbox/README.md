@@ -406,6 +406,10 @@ A review of the first build of these variables found three rules that contradict
 people under 20 were insured against unemployment, and `HELTID_32_KODE` was 0 for people without a job on 30 November. A fourth, `ATPSAML`, had a rounding error of a krone. The 141 tests were run again, with the same bands:
 24 passed before, 25 pass now. `ARBLHUMV` for men in 2010 passed and now misses: it had passed with the help of recipients under 20; `KONTHJ` for men and for women in 2010 missed and now pass.
 
+On 26 December 2026 one more error was corrected: StatBank's tables RAS1Z and RAS3, which say how many of each sex and age were employed or unemployed in the Novembers before 2008, had been read by their label,
+which is one year late (see above). The published distribution of experience did not move, but who has much and who little did: from 2008 on `ERHVER` differs in 62 per cent of the rows of the full version, among them by
+0.14 years on average, up or down, and at most by 5; `ANSAAR` differs in 0.2 per cent of the rows of `IDAN`. `ERHVER79` and everything else is the same. The same 25 tests pass and the same 116 miss.
+
 The cancer register (`T_TUMOR`) is not one of Statistics Denmark's registers: it belongs to the Danish Health Data
 Authority. `cancer_register.py` makes it from three public files of the authority, read by `fetch_cancer.py` into
 `cancer.json`: its documentation of the table `t_tumor` (variables, code lists and the ICD-10 codes in use, with the

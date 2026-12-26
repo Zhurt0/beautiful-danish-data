@@ -25,3 +25,6 @@ pension wealth; `README.md` says where.
 
 **Again on 26 December 2026**, after three rules and a rounding error in the new columns had been corrected (README.md, "How it is made"): another build of 100,000 with the switch off, the same check, the same result: 294 of
 295 equal, the other `variables.csv`.
+
+**And once more the same day**, after the Novembers before 2008 behind `ERHVER` had been given their right year (README.md, "How it is made"): another build with the switch off, the same check, the same result, 294 of 295. With the effect,
+`planted_child_penalty.csv` is still byte for byte that of 1.0.0.
