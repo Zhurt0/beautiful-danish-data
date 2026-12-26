@@ -1,50 +1,48 @@
-# Datamark 1.0
+# Datamark 1.1
 
 Datamark is 100,000 made-up people, spread over all 98 Danish municipalities in proportion to the real population and
 living through 2008 to 2025, written out as files shaped like Statistics Denmark's research registers. Nobody in these
 files exists. The point is to let you write and test code against files with the real dataset names, variable names and
 codes before you sit at the research machine.
 
-| | Datamark 1.0 | Datamark quick |
+| | Datamark 1.1 | Datamark quick |
 |---|---|---|
-| Version | 1.0.0 | 1.0.0 |
+| Version | 1.1.0 | 1.1.0 |
 | People at the start | 100,000 | 10,000 |
 | Planted on purpose | a child penalty, from one paper (see "What is planted") | nothing |
 | In file names | `100k` | `10k` |
-| Data label in Stata | `Datamark 1.0.0, 100k, made-up: child penalty PLANTED (Kleven et al. 2019)` | `Datamark quick 1.0.0, 10k, made-up: nothing planted` |
+| Data label in Stata | `Datamark 1.1.0, 100k, made-up: child penalty PLANTED (Kleven et al. 2019)` | `Datamark quick 1.1.0, 10k, made-up: nothing planted` |
 
 File names inside the downloads, variables and codes are the same in both; the people are others, so never combine the two.
 
-The code in this folder is at version 1.1.0-dev, a version in preparation and not published. It adds to 1.0.0 three
-registers, the causes of death (`DODSAASG`), children and their parents (`FTBARN`) and origin (`IEPE`), ten job variables at the end of `IDAN`, `IDAP` and `RAS` (experience, ATP
-contributions, year of hiring, full time and others) and 25 income variables at the end of `IND` (the kinds of pensions, benefits
-and interest, share income, the labour market contribution and taxable income; see "How it is made"). The people are those of 1.0.0. The CSV files of
-the other registers are the same byte for byte, and in `IDAN`, `IDAP`, `RAS` and `IND` every older column is. The Stata files hold the same data but are not the same bytes, because their data label names the version.
+New in 1.1: three registers, the causes of death (`DODSAASG`), children and their parents (`FTBARN`) and origin (`IEPE`); ten job variables at the end of
+`IDAN`, `IDAP` and `RAS`; 25 income variables at the end of `IND`; and two downloads without people, tools and education tables. The people are those of 1.0.0 and
+**no value of 1.0.0 changed**: see "Versions". The errors of 1.0.0 are therefore still here: see "Known errors".
 
 ## Downloads
 
-The files are in the release `v1.0.0` on GitHub. An address is `https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.0.0/` followed by the name of the file:
+The files are in the release `v1.1.0` on GitHub. An address is `https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.1.0/` followed by the name of the file:
 
-- `datamark-v1.0.0-<size>-<group>-<format>.zip`, with size `100k` or `10k`, format `stata` or `csv`, and group
-  `population` (`BEF`, `DOD`, and the lists; from 1.1 also `FTBARN` and `IEPE`), `income` (`IND`), `jobs` (`IDAN`, `IDAP`, `IDAS`, `RAS`, `AKM`, `FIRM`),
-  `payroll` (`BFL`), `education` (`UDDA`, `UDFK`), `wealth` (`PENSFORM`, `REAL`), `health` (`LMDB`, `T_TUMOR`; from 1.1 also `DODSAASG`), `crime`
+- `datamark-v1.1.0-<size>-<group>-<format>.zip`, with size `100k` or `10k`, format `stata` or `csv`, and group
+  `population` (`BEF`, `DOD`, `FTBARN`, `IEPE`, and the lists), `income` (`IND`), `jobs` (`IDAN`, `IDAP`, `IDAS`, `RAS`, `AKM`, `FIRM`),
+  `payroll` (`BFL`), `education` (`UDDA`, `UDFK`), `wealth` (`PENSFORM`, `REAL`), `health` (`LMDB`, `T_TUMOR`, `DODSAASG`), `crime`
   (`KRAN`, `KRSI`, `KRAF`, `KRKO`), or `all`. Every group needs `population` to add age, sex, municipality or family.
-- `datamark-v1.0.0-100k-answer-key.csv` and `datamark-v1.0.0-100k-planted_child_penalty.csv`: the answer to the planted
+- `datamark-v1.1.0-100k-answer-key.csv` and `datamark-v1.1.0-100k-planted_child_penalty.csv`: the answer to the planted
   effect, per mother and year and summed up. They are in no zip. In the first, `LOENMV_13` is what the mother earns and
   `LOENMV_13_WITHOUT_HER_LOAD` what she would earn if she alone did not carry the effect. It has every mother in
   the income files; the 0.1933 below is for those with a first birth in 2008 to 2015, ten years on.
-- `datamark-v1.0.0-<size>-dashboard.csv`: the yearly rates behind the charts of the page.
+- `datamark-v1.1.0-<size>-dashboard.csv`: the yearly rates behind the charts of the page.
 - `manifest.json`: what is in every zip, with sizes and checksums, for a script or an agent (`package.py` describes it).
   `SHA256SUMS`: check with `shasum -a 256 -c SHA256SUMS`.
-- From version 1.1, two zips that are the same for both sizes: `datamark-v<version>-tools.zip` ("Tools" below) and
-  `datamark-v<version>-education-tables.zip` ("Education tables" below).
+- Two zips that are the same for both sizes: `datamark-v1.1.0-tools.zip` ("Tools" below) and
+  `datamark-v1.1.0-education-tables.zip` ("Education tables" below).
 
 Each zip has a short `README-<name of the zip>.txt` that says which version its files are. The Stata files say it in their
 data label too; the CSV files do not, and their names are the same in both sizes. Keep the two in separate folders.
 
 ## What is planted
 
-One effect is built into Datamark 1.0 on purpose: the child penalty in earnings of Kleven, Landais and Søgaard (2019),
+One effect is built into Datamark 1.1 (as into 1.0) on purpose: the child penalty in earnings of Kleven, Landais and Søgaard (2019),
 "Children and Gender Inequality: Evidence from Denmark", *American Economic Journal: Applied Economics* 11(4): 181-209,
 https://doi.org/10.1257/app.20180010. The people of Datamark are made up, so finding it says something about your code and
 nothing about Denmark. Datamark quick has nothing planted. No other paper's result is planted in either. That does not
@@ -75,7 +73,7 @@ sixteen years, does not work on 18 years of files.
 **What was not aimed at.** One number was tuned, the long-run penalty in earnings. These results of the same paper were
 not, and the bands were fixed before the first planted population of this size was built. Six pass and three miss:
 
-| Result | Paper | Band | Datamark 1.0 | |
+| Result | Paper | Band | Datamark 1.0 and 1.1 | |
 |---|---|---|---|---|
 | Participation penalty, year 10 | 0.130, Figure 1C, p. 190 | 0.065 to 0.260 | 0.066 | pass |
 | Hours penalty among those working, year 10 | 0.097, Figure 1B, p. 190 | 0.049 to 0.194 | 0.070 | pass |
@@ -120,9 +118,9 @@ The text below calls it the sandbox. Do not use it to learn about Denmark. Resul
 | `KRKO200812.csv` ... `KRKO202512.csv` | Further charges decided with a main case | one per further charge |
 | `REAL2012.csv` ... `REAL2025.csv` | Mortgage-credit loans | one per borrower and loan |
 | `T_TUMOR2025.csv` | The cancer register: tumours diagnosed 2008 to 2025 | one per tumour |
-| `DODSAASG2022.csv` (not in 1.0.0) | Causes of death: deaths of 2008 to 2022 | one per death, at most one per person |
-| `FTBARN2025.csv` (not in 1.0.0) | Children and their parents: everyone ever in `BEF` who has a mother or a father there | one per child |
-| `IEPE2025.csv` (not in 1.0.0) | Origin: everyone ever in `BEF` | one per person |
+| `DODSAASG2022.csv` (new in 1.1) | Causes of death: deaths of 2008 to 2022 | one per death, at most one per person |
+| `FTBARN2025.csv` (new in 1.1) | Children and their parents: everyone ever in `BEF` who has a mother or a father there | one per child |
+| `IEPE2025.csv` (new in 1.1) | Origin: everyone ever in `BEF` | one per person |
 | `UDFK202607.csv` | Grades in primary and lower secondary school, school years 2007/2008 to 2024/2025 | one per pupil, school year, exam and kind of assessment |
 | `PENSFORM2014.csv` ... `PENSFORM2025.csv` | Pension wealth on 31 December, people aged 18 or more | one per pension scheme of a person at a provider |
 | `variables.csv` (`variables.dta`) | Every variable, Statistics Denmark's label and what the sandbox puts there | |
@@ -163,7 +161,7 @@ daily dates, and text or numbers as described under "Checked against real code".
 
 ## Tools
 
-Not in 1.0.0; from version 1.1 in `datamark-v<version>-tools.zip`, here in `tools/`. No data is in them.
+New in 1.1, in `datamark-v1.1.0-tools.zip`, here in `tools/`. No data is in them.
 
 | File | What it does |
 |---|---|
@@ -201,7 +199,7 @@ The SAS program: a script took it apart and compared the names, their order, the
 
 ## Education tables
 
-Not in 1.0.0; from version 1.1 in `datamark-v<version>-education-tables.zip`, made by `education_tables.py`. A register gives an education as a
+New in 1.1, in `datamark-v1.1.0-education-tables.zip`, made by `education_tables.py`. A register gives an education as a
 code of four digits. What it means (title, level, field, months of schooling) stands in lookup tables, which many papers' code reads from
 Statistics Denmark's own folder on the research machine. These are such tables for **all** codes, made from the education register that
 Statistics Denmark publishes (https://www.dst.dk/da/Statistik/dokumentation/metode/uddannelsesregistret, read on 25 December 2026; the addresses and hashes are in
@@ -245,7 +243,7 @@ generate years = AUDD_PRIA_L1LX_K / 12
 
 The numbers in this section and in "Where it does not" were measured before the release, on the same people with nothing
 planted. The plant leaves the population, moves and education as they were, but it changes which women work and what they
-earn, so numbers about jobs, workplaces and incomes differ a little in Datamark 1.0. `geo_release.json` has the check of the
+earn, so numbers about jobs, workplaces and incomes differ a little in the full version. `geo_release.json` has the check of the
 spread on the release files.
 
 `kom.csv` (`kom.dta`) gives each municipality's group in Statistics Denmark's classification of municipalities
@@ -316,7 +314,7 @@ Where each of these comes from, and every number set by hand, is under "Where it
 
 ### Yearly rates
 
-`datamark-v1.0.0-<size>-dashboard.csv` holds the yearly rates shown on the page (unemployment, employment,
+`datamark-v1.1.0-<size>-dashboard.csv` holds the yearly rates shown on the page (unemployment, employment,
 income, births, deaths, marriages, age and education), for the sandbox and for Denmark, by group and by region.
 
 ## How it is made
@@ -885,6 +883,29 @@ script reached its end (`loop/DYNAMIC.md`).
   36.0% in Denmark).
 - Many variables of the real registers are missing, and so are all other registers.
 
+## Known errors
+
+Most were found after 1.0.0 was published. They are still here, because 1.1 changes no older value. Worst first. The first twelve give wrong answers without any error message.
+The counts are of the version with 100,000 people; a row is one person in one year unless said otherwise. The 10,000 version comes from the same code and was not counted.
+
+1. Siblings are born too close together: 7,455 of 59,938 pairs are 2 to 200 days apart. Birth spacing, twins and sibling comparisons fail.
+2. `DAGPENGE_KONTANT_13` (unemployment and cash benefits) is paid to people in steady work: 267,408 of the 425,495 rows of people aged 25 to 59 with the same main job all year, no unemployment and no new child.
+3. People vanish from `IND`, `IDAN`, `BFL` and `LMDB` in the year they die (18,427 deaths). The last year of life looks healthy and has no income.
+4. Homes and wealth jump from year to year. Among people who neither moved nor changed partner, 26.5 per cent of home values double or halve in a year, and 10 per cent of owners have no home a year later.
+5. Everybody reaches the state pension at 65; the real age has been 65.5 to 67 for people born from 1954. 9,061 rows are pensioners too early.
+6. Of the 103,128 rows with net unemployment, 55,114 also have jobs that cover the whole year.
+7. Disability pension comes and goes: 11,538 of 39,215 rows under age 59 have another status the next year. The real pension requires a lasting loss of working capacity.
+8. Prescriptions go to the wrong people: 25,338 rows of contraceptives, erectile and prostate drugs are for the wrong sex, and small children get contraceptives.
+9. `BRUTTO` (2008 to 2013) contains share income, which the real variable leaves out.
+10. 491 of 1,061 descendants of immigrants (`IE_TYPE` 3) have a parent who makes them Danish by Statistics Denmark's own rule.
+11. Tax depends on sex and age: in 2016, at a total income near 400,000 kroner, a man of 40 to 44 pays 35.0 per cent and a woman 31.6. Studies of tax brackets cannot work.
+12. Early retirement pay (`QEFTLON`) ignores the age rules in 3,976 of 18,613 rows.
+
+Smaller ones, among others: interest paid without debt (212,443 rows); student grants under 18 or outside education (8,835 of 63,293); no benefits from age 65; wrong codes for the programme in
+progress (8,491 of 119,781); `KOM`, `REG` and `PSOC_STATUS_KODE` are numbers in the Stata files, where Statistics Denmark has text; a broad wage below the narrow wage plus ATP (75,234 of 1,167,485 jobs);
+new loans above the legal limit (34,141 of 129,725) and loans taken before the 18th birthday (593 rows); paid hours hardly change in the month of a birth; almost no infant deaths (1, where about 63 are expected); occupations that fit neither the degree nor the workplace;
+too few people in full-time work and no layoffs; firms whose wages exceed their turnover (14,492 of 68,877 firm-years); education codes used in years before they were made (46,529 of 561,198 rows).
+
 ## What decides the next variables
 
 `index_packages.py` reads the replication packages of papers on the site (kept elsewhere, never unpacked or run) and
@@ -896,7 +917,7 @@ for and does not find (`sandbox/loop/gaps.csv`), where the variable is in Statis
 
 ## Versions
 
-- 1.1.0-dev (in preparation, not published): three more registers: `DODSAASG` (causes of death, one file, deaths of 2008 to 2022),
+- 1.1.0: three more registers: `DODSAASG` (causes of death, one file, deaths of 2008 to 2022),
   `FTBARN` (children and their parents) and `IEPE` (origin), one file each, copied from `BEF`.
   Ten job variables at the end of three registers: `ANSAAR` and `ATP_BELOEB` (`IDAN`); `ERHVER`, `ERHVER79`, `ATPXX`, `LEDIGHED_BRUTTO`,
   `LEDIGHED_NETTO` and `SAMLET_BREDT_LOEN_BELOEB` (`IDAP`); `BREDT_LOENBELOEB` and `HELTID_32_KODE` (`RAS`).
@@ -904,6 +925,9 @@ for and does not find (`sandbox/loop/gaps.csv`), where the variable is in Statis
   `QTILPENS`, `QTJPENS`, `QANDPENS`, `QPENSPRI`, `ARBLHUMV`, `ARBLHU`, `KONTHJ`, `ADAGP`, `BDAGP`, `LIGNFRDP`, `KAPINDKP`, `PERINDKP` and `QSPLINDK`. Code that reads a CSV file by
   the number of the column still works. Nothing else in the CSV files changed; `variables.csv` has 53 more lines, and its text on `BRUTTO` has a warning. The Stata files have a new data label.
   Two downloads that hold no data on people: tools to stack the files in Stata and R and to read them into SAS, and tables of the education codes.
+  The new columns have the right names, types and links, but their distributions are rough. Of 145 tests written before the code, 141 could be run, and 25 pass
+  (`tests_1_1.csv`, `check_additions.py`). For the causes of death 42 of 45 pass (`check_deaths.py`). Use the new columns to write code, not to compare levels with Denmark.
+  The errors listed under "Known errors" are still here.
 - 1.0.0: two sizes, Datamark 1.0 (100,000 people) and Datamark quick (10,000), as assets of a GitHub release and by
   group of registers. A child penalty is planted in Datamark 1.0 ("What is planted"). The new geography described under
   "Spread over Denmark". Every file changed: do not combine these files with those of 0.11.1. Compared with earlier versions somebody who
@@ -991,7 +1015,7 @@ python3 sandbox/fetch_income_parts.py  # the income variables of 1.1: published 
 python3 sandbox/fetch_education.py     # the education register, for the education tables; other bytes every day, so check_education.py's row counts change with it
 ```
 
-**Datamark 1.0** (100,000 people, the child penalty planted; it took 15 minutes and 5.1 GiB of memory on the machine
+**Datamark 1.1** (100,000 people, the child penalty planted; it took 15 minutes and 5.1 GiB of memory on the machine
 where it was measured):
 
 ```
@@ -1014,7 +1038,7 @@ The Stata files and the downloads (pandas needed):
 ```
 python3 sandbox/export_stata.py                    # sandbox/out_stata/
 DATAMARK_N=10000 python3 sandbox/export_stata.py   # sandbox/out_stata-10k/
-U=https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.0.0
+U=https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.1.0
 C=<the commit the files were built at; it is "commit" in the release's manifest.json>
 python3 sandbox/package.py sandbox/out sandbox/out_stata <empty folder> --all --base-url $U --commit $C
 python3 sandbox/package.py sandbox/out-10k sandbox/out_stata-10k <the same folder> --meta data/sandbox-10k.json --all --add --base-url $U --commit $C

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Datamark: a made-up population whose lives are written out as register files.
 
-    python3 sandbox/generate.py                      Datamark 1.0: 100,000 people, one effect planted (planted.json)
+    python3 sandbox/generate.py                      Datamark 1.1: 100,000 people, one effect planted (planted.json)
     DATAMARK_N=10000 python3 sandbox/generate.py     Datamark quick: 10,000 other people, nothing planted
 
 Nobody in these files exists. The simulation starts from the published age, sex and marital-status structure of Denmark
@@ -47,7 +47,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 OUT = os.path.join(HERE, "out")   # the folder of the CSV files; while a build runs, main() points this at out.part, and out is replaced only by a finished build
 C = json.load(open(os.path.join(HERE, "calibration.json")))
-VERSION, N0, SEED = "1.1.0-dev", 100_000, 20080101   # after Datamark 1.0; other scripts read this line by pattern
+VERSION, N0, SEED = "1.1.0", 100_000, 20080101   # other scripts read this line by pattern
 N_OWN = N0   # the size the files in the repository are built at
 try:
     N0 = int(os.environ.get("DATAMARK_N") or N0)   # the size can be set from outside
@@ -126,7 +126,7 @@ if PLANT:
                   "Finding it says something about your code and nothing about Denmark."
                   + ("" if PLANT_FITS else f" Its strength was not calibrated or judged at {N0:,} people."))
 else:
-    PLANT_NOTE = "Nothing is planted in these files: no paper's result has been built into them." + (" The child penalty of Datamark 1.0 (the full version) is not here." if not PLANT_FITS else "")
+    PLANT_NOTE = "Nothing is planted in these files: no paper's result has been built into them." + (" The child penalty of Datamark 1.1 (the full version) is not here." if not PLANT_FITS else "")
 assert len(LABEL) <= 80, LABEL
 KEY, KEYCHECK = [], Counter()   # the answer key: a row per mother and year; and how many people without a load were checked against it
 ND = NormalDist()

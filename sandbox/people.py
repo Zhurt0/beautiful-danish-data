@@ -1,4 +1,4 @@
-"""Three people of Datamark 1.0, followed from register to register, for the page (data/people.json).
+"""Three people of the full version of Datamark, followed from register to register, for the page (data/people.json).
 
 Reads the published files in sandbox/out and nothing else. It draws no random number: the same files give the same three
 people. Nothing in sandbox/out is written. About a minute.
