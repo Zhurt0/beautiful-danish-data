@@ -361,20 +361,21 @@ them). The ATP rates are cited from ATP's pages on virk.dk; every address is in 
 Twenty-five income variables (version 1.1) are added at the end of `IND` by `income_parts.py`, from what `fetch_income_parts.py` puts in
 `income_parts.json`. They split sums the file already has, or are worked out from them, so the sums hold to the krone:
 - `FORMUEINDK_BRUTTO` = `QRENTIND` (interest received) + `AKTIEINDK` (share income). A shareholder's interest is the person's deposits and bonds times
-  one rate a year; people without shares have only interest. `RENTEINDK` (to 2013) equals `QRENTIND`.
+  one rate a year; for people without shares all of a positive amount is interest, while a loss of theirs is in `AKTIEINDK` (in 2021 and 2022 in `QRENTIND`). `RENTEINDK` (to 2013) equals `QRENTIND`.
 - `RENTUDGPR` = `RENTUPRI` (mortgages) + `RUDGBANK` (banks) + `RENTUDIO` (other), shared out by the person's own debts and the published average rates.
-- `PRIVAT_PENSION_13` = `QTILPENS` (ATP) + `QTJPENS` (civil servants) + `QANDPENS` (the rest). The number of people with the first two and their averages are
-  the published ones by sex and age, and both last: nobody loses a civil servant's pension. `QPENSPRI` equals `QANDPENS`.
+- `PRIVAT_PENSION_13` = `QTILPENS` (ATP) + `QTJPENS` (civil servants) + `QANDPENS` (the rest). The number of people with the first two and their averages
+  aim at the published ones by sex and age and miss many of them ("Where it does not"). A pension from ATP needs the state pension age (65 to 67, by date of birth). Both last: nobody loses a civil servant's pension. `QPENSPRI` equals `QANDPENS`.
 - `DAGPENGE_KONTANT_13` holds `ARBLHUMV` (unemployment benefit; `ARBLHU` is equal to it), `KONTHJ` (cash benefit), `ADAGP` and `BDAGP` (sickness and parental benefit, the
   latter to the self-employed) and a rest. They follow the unemployment, births and status the person already has; whether somebody
-  is insured against unemployment follows one draw for life against the published share of the year.
-- `OFFPENS_EFTERLON_13` = `QPENSNY` (to 2013) + `EFTLOEN`. `BESKST02` (to 2013) is `BESKST13` of `AKM`. `ATPSAML` is `ATPXX` of `IDAP` at the A rate.
+  is insured against unemployment follows one draw for life against the published share of the year and the age group, and nobody under 20 is: one must be 18 to join a fund
+  and a member for a year (Act on Unemployment Insurance, sections 41 and 53; addresses in `income_parts.json`).
+- `OFFPENS_EFTERLON_13` = `QPENSNY` (to 2013) + `EFTLOEN`. `BESKST02` (to 2013) is `BESKST13` of `AKM`. `ATPSAML` is the months behind `ATPXX` of `IDAP` at the A rate.
 - `SLUTBID` is 8 per cent of earnings, `FRADRAGBES` the employment allowance by the year's rate and maximum, `LIGNFRDP` all deductions.
   `PERINDKP` + `KAPINDKP` - `LIGNFRDP` = `QSPLINDK`, taxable income.
 
 **Who has which kind is laid out (STYLISED)**; every choice is listed at the top of `income_parts.py` and marked in `variables.csv`. An amount can never be more than the sum it is
 part of. So the largest drawn amount goes to the person with the most to split; in a trial without that, two fifths of the money for sickness and parental benefit was lost.
-The sources are StatBank tables INDKP201 (incomes), AUL01 (unemployment), MPK18 (average interest rates, compiled by Danmarks Nationalbank) and PSKAT2 (income and deductions at
+The sources are StatBank tables INDKP201 (incomes), AUL01 (unemployment, also by age), MPK18 (average interest rates, compiled by Danmarks Nationalbank) and PSKAT2 (income and deductions at
 assessment), from https://www.statistikbanken.dk/ (terms: https://www.dst.dk/da/presse/kildeangivelse; the figures here are our own calculations based on them). The rates and
 maxima of the employment allowance are cited from the tax ministry's pages (svmn.dk) and the ATP rates from ATP's; every address is in `income_parts.json`.
 
@@ -388,17 +389,21 @@ and ten of the twelve called "at risk" miss too. What misses:
 - Year of hiring: 24 to 26 per cent of main jobs are new in 2009 to 2011 (published 27 to 31), and too few are older than 10 or 20 years.
 - Full time: 14 to 27 points too low.
 
-Of the 93 tests of the income variables, which are about 2010, 2016 and 2022, **14 pass and 79 miss**; 18 were expected to miss when the list was written, of which 16 do,
-and 63 of the 75 called "at risk" miss too. The bands are narrow (often half a point). The averages are not tested, because most of them are in the draw; they
+Of the 93 tests of the income variables, which are about 2010, 2016 and 2022, **15 pass and 78 miss**; 18 were expected to miss when the list was written, of which 14 do,
+and 64 of the 75 called "at risk" miss too. The bands are narrow (often half a point). The averages are not tested, because most of them are in the draw; they
 fit better than the spread. What misses:
 - `QANDPENS`: all 12. Too many have it (16 to 22 per cent, published 11 to 16), many of them small amounts, because many former civil servants (19 per cent of them in 2008, 84 in 2025) and many people with a pension from ATP have something left over.
-- `QTJPENS` and `QTILPENS`: all 12. The spread is too narrow: 80 to 89 per cent of people lie at or below the published third quartile. The averages run from 15 per cent too low (civil servants, 2008) to 3 per cent too high.
-- `ARBLHUMV`: the number of people passes in 2010 and is 0.3 to 0.8 points too low in 2016 and 2022; the amounts are too small. `KONTHJ`: too few large amounts, and the number of people passes only for men in 2016 and 2022. Sickness and parental benefit: slightly too few large amounts.
+- `QTJPENS` and `QTILPENS`: all 12. The spread is too narrow: 80 to 89 per cent of people lie at or below the published third quartile. The average of all people is 5 to 6 per cent too low for `QTILPENS` in every year and 12 (2008) to 3 per cent too low for `QTJPENS`.
+- `ARBLHUMV`: the number of people passes only for women in 2010 and is otherwise 0.4 to 0.9 points too low; the amounts are too small. `KONTHJ`: too few large amounts; the number of people passes in 2010, and for men in 2016 and 2022. Sickness and parental benefit: slightly too few large amounts.
 - `QRENTIND` and `AKTIEINDK`: all 17. Too few people have interest in 2010 and 2016, and too many share income, because small losses of people without shares count as share income; in 2022 it is the other way round.
 - `SLUTBID`: the three medians pass; 1.3 to 1.6 points too few people are at or below the third quartile, and up to 1.3 points too few people have it (women pass in 2010 and 2016). `QSPLINDK`: 2 to 3 points too many people at or below the median, and in 2016 and 2022 half a point too few at or below the third quartile.
 - `QPENSNY` (2010): the number of people passes, the amounts are a little too high.
 
 The other four tests are about the register `UDG`, which is not made. Nothing was changed because of a result.
+
+A review of the first build of these variables found three rules that contradicted Statistics Denmark's own definitions or the law, and they were corrected: a pension from ATP was paid to people below the state pension age,
+people under 20 were insured against unemployment, and `HELTID_32_KODE` was 0 for people without a job on 30 November. A fourth, `ATPSAML`, had a rounding error of a krone. The 141 tests were run again, with the same bands:
+24 passed before, 25 pass now. `ARBLHUMV` for men in 2010 passed and now misses: it had passed with the help of recipients under 20; `KONTHJ` for men and for women in 2010 missed and now pass.
 
 The cancer register (`T_TUMOR`) is not one of Statistics Denmark's registers: it belongs to the Danish Health Data
 Authority. `cancer_register.py` makes it from three public files of the authority, read by `fetch_cancer.py` into
@@ -513,14 +518,31 @@ script reached its end (`loop/DYNAMIC.md`).
   benefit, which belongs to `OVRIG_OVERFORSEL_13` in the real register. Do not call it unemployment or cash benefit. It counts as tax-free in `PERINDKP`.
 - `BRUTTO` (to 2013) still equals `PERINDKIALT_13` and so contains share income, which the real variable leaves out: code that adds `BRUTTO` and `AKTIEINDK` counts share income twice.
 - `SLUTBID` is larger than the total tax `SKATMVIALT_13` in 1.2 to 1.5 per cent of rows, because the total is a flat rate above an allowance; do not compute an income tax as the difference.
-- Variables of `IND` that equal another column here, and why: `RENTEINDK` = `QRENTIND` (no interest in a business), `QPENSPRI` = `QANDPENS` (nobody has worked abroad, and pensions from former employers
+- Variables of `IND` that equal another column here, and why: `RENTEINDK` = `QRENTIND` (no interest in a business), `QPENSPRI` = `QANDPENS` (pensions from abroad are not simulated, although one adult in fifteen or so is an immigrant, and pensions from former employers
   have no table), `ARBLHU` = `ARBLHUMV` (the training allowance has no table), `EFTLOEN` = `QEFTLON` (true from 2009; in 2008 the real two differ by flexible benefit).
+- **Interest does not fit the deposits.** For people without shares all property income counts as interest, whatever they own. Of the rows with more than 10,000 kroner of `QRENTIND` 4 per cent have more interest than deposits, bonds and
+  mortgage deeds together (`INDESTPI`), and 5 per cent of all rows with interest have none of these. In 2016 `QRENTIND` over `INDESTPI` is 1.2 per cent for people without shares and 0.8 for the others. Do not work out interest rates from it.
+- `AKTIEINDK` other than 0 does not mean that somebody owns shares: about half of the people with it in 2008 to 2025 have a loss and no shares on 31 December (none in 2021 and 2022).
 - `QRENTIND` is never negative except in 2021 and 2022, the years in which the published lower quartile is; in the other years the small losses of people without shares (8 to 23 per cent of adults,
   typically a few hundred kroner) are in `AKTIEINDK`. Other property income is not separate. `KAPINDKP` lacks business and other capital income.
 - `RENTUPRI` does not equal interest worked out from `REAL` (`RENTE` times `RESTOBL`), whose rates are set by hand. There are no student loans.
 - `BDAGP`: one adult in a thousand has it (63 to 139 people a year in the full version); in 2025 StatBank table SYGEDP01 counts four self-employed recipients of sickness benefit per thousand adults.
-- The planted child penalty changes wages and with them unemployment and benefits, as it should. It also changes who has `QTILPENS` for 20 to 50 people a year from 2009 on, and `QTJPENS` for 6 to 22, because a pension from ATP
-  needs an ATP scheme in `PENSFORM`, and that depends on having had wages. Nobody's pension of 2008 changes.
+- **Unemployment benefit by age.** `ARBLHUMV` has the published share of people within about one point in every age group from 20 to 59 in 2008, 2016, 2022 and 2024, except 1.6 points at 35 to 39 in 2016. At 60 to 64 it is too low (0.8 per cent against 3.5
+  in 2008, 3.3 against 5.2 in 2024), partly because some of the unemployed of that age have a pension or early retirement pay and no `DAGPENGE_KONTANT_13` (119 of 184 in 2008, 50 of 307 in 2024). The published shares are in StatBank table INDKP201, type 140; they are not in the draw.
+- **Nobody of 65 or more has any of the four benefits** (`ARBLHUMV`, `KONTHJ`, `ADAGP`, `BDAGP`), because `DAGPENGE_KONTANT_13` is 0 for them in version 1.0. It matters most since the state pension age began to rise: in 2024 the
+  published shares at 65 to 69 are 1.7 per cent (unemployment benefit), 1.3 (cash benefit) and 1.5 (sickness and parental benefit).
+- **Early retirement pay (`EFTLOEN`, a copy of `QEFTLON`) has the wrong ages.** Here only people aged 60 to 64 have it, in every year. In the real register the age rises for people born from 1954 on (60 and a half to 63, and later more:
+  https://www.dst.dk/da/TilSalg/data-til-forskning/generelt-om-data/dokumentation-af-data/hoejkvalitetsvariable/personindkomster/eftloen), and it can last until the state pension age. From 2014 on 44 per cent of the recipients here
+  are below the age that holds for their date of birth (taking 64 for those born from 1959 on, which is not on that page). In 2024 7.4 per cent of those aged 60 to 64 have it (published 1.3) and nobody at 65 to 69 (published 13.5); in 2008 it is 26.7 against 38.6, and 0 against 13.2 (INDKP201, type 195). Do not study retirement with it.
+- **`QTILPENS` starts at the state pension age and not before, but too few people have it from 2019 on.** At 65 to 69 the published number is 54 per cent in 2024; here it is 42, and nobody who has not reached the age. Seven in ten people aged 67 to 69 have any
+  private pension in version 1.0, the same share as at 65 and 66, and nobody can have more from ATP than that. In 2008 to 2013 the number at 65 to 69 is up to 5 per cent too low as well. Cells of sex, age group and year with at least 30 expected people: the average is more than 5 per cent off
+  in 94 of 144 (from 11 to 2 per cent too low).
+- **`QTJPENS`**: in the same cells the average is more than 10 per cent off in 63 of 227 (from -28 to +23 per cent; women aged 65 to 69 in 2008: 89,600 kroner, published 123,900), because nobody gets more than ATP leaves of `PRIVAT_PENSION_13`
+  and nobody who has it loses it. Pensions to children (aged 15 to 19) are nearly all missing.
+- The planted child penalty changes wages and with them unemployment and benefits, as it should. It also reaches the kinds of pension, which it should not: a pension from ATP
+  needs an ATP scheme in `PENSFORM`, and that depends on having had wages (for 2008 to 2013 the scheme of 2014 counts). It changes who has `QTILPENS` for 20 to 47 people a year from 2009 on, and `QTJPENS` for 6 to 20. It changes amounts too, because
+  they are dealt out by rank: among people with `QTJPENS` with and without the effect 11 per cent get an amount that differs by more than 100 kroner and 1.3 per cent one by more than 1,000 (most: 3,996); `QTILPENS` differs by at most 106. The sum, `PRIVAT_PENSION_13`, is the same.
+  Nobody's pension of 2008 changes. Sickness and parental benefit goes to people with earnings first, so the effect changes a few recipients there as well (`DAGPENGE_KONTANT_13` itself, of version 1.0, changes far more).
 - `ATPSAML` has everybody on the A rate, though parts of the public sector have lower ones; whether the real variable includes contributions paid on benefits is not verified. `FRADRAGBES` is without the
   extra allowance for single parents. Nobody has a mileage or union deduction of their own in `LIGNFRDP`, and `QSPLINDK` lacks pension contributions and deficits carried forward.
 - No published figure by person exists for the split of interest paid, for `FRADRAGBES` or for `BESKST02`, so these cannot be tested. `PERINDKP`, `KAPINDKP` and `LIGNFRDP` have only a label in Statistics Denmark's
@@ -646,7 +668,8 @@ script reached its end (`loop/DYNAMIC.md`).
   before 2008 is a result about the recipe in `experience.py`. `ERHVER` never falls, because nobody leaves Denmark and returns;
   in the real register it starts again at zero for them, and papers' code drops people whose experience falls. It drops nobody here.
   The step from ATP contributions to a year's experience is a straight line up to a full year; Statistics Denmark does not publish
-  the exact conversion. The limit of 750 a year for people insured part time is not there. `ERHVER79` is empty for people born
+  the exact conversion. The limit of 750 a year for people insured part time is not there. **Total experience is `ERHVER` / 1000 + `ERHVER79`, but set the empty values of `ERHVER79` to 0 first**: added as they
+  stand, the sum is missing for everybody born after 1971, half of all people with experience in 2024. `ERHVER79` is empty for people born
   before 1921 or after 1971, as the documentation defines it; the published counts suggest that some of them have 0 in the real
   register, and which is not verified. The known impossible values of 16 years are not imitated.
 - `ATPXX`: a full year is 1,166 here, as in the published deciles of 2006 to 2011; in many earlier years it was 1,167, so code that asks for 1,167
@@ -657,13 +680,20 @@ script reached its end (`loop/DYNAMIC.md`).
   with no more than 1 + 2.5 times the years of experience as tenure (the 2.5 is set by hand and leaves room for part time). People who turn 15 in 2008 and have a job from 1 January get 2007 (782 in the full version, 81 in the quick one), at 14. The link to experience shortens the
   tenures: 40 per cent of the main jobs of 2008 were taken in 2007, against 28 per cent of the published ones that were not taken in 2008 itself. Long tenures thin out in later years,
   because people leave at a rate that does not depend on tenure. The value 0 (workplace unknown) does not occur. Statistics Denmark's list
-  gives no years for this variable; that it is there after 2011 is not verified.
+  gives no years for this variable; that it is there after 2011 is not verified. It is filled on the rows with `TYPE_2008` H only. In the real register employers (A) have it too; Datamark has none. Its self-employed (S) are
+  people without employees, and the documentation does not define it for them.
 - `HELTID_32_KODE`: 50.5 per cent of employees are full time in 2022 (men 53.0, women 47.8), against 71.1 per cent (76.6 and 65.2)
   published (StatBank RAS305), because paid
   hours are too low in Datamark. The limit was not moved to hide that: the code would then contradict `BFL`. Use it to write the step, not to study full time.
-  It counts the hours in November of the jobs held on 30 November, so somebody who started during November counts as part time.
+  It counts the hours in November of the jobs held on 30 November, so somebody who started during November counts as part time. It is empty on the rows of people whose only jobs ended before that day (status 138, about
+  6,000 rows a year): the variable is about an employee's hours at the reference time. What the real file has on such rows is not verified.
 - `LEDIGHED_BRUTTO` and `LEDIGHED_NETTO` are 52 times `ARLEDGR` over 1,000, the link that papers' code uses the other way
   round; that Statistics Denmark computes them so, and that they have decimals, is not verified.
+- **Unemployment and work can overlap.** The weeks of unemployment and the paid hours were drawn apart in version 1.0. Of the 7,686 rows of 2008 to 2024 with paid hours and at least 26 weeks of net unemployment 2,211 have 1,700 hours or more, about 46 full weeks,
+  and 726 of these a full year of ATP as well. Drop such rows if you study what unemployment does to experience.
+- **The broad wage does not contain the ATP.** Statistics Denmark defines it as the narrow wage plus ATP and fringe benefits
+  (https://www.dst.dk/da/Statistik/dokumentation/Times/ida-databasen/ida-personer/samlet-bredt-loen-beloeb). `BREDT_LOEN_BELOEB` is of version 1.0: the narrow wage plus 0 to 4 per cent, set by hand before there was an ATP column. In 6.4 per cent of the
+  employee jobs it is above the narrow wage by less than `ATP_BELOEB`; for people with ATP (`SAMLET_BREDT_LOEN_BELOEB` against `ATPXX`) in 7.8 per cent. Do not work out fringe benefits as the difference. `BREDT_LOENBELOEB` in `RAS` is the same amount.
 - `BFL`: a job runs without breaks from its first day to its last, and wages and hours are spread evenly over its days,
   so every month looks alike. A job's months add up to its year in `IDAN` exactly, which Statistics Denmark does not
   promise for the real registers. Occupations are DISCO-08 in every year; the real registers use older codes before 2010. The broad wage is the narrow wage plus a share set by hand, and hours are imputed for 3
@@ -836,6 +866,11 @@ script reached its end (`loop/DYNAMIC.md`).
     counts of children are too low for older parents. All 17,778 births of 2008 to 2025 are there with a mother who is in `BEF`; 359 have no father.
   - No twins, stillbirths, adoptions or same-sex parents are simulated, so `FLERFOLD`, `LEVENDE_ELLER_DOEDFOEDT`, `MOR2`, `FAR2`, `MOR_FOED_ADOP`, `INDDAG`
     and the like are left out. Among people born before 2008 there are 25 pairs with one mother and one birthday; that is chance, not twins.
+  - **Do not study the time between births.** Of the 59,938 pairs of consecutive children of a mother 7,455 (12 per cent) are born 2 to 200 days apart, which is impossible, and 10,089 (17 per cent) at most 270 days. In 382 of the 7,455 the
+    younger was born in 2008 or later. Mothers were given by age in years and births are drawn year by year, both without looking at the date of the last birth. The dates are those of `BEF` in version 1.0.
+  - **Origin does not follow from the parents for adults.** 416 of the 1,061 descendants (`IE_TYPE` 3) in `FTBARN` have a parent of Danish origin. By Statistics Denmark's definition nobody is a descendant who has a parent born in Denmark with Danish citizenship
+    (https://www.dst.dk/da/Statistik/dokumentation/Times/cpr-oplysninger/ie-type). The other way round, 53 people of Danish origin have two parents who are immigrants or descendants. All of them were born before 2008; adults were given parents without
+    looking at origin. This too is `BEF` of version 1.0.
   - That the real `IEPE` file has everyone who ever lived in Denmark, and not only the people of its year, is not verified. `GENERATION` is left out.
 - Industry codes: jobs are spread over DB07's 19 sections as in the published table of employees; within a section
   every industry code is equally likely, so small industries have too many jobs and large ones too few. A workplace

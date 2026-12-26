@@ -16,7 +16,8 @@ FOLLOWS EXACTLY from what is simulated, nothing is drawn:
   (employee or unemployed) and who are 17 to 66 (ALDERNOV); nobody else gains. It never falls: nobody leaves and returns.
 - ANSAAR from 2009 on: the year is kept while LBNR is that of the person's main job (TYPE_2008 = H) of last November; otherwise it is the year of the file.
 - LEDIGHED_BRUTTO and LEDIGHED_NETTO: 52 x ARLEDGR / 1000. SAMLET_BREDT_LOEN_BELOEB and BREDT_LOENBELOEB: from IDAN.
-- HELTID_32_KODE: 1 if the paid hours in November of all jobs held on 30 November are at least 138.67 (32 x 52 / 12).
+- HELTID_32_KODE: 1 if the paid hours in November of all jobs held on 30 November are at least 138.67 (32 x 52 / 12). Empty for people who hold no
+  employee job that day (all their rows have SOC_STATUS_KODE 138): the documentation is about the hours of an employee at the reference time.
 
 STYLISED, that is, chosen by hand and in no table:
 - ERHVER at the end of 2007: WHO has much and who little. In each year from 1980 to 2007 the published share of people of the
@@ -33,6 +34,9 @@ STYLISED, that is, chosen by hand and in no table:
   lasts the whole year here; at 15 or older (people who turn 15 in 2008 and have a job that began before the year get 2007); not before arrival;
   and with at most 1 + PART_TIME x (years of experience at the end of 2007) years of tenure. PART_TIME leaves room for part time.
 - The step from ATPXX to a year's gain in ERHVER is a straight line. Statistics Denmark does not publish the exact conversion.
+- The broad wage is that of version 1.0, the narrow one plus 0 to 4 per cent drawn without looking at ATP. Statistics Denmark defines it as the narrow wage plus ATP and
+  fringe benefits, so broad minus narrow should never be below ATP_BELOEB; here it is in 6 to 8 per cent of the employee jobs.
+- Weeks of unemployment and paid hours come from two draws of version 1.0, and some people have more of the two together than a year holds.
 - Not imitated: 750 as the most a year gives people insured part time; the pension age of the year instead of 66; 0 in ANSAAR for unknown workplaces.
 """
 import csv, json, math, os, random
@@ -56,26 +60,26 @@ FULL_TIME = 13867           # 32 hours a week, 138.67 a month, in hundredths of 
 EMPLOYEE = range(131, 139)  # SOC_STATUS_KODE of the rows of RAS that are employee jobs
 ND = NormalDist()
 Phi = lambda x: 0.5 * (1 + math.erf(x / math.sqrt(2)))
-MADE = {}                   # what checks() needs and no file holds: the year of arrival, and ERHVER at the end of 2007
+MADE = {}                   # what no file holds: the year of arrival and ERHVER at the end of 2007 (for checks()), and each person's ATP of a year in thirds of a month's rate (for ATPSAML in IND)
 
 ADDED = {
     "IDAN": [
-        ("ANSAAR", "Year the person was hired at the workplace, for the main job in November (TYPE_2008 = H); empty on the other rows, 1980 stands for 1980 or earlier. Tenure is the year of the file minus ANSAAR. From 2009 it is kept while LBNR is that of last November's main job, and is otherwise the year of the file. "
+        ("ANSAAR", "Year the person was hired at the workplace, for the main job in November (TYPE_2008 = H); empty on the other rows. The real variable is also filled for employers (TYPE_2008 = A), whom the sandbox does not have; its self-employed (S) are people without employees. 1980 stands for 1980 or earlier. Tenure is the year of the file minus ANSAAR. From 2009 it is kept while LBNR is that of last November's main job, and is otherwise the year of the file. "
                    "STYLISED before: the years in the file for 2008 are drawn from the published distribution, and nobody is hired in 2008. Statistics Denmark's list gives no years for the variable; that it exists after 2011 is not verified."),
         ("ATP_BELOEB", "ATP contributions from the job in the year at the B rate, whole kroner: 32.40, 64.80 or 97.20 for a month with at least 39, 78 or 117 paid hours in BFL, from the month of the 16th birthday. At most 1,166. 0 for the self-employed. A person's jobs add up to ATPXX in IDAP."),
     ],
     "IDAP": [
         ("ERHVER", "Work experience since 1980 in thousandths of a full-time year: 5500 is five and a half years. From 2008 it follows the person's own jobs: ATPXX / 1166.40 of a year, at most 1,000, while employee or unemployed at the end of November (PSOC_STATUS_KODE 131 to 200) and aged 17 to 66. "
                    "STYLISED before: the level at the end of 2007 has the published distribution, but who has much and who little is laid out. It never falls, because nobody here leaves and returns; 0 for people who never worked."),
-        ("ERHVER79", "Whole years of work experience from 1964 to 1979, 0 to 16; for people born in 1921 to 1971, empty for everybody else; the same in every file. Add it to ERHVER / 1000. STYLISED: the published distribution of 2008, given in the order of the score behind ERHVER. Everybody born after 1963 has 0."),
+        ("ERHVER79", "Whole years of work experience from 1964 to 1979, 0 to 16; for people born in 1921 to 1971, empty for everybody else; the same in every file. Total experience is ERHVER / 1000 + ERHVER79, but set the empty values to 0 first: otherwise the sum is missing for everybody born after 1971. People born in 1964 to 1971 have 0. STYLISED: the published distribution of 2008, given in the order of the score behind ERHVER."),
         ("ATPXX", "ATP contributions for all the person's jobs in the year at the B rate, whole kroner: the sum of ATP_BELOEB in IDAN; 0 for people without. A full year of full contributions is 1,166 here; two full jobs give more. Contributions on benefits are not in it."),
-        ("LEDIGHED_BRUTTO", "Weeks of gross unemployment in the year, two decimals: 52 x ARLEDGR_BRUTTO / 1000. The link between the two is how papers' code reads them; Statistics Denmark's page does not state it, nor the number of decimals."),
+        ("LEDIGHED_BRUTTO", "Weeks of gross unemployment in the year, two decimals: 52 x ARLEDGR_BRUTTO / 1000. The link between the two is how papers' code reads them; Statistics Denmark's page does not state it, nor the number of decimals. STYLISED as ARLEDGR_BRUTTO is: it was drawn apart from the paid hours, so some people have many weeks here and a full year's hours, ATP and experience as well."),
         ("LEDIGHED_NETTO", "Weeks of unemployment without the time in activation, two decimals: 52 x ARLEDGR_NETTO / 1000."),
-        ("SAMLET_BREDT_LOEN_BELOEB", "The person's wages in the year with fringe benefits and ATP: the sum of BREDT_LOEN_BELOEB over the person's jobs in IDAN."),
+        ("SAMLET_BREDT_LOEN_BELOEB", "The person's broad wages in the year: the sum of BREDT_LOEN_BELOEB over the person's jobs in IDAN. In the real register that is the narrow wage with ATP and fringe benefits. STYLISED here: the narrow wage plus 0 to 4 per cent, drawn without ATP, so the difference can be smaller than ATPXX. Do not take the one from the other."),
     ],
     "RAS": [
-        ("BREDT_LOENBELOEB", "Broad wages in the job in the year, whole kroner, equal to BREDT_LOEN_BELOEB in IDAN (here LOENBELOEB is one word). Empty for people without a job."),
-        ("HELTID_32_KODE", "On the rows of employee jobs (SOC_STATUS_KODE 131 to 138), the same on all of a person's rows: 1 full time, 0 part time. 1 if the paid hours in November in BFL of all jobs held on 30 November are at least 138.67, which is 32 a week. "
+        ("BREDT_LOENBELOEB", "Broad wages in the job in the year, whole kroner, equal to BREDT_LOEN_BELOEB in IDAN (here LOENBELOEB is one word). STYLISED: the narrow wage plus 0 to 4 per cent, drawn without ATP. Empty for people without a job."),
+        ("HELTID_32_KODE", "On the rows of employee jobs (SOC_STATUS_KODE 131 to 138) of people who hold such a job on 30 November, the same on all of these rows: 1 full time, 0 part time. Empty for people whose only jobs ended before (138); what the real file has there is not verified. 1 if the paid hours in November in BFL of all jobs held on 30 November are at least 138.67, which is 32 a week. "
                            "The monthly limit is a conversion of ours. About half are full time here, against about 71 per cent published: paid hours are too low in the sandbox (see LOENTIMER)."),
     ]}
 
@@ -251,7 +255,7 @@ def after(G, files, rnd, rnd_hired):
     at = {p.pnr: i for i, p in enumerate(G.ALL)}
     born = {p.pnr: p.born for p in G.ALL}
     came, level, first = start(G, files, rnd)
-    MADE.update(came=came, level=dict(level))
+    MADE.update(came=came, level=dict(level), thirds={})
     base = rnd_hired.getrandbits(64)
     main = {}                                   # person -> (workplace, year of hiring) of last November's main job
     for y in range(G.Y0, G.Y1 + 1):
@@ -267,7 +271,7 @@ def after(G, files, rnd, rnd_hired):
         for k, rs in same.items():
             for r, n in zip(rs, [sum(m[3] for m in months[k])] if len(rs) == 1 else separate(months[k], rs)):
                 thirds[id(r)] = n
-        atp, broad, now = Counter(), Counter(), {}
+        atp3, atp, broad, now = Counter(), Counter(), Counter(), {}
         for r in idan:
             q, year = r[0], ""
             if r[4] == "H":
@@ -277,11 +281,13 @@ def after(G, files, rnd, rnd_hired):
                 else:
                     year = main[q][1] if q in main and main[q][0] == r[3] else y
                 now[q] = (r[3], year)
+            atp3[q] += thirds.get(id(r), 0)
             pay = round(thirds.get(id(r), 0) * K["atp"]["full_rate_a_month"] / 3)
             atp[q] += pay
             broad[q] += r[11]
             r += [year, pay]
         main = now
+        MADE["thirds"][y] = atp3
         for r in files[f"IDAP{y}"]:
             q, i = r[0], at[r[0]]
             if r[6] != "" and 131 <= r[6] <= 200 and r[4] != "" and 17 <= r[4] <= 66:
@@ -295,7 +301,7 @@ def after(G, files, rnd, rnd_hired):
             wage = ""
             if r[9] != "":
                 wage = jobs[(r[0], r[9], r[14], r[15], 0 if r[2] in (110, 111) else 3 if r[2] == 138 else 1)].pop(0)
-            r += [wage, int(november[r[0]] >= FULL_TIME) if r[2] in EMPLOYEE else ""]
+            r += [wage, int(november[r[0]] >= FULL_TIME) if r[2] in EMPLOYEE and r[0] in november else ""]
 
 
 def checks(G, files):
@@ -365,11 +371,12 @@ def checks(G, files):
                     link[(b, k)] += v
         # RAS: the same broad wage, one answer on full time for a person
         mine, full = Counter(), {}
+        held = {r[0] for r in ras if 131 <= r[2] <= 137}                                # those with an employee job on 30 November
         for r in ras:
             assert (r[16] == "") == (r[14] == ""), f"RAS{y}11: a broad wage without a narrow one, or the other way round"
             if r[9] != "":
                 mine[(r[0], r[9], r[14], r[16])] += 1
-            assert (r[17] in (0, 1) and r[17] == (november[r[0]] >= FULL_TIME)) if 131 <= r[2] <= 138 else r[17] == "", f"RAS{y}11: HELTID_32_KODE is not that of the hours in BFL, or on a row that is no employee job"
+            assert (r[17] in (0, 1) and r[17] == (november[r[0]] >= FULL_TIME)) if 131 <= r[2] <= 138 and r[0] in held else r[17] == "", f"RAS{y}11: HELTID_32_KODE is not that of the hours in BFL, or on a row that is no employee job, or for somebody without one on 30 November"
             assert r[17] == "" or full.setdefault(r[0], r[17]) == r[17], f"RAS{y}11: two answers on full time for a person"
         assert mine == Counter((r[0], r[1], r[7], r[11]) for r in idan), f"RAS{y}11: the broad wages are not those of the jobs in IDAN"
     # within a birth cohort those with more experience before 1980 have more after it

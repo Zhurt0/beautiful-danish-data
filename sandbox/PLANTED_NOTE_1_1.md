@@ -22,3 +22,6 @@ cut off (the last 2, 6, 2 and 25 or 22), and the md5 of what is left was compare
 So the planted effect rests on the same people, jobs and wages as when it was registered, calibrated and judged. With the effect, the answer key and
 `planted_child_penalty.csv` of 1.1 are byte for byte those of 1.0.0. The effect reaches some of the new columns through the wages, as it does in 1.0.0 for taxes and
 pension wealth; `README.md` says where.
+
+**Again on 26 December 2026**, after three rules and a rounding error in the new columns had been corrected (README.md, "How it is made"): another build of 100,000 with the switch off, the same check, the same result: 294 of
+295 equal, the other `variables.csv`.
