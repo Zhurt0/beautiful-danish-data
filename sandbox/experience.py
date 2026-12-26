@@ -21,12 +21,12 @@ FOLLOWS EXACTLY from what is simulated, nothing is drawn:
 
 STYLISED, that is, chosen by hand and in no table:
 - ERHVER at the end of 2007: WHO has much and who little. In each year from 1980 to 2007 the published share of people of the
-  person's sex and age was employed or unemployed (RAS1Z, RAS3), and the year's gain follows the published deciles of ATPXX of
+  person's sex and age was employed or unemployed (RAS1Z, RAS3; end of November), and the year's gain follows the published deciles of ATPXX of
   that year. A lasting score decides who (SCORE: the rank of p.perm within sex and birth cohort of COHORT years, and an own draw;
   LAST: how much of the score goes into work, and into the size of the gain; SLOW: how long good or bad luck lasts). The order of
   the sums then gets the published distribution of ERHVER of 2007, on straight lines between the deciles and up to 1,000 a year.
 - ERHVER79: the same score and the same steps for 1964 to 1979 give the order of people; nothing is published for those years,
-  so the shares are those of 1981 and the gains those of 1980. The values are the published deciles of 2008. The real register has
+  so the shares are those of 1980 and the gains those of 1980. The values are the published deciles of 2008. The real register has
   some impossible values of 16 years; here nobody has more than the years since 1964, since the year of turning 16, and since arrival.
 - The year an immigrant arrived: the published distribution of years since immigration in 2008 (RAS206, ages 16 to 66, both sexes and all
   countries together), never before the year of birth; "25 years and over" is spread evenly over OLDEST. It is used here only and is in no file.
@@ -159,8 +159,8 @@ def between(points, u):
 
 def active(y, sex, a):
     """Published share of a sex and age that is employee or unemployed in November."""
-    t = K["share"][str(max(y, 1981))]["M" if sex == 1 else "K"]
-    return t.get(str(a), 0) if y >= 1997 else t["16-19" if a < 20 else "60-66" if a >= 60 else f"{a // 5 * 5}-{a // 5 * 5 + 4}"]
+    t = K["share"][str(max(y, 1980))]["M" if sex == 1 else "K"]
+    return t.get(str(a), 0) if y >= 1996 else t["16-19" if a < 20 else "60-66" if a >= 60 else f"{a // 5 * 5}-{a // 5 * 5 + 4}"]
 
 
 GAIN = {y: [0] + d + [d[-1]] for y, d in ((int(y), d) for y, d in K["atpxx"].items())}     # deciles of ATPXX, from 0 to the highest decile

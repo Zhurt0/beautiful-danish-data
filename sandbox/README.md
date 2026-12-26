@@ -355,8 +355,9 @@ unemployed people by sex and age, the published deciles of ATP contributions, ye
 a lasting score that depends on the person's earnings potential and on chance. The hiring years of the main jobs of 2008 are drawn from
 the published ones. The sources are the tables that Statistics Denmark attaches to its pages on high-quality variables
 (`ERHVER`, `ERHVER79`, `ATPXX`, `ANSAAR`; https://www.dst.dk/da/TilSalg/data-til-forskning/generelt-om-data/dokumentation-af-data/hoejkvalitetsvariable)
-and StatBank tables RAS1Z, RAS3, RAS206 and FOLK1A (terms: https://www.dst.dk/da/presse/kildeangivelse; the figures here are our own calculations based on
-them). The ATP rates are cited from ATP's pages on virk.dk; every address is in `experience.json`.
+and StatBank tables RAS1Z, RAS3, RAS206, FOLK1A and BEF1A (terms: https://www.dst.dk/da/presse/kildeangivelse; the figures here are our own calculations based on
+them). RAS1Z and RAS3 are labelled a year late: "1995" is the end of November 1994 and the population of 1 January 1995. Here each count has the year of its November:
+RAS1Z gives 1980 to 1995 and RAS3 1996 to 2007. The ATP rates are cited from ATP's pages on virk.dk; every address is in `experience.json`.
 
 Twenty-five income variables (version 1.1) are added at the end of `IND` by `income_parts.py`, from what `fetch_income_parts.py` puts in
 `income_parts.json`. They split sums the file already has, or are worked out from them, so the sums hold to the krone:

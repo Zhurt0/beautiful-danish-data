@@ -3,8 +3,11 @@
 - The tables that Statistics Denmark attaches to its documentation of the high-quality variables of IDA: number of people, mean and
   deciles of each year, 1980 to 2011. Used here: ERHVER at the end of 2007, ERHVER79 in 2008, ATPXX in every year from 1980 to 2007,
   and the year of hiring (ANSAAR) of the main jobs of 2008. Later years are NOT stored: they are what check_additions.py tests with.
-- StatBank: the share of people who are employees or unemployed in November by sex and age (RAS1Z, 1981 to 1996, by age group;
-  RAS3, 1997 to 2007, by single year of age); how long the immigrants of 2008 have been in Denmark (RAS206); the population (FOLK1A).
+- StatBank: the share of people who are employees or unemployed in November by sex and age (RAS1Z, November 1980 to 1995, by age group;
+  RAS3, November 1996 to 2007, by single year of age); how long the immigrants of 2008 have been in Denmark (RAS206); the population (FOLK1A, BEF1A).
+  RAS1Z and RAS3 name a count after the 1 January that follows it: their "1981" is the population of 1 January 1981 and its work at the end
+  of November 1980 (Statistics Denmark's documentation of the statistic says so of the first count, and the note to RAS3 calls 2009 to 2011 "Nov. 2008 to
+  Nov. 2010"). Here every count has the year of its November, and the run stops if a table does not add up to the population of that 1 January.
 - The rates of ATP, as facts of law, typed in below with their addresses. The terms of the site virk.dk were not checked: the
   rates are cited, and no table or document is copied.
 
@@ -82,14 +85,24 @@ def main():
             if k:
                 cell = d.setdefault(y, {}).setdefault(s, {})
                 cell[a] = cell.get(a, 0) + int(n or 0)
+    # the year of the November is one less than the label, see above
     groups = {"FUN", "FAG", "UFA", "BES", "ARBL"}                          # salaried, skilled, unskilled, employees not further stated; unemployed
     for r in data("RAS1Z", **{"OMRÅDE": "000", "ARBSTIL": ["*"], "STATSB": ["*"], "ALDER": ["*"], "KØN": ["K", "M"], "Tid": [str(y) for y in range(1981, 1997)]}):
-        count(r["TID"], r["KØN"], r["ALDER"], r["ARBSTIL"] in groups, r["n"])
+        count(str(int(r["TID"]) - 1), r["KØN"], r["ALDER"], r["ARBSTIL"] in groups, r["n"])
     singles = {"TOP", "LHN", "LMN", "LGN", "ALT", "LUN", "ARBL"}           # top managers, employees at high, middle and basic level, other, not stated; unemployed
-    for r in data("RAS3", SOCIO=["*"], ALDER=["*"], KOEN=["K", "M"], Tid=[str(y) for y in range(1997, 2008)]):
-        if r["ALDER"].isdigit():
-            count(r["TID"], r["KOEN"], r["ALDER"], r["SOCIO"] in singles, r["n"])
-    share = {y: {s: {a: round(active[y][s].get(a, 0) / n, 5) for a, n in everybody[y][s].items() if n} for s in everybody[y]} for y in everybody}
+    for r in data("RAS3", SOCIO=["*"], ALDER=["*"], KOEN=["K", "M"], Tid=[str(y) for y in range(1997, 2009)]):
+        if r["ALDER"] != "TOT":
+            count(str(int(r["TID"]) - 1), r["KOEN"], r["ALDER"], r["SOCIO"] in singles, r["n"])
+    january = {"2008": people["2008K1"]}         # everybody on 1 January; BEF1A ends in 2006, FOLK1A begins in 2008, so 2007 is not compared
+    for r in data("BEF1A", **{"OMRÅDE": "000", "KOEN": ["K", "M"], "CIVILSTAND": ["*"], "ALDER": ["*"], "Tid": [str(y) for y in range(1981, 2007)]}):
+        january[r["TID"]] = january.get(r["TID"], 0) + int(r["n"] or 0)
+    assert sorted(everybody) == [str(y) for y in range(1980, 2008)], "a November from 1980 to 2007 is missing"
+    for y, n in january.items():                 # the tables of 1994 differ by one person
+        assert abs(sum(sum(d.values()) for d in everybody[str(int(y) - 1)].values()) - n) <= 1, f"the count of November {int(y) - 1} is not the population of 1 January {y}"
+    for y in range(1996, 2008):                  # the open age groups were for that sum only
+        for s in everybody[str(y)]:
+            everybody[str(y)][s] = {a: n for a, n in everybody[str(y)][s].items() if a.isdigit()}
+    share = {y: {s: {a: round(active[y][s].get(a, 0) / n, 5) for a, n in everybody[y][s].items() if n} for s in everybody[y]} for y in sorted(everybody)}
 
     names = {v["id"]: v["text"] for x in info("RAS206")["variables"] if x["id"] == "OPHTID" for v in x["values"]}
     stay = {}                                    # years since immigration: [from, to) -> immigrants aged 16 to 66, 2008, western and other countries, both sexes
@@ -99,7 +112,7 @@ def main():
         k = "0-1" if t.startswith(("under", "less", "below")) else f"{d[0]}-" if len(d) == 1 else f"{d[0]}-{d[1]}"
         stay[k] = stay.get(k, 0) + int(r["n"] or 0)
 
-    tables = {t: {"title": info(t)["text"], "url": STATBANK + t} for t in ("RAS1Z", "RAS3", "RAS206", "FOLK1A")}
+    tables = {t: {"title": info(t)["text"], "url": STATBANK + t} for t in ("RAS1Z", "RAS3", "RAS206", "FOLK1A", "BEF1A")}
     json.dump({"retrieved": datetime.date.today().isoformat(), "terms": "https://www.dst.dk/da/presse/kildeangivelse", "meaning": MEANING, "tables": tables,
                "hq": {v: {"title": titles.get(v, ""), "page": HQ + p, "table": FILE + f, "use": "in the draw" if v in HQ_PAGES else "tested only"} for v, (p, f) in {**HQ_PAGES, **TESTED}.items()},
                "population": {"2007": people["2008K1"], "2008": people["2009K1"]},
