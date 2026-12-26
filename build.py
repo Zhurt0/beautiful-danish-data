@@ -2221,7 +2221,8 @@ SB_CODE = "https://github.com/Zhurt0/beautiful-danish-data/tree/main/sandbox"
 SB_COUNT = {8: "Eight", 9: "Nine", 10: "Ten", 11: "Eleven", 12: "Twelve", 13: "Thirteen", 14: "Fourteen", 15: "Fifteen", 16: "Sixteen", 17: "Seventeen", 18: "Eighteen", 19: "Nineteen", 20: "Twenty", 21: "Twenty-one", 22: "Twenty-two", 23: "Twenty-three"}
 # The names of the two versions (English, Chinese), and what a release build leaves for this page. All of it has to be of one
 # version; sandbox/README.md, "Run it", has the commands in order.
-DM_FULL, DM_QUICK = ("Datamark 1.0", "Datamark 1.0"), ("Datamark quick", "Datamark 快速版")
+DM_FULL, DM_QUICK = ("Datamark 1.1", "Datamark 1.1"), ("Datamark quick", "Datamark 快速版")
+DM_RELEASED = None   # the day of the release, "2026-12-31": set here at the release, and nowhere else; None leaves the date off the page
 DM_FULL_N, DM_QUICK_N = 100_000, 10_000
 
 
@@ -2252,9 +2253,10 @@ SB_SMALL = {"largest": 9384, "median": 790, "under100": 3, "under500": 21, "Læs
 SB_MOVED = 92_501   # people whose KOM differs between two consecutive BEF files, BEF200712 to BEF202512, summed. The log's "moves" are only the yearly draw per household.
 SB_GEO_REPORT = "https://github.com/Zhurt0/beautiful-danish-data/blob/main/sandbox/GEO_RESULTS.md"
 SB_PLANT_REPORT = "https://github.com/Zhurt0/beautiful-danish-data/blob/main/sandbox/planted_100k/RESULTS.md"
+SB_README = "https://github.com/Zhurt0/beautiful-danish-data/blob/main/sandbox/README.md"
 SB_LIMITS = [
     "{n} registers so far. Hospital visits and housing are not there yet, and firm accounts only in outline.",
-    "Unemployment is laid over incomes that were drawn first. The totals follow the published tables, but benefit amounts are not modelled.",
+    "Unemployment is laid over incomes that were drawn first. The totals follow the published tables, but a person's benefits do not always fit the unemployment.",
     "The files start in 2008. Many papers use earlier years, and registers that ended before then, such as FAIN.",
     "Some behaviour has no published table behind it and is set by hand, for example when young adults leave home and when couples move in together.",
 ]
@@ -2285,7 +2287,7 @@ def sb_bench_death():
     a, c = r["sons"]["after_less_before_share"], r["daughters"]["after_less_before_share"]
     size = lambda v: f"{100 * abs(v):.1f}%"
     return [("parental-death", "Earnings of sons and daughters around the death of a parent",
-             zh_dyn("The death of a parent, after Jensen and Zhang (2026). Not planted. In the year of the death and the {w} after it, sons earn {a} {wa} and daughters {c} {wc} than in the {w} years before, next to people of the same sex and age who lose no parent until {w} years later (in per cent of earnings in the year before the death; standard errors {sa} and {sc} points). The files have no cause of death, so deaths of every cause count, not only the unexpected ones of the paper.",
+             zh_dyn("The death of a parent, after Jensen and Zhang (2026). Not planted. In the year of the death and the {w} after it, sons earn {a} {wa} and daughters {c} {wc} than in the {w} years before, next to people of the same sex and age who lose no parent until {w} years later (in per cent of earnings in the year before the death; standard errors {sa} and {sc} points). The design does not use the cause of death (in the files from version 1.1), so deaths of every cause count, not only the unexpected ones of the paper.",
                     {"w": r["window"], "a": size(a), "wa": hi(a)[0], "c": size(c), "wc": hi(c)[0], "sa": f"{100 * r['sons']['after_less_before_se_share']:.1f}", "sc": f"{100 * r['daughters']['after_less_before_se_share']:.1f}"},
                     {"wa": hi(a)[1], "wc": hi(c)[1]}))]
 
@@ -2530,6 +2532,8 @@ def dm_file(size, tag):
 
 def dm_mb(z):
     mb = z["bytes"] / 1e6
+    if mb < 0.1:
+        return f"{z['bytes'] / 1e3:.0f} KB"
     return f"{mb:,.0f} MB" if mb >= 10 else f"{max(mb, 0.1):.1f} MB"
 
 
@@ -2538,11 +2542,31 @@ def dm_button(size, group, en, zh):
     return f'<a class="dl-btn" href="{z["url"]}">' + zh_dyn("{what} for Stata ({mb})", {"what": en, "mb": dm_mb(z)}, {"what": zh}) + "</a>"
 
 
+def sb_new():
+    """What 1.1 adds, how far the new columns are from Denmark, and the two downloads that hold no people."""
+    v, day = SANDBOX["version"], date.fromisoformat(DM_RELEASED) if DM_RELEASED else None
+    first = zh_dyn("This is version {v}{on}. Three registers are new: causes of death (<code>DODSAASG</code>), children and their parents (<code>FTBARN</code>) and origin (<code>IEPE</code>). Ten job variables, such as work experience and year of hiring, stand at the end of <code>IDAN</code>, <code>IDAP</code> and <code>RAS</code>, and 25 income variables, such as kinds of pensions and benefits, at the end of <code>IND</code>. No value of 1.0 changed.",
+                   {"v": v, "on": f", released on {day.day} {day:%B} {day.year}" if day else ""}, {"on": f"，发布于 {day.year} 年 {day.month} 月 {day.day} 日" if day else ""})
+    tools, tables = (next(z for z in DM["common_files"] if z["name"].endswith(f"-{t}.zip")) for t in ("tools", "education-tables"))
+    # 25 of 141 and 42 of 45: sandbox/check_additions.py and check_deaths.py on this build (sandbox/README.md, "Versions")
+    return f"""    <section class="section" id="new">
+        <div class="container">
+            <h2 class="section-title">New in 1.1</h2>
+            <p class="blurb">{first}</p>
+            <p class="blurb">The new variables have the right names, types and links, but their levels are rough: of 141 tests against published numbers 25 pass, and for the causes of death 42 of 45. Use them to write code, not to learn about Denmark.</p>
+            <h3 class="sb-h3">Tools and education tables</h3>
+            <p class="blurb">{zh_dyn('Two more downloads hold no people and serve both versions. The <a href="{a}">tools</a> ({ma}) stack the yearly files in Stata and R, read the CSV files into SAS, and list the names that older code uses. The SAS programs have not been run in SAS. The <a href="{b}">education tables</a> ({mb}) give title, level, field and months of schooling for every Danish education code, as Stata and CSV files (source: Statistics Denmark, own processing).',
+                                     {"a": tools["url"], "ma": dm_mb(tools), "b": tables["url"], "mb": dm_mb(tables)})}</p>
+        </div>
+    </section>
+"""
+
+
 def sb_download():
     """Every download with its size, by group of registers, both versions."""
     def cell(size, g):
-        return "<td>" + "<br>".join(f'<a href="{z["url"]}">{lab}</a> <span class="muted">{dm_mb(z)}</span>' for lab, z in (("Stata", dm_zip(size, g)), ("CSV", dm_zip(size, g, "csv")))) + "</td>"
-    rows = "".join(f'<tr><td>{e(d["what"])}</td><td>{" ".join(f"<code>{r}</code>" for r in d["registers"])}</td>{cell("100k", g)}{cell("10k", g)}</tr>\n' for g, d in DM["groups"].items())
+        return "<td>" + "<br>".join(f'<a href="{z["url"]}">{lab}</a> <span class="muted" style="white-space: nowrap">{dm_mb(z)}</span>' for lab, z in (("Stata", dm_zip(size, g)), ("CSV", dm_zip(size, g, "csv")))) + "</td>"
+    rows = "".join(f'<tr><td style="white-space: normal">{e(d["what"])}</td><td>{" ".join(f"<code>{r}</code>" for r in d["registers"])}</td>{cell("100k", g)}{cell("10k", g)}</tr>\n' for g, d in DM["groups"].items())
     rows += f'<tr><td><b>All of the above</b></td><td></td>{cell("100k", "all")}{cell("10k", "all")}</tr>'
     base = DM["files"][0]["url"].rsplit("/", 1)[0]
     more = zh_dyn('The answer to the planted effect is kept apart: <a href="{key}">for each mother and year</a> ({mb}) and <a href="{sum}">summed up</a>. For scripts and AI assistants, <a href="{base}/manifest.json">manifest.json</a> lists what is in every file; <a href="{base}/SHA256SUMS">SHA256SUMS</a> has the checksums.',
@@ -2560,7 +2584,7 @@ def sb_download():
             <p class="blurb">Fetch only the registers you need. Every group needs the first one, the population, to add age, sex, municipality or family. Each zip unpacks into a folder of its own; put the files you use together in one folder. The CSV files do not say which version they are, so keep the two versions in separate folders.</p>
             <div class="table-wrap">
             <table class="sb-fit sb-dl">
-                <thead><tr><th>Group</th><th>Registers</th><th>Datamark 1.0</th><th>Datamark quick</th></tr></thead>
+                <thead><tr><th>Group</th><th>Registers</th><th>{DM_FULL[0]}</th><th>Datamark quick</th></tr></thead>
                 <tbody>{rows}</tbody>
             </table>
             </div>
@@ -2595,14 +2619,14 @@ def sb_planted():
     return f"""    <section class="section" id="planted">
         <div class="container">
             <h2 class="section-title">What is planted</h2>
-            <p class="blurb">One effect is in Datamark 1.0 on purpose: the child penalty of <a href="papers.html#kleven2019">Kleven, Landais and Søgaard (2019)</a>. The program lowers what a mother can earn for each child she has, and one number was set so that the long-run penalty in earnings comes out near the paper's {100 * ev['paper']:.1f}%. Datamark quick has nothing planted.</p>
+            <p class="blurb">One effect is in {DM_FULL[0]} on purpose: the child penalty of <a href="papers.html#kleven2019">Kleven, Landais and Søgaard (2019)</a>. The program lowers what a mother can earn for each child she has, and one number was set so that the long-run penalty in earnings comes out near the paper's {100 * ev['paper']:.1f}%. Datamark quick has nothing planted.</p>
             <p class="blurb">So you can test whether your code finds an effect that is known to be there. That is all it shows. The people are made up and the effect was written in: nothing in Datamark is evidence about Denmark.</p>
             <p class="blurb">The effect moves wages between women in the same five-year age group (from 80 on, one group) and leaves the total as it was. Ten years after a first birth mothers earn {-by_t[10]['percent']:.1f}% less than in the same population without the effect, and women in the year before the birth {by_t[-1]['percent']:.1f}% more. An event study reads a penalty of {100 * ev['penalty']:.1f}% (standard error {100 * ev['standard_error']:.1f}). It lies this close to the paper partly because two errors nearly cancel: with nothing planted, the same code reads {100 * ev['same_event_study_with_the_switch_off']:.1f}%.</p>
             <p class="blurb">Both versions, planted or not, also lower wages for leave, with values set by hand: in the year of every birth, and for mothers in the year after too. That is most of the reason why the drop in the birth year is too large, for fathers too.</p>
             <h3 class="sb-h3">Results of the same paper that were not aimed at</h3>
             <div class="table-wrap">
             <table class="sb-fit">
-                <thead><tr><th>Result</th><th>Paper</th><th>Allowed range</th><th>Datamark 1.0</th><th></th></tr></thead>
+                <thead><tr><th>Result</th><th>Paper</th><th>Allowed range</th><th>{DM_FULL[0]}</th><th></th></tr></thead>
                 <tbody>{rows}</tbody>
             </table>
             </div>
@@ -2965,7 +2989,7 @@ def build_sandbox():
     </section>
 """
     out += sb_firms(S) + designs
-    p_download = sb_download() + sb_planted()
+    p_download = sb_download() + sb_new() + sb_planted()
     # six lives, one table each
     sex = {1: "Man", 2: "Woman"}
     origin = {1: "Danish origin", 2: "Immigrant", 3: "Descendant"}
@@ -3111,10 +3135,13 @@ def build_sandbox():
             <p class="note">Nobody in these files exists, and results from them say nothing about Denmark. The simulation runs on published statistics and documentation, and on assumptions set by hand where nothing is published; no microdata were used.</p>
             <ul class="sb-limits">
 {"".join(f"                <li>{e(x.format(n=n_reg))}</li>" + chr(10) for x in SB_LIMITS)}            </ul>
+            <h3 class="sb-h3" id="errors">What the data are not good for</h3>
+            <p class="blurb">Errors found after 1.0 are still in 1.1, because no older value was changed, and they give wrong answers without any message. The worst five: many siblings are born too close together (7,455 of 59,938 pairs are 2 to 200 days apart); unemployment and cash benefits go to many people in steady work; people vanish from the income, job and prescription files in the year they die; homes and savings jump from year to year; and everybody reaches the state pension at 65. So do not study birth spacing, benefits, the last year of life, wealth over time or retirement here. The <a href="{SB_README}#known-errors" target="_blank" rel="noopener">README</a> has the longer list with counts.</p>
             <details class="defs sb-src">
                 <summary>Sources</summary>
                 <p class="note">{sb_src}</p>
                 <p class="note">The cancer register follows the Danish Health Data Authority's documentation of its table and its yearly reports of new cancer cases. The school grades also use figures published by the Ministry of Children and Education.</p>
+                <p class="note">The causes of death follow published numbers of Statistics Denmark, Eurostat and the Danish Health Data Authority, processed further by us. Most of the finer codes are shared out by a rule and must not be studied.</p>
             </details>
         </div>
     </section>
@@ -3149,12 +3176,12 @@ TEACHING = [
             ("Method", "An event study. For each parent, years are counted from the birth of the first child: year 0 is the year of the birth, year &minus;1 the year before. Earnings in each of these years are compared with year &minus;1, for mothers and for fathers apart, after taking out what age and the calendar year explain (equation 1, pp. 187&ndash;188). The child penalty is the gap that opens between fathers and mothers, as a share of what mothers would have earned without the child (equation 2, p. 188)."),
             ("Registers used", "<code>BEF</code>, the population register: who is whose child, dates of birth, sex. <code>IND</code>, the income register: wages of the year before tax (<code>LOENMV_13</code>)."),
             ("Not as in the paper", "The paper has all of Denmark and keeps only parents who are seen in every year from 5 before the birth to 10 after (p. 187). Datamark covers 2008 to 2025, so that rule would leave first births of three years only, too few to tell the effect of the child from age and calendar year. The exercise therefore uses every year it has for each parent. The handout lists the other differences."),
-            ("What to expect", "In Datamark 1.0, a lasting gap near the paper&rsquo;s 19.4 percent, because it was <a href=\"sandbox.html#planted\">put there on purpose</a>. Finding it says something about the code and nothing about Denmark. A box in the handout gives numbers to check the code against. Datamark quick has no child penalty put in on purpose; an estimate there can still differ from zero, by chance or because of how the program makes its people. In both versions earnings drop in the years right after a birth, because the program gives parents leave."),
+            ("What to expect", "In Datamark 1.1, a lasting gap near the paper&rsquo;s 19.4 percent, because it was <a href=\"sandbox.html#planted\">put there on purpose</a>. Finding it says something about the code and nothing about Denmark. A box in the handout gives numbers to check the code against. Datamark quick has no child penalty put in on purpose; an estimate there can still differ from zero, by chance or because of how the program makes its people. In both versions earnings drop in the years right after a birth, because the program gives parents leave."),
             ("Time", "90 minutes in class, and half a page of writing as homework."),
-            ("You need", "Stata, a first course in regression, and two downloads of Datamark 1.0: the population files and the income files, put together in one folder."),
+            ("You need", "Stata, a first course in regression, and two downloads of Datamark 1.1: the population files and the income files, put together in one folder."),
         ],
         "files": [("handout.pdf", "Handout"), ("student.do", "Stata file to complete"), ("solution.do", "Solution in Stata"), ("solution.R", "Solution in R"), ("teacher_notes.pdf", "Notes for teachers, with answers")],
-        "box": "1.0.0",
+        "box": "1.1.0",
         "groups": [("population", "Data: population", "数据：人口"), ("income", "Data: income", "数据：收入")],
     },
 ]

@@ -74,7 +74,7 @@ if (kind == "dta") {
 } else {
   n0 <- length(readLines(file.path(data, "BEF200712.csv"))) - 1
   datalabel <- if (n0 == 100000) {
-    "CSV, 100,000 people: Datamark 1.0, child penalty PLANTED"
+    "CSV, 100,000 people: Datamark 1.1, child penalty PLANTED"
   } else if (n0 == 10000) {
     "CSV, 10,000 people: Datamark quick, nothing planted"
   } else {

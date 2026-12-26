@@ -1,4 +1,4 @@
-"""Five research designs run on a sandbox population as it is. One effect is planted in Datamark 1.0 (the child penalty,
+"""Five research designs run on a sandbox population as it is. One effect is planted in Datamark 1.0 and 1.1 (the child penalty,
 sandbox/planted.json); the four other designs ask what the population shows by itself.
 
   child_penalty   earnings around the birth of a first child, mothers and fathers (Kleven, Landais and Søgaard 2019)
@@ -18,7 +18,7 @@ ADAPTED = {
     "child_penalty": "First births 1998-2025, parents aged 20-45 at the birth, each seen in 2008-2025 only (unbalanced). The paper: births 1985-2003, balanced from 5 years before to 10 after.",
     "firm_movers": "Workplace pay level = mean log hourly wage of the other workers there (2 or more main jobs). Movers: 2 years at the old workplace, then 2 at the new. The paper: all co-workers in full establishments.",
     "job_loss": "Job loss = 3 or more years at a workplace with 5 or more workers, which then closes or sheds 30% or more, and the worker leaves. Ages 24-54. The paper: 6 or more years of tenure, firms of 50 or more.",
-    "parental_death": "Every first death of a parent in the years shown, because the files have no cause of death; child aged 25-50, both parents in the files, earnings in all 11 years; next to people of the same sex and year of birth who lose no parent until 5 years later; kroner of the year. The paper: unexpected deaths 1985-2014, one matched neighbour each, 2020 kroner.",
+    "parental_death": "Every first death of a parent in the years shown, whatever its cause; child aged 25-50, both parents in the files, earnings in all 11 years; next to people of the same sex and year of birth who lose no parent until 5 years later; kroner of the year. The paper: unexpected deaths 1985-2014, one matched neighbour each, 2020 kroner.",
     "bunching": "Bins of DKK 2,500 (the paper: 1,000), 2008-2024 pooled. Top-tax base approximated: personal income less 8% labour market contribution, plus net capital income above the allowance; no pension deductions.",
 }
 

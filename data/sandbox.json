@@ -1,14 +1,14 @@
 {
  "name": "Datamark",
- "version": "1.0.0",
+ "version": "1.1.0",
  "size": "100k",
- "label": "Datamark 1.0.0, 100k, made-up: child penalty PLANTED (Kleven et al. 2019)",
+ "label": "Datamark 1.1.0, 100k, made-up: child penalty PLANTED (Kleven et al. 2019)",
  "is_planted": true,
  "plant_note": "One effect is planted in these files on purpose: a child penalty in earnings, after Kleven, Landais and Søgaard (2019), Children and Gender Inequality: Evidence from Denmark, American Economic Journal: Applied Economics 11(4): 181-209, doi:10.1257/app.20180010. Finding it says something about your code and nothing about Denmark.",
  "variant": "",
  "working_files": {
-  "dashboard": "dst-sandbox-v1.0.0-dashboard.csv",
-  "answer_key": "dst-sandbox-v1.0.0-answer-key.csv"
+  "dashboard": "dst-sandbox-v1.1.0-dashboard.csv",
+  "answer_key": "dst-sandbox-v1.1.0-answer-key.csv"
  },
  "seed": 20080101,
  "start": 100000,
@@ -17,7 +17,7 @@
   2025
  ],
  "people_ever": 117778,
- "zip_mb": 659.2,
+ "zip_mb": 717.4,
  "rows": {
   "BEF": 1901100,
   "UDDA": 1466743,
@@ -38,9 +38,12 @@
   "REAL": 423698,
   "T_TUMOR": 13896,
   "UDFK": 563230,
-  "PENSFORM": 3208942
+  "PENSFORM": 3208942,
+  "DODSAASG": 15066,
+  "FTBARN": 111758,
+  "IEPE": 117778
  },
- "n_files": 292,
+ "n_files": 295,
  "tables": {
   "FOLK1A": {
    "title": "Population at the first day of the quarter",
@@ -362,6 +365,31 @@
   "STIP": "number",
   "QPENSIALT": "number",
   "ANDOVERFORSEL": "number",
+  "QPENSNY": "number",
+  "EFTLOEN": "number",
+  "BESKST02": "text",
+  "ATPSAML": "number",
+  "SLUTBID": "number",
+  "FRADRAGBES": "number",
+  "QRENTIND": "number",
+  "AKTIEINDK": "number",
+  "RENTEINDK": "number",
+  "RENTUPRI": "number",
+  "RUDGBANK": "number",
+  "RENTUDIO": "number",
+  "QTILPENS": "number",
+  "QTJPENS": "number",
+  "QANDPENS": "number",
+  "QPENSPRI": "number",
+  "ARBLHUMV": "number",
+  "ARBLHU": "number",
+  "KONTHJ": "number",
+  "ADAGP": "number",
+  "BDAGP": "number",
+  "LIGNFRDP": "number",
+  "KAPINDKP": "number",
+  "PERINDKP": "number",
+  "QSPLINDK": "number",
   "ARBNR": "text",
   "CVRNR": "text",
   "LBNR": "text",
@@ -374,6 +402,8 @@
   "ANSDAGE_2008": "number",
   "BREDT_LOEN_BELOEB": "number",
   "BRED_TIMELOEN": "number",
+  "ANSAAR": "number",
+  "ATP_BELOEB": "number",
   "ANTNOV": "number",
   "FILIAL": "number",
   "ENDNEDL": "number",
@@ -384,6 +414,12 @@
   "SAMLET_SMALT_LOEN_BELOEB": "number",
   "PSOC_STATUS_KODE": "number",
   "SSOC_STATUS_KODE": "number",
+  "ERHVER": "number",
+  "ERHVER79": "number",
+  "ATPXX": "number",
+  "LEDIGHED_BRUTTO": "number",
+  "LEDIGHED_NETTO": "number",
+  "SAMLET_BREDT_LOEN_BELOEB": "number",
   "SOCIO13": "number",
   "DISCO08_ALLE_INDK_13": "text",
   "NACE_DB07_13": "number",
@@ -404,6 +440,8 @@
   "BOPAEL_KOM_KODE": "number",
   "ARB_BEL_KOM_KODE": "number",
   "SMALT_LOENBELOEB": "number",
+  "BREDT_LOENBELOEB": "number",
+  "HELTID_32_KODE": "number",
   "AJO_ARBNR_SENR": "text",
   "AJO_CVR_NR_FRA_PROD_JOB": "text",
   "AJO_ARB_KOMKODE": "number",
@@ -520,7 +558,18 @@
   "ANDSAEBONUSBLB": "number",
   "PF_BONUS_DST": "number",
   "PF_FORMUE": "number",
-  "PF_FORMUEX": "number"
+  "PF_FORMUEX": "number",
+  "D_DODSDATO": "date",
+  "D_STATDATO": "date",
+  "V_ALDER": "number",
+  "C_BOPKOM": "text",
+  "C_REGION": "text",
+  "C_DODTILGRUNDL_ACME": "text",
+  "C_DODSMAADE": "text",
+  "C_LISTEA": "text",
+  "C_LISTEB": "text",
+  "MOR1": "text",
+  "FAR1": "text"
  },
  "by_year": [
   {
@@ -1162,7 +1211,7 @@
     [
      "BRUTTO",
      "Skattepligtig bruttoindkomst før fradrag",
-     "Old gross income, up to 2013 only. Equal to PERINDKIALT_13 here; the real variable leaves out share income and tax-free income, which the sandbox does not separate."
+     "Old gross income, up to 2013 only. Equal to PERINDKIALT_13 here. The real variable leaves out share income and tax-free income: adding AKTIEINDK to it counts share income twice here."
     ],
     [
      "PERINDKIALT",
@@ -1223,6 +1272,131 @@
      "ANDOVERFORSEL",
      "Andre overførsler",
      "Old other transfers, up to 2013 only. Equal to OVRIG_OVERFORSEL_13 here (the real one is without the green cheque from 2010)."
+    ],
+    [
+     "QPENSNY",
+     "Folke- og førtidspension, delpension samt skattefrie tillæg til førtidspensionister.",
+     "Old-age and disability pension, up to 2013 only. Here OFFPENS_EFTERLON_13 - QEFTLON; heating support, which the documentation takes out, is not in the sandbox."
+    ],
+    [
+     "EFTLOEN",
+     "Efterløn ( fra 2009 ink.l fleksydelse)",
+     "Early retirement pay. Equal to QEFTLON here; in the real files of 2008 the two differ by flexible benefit. The ages are not the real ones: here it is for ages 60 to 64 in every year, although the age of early retirement rises for people born from 1954 on and the real one is also paid at 65 to 69. Do not study retirement ages with it."
+    ],
+    [
+     "BESKST02",
+     "Beskæftigelsesstatus fra 2002 (Indkomst/AKM)",
+     "Main source of income in the year, two characters as text, up to 2013 only. Equal to BESKST13 in AKM, whose thirteen codes and texts are the same; what changed between the two versions is not documented."
+    ],
+    [
+     "ATPSAML",
+     "Samlet ATP-bidrag i året",
+     "ATP contributions of the year at the A rate: 243.90 (2008), 270 (2009 to 2015), 284 (2016 to 2023) or 297 (from 2024) kroner for each full month behind ATPXX in IDAP, a third or two thirds of it for the shorter ones, rounded once a year. A full year is 2,927, 3,240, 3,408 or 3,564. STYLISED: everybody has the A rate, although parts of the public sector have lower ones. Not verified: whether contributions paid on benefits are in the real variable; here they are not."
+    ],
+    [
+     "SLUTBID",
+     "Samlet arbejdsmarkedsbidrag",
+     "Labour market contribution: 8 per cent of LOENMV_13 and of a positive NETOVSKUD_13, so SLUTBID / 0.08 is earnings. In a little over 1 per cent of rows it is above SKATMVIALT_13, because the sandbox's total tax is a flat rate above an allowance."
+    ],
+    [
+     "FRADRAGBES",
+     "Beskæftigelsesfradrag",
+     "Employment allowance, a deduction: the year's rate times the same earnings, at most the year's maximum (4 per cent and 12,300 kroner in 2008, 12.3 per cent and 55,600 in 2025). Without the extra allowance for single parents and before own pension contributions."
+    ],
+    [
+     "QRENTIND",
+     "Samlede skattepligtige renteindtægter fra Danmark undtagen renteindtægt i selvstændig virksomhed",
+     "Interest received. STYLISED split of FORMUEINDK_BRUTTO: for people without shares all of a positive amount, whatever they have in the bank (a loss of theirs is in AKTIEINDK); for shareholders INDESTPI times one rate a year, never more than FORMUEINDK_BRUTTO. Never negative except in 2021 and 2022, when small losses of people without shares are here. So the ratio to INDESTPI is no interest rate."
+    ],
+    [
+     "AKTIEINDK",
+     "Udbytte samt gevinst/tab på aktier og visse aktiebaserede investeringsforeningsbeviser",
+     "Share income: FORMUEINDK_BRUTTO - QRENTIND. STYLISED: other property income counts as share income. A positive amount needs shares (KURSAKT); not 0 does not mean that somebody has shares: most negative amounts are small and belong to people without shares on 31 December. Up to 2013 it is part of BRUTTO here and not in the real register: BRUTTO + AKTIEINDK counts it twice."
+    ],
+    [
+     "RENTEINDK",
+     "Samlede skattepligtige renteindtægter fra Danmark-fra 2010 ekskl. renteindtægt af pantebreve uden for depot)",
+     "Interest received with interest in a business, up to 2013 only. Equal to QRENTIND: the sandbox has no interest in a business."
+    ],
+    [
+     "RENTUPRI",
+     "Renteudgift vedrørende prioritetsgæld, ekskl. renteudgifter til udlandet, ekskl. renteudgifter i selvstændig virksomhed",
+     "Interest paid on mortgages. STYLISED split of RENTUDGPR by the person's own debts on 31 December times the published average rates: the part of OBLGAELD. It does not equal interest worked out from REAL, whose rates are set by hand."
+    ],
+    [
+     "RUDGBANK",
+     "Renteudgifter til pengeinstitutter inkl. pantebreve i depot, (ekskl. renteudgifter til studielån, boligstøttelån, renteudgifter til udlandet og renteudgifter i selvstændig virksomhed)",
+     "Interest paid to banks: the part of RENTUDGPR that goes with BANKGAELD and PANTGAELD. STYLISED, see RENTUPRI. Student loans do not exist in the sandbox."
+    ],
+    [
+     "RENTUDIO",
+     "Øvrige rentudgifter, ekskl. lempelsesberettigede renteudgifter til udlandet og renteudgift i selvstændig virksomhed",
+     "Other interest paid: all of RENTUDGPR for people without debt on 31 December, 0 for others. A remainder, not a measured kind. The three add up to RENTUDGPR."
+    ],
+    [
+     "QTILPENS",
+     "Udbetalte pensioner fra ATP (ATP, særlig og midlertidig pension)",
+     "Pension paid by ATP, a part of PRIVAT_PENSION_13, for people who have reached their state pension age (65 to 67, by date of birth) by the end of the year. The number of people and the average aim at the published ones by sex and age and miss some of them, because nobody gets more than PRIVAT_PENSION_13. STYLISED: who has it (first those with the smallest private pensions) and the spread of the amounts. Kept from year to year; from 2014 everybody with it has an ATP scheme in PENSFORM."
+    ],
+    [
+     "QTJPENS",
+     "Tjenestemandspension inkl. pension til efterladte ægtefæller og børn.",
+     "Civil servants' pension, a part of PRIVAT_PENSION_13. The number of people and the average aim at the published ones by sex and age; the average misses many of them, because nobody gets more than what ATP leaves of PRIVAT_PENSION_13 and nobody loses this pension. STYLISED: who was a civil servant, which is kept for life, and the spread of the amounts. Pensions to widows, widowers and children are not told apart."
+    ],
+    [
+     "QANDPENS",
+     "Udbetalinger fra arbejdsmarkedspensioner( ekskl.tjenestemandspensioner) og private pensioner",
+     "Labour-market and private pensions: PRIVAT_PENSION_13 - QTILPENS - QTJPENS. The remainder."
+    ],
+    [
+     "QPENSPRI",
+     "Udbetalinger fra arbejdsmarkedspensioner(ekskl.tjenestemandspension) og private pensioner fra Danmark",
+     "The same without pensions from abroad and from a former employer. Equal to QANDPENS: pensions from abroad are not simulated (immigrants have none either), and pensions from employers have no table."
+    ],
+    [
+     "ARBLHUMV",
+     "Arbejdsløshedsdagpenge og uddannelsesgodtgørelse",
+     "Unemployment insurance benefit, with training allowance: ARLEDGR_BRUTTO / 1000 times the published amount per insured full-time unemployed (214,000 kroner in 2024), at most DAGPENGE_KONTANT_13. STYLISED: who is insured, one draw a person keeps for life against the published share of the year and age group; nobody under 20, because one must be 18 to join and a member for a year. Nobody of 65 or more has it."
+    ],
+    [
+     "ARBLHU",
+     "Arbejdsløshedsdagpenge",
+     "Unemployment insurance benefit without training allowance. Equal to ARBLHUMV: the allowance has no table."
+    ],
+    [
+     "KONTHJ",
+     "Skattepligtig kontanthjælp (underhold/forsørgelse)",
+     "Taxable cash benefit, for people with status 330 in AKM and for the uninsured unemployed: the published average by sex and age times a draw, at most what ARBLHUMV leaves of DAGPENGE_KONTANT_13. Tax-free help and repayments are not separated. Nobody of 65 or more has it."
+    ],
+    [
+     "ADAGP",
+     "Syge- og barselsdagpenge udbetalt af kommunerne ekskl. udbetaling til selvstændige",
+     "Sickness and parental benefit from the municipality, not to the self-employed. Up to the age of 64 the number of people follows the published one by sex and age and the average aims at it, at most what is left of DAGPENGE_KONTANT_13; nobody of 65 or more has it here, because that sum is 0 for them (published in 2024: 1.5 per cent of those aged 65 to 69). STYLISED: who is ill; women who gave birth in the year and people with status 220 in AKM come first."
+    ],
+    [
+     "BDAGP",
+     "Syge- og barselsdagpenge udbetalt af kommunerne til selvstændige",
+     "The same for the self-employed: people whose NETOVSKUD_13 is above LOENMV_13. Nobody has both. Rare: about one adult in a thousand here; in 2025 there were 4 self-employed recipients of sickness benefit per thousand adults."
+    ],
+    [
+     "LIGNFRDP",
+     "Ligningsmæssige fradrag",
+     "All deductions in taxable income. STYLISED: FRADRAGBES times the ratio of all deductions to the employment allowance in the tax statistics of the year, so the other deductions are laid out like the employment allowance."
+    ],
+    [
+     "KAPINDKP",
+     "Skattemæssig kapitalindkomst beregnet af Skat",
+     "Capital income for tax: QRENTIND - RENTUDGPR. Business and other capital income are missing, so it is more negative than the published total."
+    ],
+    [
+     "PERINDKP",
+     "Skattemæssig personlig indkomst beregnet af Skat",
+     "Personal income for tax: PERSONINDK - SLUTBID - the rest of DAGPENGE_KONTANT_13, which counts as tax-free because it is mostly child and housing benefit. The formula is ours, from the parts in the tax statistics; pension contributions are not deducted."
+    ],
+    [
+     "QSPLINDK",
+     "Skattepligtig indkomst",
+     "Taxable income: PERINDKP + KAPINDKP - LIGNFRDP, as in the tax statistics. Share income is not in it. Deficits carried forward and the business tax scheme are missing; a few are negative."
     ]
    ]
   },
@@ -1300,6 +1474,16 @@
      "KOM",
      "Kommunekode",
      "Municipality the person lives in (not the workplace's: that is KOM in IDAS). Here the person's municipality at the end of the year, or the last one for someone who died."
+    ],
+    [
+     "ANSAAR",
+     "År for ansættelse på arbejdssted",
+     "Year the person was hired at the workplace, for the main job in November (TYPE_2008 = H); empty on the other rows. The real variable is also filled for employers (TYPE_2008 = A), whom the sandbox does not have; its self-employed (S) are people without employees. 1980 stands for 1980 or earlier. Tenure is the year of the file minus ANSAAR. From 2009 it is kept while LBNR is that of last November's main job, and is otherwise the year of the file. STYLISED before: the years in the file for 2008 are drawn from the published distribution, and nobody is hired in 2008. Statistics Denmark's list gives no years for the variable; that it exists after 2011 is not verified."
+    ],
+    [
+     "ATP_BELOEB",
+     "ATP-beløb i året",
+     "ATP contributions from the job in the year at the B rate, whole kroner: 32.40, 64.80 or 97.20 for a month with at least 39, 78 or 117 paid hours in BFL, from the month of the 16th birthday. At most 1,166. 0 for the self-employed. A person's jobs add up to ATPXX in IDAP."
     ]
    ]
   },
@@ -1399,6 +1583,36 @@
      "SSOC_STATUS_KODE",
      "Socioøkonomisk status i det sekundære job",
      "Main and further status together: 110 employee, also self-employed; 130 self-employed, also employee; 139 employee in two jobs; 900 no further status. Worked out from the person's rows in RAS (131 to 136 with a row 111; 110 with a row 137; 131 to 136 with a row 137); 120 (assisting spouse) does not occur. STYLISED: 110 goes before 139 for the few with both. Empty for children born in December."
+    ],
+    [
+     "ERHVER",
+     "Et skøn over den samlede erhvervserfaring fra 1980 (angivet i 1.000)",
+     "Work experience since 1980 in thousandths of a full-time year: 5500 is five and a half years. From 2008 it follows the person's own jobs: ATPXX / 1166.40 of a year, at most 1,000, while employee or unemployed at the end of November (PSOC_STATUS_KODE 131 to 200) and aged 17 to 66. STYLISED before: the level at the end of 2007 has the published distribution, but who has much and who little is laid out. It never falls, because nobody here leaves and returns; 0 for people who never worked."
+    ],
+    [
+     "ERHVER79",
+     "Erhvervserfaring fra 1964 til ultimo 1979 opgjort ud fra ATP-indbetalinger. Opgjort i antal år for personer født i 1921 - 1971.",
+     "Whole years of work experience from 1964 to 1979, 0 to 16; for people born in 1921 to 1971, empty for everybody else; the same in every file. Total experience is ERHVER / 1000 + ERHVER79, but set the empty values to 0 first: otherwise the sum is missing for everybody born after 1971. People born in 1964 to 1971 have 0. STYLISED: the published distribution of 2008, given in the order of the score behind ERHVER."
+    ],
+    [
+     "ATPXX",
+     "ATP omregnet til B-sats",
+     "ATP contributions for all the person's jobs in the year at the B rate, whole kroner: the sum of ATP_BELOEB in IDAN; 0 for people without. A full year of full contributions is 1,166 here; two full jobs give more. Contributions on benefits are not in it."
+    ],
+    [
+     "LEDIGHED_BRUTTO",
+     "Antal uger med bruttoledighed i året",
+     "Weeks of gross unemployment in the year, two decimals: 52 x ARLEDGR_BRUTTO / 1000. The link between the two is how papers' code reads them; Statistics Denmark's page does not state it, nor the number of decimals. STYLISED as ARLEDGR_BRUTTO is: it was drawn apart from the paid hours, so some people have many weeks here and a full year's hours, ATP and experience as well."
+    ],
+    [
+     "LEDIGHED_NETTO",
+     "Antal uger med nettoledighed i året",
+     "Weeks of unemployment without the time in activation, two decimals: 52 x ARLEDGR_NETTO / 1000."
+    ],
+    [
+     "SAMLET_BREDT_LOEN_BELOEB",
+     "Samlet bred løn i året",
+     "The person's broad wages in the year: the sum of BREDT_LOEN_BELOEB over the person's jobs in IDAN. In the real register that is the narrow wage with ATP and fringe benefits. STYLISED here: the narrow wage plus 0 to 4 per cent, drawn without ATP, so the difference can be smaller than ATPXX. Do not take the one from the other."
     ]
    ]
   },
@@ -1592,6 +1806,16 @@
      "LOENTIMER",
      "LOENTIMER",
      "Paid hours in the job in the year, equal to LOENTIMER in IDAN. Statistics Denmark's pages do not say which period the real variable covers."
+    ],
+    [
+     "BREDT_LOENBELOEB",
+     "Bredt lønbeløb",
+     "Broad wages in the job in the year, whole kroner, equal to BREDT_LOEN_BELOEB in IDAN (here LOENBELOEB is one word). STYLISED: the narrow wage plus 0 to 4 per cent, drawn without ATP. Empty for people without a job."
+    ],
+    [
+     "HELTID_32_KODE",
+     "Heltid eller deltidsbeskæftiget",
+     "On the rows of employee jobs (SOC_STATUS_KODE 131 to 138) of people who hold such a job on 30 November, the same on all of these rows: 1 full time, 0 part time. Empty for people whose only jobs ended before (138); what the real file has there is not verified. 1 if the paid hours in November in BFL of all jobs held on 30 November are at least 138.67, which is 32 a week. The monthly limit is a conversion of ours. About half are full time here, against about 71 per cent published: paid hours are too low in the sandbox (see LOENTIMER)."
     ]
    ]
   },
@@ -2307,6 +2531,117 @@
      "PF_FORMUEX",
      "Samlet pensionsformue efter skat",
      "Pension wealth of the scheme after tax: PF_FORMUE if CPSSKATKOD is 33, 44, 45, 81 or 82, otherwise 60 per cent of it, as documented. Rounded to whole kroner here."
+    ]
+   ]
+  },
+  "DODSAASG": {
+   "title": "Dødsårsagsregister",
+   "what": "Causes of death: one row per death from 2008 to 2022, one per person. One file for all years, as Statistics Denmark lists it; the real one starts in 2002 and ends in 2022, when another register (DODSAARSAGER) takes over, so the deaths of 2023 to 2025 are in DOD and not here. A few deaths of 2008 to 2022 in DOD have no row either (about 6 in 1,000, the published share of deaths whose cause is not stated): keep them as a missing cause when you merge. The order of the columns is the sandbox's own, not Statistics Denmark's: refer to variables by name",
+   "files": "DODSAASG2022",
+   "vars": [
+    [
+     "PNR",
+     "Personnummer",
+     "Person identifier. Everybody here is in DOD, and in BEF until the December before the death."
+    ],
+    [
+     "D_DODSDATO",
+     "D_DODSDATO",
+     "Date of death: DODDATO in DOD. Empty for someone who was found dead, as documented; here those are the people whose cause is R989 (found dead, cause unknown), and only they (STYLISED). Take the year from D_STATDATO."
+    ],
+    [
+     "D_STATDATO",
+     "D_STATDATO",
+     "Date of death, or the date the person was found when the date of death is not known: the date the documentation says is normally used for counts over time. Never empty; here always DODDATO in DOD."
+    ],
+    [
+     "V_ALDER",
+     "V_ALDER",
+     "Age in completed years on the day in D_STATDATO."
+    ],
+    [
+     "C_BOPKOM",
+     "C_BOPKOM",
+     "Municipality of residence, text of three digits: KOM in BEF on 31 December of the year before the death."
+    ],
+    [
+     "C_REGION",
+     "C_REGION",
+     "Region of residence, text of four digits: 1081 Nordjylland, 1082 Midtjylland, 1083 Syddanmark, 1084 Hovedstaden, 1085 Sjælland. The documentation gives the length; the list of codes is that of the register that follows (DODSAARSAGER), so not verified for this one."
+    ],
+    [
+     "C_DODTILGRUNDL_ACME",
+     "Tilgrundliggende dødsårsag ifølge ACME",
+     "The underlying cause of death, the one that statistics use: an ICD-10 code of one capital letter and three digits, with no dot and no D in front (C349, I219). R990 is a Danish code: the death certificate was not received. A category without a finer code ends in 9 (C619, I649), as documented; accidents and other external causes have a 9 by the same rule, not verified. How many die of each of the 24 groups of the A list follows StatBank table DODA1 by year, sex and age, and the B group StatBank table DODB1 by sex. The code inside a B group follows published counts only for the frequent ones; the others are shared out by rule (STYLISED), so do not study them. Who has which cause is drawn at random within year, sex and age, but a cancer death goes first to people with a tumour of that site in T_TUMOR, whose code can be another one of the site (STYLISED)."
+    ],
+    [
+     "C_DODSMAADE",
+     "Dødsmåde",
+     "Manner of death, text: 5 natural, 0 accident, 2 suicide, 1 violence, 4 not stated. It follows from the cause by the documented key. Empty for causes from Y40 on, which the key does not have; 5 for Covid-19, which is younger than the key (not verified). The codes are not those of the register before 2002, where 1 is natural death."
+    ],
+    [
+     "C_LISTEA",
+     "C_LISTEA",
+     "Group of the underlying cause, the 24 groups of the A list as the code sheet prints them: A-01 to A-24, and A-23x for Covid-19 (documented for the register that follows). A-02 is cancer, A-08 heart disease, A-10 respiratory disease. Not verified: how the real file stores them; the documentation gives a length of 2, which cannot hold them. Build your groups from C_DODTILGRUNDL_ACME."
+    ],
+    [
+     "C_LISTEB",
+     "C_LISTEB",
+     "The same in the 108 groups of the B list: B-001 to B-108, and B-107x for Covid-19. B-016 is lung cancer, B-057 ischaemic heart disease. Not verified: how the real file stores them. Build your groups from C_DODTILGRUNDL_ACME."
+    ]
+   ]
+  },
+  "FTBARN": {
+   "title": "Fertilitet - børn",
+   "what": "Children and their parents: one row per person who has a mother or a father in BEF. One file for all years, with everyone ever in BEF, whatever their age; the real register starts in 1973. Children who died before 2008 are missing, and so are immigrants, who have no parents in BEF (with a few exceptions)",
+   "files": "FTBARN2025",
+   "vars": [
+    [
+     "PNR",
+     "Personnummer",
+     "Person identifier of the child."
+    ],
+    [
+     "FOED_DAG",
+     "Fødselsdato",
+     "The child's date of birth, as in BEF. Do not study the time between births: many siblings born before 2008, and some born after, are only 2 to 200 days apart."
+    ],
+    [
+     "KOEN",
+     "Køn",
+     "The child's sex: 1 man, 2 woman, as in BEF."
+    ],
+    [
+     "MOR1",
+     "Tidligste mor",
+     "PNR of the first mother registered: MOR_ID in BEF. Nobody is adopted here, so it is the present mother too. For many adults it points to a mother who is in no other file (she died before 2008)."
+    ],
+    [
+     "FAR1",
+     "Tidligste far registreret",
+     "PNR of the first father registered: FAR_ID in BEF, with the same gaps; empty when no father is registered."
+    ]
+   ]
+  },
+  "IEPE": {
+   "title": "Indvandrere og Efterkommere",
+   "what": "Origin: one row per person ever in BEF. One file; origin never changes for a person in the sandbox, so it holds for every year",
+   "files": "IEPE2025",
+   "vars": [
+    [
+     "PNR",
+     "Personnummer",
+     "Person identifier."
+    ],
+    [
+     "IE_TYPE",
+     "Indvandrere, efterkommere , personer med dansk oprindelse",
+     "Origin: 1 Danish origin, 2 immigrant, 3 descendant. As in BEF. For people born before 2008 it can contradict their parents' origin (FTBARN), so do not derive the one from the other."
+    ],
+    [
+     "OPR_LAND",
+     "Oprindelsesland",
+     "Country of origin, Statistics Denmark's country codes; 5100 is Denmark. As in BEF."
     ]
    ]
   }
@@ -8628,7 +8963,7 @@
      "penalty": 0.3802
     }
    ],
-   "key_file": "dst-sandbox-v1.0.0-answer-key.csv",
+   "key_file": "dst-sandbox-v1.1.0-answer-key.csv",
    "key_rows": 504542,
    "checked": {
     "men": 742848,
@@ -8638,7 +8973,7 @@
   }
  },
  "stata": {
-  "files": 292,
-  "zip_mb": 667.3
+  "files": 295,
+  "zip_mb": 731.0
  }
 }

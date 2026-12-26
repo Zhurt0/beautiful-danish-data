@@ -1,10 +1,10 @@
 {
  "manifest_version": 1,
  "name": "Datamark",
- "version": "1.0.0",
+ "version": "1.1.0",
  "seed": 20080101,
  "released": null,
- "commit": "b825b0c504ed6de687ed0f38ff1599fec970bffa",
+ "commit": "373eaafdf8ba3a2152ddd0d587a5679635365413",
  "licence": null,
  "doi": null,
  "not_a_subset": true,
@@ -12,9 +12,9 @@
  "sizes": {
   "10k": {
    "name": "Datamark quick",
-   "label": "Datamark quick 1.0.0, 10k, made-up: nothing planted",
+   "label": "Datamark quick 1.1.0, 10k, made-up: nothing planted",
    "is_planted": false,
-   "plant_note": "Nothing is planted in these files: no paper's result has been built into them. The child penalty of Datamark 1.0 (the full version) is not here.",
+   "plant_note": "Nothing is planted in these files: no paper's result has been built into them. The child penalty of Datamark 1.1 (the full version) is not here.",
    "planted": [],
    "people_at_start": 10000,
    "start_year": 2007,
@@ -25,6 +25,16 @@
      "variable": "DODDATO",
      "first": "2008-01-04",
      "last": "2025-12-30"
+    },
+    "DODSAASG": {
+     "variable": "D_STATDATO",
+     "first": "2008-01-04",
+     "last": "2022-12-31"
+    },
+    "FTBARN": {
+     "variable": "FOED_DAG",
+     "first": "1908-06-15",
+     "last": "2025-12-31"
     },
     "T_TUMOR": {
      "variable": "D_DIAGNOSEDATO",
@@ -40,7 +50,7 @@
   },
   "100k": {
    "name": "Datamark",
-   "label": "Datamark 1.0.0, 100k, made-up: child penalty PLANTED (Kleven et al. 2019)",
+   "label": "Datamark 1.1.0, 100k, made-up: child penalty PLANTED (Kleven et al. 2019)",
    "is_planted": true,
    "plant_note": "One effect is planted in these files on purpose: a child penalty in earnings, after Kleven, Landais and Søgaard (2019), Children and Gender Inequality: Evidence from Denmark, American Economic Journal: Applied Economics 11(4): 181-209, doi:10.1257/app.20180010. Finding it says something about your code and nothing about Denmark.",
    "planted": [
@@ -85,6 +95,16 @@
      "first": "2008-01-01",
      "last": "2025-12-31"
     },
+    "DODSAASG": {
+     "variable": "D_STATDATO",
+     "first": "2008-01-01",
+     "last": "2022-12-31"
+    },
+    "FTBARN": {
+     "variable": "FOED_DAG",
+     "first": "1903-07-06",
+     "last": "2025-12-31"
+    },
     "T_TUMOR": {
      "variable": "D_DIAGNOSEDATO",
      "first": "2008-01-02",
@@ -100,10 +120,12 @@
  },
  "groups": {
   "population": {
-   "what": "Everyone living in the sandbox, deaths, and the lists of municipalities, education codes and variables",
+   "what": "Everyone living in the sandbox, children and their parents, origin, deaths, and the lists of municipalities, education codes and variables",
    "registers": [
     "BEF",
-    "DOD"
+    "DOD",
+    "FTBARN",
+    "IEPE"
    ],
    "requires": []
   },
@@ -160,10 +182,11 @@
    ]
   },
   "health": {
-   "what": "Prescriptions and cancer",
+   "what": "Prescriptions, cancer and causes of death",
    "registers": [
     "LMDB",
-    "T_TUMOR"
+    "T_TUMOR",
+    "DODSAASG"
    ],
    "requires": [
     "population"
@@ -508,6 +531,34 @@
     }
    }
   },
+  "DODSAASG": {
+   "group": "health",
+   "years": [
+    2022
+   ],
+   "one_file": true,
+   "variables": [
+    "PNR",
+    "D_DODSDATO",
+    "D_STATDATO",
+    "V_ALDER",
+    "C_BOPKOM",
+    "C_REGION",
+    "C_DODTILGRUNDL_ACME",
+    "C_DODSMAADE",
+    "C_LISTEA",
+    "C_LISTEB"
+   ],
+   "not_every_year": {},
+   "files": {
+    "csv": {
+     "2022": "DODSAASG2022.csv"
+    },
+    "stata": {
+     "2022": "dodsaasg2022.dta"
+    }
+   }
+  },
   "FIRM": {
    "group": "jobs",
    "years": [
@@ -585,6 +636,29 @@
     }
    }
   },
+  "FTBARN": {
+   "group": "population",
+   "years": [
+    2025
+   ],
+   "one_file": true,
+   "variables": [
+    "PNR",
+    "FOED_DAG",
+    "KOEN",
+    "MOR1",
+    "FAR1"
+   ],
+   "not_every_year": {},
+   "files": {
+    "csv": {
+     "2025": "FTBARN2025.csv"
+    },
+    "stata": {
+     "2025": "ftbarn2025.dta"
+    }
+   }
+  },
   "IDAN": {
    "group": "jobs",
    "years": [
@@ -621,7 +695,9 @@
     "ANSDAGE_2008",
     "BREDT_LOEN_BELOEB",
     "BRED_TIMELOEN",
-    "KOM"
+    "KOM",
+    "ANSAAR",
+    "ATP_BELOEB"
    ],
    "not_every_year": {},
    "files": {
@@ -695,7 +771,13 @@
     "ALDERNOV",
     "SAMLET_SMALT_LOEN_BELOEB",
     "PSOC_STATUS_KODE",
-    "SSOC_STATUS_KODE"
+    "SSOC_STATUS_KODE",
+    "ERHVER",
+    "ERHVER79",
+    "ATPXX",
+    "LEDIGHED_BRUTTO",
+    "LEDIGHED_NETTO",
+    "SAMLET_BREDT_LOEN_BELOEB"
    ],
    "not_every_year": {},
    "files": {
@@ -811,6 +893,27 @@
     }
    }
   },
+  "IEPE": {
+   "group": "population",
+   "years": [
+    2025
+   ],
+   "one_file": true,
+   "variables": [
+    "PNR",
+    "IE_TYPE",
+    "OPR_LAND"
+   ],
+   "not_every_year": {},
+   "files": {
+    "csv": {
+     "2025": "IEPE2025.csv"
+    },
+    "stata": {
+     "2025": "iepe2025.dta"
+    }
+   }
+  },
   "IND": {
    "group": "income",
    "years": [
@@ -879,7 +982,32 @@
     "QEFTLON",
     "STIP",
     "QPENSIALT",
-    "ANDOVERFORSEL"
+    "ANDOVERFORSEL",
+    "QPENSNY",
+    "EFTLOEN",
+    "BESKST02",
+    "ATPSAML",
+    "SLUTBID",
+    "FRADRAGBES",
+    "QRENTIND",
+    "AKTIEINDK",
+    "RENTEINDK",
+    "RENTUPRI",
+    "RUDGBANK",
+    "RENTUDIO",
+    "QTILPENS",
+    "QTJPENS",
+    "QANDPENS",
+    "QPENSPRI",
+    "ARBLHUMV",
+    "ARBLHU",
+    "KONTHJ",
+    "ADAGP",
+    "BDAGP",
+    "LIGNFRDP",
+    "KAPINDKP",
+    "PERINDKP",
+    "QSPLINDK"
    ],
    "not_every_year": {
     "LOENMV": [
@@ -979,6 +1107,30 @@
      2013
     ],
     "ANDOVERFORSEL": [
+     2008,
+     2009,
+     2010,
+     2011,
+     2012,
+     2013
+    ],
+    "QPENSNY": [
+     2008,
+     2009,
+     2010,
+     2011,
+     2012,
+     2013
+    ],
+    "BESKST02": [
+     2008,
+     2009,
+     2010,
+     2011,
+     2012,
+     2013
+    ],
+    "RENTEINDK": [
      2008,
      2009,
      2010,
@@ -1519,7 +1671,9 @@
     "ARB_HOVED_BRA_DB07",
     "DISCO_KODE",
     "SMALT_LOENBELOEB",
-    "LOENTIMER"
+    "LOENTIMER",
+    "BREDT_LOENBELOEB",
+    "HELTID_32_KODE"
    ],
    "not_every_year": {},
    "files": {
@@ -1790,65 +1944,69 @@
  },
  "files": [
   {
-   "name": "datamark-v1.0.0-10k-population-csv.zip",
+   "name": "datamark-v1.1.0-10k-population-csv.zip",
    "size": "10k",
    "group": "population",
    "format": "csv",
    "registers": [
     "BEF",
-    "DOD"
+    "DOD",
+    "FTBARN",
+    "IEPE"
    ],
-   "bytes": 7714567,
-   "sha256": "dc14e532aa84024b503e044d8101255f762309c69f71cc73205eba12161512df",
-   "url": "https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.0.0/datamark-v1.0.0-10k-population-csv.zip",
-   "folder": "datamark-v1.0.0-10k-population-csv",
-   "n_files": 25
+   "bytes": 7966142,
+   "sha256": "55c4a1ee5ceb29e7bff213ec9453d6315e238ea85bf3ccfe0a92788ddcfd28cc",
+   "url": "https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.1.0/datamark-v1.1.0-10k-population-csv.zip",
+   "folder": "datamark-v1.1.0-10k-population-csv",
+   "n_files": 27
   },
   {
-   "name": "datamark-v1.0.0-10k-population-stata.zip",
+   "name": "datamark-v1.1.0-10k-population-stata.zip",
    "size": "10k",
    "group": "population",
    "format": "stata",
    "registers": [
     "BEF",
-    "DOD"
+    "DOD",
+    "FTBARN",
+    "IEPE"
    ],
-   "bytes": 7362283,
-   "sha256": "420d1cb46df2768093947106f94c8c391968547f658d4e2689f85bf52cebd433",
-   "url": "https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.0.0/datamark-v1.0.0-10k-population-stata.zip",
-   "folder": "datamark-v1.0.0-10k-population-stata",
-   "n_files": 25
+   "bytes": 7613197,
+   "sha256": "1c917c827a32dd0925f6587003b8840a23f7abc59b9a5c8c4f6dc80eb5bcc5d5",
+   "url": "https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.1.0/datamark-v1.1.0-10k-population-stata.zip",
+   "folder": "datamark-v1.1.0-10k-population-stata",
+   "n_files": 27
   },
   {
-   "name": "datamark-v1.0.0-10k-income-csv.zip",
+   "name": "datamark-v1.1.0-10k-income-csv.zip",
    "size": "10k",
    "group": "income",
    "format": "csv",
    "registers": [
     "IND"
    ],
-   "bytes": 8651811,
-   "sha256": "63a8db32f8828b5585efa9180df30b49a41b326f92f1bc1256ab7de610f22451",
-   "url": "https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.0.0/datamark-v1.0.0-10k-income-csv.zip",
-   "folder": "datamark-v1.0.0-10k-income-csv",
+   "bytes": 12342447,
+   "sha256": "7b5a0fd340be3dc1acadf85f03ea302af6228f4676d3aee743c405285f5ce402",
+   "url": "https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.1.0/datamark-v1.1.0-10k-income-csv.zip",
+   "folder": "datamark-v1.1.0-10k-income-csv",
    "n_files": 19
   },
   {
-   "name": "datamark-v1.0.0-10k-income-stata.zip",
+   "name": "datamark-v1.1.0-10k-income-stata.zip",
    "size": "10k",
    "group": "income",
    "format": "stata",
    "registers": [
     "IND"
    ],
-   "bytes": 8659032,
-   "sha256": "aad92f5d5eb844da4f44eac8757c76ed23cf5a6dcee7f52be1cec2c087e04e72",
-   "url": "https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.0.0/datamark-v1.0.0-10k-income-stata.zip",
-   "folder": "datamark-v1.0.0-10k-income-stata",
+   "bytes": 12483675,
+   "sha256": "0874c729a6a905d68ac20e3ab70733ccf73f27c9da295dec6532bd51aaf2547e",
+   "url": "https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.1.0/datamark-v1.1.0-10k-income-stata.zip",
+   "folder": "datamark-v1.1.0-10k-income-stata",
    "n_files": 19
   },
   {
-   "name": "datamark-v1.0.0-10k-jobs-csv.zip",
+   "name": "datamark-v1.1.0-10k-jobs-csv.zip",
    "size": "10k",
    "group": "jobs",
    "format": "csv",
@@ -1860,14 +2018,14 @@
     "IDAS",
     "RAS"
    ],
-   "bytes": 11096016,
-   "sha256": "08942eca4177a53ae161d99806085aad26c2949b8b4b64987995f8abe3cc8a04",
-   "url": "https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.0.0/datamark-v1.0.0-10k-jobs-csv.zip",
-   "folder": "datamark-v1.0.0-10k-jobs-csv",
+   "bytes": 12991196,
+   "sha256": "d334dc776912a196f17ce83d17019dd6dae203bbdbfa0b3d6dcf6a9506ebcb4d",
+   "url": "https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.1.0/datamark-v1.1.0-10k-jobs-csv.zip",
+   "folder": "datamark-v1.1.0-10k-jobs-csv",
    "n_files": 101
   },
   {
-   "name": "datamark-v1.0.0-10k-jobs-stata.zip",
+   "name": "datamark-v1.1.0-10k-jobs-stata.zip",
    "size": "10k",
    "group": "jobs",
    "format": "stata",
@@ -1879,14 +2037,14 @@
     "IDAS",
     "RAS"
    ],
-   "bytes": 11716217,
-   "sha256": "16de48024c1f67d2c1339b595ea1bdfd90ed3928c09fabd17911a207e9097307",
-   "url": "https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.0.0/datamark-v1.0.0-10k-jobs-stata.zip",
-   "folder": "datamark-v1.0.0-10k-jobs-stata",
+   "bytes": 14020470,
+   "sha256": "dfa2976caab5ed7ca89aa17b2b5e418b287474ab92dfa2f4d01a848885b16460",
+   "url": "https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.1.0/datamark-v1.1.0-10k-jobs-stata.zip",
+   "folder": "datamark-v1.1.0-10k-jobs-stata",
    "n_files": 101
   },
   {
-   "name": "datamark-v1.0.0-10k-payroll-csv.zip",
+   "name": "datamark-v1.1.0-10k-payroll-csv.zip",
    "size": "10k",
    "group": "payroll",
    "format": "csv",
@@ -1894,27 +2052,27 @@
     "BFL"
    ],
    "bytes": 14180069,
-   "sha256": "01123840eb8535c2636d9bca265dfcbacef25bf9438ca708465c0476f643d34d",
-   "url": "https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.0.0/datamark-v1.0.0-10k-payroll-csv.zip",
-   "folder": "datamark-v1.0.0-10k-payroll-csv",
+   "sha256": "361eb32c62a4a1fa3da8da9607c74ba1fad8bf143a965c5abca73196eff72f2b",
+   "url": "https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.1.0/datamark-v1.1.0-10k-payroll-csv.zip",
+   "folder": "datamark-v1.1.0-10k-payroll-csv",
    "n_files": 19
   },
   {
-   "name": "datamark-v1.0.0-10k-payroll-stata.zip",
+   "name": "datamark-v1.1.0-10k-payroll-stata.zip",
    "size": "10k",
    "group": "payroll",
    "format": "stata",
    "registers": [
     "BFL"
    ],
-   "bytes": 15397687,
-   "sha256": "7e53a3ebf62a0a6108e52399510248fa313af5ff9a448b62e8619193ce87ef2f",
-   "url": "https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.0.0/datamark-v1.0.0-10k-payroll-stata.zip",
-   "folder": "datamark-v1.0.0-10k-payroll-stata",
+   "bytes": 15397688,
+   "sha256": "70386d732fd6420cfa833ca0a258f689fe9b4abf91efb2d38b9038eca1bb57ec",
+   "url": "https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.1.0/datamark-v1.1.0-10k-payroll-stata.zip",
+   "folder": "datamark-v1.1.0-10k-payroll-stata",
    "n_files": 19
   },
   {
-   "name": "datamark-v1.0.0-10k-education-csv.zip",
+   "name": "datamark-v1.1.0-10k-education-csv.zip",
    "size": "10k",
    "group": "education",
    "format": "csv",
@@ -1922,14 +2080,14 @@
     "UDDA",
     "UDFK"
    ],
-   "bytes": 2271361,
-   "sha256": "b574767ce3f9cd5c5171ad601efb08f192e672762e70b05b569b9e9e833c36c6",
-   "url": "https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.0.0/datamark-v1.0.0-10k-education-csv.zip",
-   "folder": "datamark-v1.0.0-10k-education-csv",
+   "bytes": 2271362,
+   "sha256": "9501ae6ec113f82e63675eb824a36e17538adedc66e15b6ac3ffef1b515e53e5",
+   "url": "https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.1.0/datamark-v1.1.0-10k-education-csv.zip",
+   "folder": "datamark-v1.1.0-10k-education-csv",
    "n_files": 20
   },
   {
-   "name": "datamark-v1.0.0-10k-education-stata.zip",
+   "name": "datamark-v1.1.0-10k-education-stata.zip",
    "size": "10k",
    "group": "education",
    "format": "stata",
@@ -1937,14 +2095,14 @@
     "UDDA",
     "UDFK"
    ],
-   "bytes": 2662966,
-   "sha256": "4773b0f5eac8775dd39940242a8a8f5584765587b82a2db6caef0dfee5be52ba",
-   "url": "https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.0.0/datamark-v1.0.0-10k-education-stata.zip",
-   "folder": "datamark-v1.0.0-10k-education-stata",
+   "bytes": 2662965,
+   "sha256": "abce5690c8977a40acb13112e011158cdc8a5bd912c46dfb9226e526cf370458",
+   "url": "https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.1.0/datamark-v1.1.0-10k-education-stata.zip",
+   "folder": "datamark-v1.1.0-10k-education-stata",
    "n_files": 20
   },
   {
-   "name": "datamark-v1.0.0-10k-wealth-csv.zip",
+   "name": "datamark-v1.1.0-10k-wealth-csv.zip",
    "size": "10k",
    "group": "wealth",
    "format": "csv",
@@ -1953,13 +2111,13 @@
     "REAL"
    ],
    "bytes": 8151027,
-   "sha256": "f3859c332925cd5f4aeaa0391486119eee96fbc900a65ef3732eb2df42775c56",
-   "url": "https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.0.0/datamark-v1.0.0-10k-wealth-csv.zip",
-   "folder": "datamark-v1.0.0-10k-wealth-csv",
+   "sha256": "3f018529139b954cba086c69dde56ce50b4f451fdd0651b1e38a7e8c1b823b16",
+   "url": "https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.1.0/datamark-v1.1.0-10k-wealth-csv.zip",
+   "folder": "datamark-v1.1.0-10k-wealth-csv",
    "n_files": 27
   },
   {
-   "name": "datamark-v1.0.0-10k-wealth-stata.zip",
+   "name": "datamark-v1.1.0-10k-wealth-stata.zip",
    "size": "10k",
    "group": "wealth",
    "format": "stata",
@@ -1968,43 +2126,45 @@
     "REAL"
    ],
    "bytes": 7974259,
-   "sha256": "3ce1a0dae63244ff2c3e707cb7cc339d2c09136cb33a9f0d44f57ed997de0c9b",
-   "url": "https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.0.0/datamark-v1.0.0-10k-wealth-stata.zip",
-   "folder": "datamark-v1.0.0-10k-wealth-stata",
+   "sha256": "8a9be7216cc8b09d5d363a280c666952ec258cd10502b62b557054c01d5e896b",
+   "url": "https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.1.0/datamark-v1.1.0-10k-wealth-stata.zip",
+   "folder": "datamark-v1.1.0-10k-wealth-stata",
    "n_files": 27
   },
   {
-   "name": "datamark-v1.0.0-10k-health-csv.zip",
+   "name": "datamark-v1.1.0-10k-health-csv.zip",
    "size": "10k",
    "group": "health",
    "format": "csv",
    "registers": [
+    "DODSAASG",
     "LMDB",
     "T_TUMOR"
    ],
-   "bytes": 12341341,
-   "sha256": "75b1ac35593c92210c074fa05d99d04d217f8abc7eb9b74da762e007f6ba3513",
-   "url": "https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.0.0/datamark-v1.0.0-10k-health-csv.zip",
-   "folder": "datamark-v1.0.0-10k-health-csv",
-   "n_files": 20
+   "bytes": 12365857,
+   "sha256": "f890f2c4e4f0fade3e9c4efabf9270272abe209107899c8646c66f2b56007208",
+   "url": "https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.1.0/datamark-v1.1.0-10k-health-csv.zip",
+   "folder": "datamark-v1.1.0-10k-health-csv",
+   "n_files": 21
   },
   {
-   "name": "datamark-v1.0.0-10k-health-stata.zip",
+   "name": "datamark-v1.1.0-10k-health-stata.zip",
    "size": "10k",
    "group": "health",
    "format": "stata",
    "registers": [
+    "DODSAASG",
     "LMDB",
     "T_TUMOR"
    ],
-   "bytes": 11499174,
-   "sha256": "3eb4ded88fd21ef5cb839baf37c1b16bba075078d907ece6f2dd0cff5379e0ab",
-   "url": "https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.0.0/datamark-v1.0.0-10k-health-stata.zip",
-   "folder": "datamark-v1.0.0-10k-health-stata",
-   "n_files": 20
+   "bytes": 11525657,
+   "sha256": "7367db6fa6beadbd657768eea844348b693ce543f15829798b25e51b69bb11ae",
+   "url": "https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.1.0/datamark-v1.1.0-10k-health-stata.zip",
+   "folder": "datamark-v1.1.0-10k-health-stata",
+   "n_files": 21
   },
   {
-   "name": "datamark-v1.0.0-10k-crime-csv.zip",
+   "name": "datamark-v1.1.0-10k-crime-csv.zip",
    "size": "10k",
    "group": "crime",
    "format": "csv",
@@ -2015,13 +2175,13 @@
     "KRSI"
    ],
    "bytes": 447136,
-   "sha256": "6820cdff4a771c36568b53d058d3f145a450aee5a7c9a98c534f0a5b5f4630de",
-   "url": "https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.0.0/datamark-v1.0.0-10k-crime-csv.zip",
-   "folder": "datamark-v1.0.0-10k-crime-csv",
+   "sha256": "7fac44f13bb5ffc8cfd4f342160e3d0c1e965f640193a49ec776f157bedd8711",
+   "url": "https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.1.0/datamark-v1.1.0-10k-crime-csv.zip",
+   "folder": "datamark-v1.1.0-10k-crime-csv",
    "n_files": 73
   },
   {
-   "name": "datamark-v1.0.0-10k-crime-stata.zip",
+   "name": "datamark-v1.1.0-10k-crime-stata.zip",
    "size": "10k",
    "group": "crime",
    "format": "stata",
@@ -2031,14 +2191,14 @@
     "KRKO",
     "KRSI"
    ],
-   "bytes": 502150,
-   "sha256": "0343dbdda0689103309a15b63dd613259b575f3c857354ef585d0d13245ced4b",
-   "url": "https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.0.0/datamark-v1.0.0-10k-crime-stata.zip",
-   "folder": "datamark-v1.0.0-10k-crime-stata",
+   "bytes": 502148,
+   "sha256": "773f12b7d39d5a7098e26d716e0444985670a869538c01ac815192d878edbb42",
+   "url": "https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.1.0/datamark-v1.1.0-10k-crime-stata.zip",
+   "folder": "datamark-v1.1.0-10k-crime-stata",
    "n_files": 73
   },
   {
-   "name": "datamark-v1.0.0-10k-all-csv.zip",
+   "name": "datamark-v1.1.0-10k-all-csv.zip",
    "size": "10k",
    "group": "all",
    "format": "csv",
@@ -2047,10 +2207,13 @@
     "BEF",
     "BFL",
     "DOD",
+    "DODSAASG",
     "FIRM",
+    "FTBARN",
     "IDAN",
     "IDAP",
     "IDAS",
+    "IEPE",
     "IND",
     "KRAF",
     "KRAN",
@@ -2064,14 +2227,14 @@
     "UDDA",
     "UDFK"
    ],
-   "bytes": 64847148,
-   "sha256": "0f96885c970969c5b5a7bb652b5d4006c6fd0a7bec8c99eea69f4da750fc2cd5",
-   "url": "https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.0.0/datamark-v1.0.0-10k-all-csv.zip",
-   "folder": "datamark-v1.0.0-10k-all-csv",
-   "n_files": 297
+   "bytes": 70708983,
+   "sha256": "76746b0eee277443c4be427c396644199a563a99309a3a74483608007ec3db63",
+   "url": "https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.1.0/datamark-v1.1.0-10k-all-csv.zip",
+   "folder": "datamark-v1.1.0-10k-all-csv",
+   "n_files": 300
   },
   {
-   "name": "datamark-v1.0.0-10k-all-stata.zip",
+   "name": "datamark-v1.1.0-10k-all-stata.zip",
    "size": "10k",
    "group": "all",
    "format": "stata",
@@ -2080,10 +2243,13 @@
     "BEF",
     "BFL",
     "DOD",
+    "DODSAASG",
     "FIRM",
+    "FTBARN",
     "IDAN",
     "IDAP",
     "IDAS",
+    "IEPE",
     "IND",
     "KRAF",
     "KRAN",
@@ -2097,72 +2263,76 @@
     "UDDA",
     "UDFK"
    ],
-   "bytes": 65767906,
-   "sha256": "3963ea2f191f1cfbafe830826593224aa25f4f7f49a4fb1f8ece61aa8b4f07c8",
-   "url": "https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.0.0/datamark-v1.0.0-10k-all-stata.zip",
-   "folder": "datamark-v1.0.0-10k-all-stata",
-   "n_files": 297
+   "bytes": 72174121,
+   "sha256": "e6913f62d51c1949be13123c4bd74f56b421a7af38e90a02b1a585a0445f4474",
+   "url": "https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.1.0/datamark-v1.1.0-10k-all-stata.zip",
+   "folder": "datamark-v1.1.0-10k-all-stata",
+   "n_files": 300
   },
   {
-   "name": "datamark-v1.0.0-100k-population-csv.zip",
+   "name": "datamark-v1.1.0-100k-population-csv.zip",
    "size": "100k",
    "group": "population",
    "format": "csv",
    "registers": [
     "BEF",
-    "DOD"
+    "DOD",
+    "FTBARN",
+    "IEPE"
    ],
-   "bytes": 80494142,
-   "sha256": "9fbe07d42100b7d6cb60e24058874dc29ec45f489ce0697e5f52db42a7e75597",
-   "url": "https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.0.0/datamark-v1.0.0-100k-population-csv.zip",
-   "folder": "datamark-v1.0.0-100k-population-csv",
-   "n_files": 25
+   "bytes": 82931270,
+   "sha256": "d04ba5e5179880bc6d6b7f1ec448f03b38ff99c2729579fc40ddbd6a893ff580",
+   "url": "https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.1.0/datamark-v1.1.0-100k-population-csv.zip",
+   "folder": "datamark-v1.1.0-100k-population-csv",
+   "n_files": 27
   },
   {
-   "name": "datamark-v1.0.0-100k-population-stata.zip",
+   "name": "datamark-v1.1.0-100k-population-stata.zip",
    "size": "100k",
    "group": "population",
    "format": "stata",
    "registers": [
     "BEF",
-    "DOD"
+    "DOD",
+    "FTBARN",
+    "IEPE"
    ],
-   "bytes": 76910261,
-   "sha256": "8ac41191baf0a5c49045bdda154b8ca03561abd2dd424a07d1f013b2b254528f",
-   "url": "https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.0.0/datamark-v1.0.0-100k-population-stata.zip",
-   "folder": "datamark-v1.0.0-100k-population-stata",
-   "n_files": 25
+   "bytes": 79321511,
+   "sha256": "d0814949bbef874a8f1d5e49ab33a47d333fb9753b2b3f67ae5b471cb01c1bf5",
+   "url": "https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.1.0/datamark-v1.1.0-100k-population-stata.zip",
+   "folder": "datamark-v1.1.0-100k-population-stata",
+   "n_files": 27
   },
   {
-   "name": "datamark-v1.0.0-100k-income-csv.zip",
+   "name": "datamark-v1.1.0-100k-income-csv.zip",
    "size": "100k",
    "group": "income",
    "format": "csv",
    "registers": [
     "IND"
    ],
-   "bytes": 86183723,
-   "sha256": "59a5dfd64d7eed527c160be8155784bde9213df06a5043206f40b249ea3e568a",
-   "url": "https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.0.0/datamark-v1.0.0-100k-income-csv.zip",
-   "folder": "datamark-v1.0.0-100k-income-csv",
+   "bytes": 123038572,
+   "sha256": "1386857ae1f663143c018a9fd41f8d68abf2677c58a0fe46f85cb7049ca3c2ab",
+   "url": "https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.1.0/datamark-v1.1.0-100k-income-csv.zip",
+   "folder": "datamark-v1.1.0-100k-income-csv",
    "n_files": 19
   },
   {
-   "name": "datamark-v1.0.0-100k-income-stata.zip",
+   "name": "datamark-v1.1.0-100k-income-stata.zip",
    "size": "100k",
    "group": "income",
    "format": "stata",
    "registers": [
     "IND"
    ],
-   "bytes": 86269509,
-   "sha256": "51574d98b89eb7ccf730a0d54af4ded94991028b94b9306b598ccb76a477d3b2",
-   "url": "https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.0.0/datamark-v1.0.0-100k-income-stata.zip",
-   "folder": "datamark-v1.0.0-100k-income-stata",
+   "bytes": 124299272,
+   "sha256": "5638744dc85124e55fe59456c61a19b3ce52f3dcd09856a5f1dbf3e5ca758189",
+   "url": "https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.1.0/datamark-v1.1.0-100k-income-stata.zip",
+   "folder": "datamark-v1.1.0-100k-income-stata",
    "n_files": 19
   },
   {
-   "name": "datamark-v1.0.0-100k-jobs-csv.zip",
+   "name": "datamark-v1.1.0-100k-jobs-csv.zip",
    "size": "100k",
    "group": "jobs",
    "format": "csv",
@@ -2174,14 +2344,14 @@
     "IDAS",
     "RAS"
    ],
-   "bytes": 117457853,
-   "sha256": "36e4e384f92b76a9674987a959eed4fa2e76173b385bfa3b60fbb3e7eaeba1ee",
-   "url": "https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.0.0/datamark-v1.0.0-100k-jobs-csv.zip",
-   "folder": "datamark-v1.0.0-100k-jobs-csv",
+   "bytes": 136181979,
+   "sha256": "25c709e4f7eee298109facb66d21c8e412b473cc32008acef8654bcf3a116c70",
+   "url": "https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.1.0/datamark-v1.1.0-100k-jobs-csv.zip",
+   "folder": "datamark-v1.1.0-100k-jobs-csv",
    "n_files": 101
   },
   {
-   "name": "datamark-v1.0.0-100k-jobs-stata.zip",
+   "name": "datamark-v1.1.0-100k-jobs-stata.zip",
    "size": "100k",
    "group": "jobs",
    "format": "stata",
@@ -2193,14 +2363,14 @@
     "IDAS",
     "RAS"
    ],
-   "bytes": 123580863,
-   "sha256": "0ad1114b5e73db0b3a5c755a80dfb91f561aa8249960b18345a82cccc219322a",
-   "url": "https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.0.0/datamark-v1.0.0-100k-jobs-stata.zip",
-   "folder": "datamark-v1.0.0-100k-jobs-stata",
+   "bytes": 146548251,
+   "sha256": "a51100f1495275aa69f85a368d1689795a528881a908534eac717c5d7571e542",
+   "url": "https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.1.0/datamark-v1.1.0-100k-jobs-stata.zip",
+   "folder": "datamark-v1.1.0-100k-jobs-stata",
    "n_files": 101
   },
   {
-   "name": "datamark-v1.0.0-100k-payroll-csv.zip",
+   "name": "datamark-v1.1.0-100k-payroll-csv.zip",
    "size": "100k",
    "group": "payroll",
    "format": "csv",
@@ -2208,13 +2378,13 @@
     "BFL"
    ],
    "bytes": 142692222,
-   "sha256": "68b475d6aa481c8f2c8074c17a1146c28f0a2b5c092a025a905271d0992ef53e",
-   "url": "https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.0.0/datamark-v1.0.0-100k-payroll-csv.zip",
-   "folder": "datamark-v1.0.0-100k-payroll-csv",
+   "sha256": "ede4d6a61195db08d542fe85a2ba6d927b4f7b4727ff7992858715a4f7546058",
+   "url": "https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.1.0/datamark-v1.1.0-100k-payroll-csv.zip",
+   "folder": "datamark-v1.1.0-100k-payroll-csv",
    "n_files": 19
   },
   {
-   "name": "datamark-v1.0.0-100k-payroll-stata.zip",
+   "name": "datamark-v1.1.0-100k-payroll-stata.zip",
    "size": "100k",
    "group": "payroll",
    "format": "stata",
@@ -2222,13 +2392,13 @@
     "BFL"
    ],
    "bytes": 154768473,
-   "sha256": "fb56da40bcf653a8f44293343e3b6ec9bc81be1fa3b5891af85ffb841fa78fc1",
-   "url": "https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.0.0/datamark-v1.0.0-100k-payroll-stata.zip",
-   "folder": "datamark-v1.0.0-100k-payroll-stata",
+   "sha256": "c988b86e7ab9577a4cb1a54e3331801c8185731a6c75c4489ed67c6b8e1d8277",
+   "url": "https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.1.0/datamark-v1.1.0-100k-payroll-stata.zip",
+   "folder": "datamark-v1.1.0-100k-payroll-stata",
    "n_files": 19
   },
   {
-   "name": "datamark-v1.0.0-100k-education-csv.zip",
+   "name": "datamark-v1.1.0-100k-education-csv.zip",
    "size": "100k",
    "group": "education",
    "format": "csv",
@@ -2237,13 +2407,13 @@
     "UDFK"
    ],
    "bytes": 22509554,
-   "sha256": "db731113e44349cf97f040e7392dddecb96681f4a3fdb97ac4c02e01cf097b20",
-   "url": "https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.0.0/datamark-v1.0.0-100k-education-csv.zip",
-   "folder": "datamark-v1.0.0-100k-education-csv",
+   "sha256": "7f5b0d26bfec6836b87aac0a10fee898e4db760d6025c056ae3890cffcd8f8dc",
+   "url": "https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.1.0/datamark-v1.1.0-100k-education-csv.zip",
+   "folder": "datamark-v1.1.0-100k-education-csv",
    "n_files": 20
   },
   {
-   "name": "datamark-v1.0.0-100k-education-stata.zip",
+   "name": "datamark-v1.1.0-100k-education-stata.zip",
    "size": "100k",
    "group": "education",
    "format": "stata",
@@ -2251,14 +2421,14 @@
     "UDDA",
     "UDFK"
    ],
-   "bytes": 26290209,
-   "sha256": "6a86616cd04544fbe6b41d40f38d92a352ed6d43d7679b9abe9f3f346fcce68d",
-   "url": "https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.0.0/datamark-v1.0.0-100k-education-stata.zip",
-   "folder": "datamark-v1.0.0-100k-education-stata",
+   "bytes": 26290210,
+   "sha256": "885f7a85563284dd2bd067c122da44af303ba8947b0430e374357a78b7d4c322",
+   "url": "https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.1.0/datamark-v1.1.0-100k-education-stata.zip",
+   "folder": "datamark-v1.1.0-100k-education-stata",
    "n_files": 20
   },
   {
-   "name": "datamark-v1.0.0-100k-wealth-csv.zip",
+   "name": "datamark-v1.1.0-100k-wealth-csv.zip",
    "size": "100k",
    "group": "wealth",
    "format": "csv",
@@ -2267,13 +2437,13 @@
     "REAL"
    ],
    "bytes": 81345501,
-   "sha256": "f515c489d268e6017ec8d7c227d3ef23110b2e8e0a8412a65398d07168ca29d6",
-   "url": "https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.0.0/datamark-v1.0.0-100k-wealth-csv.zip",
-   "folder": "datamark-v1.0.0-100k-wealth-csv",
+   "sha256": "e471c4a9f0af99b8d1643ebed4a3001b605f3744d7eb44c5d6dc0cf499c98b8f",
+   "url": "https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.1.0/datamark-v1.1.0-100k-wealth-csv.zip",
+   "folder": "datamark-v1.1.0-100k-wealth-csv",
    "n_files": 27
   },
   {
-   "name": "datamark-v1.0.0-100k-wealth-stata.zip",
+   "name": "datamark-v1.1.0-100k-wealth-stata.zip",
    "size": "100k",
    "group": "wealth",
    "format": "stata",
@@ -2282,43 +2452,45 @@
     "REAL"
    ],
    "bytes": 79570712,
-   "sha256": "9cc8a8a337fc0cfc566beb81e2f8c8be05287696fb5d8055d82063733a8dbaad",
-   "url": "https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.0.0/datamark-v1.0.0-100k-wealth-stata.zip",
-   "folder": "datamark-v1.0.0-100k-wealth-stata",
+   "sha256": "87cf827eb068da12760a095b643eb9a23d2a75a17ad7f9651905e9315cb8cdd8",
+   "url": "https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.1.0/datamark-v1.1.0-100k-wealth-stata.zip",
+   "folder": "datamark-v1.1.0-100k-wealth-stata",
    "n_files": 27
   },
   {
-   "name": "datamark-v1.0.0-100k-health-csv.zip",
+   "name": "datamark-v1.1.0-100k-health-csv.zip",
    "size": "100k",
    "group": "health",
    "format": "csv",
    "registers": [
+    "DODSAASG",
     "LMDB",
     "T_TUMOR"
    ],
-   "bytes": 124532833,
-   "sha256": "d2daa021a83362300cafe1f0a4348e60675e07a56af2a912fba58172fc5a51d9",
-   "url": "https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.0.0/datamark-v1.0.0-100k-health-csv.zip",
-   "folder": "datamark-v1.0.0-100k-health-csv",
-   "n_files": 20
+   "bytes": 124767294,
+   "sha256": "e0a8132b06c5ff94a2d3e53ccf73d10d7b6ce217f88538bed7de26e3b5768cfc",
+   "url": "https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.1.0/datamark-v1.1.0-100k-health-csv.zip",
+   "folder": "datamark-v1.1.0-100k-health-csv",
+   "n_files": 21
   },
   {
-   "name": "datamark-v1.0.0-100k-health-stata.zip",
+   "name": "datamark-v1.1.0-100k-health-stata.zip",
    "size": "100k",
    "group": "health",
    "format": "stata",
    "registers": [
+    "DODSAASG",
     "LMDB",
     "T_TUMOR"
    ],
-   "bytes": 115860349,
-   "sha256": "f93ee43f58071204a2129b9154e6439514f1104c887111a327d0607b8b86a1c0",
-   "url": "https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.0.0/datamark-v1.0.0-100k-health-stata.zip",
-   "folder": "datamark-v1.0.0-100k-health-stata",
-   "n_files": 20
+   "bytes": 116109220,
+   "sha256": "96145895cae0579b30cb4e475e64e29617e85bad398b4f9cbece69dfa87845d6",
+   "url": "https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.1.0/datamark-v1.1.0-100k-health-stata.zip",
+   "folder": "datamark-v1.1.0-100k-health-stata",
+   "n_files": 21
   },
   {
-   "name": "datamark-v1.0.0-100k-crime-csv.zip",
+   "name": "datamark-v1.1.0-100k-crime-csv.zip",
    "size": "100k",
    "group": "crime",
    "format": "csv",
@@ -2329,13 +2501,13 @@
     "KRSI"
    ],
    "bytes": 3985963,
-   "sha256": "3d9e4cd4a9ed72c4f808e5b04fa1a36f6775e37cc7dd0d36d08a20089187e2ab",
-   "url": "https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.0.0/datamark-v1.0.0-100k-crime-csv.zip",
-   "folder": "datamark-v1.0.0-100k-crime-csv",
+   "sha256": "dcb5c6d485893a27da7b51de1c37782008d1377fbe69c6f40567bf7123a5e0b1",
+   "url": "https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.1.0/datamark-v1.1.0-100k-crime-csv.zip",
+   "folder": "datamark-v1.1.0-100k-crime-csv",
    "n_files": 73
   },
   {
-   "name": "datamark-v1.0.0-100k-crime-stata.zip",
+   "name": "datamark-v1.1.0-100k-crime-stata.zip",
    "size": "100k",
    "group": "crime",
    "format": "stata",
@@ -2346,13 +2518,13 @@
     "KRSI"
    ],
    "bytes": 4095964,
-   "sha256": "a2f034222034ce97dfce64326e263236324b7467d05ca08279d3931816d1f795",
-   "url": "https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.0.0/datamark-v1.0.0-100k-crime-stata.zip",
-   "folder": "datamark-v1.0.0-100k-crime-stata",
+   "sha256": "0aa1f73958ad2e7a1462cf658500cd5c143871f05ddd4942a92c2584afd75397",
+   "url": "https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.1.0/datamark-v1.1.0-100k-crime-stata.zip",
+   "folder": "datamark-v1.1.0-100k-crime-stata",
    "n_files": 73
   },
   {
-   "name": "datamark-v1.0.0-100k-all-csv.zip",
+   "name": "datamark-v1.1.0-100k-all-csv.zip",
    "size": "100k",
    "group": "all",
    "format": "csv",
@@ -2361,10 +2533,13 @@
     "BEF",
     "BFL",
     "DOD",
+    "DODSAASG",
     "FIRM",
+    "FTBARN",
     "IDAN",
     "IDAP",
     "IDAS",
+    "IEPE",
     "IND",
     "KRAF",
     "KRAN",
@@ -2378,14 +2553,14 @@
     "UDDA",
     "UDFK"
    ],
-   "bytes": 659194739,
-   "sha256": "66d26eb371f08a664dda26cb9600cb167017212436e6d623260d97c57201ca3e",
-   "url": "https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.0.0/datamark-v1.0.0-100k-all-csv.zip",
-   "folder": "datamark-v1.0.0-100k-all-csv",
-   "n_files": 297
+   "bytes": 717445233,
+   "sha256": "24d8d773f4a3719459e25b298c8de4a84d1c4c5889a8f68102a23dccf5460cc8",
+   "url": "https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.1.0/datamark-v1.1.0-100k-all-csv.zip",
+   "folder": "datamark-v1.1.0-100k-all-csv",
+   "n_files": 300
   },
   {
-   "name": "datamark-v1.0.0-100k-all-stata.zip",
+   "name": "datamark-v1.1.0-100k-all-stata.zip",
    "size": "100k",
    "group": "all",
    "format": "stata",
@@ -2394,10 +2569,13 @@
     "BEF",
     "BFL",
     "DOD",
+    "DODSAASG",
     "FIRM",
+    "FTBARN",
     "IDAN",
     "IDAP",
     "IDAS",
+    "IEPE",
     "IND",
     "KRAF",
     "KRAN",
@@ -2411,45 +2589,65 @@
     "UDDA",
     "UDFK"
    ],
-   "bytes": 667339622,
-   "sha256": "a1af0ee9d6a9374402c2aa19ad438b9ac7dc9f20dae324ff0b38fb4a856831f2",
-   "url": "https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.0.0/datamark-v1.0.0-100k-all-stata.zip",
-   "folder": "datamark-v1.0.0-100k-all-stata",
-   "n_files": 297
+   "bytes": 730996828,
+   "sha256": "a61e80b20f85ea67e7b24ab25b094d118e29bcaeac43e1b4f0ebc3221d13da24",
+   "url": "https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.1.0/datamark-v1.1.0-100k-all-stata.zip",
+   "folder": "datamark-v1.1.0-100k-all-stata",
+   "n_files": 300
   }
  ],
  "other_files": [
   {
-   "name": "datamark-v1.0.0-10k-dashboard.csv",
+   "name": "datamark-v1.1.0-10k-dashboard.csv",
    "size": "10k",
    "what": "Yearly rates for this version and for Denmark, by group of municipalities and by region",
    "bytes": 111681,
    "sha256": "5ff7fa2a243874147cf476108779c5904007e830f51061740b3ab6005ad8eb57",
-   "url": "https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.0.0/datamark-v1.0.0-10k-dashboard.csv"
+   "url": "https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.1.0/datamark-v1.1.0-10k-dashboard.csv"
   },
   {
-   "name": "datamark-v1.0.0-100k-answer-key.csv",
+   "name": "datamark-v1.1.0-100k-answer-key.csv",
    "size": "100k",
    "what": "The answer key: for each mother and year, her wages (LOENMV_13) and the wages she would have if she alone did not carry the planted effect (LOENMV_13_WITHOUT_HER_LOAD); FIRST_BIRTH is the year of her first child, CHILDREN how many she has. It holds every mother in the income files. The gap of 0.1933 in the summary is for first births in 2008 to 2015, 10 years on",
    "bytes": 16526110,
    "sha256": "cfa60a278533ab49de88feab9c44efded736889924288917df591b949dcc18b6",
-   "url": "https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.0.0/datamark-v1.0.0-100k-answer-key.csv"
+   "url": "https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.1.0/datamark-v1.1.0-100k-answer-key.csv"
   },
   {
-   "name": "datamark-v1.0.0-100k-dashboard.csv",
+   "name": "datamark-v1.1.0-100k-dashboard.csv",
    "size": "100k",
    "what": "Yearly rates for this version and for Denmark, by group of municipalities and by region",
    "bytes": 111684,
    "sha256": "a3815d2d85e87084e64e30d61a0258454a6fa254fdc32afe1edefa9f93ab6996",
-   "url": "https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.0.0/datamark-v1.0.0-100k-dashboard.csv"
+   "url": "https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.1.0/datamark-v1.1.0-100k-dashboard.csv"
   },
   {
-   "name": "datamark-v1.0.0-100k-planted_child_penalty.csv",
+   "name": "datamark-v1.1.0-100k-planted_child_penalty.csv",
    "size": "100k",
    "what": "The answer key summed up by years since the first child, for mothers with a first birth in 2008 to 2015. earnings_penalty is what they earn less, as a share of what they would earn if each alone did not carry the effect; it is not a loss against a population without the effect",
    "bytes": 644,
    "sha256": "e22f05413f1e1728091c1abc81993dc44c882419f4272f100152836aac372607",
-   "url": "https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.0.0/datamark-v1.0.0-100k-planted_child_penalty.csv"
+   "url": "https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.1.0/datamark-v1.1.0-100k-planted_child_penalty.csv"
+  }
+ ],
+ "common_files": [
+  {
+   "name": "datamark-v1.1.0-tools.zip",
+   "what": "Scripts that stack the yearly files in Stata and R, a program that reads the CSV files into SAS (not run in SAS), and a list of the names older code uses",
+   "bytes": 18570,
+   "sha256": "0540e777ae0f8aa91326c879d5d45152d09a53648c7104df162d6d3e397b52f7",
+   "url": "https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.1.0/datamark-v1.1.0-tools.zip",
+   "folder": "datamark-v1.1.0-tools",
+   "n_files": 6
+  },
+  {
+   "name": "datamark-v1.1.0-education-tables.zip",
+   "what": "Lookup tables for the Danish education codes: titles, levels, fields and months of schooling, for all codes. Source: Statistics Denmark, own processing",
+   "bytes": 5712562,
+   "sha256": "a5e4ef67730f80d6108ea7a2e6e4591009358afa66f1cab1f4581c168e362f1b",
+   "url": "https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.1.0/datamark-v1.1.0-education-tables.zip",
+   "folder": "datamark-v1.1.0-education-tables",
+   "n_files": 288
   }
  ],
  "note": "A short copy of the release's manifest.json, made by sandbox/package.py --page-copy: the contents of the zips and the people by municipality are left out."

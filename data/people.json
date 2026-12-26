@@ -1,6 +1,6 @@
 {
  "made_by": "sandbox/people.py",
- "build": "Datamark 1.0",
+ "build": "Datamark 1.1",
  "people_at_start": 100000,
  "years": [
   2008,

@@ -39,7 +39,7 @@
                 <h2 class="hero-title sb-name" translate="no"><em>Data</em>mark</h2>
                 <p class="sb-sub">本地编写，合成数据上测试，到 DST 运行。</p>
                 <p class="hero-lead"><b>Datamark 是你写出第一版代码的地方。</b>真实的登记库只能在丹麦统计局的研究服务器上打开，所以 Datamark 虚构了 100,000 个人，按丹麦真实人口的比例分布在全部 98 个市镇，从 2008 年生活到 2025 年，写成文件，数据集名称、变量名和代码都是真实的。在这里编写和测试代码，可以自己写，也可以让 AI 助手帮忙，然后把代码带到研究服务器上，在真实数据上运行。</p>
-                <p class="dl"><a class="dl-btn" href="https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.0.0/datamark-v1.0.0-100k-all-stata.zip">Datamark 1.0，Stata 版（667 MB）</a></p>
+                <p class="dl"><a class="dl-btn" href="https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.1.0/datamark-v1.1.0-100k-all-stata.zip">Datamark 1.1，Stata 版（731 MB）</a></p>
             </div>
             <div class="sb-town">
                 <div class="sb-switch"><button type="button" data-v="pop" aria-pressed="false">人口</button><button type="button" data-v="map" aria-pressed="true">地图</button></div>
@@ -197,15 +197,15 @@
     <section class="section" id="designs">
         <div class="container">
             <h2 class="section-title">三个研究设计，其中一个效应是植入的</h2>
-            <p class="blurb">我们在 Datamark 1.0 上运行了三个来自已发表论文的研究设计。第一个应当找到植入的效应。另外两个没有植入任何效应：它们显示的是偶然，或者是人口生成方式的副作用。图中文字为英文。</p>
+            <p class="blurb">我们在 Datamark 1.1 上运行了三个来自已发表论文的研究设计。第一个应当找到植入的效应。另外两个没有植入任何效应：它们显示的是偶然，或者是人口生成方式的副作用。图中文字为英文。</p>
             <div class="sb-bench">
                 <figure><a href="../../files/sandbox/benchmark-child-penalty.png"><img src="../../files/sandbox/benchmark-child-penalty.png" width="1170" height="754" loading="lazy" alt="第一个孩子出生前后父母的劳动收入"></a><figcaption>第一个孩子。植入的效应，依据 Kleven、Landais 和 Søgaard（2019）。十年后父亲与母亲之间的差距是 19.7%（标准误 2.2）。</figcaption></figure>
                 <figure><a href="../../files/sandbox/benchmark-firm-movers.png"><img src="../../files/sandbox/benchmark-firm-movers.png" width="1170" height="754" loading="lazy" alt="更换工作场所者的工资，按离开和加入的工作场所的工资水平分组"></a><figcaption>换工作场所。没有植入。从工资最低的四分之一工作场所换到最高的四分之一，小时工资上升 5.0%；反过来换，同样上升 5.0%：在这里，换工作的方向对工资没有影响。</figcaption></figure>
-                <figure><a href="../../files/sandbox/benchmark-parental-death.png"><img src="../../files/sandbox/benchmark-parental-death.png" width="1170" height="754" loading="lazy" alt="父母一方去世前后儿子和女儿的劳动收入"></a><figcaption>父母一方去世，仿照 Jensen 和 Zhang（2026）。没有植入。与同性别、同龄且到其后第 5 年仍没有失去父母的人相比，在父母去世当年及其后 5 年，儿子的劳动收入比此前 5 年少 0.7%，女儿多 0.2%（以去世前一年的劳动收入为基数；标准误分别为 0.7 和 0.8 个百分点）。文件里没有死因，所以各种原因的去世都算在内，而不只是论文研究的突发死亡。</figcaption></figure>
+                <figure><a href="../../files/sandbox/benchmark-parental-death.png"><img src="../../files/sandbox/benchmark-parental-death.png" width="1170" height="754" loading="lazy" alt="父母一方去世前后儿子和女儿的劳动收入"></a><figcaption>父母一方去世，仿照 Jensen 和 Zhang（2026）。没有植入。与同性别、同龄且到其后第 5 年仍没有失去父母的人相比，在父母去世当年及其后 5 年，儿子的劳动收入比此前 5 年少 0.7%，女儿多 0.2%（以去世前一年的劳动收入为基数；标准误分别为 0.7 和 0.8 个百分点）。这一设计没有使用死因（1.1 版起文件中有死因），所以各种原因的去世都算在内，而不只是论文研究的突发死亡。</figcaption></figure>
             </div>
         </div>
     </section>
-    <script>(function () { var to = {'download': 'download.html', 'planted': 'download.html', 'files': 'files.html', 'lives': 'files.html', 'people': 'files.html', 'person-child': 'files.html', 'person-graduate': 'files.html', 'person-pensioner': 'files.html', 'places': 'files.html', 'sb-pick': 'files.html', 'code': 'code.html', 'limits': 'code.html', 'usage': 'code.html', 'child-penalty': 'teaching.html', 'course': 'teaching.html', 'honest': 'teaching.html'}, h = location.hash.slice(1); if (to.hasOwnProperty(h)) location.replace(to[h] + '#' + h); })();</script>
+    <script>(function () { var to = {'download': 'download.html', 'new': 'download.html', 'planted': 'download.html', 'files': 'files.html', 'lives': 'files.html', 'people': 'files.html', 'person-child': 'files.html', 'person-graduate': 'files.html', 'person-pensioner': 'files.html', 'places': 'files.html', 'sb-pick': 'files.html', 'code': 'code.html', 'errors': 'code.html', 'limits': 'code.html', 'usage': 'code.html', 'child-penalty': 'teaching.html', 'course': 'teaching.html', 'honest': 'teaching.html'}, h = location.hash.slice(1); if (to.hasOwnProperty(h)) location.replace(to[h] + '#' + h); })();</script>
     <footer>
         <div class="container">
             <p>Datamark 由哥本哈根商学院的 <a href="https://zhurt0.github.io/rentianzhu/">Rentian Zhu（朱任天）</a> 制作，脱胎于 <a href="../index.html">Beautiful Danish Data</a>，一份用丹麦行政数据做出来的经济学研究指南。代码在 <a href="https://github.com/Zhurt0/beautiful-danish-data/tree/main/sandbox" target="_blank" rel="noopener">GitHub</a> 上。中文版译自英文版，如有出入以英文版为准。</p>
