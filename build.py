@@ -2241,10 +2241,6 @@ SB_LIMITS = [
     "Some behaviour has no published table behind it and is set by hand, for example when young adults leave home and when couples move in together.",
 ]
 SB_PEOPLE = _dm_json("data/people.json")                                      # sandbox/people.py: three people followed across the registers
-_SBM = ROOT / "data" / "denmark-map.json"                                    # sandbox/denmark_map.py: Denmark in dots, a decoration (outline: Natural Earth, public domain)
-SB_MAP = json.loads(_SBM.read_text()) if _SBM.exists() else None
-SB_MAP_R = (3.3, 4.1, 4.9)                                                    # radius of a dot by size class, in units of the frame
-SB_MAP_LEFT = {"Esbjerg"}                                                     # cities whose name stands to the left of the marker
 _SBU = ROOT / "sandbox" / "usage.json"
 SB_USAGE = json.loads(_SBU.read_text()) if _SBU.exists() else None
 # How the sandbox stands against real code (made by sandbox/loop): five papers' build code read line by line
@@ -2345,7 +2341,7 @@ SB_LIGHTS_JS = """    <script>
         var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         function start() { if (still) draw(last); else play(); }
         c.addEventListener('click', play);
-        // the switch above the picture: the workflow, the population or the map of dots; the years play when the population is shown
+        // the switch above the picture: the workflow or the population; the years play when the population is shown
         var town = c.closest('.sb-town'), buttons = town.querySelectorAll('.sb-switch button'), views = town.querySelectorAll('.sb-view');
         function show(v) {
             buttons.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-v') === v ? 'true' : 'false'); });
@@ -2353,18 +2349,6 @@ SB_LIGHTS_JS = """    <script>
             if (v === 'pop') start(); else clearInterval(timer);
         }
         buttons.forEach(function (b) { b.addEventListener('click', function () { show(b.getAttribute('data-v')); }); });
-        var m = document.getElementById('sb-map');
-        if (m && m.getContext) {
-            var d = m.getAttribute('data-dots'), g = m.getContext('2d'), shade = ['#242E70', '#4967AA', '#6793D6', '#C9E0F5'], rad = m.getAttribute('data-r').split(',');
-            for (var j = 0; j < d.length; j += 5) {
-                var k = parseInt(d.charAt(j + 4), 36);
-                g.fillStyle = shade[(k / 3) | 0];
-                g.beginPath();
-                g.arc(2 * parseInt(d.substr(j, 2), 36) + 1, 2 * parseInt(d.substr(j + 2, 2), 36) + 1, +rad[k % 3], 0, 6.2832);
-                g.fill();
-            }
-            show('flow');
-        } else show('pop');
     })();
     </script>
 """
@@ -2883,21 +2867,6 @@ def build_sandbox():
     one_in = 10
     born, gone = L["born"][::one_in], L["gone"][::one_in]
     counts = ",".join(str(x) for x in [S["start"]] + [r["population"] for r in S["by_year"]])
-    b36 = lambda v: "0123456789abcdefghijklmnopqrstuvwxyz"[v // 36] + "0123456789abcdefghijklmnopqrstuvwxyz"[v % 36]
-    town_map = switch = ""
-    if SB_MAP:   # Denmark in dots: two characters each for x and y in half units of the frame, one for shade and size
-        mw, mh = SB_MAP["width"], SB_MAP["height"]
-        dots = "".join(b36(x // 2) + b36(y // 2) + b36(3 * sh + sz)[1] for x, y, sh, sz in SB_MAP["dots"])
-        cities = "".join(f'<span class="sb-city{" l" if c in SB_MAP_LEFT else ""}" style="left:{100 * x / mw:.2f}%;top:{100 * y / mh:.2f}%" translate="no">{e(c)}</span>' for c, (x, y) in SB_MAP["cities"].items())
-        switch = '<div class="sb-switch"><button type="button" data-v="flow" aria-pressed="true">Workflow</button><button type="button" data-v="pop" aria-pressed="false">Population</button><button type="button" data-v="map" aria-pressed="false">Map</button></div>'
-        town_map = f"""<div class="sb-view" data-v="flow">
-                {workflow_ring()}
-                </div>
-                <div class="sb-view" data-v="map" hidden>
-                    <div class="sb-map"><canvas id="sb-map" width="{mw}" height="{mh}" role="img" aria-label="Denmark drawn in dots, with five cities marked" data-r="{",".join(str(r) for r in SB_MAP_R)}" data-dots="{dots}"></canvas>{cities}</div>
-                    <p class="sb-town-cap">Illustration of Denmark. Dots do not represent individual locations.</p>
-                </div>
-                """
     out += f"""    <section class="hero sb-hero">
         <div class="container hero-grid">
             <div class="hero-text intro">
@@ -2907,8 +2876,11 @@ def build_sandbox():
                 <p class="dl">{dm_button("100k", "all", *DM_FULL)}</p>
             </div>
             <div class="sb-town">
-                {switch}
-                {town_map}<div class="sb-view" data-v="pop"{" hidden" if SB_MAP else ""}>
+                <div class="sb-switch"><button type="button" data-v="flow" aria-pressed="true">Workflow</button><button type="button" data-v="pop" aria-pressed="false">Population</button></div>
+                <div class="sb-view" data-v="flow">
+                {workflow_ring()}
+                </div>
+                <div class="sb-view" data-v="pop" hidden>
                     <canvas id="sb-lights" width="1400" height="1400" role="img" aria-label="The people of the sandbox as points of light, year by year" title="Play again" data-born="{born}" data-gone="{gone}" data-n="{counts}" data-y0="{y0 - 1}"></canvas>
                     <p class="sb-town-read"><b id="sb-lights-year">{y1}</b> <span id="sb-lights-n">{S['by_year'][-1]['population']:,}</span> people</p>
                     <p class="sb-town-cap">Each light is a person, and one person in {one_in} is shown: the oldest in the middle, newborns at the rim. A light goes out when the person dies.</p>

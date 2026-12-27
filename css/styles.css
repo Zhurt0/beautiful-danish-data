@@ -988,12 +988,6 @@ html[lang^="zh"] :is(.sb-hero ~ .section, .dm-sections .section) .section-title,
 .sb-switch { display: flex; width: max-content; margin: 0 auto 20px; padding: 0; border: 1px solid var(--border-color); border-radius: 999px; background: #fff; font-family: var(--sans); }
 .sb-switch button { font: inherit; font-size: 0.86rem; font-weight: 600; padding: 9px 20px; border: 0; border-radius: 999px; background: none; color: var(--navy); cursor: pointer; }
 .sb-switch button[aria-pressed="true"] { background: var(--navy); color: #fff; }
-.sb-map { position: relative; }
-.sb-map canvas { display: block; width: 100%; height: auto; aspect-ratio: auto; cursor: default; }
-.sb-city { position: absolute; transform: translateY(-50%); padding-left: 13px; font-family: var(--sans); font-size: 0.8rem; font-weight: 700; line-height: 1; color: var(--navy); white-space: nowrap; text-shadow: 0 0 3px #fff, 0 0 3px #fff, 0 0 3px #fff; }
-.sb-city::before { content: ""; position: absolute; left: -5px; top: 50%; width: 10px; height: 10px; margin-top: -5px; box-sizing: border-box; border: 1.5px solid #fff; border-radius: 50%; background: #E66A57; box-shadow: 0 0 0 5px rgba(230, 106, 87, 0.22); }
-.sb-city.l { transform: translate(-100%, -50%); padding: 0 13px 0 0; }
-.sb-city.l::before { left: auto; right: -5px; }
 .sb-view[data-v="pop"] canvas { display: block; width: 100%; max-width: 470px; height: auto; margin: 0 auto; }
 .sb-town-read { position: static; display: block; transform: none; margin: 10px 0 0; padding: 0; border: 0; background: none; text-align: center; white-space: normal; }
 .sb-town-cap { display: block; max-width: 64ch; margin: 16px auto 0; font-family: var(--sans); font-size: 0.86rem; line-height: 1.5; color: var(--secondary-color); text-align: center; opacity: 1; }
@@ -1011,7 +1005,7 @@ html[lang^="zh"] :is(.sb-hero ~ .section, .dm-sections .section) .section-title,
     .sb-town { margin: 0 auto; }
     .sb-after { padding-top: 30px; }
 }
-@media (max-width: 700px) { .sb-after .sb-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); } .sb-city { font-size: 0.7rem; } .sb-map { margin-left: 9%; } .sb-hero .dl .dl-btn { padding: 15px 16px; letter-spacing: 0.08em; } }
+@media (max-width: 700px) { .sb-after .sb-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); } .sb-hero .dl .dl-btn { padding: 15px 16px; letter-spacing: 0.08em; } }
 html[lang^="zh"] .sb-hero .hero-title { font-family: var(--cbs-serif); font-weight: 700; text-transform: uppercase; }
 
 /* Datamark page, after the opening: from a research question to a do-file, five steps with an arrow between them. */
@@ -1086,8 +1080,6 @@ body.dm .section a.dl-btn, body.dm .section a.dl-btn:hover { color: #fff; }
 body.dm { --paper: #f9f8f5; --background-color: var(--paper); --border-color: #e3e0d7; --section-bg: #f1efe9; background-color: var(--paper); }
 body.dm header.dm-head, body.dm .sb-hero { background: var(--paper); }
 body.dm .sb-hero::before, body.dm .sb-hero::after { content: none; }
-body.dm .sb-city { text-shadow: 0 0 3px var(--paper), 0 0 3px var(--paper), 0 0 3px var(--paper); }
-body.dm .sb-city::before { border-color: var(--paper); }
 /* Alignment on Datamark's pages. On the pages of charts and tables every block spans the content area; on the pages to
    read (Teaching, the review skill: body.dm-read) every block, headings included, keeps one measure. */
 body.dm .sb-hero ~ .section > .container > *, body.dm .dm-sections .section > .container > * { max-width: none; }
