@@ -2503,6 +2503,14 @@ def dm_button(size, group, en, zh):
     return f'<a class="dl-btn" href="{z["url"]}">' + zh_dyn("{what} for Stata ({mb})", {"what": en, "mb": dm_mb(z)}, {"what": zh}) + "</a>"
 
 
+def dm_get():
+    """The download at the top of the page: the full version for Stata, and the way to every other file."""
+    z = dm_zip("100k", "all")
+    what = zh_dyn("Download {what}", {"what": DM_FULL[0]}, {"what": DM_FULL[1]})
+    return f"""<p class="dm-get"><a class="dm-get-btn" href="{z["url"]}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg><span><b>{what}</b><small translate="no">Stata &middot; {dm_mb(z)}</small></span></a>
+                <a class="dm-get-more" href="download.html">CSV and smaller files</a></p>"""
+
+
 def sb_download():
     """Every download with its size, by group of registers, both versions."""
     def cell(size, g):
@@ -2873,7 +2881,7 @@ def build_sandbox():
                 <h2 class="hero-title sb-name" translate="no"><em>{SB_NAME[:4]}</em>{SB_NAME[4:]}</h2>
                 <p class="sb-sub">{e(SB_TAG)}</p>
                 <p class="hero-lead"><b>Datamark is where the first version of your code gets written.</b> The real registers can only be opened on Statistics Denmark's research machines, so Datamark is {S['start']:,} made-up people, spread over all 98 Danish municipalities in proportion to the real population and living through {y0} to {y1}, written out in files with the real dataset names, variable names and codes. The names and codes follow <a href="https://www.dst.dk/en/Statistik/dokumentation/Times" target="_blank" rel="noopener">Statistics Denmark's documentation of its variables</a>, the choice of registers follows the replication packages of published papers, for example in the <a href="https://www.openicpsr.org/openicpsr/search/aea/studies" target="_blank" rel="noopener">AEA Data and Code Repository</a> and on <a href="https://dataverse.harvard.edu/" target="_blank" rel="noopener">Dataverse</a>, and the moments come mainly from <a href="https://www.statbank.dk" target="_blank" rel="noopener">StatBank Denmark</a>. Write and test your code here, on your own or with an AI assistant, then take the code to the research machine and run it on the real data.</p>
-                <p class="dl">{dm_button("100k", "all", *DM_FULL)}</p>
+                {dm_get()}
             </div>
             <div class="sb-town">
                 <div class="sb-switch"><button type="button" data-v="flow" aria-pressed="true">Workflow</button><button type="button" data-v="pop" aria-pressed="false">Population</button></div>

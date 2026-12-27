@@ -2613,7 +2613,9 @@
   "Test run on synthetic data": "在合成数据上试运行",
   "Goes to your DST contact": "发给你的 DST 联系人",
   "Runs it on the real data": "在真实数据上运行",
-  "Datamark's people as a disc of dots": "Datamark 的人组成的圆点图"
+  "Datamark's people as a disc of dots": "Datamark 的人组成的圆点图",
+  "Download {what}": "下载 {what}",
+  "CSV and smaller files": "CSV 版和更小的文件"
  },
  "js": {
   "Age": "年龄",
