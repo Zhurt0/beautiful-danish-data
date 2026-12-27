@@ -2286,61 +2286,40 @@ def thumb_datamark():
             f'<path d="{d}" fill="none" stroke="{PALE}" stroke-width="2.4" stroke-linecap="round"/></svg>')
 
 
-# On the Datamark page, between the opening and the band of numbers: the way from a question to a do-file, in four steps; the second shows an AI agent (the marks of Claude and ChatGPT, from Simple Icons) on top of Datamark. A picture of a step is the file
-# files/workflow/<key>.svg (or .webp, .png) when it is there; Datamark's own picture and a plain sheet stand in for two of them.
-FLOW_STEPS = [
-    ("researcher", "Researcher", "How do average earnings vary with age?"),
-    ("pair", "DATAMARK", "On Datamark, the AI agent reads the registers and writes the do-file."),
-    ("do-file", "analysis.do", "Test the file locally, then send it to your DST project contact."),
-    ("dst", "Statistics Denmark", "Run the same script on approved register data when the inputs match."),
+# The first picture beside the opening of the Datamark page: the way from a question to a result, as a ring of five steps, clockwise from the top.
+# Pictures are in files/workflow; the marks of Claude and ChatGPT are from Simple Icons.
+RING_STEPS = [
+    ("Researcher", "Asks the question", [("researcher.webp", "An economist with a research idea")]),
+    ("AI agent", "Writes the do-file", [("claude.svg", "Claude"), ("chatgpt.svg", "ChatGPT")]),
+    ("DATAMARK", "Test run on synthetic data", [("datamark.svg", "Datamark's people as a disc of dots")]),
+    ("analysis.do", "Goes to your DST contact", [("do-file.webp", "A do-file")]),
+    ("Statistics Denmark", "Runs it on the real data", [("dst.webp", "The building of Statistics Denmark")]),
 ]
-FLOW_ALT = {"researcher": "An economist with a research idea", "do-file": "A do-file", "dst": "The building of Statistics Denmark"}   # what a picture shows, for readers who do not see it
-FLOW_SHEET = ('<svg viewBox="0 0 120 150" role="img" aria-label="A do-file"><path d="M14 8h62l30 30v98a8 8 0 0 1-8 8H14a8 8 0 0 1-8-8V16a8 8 0 0 1 8-8z" fill="#EEF4FB" stroke="#4967AA" stroke-width="3" stroke-linejoin="round"/>'
-              '<path d="M76 8v22a8 8 0 0 0 8 8h22" fill="#C9E0F5" stroke="#4967AA" stroke-width="3" stroke-linejoin="round"/><rect x="18" y="2" width="34" height="10" rx="4" fill="#E66A57"/>'
-              '<path d="M44 62 30 76l14 14M76 62l14 14-14 14M66 56 54 96" fill="none" stroke="#242E70" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>'
-              '<path d="M28 112h64M28 124h40" stroke="#242E70" stroke-width="4" stroke-linecap="round"/></svg>')
 
 
-def flow_disc():
-    """Datamark's people as dots on a sunflower spiral, on white: the oldest in the middle, the newborns of the last year in red at the rim."""
-    L = SANDBOX["lights"]
-    n, m, R = len(L["born"]), 1300, 96
-    golden, last = math.pi * (3 - math.sqrt(5)), max(int(c, 36) for c in L["born"])
-    d = ""
-    for k in range(m):
-        i = k * n // m
-        born, gone = int(L["born"][i], 36), int(L["gone"][i], 36)
-        if gone:
-            continue
-        r, a = R * math.sqrt((k + 0.5) / m), k * golden
-        fresh = born == last
-        d += f'<circle cx="{100 + r * math.cos(a):.1f}" cy="{100 + r * math.sin(a):.1f}" r="{2.1 if fresh else 1.5}" fill="{"#E66A57" if fresh else "#242E70" if k % 5 == 0 else "#4967AA"}"/>'
-    return f'<svg viewBox="0 0 200 200" role="img" aria-label="The people of the sandbox as points of light, year by year">{d}</svg>'
-
-
-def home_flow():
-    if not SANDBOX:
-        return ""
-    steps = ""
-    for key, name, text in FLOW_STEPS:
-        if key == "pair":
-            steps += f"""
-                <li class="flow-pair"><h3>AI agent</h3><span class="flow-logos" translate="no"><span><img src="files/workflow/claude.svg" alt="">Claude</span><span><img src="files/workflow/chatgpt.svg" alt="">ChatGPT</span></span><span class="flow-down" aria-hidden="true">&darr;</span><h3 translate="no">{name}</h3><span class="flow-pic">{flow_disc()}</span><p>{text}</p></li>"""
-            continue
-        f = next((x for x in (ROOT / "files" / "workflow" / f"{key}.{ext}" for ext in ("svg", "webp", "png")) if x.exists()), None)
-        pic = (f'<img src="files/workflow/{f.name}" alt="{FLOW_ALT.get(key, "")}">' if f else FLOW_SHEET if key == "do-file" else "")
-        head_ = (f'<h3 translate="no"><code>{name}</code></h3>' if key == "do-file" else f"<h3>{name}</h3>")
-        tag = '<span class="flow-tag" translate="no">Danmarks Statistik &middot; DST</span>' if key == "dst" else ""
+def workflow_ring():
+    """The steps stand on a circle of radius 36 in a frame of 100; an arrow runs along the circle from each to the next."""
+    R, gap, n = 36, 25, len(RING_STEPS)
+    at = lambda deg, r=R: (50 + r * math.cos(math.radians(deg)), 50 + r * math.sin(math.radians(deg)))
+    arrows = steps = ""
+    for i, (name, text, pics) in enumerate(RING_STEPS):
+        a = 360 * i / n - 90
+        (x0, y0), (x1, y1) = at(a + gap), at(a + 360 / n - gap)
+        arrows += f"M{x0:.2f} {y0:.2f}A{R} {R} 0 0 1 {x1:.2f} {y1:.2f}"
+        for r, back in ((R - 1.9, 3.6), (R + 1.9, 3.6)):
+            x, y = at(a + 360 / n - gap - back, r)
+            arrows += f"M{x:.2f} {y:.2f}L{x1:.2f} {y1:.2f}"
+        x, y = at(a)
+        fixed = ' translate="no"' if name in ("DATAMARK", "analysis.do") else ""
+        imgs = "".join(f'<img src="files/workflow/{f}" alt="{e(alt)}">' for f, alt in pics)
         steps += f"""
-                <li class="flow-{key}">{head_}<span class="flow-pic">{pic}</span>{tag}<p>{text}</p></li>"""
-    return f"""    <section class="flow" id="workflow">
-        <div class="container">
-            <h2 class="flow-title">From a research question to a Stata <span class="nw">do-file</span></h2>
-            <ol class="flow-steps">{steps}
-            </ol>
-        </div>
-    </section>
-"""
+                        <li style="left:{x:.2f}%;top:{y:.2f}%"><span class="ring-pic">{imgs}</span><b{fixed}>{name}</b><span>{text}</span></li>"""
+    return f"""<div class="ring">
+                    <svg viewBox="0 0 100 100" aria-hidden="true"><path d="{arrows}"/></svg>
+                    <p class="ring-title">Workflow</p>
+                    <ol>{steps}
+                    </ol>
+                </div>"""
 
 
 def home_hero():
@@ -2434,10 +2413,6 @@ SB_LIMITS = [
     "Some behaviour has no published table behind it and is set by hand, for example when young adults leave home and when couples move in together.",
 ]
 SB_PEOPLE = _dm_json("data/people.json")                                      # sandbox/people.py: three people followed across the registers
-_SBM = ROOT / "data" / "denmark-map.json"                                    # sandbox/denmark_map.py: Denmark in dots, a decoration (outline: Natural Earth, public domain)
-SB_MAP = json.loads(_SBM.read_text()) if _SBM.exists() else None
-SB_MAP_R = (3.3, 4.1, 4.9)                                                    # radius of a dot by size class, in units of the frame
-SB_MAP_LEFT = {"Esbjerg"}                                                     # cities whose name stands to the left of the marker
 _SBU = ROOT / "sandbox" / "usage.json"
 SB_USAGE = json.loads(_SBU.read_text()) if _SBU.exists() else None
 # How the sandbox stands against real code (made by sandbox/loop): five papers' build code read line by line
@@ -2538,7 +2513,7 @@ SB_LIGHTS_JS = """    <script>
         var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         function start() { if (still) draw(last); else play(); }
         c.addEventListener('click', play);
-        // the switch above the picture: the map of dots or the population; the years play when the population is shown
+        // the switch above the picture: the workflow or the population; the years play when the population is shown
         var town = c.closest('.sb-town'), buttons = town.querySelectorAll('.sb-switch button'), views = town.querySelectorAll('.sb-view');
         function show(v) {
             buttons.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-v') === v ? 'true' : 'false'); });
@@ -2546,18 +2521,6 @@ SB_LIGHTS_JS = """    <script>
             if (v === 'pop') start(); else clearInterval(timer);
         }
         buttons.forEach(function (b) { b.addEventListener('click', function () { show(b.getAttribute('data-v')); }); });
-        var m = document.getElementById('sb-map');
-        if (m && m.getContext) {
-            var d = m.getAttribute('data-dots'), g = m.getContext('2d'), shade = ['#242E70', '#4967AA', '#6793D6', '#C9E0F5'], rad = m.getAttribute('data-r').split(',');
-            for (var j = 0; j < d.length; j += 5) {
-                var k = parseInt(d.charAt(j + 4), 36);
-                g.fillStyle = shade[(k / 3) | 0];
-                g.beginPath();
-                g.arc(2 * parseInt(d.substr(j, 2), 36) + 1, 2 * parseInt(d.substr(j + 2, 2), 36) + 1, +rad[k % 3], 0, 6.2832);
-                g.fill();
-            }
-            show('map');
-        } else show('pop');
     })();
     </script>
 """
@@ -2710,6 +2673,14 @@ def dm_mb(z):
 def dm_button(size, group, en, zh):
     z = dm_zip(size, group)
     return f'<a class="dl-btn" href="{z["url"]}">' + zh_dyn("{what} for Stata ({mb})", {"what": en, "mb": dm_mb(z)}, {"what": zh}) + "</a>"
+
+
+def dm_get():
+    """The download at the top of the page: the full version for Stata, and the way to every other file."""
+    z = dm_zip("100k", "all")
+    what = zh_dyn("Download {what}", {"what": DM_FULL[0]}, {"what": DM_FULL[1]})
+    return f"""<p class="dm-get"><a class="dm-get-btn" href="{z["url"]}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg><span><b>{what}</b><small translate="no">Stata &middot; {dm_mb(z)}</small></span></a>
+                <a class="dm-get-more" href="download.html">CSV and smaller files</a></p>"""
 
 
 def sb_download():
@@ -3076,29 +3047,20 @@ def build_sandbox():
     one_in = 10
     born, gone = L["born"][::one_in], L["gone"][::one_in]
     counts = ",".join(str(x) for x in [S["start"]] + [r["population"] for r in S["by_year"]])
-    b36 = lambda v: "0123456789abcdefghijklmnopqrstuvwxyz"[v // 36] + "0123456789abcdefghijklmnopqrstuvwxyz"[v % 36]
-    town_map = switch = ""
-    if SB_MAP:   # Denmark in dots: two characters each for x and y in half units of the frame, one for shade and size
-        mw, mh = SB_MAP["width"], SB_MAP["height"]
-        dots = "".join(b36(x // 2) + b36(y // 2) + b36(3 * sh + sz)[1] for x, y, sh, sz in SB_MAP["dots"])
-        cities = "".join(f'<span class="sb-city{" l" if c in SB_MAP_LEFT else ""}" style="left:{100 * x / mw:.2f}%;top:{100 * y / mh:.2f}%" translate="no">{e(c)}</span>' for c, (x, y) in SB_MAP["cities"].items())
-        switch = '<div class="sb-switch"><button type="button" data-v="pop" aria-pressed="false">Population</button><button type="button" data-v="map" aria-pressed="true">Map</button></div>'
-        town_map = f"""<div class="sb-view" data-v="map">
-                    <div class="sb-map"><canvas id="sb-map" width="{mw}" height="{mh}" role="img" aria-label="Denmark drawn in dots, with five cities marked" data-r="{",".join(str(r) for r in SB_MAP_R)}" data-dots="{dots}"></canvas>{cities}</div>
-                    <p class="sb-town-cap">Illustration of Denmark. Dots do not represent individual locations.</p>
-                </div>
-                """
     out += f"""    <section class="hero sb-hero">
         <div class="container hero-grid">
             <div class="hero-text intro">
                 <h2 class="hero-title sb-name" translate="no"><em>{SB_NAME[:4]}</em>{SB_NAME[4:]}</h2>
                 <p class="sb-sub">{e(SB_TAG)}</p>
-                <p class="hero-lead"><b>Datamark is where the first version of your code gets written.</b> The real registers can only be opened on Statistics Denmark's research machines, so Datamark is {S['start']:,} made-up people, spread over all 98 Danish municipalities in proportion to the real population and living through {y0} to {y1}, written out in files with the real dataset names, variable names and codes. Write and test your code here, on your own or with an AI assistant, then take the code to the research machine and run it on the real data.</p>
-                <p class="dl">{dm_button("100k", "all", *DM_FULL)}</p>
+                <p class="hero-lead"><b>Datamark is where the first version of your code gets written.</b> The real registers can only be opened on Statistics Denmark's research machines, so Datamark is {S['start']:,} made-up people, spread over all 98 Danish municipalities in proportion to the real population and living through {y0} to {y1}, written out in files with the real dataset names, variable names and codes. The names and codes follow <a href="https://www.dst.dk/en/Statistik/dokumentation/Times" target="_blank" rel="noopener">Statistics Denmark's documentation of its variables</a>, the choice of registers follows the replication packages of published papers, for example in the <a href="https://www.openicpsr.org/openicpsr/search/aea/studies" target="_blank" rel="noopener">AEA Data and Code Repository</a> and on <a href="https://dataverse.harvard.edu/" target="_blank" rel="noopener">Dataverse</a>, and the moments come mainly from <a href="https://www.statbank.dk" target="_blank" rel="noopener">StatBank Denmark</a>. Write and test your code here, on your own or with an AI assistant, then take the code to the research machine and run it on the real data.</p>
+                {dm_get()}
             </div>
             <div class="sb-town">
-                {switch}
-                {town_map}<div class="sb-view" data-v="pop"{" hidden" if SB_MAP else ""}>
+                <div class="sb-switch"><button type="button" data-v="flow" aria-pressed="true">Workflow</button><button type="button" data-v="pop" aria-pressed="false">Population</button></div>
+                <div class="sb-view" data-v="flow">
+                {workflow_ring()}
+                </div>
+                <div class="sb-view" data-v="pop" hidden>
                     <canvas id="sb-lights" width="1400" height="1400" role="img" aria-label="The people of the sandbox as points of light, year by year" title="Play again" data-born="{born}" data-gone="{gone}" data-n="{counts}" data-y0="{y0 - 1}"></canvas>
                     <p class="sb-town-read"><b id="sb-lights-year">{y1}</b> <span id="sb-lights-n">{S['by_year'][-1]['population']:,}</span> people</p>
                     <p class="sb-town-cap">Each light is a person, and one person in {one_in} is shown: the oldest in the middle, newborns at the rim. A light goes out when the person dies.</p>
@@ -3106,7 +3068,7 @@ def build_sandbox():
             </div>
         </div>
     </section>
-{home_flow()}{SB_LIGHTS_JS}"""
+{SB_LIGHTS_JS}"""
     # first what shows how good the files are: the sandbox next to Denmark (the dashboard), and jobs, workplaces and firms;
     # then the downloads
     out += f"""    <section class="section" id="fit">
