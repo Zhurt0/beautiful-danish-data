@@ -342,7 +342,7 @@ def paper_card(p, show_themes=True):
 
 
 # ---------- selection note on the Summary page ----------
-HOME_INTRO = "Denmark links every resident, firm, hospital visit, tax return and job to a single identifier, and lets researchers work with the whole population from the 1980s onwards. This page is a reading list of the economics that has come out of that infrastructure in 31 leading journals in economics and econometrics: what question each paper asks, what it finds, and which registers it is built from. It tells two stories: <a href=\"lifecycle.html\">the people in the data</a>, the Danes whose lives the registers record, and <a href=\"network.html\">the people who work on the data</a>, the economists who turn those records into research. To try your own code there is <a href=\"sandbox.html\">Datamark</a>, the parallel universe of DST's registers."
+HOME_INTRO = "Denmark links every resident, firm, hospital visit, tax return and job to a single identifier, and lets researchers work with the whole population from the 1980s onwards. This page is a reading list of the economics that has come out of that infrastructure in 31 leading journals in economics and econometrics: what question each paper asks, what it finds, and which registers it is built from. It tells two stories: <a href=\"lifecycle.html\">the people in the data</a>, the Danes whose lives the registers record, and <a href=\"network.html\">the people who work on the data</a>, the economists who turn those records into research. To try your own code there is <a href=\"sandbox.html\">Datamark</a>, the parallel universe of DST's registers. What is written here comes from the papers, from <a href=\"https://www.dst.dk/en/Statistik/dokumentation/Times\" target=\"_blank\" rel=\"noopener\">Statistics Denmark's documentation of its variables</a> and from the replication packages that authors publish, for example in the <a href=\"https://www.openicpsr.org/openicpsr/search/aea/studies\" target=\"_blank\" rel=\"noopener\">AEA Data and Code Repository</a> and on <a href=\"https://dataverse.harvard.edu/\" target=\"_blank\" rel=\"noopener\">Dataverse</a>; the moments that Datamark is fitted to come mainly from <a href=\"https://www.statbank.dk\" target=\"_blank\" rel=\"noopener\">StatBank Denmark</a>."
 SELECTION_AS_OF = "December 2026"
 SELECTION_EXTRA = ("The list was then checked twice. The <em>Review of Economic Studies</em> for 2005&ndash;2018 was screened article by article "
                    "(titles and abstracts of all 710 articles in volumes 72&ndash;85), which added one paper, "
@@ -409,13 +409,6 @@ def selection_by_period():
     return "Papers by publication year: " + "; ".join(parts) + "."
 
 
-# The front page's note on sources; each text is one key in data/zh.json.
-HOME_SOURCES = 'The papers come first: each summary is written from the paper itself. The registers and Datamark rest on three more sources, all of them published. No microdata were used.'
-HOME_SRC_VARIABLES = 'The names, meanings and codes of the register variables follow <a href="https://www.dst.dk/en/Statistik/dokumentation/Times" target="_blank" rel="noopener">Statistics Denmark&rsquo;s own documentation</a>. How a paper defines its variables is taken from the paper, its appendix or its code.'
-HOME_SRC_PACKAGES = 'The code that authors publish with their papers, {n} packages so far, shows which registers and variables research uses. It decides what Datamark gets next; no data are taken from it.'
-HOME_SRC_STATISTICS = 'The moments that Datamark is fitted to, such as population, employment and income by age, sex and municipality, come mainly from <a href="https://www.statbank.dk" target="_blank" rel="noopener">StatBank Denmark</a>. Where nothing is published, an assumption is set by hand. The full list is under <a href="code.html#limits">Sources</a> on the Datamark pages.'
-
-
 def build_index():
     """The front page stays short: the opening, then the way into the papers. The full list is on papers.html."""
     counts = {g: sum(1 for p in PAPERS if p["group"] == g) for g, _, _ in GROUPS}
@@ -432,19 +425,6 @@ def build_index():
             <p>{len(PAPERS)} papers from {len({p["journal"].replace(" (forthcoming)", "") for p in PAPERS})} journals, published {min(p["year"] for p in PAPERS)}&ndash;{max(p["year"] for p in PAPERS)}. Read them <a href="papers.html">by journal</a> or <a href="lifecycle.html">by theme</a>, or see <a href="papers.html#selection">how the papers were selected</a>.</p>
             <ul class="counts">
 {"".join(f'                <li><a href="papers.html#{g}">{e(n)}</a><span>{counts[g]}</span></li>' + chr(10) for g, n, _ in GROUPS)}            </ul>
-        </div>
-    </section>
-    <section class="section intro" id="sources">
-        <div class="container">
-            <h2 class="section-title">Where the information comes from</h2>
-            <p>{HOME_SOURCES}</p>
-            <div class="selection">
-                <dl>
-                    <div><dt>Variables</dt><dd>{HOME_SRC_VARIABLES}</dd></div>
-                    <div><dt>Replication packages</dt><dd>{zh_dyn(HOME_SRC_PACKAGES, {"n": SB_USAGE["packages"]})}</dd></div>
-                    <div><dt>Statistics</dt><dd>{HOME_SRC_STATISTICS}</dd></div>
-                </dl>
-            </div>
         </div>
     </section>
     <section class="section intro">
@@ -2350,7 +2330,6 @@ def sb_bench():
 
 SB_NAME = "Datamark"   # the sandbox's own name, with a subtitle in English and in Danish
 SB_TAG = "Write locally. Test synthetically. Run at DST."   # the line under the name
-SB_SUB, SB_SUB_DA = "The parallel universe of DST's registers", "DST-registrenes parallelunivers"   # the story, told further down the page
 # The picture at the top: one person in ten a point of light on a sunflower spiral, in order of birth, so the oldest sit in
 # the middle and each year's newborns form the rim; with every person of the full version the disc would be solid. The
 # number under it counts everybody (data-n). The years play once; a click plays them again.
@@ -2960,7 +2939,6 @@ def build_sandbox():
     # then the downloads
     out += f"""    <section class="section" id="fit">
         <div class="container">
-            <p class="sb-sub sb-story">{e(SB_SUB)}</p>
             <h2 class="section-title">How close to Denmark</h2>
             <p class="blurb">Each chart shows the sandbox, counted from its own files, next to Denmark, from Statistics Denmark's published tables. Pick a type of municipality (Statistics Denmark's five groups, from urban to rural) or a region to split the country.</p>
 {sb_dashboard(S)}            <p class="note">{sb_note}</p>

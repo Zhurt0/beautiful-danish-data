@@ -1106,7 +1106,6 @@ body.dm .section a { color: var(--blue); }
 body.dm .section a.dl-btn, body.dm .section a.dl-btn:hover { color: #fff; }
 .dm-doc .blurb, .dm-doc .note { max-width: 84ch; }
 /* the story line above a section keeps the small spaced capitals of the line under the name, whatever the section sets for paragraphs */
-.sb-story { margin-bottom: 6px; font-family: var(--cbs) !important; font-size: 0.82rem !important; line-height: 1.4 !important; }
 /* Datamark's other pages hold sections that used to follow the opening of its first page: .dm-sections wraps them, and the rules above name both places */
 .dm-sections > .section:first-child { padding-top: 34px; }
 
@@ -1137,7 +1136,6 @@ html[lang^="zh"] body.dm { font-family: var(--cbs); }
 html[lang^="zh"] body.dm .hero-lead, html[lang^="zh"] body.dm .section p, html[lang^="zh"] body.dm .section li, html[lang^="zh"] body.dm footer p { text-align: justify; text-justify: inter-ideograph; }
 html[lang^="zh"] body.dm .hero-lead { font-size: 1.08rem; line-height: 1.9; }
 html[lang^="zh"] body.dm .sb-hero .sb-sub { letter-spacing: 0.12em; font-size: 0.95rem; }
-html[lang^="zh"] body.dm .sb-story { letter-spacing: 0.1em; }
 html[lang^="zh"] body.dm header.dm-head nav li a { font-size: 0.95rem; }
 body.dm .flow-steps p { text-wrap: balance; }
 html[lang^="zh"] body.dm .flow-steps p, html[lang^="zh"] body.dm .sb-town-cap, html[lang^="zh"] body.dm figcaption { text-align: center; }
