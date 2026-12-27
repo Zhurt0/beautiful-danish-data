@@ -1015,46 +1015,18 @@ html[lang^="zh"] :is(.sb-hero ~ .section, .dm-sections .section) .section-title,
 html[lang^="zh"] .sb-hero .hero-title { font-family: var(--cbs-serif); font-weight: 700; text-transform: uppercase; }
 
 /* Datamark page, after the opening: from a research question to a do-file, five steps with an arrow between them. */
-.flow { --navy: #242E70; --blue: #4967AA; --flow-text: #415575; --flow-serif: "Heuristica", "Utopia", Georgia, serif; --flow-sans: "Inter", -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; padding: 34px 0 36px; background: #fff; border-bottom: 1px solid var(--border-color); text-align: center; }
-.flow-title .nw { white-space: nowrap; }
-.flow-title { font-family: var(--flow-serif); font-weight: 700; font-size: clamp(1.3rem, 2.2vw, 1.6rem); line-height: 1.2; color: var(--navy); margin-bottom: 22px; }
-.flow-steps { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 56px; align-items: center; margin: 0; padding: 0; }
-.flow-steps li { position: relative; display: flex; flex-direction: column; align-items: center; min-width: 0; }
-.flow-steps li + li::before { content: "\2192"; position: absolute; left: -42px; top: 50%; transform: translateY(-50%); font-family: var(--flow-sans); font-size: 1.7rem; line-height: 1; color: var(--blue); }
-.flow-steps h3 { font-family: var(--flow-serif); font-weight: 700; font-size: 1.36rem; line-height: 1.2; color: var(--navy); height: 2.6rem; margin: 0; white-space: nowrap; }
-.flow-steps h3 a { color: inherit; letter-spacing: 0.02em; }
-.flow-steps h3 code { font-size: 1.22rem; font-weight: 700; color: var(--navy); background: none; border: 0; padding: 0; }
-.flow-pic { display: flex; align-items: center; justify-content: center; width: 100%; height: 160px; }
-.flow-pic img, .flow-pic svg { display: block; max-width: 100%; max-height: 100%; width: auto; height: 100%; object-fit: contain; }
-.flow-logos { display: flex; justify-content: center; gap: 26px; font-family: var(--flow-sans); font-size: 0.86rem; font-weight: 600; color: var(--navy); }
-.flow-logos span { display: flex; flex-direction: column; align-items: center; gap: 7px; }
-.flow-logos img { display: block; width: 46px; height: 46px; }
-.flow-down { font-family: var(--flow-sans); font-size: 1.7rem; line-height: 1; color: var(--blue); margin: 14px 0 12px; }
-.flow-do-file .flow-pic img, .flow-do-file .flow-pic svg { height: 72%; }
-.flow-dst .flow-pic img { height: 84%; }
-.flow-tag { font-family: var(--flow-sans); font-size: 0.66rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--navy); margin-top: 4px; }
-.flow-steps p { font-family: var(--flow-sans); font-size: 1rem; line-height: 1.4; color: var(--flow-text); max-width: 15.5em; margin: 12px 0 0; }
-.flow-dst p { margin-top: 2px; }
-html[lang^="zh"] .flow-title, html[lang^="zh"] .flow-steps h3 { font-family: var(--zh-serif); }
-html[lang^="zh"] .flow-steps h3[translate="no"] { font-family: var(--flow-serif); }
-@media (max-width: 1000px) {
-    .flow-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 24px; }
-    .flow-steps li + li::before { content: none; }
-    .flow-pic { height: 150px; }
-}
-@media (max-width: 520px) {
-    .flow { padding: 30px 0 28px; }
-    .flow-steps { grid-template-columns: minmax(0, 1fr); gap: 20px; }
-    .flow-steps li { display: grid; grid-template-columns: 92px minmax(0, 1fr); column-gap: 16px; align-items: start; text-align: left; }
-    .flow-steps h3 { grid-column: 2; height: auto; font-size: 1.16rem; white-space: normal; }
-    .flow-pic { grid-column: 1; grid-row: 1 / span 3; height: 84px; }
-    .flow-tag, .flow-steps p { grid-column: 2; }
-    .flow-steps p { margin-top: 4px; max-width: none; }
-    .flow-steps li.flow-pair { display: flex; align-items: center; text-align: center; padding: 18px 14px; border: 1px solid var(--border-color); border-radius: 12px; }
-    .flow-pair .flow-pic { height: 130px; }
-    .flow-pair h3 { margin-bottom: 8px; }
-    .flow-pair p { margin-top: 10px; }
-}
+/* The workflow as a ring: sizes follow the width of the frame (cqw), so that it looks the same on a phone. */
+.ring { position: relative; container-type: inline-size; width: 100%; max-width: 540px; aspect-ratio: 1; margin: 0 auto; font-family: var(--sans); text-align: center; color: var(--secondary-color); }
+.ring svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ring path { fill: none; stroke: #4967AA; stroke-width: 0.55; stroke-linecap: round; stroke-linejoin: round; }
+.ring-title { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; margin: 0; font-family: var(--cbs-serif); font-weight: 700; font-size: 5.6cqw; color: #242E70; }
+.ring ol { list-style: none; margin: 0; padding: 0; }
+.ring li { position: absolute; width: 27cqw; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; font-size: max(2.5cqw, 0.66rem); line-height: 1.3; text-wrap: balance; }
+.ring b { font-family: var(--cbs-serif); font-size: max(3.3cqw, 0.8rem); line-height: 1.25; color: #242E70; white-space: nowrap; }
+.ring-pic { display: flex; align-items: center; justify-content: center; gap: 2.6cqw; height: 16cqw; margin-bottom: 1cqw; background: var(--paper); }
+.ring-pic img { display: block; max-width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; }
+.ring-pic img:not(:only-child) { height: 9cqw; }
+.ring li:last-child .ring-pic { height: 13cqw; }
 .sb-hero { margin-bottom: 0; }
 /* The two pictures of the opening lie on top of each other, so the page below does not move when one is exchanged for the other. */
 .sb-town { display: grid; grid-template-columns: minmax(0, 1fr); }
@@ -1112,9 +1084,8 @@ body.dm .section a.dl-btn, body.dm .section a.dl-btn:hover { color: #fff; }
 /* Datamark, 25 December 2026: one warm paper colour under every page, no grid behind the opening. Surfaces that carry
    content (charts, tables, the skill) stay white; lines and quiet fills are warm greys, ink and accents stay blue. */
 body.dm { --paper: #f9f8f5; --background-color: var(--paper); --border-color: #e3e0d7; --section-bg: #f1efe9; background-color: var(--paper); }
-body.dm header.dm-head, body.dm .sb-hero, body.dm .flow { background: var(--paper); }
+body.dm header.dm-head, body.dm .sb-hero { background: var(--paper); }
 body.dm .sb-hero::before, body.dm .sb-hero::after { content: none; }
-body.dm .flow-pic img { mix-blend-mode: multiply; }
 body.dm .sb-city { text-shadow: 0 0 3px var(--paper), 0 0 3px var(--paper), 0 0 3px var(--paper); }
 body.dm .sb-city::before { border-color: var(--paper); }
 /* Alignment on Datamark's pages. On the pages of charts and tables every block spans the content area; on the pages to
@@ -1123,20 +1094,17 @@ body.dm .sb-hero ~ .section > .container > *, body.dm .dm-sections .section > .c
 body.dm.dm-read .section > .container > * { max-width: 820px; }
 body.dm.dm-read .dm-skill, body.dm.dm-read .dm-skill-meta { max-width: 820px; box-sizing: border-box; }
 /* the five steps have a heading like every other section: on the left, with a line under it */
-body.dm .flow { padding-top: 30px; }
-body.dm .flow-title { text-align: left; font-size: 1.6rem; line-height: 1.3; padding-bottom: 8px; border-bottom: 1px solid var(--border-color); margin-bottom: 26px; }
 
 /* Datamark in Chinese is set in Song (宋体) from the reader's own machine: Songti SC on a Mac, SimSun on Windows, Noto or
    Source Han Serif elsewhere. No Chinese font is shipped. Latin letters and figures keep Inter and Heuristica: those
    faces stand first and have no Chinese characters, so every Chinese character falls through to Song. (-apple-system and
    PingFang are left out of the lists: they would catch the Chinese characters first.) Running text is justified, so that
    both edges of a paragraph are straight; a caption under a picture breaks into lines of even length. */
-html[lang^="zh"] body.dm, html[lang^="zh"] body.dm * { --zh-song: "Songti SC", "STSong", "Source Han Serif SC", "Noto Serif CJK SC", "Noto Serif SC", "SimSun", serif; --cbs: "Inter", "Helvetica Neue", Helvetica, Arial, var(--zh-song); --sans: var(--cbs); --cbs-serif: "Heuristica", "Utopia", Georgia, var(--zh-song); --flow-serif: var(--cbs-serif); --flow-sans: var(--cbs); --zh-sans: var(--cbs); --zh-serif: var(--cbs-serif); }
+html[lang^="zh"] body.dm, html[lang^="zh"] body.dm * { --zh-song: "Songti SC", "STSong", "Source Han Serif SC", "Noto Serif CJK SC", "Noto Serif SC", "SimSun", serif; --cbs: "Inter", "Helvetica Neue", Helvetica, Arial, var(--zh-song); --sans: var(--cbs); --cbs-serif: "Heuristica", "Utopia", Georgia, var(--zh-song); --zh-sans: var(--cbs); --zh-serif: var(--cbs-serif); }
 html[lang^="zh"] body.dm { font-family: var(--cbs); }
 html[lang^="zh"] body.dm .hero-lead, html[lang^="zh"] body.dm .section p, html[lang^="zh"] body.dm .section li, html[lang^="zh"] body.dm footer p { text-align: justify; text-justify: inter-ideograph; }
 html[lang^="zh"] body.dm .hero-lead { font-size: 1.08rem; line-height: 1.9; }
 html[lang^="zh"] body.dm .sb-hero .sb-sub { letter-spacing: 0.12em; font-size: 0.95rem; }
 html[lang^="zh"] body.dm header.dm-head nav li a { font-size: 0.95rem; }
-body.dm .flow-steps p { text-wrap: balance; }
-html[lang^="zh"] body.dm .flow-steps p, html[lang^="zh"] body.dm .sb-town-cap, html[lang^="zh"] body.dm figcaption { text-align: center; }
+html[lang^="zh"] body.dm .sb-town-cap, html[lang^="zh"] body.dm figcaption { text-align: center; }
 html[lang^="zh"] body.dm .sb-bench figcaption { text-align: justify; }
