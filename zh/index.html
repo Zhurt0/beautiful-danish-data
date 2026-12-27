@@ -16,7 +16,7 @@
     <meta property="og:title" content="Beautiful Danish Data | 使用丹麦行政数据的论文">
     <meta property="og:description" content="基于丹麦行政登记数据、发表于主要期刊的经济学论文摘要，按期刊、主题和变量整理。">
     <meta property="og:url" content="https://zhurt0.github.io/beautiful-danish-data/zh/">
-    <link rel="stylesheet" href="../css/styles.css?v=38ba0197">
+    <link rel="stylesheet" href="../css/styles.css?v=667ead63">
 </head>
 <body>
     <header>
@@ -85,6 +85,19 @@
                 <li><a href="papers.html#jpube">Journal of Public Economics</a><span>25</span></li>
                 <li><a href="papers.html#field">其他领域期刊</a><span>10</span></li>
             </ul>
+        </div>
+    </section>
+    <section class="section intro" id="sources">
+        <div class="container">
+            <h2 class="section-title">信息从哪里来</h2>
+            <p>论文是第一来源：每篇摘要都根据论文本身写成。登记库的介绍和 Datamark 另有三个来源，全部是公开发布的，没有用到任何微观数据。</p>
+            <div class="selection">
+                <dl>
+                    <div><dt>变量</dt><dd>登记库变量的名称、含义和代码依据<a href="https://www.dst.dk/en/Statistik/dokumentation/Times" target="_blank" rel="noopener">丹麦统计局官网的变量说明</a>。论文自己怎样定义变量，则取自论文、附录或复现代码。</dd></div>
+                    <div><dt>复现包</dt><dd>作者随论文公开的复现代码，目前读了 83 份，能看出研究实际用到哪些登记库和变量。它决定 Datamark 接下来补什么；其中的数据没有使用。</dd></div>
+                    <div><dt>统计数字</dt><dd>Datamark 拟合的统计矩（moments），例如按年龄、性别和市镇划分的人口、就业和收入，主要来自 <a href="https://www.statbank.dk" target="_blank" rel="noopener">StatBank Denmark</a>。没有公开数字的地方，用人工设定的假设。完整清单见 Datamark 页面的<a href="datamark/code.html#limits">来源</a>部分。</dd></div>
+                </dl>
+            </div>
         </div>
     </section>
     <section class="section intro">

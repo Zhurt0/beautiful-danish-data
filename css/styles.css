@@ -1018,16 +1018,18 @@ html[lang^="zh"] .sb-hero .hero-title { font-family: var(--cbs-serif); font-weig
 .flow { --navy: #242E70; --blue: #4967AA; --flow-text: #415575; --flow-serif: "Heuristica", "Utopia", Georgia, serif; --flow-sans: "Inter", -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; padding: 34px 0 36px; background: #fff; border-bottom: 1px solid var(--border-color); text-align: center; }
 .flow-title .nw { white-space: nowrap; }
 .flow-title { font-family: var(--flow-serif); font-weight: 700; font-size: clamp(1.3rem, 2.2vw, 1.6rem); line-height: 1.2; color: var(--navy); margin-bottom: 22px; }
-.flow-steps { list-style: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0 46px; margin: 0; padding: 0; }
+.flow-steps { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 56px; align-items: center; margin: 0; padding: 0; }
 .flow-steps li { position: relative; display: flex; flex-direction: column; align-items: center; min-width: 0; }
-.flow-steps li + li::before { content: "\2192"; position: absolute; left: -36px; top: calc(2.6rem + 68px); font-family: var(--flow-sans); font-size: 1.7rem; line-height: 1; color: var(--blue); }
+.flow-steps li + li::before { content: "\2192"; position: absolute; left: -42px; top: 50%; transform: translateY(-50%); font-family: var(--flow-sans); font-size: 1.7rem; line-height: 1; color: var(--blue); }
 .flow-steps h3 { font-family: var(--flow-serif); font-weight: 700; font-size: 1.36rem; line-height: 1.2; color: var(--navy); height: 2.6rem; margin: 0; white-space: nowrap; }
 .flow-steps h3 a { color: inherit; letter-spacing: 0.02em; }
 .flow-steps h3 code { font-size: 1.22rem; font-weight: 700; color: var(--navy); background: none; border: 0; padding: 0; }
 .flow-pic { display: flex; align-items: center; justify-content: center; width: 100%; height: 160px; }
 .flow-pic img, .flow-pic svg { display: block; max-width: 100%; max-height: 100%; width: auto; height: 100%; object-fit: contain; }
-.flow-datamark .flow-pic img, .flow-datamark .flow-pic svg { height: 90%; }
-.flow-agent .flow-pic img { height: 78%; }
+.flow-logos { display: flex; justify-content: center; gap: 26px; font-family: var(--flow-sans); font-size: 0.86rem; font-weight: 600; color: var(--navy); }
+.flow-logos span { display: flex; flex-direction: column; align-items: center; gap: 7px; }
+.flow-logos img { display: block; width: 46px; height: 46px; }
+.flow-down { font-family: var(--flow-sans); font-size: 1.7rem; line-height: 1; color: var(--blue); margin: 14px 0 12px; }
 .flow-do-file .flow-pic img, .flow-do-file .flow-pic svg { height: 72%; }
 .flow-dst .flow-pic img { height: 84%; }
 .flow-tag { font-family: var(--flow-sans); font-size: 0.66rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--navy); margin-top: 4px; }
@@ -1038,18 +1040,20 @@ html[lang^="zh"] .flow-steps h3[translate="no"] { font-family: var(--flow-serif)
 @media (max-width: 1000px) {
     .flow-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 24px; }
     .flow-steps li + li::before { content: none; }
-    .flow-steps li:last-child { grid-column: 1 / -1; }
     .flow-pic { height: 150px; }
 }
 @media (max-width: 520px) {
     .flow { padding: 30px 0 28px; }
     .flow-steps { grid-template-columns: minmax(0, 1fr); gap: 20px; }
     .flow-steps li { display: grid; grid-template-columns: 92px minmax(0, 1fr); column-gap: 16px; align-items: start; text-align: left; }
-    .flow-steps li:last-child { grid-column: auto; }
     .flow-steps h3 { grid-column: 2; height: auto; font-size: 1.16rem; white-space: normal; }
     .flow-pic { grid-column: 1; grid-row: 1 / span 3; height: 84px; }
     .flow-tag, .flow-steps p { grid-column: 2; }
     .flow-steps p { margin-top: 4px; max-width: none; }
+    .flow-steps li.flow-pair { display: flex; align-items: center; text-align: center; padding: 18px 14px; border: 1px solid var(--border-color); border-radius: 12px; }
+    .flow-pair .flow-pic { height: 130px; }
+    .flow-pair h3 { margin-bottom: 8px; }
+    .flow-pair p { margin-top: 10px; }
 }
 .sb-hero { margin-bottom: 0; }
 /* The two pictures of the opening lie on top of each other, so the page below does not move when one is exchanged for the other. */

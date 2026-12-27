@@ -409,6 +409,13 @@ def selection_by_period():
     return "Papers by publication year: " + "; ".join(parts) + "."
 
 
+# The front page's note on sources; each text is one key in data/zh.json.
+HOME_SOURCES = 'The papers come first: each summary is written from the paper itself. The registers and Datamark rest on three more sources, all of them published. No microdata were used.'
+HOME_SRC_VARIABLES = 'The names, meanings and codes of the register variables follow <a href="https://www.dst.dk/en/Statistik/dokumentation/Times" target="_blank" rel="noopener">Statistics Denmark&rsquo;s own documentation</a>. How a paper defines its variables is taken from the paper, its appendix or its code.'
+HOME_SRC_PACKAGES = 'The code that authors publish with their papers, {n} packages so far, shows which registers and variables research uses. It decides what Datamark gets next; no data are taken from it.'
+HOME_SRC_STATISTICS = 'The moments that Datamark is fitted to, such as population, employment and income by age, sex and municipality, come mainly from <a href="https://www.statbank.dk" target="_blank" rel="noopener">StatBank Denmark</a>. Where nothing is published, an assumption is set by hand. The full list is under <a href="code.html#limits">Sources</a> on the Datamark pages.'
+
+
 def build_index():
     """The front page stays short: the opening, then the way into the papers. The full list is on papers.html."""
     counts = {g: sum(1 for p in PAPERS if p["group"] == g) for g, _, _ in GROUPS}
@@ -425,6 +432,19 @@ def build_index():
             <p>{len(PAPERS)} papers from {len({p["journal"].replace(" (forthcoming)", "") for p in PAPERS})} journals, published {min(p["year"] for p in PAPERS)}&ndash;{max(p["year"] for p in PAPERS)}. Read them <a href="papers.html">by journal</a> or <a href="lifecycle.html">by theme</a>, or see <a href="papers.html#selection">how the papers were selected</a>.</p>
             <ul class="counts">
 {"".join(f'                <li><a href="papers.html#{g}">{e(n)}</a><span>{counts[g]}</span></li>' + chr(10) for g, n, _ in GROUPS)}            </ul>
+        </div>
+    </section>
+    <section class="section intro" id="sources">
+        <div class="container">
+            <h2 class="section-title">Where the information comes from</h2>
+            <p>{HOME_SOURCES}</p>
+            <div class="selection">
+                <dl>
+                    <div><dt>Variables</dt><dd>{HOME_SRC_VARIABLES}</dd></div>
+                    <div><dt>Replication packages</dt><dd>{zh_dyn(HOME_SRC_PACKAGES, {"n": SB_USAGE["packages"]})}</dd></div>
+                    <div><dt>Statistics</dt><dd>{HOME_SRC_STATISTICS}</dd></div>
+                </dl>
+            </div>
         </div>
     </section>
     <section class="section intro">
@@ -2114,16 +2134,15 @@ def thumb_datamark():
             f'<path d="{d}" fill="none" stroke="{PALE}" stroke-width="2.4" stroke-linecap="round"/></svg>')
 
 
-# On the Datamark page, between the opening and the band of numbers: the way from a question to a do-file, in five steps. A picture of a step is the file
+# On the Datamark page, between the opening and the band of numbers: the way from a question to a do-file, in four steps; the second shows an AI agent (the marks of Claude and ChatGPT, from Simple Icons) on top of Datamark. A picture of a step is the file
 # files/workflow/<key>.svg (or .webp, .png) when it is there; Datamark's own picture and a plain sheet stand in for two of them.
 FLOW_STEPS = [
     ("researcher", "Researcher", "How do average earnings vary with age?"),
-    ("datamark", "DATAMARK", "Explore the synthetic population (BEF) and income (IND) registers."),
-    ("agent", "Coding agent", "The agent reads Datamark's dictionary and writes Stata code to merge and plot."),
+    ("pair", "DATAMARK", "On Datamark, the AI agent reads the population (BEF) and income (IND) registers and writes the do-file."),
     ("do-file", "analysis.do", "Test the file locally, then send it to your DST project contact."),
     ("dst", "Statistics Denmark", "Run the same script on approved register data when the inputs match."),
 ]
-FLOW_ALT = {"researcher": "An economist with a research idea", "datamark": "Datamark's people as a disc of dots", "agent": "A magnifying glass over pages of tables", "do-file": "A do-file", "dst": "The building of Statistics Denmark"}   # what a picture shows, for readers who do not see it
+FLOW_ALT = {"researcher": "An economist with a research idea", "do-file": "A do-file", "dst": "The building of Statistics Denmark"}   # what a picture shows, for readers who do not see it
 FLOW_SHEET = ('<svg viewBox="0 0 120 150" role="img" aria-label="A do-file"><path d="M14 8h62l30 30v98a8 8 0 0 1-8 8H14a8 8 0 0 1-8-8V16a8 8 0 0 1 8-8z" fill="#EEF4FB" stroke="#4967AA" stroke-width="3" stroke-linejoin="round"/>'
               '<path d="M76 8v22a8 8 0 0 0 8 8h22" fill="#C9E0F5" stroke="#4967AA" stroke-width="3" stroke-linejoin="round"/><rect x="18" y="2" width="34" height="10" rx="4" fill="#E66A57"/>'
               '<path d="M44 62 30 76l14 14M76 62l14 14-14 14M66 56 54 96" fill="none" stroke="#242E70" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>'
@@ -2152,9 +2171,13 @@ def home_flow():
         return ""
     steps = ""
     for key, name, text in FLOW_STEPS:
+        if key == "pair":
+            steps += f"""
+                <li class="flow-pair"><h3>AI agent</h3><span class="flow-logos" translate="no"><span><img src="files/workflow/claude.svg" alt="">Claude</span><span><img src="files/workflow/chatgpt.svg" alt="">ChatGPT</span></span><span class="flow-down" aria-hidden="true">&darr;</span><h3 translate="no">{name}</h3><span class="flow-pic">{flow_disc()}</span><p>{text}</p></li>"""
+            continue
         f = next((x for x in (ROOT / "files" / "workflow" / f"{key}.{ext}" for ext in ("svg", "webp", "png")) if x.exists()), None)
-        pic = (f'<img src="files/workflow/{f.name}" alt="{FLOW_ALT.get(key, "")}">' if f else flow_disc() if key == "datamark" else FLOW_SHEET if key == "do-file" else "")
-        head_ = (f'<h3 translate="no">{name}</h3>' if key == "datamark" else f'<h3 translate="no"><code>{name}</code></h3>' if key == "do-file" else f"<h3>{name}</h3>")
+        pic = (f'<img src="files/workflow/{f.name}" alt="{FLOW_ALT.get(key, "")}">' if f else FLOW_SHEET if key == "do-file" else "")
+        head_ = (f'<h3 translate="no"><code>{name}</code></h3>' if key == "do-file" else f"<h3>{name}</h3>")
         tag = '<span class="flow-tag" translate="no">Danmarks Statistik &middot; DST</span>' if key == "dst" else ""
         steps += f"""
                 <li class="flow-{key}">{head_}<span class="flow-pic">{pic}</span>{tag}<p>{text}</p></li>"""
