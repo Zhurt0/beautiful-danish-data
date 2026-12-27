@@ -127,7 +127,7 @@ SB_NAME_NAV = "Datamark Sandbox"   # what the field guide calls it in its naviga
 NAV_MAIN = [("index.html", "Summary")]
 # Two themes: the people in the data (what the registers record) and the people who work on the data (the economists)
 NAV_GROUPS = [
-    ("Registers", [("lifecycle.html", "Life course"), ("survey.html", "Survey"), ("variables.html", "Variables"), ("breaks.html", "What changed, and when"), ("samples.html", "Data & samples")]),
+    ("Registers", [("lifecycle.html", "Life course"), ("survey.html", "Survey"), ("variables.html", "Variables"), ("definitions.html", "Definitions compared"), ("breaks.html", "What changed, and when"), ("samples.html", "Data & samples")]),
     ("Economists", [("papers.html", "Papers"), ("network.html", "Author network"), ("schools.html", "Places and fields"), ("publication.html", "Publication analysis"), ("ideas.html", "Ideas to work on")]),
 ]
 
@@ -711,6 +711,7 @@ def build_variables():
             <h2 class="section-title">Variables</h2>
             <p>Every variable on this page comes with the way a paper defines it: the rule, the threshold, the register and, where the authors state them, the exact variable names and code values. There are {n_defs} definitions from {n_papers} papers, grouped by what they measure. The {n_regs} Statistics Denmark registers behind them are listed further down.</p>
             <p class="dl"><a class="dl-btn" href="files/{XLSX_NAME}" download>Download as Excel</a> <span class="muted">Four sheets: definitions, register variables, papers, and notes.</span></p>
+            <p>To see the ways of building one variable side by side, across papers and back to about 1980, go to <a href="definitions.html">Definitions compared</a>.</p>
             <p class="note">Definitions come from replication code, online appendices and data sections. Register variable names and codes change between years and projects, so check current Statistics Denmark documentation before reusing a code list. The breaks since 1980 are listed under <a href="breaks.html">What changed, and when</a>.</p>
             <ul class="toc">
                 <li><a href="#definitions">Variables and definitions</a><span>{n_defs}</span></li>
@@ -846,7 +847,7 @@ def definitions_sections():
         rows = sorted([(d, p) for d, p in entries if d["concept"] == c], key=lambda dp: (dp[0]["variable"].lower(), -dp[1]["year"]))
         out += f"""            <div class="cb-group" data-c="{slug(c)}">
             <h3 class="cb-title" id="{slug(c)}">{e(c)} <span>{len(rows)}</span></h3>
-            <div class="table-wrap">
+{dv_links(slug(c))}            <div class="table-wrap">
             <table class="codebook">
                 <thead><tr><th>Variable</th><th>Paper</th><th>Definition</th><th>Registers and codes</th><th>Source</th></tr></thead>
                 <tbody>
@@ -899,6 +900,412 @@ def definitions_sections():
     return out, len(entries), n_papers
 
 
+
+
+# ---------- Definitions compared: how papers build the same variable ----------
+# data/definitions.json holds both languages; the page is built once per language, and only the header and footer go through data/zh.json.
+_DV = ROOT / "data" / "definitions.json"
+DEFS = json.loads(_DV.read_text()) if _DV.exists() else None
+DV_PAGE = "definitions.html"
+DV_KIND = {"renamed": ("New name", "改名"), "recoded": ("New codes", "改代码"), "redefined": ("New definition", "改定义"),
+           "other_register": ("Other register", "换登记库"), "starts": ("Starts", "开始"), "ends": ("Ends", "终止")}
+DV_BUILT = {"ready_made": ("ready-made", "现成变量"), "both": ("partly ready-made", "部分为现成变量")}
+DV_STATUS = {"not_verified": ("not verified", "未核实"), "project_file": ("project file", "项目文件")}
+
+
+# Other words readers may type for a concept: only for the search box, in English, Danish and Chinese.
+DV_WORDS = {
+    "earnings": "salary salaries wage wages pay labour income labor income lønindkomst løn 工资 薪酬 工资收入",
+    "hourly_wage": "salary pay rate wage rate timeløn 时薪",
+    "total_disposable_income": "household income after-tax income disponibel indkomst 家庭收入 税后收入",
+    "benefits": "welfare social assistance unemployment insurance UI dagpenge kontanthjælp 救助金 失业保险",
+    "income_rank": "percentile decile top 1 per cent inequality 分位 不平等",
+    "tax_rates": "marginal tax tax reform elasticity skat 边际税率 税",
+    "net_wealth": "assets formue 资产",
+    "liquid_assets": "savings bank deposits stocks hand-to-mouth 储蓄 存款",
+    "housing": "home owner homeowner house price property bolig 房价 房产",
+    "debt": "loans mortgage credit gæld realkredit 贷款",
+    "spending": "consumption expenditure MPC forbrug 消费",
+    "employed": "employment employee job work labour force participation lønmodtager beskæftiget 就业率 雇员 有工作",
+    "unemployed": "unemployment jobless ledig ledighed 失业率",
+    "hours": "working time part-time full-time arbejdstid 工作时间",
+    "experience": "seniority labour market experience erhvervserfaring 工龄",
+    "occupation": "DISCO ISCO routine tasks stilling 职业代码",
+    "self_employed": "entrepreneur business owner selvstændig 创业 个体",
+    "retirement_pension": "old age pension efterløn 退休金",
+    "tenure_job_change": "job mobility turnover hires separations anciennitet 跳槽 离职",
+    "firm_size_staff": "number of employees establishment size 企业规模",
+    "job_loss": "displacement layoffs plant closing fyring 裁员 下岗",
+    "industry_sector": "NACE branche public sector private sector 行业代码",
+    "firm_performance": "turnover revenue output TFP profit 利润 营业额",
+    "trade": "globalisation offshoring China shock 贸易 全球化",
+    "managers_promotion": "CEO executive leadership leder 高管 升职",
+    "firm_worker_wage_effects": "AKM fixed effects firm premium 固定效应",
+    "education_level": "schooling degree college university uddannelse 学历 大学",
+    "education_length": "schooling years of schooling 教育年数",
+    "education_field": "major subject STEM 学科",
+    "parents_education": "mother's education father's education family background 父母学历 家庭背景",
+    "grades": "GPA test scores marks karakter 分数",
+    "enrolment_completion": "enrollment student dropout graduation 辍学 学生",
+    "couple": "married marriage spouse partner cohabitation divorce gift samlevende skilsmisse 离婚 配偶 同居",
+    "children": "fertility births kids børn 生育",
+    "first_child": "child penalty motherhood penalty first birth event study 生育惩罚 首次生育",
+    "leave_childcare": "maternity leave paternity leave daycare day care nursery barsel 产假 幼儿园",
+    "parents_money": "family background parental income intergenerational 家庭背景 代际",
+    "hospital_diagnoses": "hospitalization hospitalisation admission ICD inpatient sygehus 住院",
+    "mental_health": "depression psychiatric antidepressants psychiatrist 抑郁 精神",
+    "doctor_prescriptions": "GP general practitioner medicine drugs lægemiddel 处方药 家庭医生",
+    "death": "mortality died død 死亡率",
+    "sick_leave_disability": "sickness absence disability insurance sygedagpenge førtidspension 残疾",
+    "birth_outcomes": "birthweight low birth weight premature infant health 出生体重 早产",
+    "crime": "criminal offence offense arrest kriminalitet 刑事",
+    "municipality_moves": "region commuting address migration within Denmark kommune 搬家 通勤",
+    "origin": "immigrant refugee ethnicity foreign-born indvandrer 族裔 难民",
+    "immigration_permits": "refugee asylum visa emigration opholdstilladelse 难民 庇护",
+    "sex_age_cohort": "gender female male køn alder 男女",
+    "prices_outliers": "CPI inflation deflate winsorize winsorise trimming 通胀 缩尾",
+    "sample_rules": "sample selection restrictions 样本选择",
+}
+
+
+def dv_id(key):
+    return key.replace("_", "-")
+
+
+def dv_cites():
+    """Short citation of every paper on the page; two papers with the same one also get their journal."""
+    used = sorted({p["paper"] for c in DEFS["concepts"] for v in c["variants"] for p in v["papers"]})
+    cite = {u: short_cite(PAPER_BY_ID[u]) for u in used}
+    n = list(cite.values())
+    return {u: c if n.count(c) == 1 else f'{c[:-1]}, {PAPER_BY_ID[u]["journal"]})' for u, c in cite.items()}
+
+
+def build_definitions(zh=False):
+    L = "zh" if zh else "en"
+    T = lambda en, cn: cn if zh else en
+    cites = dv_cites()
+    ids = re.compile(r"(?<![A-Za-z0-9])(" + "|".join(sorted(cites, key=len, reverse=True)) + r")(?![A-Za-z0-9])")
+    names = {c["key"]: c["name"][L] for c in DEFS["concepts"]}
+    n_pack, n_pap = DEFS["packages"], DEFS["papers"]
+    head_years = T("Data years, at most", "数据年份（最宽）")
+
+    def tx(t):      # text of the data in the language of the page, with papers by name
+        return ids.sub(lambda m: e(cites[m.group(1)]), e(t[L]))
+
+    def stop(s):
+        return s if re.search(r"[.!?。！？]$", s) else s + T(".", "。")
+
+    def paper(pid):
+        return f'<a href="papers.html#{pid}">{e(cites[pid])}</a>'
+
+    def span(a, b):
+        if a and b:
+            return str(a) if a == b else f"{a}&ndash;{b}"
+        return T(f"from {a}", f"{a} 年起") if a else T(f"to {b}", f"到 {b} 年") if b else ""
+
+    def where(s):
+        if s.get("place"):      # a document without line numbers
+            return e(s["place"][L])
+        a, b = s["line"], s.get("to")
+        return T(f"lines {a}&ndash;{b}", f"第 {a}&ndash;{b} 行") if b and b != a else T(f"line {a}", f"第 {a} 行")
+
+    def spot(pid, f, s):
+        """File and line; the file opens the package it lies in, or the page of the article."""
+        return f'<a href="{e(DEFS["links"][pid]["url"])}" target="_blank" rel="noopener">{e(f)}</a>{T(", ", "，")}{where(s)}'
+
+    def refs(sources, shown):
+        """Where a statement comes from. A file that the concept already lists in full is given by its last part."""
+        out = []
+        for s in sources:
+            if s["kind"] == "dst":
+                out.append(f'<a href="{e(s["url"])}" target="_blank" rel="noopener">{e(s.get("title_zh", s["title"]) if zh else s["title"])}</a>')
+                continue
+            f = s["file"].split("/")[-1] if (s["paper"], s["file"]) in shown else s["file"]
+            note = f', {e(s["where_zh"] if zh else s["where"])}' if s.get("where") else ""
+            out.append(f'{paper(s["paper"])}{T(", ", "，")}{spot(s["paper"], f, s)}{note}')
+        return f'<span class="refs">{T("; ", "；").join(out)}</span>'
+
+    def label(s):
+        z = {**s, **s["zh"]} if zh and "zh" in s else s
+        return z["register"], z["variable"]
+
+    def code(t):    # a name in the files; a description in words is set as text
+        return e(t) if re.search(r"[㐀-鿿]|[a-z]{3,} |^[a-z ]+$", t) else f"<code>{e(t)}</code>"
+
+    def regs(rows):
+        groups = {}
+        for f in rows:
+            groups.setdefault((label(f)[0], f["status"]), []).append(f)
+        out = ""
+        for (r, status), fs in groups.items():
+            vs = T(", ", "、").join(f'<a href="{e(f["url"])}" target="_blank" rel="noopener">{code(label(f)[1])}</a>' if f.get("url") else code(label(f)[1]) for f in fs)
+            mark = f' <i>{T(*DV_STATUS[status])}</i>' if status in DV_STATUS else ""
+            out += f"<li><b>{e(r)}</b> {vs}{mark}</li>"
+        return f"<ul>{out}</ul>" if out else f'<span class="na">{T("not shown", "包中未见")}</span>'
+
+    def cuts(rows):
+        lis = []
+        for t in rows:
+            v, text = e(t["value"][L]), tx(t["text"])
+            lis.append(f"<li><b>{v}</b></li>" if text.rstrip("。.") == v else f"<li><b>{v}</b> {stop(text)}</li>")
+        if len(lis) > 5:        # a long list would make its narrow column fill the screen
+            return f'<ul>{"".join(lis[:4])}</ul><details class="dv-more"><summary>{T(f"{len(lis) - 4} more", f"另外 {len(lis) - 4} 条")}</summary><ul>{"".join(lis[4:])}</ul></details>'
+        out = "".join(lis)
+        return f"<ul>{out}</ul>" if out else '<span class="na">&ndash;</span>'
+
+    def way_id(c, letter):
+        return f'{dv_id(c["key"])}-way-{letter.lower()}'
+
+    def variant(c, letter, v, shown):
+        n = len({p["paper"] for p in v["papers"]})
+        lab = [T("Way", "做法"), T("How it is built", "怎么构建"), T("Registers and variables", "登记库与变量"), T("Thresholds and settings", "门槛与设定"), head_years, T("Papers", "论文数")]
+        tag = f' <i>{T(*DV_BUILT[v["built"]])}</i>' if v["built"] in DV_BUILT else ""
+        cell = [f'<b class="dv-l">{letter}</b> <strong>{e(v["name"][L])}</strong>{tag}', tx(v["how"]) + (" " + refs(v["sources"], shown) if v.get("sources") else ""), regs(v["from"]), cuts(v["thresholds"]),
+                span(v["data_years"]["first"], v["data_years"]["last"]) or f'<span class="na">{T("not shown", "包中未见")}</span>', str(n)]
+        items = ""
+        for p in sorted(v["papers"], key=lambda p: (-PAPER_BY_ID[p["paper"]]["year"], cites[p["paper"]])):
+            own = [e(t["value"][L]) for t in v["thresholds"] if p["paper"] in t["papers"]]
+            bits = [paper(p["paper"])] + [x for x in ((T("files ", "文件 ") if p.get("files") else "") + span(p.get("first"), p.get("last")), f'<i>{T(*DV_BUILT["ready_made"])}</i>' if p["ready_made"] else "") if x]
+            say = (stop(tx(p["note"])) if p.get("note") else "") + (f' <span class="muted">{T("Uses: ", "取值：")}{T("; ", "；").join(own)}{T(".", "。")}</span>' if own else "")
+            items += f'<li>{" &middot; ".join(bits)} &middot; <span class="dv-f">{spot(p["paper"], p["file"], p)}{"".join(T("; ", "；") + ("" if a["file"] == p["file"] else e(a["file"].split("/")[-1]) + T(", ", "，")) + where(a) for a in p.get("also", []))}</span>{"<br>" + say.strip() if say else ""}</li>\n'
+        count = T(f'{n} paper{"" if n == 1 else "s"}, with file and line', f"{n} 篇论文及其文件和行号")
+        return (f'<tr class="dv-v" id="{way_id(c, letter)}">{"".join(f"""<td data-label="{l}">{c}</td>""" for l, c in zip(lab, cell))}</tr>\n'
+                f'<tr class="dv-p"><td colspan="6"><details><summary>{letter}{T(": ", "：")}{count}</summary><ul>\n{items}</ul></details></td></tr>\n')
+
+    def concept(c):
+        letter = {v["key"]: chr(65 + i) for i, v in enumerate(c["variants"])}
+        shown = {(p["paper"], p["file"]) for v in c["variants"] for p in v["papers"]}
+        first, _, rest = tx(c["measures"]).partition(T(". ", "。"))
+        line = stop(first)
+        here = "#" + dv_id(c["key"])
+        ys = [y for v in c["variants"] for y in v["data_years"].values() if y]
+        nw, np = len(c["variants"]), c["papers_counted"]
+        head_row = "".join(f"<th>{x}</th>" for x in (T("Way", "做法"), T("How it is built", "怎么构建"), T("Registers and variables", "登记库与变量"), T("Thresholds and settings", "门槛与设定"), head_years, T("Papers", "论文数")))
+        out = f"""            <details class="dv" id="{dv_id(c["key"])}" data-w="{e(DV_WORDS[c["key"]])}">
+                <summary><h3>{e(c["name"][L])}</h3><span class="dv-line">{line}</span><span class="dv-n">{T(f"{np} papers &middot; {nw} ways &middot; data {span(min(ys), max(ys))}", f"{np} 篇论文 &middot; {nw} 种做法 &middot; 数据 {span(min(ys), max(ys))}")}</span><span class="dv-hit" aria-live="off"></span></summary>
+                <div class="dv-body">
+{f"                <p>{rest}</p>" + chr(10) if rest else ""}                <p class="dv-at"><a href="{here}">{T("Link to this concept", "本条链接")}</a></p>
+                <ol class="dv-short">{"".join(f'<li><a href="#{way_id(c, letter[v["key"]])}"><b class="dv-l">{letter[v["key"]]}</b> {e(v["name"][L])}</a> <span>{T(str(k) + (" paper" if k == 1 else " papers"), str(k) + " 篇")}</span></li>' for v in c["variants"] for k in [len({p["paper"] for p in v["papers"]})])}</ol>
+                <div class="table-wrap"><table class="dv-t">
+                <thead><tr>{head_row}</tr></thead>
+                <tbody>
+{"".join(variant(c, letter[v["key"]], v, shown) for v in c["variants"])}                </tbody></table></div>
+"""
+        if c["differences"]:
+            out += f'                <h4>{T("What sets the ways apart", "几种做法差在哪里")}</h4>\n                <ul class="dv-list" data-g="diff">\n'
+            for d in c["differences"]:
+                pair = T(" and ", " 与 ").join(letter[k] for k in d["between"]) if len(d["between"]) == 2 else T(", ", "、").join(letter[k] for k in d["between"])
+                effect = f' <span class="dv-e">{T("Effect: ", "影响：")}{tx(d["effect"])}</span>' if d["effect"] else ""
+                out += f'<li><b class="dv-l">{pair}</b> {tx(d["differs"])}{effect} {refs(d["sources"], shown)}</li>\n'
+            out += "                </ul>\n"
+        if c["names_over_time"]:
+            cols = (T("Before", "之前"), T("After", "之后"), T("What changed", "变化"))
+
+            def when(s):
+                if not s:
+                    return '<span class="na">&ndash;</span>'
+                r, v = label(s)
+                y = span(s["first"], s["last"])
+                return f'<b>{e(r)}</b> {code(v)}{f"<br>{y}" if y else ""}'
+            out += (f'                <h4>{T("Names over time", "名称的变迁")}</h4>\n                <div class="table-wrap"><table class="dv-t dv-names">\n'
+                    f'                <thead><tr>{"".join(f"<th>{x}</th>" for x in cols)}</tr></thead>\n                <tbody>\n')
+            for n in c["names_over_time"]:
+                cell = (when(n["old"]), when(n["new"]), f'<strong>{T(*DV_KIND[n["kind"]])}{T(".", "。")}</strong> {tx(n["change"])} {refs(n["sources"], shown)}')
+                out += f'<tr>{"".join(f"""<td data-label="{l}">{x}</td>""" for l, x in zip(cols, cell))}</tr>\n'
+            out += "                </tbody></table></div>\n"
+        if c["pitfalls"]:
+            out += f'                <h4>{T("Pitfalls", "容易踩的坑")}</h4>\n                <ul class="dv-list" data-g="pit">\n'
+            out += "".join(f'<li>{tx(p["text"])} {refs(p["sources"], shown)}</li>\n' for p in c["pitfalls"]) + "                </ul>\n"
+        group = next(g for g in CONCEPTS if slug(g) == c["variables_page"])
+        group = zh_get(zh_table()[0], group) or group if zh else group
+        see = T(", ", "、").join(f'<a href="#{dv_id(k)}">{e(names[k])}</a>' for k in c["see_also"])
+        out += (f'                <p class="dv-foot">{T("See also: ", "另见：") + see + T(". ", "。") if see else ""}'
+                + T(f'Paper by paper: <a href="variables.html#{c["variables_page"]}">{e(group)}</a> on the Variables page.', f'逐篇定义见“变量”页的 <a href="variables.html#{c["variables_page"]}">{e(group)}</a>。')
+                + '</p>\n                </div>\n            </details>\n')
+        return out
+
+    out = head(T("Definitions compared | Beautiful Danish Data", "变量定义对照 | Beautiful Danish Data"),
+               T(f'How papers on Danish register data build the same variable: {len(names)} concepts from earnings to parents\' education, with registers, variables, cut-offs, years, and the file and line in each replication package.',
+                 f"用丹麦登记数据的论文怎样构建同一个变量：从劳动收入到父母教育共 {len(names)} 个概念，列出登记库、变量、门槛、年份，以及复现包里的文件和行号。"), DV_PAGE)
+    out += nav(DV_PAGE).replace("    <header>", f'    <a class="dv-skip" href="#dvq">{T("Skip to the search box", "跳到搜索框")}</a>\n    <header>', 1)
+    chips = "".join(f'<button type="button" class="chip" data-t="{dv_id(t["key"])}" aria-pressed="false">{e(t[L])}</button>' for t in DEFS["themes"])
+    out += f"""    <section class="section intro dv-intro">
+        <div class="container">
+            <h2 class="section-title">{T("Definitions compared", "变量定义对照")}</h2>
+            <p>{T(f"Two papers can both say “employed” and mean different things. Here are {len(names)} variables and the ways papers build each, side by side, with names and codes back to about 1980; <a href='breaks.html'>what changed in the registers, and when</a>, has a page of its own. All counts are lower bounds, out of {n_pack} replication packages.",
+                  f"两篇论文都说“就业”，指的可能不是一回事。这里对照 {len(names)} 个变量：各有哪几种构建方法，1980 年前后以来名称和代码怎样变化；登记库本身<a href='breaks.html'>什么变了，何时变的</a>，另有一页。所有篇数都是下限，依据是 {n_pack} 个复现包。")}</p>
+            <input id="dvq" class="filter" type="search" placeholder="{T("Search: variable, register, paper, e.g. LOENMV, disposable, Kleven", "搜索变量、登记库或论文，如 LOENMV、可支配、Kleven")}" aria-label="{T("Search the definitions", "搜索变量定义")}" autocomplete="off">
+            <div class="ctl-row cb-chips dv-chips"><span class="ctl-label">{T("Theme", "主题")}</span>{chips}<button type="button" class="chip ghost" id="dvall">{T("All", "全部")}</button></div>
+            <details class="dv-help"><summary>{T("How to read this page", "怎样读这一页")}</summary>
+            <ul>
+                <li>{T(f"<b>Source.</b> The code in the replication packages of {n_pack} papers; {n_pap} of them appear below. Only a paper's main definitions are covered, and many packages do not show how their files were made.",
+                       f"<b>依据</b>：{n_pack} 篇论文复现包里的代码，其中 {n_pap} 篇出现在下面。每篇论文只收主要定义，而且不少复现包没有给出数据文件的生成过程。")}</li>
+                <li>{T(f"<b>Counts.</b> “12 papers” means at least 12 of the {n_pack}. Register code that a package holds but has commented out is counted too; the note beside the paper says so.",
+                       f"<b>篇数</b>：“12 篇”指 {n_pack} 篇中至少有 12 篇。复现包中保留、但已被注释掉的登记数据代码也计算在内，并在该论文旁注明。")}</li>
+                <li>{T("<b>Years.</b> The widest span the packages show. “Files 1980–2012” means that a package loads the registers for these years; the definition or the sample may use fewer. Other years were read off the code or notes of the package, as close to the variable as it shows them.",
+                       "<b>年份</b>：复现包中能看到的最宽范围。“文件 1980–2012”指复现包读取了这些年份的登记数据，定义或样本实际用到的年份可能更少；没有“文件”二字的，取自复现包中最贴近该变量的代码或说明。")}</li>
+                <li>{T("<b>Links.</b> A file name opens the package it lies in. Where a journal keeps the package with the article, it opens the article, and so it does for four papers whose package came from the authors' own pages.",
+                       "<b>链接</b>：点文件名可打开它所在的复现包。复现包随文章存放在期刊网站的，打开的是文章页面；另有四篇的复现包来自作者个人主页，打开的也是文章页面。")}</li>
+                <li>{T("<b>Marks.</b> <i>Ready-made</i>: the variable arrives finished in the package, and its making is not shown. <i>Not verified</i>: no page of Statistics Denmark (DST) was found that confirms the name. <i>Project file</i>: a file of the paper's own project, not a DST register.",
+                       "<b>标记</b>：<i>现成变量</i>指变量在复现包里已经做好，看不到生成过程；<i>未核实</i>指没有找到丹麦统计局（DST）的页面确认这个名称；<i>项目文件</i>指论文项目自己的文件，不是丹麦统计局的登记库。")}</li>
+            </ul></details>
+            <p id="dvc" class="pcount muted" aria-live="polite"></p>
+        </div>
+    </section>
+    <section class="section dv-theme" id="dvtop" hidden>
+        <div class="container">
+            <h2 class="section-title">{T("Best match", "最相符")}</h2>
+        </div>
+    </section>
+"""
+    for t in DEFS["themes"]:
+        cs = [c for c in DEFS["concepts"] if c["theme"] == t["key"]]
+        more = T('What each paper keeps, with its years and sample size, is on <a href="samples.html">Data &amp; samples</a>.', '各篇论文的年份和样本量见<a href="samples.html">数据与样本</a>。')
+        out += f"""    <section class="section dv-theme" id="theme-{dv_id(t["key"])}" data-t="{dv_id(t["key"])}">
+        <div class="container">
+            <h2 class="section-title">{e(t[L])}</h2>
+{f'            <p class="blurb">{more}</p>' + chr(10) if t["key"] == "sample_rules" else ""}{"".join(concept(c) for c in cs)}        </div>
+    </section>
+"""
+    words = {"show": T("Showing {n} of {t} concepts.", "共 {t} 个概念，符合条件的有 {n} 个。"),
+             "none": T("Nothing matches “{q}”.", "没有与“{q}”相符的内容。"), "noneIn": T("Nothing matches “{q}” in this theme.", "这个主题里没有与“{q}”相符的内容。"),
+             "tip": T("Try one word, a variable name such as LOENMV, a register such as BEF, or an author.", "可以试试单个词、变量名（如 LOENMV）、登记库名（如 BEF）或作者姓氏。"),
+             "clear": T("Clear the search", "清除搜索"), "wide": T("Search all themes ({n})", "在全部主题中搜索（{n}）"),
+             "found": T("Found in ", "见于："), "sep": T("; ", "；"), "more": T(" and {n} more", "，另有 {n} 种做法"),
+             "list": T(" (paper list)", "（论文列表）"), "word": T("Another word for it", "近义词相符"),
+             "intro": T("the introduction", "说明"), "diff": T("what sets the ways apart", "做法差异"), "names": T("names over time", "名称的变迁"), "pit": T("pitfalls", "容易踩的坑"),
+             "left": T("The search was cleared to show this concept.", "为显示这个概念，已清除搜索条件。"), "back": T("Back to the results", "回到搜索结果")}
+    out += DV_JS.replace("@WORDS", json.dumps(words, ensure_ascii=False))
+    return out + FOOTER
+
+
+def dv_links(group):
+    """The concepts of the comparison page that belong to a group of the Variables page."""
+    cs = [c for c in DEFS["concepts"] if c["variables_page"] == group] if DEFS else []
+    if not cs:
+        return ""
+    links = lambda L: " &middot; ".join(f'<a href="{DV_PAGE}#{dv_id(c["key"])}">{e(c["name"][L])}</a>' for c in cs)
+    return '            <p class="dv-to">' + zh_dyn("<span>Side by side:</span> {links}", {"links": links("en")}, {"links": links("zh")}) + "</p>\n"
+
+
+DV_JS = """    <script>
+    (function () {
+        var W = @WORDS;
+        var box = document.getElementById('dvq'), count = document.getElementById('dvc'), all = document.getElementById('dvall'), top = document.getElementById('dvtop');
+        var list = function (s, el) { return Array.prototype.slice.call((el || document).querySelectorAll(s)); };
+        var items = list('details.dv'), themes = list('.dv-theme'), chips = list('.dv-chips .chip[data-t]'), theme = null, index = null, moved = false;
+        var homes = items.map(function (d) { return d.parentNode; });
+        /* one spelling for both sides: small letters, no accents, ø = oe, æ = ae, å = aa, no underscores */
+        function plain(s) {
+            return s.toLowerCase().replace(/ø|oe/g, 'o').replace(/æ|ae/g, 'a').replace(/å|aa/g, 'a').replace(/_/g, '').replace(/[\\u2018\\u2019]/g, "'").normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').replace(/\\s+/g, ' ');
+        }
+        /* a concept matches when one of its parts holds all the words: its name and line, one way with its papers, or one note */
+        function read(d) {
+            var part = function (g, s) { return list(s, d).map(function (x) { return { el: x, group: g, text: plain(x.textContent) }; }); };
+            return {
+                name: plain(d.querySelector('h3').textContent),
+                top: plain(d.querySelector('h3').textContent + ' ' + d.querySelector('.dv-line').textContent),
+                also: plain(d.getAttribute('data-w')),
+                ways: list('tr.dv-v', d).map(function (r) {
+                    var lis = list('li', r.nextElementSibling).map(function (x) { return { el: x, text: plain(x.textContent) }; });
+                    return { row: r, name: r.querySelector('.dv-l').textContent + ' ' + r.querySelector('strong').textContent, text: plain(r.textContent), papers: lis, fold: r.nextElementSibling.querySelector('details') };
+                }),
+                rest: part('intro', '.dv-body > p:not(.dv-foot):not(.dv-at)').concat(part('diff', '[data-g=diff] li'), part('names', '.dv-names tbody tr'), part('pit', '[data-g=pit] li'))
+            };
+        }
+        /* 3: the name itself; 2: it starts with the words; 1: they start a word of the name; 0: not in the name */
+        function rank(name, q) {
+            if (name === q) return 3;
+            if (name.indexOf(q) === 0) return 2;
+            return (' ' + name.replace(/-/g, ' ')).indexOf(' ' + q) >= 0 || (/[\\u3400-\\u9fff]/.test(q) && name.indexOf(q) >= 0) ? 1 : 0;
+        }
+        function button(text, act) {
+            var b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.textContent = text; b.addEventListener('click', act); return b;
+        }
+        function say(text, buttons) {
+            count.textContent = text;
+            (buttons || []).forEach(function (b) { count.appendChild(document.createTextNode(' ')); count.appendChild(b); });
+        }
+        function unfold(d) {    /* in an open concept, the paper lists that hold a match */
+            index[items.indexOf(d)].ways.forEach(function (w) { if (w.papers.some(function (p) { return p.el.classList.contains('hit'); })) w.fold.open = true; });
+        }
+        function run() {
+            var raw = box.value.trim(), q = plain(raw), words = q.split(' ').filter(Boolean), n = 0, wide = 0, best = [];
+            var has = function (t) { return words.every(function (w) { return t.indexOf(w) >= 0; }); };
+            if (words.length && !index) index = items.map(read);
+            items.forEach(function (d, i) {
+                var x = index && index[i], mine = !theme || homes[i].parentNode.getAttribute('data-t') === theme, ok = true, found = [], mark = function (el, on) { el.classList.toggle('hit', on); return on; };
+                if (x) {
+                    x.ways.forEach(function (w) {
+                        var own = words.length > 0 && has(w.text), inList = 0;
+                        w.papers.forEach(function (p) { if (mark(p.el, words.length > 0 && has(p.text))) inList++; });
+                        mark(w.row, own || inList > 0);
+                        if (own || inList) found.push(w.name + (own ? '' : W.list));
+                    });
+                    var groups = [];
+                    x.rest.forEach(function (r) { if (mark(r.el, words.length > 0 && has(r.text)) && groups.indexOf(W[r.group]) < 0) groups.push(W[r.group]); });
+                    if (found.length > 3) found = found.slice(0, 2).concat(found[2] + W.more.replace('{n}', found.length - 3));
+                    found = found.concat(groups);
+                    var inTop = words.length > 0 && has(x.top), alias = (q.length > 2 || /[\\u3400-\\u9fff]/.test(q)) && (' ' + x.also).indexOf(' ' + q) >= 0;
+                    ok = !words.length || inTop || alias || found.length > 0;
+                    if (alias && !rank(x.name, q)) found.unshift(W.word);
+                    if (ok && mine && words.length) { var r = rank(x.name, q) || (alias ? 0.5 : 0); if (r) best.push([r, i]); }
+                    if (d.open && words.length) unfold(d);
+                }
+                d.querySelector('.dv-hit').textContent = !found.length ? '' : (found[0] === W.word ? W.word + (found.length > 1 ? W.sep + W.found + found.slice(1).join(W.sep) : '') : W.found + found.join(W.sep));
+                if (ok) wide++;
+                d.hidden = !(ok && mine); if (!d.hidden) n++;
+            });
+            /* concepts with the words in their name come first; the others stay in their themes */
+            best.sort(function (a, b) { return b[0] - a[0] || a[1] - b[1]; });
+            var up = best.map(function (b) { return b[1]; });
+            if (moved || up.length) {
+                items.forEach(function (d, i) { homes[i].appendChild(d); });
+                up.forEach(function (i) { top.firstElementChild.appendChild(items[i]); });
+                moved = up.length > 0;
+            }
+            themes.forEach(function (s) { s.hidden = !s.querySelector('details.dv:not([hidden])'); });
+            chips.forEach(function (b) { var on = b.getAttribute('data-t') === theme; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+            if (!words.length && !theme) say('');
+            else if (n) say(W.show.replace('{n}', n).replace('{t}', items.length));
+            else if (theme && wide) say(W.noneIn.replace('{q}', raw), [button(W.wide.replace('{n}', wide), function () { theme = null; run(); }), button(W.clear, clear)]);
+            else say(W.none.replace('{q}', raw) + ' ' + W.tip, [button(W.clear, clear)]);
+        }
+        function clear() { theme = null; box.value = ''; run(); box.focus(); }
+        function go() {
+            var id = decodeURIComponent(location.hash.slice(1)), t = id && document.getElementById(id), d = t && t.closest('details.dv');
+            if (!d) return;
+            if (d.hidden) {
+                var was = { q: box.value, t: theme };
+                box.value = ''; theme = null; run();
+                say(W.left, [button(W.back, function () { box.value = was.q; theme = was.t; run(); box.scrollIntoView(); })]);
+            }
+            d.open = true; t.scrollIntoView();
+        }
+        chips.forEach(function (b) { b.addEventListener('click', function () { var t = b.getAttribute('data-t'); theme = theme === t ? null : t; run(); }); });
+        all.addEventListener('click', function () { theme = null; box.value = ''; run(); });
+        box.addEventListener('input', run);
+        window.addEventListener('hashchange', go);
+        /* a link to the address the page already has fires no hashchange */
+        document.addEventListener('click', function (ev) {
+            var a = ev.target.closest && ev.target.closest('a[href^="#"]');
+            if (a && a.getAttribute('href') === location.hash) go();
+        });
+        /* the address follows the concept that was opened last, and the other language opens at the same place */
+        items.forEach(function (d) {
+            d.addEventListener('toggle', function () {
+                var at = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+                if (d.open && box.value.trim() && index) unfold(d);
+                if (d.open && !(at && d.contains(at))) history.replaceState(null, '', '#' + d.id);
+                if (!d.open && at && d.contains(at)) history.replaceState(null, '', location.pathname + location.search);
+            });
+        });
+        list('.lang-switch a').forEach(function (a) { a.addEventListener('click', function () { a.href = a.href.split('#')[0] + location.hash; }); });
+        if (box.value) run();
+        go();
+    })();
+    </script>
+"""
 
 
 # ---------- What changed, and when: the breaks in the registers since 1980 ----------
@@ -1023,7 +1430,7 @@ def build_breaks():
             <h2 class="section-title">What changed, and when</h2>
             <p>2008 is the largest break since 1980: {per_year[2008]} of the {len(BREAKS)} changes on this page touch that year. Employers' monthly reports (e-Indkomst) replaced the yearly pay slips, so the registers of <a href="#ida-2008">jobs and pay</a>, <a href="#ras-2008">work status</a> and <a href="#unemployment-2008">unemployment</a> go on with new variables, a new employer number and fewer people counted as employed. The <a href="#industry-codes">industry codes</a> and the <a href="#family">official family</a> change in the same year.</p>
             <p>2007 comes second: <a href="#municipalities-2007">271 municipalities became 98</a>, and crime files follow <a href="#crime-2007">new rules</a>. Other subjects break in other years: the names of the income variables in <a href="#ind-2014">2013&ndash;2014</a>, hospital data in <a href="#lpr-1994">1994</a> and <a href="#lpr3-2019">2019</a>.</p>
-            <p class="note">A year is the first one in the new state; for RAS and IDA it is the November of that year. Extracts and project files made earlier can keep old names for longer than Statistics Denmark's lists say. The registers of births, medicine and sales of homes were not searched.</p>
+            <p class="note">A year is the first one in the new state; for RAS and IDA it is the November of that year. Extracts and project files made earlier can keep old names for longer than Statistics Denmark's lists say. The registers of births, medicine and sales of homes were not searched. How papers build a variable on either side of a break is compared under <a href="definitions.html">Definitions compared</a>.</p>
         </div>
     </section>
     <section class="section">
@@ -3195,6 +3602,7 @@ def build_sandbox():
         <div class="container">
             <h2 class="section-title">What the papers use</h2>
             <p class="blurb">The replication code of {U["packages"]} papers in <a href="index.html">Beautiful Danish Data</a> was read to see which registers it loads and which of their variables it names; {U["with_register"]} of them name a register. This decides what the sandbox gets next.</p>
+            <p class="note">How papers turn these variables into earnings, employment or parents' education is on <a href="definitions.html">Definitions compared</a>.</p>
             <details class="sb-more sb-rows">
                 <summary>Register by register</summary>
 {conf}            <p class="muted">The share shows how much of the papers' use of a register's variables the sandbox already has.</p>
@@ -3858,6 +4266,8 @@ def build_zh(pages, datamark, put):
     if not tm:
         return 0
     (ROOT / "zh").mkdir(exist_ok=True)
+    if DV_PAGE in pages:
+        pages = {**pages, DV_PAGE: build_definitions(zh=True)}
     for page, src in pages.items():
         (ROOT / "zh" / page).write_text(put(zh_page(page, src, tm, js), None, False))
     for page, src in datamark.items():
@@ -3902,6 +4312,8 @@ if __name__ == "__main__":
         built["network.html"] = build_network(); built["schools.html"] = build_schools()
     if PUB:
         built["publication.html"] = build_publication()
+    if DEFS:
+        built[DV_PAGE] = build_definitions()
     datamark = {**build_sandbox(), "review.html": build_review(), "teaching.html": build_teaching()} if SANDBOX else {}
     relink, moved = dm_anchors(datamark) if datamark else ((lambda src, own: src), "")
     put = lambda src, own, inside: place(relink(src, own).replace("<!--dm-moved-->\n", moved), inside)

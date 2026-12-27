@@ -2982,7 +2982,6 @@
   "Health, {0}: {1}": "健康，{0} 年：{1}",
   "Crime, {0}: {1}": "犯罪，{0} 年：{1}",
   "Firms and homes, {0}: {1}": "企业与住房，{0} 年：{1}",
-  "A year is the first one in the new state; for RAS and IDA it is the November of that year. Extracts and project files made earlier can keep old names for longer than Statistics Denmark's lists say. The registers of births, medicine and sales of homes were not searched.": "年份指进入新状态的第一年；RAS 和 IDA 指当年 11 月。较早的数据提取和项目文件里，旧变量名可能比丹麦统计局清单上写的保留得更久。出生、药品和房屋买卖的登记库没有查过。",
   "Definitions come from replication code, online appendices and data sections. Register variable names and codes change between years and projects, so check current Statistics Denmark documentation before reusing a code list. The breaks since {0} are listed under <a href=\"breaks.html\">What changed, and when</a>.": "定义取自复现代码、在线附录和论文的数据部分。登记库的变量名和代码会随年份和项目变化，重复使用代码表之前请先核对丹麦统计局的最新文档。{0} 年以来的断点见<a href=\"breaks.html\">什么变了，何时变的</a>。",
   "Scroll to walk through a life, from birth to old age. Each stop shows what the registers record at that age and the papers about that point in life. Papers were placed one by one from what they study, so a paper on toddlers is at the first stop even if its theme is health. A paper that follows people from one stage to another appears at both. To try the registers on made-up people, open the <a href=\"sandbox.html\">sandbox</a>. The registers changed along the way too: see <a href=\"breaks.html\">what changed, and when</a>.": "向下滚动，陪一个人从出生走到老年。每一站显示登记库在这个年龄记录了什么，以及关于人生这一阶段的论文。论文是根据各自研究的内容逐篇安排的，所以一篇研究幼儿的论文即使主题是健康，也放在第一站。跟踪人们从一个阶段到另一个阶段的论文会出现在两站。想用虚构的人来试试这些登记数据，可以打开<a href=\"sandbox.html\">沙盒</a>。登记库本身也在变：见<a href=\"breaks.html\">什么变了，何时变的</a>。",
   "The limit for an active firm was raised in 1999, from any paid staff or a turnover of 20,000 kr. to half a full-time year of work, and the number of firms fell markedly. FIRE still grows from 107,000 firms in 1998 to 179,000 in 1999, as it takes in the last industries: building and retail are in from 1994, manufacturing from 1995, wholesale from 1998. FIRM starts in 1999, with other variable names than from 2000.": "1999 年，活跃企业的门槛提高：原来只要有带薪雇员或营业额达到 20,000 克朗，此后须有至少半个全职人年的工作量，企业数因此明显减少。FIRE 的企业数仍从 1998 年的 107,000 家增至 1999 年的 179,000 家，因为当年纳入了最后一批行业：建筑和零售从 1994 年、制造业从 1995 年、批发从 1998 年起就在其中。FIRM 始于 1999 年，当年的变量名与 2000 年起的不同。",
@@ -3040,7 +3039,12 @@
   "To any year": "截止年份不限",
   "First year": "起始年份",
   "Last year": "截止年份",
-  "also {0}, {1}, {2}, {3}, {4}, {5}": "另有 {0}、{1}、{2}、{3}、{4}、{5}"
+  "also {0}, {1}, {2}, {3}, {4}, {5}": "另有 {0}、{1}、{2}、{3}、{4}、{5}",
+  "Definitions compared": "变量定义对照",
+  "To see the ways of building one variable side by side, across papers and back to about 1980, go to <a href=\"definitions.html\">Definitions compared</a>.": "想看同一个变量在不同论文里怎么构建、名称从 1980 年前后以来怎么变，请看<a href=\"definitions.html\">变量定义对照</a>。",
+  "How papers turn these variables into earnings, employment or parents' education is on <a href=\"definitions.html\">Definitions compared</a>.": "论文怎样用这些变量构建劳动收入、就业或父母教育，见<a href=\"definitions.html\">变量定义对照</a>。",
+  "<span>Side by side:</span> {links}": "<span>并排对照：</span>{links}",
+  "A year is the first one in the new state; for RAS and IDA it is the November of that year. Extracts and project files made earlier can keep old names for longer than Statistics Denmark's lists say. The registers of births, medicine and sales of homes were not searched. How papers build a variable on either side of a break is compared under <a href=\"definitions.html\">Definitions compared</a>.": "年份指进入新状态的第一年；RAS 和 IDA 指当年 11 月。较早的数据提取和项目文件里，旧变量名可能比丹麦统计局清单上写的保留得更久。出生、药品和房屋买卖的登记库没有查过。断点前后，论文怎样构建同一个变量，见<a href=\"definitions.html\">变量定义对照</a>。"
  },
  "js": {
   "Age": "年龄",
