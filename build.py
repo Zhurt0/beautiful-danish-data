@@ -342,7 +342,7 @@ def paper_card(p, show_themes=True):
 
 
 # ---------- selection note on the Summary page ----------
-HOME_INTRO = "Denmark links every resident, firm, hospital visit, tax return and job to a single identifier, and lets researchers work with the whole population from the 1980s onwards. This page is a reading list of the economics that has come out of that infrastructure in 31 leading journals in economics and econometrics: what question each paper asks, what it finds, and which registers it is built from. It tells two stories: <a href=\"lifecycle.html\">the people in the data</a>, the Danes whose lives the registers record, and <a href=\"network.html\">the people who work on the data</a>, the economists who turn those records into research. To try your own code there is <a href=\"sandbox.html\">Datamark</a>, the parallel universe of DST's registers. What is written here comes from the papers, from <a href=\"https://www.dst.dk/en/Statistik/dokumentation/Times\" target=\"_blank\" rel=\"noopener\">Statistics Denmark's documentation of its variables</a> and from the replication packages that authors publish, for example in the <a href=\"https://www.openicpsr.org/openicpsr/search/aea/studies\" target=\"_blank\" rel=\"noopener\">AEA Data and Code Repository</a> and on <a href=\"https://dataverse.harvard.edu/\" target=\"_blank\" rel=\"noopener\">Dataverse</a>; the moments that Datamark is fitted to come mainly from <a href=\"https://www.statbank.dk\" target=\"_blank\" rel=\"noopener\">StatBank Denmark</a>."
+HOME_INTRO = "Denmark links every resident, firm, hospital visit, tax return and job to a single identifier, and lets researchers work with the whole population from the 1980s onwards. This page is a reading list of the economics that has come out of that infrastructure in 31 leading journals in economics and econometrics: what question each paper asks, what it finds, and which registers it is built from. It tells two stories: <a href=\"lifecycle.html\">the people in the data</a>, the Danes whose lives the registers record, and <a href=\"network.html\">the people who work on the data</a>, the economists who turn those records into research. To try your own code there is <a href=\"sandbox.html\">Datamark</a>. What is written here comes from the papers, from <a href=\"https://www.dst.dk/en/Statistik/dokumentation/Times\" target=\"_blank\" rel=\"noopener\">Statistics Denmark's documentation of its variables</a> and from the replication packages that authors publish, for example in the <a href=\"https://www.openicpsr.org/openicpsr/search/aea/studies\" target=\"_blank\" rel=\"noopener\">AEA Data and Code Repository</a> and on <a href=\"https://dataverse.harvard.edu/\" target=\"_blank\" rel=\"noopener\">Dataverse</a>; the moments that Datamark is fitted to come mainly from <a href=\"https://www.statbank.dk\" target=\"_blank\" rel=\"noopener\">StatBank Denmark</a>."
 SELECTION_AS_OF = "December 2026"
 SELECTION_EXTRA = ("The list was then checked twice. The <em>Review of Economic Studies</em> for 2005&ndash;2018 was screened article by article "
                    "(titles and abstracts of all 710 articles in volumes 72&ndash;85), which added one paper, "
@@ -2188,7 +2188,7 @@ def home_hero():
         ]
         if SANDBOX:
             tabs.append(("sandbox.html", "Datamark", thumb_datamark(), "Datamark",
-                         f"The parallel universe of DST's registers: {SANDBOX['start']:,} made-up people whose lives fill files shaped like the real ones. Write and test your code there."))
+                         f"{SANDBOX['start']:,} made-up people whose lives fill files shaped like the real ones. Write and test your code there."))
         inputs = "".join(f'<input type="radio" name="explore" id="ex{i}"{" checked" if i == 1 else ""}>' for i in range(1, len(tabs) + 1))
         labels = "".join(f'<label for="ex{i}">{e(t[1])}</label>' for i, t in enumerate(tabs, 1))
         cards = "".join(
@@ -2896,7 +2896,7 @@ def build_sandbox():
                'Employment is a job at the end of November or a firm of one\'s own. Unemployment is full-time unemployment, with people in activation counted, over the people in work and the unemployed. Both lines end in 2024, where the job file <code>IDAN</code> and the unemployment file <code>IDAP</code> end, as the real ones do.')
     out = head(
         f"{SB_NAME} | {SB_TAG}",
-        f"{SB_NAME}, the parallel universe of DST's registers: {S['start']:,} made-up people spread over all 98 Danish municipalities, in files shaped like Statistics Denmark's research registers, for writing the first version of code that will then run on the real data.",
+        f"{SB_NAME}: {S['start']:,} made-up people spread over all 98 Danish municipalities, in files shaped like Statistics Denmark's research registers, for writing the first version of code that will then run on the real data.",
         DM_DIR + "/", site=SB_NAME, body="dm",
     )
     out += dm_nav("sandbox.html")
