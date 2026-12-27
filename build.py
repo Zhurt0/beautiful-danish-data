@@ -2138,7 +2138,7 @@ def thumb_datamark():
 # files/workflow/<key>.svg (or .webp, .png) when it is there; Datamark's own picture and a plain sheet stand in for two of them.
 FLOW_STEPS = [
     ("researcher", "Researcher", "How do average earnings vary with age?"),
-    ("pair", "DATAMARK", "On Datamark, the AI agent reads the population (BEF) and income (IND) registers and writes the do-file."),
+    ("pair", "DATAMARK", "On Datamark, the AI agent reads the registers and writes the do-file."),
     ("do-file", "analysis.do", "Test the file locally, then send it to your DST project contact."),
     ("dst", "Statistics Denmark", "Run the same script on approved register data when the inputs match."),
 ]

@@ -2622,7 +2622,7 @@
   "Statistics": "统计数字",
   "The names, meanings and codes of the register variables follow <a href=\"https://www.dst.dk/en/Statistik/dokumentation/Times\" target=\"_blank\" rel=\"noopener\">Statistics Denmark&rsquo;s own documentation</a>. How a paper defines its variables is taken from the paper, its appendix or its code.": "登记库变量的名称、含义和代码依据<a href=\"https://www.dst.dk/en/Statistik/dokumentation/Times\" target=\"_blank\" rel=\"noopener\">丹麦统计局官网的变量说明</a>。论文自己怎样定义变量，则取自论文、附录或复现代码。",
   "AI agent": "AI 智能体",
-  "On Datamark, the AI agent reads the population (BEF) and income (IND) registers and writes the do-file.": "AI 智能体在 Datamark 上读取人口登记库（BEF）和收入登记库（IND），生成 do 文件。"
+  "On Datamark, the AI agent reads the registers and writes the do-file.": "AI 智能体在 Datamark 上读取登记库，生成 do 文件。"
  },
  "js": {
   "Age": "年龄",
