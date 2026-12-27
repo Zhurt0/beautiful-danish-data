@@ -19,6 +19,7 @@ PAPERS = json.loads((ROOT / "data" / "papers.json").read_text())
 VARS = json.loads((ROOT / "data" / "variables.json").read_text())
 _LPR = ROOT / "data" / "lpr.json"
 LPR = json.loads(_LPR.read_text()) if _LPR.exists() else None
+BREAKS = json.loads((ROOT / "data" / "breaks.json").read_text())   # what changed in the registers since 1980, in order of the first year in the new state
 _SV = ROOT / "data" / "surveys.json"
 SURVEYS = json.loads(_SV.read_text()) if _SV.exists() else []
 _QZ = ROOT / "data" / "survey_quiz.json"
@@ -126,7 +127,7 @@ SB_NAME_NAV = "Datamark Sandbox"   # what the field guide calls it in its naviga
 NAV_MAIN = [("index.html", "Summary")]
 # Two themes: the people in the data (what the registers record) and the people who work on the data (the economists)
 NAV_GROUPS = [
-    ("Registers", [("lifecycle.html", "Life course"), ("survey.html", "Survey"), ("variables.html", "Variables"), ("samples.html", "Data & samples")]),
+    ("Registers", [("lifecycle.html", "Life course"), ("survey.html", "Survey"), ("variables.html", "Variables"), ("breaks.html", "What changed, and when"), ("samples.html", "Data & samples")]),
     ("Economists", [("papers.html", "Papers"), ("network.html", "Author network"), ("schools.html", "Places and fields"), ("publication.html", "Publication analysis"), ("ideas.html", "Ideas to work on")]),
 ]
 
@@ -544,6 +545,15 @@ def register_block(r):
             for pid in r["used_by"] if pid in PAPER_BY_ID
         )
         used = f'                <p class="used-by"><strong>Used by:</strong> {links}</p>\n'
+    codes = r["register"].split(" — ")[0].split(" / ")
+    changes = {}
+    for b in BREAKS:
+        for c in brk_registers(b):
+            if any(c.startswith(x) for x in codes):
+                changes[c] = changes.get(c, 0) + 1
+    if changes:
+        links = ", ".join(f'<a href="breaks.html?register={c}#changes">{c}</a> ({n})' for c, n in sorted(changes.items()))
+        used += f'                <p class="used-by"><strong>What changed since 1980:</strong> {links}</p>\n'
     more = lpr_details() if r["register"].startswith("LPR") and LPR else ""
     return f"""            <div class="register" id="reg-{slug(r['register'])}">
                 <h3>{e(r['register'])}</h3>
@@ -701,7 +711,7 @@ def build_variables():
             <h2 class="section-title">Variables</h2>
             <p>Every variable on this page comes with the way a paper defines it: the rule, the threshold, the register and, where the authors state them, the exact variable names and code values. There are {n_defs} definitions from {n_papers} papers, grouped by what they measure. The {n_regs} Statistics Denmark registers behind them are listed further down.</p>
             <p class="dl"><a class="dl-btn" href="files/{XLSX_NAME}" download>Download as Excel</a> <span class="muted">Four sheets: definitions, register variables, papers, and notes.</span></p>
-            <p class="note">Definitions come from replication code, online appendices and data sections. Register variable names and codes change between years and projects, so check current Statistics Denmark documentation before reusing a code list.</p>
+            <p class="note">Definitions come from replication code, online appendices and data sections. Register variable names and codes change between years and projects, so check current Statistics Denmark documentation before reusing a code list. The breaks since 1980 are listed under <a href="breaks.html">What changed, and when</a>.</p>
             <ul class="toc">
                 <li><a href="#definitions">Variables and definitions</a><span>{n_defs}</span></li>
                 <li><a href="#individual">Registers, individual level</a><span>{len(VARS["individual"])}</span></li>
@@ -889,6 +899,138 @@ def definitions_sections():
     return out, len(entries), n_papers
 
 
+
+
+# ---------- What changed, and when: the breaks in the registers since 1980 ----------
+BRK_GROUPS = [("people", "People and places"), ("work", "Work and benefits"), ("jobs", "Jobs and pay"), ("income", "Income and wealth"),
+              ("education", "Education"), ("health", "Health"), ("crime", "Crime"), ("firms", "Firms and homes")]
+BRK_YEARS = range(1980, 2026)
+BRK_SOURCE = {"": "{r}", "history": "history of {r}", "variables": "variables of {r}", "files": "files of {r}", "remark": "remark on {r}"}   # which page of Statistics Denmark a source is
+
+
+def brk_registers(b):
+    """The registers a reader can filter by: the tables of the patient register count as one."""
+    return list(dict.fromkeys(re.sub(r"^LPR_\w+", "LPR", r) for r in b["registers"]))
+
+
+def brk_code(s):
+    return re.sub(r"`([^`]+)`", r"<code>\1</code>", e(s))
+
+
+def brk_timeline():
+    """One lane per group of registers, one place per year. The stylesheet turns the axes on a phone, where the years run down."""
+    place = lambda y: y - BRK_YEARS[0] + 1
+    out = "".join(f'<span class="tl-group" style="--g:{g}">{name}</span><i class="tl-lane" style="--g:{g}"></i>' for g, (_, name) in enumerate(BRK_GROUPS, 1))
+    out += f'<i class="tl-top" style="--y:{place(2008)}"></i>'
+    out += "".join(f'<span class="tl-year" style="--y:{place(y)}">{y}</span>' for y in (1980, 1985, 1990, 1995, 2000, 2004, 2008, 2012, 2016, 2020, 2025))
+    for g, (key, name) in enumerate(BRK_GROUPS, 1):
+        for y in BRK_YEARS:
+            n = sum(b["group"] == key and y in (b["year"], *b["also"]) for b in BREAKS)
+            if n:
+                label = f"{name}, {y}: {n}"
+                out += f'<a class="tl-{min(n, 3)}" href="#changes" data-group="{key}" data-year="{y}" style="--y:{place(y)};--g:{g}" title="{label}" aria-label="{label}">{n}</a>'
+    return f'            <div class="timeline">{out}</div>\n'
+
+
+def brk_row(b):
+    also = f'<br><span class="muted">also {", ".join(map(str, b["also"]))}</span>' if b["also"] else ""
+    note = f' <span>{e(b["register_note"])}</span>' if b.get("register_note") else ""
+    papers = ""
+    if b["papers"]:
+        items = "".join(f'<li><a href="papers.html#{p["paper"]}">{e(short_cite(PAPER_BY_ID[p["paper"]]))}</a>: <span>{e(p["how"])}</span>'
+                        f'<div class="dsrc"><code>{e(p["file"])}</code><span>, line {p["line"]}</span></div></li>' for p in b["papers"])
+        papers = f'<details class="defs"><summary>How papers bridge it ({len(b["papers"])})</summary><ul>{items}</ul></details>'
+    sources = ", ".join(f'<a href="{e(url)}" target="_blank" rel="noopener">{e(zh_dyn(BRK_SOURCE[page], {"r": r}) if page else r)}</a>' for page, r, url in b["sources"])
+    years = " ".join(map(str, (b["year"], *b["also"])))
+    return (f'                    <tr id="{b["id"]}" data-years="{years}" data-registers="{b["group"]} {" ".join(brk_registers(b))}">'
+            f'<td data-label="Year"><a href="#{b["id"]}" title="Link to this change">{b["year"]}</a>{also}</td>'
+            f'<td data-label="Register"><strong>{", ".join(b["registers"])}</strong>{note}<div><span class="concept">{b["kind"]}</span></div></td>'
+            f'<td data-label="What changed"><p>{e(b["what"])}</p></td>'
+            f'<td data-label="Old name to new name"><p>{brk_code(b["old"])}</p><p class="to">{brk_code(b["new"])}</p></td>'
+            f'<td data-label="To join the years"><p>{e(b["join"])}</p>{papers}</td>'
+            f'<td data-label="Source">{sources}</td></tr>\n')
+
+
+BRK_JS = """    <script>
+    (function () {
+        var rows = Array.prototype.slice.call(document.querySelectorAll('#changes tbody tr'));
+        var register = document.getElementById('bregister'), year = document.getElementById('byear'), box = document.getElementById('bfilter'), count = document.getElementById('bcount');
+        function has(row, name, value) { return !value || row.getAttribute(name).split(' ').indexOf(value) >= 0; }
+        function run() {
+            var q = box.value.trim().toLowerCase(), n = 0;
+            rows.forEach(function (r) {
+                var hit = has(r, 'data-registers', register.value) && has(r, 'data-years', year.value) && r.textContent.toLowerCase().indexOf(q) >= 0;
+                r.style.display = hit ? '' : 'none'; if (hit) n++;
+            });
+            count.textContent = n ? 'Showing {n} of {t} changes'.replace('{n}', n).replace('{t}', rows.length) : 'No changes match';
+        }
+        function pick(r, y) { register.value = r; year.value = y; box.value = ''; run(); }
+        // a link to one change shows it, whatever the filters are
+        function seek() {
+            var row = location.hash && document.getElementById(location.hash.slice(1));
+            if (row && row.style.display === 'none') { pick('', ''); row.scrollIntoView(); }
+        }
+        document.querySelectorAll('.timeline a').forEach(function (a) {
+            a.addEventListener('click', function () { pick(a.getAttribute('data-group'), a.getAttribute('data-year')); });
+        });
+        document.getElementById('ball').addEventListener('click', function () { pick('', ''); });
+        [register, year, box].forEach(function (x) { x.addEventListener('input', run); });
+        window.addEventListener('hashchange', seek);
+        var asked = new URLSearchParams(location.search).get('register');
+        if (asked) register.value = asked;
+        run(); seek();
+    })();
+    </script>
+"""
+
+
+def build_breaks():
+    per_year = {y: sum(y in (b["year"], *b["also"]) for b in BREAKS) for y in BRK_YEARS}
+    assert sorted(per_year, key=per_year.get)[:-3:-1] == [2008, 2007]   # the first paragraph says so
+    out = head(
+        "What changed, and when | Beautiful Danish Data",
+        "The breaks in the Danish registers from 1980 to today: which variables changed name or meaning, in which year, what to do when joining the years, and how papers bridge them.",
+        "breaks.html",
+    )
+    out += nav("breaks.html")
+    registers = sorted({r for b in BREAKS for r in brk_registers(b)})
+    out += f"""    <section class="section intro">
+        <div class="container">
+            <h2 class="section-title">What changed, and when</h2>
+            <p>2008 is the largest break since 1980: {per_year[2008]} of the {len(BREAKS)} changes on this page touch that year, most of them in <a href="#ida-2008">jobs and pay</a>, <a href="#ras-2008">work status</a>, <a href="#unemployment-2008">unemployment</a> and <a href="#industry-codes">industry</a>. The reason is one new source: employers' monthly reports (e-Indkomst) replaced the yearly pay slips, so the job registers go on with new variables, a new employer number and fewer people counted as employed. 2007 is the second largest: <a href="#municipalities-2007">271 municipalities became 98</a> and crime files follow <a href="#crime-2007">new rules</a>, while the <a href="#family">official family</a> changes in 2008. No break in 2008 was found in the names of the income variables, which change in <a href="#ind-2014">2013&ndash;2014</a>, in hospital data, which break in <a href="#lpr-1994">1994</a> and <a href="#lpr3-2019">2019</a>, or in <a href="#death-codes">causes of death</a>.</p>
+            <p class="note">A year is the first one in the new state; for RAS and IDA it is the November of that year. Extracts and project files made earlier can keep old names for longer than Statistics Denmark's lists say. The registers of births, medicine and sales of homes were not searched.</p>
+        </div>
+    </section>
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">From 1980 to today</h2>
+            <p class="blurb">A square is a year in which something changed, the number how many changes. Choose one to see them in the table.</p>
+{brk_timeline()}        </div>
+    </section>
+    <section class="section" id="changes">
+        <div class="container">
+            <h2 class="section-title">Every change</h2>
+            <div class="ctl-row brk-filters">
+                <select id="bregister" class="filter" aria-label="Register"><option value="">All registers</option><optgroup label="Groups">{"".join(f'<option value="{k}">{n}</option>' for k, n in BRK_GROUPS)}</optgroup><optgroup label="Registers">{"".join(f"<option>{r}</option>" for r in registers)}</optgroup></select>
+                <select id="byear" class="filter" aria-label="Year"><option value="">All years</option>{"".join(f'<option value="{y}">{y} ({n})</option>' for y, n in per_year.items() if n)}</select>
+                <input id="bfilter" class="filter" type="search" placeholder="Search a variable, code or word" aria-label="Search the changes" autocomplete="off">
+                <button type="button" class="chip ghost" id="ball">Show all</button>
+            </div>
+            <p id="bcount" class="pcount muted" aria-live="polite"></p>
+            <div class="table-wrap">
+            <table class="codebook breaks">
+                <thead><tr><th>Year</th><th>Register</th><th>What changed</th><th>Old name to new name</th><th>To join the years</th><th>Source</th></tr></thead>
+                <tbody>
+{"".join(brk_row(b) for b in BREAKS)}                </tbody>
+            </table>
+            </div>
+            <p class="note">The sources are pages of Statistics Denmark unless the link says otherwise, most of them in Danish, read on 27 December 2026. What papers do is read from their published replication code, at the file and line given.</p>
+        </div>
+    </section>
+"""
+    out += BRK_JS
+    out += FOOTER
+    return out
 
 
 IDEAS = [
@@ -1446,7 +1588,7 @@ def build_lifecycle():
     out += f"""    <section class="section intro life-intro">
         <div class="container">
             <h2 class="section-title">A life in the registers</h2>
-            <p>Scroll to walk through a life, from birth to old age. Each stop shows what the registers record at that age and the papers about that point in life. Papers were placed one by one from what they study, so a paper on toddlers is at the first stop even if its theme is health. A paper that follows people from one stage to another appears at both. To try the registers on made-up people, open the <a href="sandbox.html">sandbox</a>.</p>
+            <p>Scroll to walk through a life, from birth to old age. Each stop shows what the registers record at that age and the papers about that point in life. Papers were placed one by one from what they study, so a paper on toddlers is at the first stop even if its theme is health. A paper that follows people from one stage to another appears at both. To try the registers on made-up people, open the <a href="sandbox.html">sandbox</a>. The registers changed along the way too: see <a href="breaks.html">what changed, and when</a>.</p>
         </div>
     </section>
     <div class="container life">
@@ -3761,7 +3903,7 @@ def redirect_page(target):
 if __name__ == "__main__":
     built = {
         "index.html": build_index(), "papers.html": build_papers(), "variables.html": build_variables(),
-        "samples.html": build_samples(), "lifecycle.html": build_lifecycle(),
+        "breaks.html": build_breaks(), "samples.html": build_samples(), "lifecycle.html": build_lifecycle(),
         "survey.html": build_survey(), "ideas.html": build_ideas(),
     }
     if NETWORK:

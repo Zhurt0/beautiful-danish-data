@@ -181,6 +181,36 @@ table.codebook td:last-child { min-width: 9em; max-width: 15em; overflow-wrap: a
     table.codebook td::before { content: attr(data-label); display: block; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.03em; color: var(--muted); }
 }
 
+/* What changed, and when: years run across, on a phone down */
+.timeline { display: grid; grid-template-columns: 11em repeat(46, minmax(0, 1fr)); grid-template-rows: 1.7em repeat(8, 30px); font-family: var(--sans); font-size: 0.75rem; }
+.timeline > * { grid-column: calc(var(--y) + 1); grid-row: calc(var(--g) + 1); }
+.tl-group { grid-column: 1; align-self: center; font-size: 0.86rem; color: var(--primary-color); }
+.tl-year { grid-row: 1; justify-self: center; width: 0; display: flex; justify-content: center; color: var(--muted); }
+.tl-lane { grid-column: 2 / -1; border-bottom: 1px solid var(--border-color); }
+.tl-top { grid-row: 2 / -1; background: var(--section-bg); }
+.timeline a { display: grid; place-items: center; margin: 3px 1px; border-radius: 3px; line-height: 1; font-weight: 700; color: var(--navy); }
+.timeline a:hover, .timeline a:focus-visible { outline: 2px solid var(--navy); }
+.tl-1 { background: var(--pale); }
+.tl-2 { background: var(--sky); }
+.timeline a.tl-3 { background: var(--navy); color: #fff; }
+.brk-filters .filter { margin-bottom: 0; flex: 1 1 13em; }
+table.breaks td:first-child { min-width: 5.5em; }
+table.breaks td:nth-child(5) { min-width: 17em; }
+table.breaks .to::before { content: "\2192\00a0"; color: var(--muted); }
+table.breaks .concept { margin-left: 0; white-space: nowrap; }
+table.breaks tr:target { background: var(--section-bg); }
+@media (max-width: 860px) {
+    .timeline { grid-template-columns: 2.8em repeat(8, minmax(0, 1fr)); grid-template-rows: auto repeat(46, 16px); }
+    .timeline > * { grid-column: calc(var(--g) + 1); grid-row: calc(var(--y) + 1); }
+    .tl-group { grid-row: 1; align-self: end; justify-self: center; writing-mode: vertical-rl; padding-bottom: 6px; font-size: 0.8rem; }
+    .tl-year { grid-column: 1; justify-self: start; width: auto; align-items: center; }
+    .tl-lane { grid-row: 2 / -1; border-bottom: 0; border-left: 1px solid var(--border-color); justify-self: center; }
+    .tl-top { grid-column: 2 / -1; }
+    .timeline a { margin: 1px 3px; }
+    table.breaks td:nth-child(-n+2) { display: inline-block; width: auto; vertical-align: top; padding-right: 14px; }
+    table.breaks td:nth-child(-n+3)::before { content: none; }
+}
+
 /* Survey page */
 article.survey { margin-bottom: 26px; padding-left: 16px; border-left: 2px solid var(--accent-color); }
 article.survey h4 { font-size: 1.12rem; color: var(--primary-color); margin-bottom: 2px; }
