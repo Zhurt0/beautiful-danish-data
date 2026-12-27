@@ -194,13 +194,22 @@ table.codebook td:last-child { min-width: 9em; max-width: 15em; overflow-wrap: a
 .tl-2 { background: var(--sky); }
 .timeline a.tl-3 { background: var(--navy); color: #fff; }
 .brk-filters .filter { margin-bottom: 0; flex: 1 1 13em; }
+#bregisters { max-width: none; }
+#bregisters fieldset { border: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(10em, 1fr)); gap: 2px 14px; margin-top: 8px; }
+#bregisters legend { font-size: 0.8rem; color: var(--muted); }
+#bregisters label { display: flex; gap: 6px; align-items: center; min-height: 24px; cursor: pointer; }
 table.breaks td:first-child { min-width: 5.5em; }
-table.breaks td:nth-child(5) { min-width: 17em; }
+table.breaks td:nth-child(3), table.breaks td:nth-child(5) { min-width: 13em; }
+table.breaks td:nth-child(4) { min-width: 10em; }
+table.breaks td:last-child { min-width: 6em; }
+table.breaks td:nth-child(n+3), table.breaks td:nth-child(4) code { overflow-wrap: anywhere; }
+table.breaks td:nth-child(4) p + p { margin-top: 4px; }
+@media (min-width: 1000px) { table.breaks td:nth-child(4) { min-width: 16em; } }
 table.breaks .to::before { content: "\2192\00a0"; color: var(--muted); }
 table.breaks .concept { margin-left: 0; white-space: nowrap; }
 table.breaks tr:target { background: var(--section-bg); }
 @media (max-width: 860px) {
-    .timeline { grid-template-columns: 2.8em repeat(8, minmax(0, 1fr)); grid-template-rows: auto repeat(46, 16px); }
+    .timeline { grid-template-columns: 2.8em repeat(8, minmax(0, 1fr)); grid-template-rows: auto repeat(46, 24px); }
     .timeline > * { grid-column: calc(var(--g) + 1); grid-row: calc(var(--y) + 1); }
     .tl-group { grid-row: 1; align-self: end; justify-self: center; writing-mode: vertical-rl; padding-bottom: 6px; font-size: 0.8rem; }
     .tl-year { grid-column: 1; justify-self: start; width: auto; align-items: center; }

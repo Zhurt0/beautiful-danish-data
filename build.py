@@ -917,6 +917,13 @@ def brk_code(s):
     return re.sub(r"`([^`]+)`", r"<code>\1</code>", e(s))
 
 
+def brk_names(b):
+    """Old and new names. Pairs stand line by line, each old name beside the one that takes its place."""
+    if "pairs" in b:
+        return "".join(f'<p>{brk_code(old)} <span class="to">{brk_code(new)}</span></p>' for old, new in b["pairs"])
+    return f'<p>{brk_code(b["old"])}</p><p class="to">{brk_code(b["new"])}</p>'
+
+
 def brk_timeline():
     """One lane per group of registers, one place per year. The stylesheet turns the axes on a phone, where the years run down."""
     place = lambda y: y - BRK_YEARS[0] + 1
@@ -946,7 +953,7 @@ def brk_row(b):
             f'<td data-label="Year"><a href="#{b["id"]}" title="Link to this change">{b["year"]}</a>{also}</td>'
             f'<td data-label="Register"><strong>{", ".join(b["registers"])}</strong>{note}<div><span class="concept">{b["kind"]}</span></div></td>'
             f'<td data-label="What changed"><p>{e(b["what"])}</p></td>'
-            f'<td data-label="Old name to new name"><p>{brk_code(b["old"])}</p><p class="to">{brk_code(b["new"])}</p></td>'
+            f'<td data-label="Old name to new name">{brk_names(b)}</td>'
             f'<td data-label="To join the years"><p>{e(b["join"])}</p>{papers}</td>'
             f'<td data-label="Source">{sources}</td></tr>\n')
 
@@ -954,31 +961,47 @@ def brk_row(b):
 BRK_JS = """    <script>
     (function () {
         var rows = Array.prototype.slice.call(document.querySelectorAll('#changes tbody tr'));
-        var register = document.getElementById('bregister'), year = document.getElementById('byear'), box = document.getElementById('bfilter'), count = document.getElementById('bcount');
-        function has(row, name, value) { return !value || row.getAttribute(name).split(' ').indexOf(value) >= 0; }
+        var boxes = Array.prototype.slice.call(document.querySelectorAll('#bregisters input'));
+        var from = document.getElementById('bfrom'), to = document.getElementById('bto'), box = document.getElementById('bfilter'), count = document.getElementById('bcount');
+        var chosen = document.getElementById('bchosen'), all = chosen.textContent;
         function run() {
-            var q = box.value.trim().toLowerCase(), n = 0;
+            var picked = boxes.filter(function (b) { return b.checked; });
+            var words = box.value.trim().toLowerCase().split(/\\s+/), n = 0;
             rows.forEach(function (r) {
-                var hit = has(r, 'data-registers', register.value) && has(r, 'data-years', year.value) && r.textContent.toLowerCase().indexOf(q) >= 0;
+                var registers = r.getAttribute('data-registers').split(' '), text = r.textContent.toLowerCase();
+                var hit = (!picked.length || picked.some(function (b) { return registers.indexOf(b.value) >= 0; }))
+                    && r.getAttribute('data-years').split(' ').some(function (y) { return (!from.value || y >= from.value) && (!to.value || y <= to.value); })
+                    && words.every(function (w) { return text.indexOf(w) >= 0; });
                 r.style.display = hit ? '' : 'none'; if (hit) n++;
             });
+            chosen.textContent = picked.map(function (b) { return b.parentNode.textContent.trim(); }).join(', ') || all;
             count.textContent = n ? 'Showing {n} of {t} changes'.replace('{n}', n).replace('{t}', rows.length) : 'No changes match';
         }
-        function pick(r, y) { register.value = r; year.value = y; box.value = ''; run(); }
+        // the address keeps the choice, so that it can be shared
+        function keep() {
+            var asked = [['register', boxes.filter(function (b) { return b.checked; }).map(function (b) { return b.value; }).join(',')], ['from', from.value], ['to', to.value], ['search', encodeURIComponent(box.value.trim())]];
+            asked = asked.filter(function (x) { return x[1]; }).map(function (x) { return x.join('='); }).join('&');
+            history.replaceState(null, '', location.pathname + (asked ? '?' + asked + '#changes' : ''));
+        }
+        function pick(registers, first, last, words) {
+            boxes.forEach(function (b) { b.checked = registers.indexOf(b.value) >= 0; });
+            from.value = first; to.value = last; box.value = words; run();
+        }
         // a link to one change shows it, whatever the filters are
-        function seek() {
-            var row = location.hash && document.getElementById(location.hash.slice(1));
-            if (row && row.style.display === 'none') { pick('', ''); row.scrollIntoView(); }
+        function seek(hash) {
+            var row = hash && document.getElementById(hash.slice(1));
+            if (row && row.style.display === 'none') { pick([], '', '', ''); history.replaceState(null, '', location.pathname + location.hash); row.scrollIntoView(); }
         }
         document.querySelectorAll('.timeline a').forEach(function (a) {
-            a.addEventListener('click', function () { pick(a.getAttribute('data-group'), a.getAttribute('data-year')); });
+            a.addEventListener('click', function () { var y = a.getAttribute('data-year'); pick([a.getAttribute('data-group')], y, y, ''); keep(); });
         });
-        document.getElementById('ball').addEventListener('click', function () { pick('', ''); });
-        [register, year, box].forEach(function (x) { x.addEventListener('input', run); });
-        window.addEventListener('hashchange', seek);
-        var asked = new URLSearchParams(location.search).get('register');
-        if (asked) register.value = asked;
-        run(); seek();
+        document.getElementById('ball').addEventListener('click', function () { pick([], '', '', ''); keep(); });
+        boxes.concat(from, to, box).forEach(function (x) { x.addEventListener('input', function () { run(); keep(); }); });
+        document.addEventListener('click', function (ev) { var a = ev.target.closest('a[href^="#"]'); if (a) seek(a.hash); });
+        window.addEventListener('hashchange', function () { seek(location.hash); });
+        var asked = new URLSearchParams(location.search);
+        pick((asked.get('register') || '').split(','), asked.get('from') || '', asked.get('to') || '', asked.get('search') || '');
+        seek(location.hash);
     })();
     </script>
 """
@@ -994,25 +1017,32 @@ def build_breaks():
     )
     out += nav("breaks.html")
     registers = sorted({r for b in BREAKS for r in brk_registers(b)})
+    years = "".join(f"<option>{y}</option>" for y in BRK_YEARS)
     out += f"""    <section class="section intro">
         <div class="container">
             <h2 class="section-title">What changed, and when</h2>
-            <p>2008 is the largest break since 1980: {per_year[2008]} of the {len(BREAKS)} changes on this page touch that year, most of them in <a href="#ida-2008">jobs and pay</a>, <a href="#ras-2008">work status</a>, <a href="#unemployment-2008">unemployment</a> and <a href="#industry-codes">industry</a>. The reason is one new source: employers' monthly reports (e-Indkomst) replaced the yearly pay slips, so the job registers go on with new variables, a new employer number and fewer people counted as employed. 2007 is the second largest: <a href="#municipalities-2007">271 municipalities became 98</a> and crime files follow <a href="#crime-2007">new rules</a>, while the <a href="#family">official family</a> changes in 2008. No break in 2008 was found in the names of the income variables, which change in <a href="#ind-2014">2013&ndash;2014</a>, in hospital data, which break in <a href="#lpr-1994">1994</a> and <a href="#lpr3-2019">2019</a>, or in <a href="#death-codes">causes of death</a>.</p>
+            <p>2008 is the largest break since 1980: {per_year[2008]} of the {len(BREAKS)} changes on this page touch that year. Employers' monthly reports (e-Indkomst) replaced the yearly pay slips, so the registers of <a href="#ida-2008">jobs and pay</a>, <a href="#ras-2008">work status</a> and <a href="#unemployment-2008">unemployment</a> go on with new variables, a new employer number and fewer people counted as employed. The <a href="#industry-codes">industry codes</a> and the <a href="#family">official family</a> change in the same year.</p>
+            <p>2007 comes second: <a href="#municipalities-2007">271 municipalities became 98</a>, and crime files follow <a href="#crime-2007">new rules</a>. Other subjects break in other years: the names of the income variables in <a href="#ind-2014">2013&ndash;2014</a>, hospital data in <a href="#lpr-1994">1994</a> and <a href="#lpr3-2019">2019</a>.</p>
             <p class="note">A year is the first one in the new state; for RAS and IDA it is the November of that year. Extracts and project files made earlier can keep old names for longer than Statistics Denmark's lists say. The registers of births, medicine and sales of homes were not searched.</p>
         </div>
     </section>
     <section class="section">
         <div class="container">
             <h2 class="section-title">From 1980 to today</h2>
-            <p class="blurb">A square is a year in which something changed, the number how many changes. Choose one to see them in the table.</p>
+            <p class="blurb">A square is a year in which something changed, the number how many changes. Choose one to see them in the table, or go <a href="#changes">straight to the table</a>.</p>
 {brk_timeline()}        </div>
     </section>
     <section class="section" id="changes">
         <div class="container">
             <h2 class="section-title">Every change</h2>
+            <details class="defs" id="bregisters">
+                <summary>Registers: <span id="bchosen">all</span></summary>
+                <fieldset><legend>Groups</legend>{"".join(f'<label><input type="checkbox" value="{k}"> {n}</label>' for k, n in BRK_GROUPS)}</fieldset>
+                <fieldset><legend>Single registers</legend>{"".join(f'<label><input type="checkbox" value="{r}"> {r}</label>' for r in registers)}</fieldset>
+            </details>
             <div class="ctl-row brk-filters">
-                <select id="bregister" class="filter" aria-label="Register"><option value="">All registers</option><optgroup label="Groups">{"".join(f'<option value="{k}">{n}</option>' for k, n in BRK_GROUPS)}</optgroup><optgroup label="Registers">{"".join(f"<option>{r}</option>" for r in registers)}</optgroup></select>
-                <select id="byear" class="filter" aria-label="Year"><option value="">All years</option>{"".join(f'<option value="{y}">{y} ({n})</option>' for y, n in per_year.items() if n)}</select>
+                <select id="bfrom" class="filter" aria-label="First year"><option value="">From any year</option>{years}</select>
+                <select id="bto" class="filter" aria-label="Last year"><option value="">To any year</option>{years}</select>
                 <input id="bfilter" class="filter" type="search" placeholder="Search a variable, code or word" aria-label="Search the changes" autocomplete="off">
                 <button type="button" class="chip ghost" id="ball">Show all</button>
             </div>
