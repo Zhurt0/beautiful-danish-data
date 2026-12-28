@@ -17,7 +17,7 @@
     <meta property="og:url" content="https://zhurt0.github.io/beautiful-danish-data/datamark/code.html">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="../css/styles.css?v=c8e6ac85">
+    <link rel="stylesheet" href="../css/styles.css?v=ac9809ad">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 </head>
 <body class="dm">
@@ -43,7 +43,7 @@
             <p class="note">How papers turn these variables into earnings, employment or parents' education is on <a href="definitions.html">Definitions compared</a>.</p>
             <details class="sb-more sb-rows">
                 <summary>Register by register</summary>
-            <p class="blurb">The same code decides how each variable is stored, so that code written here runs unchanged on the research machine. The code compares, converts or applies date functions to 92 of the sandbox variables; 86 are stored the way it treats them, as text, number or date. Different papers treat <code>FAMILIE_ID</code> and <code>GF_NACE_DB07</code> and <code>HOVEDKNT</code> and <code>RESTOBL</code> and <code>TERMINER</code> and <code>UDD</code> both ways. The Stata files use lower-case variable names and names like <code>bef2008.dta</code>, as 769 of the 800 Stata files in that code do. Values the code tests for that the sandbox never has: <code>CIVST</code> P, L, O; <code>TYPE_2008</code> A.</p>
+            <p class="blurb">The same code decides how each variable is stored, so that code written here runs on the research machine; the exceptions are under <a href="#limits">What it does not do yet</a>. The code compares, converts or applies date functions to 92 of the sandbox variables; 86 are stored the way it treats them, as text, number or date. Different papers treat <code>FAMILIE_ID</code> and <code>GF_NACE_DB07</code> and <code>HOVEDKNT</code> and <code>RESTOBL</code> and <code>TERMINER</code> and <code>UDD</code> both ways. The Stata files use lower-case variable names and names like <code>bef2008.dta</code>, as 769 of the 800 Stata files in that code do. Values the code tests for that the sandbox never has: <code>CIVST</code> P, L, O; <code>TYPE_2008</code> A.</p>
             <p class="muted">The share shows how much of the papers' use of a register's variables the sandbox already has.</p>
             <div class="table-wrap">
             <table class="sb-fit sb-use">
@@ -72,10 +72,12 @@
                 <li>Twenty-three registers so far. Hospital visits and housing are not there yet, and firm accounts only in outline.</li>
                 <li>Unemployment is laid over incomes that were drawn first. The totals follow the published tables, but a person&#x27;s benefits do not always fit the unemployment.</li>
                 <li>The files start in 2008. Many papers use earlier years, and registers that ended before then, such as FAIN.</li>
+                <li>KOM and REG in BEF and PSOC_STATUS_KODE in IDAP are numbers in the Stata files here and text at Statistics Denmark. Convert them first, or code that runs here stops there.</li>
                 <li>Some behaviour has no published table behind it and is set by hand, for example when young adults leave home and when couples move in together.</li>
             </ul>
             <h3 class="sb-h3" id="errors">What the data are not good for</h3>
             <p class="blurb">Errors found after 1.0 are still in 1.1, because no older value was changed, and they give wrong answers without any message. The worst five: many siblings are born too close together (7,455 of 59,938 pairs are 2 to 200 days apart); unemployment and cash benefits go to many people in steady work; people vanish from the income, job and prescription files in the year they die; homes and savings jump from year to year; and everybody reaches the state pension at 65. So do not study birth spacing, benefits, the last year of life, wealth over time or retirement here. The <a href="https://github.com/Zhurt0/beautiful-danish-data/blob/main/sandbox/README.md#known-errors" target="_blank" rel="noopener">README</a> has the longer list with counts.</p>
+            <p class="blurb">Three more were found in December 2026. Do not study types of family over time: single fathers are almost absent in 2008 and then grow in number for no real reason. Do not study the age or sex of the people sentenced to prison: far too many are under 18 or women. Do not study firms over time: turnover falls to about a fifth when a firm gets its first employee, and in education it collapses from 2013 to 2014.</p>
             <details class="defs sb-src">
                 <summary>Sources</summary>
                 <p class="note">Rates come from StatBank tables FOLK1A, FOLK1C, FOD, HISB8, FLY, FLY33, VIEAND1, SKIAND1, FAM44N, HFUDD11, INDKP201, FORMUE11, FOLK2, LBESK20, ERHV3A, LONS20, MEDI1, PAAROE35, LABY03, BEV107, AUL01, RAS400, AULP01, AUL02, LABY06, LABY19A, RAS201, VIE325, INDKP101, GF2, GF3, GF5, STRAF40, DNRUDDKS, STRAF20, retrieved on 21 December 2026. Variable names, labels and codes follow Statistics Denmark's research variable lists and TIMES documentation; drug codes are from the ATC/DDD Index of the WHO Collaborating Centre for Drug Statistics Methodology. The full list of simplifications is in the <a href="https://github.com/Zhurt0/beautiful-danish-data/tree/main/sandbox" target="_blank" rel="noopener">README</a>.</p>

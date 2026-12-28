@@ -3101,6 +3101,7 @@ SB_LIMITS = [
     "{n} registers so far. Hospital visits and housing are not there yet, and firm accounts only in outline.",
     "Unemployment is laid over incomes that were drawn first. The totals follow the published tables, but a person's benefits do not always fit the unemployment.",
     "The files start in 2008. Many papers use earlier years, and registers that ended before then, such as FAIN.",
+    "KOM and REG in BEF and PSOC_STATUS_KODE in IDAP are numbers in the Stata files here and text at Statistics Denmark. Convert them first, or code that runs here stops there.",
     "Some behaviour has no published table behind it and is set by hand, for example when young adults leave home and when couples move in together.",
 ]
 SB_PEOPLE = _dm_json("data/people.json")                                      # sandbox/people.py: three people followed across the registers
@@ -3856,7 +3857,7 @@ def build_sandbox():
             codes = [f"<code>{v}</code>" for v in c["mixed"]]
             vals = {v: [x for x in xs if len(x) == 1 or x.isdigit()] for v, xs in c["never"].items()}
             conf = '            <p class="blurb">' + zh_dyn(
-                'The same code decides how each variable is stored, so that code written here runs unchanged on the research machine. The code compares, converts or applies date functions to {checked} of the sandbox variables; {agree} are stored the way it treats them, as text, number or date. Different papers treat {mixed} both ways. The Stata files use lower-case variable names and names like <code>bef2008.dta</code>, as {low} of the {files} Stata files in that code do. Values the code tests for that the sandbox never has: {never}.',
+                'The same code decides how each variable is stored, so that code written here runs on the research machine; the exceptions are under <a href="#limits">What it does not do yet</a>. The code compares, converts or applies date functions to {checked} of the sandbox variables; {agree} are stored the way it treats them, as text, number or date. Different papers treat {mixed} both ways. The Stata files use lower-case variable names and names like <code>bef2008.dta</code>, as {low} of the {files} Stata files in that code do. Values the code tests for that the sandbox never has: {never}.',
                 {"checked": c["checked"], "agree": c["agree"], "low": low, "files": low + up, "mixed": " and ".join(codes),
                  "never": "; ".join(f"<code>{v}</code> " + ", ".join(xs) for v, xs in vals.items())},
                 {"mixed": "、".join(codes[:-1]) + " 和 " + codes[-1] if len(codes) > 1 else "".join(codes),
@@ -3921,6 +3922,7 @@ def build_sandbox():
 {"".join(f"                <li>{e(x.format(n=n_reg))}</li>" + chr(10) for x in SB_LIMITS)}            </ul>
             <h3 class="sb-h3" id="errors">What the data are not good for</h3>
             <p class="blurb">Errors found after 1.0 are still in 1.1, because no older value was changed, and they give wrong answers without any message. The worst five: many siblings are born too close together (7,455 of 59,938 pairs are 2 to 200 days apart); unemployment and cash benefits go to many people in steady work; people vanish from the income, job and prescription files in the year they die; homes and savings jump from year to year; and everybody reaches the state pension at 65. So do not study birth spacing, benefits, the last year of life, wealth over time or retirement here. The <a href="{SB_README}#known-errors" target="_blank" rel="noopener">README</a> has the longer list with counts.</p>
+            <p class="blurb">Three more were found in December 2026. Do not study types of family over time: single fathers are almost absent in 2008 and then grow in number for no real reason. Do not study the age or sex of the people sentenced to prison: far too many are under 18 or women. Do not study firms over time: turnover falls to about a fifth when a firm gets its first employee, and in education it collapses from 2013 to 2014.</p>
             <details class="defs sb-src">
                 <summary>Sources</summary>
                 <p class="note">{sb_src}</p>

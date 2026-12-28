@@ -16,7 +16,7 @@
     <meta property="og:title" content="与真实代码对照 | Datamark">
     <meta property="og:description" content="Datamark 与已发表论文的代码对照：论文用到哪些登记库和变量，哪些能运行、哪些还不能，以及沙盒目前做不到的事。">
     <meta property="og:url" content="https://zhurt0.github.io/beautiful-danish-data/zh/datamark/code.html">
-    <link rel="stylesheet" href="../../css/styles.css?v=c8e6ac85">
+    <link rel="stylesheet" href="../../css/styles.css?v=ac9809ad">
 </head>
 <body class="dm">
     <header class="dm-head">
@@ -41,7 +41,7 @@
             <p class="note">论文怎样用这些变量构建劳动收入、就业或父母教育，见<a href="definitions.html">变量定义对照</a>。</p>
             <details class="sb-more sb-rows">
                 <summary>逐个登记库来看</summary>
-            <p class="blurb">每个变量如何存储也由这些代码决定，这样在这里写的代码拿到研究服务器上无需改动就能运行。代码对沙盒中的 92 个变量做过比较、类型转换或日期运算；其中 86 个在沙盒里的存储方式（文本、数值或日期）与代码的用法一致。<code>FAMILIE_ID</code>、<code>GF_NACE_DB07</code>、<code>HOVEDKNT</code>、<code>RESTOBL</code>、<code>TERMINER</code> 和 <code>UDD</code> 在不同论文里两种用法都有。Stata 文件使用小写变量名，文件名形如 <code>bef2008.dta</code>，这些代码里的 800 个 Stata 文件中有 769 个也是这样。代码会检验、但沙盒里从不出现的取值：<code>CIVST</code> 的 P、L、O；<code>TYPE_2008</code> 的 A。</p>
+            <p class="blurb">每个变量如何存储也由这些代码决定，这样在这里写的代码拿到研究服务器上也能运行；例外见<a href="#limits">它还做不到什么</a>。代码对沙盒中的 92 个变量做过比较、类型转换或日期运算；其中 86 个在沙盒里的存储方式（文本、数值或日期）与代码的用法一致。<code>FAMILIE_ID</code>、<code>GF_NACE_DB07</code>、<code>HOVEDKNT</code>、<code>RESTOBL</code>、<code>TERMINER</code> 和 <code>UDD</code> 在不同论文里两种用法都有。Stata 文件使用小写变量名，文件名形如 <code>bef2008.dta</code>，这些代码里的 800 个 Stata 文件中有 769 个也是这样。代码会检验、但沙盒里从不出现的取值：<code>CIVST</code> 的 P、L、O；<code>TYPE_2008</code> 的 A。</p>
             <p class="muted">百分比表示论文对该登记库变量的使用中，沙盒已经具备的部分。</p>
             <div class="table-wrap">
             <table class="sb-fit sb-use">
@@ -70,10 +70,12 @@
                 <li>目前有二十三个登记库。尚无医院就诊和住房数据，企业财务数据也只有概要。</li>
                 <li>失业是叠加在事先生成的收入之上的。总量与公布的统计表一致，但一个人的津贴与其失业情况不总是相符。</li>
                 <li>文件从 2008 年开始。许多论文使用更早的年份，以及在那之前就已停止的登记库，例如 FAIN。</li>
+                <li>BEF 中的 KOM 和 REG 以及 IDAP 中的 PSOC_STATUS_KODE，在这里的 Stata 文件中是数值，在丹麦统计局是文本。请先转换，否则在这里能运行的代码到那里会停下来。</li>
                 <li>有些行为没有公布的统计表可依据，是人工设定的，例如年轻人何时离开父母家、伴侣何时开始同居。</li>
             </ul>
             <h3 class="sb-h3" id="errors">这些数据不适合做什么</h3>
             <p class="blurb">1.0 之后发现的错误在 1.1 中仍然存在，因为旧的数值一个也没有改；它们会给出错误的答案，而且没有任何提示。最严重的五个：许多兄弟姐妹的出生日期相隔太近（59,938 对中有 7,455 对只相差 2 至 200 天）；许多工作稳定的人也领取失业金和现金救助；人在去世当年就从收入、工作和处方药文件中消失；住房和储蓄逐年大幅跳动；所有人都在 65 岁领取国家养老金。因此不要在这里研究生育间隔、津贴、生命的最后一年、财富随时间的变化或退休。更完整的清单和数量见 <a href="https://github.com/Zhurt0/beautiful-danish-data/blob/main/sandbox/README.md#known-errors" target="_blank" rel="noopener">README</a>。</p>
+            <p class="blurb">2026 年 12 月又发现三个。不要研究家庭类型随时间的变化：单身父亲在 2008 年几乎没有，之后人数增加，但并无真实原因。不要研究被判监禁者的年龄或性别：未满 18 岁的人和女性都远远偏多。不要研究企业随时间的变化：企业有了第一名员工时，营业额会降到约五分之一；教育行业的营业额从 2013 年到 2014 年骤降。</p>
             <details class="defs sb-src">
                 <summary>资料来源</summary>
                 <p class="note">各项比率来自 StatBank 的 FOLK1A、FOLK1C、FOD、HISB8、FLY、FLY33、VIEAND1、SKIAND1、FAM44N、HFUDD11、INDKP201、FORMUE11、FOLK2、LBESK20、ERHV3A、LONS20、MEDI1、PAAROE35、LABY03、BEV107、AUL01、RAS400、AULP01、AUL02、LABY06、LABY19A、RAS201、VIE325、INDKP101、GF2、GF3、GF5、STRAF40、DNRUDDKS、STRAF20 表，获取于 2026 年 12 月 21 日。变量名、标签和代码依据丹麦统计局的研究变量清单和 TIMES 文档；药品代码取自世界卫生组织药物统计方法合作中心的 ATC/DDD 索引。全部简化之处见 <a href="https://github.com/Zhurt0/beautiful-danish-data/tree/main/sandbox" target="_blank" rel="noopener">README</a>。</p>
