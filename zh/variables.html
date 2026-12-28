@@ -16,7 +16,7 @@
     <meta property="og:title" content="变量 | Beautiful Danish Data">
     <meta property="og:description" content="基于丹麦登记数据的论文所用的变量，以及每篇论文如何定义它们，附登记库名称和代码，并列出这些变量背后的丹麦统计局登记库。可下载为电子表格。">
     <meta property="og:url" content="https://zhurt0.github.io/beautiful-danish-data/zh/variables.html">
-    <link rel="stylesheet" href="../css/styles.css?v=38ba0197">
+    <link rel="stylesheet" href="../css/styles.css?v=76e5fc12">
 </head>
 <body>
     <header>
@@ -29,7 +29,7 @@
             <div class="head-right">
                 <p class="lang-switch"><a href="../variables.html" lang="en" hreflang="en">EN</a><span class="cur">中文</span></p>
                 <nav aria-label="页面">
-                    <ul><li><a href="index.html">概览</a></li><li><a href="datamark/">Datamark 沙盒</a></li><li class="more"><details><summary class="active">登记数据</summary><ul><li><a href="lifecycle.html">生命历程</a></li><li><a href="survey.html">调查</a></li><li><a href="variables.html" class="active">变量</a></li><li><a href="samples.html">数据与样本</a></li></ul></details></li><li class="more"><details><summary>经济学家</summary><ul><li><a href="papers.html">论文</a></li><li><a href="network.html">作者网络</a></li><li><a href="schools.html">地点与领域</a></li><li><a href="publication.html">发表分析</a></li><li><a href="ideas.html">研究选题</a></li></ul></details></li></ul>
+                    <ul><li><a href="index.html">概览</a></li><li><a href="datamark/">Datamark 沙盒</a></li><li class="more"><details><summary class="active">登记数据</summary><ul><li><a href="lifecycle.html">生命历程</a></li><li><a href="survey.html">调查</a></li><li><a href="variables.html" class="active">变量</a></li><li><a href="definitions.html">变量定义对照</a></li><li><a href="breaks.html">什么变了，何时变的</a></li><li><a href="samples.html">数据与样本</a></li></ul></details></li><li class="more"><details><summary>经济学家</summary><ul><li><a href="papers.html">论文</a></li><li><a href="network.html">作者网络</a></li><li><a href="schools.html">地点与领域</a></li><li><a href="publication.html">发表分析</a></li><li><a href="ideas.html">研究选题</a></li></ul></details></li></ul>
                 </nav>
             </div>
         </div>
@@ -40,7 +40,8 @@
             <h2 class="section-title">变量</h2>
             <p>本页的每个变量都附有论文对它的定义：规则、阈值、所用登记库，以及作者写明的确切变量名和代码取值。共 1569 条定义，来自 210 篇论文，按所度量的内容分组。这些定义背后的 20 个丹麦统计局登记库列在页面下方。</p>
             <p class="dl"><a class="dl-btn" href="../files/beautiful-danish-data-variables.xlsx" download>下载 Excel</a> <span class="muted">四个工作表：定义、登记库变量、论文和说明。</span></p>
-            <p class="note">定义取自复现代码、在线附录和论文的数据部分。登记库的变量名和代码会随年份和项目变化，重复使用代码表之前请先核对丹麦统计局的最新文档。</p>
+            <p>想看同一个变量在不同论文里怎么构建、名称从 1980 年前后以来怎么变，请看<a href="definitions.html">变量定义对照</a>。</p>
+            <p class="note">定义取自复现代码、在线附录和论文的数据部分。登记库的变量名和代码会随年份和项目变化，重复使用代码表之前请先核对丹麦统计局的最新文档。1980 年以来的断点见<a href="breaks.html">什么变了，何时变的</a>。</p>
             <ul class="toc">
                 <li><a href="#definitions">变量与定义</a><span>1569</span></li>
                 <li><a href="#individual">登记库：个人层面</a><span>14</span></li>
@@ -56,6 +57,7 @@
             <div class="ctl-row cb-chips"><span class="ctl-label">概念</span><button type="button" class="chip" data-c="earnings-and-income">劳动收入与收入</button><button type="button" class="chip" data-c="wealth-debt-and-consumption">财富、负债与消费</button><button type="button" class="chip" data-c="employment-and-labour-force-status">就业与劳动力状态</button><button type="button" class="chip" data-c="hours-worked">工作时间</button><button type="button" class="chip" data-c="unemployment-and-benefits">失业与福利金</button><button type="button" class="chip" data-c="retirement-and-pensions">退休与养老金</button><button type="button" class="chip" data-c="sector-and-industry">部门与行业</button><button type="button" class="chip" data-c="occupation-and-job-hierarchy">职业与职位层级</button><button type="button" class="chip" data-c="firm-characteristics-and-productivity">企业特征与生产率</button><button type="button" class="chip" data-c="trade-and-offshoring">贸易与离岸外包</button><button type="button" class="chip" data-c="education-and-test-scores">教育与考试成绩</button><button type="button" class="chip" data-c="family-links-fertility-and-household">家庭关系、生育与家庭户</button><button type="button" class="chip" data-c="immigration-and-origin">移民身份与来源地</button><button type="button" class="chip" data-c="health-care-use">医疗服务利用</button><button type="button" class="chip" data-c="health-outcomes-diagnoses-and-mortality">健康结果、诊断与死亡</button><button type="button" class="chip" data-c="crime">犯罪</button><button type="button" class="chip" data-c="geography-and-neighbourhood">地理与社区</button><button type="button" class="chip" data-c="taxes-and-tax-rates">税收与税率</button><button type="button" class="chip" data-c="sample-definition-and-timing">样本界定与时间</button><button type="button" class="chip" data-c="other">其他</button><button type="button" class="chip ghost" id="call">全部</button></div>
             <div class="cb-group" data-c="earnings-and-income">
             <h3 class="cb-title" id="earnings-and-income">劳动收入与收入 <span>186</span></h3>
+            <p class="dv-to"><span>并排对照：</span><a href="definitions.html#earnings">劳动收入</a> &middot; <a href="definitions.html#hourly-wage">小时工资</a> &middot; <a href="definitions.html#total-disposable-income">总收入与可支配收入</a> &middot; <a href="definitions.html#income-rank">在收入分布中的位置</a></p>
             <div class="table-wrap">
             <table class="codebook">
                 <thead><tr><th>变量</th><th>论文</th><th>定义</th><th>登记库与代码</th><th>出处</th></tr></thead>
@@ -252,6 +254,7 @@
             </div>
             <div class="cb-group" data-c="wealth-debt-and-consumption">
             <h3 class="cb-title" id="wealth-debt-and-consumption">财富、负债与消费 <span>138</span></h3>
+            <p class="dv-to"><span>并排对照：</span><a href="definitions.html#net-wealth">净财富</a> &middot; <a href="definitions.html#liquid-assets">流动资产、股票与流动性约束</a> &middot; <a href="definitions.html#housing">住房：产权、价值与买卖</a> &middot; <a href="definitions.html#debt">债务、房贷与利息</a> &middot; <a href="definitions.html#spending">消费支出与汽车</a></p>
             <div class="table-wrap">
             <table class="codebook">
                 <thead><tr><th>变量</th><th>论文</th><th>定义</th><th>登记库与代码</th><th>出处</th></tr></thead>
@@ -400,6 +403,7 @@
             </div>
             <div class="cb-group" data-c="employment-and-labour-force-status">
             <h3 class="cb-title" id="employment-and-labour-force-status">就业与劳动力状态 <span>88</span></h3>
+            <p class="dv-to"><span>并排对照：</span><a href="definitions.html#employed">就业</a> &middot; <a href="definitions.html#experience">工作经验</a> &middot; <a href="definitions.html#self-employed">自雇</a> &middot; <a href="definitions.html#tenure-job-change">任职年限与换工作</a></p>
             <div class="table-wrap">
             <table class="codebook">
                 <thead><tr><th>变量</th><th>论文</th><th>定义</th><th>登记库与代码</th><th>出处</th></tr></thead>
@@ -498,6 +502,7 @@
             </div>
             <div class="cb-group" data-c="hours-worked">
             <h3 class="cb-title" id="hours-worked">工作时间 <span>42</span></h3>
+            <p class="dv-to"><span>并排对照：</span><a href="definitions.html#hours">工时、全职与兼职</a></p>
             <div class="table-wrap">
             <table class="codebook">
                 <thead><tr><th>变量</th><th>论文</th><th>定义</th><th>登记库与代码</th><th>出处</th></tr></thead>
@@ -550,6 +555,7 @@
             </div>
             <div class="cb-group" data-c="unemployment-and-benefits">
             <h3 class="cb-title" id="unemployment-and-benefits">失业与福利金 <span>73</span></h3>
+            <p class="dv-to"><span>并排对照：</span><a href="definitions.html#benefits">福利与转移支付</a> &middot; <a href="definitions.html#unemployed">失业</a></p>
             <div class="table-wrap">
             <table class="codebook">
                 <thead><tr><th>变量</th><th>论文</th><th>定义</th><th>登记库与代码</th><th>出处</th></tr></thead>
@@ -633,6 +639,7 @@
             </div>
             <div class="cb-group" data-c="retirement-and-pensions">
             <h3 class="cb-title" id="retirement-and-pensions">退休与养老金 <span>20</span></h3>
+            <p class="dv-to"><span>并排对照：</span><a href="definitions.html#retirement-pension">退休与养老储蓄</a></p>
             <div class="table-wrap">
             <table class="codebook">
                 <thead><tr><th>变量</th><th>论文</th><th>定义</th><th>登记库与代码</th><th>出处</th></tr></thead>
@@ -663,6 +670,7 @@
             </div>
             <div class="cb-group" data-c="sector-and-industry">
             <h3 class="cb-title" id="sector-and-industry">部门与行业 <span>26</span></h3>
+            <p class="dv-to"><span>并排对照：</span><a href="definitions.html#industry-sector">行业与公私部门</a></p>
             <div class="table-wrap">
             <table class="codebook">
                 <thead><tr><th>变量</th><th>论文</th><th>定义</th><th>登记库与代码</th><th>出处</th></tr></thead>
@@ -699,6 +707,7 @@
             </div>
             <div class="cb-group" data-c="occupation-and-job-hierarchy">
             <h3 class="cb-title" id="occupation-and-job-hierarchy">职业与职位层级 <span>62</span></h3>
+            <p class="dv-to"><span>并排对照：</span><a href="definitions.html#occupation">职业与工作任务</a> &middot; <a href="definitions.html#managers-promotion">管理者、董事会与晋升</a></p>
             <div class="table-wrap">
             <table class="codebook">
                 <thead><tr><th>变量</th><th>论文</th><th>定义</th><th>登记库与代码</th><th>出处</th></tr></thead>
@@ -771,6 +780,7 @@
             </div>
             <div class="cb-group" data-c="firm-characteristics-and-productivity">
             <h3 class="cb-title" id="firm-characteristics-and-productivity">企业特征与生产率 <span>101</span></h3>
+            <p class="dv-to"><span>并排对照：</span><a href="definitions.html#firm-size-staff">企业与工作场所的规模和人员构成</a> &middot; <a href="definitions.html#job-loss">失去工作：关厂与大规模裁员</a> &middot; <a href="definitions.html#firm-performance">销售额、增加值、生产率与资本</a> &middot; <a href="definitions.html#firm-worker-wage-effects">企业与个人的工资效应</a></p>
             <div class="table-wrap">
             <table class="codebook">
                 <thead><tr><th>变量</th><th>论文</th><th>定义</th><th>登记库与代码</th><th>出处</th></tr></thead>
@@ -882,6 +892,7 @@
             </div>
             <div class="cb-group" data-c="trade-and-offshoring">
             <h3 class="cb-title" id="trade-and-offshoring">贸易与离岸外包 <span>45</span></h3>
+            <p class="dv-to"><span>并排对照：</span><a href="definitions.html#trade">出口、进口与进口竞争</a></p>
             <div class="table-wrap">
             <table class="codebook">
                 <thead><tr><th>变量</th><th>论文</th><th>定义</th><th>登记库与代码</th><th>出处</th></tr></thead>
@@ -937,6 +948,7 @@
             </div>
             <div class="cb-group" data-c="education-and-test-scores">
             <h3 class="cb-title" id="education-and-test-scores">教育与考试成绩 <span>127</span></h3>
+            <p class="dv-to"><span>并排对照：</span><a href="definitions.html#education-level">教育水平</a> &middot; <a href="definitions.html#education-length">受教育年限</a> &middot; <a href="definitions.html#education-field">专业领域</a> &middot; <a href="definitions.html#parents-education">父母教育</a> &middot; <a href="definitions.html#grades">学校成绩与测验</a> &middot; <a href="definitions.html#enrolment-completion">入学、在读与毕业</a></p>
             <div class="table-wrap">
             <table class="codebook">
                 <thead><tr><th>变量</th><th>论文</th><th>定义</th><th>登记库与代码</th><th>出处</th></tr></thead>
@@ -1074,6 +1086,7 @@
             </div>
             <div class="cb-group" data-c="family-links-fertility-and-household">
             <h3 class="cb-title" id="family-links-fertility-and-household">家庭关系、生育与家庭户 <span>103</span></h3>
+            <p class="dv-to"><span>并排对照：</span><a href="definitions.html#couple">伴侣、婚姻与分手</a> &middot; <a href="definitions.html#children">子女数、出生次序与兄弟姐妹</a> &middot; <a href="definitions.html#first-child">成为父母与首孩后的年数</a> &middot; <a href="definitions.html#leave-childcare">育儿假与托育</a> &middot; <a href="definitions.html#parents-money">父母的收入与财富</a></p>
             <div class="table-wrap">
             <table class="codebook">
                 <thead><tr><th>变量</th><th>论文</th><th>定义</th><th>登记库与代码</th><th>出处</th></tr></thead>
@@ -1187,6 +1200,7 @@
             </div>
             <div class="cb-group" data-c="immigration-and-origin">
             <h3 class="cb-title" id="immigration-and-origin">移民身份与来源地 <span>41</span></h3>
+            <p class="dv-to"><span>并排对照：</span><a href="definitions.html#origin">来源：移民与后代</a> &middot; <a href="definitions.html#immigration-permits">入境、居留许可、丹麦语课程与出境</a></p>
             <div class="table-wrap">
             <table class="codebook">
                 <thead><tr><th>变量</th><th>论文</th><th>定义</th><th>登记库与代码</th><th>出处</th></tr></thead>
@@ -1238,6 +1252,7 @@
             </div>
             <div class="cb-group" data-c="health-care-use">
             <h3 class="cb-title" id="health-care-use">医疗服务利用 <span>58</span></h3>
+            <p class="dv-to"><span>并排对照：</span><a href="definitions.html#mental-health">心理健康：就诊、诊断与用药</a> &middot; <a href="definitions.html#doctor-prescriptions">看病、诊费与其他处方</a></p>
             <div class="table-wrap">
             <table class="codebook">
                 <thead><tr><th>变量</th><th>论文</th><th>定义</th><th>登记库与代码</th><th>出处</th></tr></thead>
@@ -1306,6 +1321,7 @@
             </div>
             <div class="cb-group" data-c="health-outcomes-diagnoses-and-mortality">
             <h3 class="cb-title" id="health-outcomes-diagnoses-and-mortality">健康结果、诊断与死亡 <span>62</span></h3>
+            <p class="dv-to"><span>并排对照：</span><a href="definitions.html#hospital-diagnoses">医院就诊与诊断</a> &middot; <a href="definitions.html#death">死亡与死因</a> &middot; <a href="definitions.html#sick-leave-disability">病假、残障与工伤</a> &middot; <a href="definitions.html#birth-outcomes">出生时的健康</a></p>
             <div class="table-wrap">
             <table class="codebook">
                 <thead><tr><th>变量</th><th>论文</th><th>定义</th><th>登记库与代码</th><th>出处</th></tr></thead>
@@ -1378,6 +1394,7 @@
             </div>
             <div class="cb-group" data-c="crime">
             <h3 class="cb-title" id="crime">犯罪 <span>37</span></h3>
+            <p class="dv-to"><span>并排对照：</span><a href="definitions.html#crime">犯罪：指控、定罪、监禁与受害</a></p>
             <div class="table-wrap">
             <table class="codebook">
                 <thead><tr><th>变量</th><th>论文</th><th>定义</th><th>登记库与代码</th><th>出处</th></tr></thead>
@@ -1425,6 +1442,7 @@
             </div>
             <div class="cb-group" data-c="geography-and-neighbourhood">
             <h3 class="cb-title" id="geography-and-neighbourhood">地理与社区 <span>46</span></h3>
+            <p class="dv-to"><span>并排对照：</span><a href="definitions.html#municipality-moves">市镇、搬迁与距离</a></p>
             <div class="table-wrap">
             <table class="codebook">
                 <thead><tr><th>变量</th><th>论文</th><th>定义</th><th>登记库与代码</th><th>出处</th></tr></thead>
@@ -1481,6 +1499,7 @@
             </div>
             <div class="cb-group" data-c="taxes-and-tax-rates">
             <h3 class="cb-title" id="taxes-and-tax-rates">税收与税率 <span>46</span></h3>
+            <p class="dv-to"><span>并排对照：</span><a href="definitions.html#tax-rates">应税收入与税率</a></p>
             <div class="table-wrap">
             <table class="codebook">
                 <thead><tr><th>变量</th><th>论文</th><th>定义</th><th>登记库与代码</th><th>出处</th></tr></thead>
@@ -1537,6 +1556,7 @@
             </div>
             <div class="cb-group" data-c="sample-definition-and-timing">
             <h3 class="cb-title" id="sample-definition-and-timing">样本界定与时间 <span>239</span></h3>
+            <p class="dv-to"><span>并排对照：</span><a href="definitions.html#sex-age-cohort">性别、年龄与出生队列</a> &middot; <a href="definitions.html#prices-outliers">价格换算、极端值与对数</a> &middot; <a href="definitions.html#sample-rules">谁留在样本里</a></p>
             <div class="table-wrap">
             <table class="codebook">
                 <thead><tr><th>变量</th><th>论文</th><th>定义</th><th>登记库与代码</th><th>出处</th></tr></thead>
@@ -1877,6 +1897,7 @@
                     </tbody>
                 </table>
                 <p class="used-by"><strong>使用它的论文：</strong> <a href="papers.html#almar2026">Almar (2026)</a>, <a href="papers.html#altmann2026">Altmann (2026)</a>, <a href="papers.html#baker2026">Baker (2026)</a>, <a href="papers.html#caplin2026">Caplin (2026)</a>, <a href="papers.html#daysal2026">Daysal (2026)</a>, <a href="papers.html#fadlon2026">Fadlon (2026)</a>, <a href="papers.html#hasager2026">Hasager (2026)</a>, <a href="papers.html#heinesen2026">Heinesen (2026)</a>, <a href="papers.html#humlum2026">Humlum (2026)</a>, <a href="papers.html#jensen2026aer">Jensen (2026)</a>, <a href="papers.html#jorgensen2026">Jakobsen (2026)</a>, <a href="papers.html#sander2026">Sander (2026)</a>, <a href="papers.html#taubinsky2026">Taubinsky (2026)</a>, <a href="papers.html#arendt2025">Arendt (2025)</a>, <a href="papers.html#daysal2025">Daysal (2025)</a>, <a href="papers.html#eshaghnia2025">Eshaghnia (2025)</a>, <a href="papers.html#houmark2025ej">Houmark (2025)</a>, <a href="papers.html#humlum2025">Humlum (2025)</a>, <a href="papers.html#kristiansen2025">Kristiansen (2025)</a>, <a href="papers.html#andersen2024">Andersen (2024)</a>, <a href="papers.html#andersen2024restat">Andersen (2024)</a>, <a href="papers.html#brenoe2024">Brenøe (2024)</a>, <a href="papers.html#bruze2024">Bruze (2024)</a>, <a href="papers.html#dahl2024">Dahl (2024)</a>, <a href="papers.html#dustmann2024">Dustmann (2024)</a>, <a href="papers.html#foerster2024">Foerster (2024)</a>, <a href="papers.html#foged2024">Foged (2024)</a>, <a href="papers.html#foged2024jole">Foged (2024)</a>, <a href="papers.html#garciamiralles2024">García-Miralles (2024)</a>, <a href="papers.html#hasager2024">Hasager (2024)</a>, <a href="papers.html#jensen2024jpube">Jensen (2024)</a>, <a href="papers.html#andersen2023">Andersen (2023)</a>, <a href="papers.html#cairo2023">Cairo (2023)</a>, <a href="papers.html#crawley2023">Crawley (2023)</a>, <a href="papers.html#dustmann2023ej">Dustmann (2023)</a>, <a href="papers.html#hvidberg2023">Hvidberg (2023)</a>, <a href="papers.html#sigaard2023">Sigaard (2023)</a>, <a href="papers.html#andersen2022">Andersen (2022)</a>, <a href="papers.html#daysal2022">Daysal (2022)</a>, <a href="papers.html#druedahl2022">Druedahl (2022)</a>, <a href="papers.html#keller2022">Keller (2022)</a>, <a href="papers.html#andersen2021ej">Andersen (2021)</a>, <a href="papers.html#anker2021">Anker (2021)</a>, <a href="papers.html#bingley2021">Bingley (2021)</a>, <a href="papers.html#daysal2021jpube">Daysal (2021)</a>, <a href="papers.html#dustmann2021">Dustmann (2021)</a>, <a href="papers.html#fadlon2021">Fadlon (2021)</a>, <a href="papers.html#friedrich2021">Friedrich (2021)</a>, <a href="papers.html#gruber2021">Gruber (2021)</a>, <a href="papers.html#kleven2021">Kleven (2021)</a>, <a href="papers.html#agersnap2020">Agersnap (2020)</a>, <a href="papers.html#andersen2020">Andersen (2020)</a>, <a href="papers.html#bingley2020">Bingley (2020)</a>, <a href="papers.html#breining2020">Breining (2020)</a>, <a href="papers.html#brenoe2020">Brenøe (2020)</a>, <a href="papers.html#epper2020">Epper (2020)</a>, <a href="papers.html#kreiner2020">Kreiner (2020)</a>, <a href="papers.html#kreiner2020restat">Kreiner (2020)</a>, <a href="papers.html#rossinslater2020">Rossin-Slater (2020)</a>, <a href="papers.html#bingley2019">Bingley (2019)</a>, <a href="papers.html#dustmann2019">Dustmann (2019)</a>, <a href="papers.html#fadlon2019">Fadlon (2019)</a>, <a href="papers.html#kleven2019">Kleven (2019)</a>, <a href="papers.html#boserup2018">Boserup (2018)</a>, <a href="papers.html#joensen2018">Joensen (2018)</a>, <a href="papers.html#landerso2017">Landersø (2017)</a>, <a href="papers.html#fadlon2016">Fadlon (2016)</a>, <a href="papers.html#foged2016">Foged (2016)</a>, <a href="papers.html#bruze2015">Bruze (2015)</a>, <a href="papers.html#chetty2014">Chetty (2014)</a>, <a href="papers.html#kleven2014qje">Kleven (2014)</a>, <a href="papers.html#chetty2011">Chetty (2011)</a>, <a href="papers.html#clark2009">Clark (2009)</a>, <a href="papers.html#damm2009">Damm (2009)</a>, <a href="papers.html#bennedsen2007">Bennedsen (2007)</a>, <a href="papers.html#andersen2018restat">Andersen (2018)</a>, <a href="papers.html#bratu2020">Bratu (2020)</a>, <a href="papers.html#chan2025">Chan (2025)</a>, <a href="papers.html#eriksen2026">Eriksen (2026)</a>, <a href="papers.html#faccini2026">Faccini (2026)</a>, <a href="papers.html#billings2024">Billings (2024)</a>, <a href="papers.html#harrison2020">Harrison (2020)</a>, <a href="papers.html#borjas2019">Borjas (2019)</a></p>
+                <p class="used-by"><strong>1980 年以来的变化：</strong> <a href="breaks.html?register=BEF#changes">BEF</a> (8)</p>
             </div>
             <div class="register" id="reg-ind-income-register">
                 <h3>IND — 收入登记库</h3>
@@ -1896,6 +1917,7 @@
                     </tbody>
                 </table>
                 <p class="used-by"><strong>使用它的论文：</strong> <a href="papers.html#almar2026">Almar (2026)</a>, <a href="papers.html#andersen2026">Andersen (2026)</a>, <a href="papers.html#baker2026">Baker (2026)</a>, <a href="papers.html#caplin2026">Caplin (2026)</a>, <a href="papers.html#daysal2026">Daysal (2026)</a>, <a href="papers.html#fadlon2026">Fadlon (2026)</a>, <a href="papers.html#hasager2026">Hasager (2026)</a>, <a href="papers.html#jensen2026aer">Jensen (2026)</a>, <a href="papers.html#jorgensen2026">Jakobsen (2026)</a>, <a href="papers.html#sander2026">Sander (2026)</a>, <a href="papers.html#taubinsky2026">Taubinsky (2026)</a>, <a href="papers.html#daysal2025">Daysal (2025)</a>, <a href="papers.html#eshaghnia2025">Eshaghnia (2025)</a>, <a href="papers.html#houmark2025ej">Houmark (2025)</a>, <a href="papers.html#kleven2025">Kleven (2025)</a>, <a href="papers.html#andersen2024restat">Andersen (2024)</a>, <a href="papers.html#dahl2024">Dahl (2024)</a>, <a href="papers.html#dustmann2024">Dustmann (2024)</a>, <a href="papers.html#dustmann2024app">Dustmann (2024)</a>, <a href="papers.html#foged2024">Foged (2024)</a>, <a href="papers.html#foged2024jole">Foged (2024)</a>, <a href="papers.html#jensen2024jpube">Jensen (2024)</a>, <a href="papers.html#andersen2023">Andersen (2023)</a>, <a href="papers.html#dustmann2023ej">Dustmann (2023)</a>, <a href="papers.html#hvidberg2023">Hvidberg (2023)</a>, <a href="papers.html#sigaard2023">Sigaard (2023)</a>, <a href="papers.html#andersen2022">Andersen (2022)</a>, <a href="papers.html#druedahl2022">Druedahl (2022)</a>, <a href="papers.html#gillingham2022">Gillingham (2022)</a>, <a href="papers.html#jakobsen2022jpube">Jakobsen (2022)</a>, <a href="papers.html#labanca2022">Labanca (2022)</a>, <a href="papers.html#andersen2021ej">Andersen (2021)</a>, <a href="papers.html#bingley2021">Bingley (2021)</a>, <a href="papers.html#gruber2021">Gruber (2021)</a>, <a href="papers.html#andersen2020">Andersen (2020)</a>, <a href="papers.html#bingley2020">Bingley (2020)</a>, <a href="papers.html#brenoe2020">Brenøe (2020)</a>, <a href="papers.html#epper2020">Epper (2020)</a>, <a href="papers.html#jakobsen2020">Jakobsen (2020)</a>, <a href="papers.html#kreiner2020">Kreiner (2020)</a>, <a href="papers.html#kreiner2020restat">Kreiner (2020)</a>, <a href="papers.html#alstadsaeter2019">Alstadsæter (2019)</a>, <a href="papers.html#bingley2019">Bingley (2019)</a>, <a href="papers.html#degiorgi2019">Giorgi (2019)</a>, <a href="papers.html#kreiner2019">Kreiner (2019)</a>, <a href="papers.html#sogaard2019">Søgaard (2019)</a>, <a href="papers.html#boserup2018">Boserup (2018)</a>, <a href="papers.html#joensen2018">Joensen (2018)</a>, <a href="papers.html#rossinslater2018">Rossin-Slater (2018)</a>, <a href="papers.html#bingley2017">Bingley (2017)</a>, <a href="papers.html#jensen2017">Jensen (2017)</a>, <a href="papers.html#fadlon2016">Fadlon (2016)</a>, <a href="papers.html#kreiner2016">Kreiner (2016)</a>, <a href="papers.html#chetty2014">Chetty (2014)</a>, <a href="papers.html#kleven2014qje">Kleven (2014)</a>, <a href="papers.html#browning2013">Browning (2013)</a>, <a href="papers.html#dahl2013">Dahl (2013)</a>, <a href="papers.html#lemaire2013">Maire (2013)</a>, <a href="papers.html#chetty2011">Chetty (2011)</a>, <a href="papers.html#kleven2011">Kleven (2011)</a>, <a href="papers.html#lethpetersen2010">Leth-Petersen (2010)</a>, <a href="papers.html#nielsen2010">Nielsen (2010)</a>, <a href="papers.html#browning2003">Browning (2003)</a>, <a href="papers.html#groes2015">Groes (2015)</a>, <a href="papers.html#andersen2018restat">Andersen (2018)</a>, <a href="papers.html#eriksen2026">Eriksen (2026)</a>, <a href="papers.html#faccini2026">Faccini (2026)</a>, <a href="papers.html#billings2024">Billings (2024)</a>, <a href="papers.html#jakobsen2026">Jakobsen (2026)</a>, <a href="papers.html#borjas2019">Borjas (2019)</a>, <a href="papers.html#bertheau2023">Bertheau (2023)</a>, <a href="papers.html#bratsberg2007">Bratsberg (2007)</a>, <a href="papers.html#roemer2003">Roemer (2003)</a></p>
+                <p class="used-by"><strong>1980 年以来的变化：</strong> <a href="breaks.html?register=IND#changes">IND</a> (11)</p>
             </div>
             <div class="register" id="reg-form-wealth-register">
                 <h3>FORM — 财富登记库</h3>
@@ -1911,6 +1933,7 @@
                     </tbody>
                 </table>
                 <p class="used-by"><strong>使用它的论文：</strong> <a href="papers.html#caplin2026">Caplin (2026)</a>, <a href="papers.html#johannesen2026">Johannesen (2026)</a>, <a href="papers.html#taubinsky2026">Taubinsky (2026)</a>, <a href="papers.html#andersen2024restat">Andersen (2024)</a>, <a href="papers.html#andersen2023">Andersen (2023)</a>, <a href="papers.html#crawley2023">Crawley (2023)</a>, <a href="papers.html#andersen2022">Andersen (2022)</a>, <a href="papers.html#druedahl2022">Druedahl (2022)</a>, <a href="papers.html#fadlon2021">Fadlon (2021)</a>, <a href="papers.html#gruber2021">Gruber (2021)</a>, <a href="papers.html#andersen2020">Andersen (2020)</a>, <a href="papers.html#epper2020">Epper (2020)</a>, <a href="papers.html#jakobsen2020">Jakobsen (2020)</a>, <a href="papers.html#kreiner2020">Kreiner (2020)</a>, <a href="papers.html#alstadsaeter2019">Alstadsæter (2019)</a>, <a href="papers.html#degiorgi2019">Giorgi (2019)</a>, <a href="papers.html#boserup2018">Boserup (2018)</a>, <a href="papers.html#jensen2017">Jensen (2017)</a>, <a href="papers.html#chetty2014">Chetty (2014)</a>, <a href="papers.html#browning2013">Browning (2013)</a>, <a href="papers.html#lethpetersen2010">Leth-Petersen (2010)</a>, <a href="papers.html#nielsen2010">Nielsen (2010)</a>, <a href="papers.html#browning2003">Browning (2003)</a>, <a href="papers.html#andersen2018restat">Andersen (2018)</a>, <a href="papers.html#faccini2026">Faccini (2026)</a>, <a href="papers.html#jakobsen2026">Jakobsen (2026)</a></p>
+                <p class="used-by"><strong>1980 年以来的变化：</strong> <a href="breaks.html?register=FORMPERS#changes">FORMPERS</a> (1)</p>
             </div>
             <div class="register" id="reg-ida-idan-idap-integrated-labour-market-database">
                 <h3>IDA / IDAN / IDAP — 劳动力市场综合数据库</h3>
@@ -1929,6 +1952,7 @@
                     </tbody>
                 </table>
                 <p class="used-by"><strong>使用它的论文：</strong> <a href="papers.html#almar2026">Almar (2026)</a>, <a href="papers.html#frederiksen2026">Frederiksen (2026)</a>, <a href="papers.html#hasager2026">Hasager (2026)</a>, <a href="papers.html#humlum2026">Humlum (2026)</a>, <a href="papers.html#jensen2026aer">Jensen (2026)</a>, <a href="papers.html#he2025">He (2025)</a>, <a href="papers.html#humlum2025">Humlum (2025)</a>, <a href="papers.html#hummels2025">Hummels (2025)</a>, <a href="papers.html#akcigit2024">Akcigit (2024)</a>, <a href="papers.html#brenoe2024">Brenøe (2024)</a>, <a href="papers.html#fluchtmann2024">Fluchtmann (2024)</a>, <a href="papers.html#fluchtmann2024jole">Fluchtmann (2024)</a>, <a href="papers.html#foged2024">Foged (2024)</a>, <a href="papers.html#foged2024jole">Foged (2024)</a>, <a href="papers.html#hvidberg2023">Hvidberg (2023)</a>, <a href="papers.html#lentz2023">Lentz (2023)</a>, <a href="papers.html#sigaard2023">Sigaard (2023)</a>, <a href="papers.html#vonessen2023">Essen (2023)</a>, <a href="papers.html#friedrich2022">Friedrich (2022)</a>, <a href="papers.html#keller2022">Keller (2022)</a>, <a href="papers.html#labanca2022">Labanca (2022)</a>, <a href="papers.html#andersen2021ej">Andersen (2021)</a>, <a href="papers.html#bagger2020">Bagger (2021)</a>, <a href="papers.html#fadlon2021">Fadlon (2021)</a>, <a href="papers.html#friedrich2021">Friedrich (2021)</a>, <a href="papers.html#olney2021">Olney (2021)</a>, <a href="papers.html#taber2020">Taber (2020)</a>, <a href="papers.html#bagger2019">Bagger (2019)</a>, <a href="papers.html#degiorgi2019">Giorgi (2019)</a>, <a href="papers.html#fadlon2019">Fadlon (2019)</a>, <a href="papers.html#kleven2019">Kleven (2019)</a>, <a href="papers.html#traiberman2019">Traiberman (2019)</a>, <a href="papers.html#frederiksen2018">Frederiksen (2018)</a>, <a href="papers.html#utar2018">Utar (2018)</a>, <a href="papers.html#fadlon2016">Fadlon (2016)</a>, <a href="papers.html#foged2016">Foged (2016)</a>, <a href="papers.html#kreiner2015">Kreiner (2015)</a>, <a href="papers.html#bagger2014">Bagger (2014)</a>, <a href="papers.html#chetty2014">Chetty (2014)</a>, <a href="papers.html#hummels2014">Hummels (2014)</a>, <a href="papers.html#kleven2014aej">Kleven (2014)</a>, <a href="papers.html#utar2014">Utar (2014)</a>, <a href="papers.html#dahl2013">Dahl (2013)</a>, <a href="papers.html#stoyanov2012">Stoyanov (2012)</a>, <a href="papers.html#chetty2011">Chetty (2011)</a>, <a href="papers.html#clark2009">Clark (2009)</a>, <a href="papers.html#christensen2005">Christensen (2005)</a>, <a href="papers.html#groes2015">Groes (2015)</a>, <a href="papers.html#buhai2014">Buhai (2014)</a>, <a href="papers.html#chan2025">Chan (2025)</a>, <a href="papers.html#jensen2014restat">Jensen (2014)</a>, <a href="papers.html#belzil2000">Belzil (2000)</a>, <a href="papers.html#ashournia2018">Ashournia (2018)</a>, <a href="papers.html#bertheau2023">Bertheau (2023)</a>, <a href="papers.html#moscarini2012">Moscarini (2012)</a>, <a href="papers.html#roemer2003">Roemer (2003)</a>, <a href="papers.html#ronchi2026">Ronchi (2026)</a></p>
+                <p class="used-by"><strong>1980 年以来的变化：</strong> <a href="breaks.html?register=IDAN#changes">IDAN</a> (10), <a href="breaks.html?register=IDAP#changes">IDAP</a> (7), <a href="breaks.html?register=IDAS#changes">IDAS</a> (9)</p>
             </div>
             <div class="register" id="reg-akm-labour-market-classification">
                 <h3>AKM — 劳动力市场分类</h3>
@@ -1941,6 +1965,7 @@
                     </tbody>
                 </table>
                 <p class="used-by"><strong>使用它的论文：</strong> <a href="papers.html#almar2026">Almar (2026)</a>, <a href="papers.html#daysal2026">Daysal (2026)</a>, <a href="papers.html#jensen2026aer">Jensen (2026)</a>, <a href="papers.html#daysal2025">Daysal (2025)</a>, <a href="papers.html#brenoe2024">Brenøe (2024)</a>, <a href="papers.html#bruze2024">Bruze (2024)</a>, <a href="papers.html#dustmann2024">Dustmann (2024)</a>, <a href="papers.html#jorgensen2024">Jørgensen (2024)</a>, <a href="papers.html#dustmann2023ej">Dustmann (2023)</a>, <a href="papers.html#daysal2022">Daysal (2022)</a>, <a href="papers.html#rossinslater2018">Rossin-Slater (2018)</a>, <a href="papers.html#landerso2017">Landersø (2017)</a>, <a href="papers.html#lundborg2017">Lundborg (2017)</a>, <a href="papers.html#joensen2016">Joensen (2016)</a>, <a href="papers.html#dattagupta2010">Gupta (2010)</a>, <a href="papers.html#heinesen2009">Heinesen (2010)</a></p>
+                <p class="used-by"><strong>1980 年以来的变化：</strong> <a href="breaks.html?register=AKM#changes">AKM</a> (6)</p>
             </div>
             <div class="register" id="reg-bfl-eindkomst-monthly-payroll">
                 <h3>BFL / eIndkomst — 月度工资记录</h3>
@@ -1955,6 +1980,7 @@
                     </tbody>
                 </table>
                 <p class="used-by"><strong>使用它的论文：</strong> <a href="papers.html#caplin2026">Caplin (2026)</a>, <a href="papers.html#jorgensen2026">Jakobsen (2026)</a>, <a href="papers.html#hummels2025">Hummels (2025)</a>, <a href="papers.html#fluchtmann2024">Fluchtmann (2024)</a>, <a href="papers.html#fluchtmann2024jole">Fluchtmann (2024)</a>, <a href="papers.html#garciamiralles2024">García-Miralles (2024)</a>, <a href="papers.html#garciamiralles2024jpube">García-Miralles (2024)</a>, <a href="papers.html#jensen2024jpube">Jensen (2024)</a>, <a href="papers.html#jorgensen2024">Jørgensen (2024)</a>, <a href="papers.html#andersen2023">Andersen (2023)</a>, <a href="papers.html#cairo2023">Cairo (2023)</a>, <a href="papers.html#kreiner2020restat">Kreiner (2020)</a>, <a href="papers.html#sogaard2019">Søgaard (2019)</a>, <a href="papers.html#kreiner2016">Kreiner (2016)</a>, <a href="papers.html#kleven2014qje">Kleven (2014)</a></p>
+                <p class="used-by"><strong>1980 年以来的变化：</strong> <a href="breaks.html?register=BFL#changes">BFL</a> (3)</p>
             </div>
             <div class="register" id="reg-dream-public-transfers-weekly">
                 <h3>DREAM — 公共转移支付（按周）</h3>
@@ -1967,6 +1993,7 @@
                     </tbody>
                 </table>
                 <p class="used-by"><strong>使用它的论文：</strong> <a href="papers.html#daysal2025">Daysal (2025)</a>, <a href="papers.html#humlum2025">Humlum (2025)</a>, <a href="papers.html#serena2025">Serena (2025)</a>, <a href="papers.html#fluchtmann2024">Fluchtmann (2024)</a>, <a href="papers.html#fluchtmann2024jole">Fluchtmann (2024)</a>, <a href="papers.html#cairo2023">Cairo (2023)</a>, <a href="papers.html#graversen2008">Graversen (2008)</a></p>
+                <p class="used-by"><strong>1980 年以来的变化：</strong> <a href="breaks.html?register=DREAM#changes">DREAM</a> (2)</p>
             </div>
             <div class="register" id="reg-udda-education-register">
                 <h3>UDDA — 教育登记库</h3>
@@ -1980,6 +2007,7 @@
                     </tbody>
                 </table>
                 <p class="used-by"><strong>使用它的论文：</strong> <a href="papers.html#almar2026">Almar (2026)</a>, <a href="papers.html#baker2026">Baker (2026)</a>, <a href="papers.html#daysal2026">Daysal (2026)</a>, <a href="papers.html#fadlon2026">Fadlon (2026)</a>, <a href="papers.html#humlum2026">Humlum (2026)</a>, <a href="papers.html#jorgensen2026">Jakobsen (2026)</a>, <a href="papers.html#sander2026">Sander (2026)</a>, <a href="papers.html#taubinsky2026">Taubinsky (2026)</a>, <a href="papers.html#daysal2025">Daysal (2025)</a>, <a href="papers.html#eshaghnia2025">Eshaghnia (2025)</a>, <a href="papers.html#houmark2025ej">Houmark (2025)</a>, <a href="papers.html#humlum2025">Humlum (2025)</a>, <a href="papers.html#jensen2025">Jensen (2025)</a>, <a href="papers.html#kristiansen2025">Kristiansen (2025)</a>, <a href="papers.html#altindag2024">Altındağ (2024)</a>, <a href="papers.html#andersen2024">Andersen (2024)</a>, <a href="papers.html#brenoe2024">Brenøe (2024)</a>, <a href="papers.html#dustmann2024app">Dustmann (2024)</a>, <a href="papers.html#foged2024jole">Foged (2024)</a>, <a href="papers.html#lundborg2024">Lundborg (2024)</a>, <a href="papers.html#dustmann2023ej">Dustmann (2023)</a>, <a href="papers.html#hvidberg2023">Hvidberg (2023)</a>, <a href="papers.html#sigaard2023">Sigaard (2023)</a>, <a href="papers.html#andersen2021ej">Andersen (2021)</a>, <a href="papers.html#bingley2021">Bingley (2021)</a>, <a href="papers.html#black2021">Black (2021)</a>, <a href="papers.html#kleven2021">Kleven (2021)</a>, <a href="papers.html#andersen2020">Andersen (2020)</a>, <a href="papers.html#bingley2020">Bingley (2020)</a>, <a href="papers.html#brenoe2020">Brenøe (2020)</a>, <a href="papers.html#frederiksen2018">Frederiksen (2018)</a>, <a href="papers.html#joensen2018">Joensen (2018)</a>, <a href="papers.html#rossinslater2018">Rossin-Slater (2018)</a>, <a href="papers.html#bingley2017">Bingley (2017)</a>, <a href="papers.html#landerso2017">Landersø (2017)</a>, <a href="papers.html#joensen2016">Joensen (2016)</a>, <a href="papers.html#bruze2015">Bruze (2015)</a>, <a href="papers.html#nielsen2010">Nielsen (2010)</a>, <a href="papers.html#groes2015">Groes (2015)</a>, <a href="papers.html#eriksen2026">Eriksen (2026)</a>, <a href="papers.html#billings2024">Billings (2024)</a>, <a href="papers.html#ronchi2026">Ronchi (2026)</a></p>
+                <p class="used-by"><strong>1980 年以来的变化：</strong> <a href="breaks.html?register=UDDA#changes">UDDA</a> (3)</p>
             </div>
             <div class="register" id="reg-lpr-national-patient-register">
                 <h3>LPR — 全国患者登记库</h3>
@@ -1994,6 +2022,7 @@
                     </tbody>
                 </table>
                 <p class="used-by"><strong>使用它的论文：</strong> <a href="papers.html#baker2026">Baker (2026)</a>, <a href="papers.html#daysal2026">Daysal (2026)</a>, <a href="papers.html#fadlon2026">Fadlon (2026)</a>, <a href="papers.html#hasager2026">Hasager (2026)</a>, <a href="papers.html#humlum2026">Humlum (2026)</a>, <a href="papers.html#jensen2026aer">Jensen (2026)</a>, <a href="papers.html#taubinsky2026">Taubinsky (2026)</a>, <a href="papers.html#houmark2025ej">Houmark (2025)</a>, <a href="papers.html#humlum2025">Humlum (2025)</a>, <a href="papers.html#hummels2025">Hummels (2025)</a>, <a href="papers.html#serena2025">Serena (2025)</a>, <a href="papers.html#hasager2024">Hasager (2024)</a>, <a href="papers.html#jensen2024jpube">Jensen (2024)</a>, <a href="papers.html#dustmann2023ej">Dustmann (2023)</a>, <a href="papers.html#black2021">Black (2021)</a>, <a href="papers.html#daysal2021jpube">Daysal (2021)</a>, <a href="papers.html#fadlon2021">Fadlon (2021)</a>, <a href="papers.html#friedrich2021">Friedrich (2021)</a>, <a href="papers.html#bingley2020">Bingley (2020)</a>, <a href="papers.html#breining2020">Breining (2020)</a>, <a href="papers.html#fadlon2019">Fadlon (2019)</a>, <a href="papers.html#hjort2017">Hjort (2017)</a>, <a href="papers.html#eriksen2026">Eriksen (2026)</a></p>
+                <p class="used-by"><strong>1980 年以来的变化：</strong> <a href="breaks.html?register=LPR#changes">LPR</a> (3)</p>
                 <details class="reg-more" id="lpr">
                     <summary>关于这个登记库的更多内容：历史、记录内容、变量和注意事项</summary>
                     <p>国家患者登记库（Landspatientregisteret，LPR）记录了在丹麦医院发生的每一次就诊（接触）。它于 1977 年设立，目的是让卫生主管部门监测医院的使用情况并规划服务能力，自 1978 年起实现全国完整覆盖。最初只收录躯体疾病（非精神科）病房的住院患者，此后逐步扩展到门诊、急诊和精神科就诊以及私立医院。如今它由丹麦卫生数据局（Sundhedsdatastyrelsen）管理，同时也用于向医院付费、监测疾病和医疗质量，以及科学研究。 <span class="refs"><a href="#src-lynge2011">Lynge et al. 2011</a>; <a href="#src-schmidt2015">Schmidt et al. 2015</a>; <a href="#src-sds_page">卫生数据局，登记库页面</a></span></p>
@@ -2180,6 +2209,7 @@
                     </tbody>
                 </table>
                 <p class="used-by"><strong>使用它的论文：</strong> <a href="papers.html#baker2026">Baker (2026)</a>, <a href="papers.html#fadlon2026">Fadlon (2026)</a>, <a href="papers.html#jensen2026aer">Jensen (2026)</a>, <a href="papers.html#daysal2025">Daysal (2025)</a>, <a href="papers.html#kristiansen2025">Kristiansen (2025)</a>, <a href="papers.html#altindag2024">Altındağ (2024)</a>, <a href="papers.html#dahl2024">Dahl (2024)</a>, <a href="papers.html#druedahl2022">Druedahl (2022)</a>, <a href="papers.html#andersen2021ej">Andersen (2021)</a>, <a href="papers.html#fadlon2021">Fadlon (2021)</a>, <a href="papers.html#friedrich2021">Friedrich (2021)</a>, <a href="papers.html#fadlon2019">Fadlon (2019)</a>, <a href="papers.html#hjort2017">Hjort (2017)</a></p>
+                <p class="used-by"><strong>1980 年以来的变化：</strong> <a href="breaks.html?register=DODSAARS#changes">DODSAARS</a> (2), <a href="breaks.html?register=DODSAARSAGER#changes">DODSAARSAGER</a> (1), <a href="breaks.html?register=DODSAASG#changes">DODSAASG</a> (2)</p>
             </div>
             <div class="register" id="reg-kraf-krsi-crime-registers">
                 <h3>KRAF / KRSI — 犯罪登记库</h3>
@@ -2194,6 +2224,7 @@
                     </tbody>
                 </table>
                 <p class="used-by"><strong>使用它的论文：</strong> <a href="papers.html#andersen2026app">Andersen (2026)</a>, <a href="papers.html#hasager2026">Hasager (2026)</a>, <a href="papers.html#eshaghnia2025">Eshaghnia (2025)</a>, <a href="papers.html#jensen2025">Jensen (2025)</a>, <a href="papers.html#bargain2024">Bargain (2024)</a>, <a href="papers.html#dustmann2024">Dustmann (2024)</a>, <a href="papers.html#dustmann2024app">Dustmann (2024)</a>, <a href="papers.html#foged2024">Foged (2024)</a>, <a href="papers.html#hasager2024">Hasager (2024)</a>, <a href="papers.html#dustmann2023ej">Dustmann (2023)</a>, <a href="papers.html#foged2023jpube">Foged (2023)</a>, <a href="papers.html#anker2021">Anker (2021)</a>, <a href="papers.html#dustmann2021">Dustmann (2021)</a>, <a href="papers.html#bingley2020">Bingley (2020)</a>, <a href="papers.html#breining2020">Breining (2020)</a>, <a href="papers.html#landerso2017">Landersø (2017)</a>, <a href="papers.html#damm2014">Damm (2014)</a>, <a href="papers.html#billings2024">Billings (2024)</a></p>
+                <p class="used-by"><strong>1980 年以来的变化：</strong> <a href="breaks.html?register=KRAF#changes">KRAF</a> (2), <a href="breaks.html?register=KRSI#changes">KRSI</a> (3)</p>
             </div>
             <div class="register" id="reg-befadr-flyt-vnds-addresses-moves-and-migrations">
                 <h3>BEFADR / FLYT / VNDS — 住址、搬迁与迁移</h3>
@@ -2206,6 +2237,7 @@
                     </tbody>
                 </table>
                 <p class="used-by"><strong>使用它的论文：</strong> <a href="papers.html#hasager2026">Hasager (2026)</a>, <a href="papers.html#arendt2025">Arendt (2025)</a>, <a href="papers.html#foged2024">Foged (2024)</a>, <a href="papers.html#foged2024jole">Foged (2024)</a>, <a href="papers.html#dustmann2023ej">Dustmann (2023)</a>, <a href="papers.html#bingley2021">Bingley (2021)</a>, <a href="papers.html#bratu2020">Bratu (2020)</a>, <a href="papers.html#borjas2019">Borjas (2019)</a></p>
+                <p class="used-by"><strong>1980 年以来的变化：</strong> <a href="breaks.html?register=VNDS#changes">VNDS</a> (1)</p>
             </div>
         </div>
     </section>
@@ -2232,6 +2264,7 @@
                     </tbody>
                 </table>
                 <p class="used-by"><strong>使用它的论文：</strong> <a href="papers.html#buus2025">Buus (2025)</a>, <a href="papers.html#he2025">He (2025)</a>, <a href="papers.html#hummels2025">Hummels (2025)</a>, <a href="papers.html#renkin2024">Renkin (2024)</a>, <a href="papers.html#friedrich2022">Friedrich (2022)</a>, <a href="papers.html#labanca2022">Labanca (2022)</a>, <a href="papers.html#olney2021">Olney (2021)</a>, <a href="papers.html#traiberman2019">Traiberman (2019)</a>, <a href="papers.html#bagger2014">Bagger (2014)</a>, <a href="papers.html#hummels2014">Hummels (2014)</a>, <a href="papers.html#utar2014">Utar (2014)</a>, <a href="papers.html#lentz2008">Lentz (2008)</a>, <a href="papers.html#chan2025">Chan (2025)</a>, <a href="papers.html#cristea2016">Cristea (2016)</a>, <a href="papers.html#ashournia2018">Ashournia (2018)</a>, <a href="papers.html#ronchi2026">Ronchi (2026)</a></p>
+                <p class="used-by"><strong>1980 年以来的变化：</strong> <a href="breaks.html?register=FIRE#changes">FIRE</a> (5), <a href="breaks.html?register=FIRM#changes">FIRM</a> (6)</p>
             </div>
             <div class="register" id="reg-fida-firm-employee-link">
                 <h3>FIDA — 企业—雇员关联</h3>
@@ -2246,6 +2279,7 @@
                     </tbody>
                 </table>
                 <p class="used-by"><strong>使用它的论文：</strong> <a href="papers.html#hummels2025">Hummels (2025)</a>, <a href="papers.html#akcigit2024">Akcigit (2024)</a>, <a href="papers.html#friedrich2022">Friedrich (2022)</a>, <a href="papers.html#labanca2022">Labanca (2022)</a>, <a href="papers.html#olney2021">Olney (2021)</a>, <a href="papers.html#utar2018">Utar (2018)</a>, <a href="papers.html#hummels2014">Hummels (2014)</a>, <a href="papers.html#groes2015">Groes (2015)</a>, <a href="papers.html#ashournia2018">Ashournia (2018)</a></p>
+                <p class="used-by"><strong>1980 年以来的变化：</strong> <a href="breaks.html?register=FIDA#changes">FIDA</a> (1)</p>
             </div>
             <div class="register" id="reg-uhdi-uhdm-foreign-trade-by-firm">
                 <h3>UHDI / UHDM — 分企业对外贸易</h3>

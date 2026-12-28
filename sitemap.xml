@@ -31,6 +31,16 @@
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://zhurt0.github.io/beautiful-danish-data/zh/variables.html"/>
   </url>
   <url>
+    <loc>https://zhurt0.github.io/beautiful-danish-data/breaks.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zhurt0.github.io/beautiful-danish-data/breaks.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://zhurt0.github.io/beautiful-danish-data/zh/breaks.html"/>
+  </url>
+  <url>
+    <loc>https://zhurt0.github.io/beautiful-danish-data/zh/breaks.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zhurt0.github.io/beautiful-danish-data/breaks.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://zhurt0.github.io/beautiful-danish-data/zh/breaks.html"/>
+  </url>
+  <url>
     <loc>https://zhurt0.github.io/beautiful-danish-data/samples.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://zhurt0.github.io/beautiful-danish-data/samples.html"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://zhurt0.github.io/beautiful-danish-data/zh/samples.html"/>
@@ -99,6 +109,16 @@
     <loc>https://zhurt0.github.io/beautiful-danish-data/zh/publication.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://zhurt0.github.io/beautiful-danish-data/publication.html"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://zhurt0.github.io/beautiful-danish-data/zh/publication.html"/>
+  </url>
+  <url>
+    <loc>https://zhurt0.github.io/beautiful-danish-data/definitions.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zhurt0.github.io/beautiful-danish-data/definitions.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://zhurt0.github.io/beautiful-danish-data/zh/definitions.html"/>
+  </url>
+  <url>
+    <loc>https://zhurt0.github.io/beautiful-danish-data/zh/definitions.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://zhurt0.github.io/beautiful-danish-data/definitions.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://zhurt0.github.io/beautiful-danish-data/zh/definitions.html"/>
   </url>
   <url>
     <loc>https://zhurt0.github.io/beautiful-danish-data/datamark/</loc>

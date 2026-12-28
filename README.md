@@ -4,13 +4,15 @@ A field guide to economics published with Danish administrative register data.
 
 Live site: https://zhurt0.github.io/beautiful-danish-data/
 
-Nine pages, each also in Chinese under `zh/`. The header shows five and puts the rest under "More":
+Ten pages, each also in Chinese under `zh/`. The header shows five and puts the rest under "More":
 
 1. **Summary** (`index.html`): a short front page with the headline figures and a three-tab preview drawn from the data at build time.
 1. **Papers** (`papers.html`): one-paragraph summaries of the papers, grouped by journal, with a search box and the note on how papers were selected.
 1. **Life course** (`lifecycle.html`): themes and life course in one page. A figure walks down a road from birth to old age; each stop lists what the registers record at that age and the papers on the matching themes. The stops are defined in `STAGES` in `build.py`.
 1. **Data & samples** (`samples.html`): one sortable table with each paper's data period, sample size, level and datasets.
 1. **Variables** (`variables.html`): every variable definition taken from the papers, grouped by what it measures, followed by the Statistics Denmark registers and their variables. The same content is written to `files/beautiful-danish-data-variables.xlsx` at build time.
+1. **Definitions compared** (`definitions.html`): 50 concepts such as earnings, employed or parents' education, each with the ways papers build it side by side: registers and variables, cut-offs, years, and the papers with file and line. The Chinese page is built from the same data, not translated through `data/zh.json`.
+1. **What changed, and when** (`breaks.html`): the breaks in the registers since 1980, as a timeline and a table with filters by register and year: old and new name, what to do when joining the years, the source, and how papers bridge it.
 1. **Survey** (`survey.html`): the surveys linked to the registers, with questionnaires and codebooks.
 1. **Author network** (`network.html`): who wrote with whom.
 1. **Places and fields** (`schools.html`): the share of papers on each theme for authors in Copenhagen, Aarhus and Odense.
@@ -23,9 +25,11 @@ All content lives in JSON files under `data/`. The HTML pages are generated from
 - `data/papers.json`: one object per paper with `authors`, `year`, `journal`, `group` (`top5`, `aeri`, `aej`, `restat`, `ej`, `general`, `jole`, `jpube`, `field`), `title`, `summary`, `themes`, `data` (datasets used), `level` (`individual`, `firm`, `both`), and where known `variables` (key variables and their role), `period`, `sample_size`, `sample` (who is in the sample), `sample_source` (where these facts were read) and `sample_confidence` (`paper` if read from the paper or its working-paper version, `abstract` if only from an abstract).
 - Sample facts were extracted from each paper's data section, usually the open working-paper version, so published figures can differ slightly. Missing figures are left blank, never estimated.
 - `definitions` in `data/papers.json` hold the Codebook entries (`concept`, `variable`, `definition`, `registers`, `codes` and where each was found).
+- `data/definitions.json`: the comparison of definitions in both languages: `themes`, and per concept what it `measures`, its `variants` (how built, `from`, `thresholds`, `data_years`, `papers` with file and line), `differences`, `names_over_time` and `pitfalls` with their sources. Counts are lower bounds. `links` holds the public address of each package, or of the article when the package lies with it; `files` on a paper means that its years are those of the loaded files; `place` stands in for `line` in a document without line numbers. A `status` of `not_verified` means that no page of Statistics Denmark confirms the name.
 - `data/surveys.json`: one object per survey with its owner, documents (and a `mirror` record for copies on this site) and the papers that use it.
 - `data/network.json`: authors (`name`, `papers`, `primary` and all `institutions` as listed on these papers in OpenAlex, colour `group`) and co-author `links` with the joint papers. Research networks such as NBER, CEPR, IZA and CESifo are dropped from affiliations.
 - `data/variables.json`: registers under `individual` and `firm`, each with a short description, a list of `[variable, meaning]` pairs and the ids of papers that use it.
+- `data/breaks.json`: one object per break, in order of `year`, the first year in the new state (`also` holds further years of change), with its `group` in the timeline, `registers`, `kind`, `what`, `old`, `new`, `join`, `sources` (`[kind of page, register or label, address]`) and `papers` (id, how the code handles it, file and line). Backticks in `old` and `new` mark variable names.
 - `sandbox/`: Datamark, made-up people written out as files shaped like the research registers. Datamark 1.1 has 100,000 people and one effect planted on purpose, a child penalty after Kleven, Landais and Søgaard (2019); Datamark quick has 10,000 other people and nothing planted. Nothing in either is evidence about Denmark. The files are assets of the [release v1.1.0](https://github.com/Zhurt0/beautiful-danish-data/releases/tag/v1.1.0), not of the repository. `sandbox/README.md` says what is in them and how they are made.
 - `data/sandbox.json` and `data/datamark-manifest.json`: the numbers and the list of downloads that the Datamark pages (`datamark/index.html`, `datamark/teaching.html`) show, both left by a build of the full version. `build.py` stops if they are not of one version.
 - `datamark/teaching.html`: classroom exercises on Datamark. The cards are the list `TEACHING` in `build.py`; the files students download are in `files/teaching/`.

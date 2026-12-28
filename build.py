@@ -19,6 +19,7 @@ PAPERS = json.loads((ROOT / "data" / "papers.json").read_text())
 VARS = json.loads((ROOT / "data" / "variables.json").read_text())
 _LPR = ROOT / "data" / "lpr.json"
 LPR = json.loads(_LPR.read_text()) if _LPR.exists() else None
+BREAKS = json.loads((ROOT / "data" / "breaks.json").read_text())   # what changed in the registers since 1980, in order of the first year in the new state
 _SV = ROOT / "data" / "surveys.json"
 SURVEYS = json.loads(_SV.read_text()) if _SV.exists() else []
 _QZ = ROOT / "data" / "survey_quiz.json"
@@ -126,7 +127,7 @@ SB_NAME_NAV = "Datamark Sandbox"   # what the field guide calls it in its naviga
 NAV_MAIN = [("index.html", "Summary")]
 # Two themes: the people in the data (what the registers record) and the people who work on the data (the economists)
 NAV_GROUPS = [
-    ("Registers", [("lifecycle.html", "Life course"), ("survey.html", "Survey"), ("variables.html", "Variables"), ("samples.html", "Data & samples")]),
+    ("Registers", [("lifecycle.html", "Life course"), ("survey.html", "Survey"), ("variables.html", "Variables"), ("definitions.html", "Definitions compared"), ("breaks.html", "What changed, and when"), ("samples.html", "Data & samples")]),
     ("Economists", [("papers.html", "Papers"), ("network.html", "Author network"), ("schools.html", "Places and fields"), ("publication.html", "Publication analysis"), ("ideas.html", "Ideas to work on")]),
 ]
 
@@ -199,7 +200,7 @@ DM_FOOTER = f"""    <footer>
 
 
 def dm_anchors(datamark):
-    """The sections of Datamark are spread over its pages. A link to #planted, or to sandbox.html#planted, is written where
+    """The sections of Datamark are spread over its pages. A link to #limits, or to sandbox.html#limits, is written where
     the section is quoted and may be on another page than the section. relink(src, own) gives every such link the page
     that holds the id; it is applied when a page is written, after the translation, which looks sentences up as they were
     written. The script sends on a visitor who arrives at the first page with the address of a section that has moved."""
@@ -342,7 +343,7 @@ def paper_card(p, show_themes=True):
 
 
 # ---------- selection note on the Summary page ----------
-HOME_INTRO = "Denmark links every resident, firm, hospital visit, tax return and job to a single identifier, and lets researchers work with the whole population from the 1980s onwards. This page is a reading list of the economics that has come out of that infrastructure in 31 leading journals in economics and econometrics: what question each paper asks, what it finds, and which registers it is built from. It tells two stories: <a href=\"lifecycle.html\">the people in the data</a>, the Danes whose lives the registers record, and <a href=\"network.html\">the people who work on the data</a>, the economists who turn those records into research. To try your own code there is <a href=\"sandbox.html\">Datamark</a>, the parallel universe of DST's registers."
+HOME_INTRO = "Denmark links every resident, firm, hospital visit, tax return and job to a single identifier, and lets researchers work with the whole population from the 1980s onwards. This page is a reading list of the economics that has come out of that infrastructure in 31 leading journals in economics and econometrics: what question each paper asks, what it finds, and which registers it is built from. It tells two stories: <a href=\"lifecycle.html\">the people in the data</a>, the Danes whose lives the registers record, and <a href=\"network.html\">the people who work on the data</a>, the economists who turn those records into research. To try your own code there is <a href=\"sandbox.html\">Datamark</a>. What is written here comes from the papers, from <a href=\"https://www.dst.dk/en/Statistik/dokumentation/Times\" target=\"_blank\" rel=\"noopener\">Statistics Denmark's documentation of its variables</a> and from the replication packages that authors publish, for example in the <a href=\"https://www.openicpsr.org/openicpsr/search/aea/studies\" target=\"_blank\" rel=\"noopener\">AEA Data and Code Repository</a> and on <a href=\"https://dataverse.harvard.edu/\" target=\"_blank\" rel=\"noopener\">Dataverse</a>; the moments that Datamark is fitted to come mainly from <a href=\"https://www.statbank.dk\" target=\"_blank\" rel=\"noopener\">StatBank Denmark</a>."
 SELECTION_AS_OF = "December 2026"
 SELECTION_EXTRA = ("The list was then checked twice. The <em>Review of Economic Studies</em> for 2005&ndash;2018 was screened article by article "
                    "(titles and abstracts of all 710 articles in volumes 72&ndash;85), which added one paper, "
@@ -544,6 +545,15 @@ def register_block(r):
             for pid in r["used_by"] if pid in PAPER_BY_ID
         )
         used = f'                <p class="used-by"><strong>Used by:</strong> {links}</p>\n'
+    codes = r["register"].split(" — ")[0].split(" / ")
+    changes = {}
+    for b in BREAKS:
+        for c in brk_registers(b):
+            if any(c.startswith(x) for x in codes):
+                changes[c] = changes.get(c, 0) + 1
+    if changes:
+        links = ", ".join(f'<a href="breaks.html?register={c}#changes">{c}</a> ({n})' for c, n in sorted(changes.items()))
+        used += f'                <p class="used-by"><strong>What changed since 1980:</strong> {links}</p>\n'
     more = lpr_details() if r["register"].startswith("LPR") and LPR else ""
     return f"""            <div class="register" id="reg-{slug(r['register'])}">
                 <h3>{e(r['register'])}</h3>
@@ -701,7 +711,8 @@ def build_variables():
             <h2 class="section-title">Variables</h2>
             <p>Every variable on this page comes with the way a paper defines it: the rule, the threshold, the register and, where the authors state them, the exact variable names and code values. There are {n_defs} definitions from {n_papers} papers, grouped by what they measure. The {n_regs} Statistics Denmark registers behind them are listed further down.</p>
             <p class="dl"><a class="dl-btn" href="files/{XLSX_NAME}" download>Download as Excel</a> <span class="muted">Four sheets: definitions, register variables, papers, and notes.</span></p>
-            <p class="note">Definitions come from replication code, online appendices and data sections. Register variable names and codes change between years and projects, so check current Statistics Denmark documentation before reusing a code list.</p>
+            <p>To see the ways of building one variable side by side, across papers and back to about 1980, go to <a href="definitions.html">Definitions compared</a>.</p>
+            <p class="note">Definitions come from replication code, online appendices and data sections. Register variable names and codes change between years and projects, so check current Statistics Denmark documentation before reusing a code list. The breaks since 1980 are listed under <a href="breaks.html">What changed, and when</a>.</p>
             <ul class="toc">
                 <li><a href="#definitions">Variables and definitions</a><span>{n_defs}</span></li>
                 <li><a href="#individual">Registers, individual level</a><span>{len(VARS["individual"])}</span></li>
@@ -836,7 +847,7 @@ def definitions_sections():
         rows = sorted([(d, p) for d, p in entries if d["concept"] == c], key=lambda dp: (dp[0]["variable"].lower(), -dp[1]["year"]))
         out += f"""            <div class="cb-group" data-c="{slug(c)}">
             <h3 class="cb-title" id="{slug(c)}">{e(c)} <span>{len(rows)}</span></h3>
-            <div class="table-wrap">
+{dv_links(slug(c))}            <div class="table-wrap">
             <table class="codebook">
                 <thead><tr><th>Variable</th><th>Paper</th><th>Definition</th><th>Registers and codes</th><th>Source</th></tr></thead>
                 <tbody>
@@ -889,6 +900,574 @@ def definitions_sections():
     return out, len(entries), n_papers
 
 
+
+
+# ---------- Definitions compared: how papers build the same variable ----------
+# data/definitions.json holds both languages; the page is built once per language, and only the header and footer go through data/zh.json.
+_DV = ROOT / "data" / "definitions.json"
+DEFS = json.loads(_DV.read_text()) if _DV.exists() else None
+DV_PAGE = "definitions.html"
+DV_KIND = {"renamed": ("New name", "改名"), "recoded": ("New codes", "改代码"), "redefined": ("New definition", "改定义"),
+           "other_register": ("Other register", "换登记库"), "starts": ("Starts", "开始"), "ends": ("Ends", "终止")}
+DV_BUILT = {"ready_made": ("ready-made", "现成变量"), "both": ("partly ready-made", "部分为现成变量")}
+DV_STATUS = {"not_verified": ("not verified", "未核实"), "project_file": ("project file", "项目文件")}
+
+
+# Other words readers may type for a concept: only for the search box, in English, Danish and Chinese.
+DV_WORDS = {
+    "earnings": "salary salaries wage wages pay labour income labor income lønindkomst løn 工资 薪酬 工资收入",
+    "hourly_wage": "salary pay rate wage rate timeløn 时薪",
+    "total_disposable_income": "household income after-tax income disponibel indkomst 家庭收入 税后收入",
+    "benefits": "welfare social assistance unemployment insurance UI dagpenge kontanthjælp 救助金 失业保险",
+    "income_rank": "percentile decile top 1 per cent inequality 分位 不平等",
+    "tax_rates": "marginal tax tax reform elasticity skat 边际税率 税",
+    "net_wealth": "assets formue 资产",
+    "liquid_assets": "savings bank deposits stocks hand-to-mouth 储蓄 存款",
+    "housing": "home owner homeowner house price property bolig 房价 房产",
+    "debt": "loans mortgage credit gæld realkredit 贷款",
+    "spending": "consumption expenditure MPC forbrug 消费",
+    "employed": "employment employee job work labour force participation lønmodtager beskæftiget 就业率 雇员 有工作",
+    "unemployed": "unemployment jobless ledig ledighed 失业率",
+    "hours": "working time part-time full-time arbejdstid 工作时间",
+    "experience": "seniority labour market experience erhvervserfaring 工龄",
+    "occupation": "DISCO ISCO routine tasks stilling 职业代码",
+    "self_employed": "entrepreneur business owner selvstændig 创业 个体",
+    "retirement_pension": "old age pension efterløn 退休金",
+    "tenure_job_change": "job mobility turnover hires separations anciennitet 跳槽 离职",
+    "firm_size_staff": "number of employees establishment size 企业规模",
+    "job_loss": "displacement layoffs plant closing fyring 裁员 下岗",
+    "industry_sector": "NACE branche public sector private sector 行业代码",
+    "firm_performance": "turnover revenue output TFP profit 利润 营业额",
+    "trade": "globalisation offshoring China shock 贸易 全球化",
+    "managers_promotion": "CEO executive leadership leder 高管 升职",
+    "firm_worker_wage_effects": "AKM fixed effects firm premium 固定效应",
+    "education_level": "schooling degree college university uddannelse 学历 大学",
+    "education_length": "schooling years of schooling 教育年数",
+    "education_field": "major subject STEM 学科",
+    "parents_education": "mother's education father's education family background 父母学历 家庭背景",
+    "grades": "GPA test scores marks karakter 分数",
+    "enrolment_completion": "enrollment student dropout graduation 辍学 学生",
+    "couple": "married marriage spouse partner cohabitation divorce gift samlevende skilsmisse 离婚 配偶 同居",
+    "children": "fertility births kids børn 生育",
+    "first_child": "child penalty motherhood penalty first birth event study 生育惩罚 首次生育",
+    "leave_childcare": "maternity leave paternity leave daycare day care nursery barsel 产假 幼儿园",
+    "parents_money": "family background parental income intergenerational 家庭背景 代际",
+    "hospital_diagnoses": "hospitalization hospitalisation admission ICD inpatient sygehus 住院",
+    "mental_health": "depression psychiatric antidepressants psychiatrist 抑郁 精神",
+    "doctor_prescriptions": "GP general practitioner medicine drugs lægemiddel 处方药 家庭医生",
+    "death": "mortality died død 死亡率",
+    "sick_leave_disability": "sickness absence disability insurance sygedagpenge førtidspension 残疾",
+    "birth_outcomes": "birthweight low birth weight premature infant health 出生体重 早产",
+    "crime": "criminal offence offense arrest kriminalitet 刑事",
+    "municipality_moves": "region commuting address migration within Denmark kommune 搬家 通勤",
+    "origin": "immigrant refugee ethnicity foreign-born indvandrer 族裔 难民",
+    "immigration_permits": "refugee asylum visa emigration opholdstilladelse 难民 庇护",
+    "sex_age_cohort": "gender female male køn alder 男女",
+    "prices_outliers": "CPI inflation deflate winsorize winsorise trimming 通胀 缩尾",
+    "sample_rules": "sample selection restrictions 样本选择",
+}
+
+
+def dv_id(key):
+    return key.replace("_", "-")
+
+
+def dv_cites():
+    """Short citation of every paper on the page; two papers with the same one also get their journal."""
+    used = sorted({p["paper"] for c in DEFS["concepts"] for v in c["variants"] for p in v["papers"]})
+    cite = {u: short_cite(PAPER_BY_ID[u]) for u in used}
+    n = list(cite.values())
+    return {u: c if n.count(c) == 1 else f'{c[:-1]}, {PAPER_BY_ID[u]["journal"]})' for u, c in cite.items()}
+
+
+def build_definitions(zh=False):
+    L = "zh" if zh else "en"
+    T = lambda en, cn: cn if zh else en
+    cites = dv_cites()
+    ids = re.compile(r"(?<![A-Za-z0-9])(" + "|".join(sorted(cites, key=len, reverse=True)) + r")(?![A-Za-z0-9])")
+    names = {c["key"]: c["name"][L] for c in DEFS["concepts"]}
+    n_pack, n_pap = DEFS["packages"], DEFS["papers"]
+    head_years = T("Data years, at most", "数据年份（最宽）")
+
+    def tx(t):      # text of the data in the language of the page, with papers by name
+        return ids.sub(lambda m: e(cites[m.group(1)]), e(t[L]))
+
+    def stop(s):
+        return s if re.search(r"[.!?。！？]$", s) else s + T(".", "。")
+
+    def paper(pid):
+        return f'<a href="papers.html#{pid}">{e(cites[pid])}</a>'
+
+    def span(a, b):
+        if a and b:
+            return str(a) if a == b else f"{a}&ndash;{b}"
+        return T(f"from {a}", f"{a} 年起") if a else T(f"to {b}", f"到 {b} 年") if b else ""
+
+    def where(s):
+        if s.get("place"):      # a document without line numbers
+            return e(s["place"][L])
+        a, b = s["line"], s.get("to")
+        return T(f"lines {a}&ndash;{b}", f"第 {a}&ndash;{b} 行") if b and b != a else T(f"line {a}", f"第 {a} 行")
+
+    def spot(pid, f, s):
+        """File and line; the file opens the package it lies in, or the page of the article."""
+        return f'<a href="{e(DEFS["links"][pid]["url"])}" target="_blank" rel="noopener">{e(f)}</a>{T(", ", "，")}{where(s)}'
+
+    def refs(sources, shown):
+        """Where a statement comes from. A file that the concept already lists in full is given by its last part."""
+        out = []
+        for s in sources:
+            if s["kind"] == "dst":
+                out.append(f'<a href="{e(s["url"])}" target="_blank" rel="noopener">{e(s.get("title_zh", s["title"]) if zh else s["title"])}</a>')
+                continue
+            f = s["file"].split("/")[-1] if (s["paper"], s["file"]) in shown else s["file"]
+            note = f', {e(s["where_zh"] if zh else s["where"])}' if s.get("where") else ""
+            out.append(f'{paper(s["paper"])}{T(", ", "，")}{spot(s["paper"], f, s)}{note}')
+        return f'<span class="refs">{T("; ", "；").join(out)}</span>'
+
+    def label(s):
+        z = {**s, **s["zh"]} if zh and "zh" in s else s
+        return z["register"], z["variable"]
+
+    def code(t):    # a name in the files; a description in words is set as text
+        return e(t) if re.search(r"[㐀-鿿]|[a-z]{3,} |^[a-z ]+$", t) else f"<code>{e(t)}</code>"
+
+    def regs(rows):
+        groups = {}
+        for f in rows:
+            groups.setdefault((label(f)[0], f["status"]), []).append(f)
+        out = ""
+        for (r, status), fs in groups.items():
+            vs = T(", ", "、").join(f'<a href="{e(f["url"])}" target="_blank" rel="noopener">{code(label(f)[1])}</a>' if f.get("url") else code(label(f)[1]) for f in fs)
+            mark = f' <i>{T(*DV_STATUS[status])}</i>' if status in DV_STATUS else ""
+            out += f"<li><b>{e(r)}</b> {vs}{mark}</li>"
+        return f"<ul>{out}</ul>" if out else f'<span class="na">{T("not shown", "包中未见")}</span>'
+
+    def cuts(rows):
+        lis = []
+        for t in rows:
+            v, text = e(t["value"][L]), tx(t["text"])
+            lis.append(f"<li><b>{v}</b></li>" if text.rstrip("。.") == v else f"<li><b>{v}</b> {stop(text)}</li>")
+        if len(lis) > 5:        # a long list would make its narrow column fill the screen
+            return f'<ul>{"".join(lis[:4])}</ul><details class="dv-more"><summary>{T(f"{len(lis) - 4} more", f"另外 {len(lis) - 4} 条")}</summary><ul>{"".join(lis[4:])}</ul></details>'
+        out = "".join(lis)
+        return f"<ul>{out}</ul>" if out else '<span class="na">&ndash;</span>'
+
+    def way_id(c, letter):
+        return f'{dv_id(c["key"])}-way-{letter.lower()}'
+
+    def variant(c, letter, v, shown):
+        n = len({p["paper"] for p in v["papers"]})
+        lab = [T("Way", "做法"), T("How it is built", "怎么构建"), T("Registers and variables", "登记库与变量"), T("Thresholds and settings", "门槛与设定"), head_years, T("Papers", "论文数")]
+        tag = f' <i>{T(*DV_BUILT[v["built"]])}</i>' if v["built"] in DV_BUILT else ""
+        cell = [f'<b class="dv-l">{letter}</b> <strong>{e(v["name"][L])}</strong>{tag}', tx(v["how"]) + (" " + refs(v["sources"], shown) if v.get("sources") else ""), regs(v["from"]), cuts(v["thresholds"]),
+                span(v["data_years"]["first"], v["data_years"]["last"]) or f'<span class="na">{T("not shown", "包中未见")}</span>', str(n)]
+        items = ""
+        for p in sorted(v["papers"], key=lambda p: (-PAPER_BY_ID[p["paper"]]["year"], cites[p["paper"]])):
+            own = [e(t["value"][L]) for t in v["thresholds"] if p["paper"] in t["papers"]]
+            bits = [paper(p["paper"])] + [x for x in ((T("files ", "文件 ") if p.get("files") else "") + span(p.get("first"), p.get("last")), f'<i>{T(*DV_BUILT["ready_made"])}</i>' if p["ready_made"] else "") if x]
+            say = (stop(tx(p["note"])) if p.get("note") else "") + (f' <span class="muted">{T("Uses: ", "取值：")}{T("; ", "；").join(own)}{T(".", "。")}</span>' if own else "")
+            items += f'<li>{" &middot; ".join(bits)} &middot; <span class="dv-f">{spot(p["paper"], p["file"], p)}{"".join(T("; ", "；") + ("" if a["file"] == p["file"] else e(a["file"].split("/")[-1]) + T(", ", "，")) + where(a) for a in p.get("also", []))}</span>{"<br>" + say.strip() if say else ""}</li>\n'
+        count = T(f'{n} paper{"" if n == 1 else "s"}, with file and line', f"{n} 篇论文及其文件和行号")
+        return (f'<tr class="dv-v" id="{way_id(c, letter)}">{"".join(f"""<td data-label="{l}">{c}</td>""" for l, c in zip(lab, cell))}</tr>\n'
+                f'<tr class="dv-p"><td colspan="6"><details><summary>{letter}{T(": ", "：")}{count}</summary><ul>\n{items}</ul></details></td></tr>\n')
+
+    def concept(c):
+        letter = {v["key"]: chr(65 + i) for i, v in enumerate(c["variants"])}
+        shown = {(p["paper"], p["file"]) for v in c["variants"] for p in v["papers"]}
+        first, _, rest = tx(c["measures"]).partition(T(". ", "。"))
+        line = stop(first)
+        here = "#" + dv_id(c["key"])
+        ys = [y for v in c["variants"] for y in v["data_years"].values() if y]
+        nw, np = len(c["variants"]), c["papers_counted"]
+        head_row = "".join(f"<th>{x}</th>" for x in (T("Way", "做法"), T("How it is built", "怎么构建"), T("Registers and variables", "登记库与变量"), T("Thresholds and settings", "门槛与设定"), head_years, T("Papers", "论文数")))
+        out = f"""            <details class="dv" id="{dv_id(c["key"])}" data-w="{e(DV_WORDS[c["key"]])}">
+                <summary><h3>{e(c["name"][L])}</h3><span class="dv-line">{line}</span><span class="dv-n">{T(f"{np} papers &middot; {nw} ways &middot; data {span(min(ys), max(ys))}", f"{np} 篇论文 &middot; {nw} 种做法 &middot; 数据 {span(min(ys), max(ys))}")}</span><span class="dv-hit" aria-live="off"></span></summary>
+                <div class="dv-body">
+{f"                <p>{rest}</p>" + chr(10) if rest else ""}                <p class="dv-at"><a href="{here}">{T("Link to this concept", "本条链接")}</a></p>
+                <ol class="dv-short">{"".join(f'<li><a href="#{way_id(c, letter[v["key"]])}"><b class="dv-l">{letter[v["key"]]}</b> {e(v["name"][L])}</a> <span>{T(str(k) + (" paper" if k == 1 else " papers"), str(k) + " 篇")}</span></li>' for v in c["variants"] for k in [len({p["paper"] for p in v["papers"]})])}</ol>
+                <div class="table-wrap"><table class="dv-t">
+                <thead><tr>{head_row}</tr></thead>
+                <tbody>
+{"".join(variant(c, letter[v["key"]], v, shown) for v in c["variants"])}                </tbody></table></div>
+"""
+        if c["differences"]:
+            out += f'                <h4>{T("What sets the ways apart", "几种做法差在哪里")}</h4>\n                <ul class="dv-list" data-g="diff">\n'
+            for d in c["differences"]:
+                pair = T(" and ", " 与 ").join(letter[k] for k in d["between"]) if len(d["between"]) == 2 else T(", ", "、").join(letter[k] for k in d["between"])
+                effect = f' <span class="dv-e">{T("Effect: ", "影响：")}{tx(d["effect"])}</span>' if d["effect"] else ""
+                out += f'<li><b class="dv-l">{pair}</b> {tx(d["differs"])}{effect} {refs(d["sources"], shown)}</li>\n'
+            out += "                </ul>\n"
+        if c["names_over_time"]:
+            cols = (T("Before", "之前"), T("After", "之后"), T("What changed", "变化"))
+
+            def when(s):
+                if not s:
+                    return '<span class="na">&ndash;</span>'
+                r, v = label(s)
+                y = span(s["first"], s["last"])
+                return f'<b>{e(r)}</b> {code(v)}{f"<br>{y}" if y else ""}'
+            out += (f'                <h4>{T("Names over time", "名称的变迁")}</h4>\n                <div class="table-wrap"><table class="dv-t dv-names">\n'
+                    f'                <thead><tr>{"".join(f"<th>{x}</th>" for x in cols)}</tr></thead>\n                <tbody>\n')
+            for n in c["names_over_time"]:
+                cell = (when(n["old"]), when(n["new"]), f'<strong>{T(*DV_KIND[n["kind"]])}{T(".", "。")}</strong> {tx(n["change"])} {refs(n["sources"], shown)}')
+                out += f'<tr>{"".join(f"""<td data-label="{l}">{x}</td>""" for l, x in zip(cols, cell))}</tr>\n'
+            out += "                </tbody></table></div>\n"
+        if c["pitfalls"]:
+            out += f'                <h4>{T("Pitfalls", "容易踩的坑")}</h4>\n                <ul class="dv-list" data-g="pit">\n'
+            out += "".join(f'<li>{tx(p["text"])} {refs(p["sources"], shown)}</li>\n' for p in c["pitfalls"]) + "                </ul>\n"
+        group = next(g for g in CONCEPTS if slug(g) == c["variables_page"])
+        group = zh_get(zh_table()[0], group) or group if zh else group
+        see = T(", ", "、").join(f'<a href="#{dv_id(k)}">{e(names[k])}</a>' for k in c["see_also"])
+        out += (f'                <p class="dv-foot">{T("See also: ", "另见：") + see + T(". ", "。") if see else ""}'
+                + T(f'Paper by paper: <a href="variables.html#{c["variables_page"]}">{e(group)}</a> on the Variables page.', f'逐篇定义见“变量”页的 <a href="variables.html#{c["variables_page"]}">{e(group)}</a>。')
+                + '</p>\n                </div>\n            </details>\n')
+        return out
+
+    out = head(T("Definitions compared | Beautiful Danish Data", "变量定义对照 | Beautiful Danish Data"),
+               T(f'How papers on Danish register data build the same variable: {len(names)} concepts from earnings to parents\' education, with registers, variables, cut-offs, years, and the file and line in each replication package.',
+                 f"用丹麦登记数据的论文怎样构建同一个变量：从劳动收入到父母教育共 {len(names)} 个概念，列出登记库、变量、门槛、年份，以及复现包里的文件和行号。"), DV_PAGE)
+    out += nav(DV_PAGE).replace("    <header>", f'    <a class="dv-skip" href="#dvq">{T("Skip to the search box", "跳到搜索框")}</a>\n    <header>', 1)
+    chips = "".join(f'<button type="button" class="chip" data-t="{dv_id(t["key"])}" aria-pressed="false">{e(t[L])}</button>' for t in DEFS["themes"])
+    out += f"""    <section class="section intro dv-intro">
+        <div class="container">
+            <h2 class="section-title">{T("Definitions compared", "变量定义对照")}</h2>
+            <p>{T(f"Two papers can both say “employed” and mean different things. Here are {len(names)} variables and the ways papers build each, side by side, with names and codes back to about 1980; <a href='breaks.html'>what changed in the registers, and when</a>, has a page of its own. All counts are lower bounds, out of {n_pack} replication packages.",
+                  f"两篇论文都说“就业”，指的可能不是一回事。这里对照 {len(names)} 个变量：各有哪几种构建方法，1980 年前后以来名称和代码怎样变化；登记库本身<a href='breaks.html'>什么变了，何时变的</a>，另有一页。所有篇数都是下限，依据是 {n_pack} 个复现包。")}</p>
+            <input id="dvq" class="filter" type="search" placeholder="{T("Search: variable, register, paper, e.g. LOENMV, disposable, Kleven", "搜索变量、登记库或论文，如 LOENMV、可支配、Kleven")}" aria-label="{T("Search the definitions", "搜索变量定义")}" autocomplete="off">
+            <div class="ctl-row cb-chips dv-chips"><span class="ctl-label">{T("Theme", "主题")}</span>{chips}<button type="button" class="chip ghost" id="dvall">{T("All", "全部")}</button></div>
+            <details class="dv-help"><summary>{T("How to read this page", "怎样读这一页")}</summary>
+            <ul>
+                <li>{T(f"<b>Source.</b> The code in the replication packages of {n_pack} papers; {n_pap} of them appear below. Only a paper's main definitions are covered, and many packages do not show how their files were made.",
+                       f"<b>依据</b>：{n_pack} 篇论文复现包里的代码，其中 {n_pap} 篇出现在下面。每篇论文只收主要定义，而且不少复现包没有给出数据文件的生成过程。")}</li>
+                <li>{T(f"<b>Counts.</b> “12 papers” means at least 12 of the {n_pack}. Register code that a package holds but has commented out is counted too; the note beside the paper says so.",
+                       f"<b>篇数</b>：“12 篇”指 {n_pack} 篇中至少有 12 篇。复现包中保留、但已被注释掉的登记数据代码也计算在内，并在该论文旁注明。")}</li>
+                <li>{T("<b>Years.</b> The widest span the packages show. “Files 1980–2012” means that a package loads the registers for these years; the definition or the sample may use fewer. Other years were read off the code or notes of the package, as close to the variable as it shows them.",
+                       "<b>年份</b>：复现包中能看到的最宽范围。“文件 1980–2012”指复现包读取了这些年份的登记数据，定义或样本实际用到的年份可能更少；没有“文件”二字的，取自复现包中最贴近该变量的代码或说明。")}</li>
+                <li>{T("<b>Links.</b> A file name opens the package it lies in. Where a journal keeps the package with the article, it opens the article, and so it does for four papers whose package came from the authors' own pages.",
+                       "<b>链接</b>：点文件名可打开它所在的复现包。复现包随文章存放在期刊网站的，打开的是文章页面；另有四篇的复现包来自作者个人主页，打开的也是文章页面。")}</li>
+                <li>{T("<b>Marks.</b> <i>Ready-made</i>: the variable arrives finished in the package, and its making is not shown. <i>Not verified</i>: no page of Statistics Denmark (DST) was found that confirms the name. <i>Project file</i>: a file of the paper's own project, not a DST register.",
+                       "<b>标记</b>：<i>现成变量</i>指变量在复现包里已经做好，看不到生成过程；<i>未核实</i>指没有找到丹麦统计局（DST）的页面确认这个名称；<i>项目文件</i>指论文项目自己的文件，不是丹麦统计局的登记库。")}</li>
+            </ul></details>
+            <p id="dvc" class="pcount muted" aria-live="polite"></p>
+        </div>
+    </section>
+    <section class="section dv-theme" id="dvtop" hidden>
+        <div class="container">
+            <h2 class="section-title">{T("Best match", "最相符")}</h2>
+        </div>
+    </section>
+"""
+    for t in DEFS["themes"]:
+        cs = [c for c in DEFS["concepts"] if c["theme"] == t["key"]]
+        more = T('What each paper keeps, with its years and sample size, is on <a href="samples.html">Data &amp; samples</a>.', '各篇论文的年份和样本量见<a href="samples.html">数据与样本</a>。')
+        out += f"""    <section class="section dv-theme" id="theme-{dv_id(t["key"])}" data-t="{dv_id(t["key"])}">
+        <div class="container">
+            <h2 class="section-title">{e(t[L])}</h2>
+{f'            <p class="blurb">{more}</p>' + chr(10) if t["key"] == "sample_rules" else ""}{"".join(concept(c) for c in cs)}        </div>
+    </section>
+"""
+    words = {"show": T("Showing {n} of {t} concepts.", "共 {t} 个概念，符合条件的有 {n} 个。"),
+             "none": T("Nothing matches “{q}”.", "没有与“{q}”相符的内容。"), "noneIn": T("Nothing matches “{q}” in this theme.", "这个主题里没有与“{q}”相符的内容。"),
+             "tip": T("Try one word, a variable name such as LOENMV, a register such as BEF, or an author.", "可以试试单个词、变量名（如 LOENMV）、登记库名（如 BEF）或作者姓氏。"),
+             "clear": T("Clear the search", "清除搜索"), "wide": T("Search all themes ({n})", "在全部主题中搜索（{n}）"),
+             "found": T("Found in ", "见于："), "sep": T("; ", "；"), "more": T(" and {n} more", "，另有 {n} 种做法"),
+             "list": T(" (paper list)", "（论文列表）"), "word": T("Another word for it", "近义词相符"),
+             "intro": T("the introduction", "说明"), "diff": T("what sets the ways apart", "做法差异"), "names": T("names over time", "名称的变迁"), "pit": T("pitfalls", "容易踩的坑"),
+             "left": T("The search was cleared to show this concept.", "为显示这个概念，已清除搜索条件。"), "back": T("Back to the results", "回到搜索结果")}
+    out += DV_JS.replace("@WORDS", json.dumps(words, ensure_ascii=False))
+    return out + FOOTER
+
+
+def dv_links(group):
+    """The concepts of the comparison page that belong to a group of the Variables page."""
+    cs = [c for c in DEFS["concepts"] if c["variables_page"] == group] if DEFS else []
+    if not cs:
+        return ""
+    links = lambda L: " &middot; ".join(f'<a href="{DV_PAGE}#{dv_id(c["key"])}">{e(c["name"][L])}</a>' for c in cs)
+    return '            <p class="dv-to">' + zh_dyn("<span>Side by side:</span> {links}", {"links": links("en")}, {"links": links("zh")}) + "</p>\n"
+
+
+DV_JS = """    <script>
+    (function () {
+        var W = @WORDS;
+        var box = document.getElementById('dvq'), count = document.getElementById('dvc'), all = document.getElementById('dvall'), top = document.getElementById('dvtop');
+        var list = function (s, el) { return Array.prototype.slice.call((el || document).querySelectorAll(s)); };
+        var items = list('details.dv'), themes = list('.dv-theme'), chips = list('.dv-chips .chip[data-t]'), theme = null, index = null, moved = false;
+        var homes = items.map(function (d) { return d.parentNode; });
+        /* one spelling for both sides: small letters, no accents, ø = oe, æ = ae, å = aa, no underscores */
+        function plain(s) {
+            return s.toLowerCase().replace(/ø|oe/g, 'o').replace(/æ|ae/g, 'a').replace(/å|aa/g, 'a').replace(/_/g, '').replace(/[\\u2018\\u2019]/g, "'").normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').replace(/\\s+/g, ' ');
+        }
+        /* a concept matches when one of its parts holds all the words: its name and line, one way with its papers, or one note */
+        function read(d) {
+            var part = function (g, s) { return list(s, d).map(function (x) { return { el: x, group: g, text: plain(x.textContent) }; }); };
+            return {
+                name: plain(d.querySelector('h3').textContent),
+                top: plain(d.querySelector('h3').textContent + ' ' + d.querySelector('.dv-line').textContent),
+                also: plain(d.getAttribute('data-w')),
+                ways: list('tr.dv-v', d).map(function (r) {
+                    var lis = list('li', r.nextElementSibling).map(function (x) { return { el: x, text: plain(x.textContent) }; });
+                    return { row: r, name: r.querySelector('.dv-l').textContent + ' ' + r.querySelector('strong').textContent, text: plain(r.textContent), papers: lis, fold: r.nextElementSibling.querySelector('details') };
+                }),
+                rest: part('intro', '.dv-body > p:not(.dv-foot):not(.dv-at)').concat(part('diff', '[data-g=diff] li'), part('names', '.dv-names tbody tr'), part('pit', '[data-g=pit] li'))
+            };
+        }
+        /* 3: the name itself; 2: it starts with the words; 1: they start a word of the name; 0: not in the name */
+        function rank(name, q) {
+            if (name === q) return 3;
+            if (name.indexOf(q) === 0) return 2;
+            return (' ' + name.replace(/-/g, ' ')).indexOf(' ' + q) >= 0 || (/[\\u3400-\\u9fff]/.test(q) && name.indexOf(q) >= 0) ? 1 : 0;
+        }
+        function button(text, act) {
+            var b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.textContent = text; b.addEventListener('click', act); return b;
+        }
+        function say(text, buttons) {
+            count.textContent = text;
+            (buttons || []).forEach(function (b) { count.appendChild(document.createTextNode(' ')); count.appendChild(b); });
+        }
+        function unfold(d) {    /* in an open concept, the paper lists that hold a match */
+            index[items.indexOf(d)].ways.forEach(function (w) { if (w.papers.some(function (p) { return p.el.classList.contains('hit'); })) w.fold.open = true; });
+        }
+        function run() {
+            var raw = box.value.trim(), q = plain(raw), words = q.split(' ').filter(Boolean), n = 0, wide = 0, best = [];
+            var has = function (t) { return words.every(function (w) { return t.indexOf(w) >= 0; }); };
+            if (words.length && !index) index = items.map(read);
+            items.forEach(function (d, i) {
+                var x = index && index[i], mine = !theme || homes[i].parentNode.getAttribute('data-t') === theme, ok = true, found = [], mark = function (el, on) { el.classList.toggle('hit', on); return on; };
+                if (x) {
+                    x.ways.forEach(function (w) {
+                        var own = words.length > 0 && has(w.text), inList = 0;
+                        w.papers.forEach(function (p) { if (mark(p.el, words.length > 0 && has(p.text))) inList++; });
+                        mark(w.row, own || inList > 0);
+                        if (own || inList) found.push(w.name + (own ? '' : W.list));
+                    });
+                    var groups = [];
+                    x.rest.forEach(function (r) { if (mark(r.el, words.length > 0 && has(r.text)) && groups.indexOf(W[r.group]) < 0) groups.push(W[r.group]); });
+                    if (found.length > 3) found = found.slice(0, 2).concat(found[2] + W.more.replace('{n}', found.length - 3));
+                    found = found.concat(groups);
+                    var inTop = words.length > 0 && has(x.top), alias = (q.length > 2 || /[\\u3400-\\u9fff]/.test(q)) && (' ' + x.also).indexOf(' ' + q) >= 0;
+                    ok = !words.length || inTop || alias || found.length > 0;
+                    if (alias && !rank(x.name, q)) found.unshift(W.word);
+                    if (ok && mine && words.length) { var r = rank(x.name, q) || (alias ? 0.5 : 0); if (r) best.push([r, i]); }
+                    if (d.open && words.length) unfold(d);
+                }
+                d.querySelector('.dv-hit').textContent = !found.length ? '' : (found[0] === W.word ? W.word + (found.length > 1 ? W.sep + W.found + found.slice(1).join(W.sep) : '') : W.found + found.join(W.sep));
+                if (ok) wide++;
+                d.hidden = !(ok && mine); if (!d.hidden) n++;
+            });
+            /* concepts with the words in their name come first; the others stay in their themes */
+            best.sort(function (a, b) { return b[0] - a[0] || a[1] - b[1]; });
+            var up = best.map(function (b) { return b[1]; });
+            if (moved || up.length) {
+                items.forEach(function (d, i) { homes[i].appendChild(d); });
+                up.forEach(function (i) { top.firstElementChild.appendChild(items[i]); });
+                moved = up.length > 0;
+            }
+            themes.forEach(function (s) { s.hidden = !s.querySelector('details.dv:not([hidden])'); });
+            chips.forEach(function (b) { var on = b.getAttribute('data-t') === theme; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+            if (!words.length && !theme) say('');
+            else if (n) say(W.show.replace('{n}', n).replace('{t}', items.length));
+            else if (theme && wide) say(W.noneIn.replace('{q}', raw), [button(W.wide.replace('{n}', wide), function () { theme = null; run(); }), button(W.clear, clear)]);
+            else say(W.none.replace('{q}', raw) + ' ' + W.tip, [button(W.clear, clear)]);
+        }
+        function clear() { theme = null; box.value = ''; run(); box.focus(); }
+        function go() {
+            var id = decodeURIComponent(location.hash.slice(1)), t = id && document.getElementById(id), d = t && t.closest('details.dv');
+            if (!d) return;
+            if (d.hidden) {
+                var was = { q: box.value, t: theme };
+                box.value = ''; theme = null; run();
+                say(W.left, [button(W.back, function () { box.value = was.q; theme = was.t; run(); box.scrollIntoView(); })]);
+            }
+            d.open = true; t.scrollIntoView();
+        }
+        chips.forEach(function (b) { b.addEventListener('click', function () { var t = b.getAttribute('data-t'); theme = theme === t ? null : t; run(); }); });
+        all.addEventListener('click', function () { theme = null; box.value = ''; run(); });
+        box.addEventListener('input', run);
+        window.addEventListener('hashchange', go);
+        /* a link to the address the page already has fires no hashchange */
+        document.addEventListener('click', function (ev) {
+            var a = ev.target.closest && ev.target.closest('a[href^="#"]');
+            if (a && a.getAttribute('href') === location.hash) go();
+        });
+        /* the address follows the concept that was opened last, and the other language opens at the same place */
+        items.forEach(function (d) {
+            d.addEventListener('toggle', function () {
+                var at = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+                if (d.open && box.value.trim() && index) unfold(d);
+                if (d.open && !(at && d.contains(at))) history.replaceState(null, '', '#' + d.id);
+                if (!d.open && at && d.contains(at)) history.replaceState(null, '', location.pathname + location.search);
+            });
+        });
+        list('.lang-switch a').forEach(function (a) { a.addEventListener('click', function () { a.href = a.href.split('#')[0] + location.hash; }); });
+        if (box.value) run();
+        go();
+    })();
+    </script>
+"""
+
+
+# ---------- What changed, and when: the breaks in the registers since 1980 ----------
+BRK_GROUPS = [("people", "People and places"), ("work", "Work and benefits"), ("jobs", "Jobs and pay"), ("income", "Income and wealth"),
+              ("education", "Education"), ("health", "Health"), ("crime", "Crime"), ("firms", "Firms and homes")]
+BRK_YEARS = range(1980, 2026)
+BRK_SOURCE = {"": "{r}", "history": "history of {r}", "variables": "variables of {r}", "files": "files of {r}", "remark": "remark on {r}"}   # which page of Statistics Denmark a source is
+
+
+def brk_registers(b):
+    """The registers a reader can filter by: the tables of the patient register count as one."""
+    return list(dict.fromkeys(re.sub(r"^LPR_\w+", "LPR", r) for r in b["registers"]))
+
+
+def brk_code(s):
+    return re.sub(r"`([^`]+)`", r"<code>\1</code>", e(s))
+
+
+def brk_names(b):
+    """Old and new names. Pairs stand line by line, each old name beside the one that takes its place."""
+    if "pairs" in b:
+        return "".join(f'<p>{brk_code(old)} <span class="to">{brk_code(new)}</span></p>' for old, new in b["pairs"])
+    return f'<p>{brk_code(b["old"])}</p><p class="to">{brk_code(b["new"])}</p>'
+
+
+def brk_timeline():
+    """One lane per group of registers, one place per year. The stylesheet turns the axes on a phone, where the years run down."""
+    place = lambda y: y - BRK_YEARS[0] + 1
+    out = "".join(f'<span class="tl-group" style="--g:{g}">{name}</span><i class="tl-lane" style="--g:{g}"></i>' for g, (_, name) in enumerate(BRK_GROUPS, 1))
+    out += f'<i class="tl-top" style="--y:{place(2008)}"></i>'
+    out += "".join(f'<span class="tl-year" style="--y:{place(y)}">{y}</span>' for y in (1980, 1985, 1990, 1995, 2000, 2004, 2008, 2012, 2016, 2020, 2025))
+    for g, (key, name) in enumerate(BRK_GROUPS, 1):
+        for y in BRK_YEARS:
+            n = sum(b["group"] == key and y in (b["year"], *b["also"]) for b in BREAKS)
+            if n:
+                label = f"{name}, {y}: {n}"
+                out += f'<a class="tl-{min(n, 3)}" href="#changes" data-group="{key}" data-year="{y}" style="--y:{place(y)};--g:{g}" title="{label}" aria-label="{label}">{n}</a>'
+    return f'            <div class="timeline">{out}</div>\n'
+
+
+def brk_row(b):
+    also = f'<br><span class="muted">also {", ".join(map(str, b["also"]))}</span>' if b["also"] else ""
+    note = f' <span>{e(b["register_note"])}</span>' if b.get("register_note") else ""
+    papers = ""
+    if b["papers"]:
+        items = "".join(f'<li><a href="papers.html#{p["paper"]}">{e(short_cite(PAPER_BY_ID[p["paper"]]))}</a>: <span>{e(p["how"])}</span>'
+                        f'<div class="dsrc"><code>{e(p["file"])}</code><span>, line {p["line"]}</span></div></li>' for p in b["papers"])
+        papers = f'<details class="defs"><summary>How papers bridge it ({len(b["papers"])})</summary><ul>{items}</ul></details>'
+    sources = ", ".join(f'<a href="{e(url)}" target="_blank" rel="noopener">{e(zh_dyn(BRK_SOURCE[page], {"r": r}) if page else r)}</a>' for page, r, url in b["sources"])
+    years = " ".join(map(str, (b["year"], *b["also"])))
+    return (f'                    <tr id="{b["id"]}" data-years="{years}" data-registers="{b["group"]} {" ".join(brk_registers(b))}">'
+            f'<td data-label="Year"><a href="#{b["id"]}" title="Link to this change">{b["year"]}</a>{also}</td>'
+            f'<td data-label="Register"><strong>{", ".join(b["registers"])}</strong>{note}<div><span class="concept">{b["kind"]}</span></div></td>'
+            f'<td data-label="What changed"><p>{e(b["what"])}</p></td>'
+            f'<td data-label="Old name to new name">{brk_names(b)}</td>'
+            f'<td data-label="To join the years"><p>{e(b["join"])}</p>{papers}</td>'
+            f'<td data-label="Source">{sources}</td></tr>\n')
+
+
+BRK_JS = """    <script>
+    (function () {
+        var rows = Array.prototype.slice.call(document.querySelectorAll('#changes tbody tr'));
+        var boxes = Array.prototype.slice.call(document.querySelectorAll('#bregisters input'));
+        var from = document.getElementById('bfrom'), to = document.getElementById('bto'), box = document.getElementById('bfilter'), count = document.getElementById('bcount');
+        var chosen = document.getElementById('bchosen'), all = chosen.textContent;
+        function run() {
+            var picked = boxes.filter(function (b) { return b.checked; });
+            var words = box.value.trim().toLowerCase().split(/\\s+/), n = 0;
+            rows.forEach(function (r) {
+                var registers = r.getAttribute('data-registers').split(' '), text = r.textContent.toLowerCase();
+                var hit = (!picked.length || picked.some(function (b) { return registers.indexOf(b.value) >= 0; }))
+                    && r.getAttribute('data-years').split(' ').some(function (y) { return (!from.value || y >= from.value) && (!to.value || y <= to.value); })
+                    && words.every(function (w) { return text.indexOf(w) >= 0; });
+                r.style.display = hit ? '' : 'none'; if (hit) n++;
+            });
+            chosen.textContent = picked.map(function (b) { return b.parentNode.textContent.trim(); }).join(', ') || all;
+            count.textContent = n ? 'Showing {n} of {t} changes'.replace('{n}', n).replace('{t}', rows.length) : 'No changes match';
+        }
+        // the address keeps the choice, so that it can be shared
+        function keep() {
+            var asked = [['register', boxes.filter(function (b) { return b.checked; }).map(function (b) { return b.value; }).join(',')], ['from', from.value], ['to', to.value], ['search', encodeURIComponent(box.value.trim())]];
+            asked = asked.filter(function (x) { return x[1]; }).map(function (x) { return x.join('='); }).join('&');
+            history.replaceState(null, '', location.pathname + (asked ? '?' + asked + '#changes' : ''));
+        }
+        function pick(registers, first, last, words) {
+            boxes.forEach(function (b) { b.checked = registers.indexOf(b.value) >= 0; });
+            from.value = first; to.value = last; box.value = words; run();
+        }
+        // a link to one change shows it, whatever the filters are
+        function seek(hash) {
+            var row = hash && document.getElementById(hash.slice(1));
+            if (row && row.style.display === 'none') { pick([], '', '', ''); history.replaceState(null, '', location.pathname + location.hash); row.scrollIntoView(); }
+        }
+        document.querySelectorAll('.timeline a').forEach(function (a) {
+            a.addEventListener('click', function () { var y = a.getAttribute('data-year'); pick([a.getAttribute('data-group')], y, y, ''); keep(); });
+        });
+        document.getElementById('ball').addEventListener('click', function () { pick([], '', '', ''); keep(); });
+        boxes.concat(from, to, box).forEach(function (x) { x.addEventListener('input', function () { run(); keep(); }); });
+        document.addEventListener('click', function (ev) { var a = ev.target.closest('a[href^="#"]'); if (a) seek(a.hash); });
+        window.addEventListener('hashchange', function () { seek(location.hash); });
+        var asked = new URLSearchParams(location.search);
+        pick((asked.get('register') || '').split(','), asked.get('from') || '', asked.get('to') || '', asked.get('search') || '');
+        seek(location.hash);
+    })();
+    </script>
+"""
+
+
+def build_breaks():
+    per_year = {y: sum(y in (b["year"], *b["also"]) for b in BREAKS) for y in BRK_YEARS}
+    assert sorted(per_year, key=per_year.get)[:-3:-1] == [2008, 2007]   # the first paragraph says so
+    out = head(
+        "What changed, and when | Beautiful Danish Data",
+        "The breaks in the Danish registers from 1980 to today: which variables changed name or meaning, in which year, what to do when joining the years, and how papers bridge them.",
+        "breaks.html",
+    )
+    out += nav("breaks.html")
+    registers = sorted({r for b in BREAKS for r in brk_registers(b)})
+    years = "".join(f"<option>{y}</option>" for y in BRK_YEARS)
+    out += f"""    <section class="section intro">
+        <div class="container">
+            <h2 class="section-title">What changed, and when</h2>
+            <p>2008 is the largest break since 1980: {per_year[2008]} of the {len(BREAKS)} changes on this page touch that year. Employers' monthly reports (e-Indkomst) replaced the yearly pay slips, so the registers of <a href="#ida-2008">jobs and pay</a>, <a href="#ras-2008">work status</a> and <a href="#unemployment-2008">unemployment</a> go on with new variables, a new employer number and fewer people counted as employed. The <a href="#industry-codes">industry codes</a> and the <a href="#family">official family</a> change in the same year.</p>
+            <p>2007 comes second: <a href="#municipalities-2007">271 municipalities became 98</a>, and crime files follow <a href="#crime-2007">new rules</a>. Other subjects break in other years: the names of the income variables in <a href="#ind-2014">2013&ndash;2014</a>, hospital data in <a href="#lpr-1994">1994</a> and <a href="#lpr3-2019">2019</a>.</p>
+            <p class="note">A year is the first one in the new state; for RAS and IDA it is the November of that year. Extracts and project files made earlier can keep old names for longer than Statistics Denmark's lists say. The registers of births, medicine and sales of homes were not searched. How papers build a variable on either side of a break is compared under <a href="definitions.html">Definitions compared</a>.</p>
+        </div>
+    </section>
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">From 1980 to today</h2>
+            <p class="blurb">A square is a year in which something changed, the number how many changes. Choose one to see them in the table, or go <a href="#changes">straight to the table</a>.</p>
+{brk_timeline()}        </div>
+    </section>
+    <section class="section" id="changes">
+        <div class="container">
+            <h2 class="section-title">Every change</h2>
+            <details class="defs" id="bregisters">
+                <summary>Registers: <span id="bchosen">all</span></summary>
+                <fieldset><legend>Groups</legend>{"".join(f'<label><input type="checkbox" value="{k}"> {n}</label>' for k, n in BRK_GROUPS)}</fieldset>
+                <fieldset><legend>Single registers</legend>{"".join(f'<label><input type="checkbox" value="{r}"> {r}</label>' for r in registers)}</fieldset>
+            </details>
+            <div class="ctl-row brk-filters">
+                <select id="bfrom" class="filter" aria-label="First year"><option value="">From any year</option>{years}</select>
+                <select id="bto" class="filter" aria-label="Last year"><option value="">To any year</option>{years}</select>
+                <input id="bfilter" class="filter" type="search" placeholder="Search a variable, code or word" aria-label="Search the changes" autocomplete="off">
+                <button type="button" class="chip ghost" id="ball">Show all</button>
+            </div>
+            <p id="bcount" class="pcount muted" aria-live="polite"></p>
+            <div class="table-wrap">
+            <table class="codebook breaks">
+                <thead><tr><th>Year</th><th>Register</th><th>What changed</th><th>Old name to new name</th><th>To join the years</th><th>Source</th></tr></thead>
+                <tbody>
+{"".join(brk_row(b) for b in BREAKS)}                </tbody>
+            </table>
+            </div>
+            <p class="note">The sources are pages of Statistics Denmark unless the link says otherwise, most of them in Danish, read on 27 December 2026. What papers do is read from their published replication code, at the file and line given.</p>
+        </div>
+    </section>
+"""
+    out += BRK_JS
+    out += FOOTER
+    return out
 
 
 IDEAS = [
@@ -1446,7 +2025,7 @@ def build_lifecycle():
     out += f"""    <section class="section intro life-intro">
         <div class="container">
             <h2 class="section-title">A life in the registers</h2>
-            <p>Scroll to walk through a life, from birth to old age. Each stop shows what the registers record at that age and the papers about that point in life. Papers were placed one by one from what they study, so a paper on toddlers is at the first stop even if its theme is health. A paper that follows people from one stage to another appears at both. To try the registers on made-up people, open the <a href="sandbox.html">sandbox</a>.</p>
+            <p>Scroll to walk through a life, from birth to old age. Each stop shows what the registers record at that age and the papers about that point in life. Papers were placed one by one from what they study, so a paper on toddlers is at the first stop even if its theme is health. A paper that follows people from one stage to another appears at both. To try the registers on made-up people, open the <a href="sandbox.html">sandbox</a>. The registers changed along the way too: see <a href="breaks.html">what changed, and when</a>.</p>
         </div>
     </section>
     <div class="container life">
@@ -2114,58 +2693,40 @@ def thumb_datamark():
             f'<path d="{d}" fill="none" stroke="{PALE}" stroke-width="2.4" stroke-linecap="round"/></svg>')
 
 
-# On the Datamark page, between the opening and the band of numbers: the way from a question to a do-file, in five steps. A picture of a step is the file
-# files/workflow/<key>.svg (or .webp, .png) when it is there; Datamark's own picture and a plain sheet stand in for two of them.
-FLOW_STEPS = [
-    ("researcher", "Researcher", "How do average earnings vary with age?"),
-    ("datamark", "DATAMARK", "Explore the synthetic population (BEF) and income (IND) registers."),
-    ("agent", "Coding agent", "The agent reads Datamark's dictionary and writes Stata code to merge and plot."),
-    ("do-file", "analysis.do", "Test the file locally, then send it to your DST project contact."),
-    ("dst", "Statistics Denmark", "Run the same script on approved register data when the inputs match."),
+# The first picture beside the opening of the Datamark page: the way from a question to a result, as a ring of five steps, clockwise from the top.
+# Pictures are in files/workflow; the marks of Claude and ChatGPT are from Simple Icons.
+RING_STEPS = [
+    ("Researcher", "Asks the question", [("researcher.webp", "An economist with a research idea")]),
+    ("AI agent", "Writes the do-file", [("claude.svg", "Claude"), ("chatgpt.svg", "ChatGPT")]),
+    ("DATAMARK", "Test run on synthetic data", [("datamark.svg", "Datamark's people as a disc of dots")]),
+    ("analysis.do", "Goes to your DST contact", [("do-file.webp", "A do-file")]),
+    ("Statistics Denmark", "Runs it on the real data", [("dst.webp", "The building of Statistics Denmark")]),
 ]
-FLOW_ALT = {"researcher": "An economist with a research idea", "datamark": "Datamark's people as a disc of dots", "agent": "A magnifying glass over pages of tables", "do-file": "A do-file", "dst": "The building of Statistics Denmark"}   # what a picture shows, for readers who do not see it
-FLOW_SHEET = ('<svg viewBox="0 0 120 150" role="img" aria-label="A do-file"><path d="M14 8h62l30 30v98a8 8 0 0 1-8 8H14a8 8 0 0 1-8-8V16a8 8 0 0 1 8-8z" fill="#EEF4FB" stroke="#4967AA" stroke-width="3" stroke-linejoin="round"/>'
-              '<path d="M76 8v22a8 8 0 0 0 8 8h22" fill="#C9E0F5" stroke="#4967AA" stroke-width="3" stroke-linejoin="round"/><rect x="18" y="2" width="34" height="10" rx="4" fill="#E66A57"/>'
-              '<path d="M44 62 30 76l14 14M76 62l14 14-14 14M66 56 54 96" fill="none" stroke="#242E70" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>'
-              '<path d="M28 112h64M28 124h40" stroke="#242E70" stroke-width="4" stroke-linecap="round"/></svg>')
 
 
-def flow_disc():
-    """Datamark's people as dots on a sunflower spiral, on white: the oldest in the middle, the newborns of the last year in red at the rim."""
-    L = SANDBOX["lights"]
-    n, m, R = len(L["born"]), 1300, 96
-    golden, last = math.pi * (3 - math.sqrt(5)), max(int(c, 36) for c in L["born"])
-    d = ""
-    for k in range(m):
-        i = k * n // m
-        born, gone = int(L["born"][i], 36), int(L["gone"][i], 36)
-        if gone:
-            continue
-        r, a = R * math.sqrt((k + 0.5) / m), k * golden
-        fresh = born == last
-        d += f'<circle cx="{100 + r * math.cos(a):.1f}" cy="{100 + r * math.sin(a):.1f}" r="{2.1 if fresh else 1.5}" fill="{"#E66A57" if fresh else "#242E70" if k % 5 == 0 else "#4967AA"}"/>'
-    return f'<svg viewBox="0 0 200 200" role="img" aria-label="The people of the sandbox as points of light, year by year">{d}</svg>'
-
-
-def home_flow():
-    if not SANDBOX:
-        return ""
-    steps = ""
-    for key, name, text in FLOW_STEPS:
-        f = next((x for x in (ROOT / "files" / "workflow" / f"{key}.{ext}" for ext in ("svg", "webp", "png")) if x.exists()), None)
-        pic = (f'<img src="files/workflow/{f.name}" alt="{FLOW_ALT.get(key, "")}">' if f else flow_disc() if key == "datamark" else FLOW_SHEET if key == "do-file" else "")
-        head_ = (f'<h3 translate="no">{name}</h3>' if key == "datamark" else f'<h3 translate="no"><code>{name}</code></h3>' if key == "do-file" else f"<h3>{name}</h3>")
-        tag = '<span class="flow-tag" translate="no">Danmarks Statistik &middot; DST</span>' if key == "dst" else ""
+def workflow_ring():
+    """The steps stand on a circle of radius 36 in a frame of 100; an arrow runs along the circle from each to the next."""
+    R, gap, n = 36, 25, len(RING_STEPS)
+    at = lambda deg, r=R: (50 + r * math.cos(math.radians(deg)), 50 + r * math.sin(math.radians(deg)))
+    arrows = steps = ""
+    for i, (name, text, pics) in enumerate(RING_STEPS):
+        a = 360 * i / n - 90
+        (x0, y0), (x1, y1) = at(a + gap), at(a + 360 / n - gap)
+        arrows += f"M{x0:.2f} {y0:.2f}A{R} {R} 0 0 1 {x1:.2f} {y1:.2f}"
+        for r, back in ((R - 1.9, 3.6), (R + 1.9, 3.6)):
+            x, y = at(a + 360 / n - gap - back, r)
+            arrows += f"M{x:.2f} {y:.2f}L{x1:.2f} {y1:.2f}"
+        x, y = at(a)
+        fixed = ' translate="no"' if name in ("DATAMARK", "analysis.do") else ""
+        imgs = "".join(f'<img src="files/workflow/{f}" alt="{e(alt)}">' for f, alt in pics)
         steps += f"""
-                <li class="flow-{key}">{head_}<span class="flow-pic">{pic}</span>{tag}<p>{text}</p></li>"""
-    return f"""    <section class="flow" id="workflow">
-        <div class="container">
-            <h2 class="flow-title">From a research question to a Stata <span class="nw">do-file</span></h2>
-            <ol class="flow-steps">{steps}
-            </ol>
-        </div>
-    </section>
-"""
+                        <li style="left:{x:.2f}%;top:{y:.2f}%"><span class="ring-pic">{imgs}</span><b{fixed}>{name}</b><span>{text}</span></li>"""
+    return f"""<div class="ring">
+                    <svg viewBox="0 0 100 100" aria-hidden="true"><path d="{arrows}"/></svg>
+                    <p class="ring-title">Workflow</p>
+                    <ol>{steps}
+                    </ol>
+                </div>"""
 
 
 def home_hero():
@@ -2185,7 +2746,7 @@ def home_hero():
         ]
         if SANDBOX:
             tabs.append(("sandbox.html", "Datamark", thumb_datamark(), "Datamark",
-                         f"The parallel universe of DST's registers: {SANDBOX['start']:,} made-up people whose lives fill files shaped like the real ones. Write and test your code there."))
+                         f"{SANDBOX['start']:,} made-up people whose lives fill files shaped like the real ones. Write and test your code there."))
         inputs = "".join(f'<input type="radio" name="explore" id="ex{i}"{" checked" if i == 1 else ""}>' for i in range(1, len(tabs) + 1))
         labels = "".join(f'<label for="ex{i}">{e(t[1])}</label>' for i, t in enumerate(tabs, 1))
         cards = "".join(
@@ -2222,7 +2783,7 @@ SB_COUNT = {8: "Eight", 9: "Nine", 10: "Ten", 11: "Eleven", 12: "Twelve", 13: "T
 # The names of the two versions (English, Chinese), and what a release build leaves for this page. All of it has to be of one
 # version; sandbox/README.md, "Run it", has the commands in order.
 DM_FULL, DM_QUICK = ("Datamark 1.1", "Datamark 1.1"), ("Datamark quick", "Datamark 快速版")
-DM_RELEASED = None   # the day of the release, "2026-12-31": set here at the release, and nowhere else; None leaves the date off the page
+DM_RELEASED = "2026-12-28"   # the day of the release, "2026-12-31": set here at the release, and nowhere else; None leaves the date off the page
 DM_FULL_N, DM_QUICK_N = 100_000, 10_000
 
 
@@ -2261,10 +2822,6 @@ SB_LIMITS = [
     "Some behaviour has no published table behind it and is set by hand, for example when young adults leave home and when couples move in together.",
 ]
 SB_PEOPLE = _dm_json("data/people.json")                                      # sandbox/people.py: three people followed across the registers
-_SBM = ROOT / "data" / "denmark-map.json"                                    # sandbox/denmark_map.py: Denmark in dots, a decoration (outline: Natural Earth, public domain)
-SB_MAP = json.loads(_SBM.read_text()) if _SBM.exists() else None
-SB_MAP_R = (3.3, 4.1, 4.9)                                                    # radius of a dot by size class, in units of the frame
-SB_MAP_LEFT = {"Esbjerg"}                                                     # cities whose name stands to the left of the marker
 _SBU = ROOT / "sandbox" / "usage.json"
 SB_USAGE = json.loads(_SBU.read_text()) if _SBU.exists() else None
 # How the sandbox stands against real code (made by sandbox/loop): five papers' build code read line by line
@@ -2329,7 +2886,6 @@ def sb_bench():
 
 SB_NAME = "Datamark"   # the sandbox's own name, with a subtitle in English and in Danish
 SB_TAG = "Write locally. Test synthetically. Run at DST."   # the line under the name
-SB_SUB, SB_SUB_DA = "The parallel universe of DST's registers", "DST-registrenes parallelunivers"   # the story, told further down the page
 # The picture at the top: one person in ten a point of light on a sunflower spiral, in order of birth, so the oldest sit in
 # the middle and each year's newborns form the rim; with every person of the full version the disc would be solid. The
 # number under it counts everybody (data-n). The years play once; a click plays them again.
@@ -2366,7 +2922,7 @@ SB_LIGHTS_JS = """    <script>
         var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         function start() { if (still) draw(last); else play(); }
         c.addEventListener('click', play);
-        // the switch above the picture: the map of dots or the population; the years play when the population is shown
+        // the switch above the picture: the workflow or the population; the years play when the population is shown
         var town = c.closest('.sb-town'), buttons = town.querySelectorAll('.sb-switch button'), views = town.querySelectorAll('.sb-view');
         function show(v) {
             buttons.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-v') === v ? 'true' : 'false'); });
@@ -2374,18 +2930,6 @@ SB_LIGHTS_JS = """    <script>
             if (v === 'pop') start(); else clearInterval(timer);
         }
         buttons.forEach(function (b) { b.addEventListener('click', function () { show(b.getAttribute('data-v')); }); });
-        var m = document.getElementById('sb-map');
-        if (m && m.getContext) {
-            var d = m.getAttribute('data-dots'), g = m.getContext('2d'), shade = ['#242E70', '#4967AA', '#6793D6', '#C9E0F5'], rad = m.getAttribute('data-r').split(',');
-            for (var j = 0; j < d.length; j += 5) {
-                var k = parseInt(d.charAt(j + 4), 36);
-                g.fillStyle = shade[(k / 3) | 0];
-                g.beginPath();
-                g.arc(2 * parseInt(d.substr(j, 2), 36) + 1, 2 * parseInt(d.substr(j + 2, 2), 36) + 1, +rad[k % 3], 0, 6.2832);
-                g.fill();
-            }
-            show('map');
-        } else show('pop');
     })();
     </script>
 """
@@ -2562,6 +3106,14 @@ def sb_new():
 """
 
 
+def dm_get():
+    """The download at the top of the page: the full version for Stata, and the way to every other file."""
+    z = dm_zip("100k", "all")
+    what = zh_dyn("Download {what}", {"what": DM_FULL[0]}, {"what": DM_FULL[1]})
+    return f"""<p class="dm-get"><a class="dm-get-btn" href="{z["url"]}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg><span><b>{what}</b><small translate="no">Stata &middot; {dm_mb(z)}</small></span></a>
+                <a class="dm-get-more" href="download.html">CSV and smaller files</a></p>"""
+
+
 def sb_download():
     """Every download with its size, by group of registers, both versions."""
     def cell(size, g):
@@ -2573,9 +3125,9 @@ def sb_download():
                   {"key": dm_file("100k", "answer-key")["url"], "mb": dm_mb(dm_file("100k", "answer-key")), "sum": dm_file("100k", "planted_child_penalty")["url"], "base": base})
     k = next(x for x in SANDBOX["planted"]["effects"] if x["parameter"] == "kappa")
     by_t = {r["event_time"]: r for r in SB_PLANT["corrections_after_review"]["the_plant_moves_wages_among_women"]["by_event_time"]}
-    key = zh_dyn('In the file by mother and year, <code>LOENMV_13</code> is what she earns and <code>LOENMV_13_WITHOUT_HER_LOAD</code> what she would earn if she alone did not carry the effect. The gap of {gap}% in the summary is for mothers with a first birth in {b0} to {b1}, {t} years on. It is not the {less}% under <a href="#planted">What is planted</a>, which compares with a population where no mother carries the effect.',
+    key = zh_dyn('In the file by mother and year, <code>LOENMV_13</code> is what she earns and <code>LOENMV_13_WITHOUT_HER_LOAD</code> what she would earn if she alone did not carry the effect. The gap of {gap}% in the summary is for mothers with a first birth in {b0} to {b1}, {t} years on. It is not the {less}% in the <a href="https://github.com/Zhurt0/beautiful-danish-data/blob/main/sandbox/README.md#what-is-planted" target="_blank" rel="noopener">README</a>, which compares with a population where no mother carries the effect.',
                  {"gap": f"{100 * k['value_reached']:.1f}", "b0": k["sample"]["first_births"][0], "b1": k["sample"]["first_births"][1], "t": k["sample"]["event_time"], "less": f"{-by_t[10]['percent']:.1f}"})
-    sizes = zh_dyn("There are two versions: {full}, with {n_full} people and one <a href=\"#planted\">planted effect</a>, and {quick}, with {n_quick} people and nothing planted, for a fast first run. The files have the same names and variables, but the people are others: never combine the two.",
+    sizes = zh_dyn("There are two versions: {full}, with {n_full} people and one <a href=\"https://github.com/Zhurt0/beautiful-danish-data/blob/main/sandbox/README.md#what-is-planted\" target=\"_blank\" rel=\"noopener\">planted effect</a>, and {quick}, with {n_quick} people and nothing planted, for a fast first run. The files have the same names and variables, but the people are others: never combine the two.",
                    {"full": DM_FULL[0], "n_full": f"{DM_FULL_N:,}", "quick": DM_QUICK[0], "n_quick": f"{DM_QUICK_N:,}"}, {"full": DM_FULL[1], "quick": DM_QUICK[1]})
     return f"""    <section class="section" id="download">
         <div class="container">
@@ -2590,47 +3142,6 @@ def sb_download():
             </div>
             <p class="note">{more}</p>
             <p class="note">{key}</p>
-        </div>
-    </section>
-"""
-
-
-SB_PLANT_ROWS = {   # row of planted_100k/results.json: (what, the paper's words or number)
-    1: ("Taking part in work, penalty in year 10", "0.130 (Figure 1C, p. 190)"),
-    2: ("Hours of those who work, penalty in year 10", "0.097 (Figure 1B, p. 190)"),
-    3: ("Hourly wage of those who work, penalty in year 10", "0.091 (Figure 1D, p. 190)"),
-    4: ("These three summed, over the penalty in earnings", "1.64 (our sum from Figure 1, p. 190)"),
-    5: ("Change of the penalty from years 3 to 5 to years 8 to 10, mean of seven populations", "&ldquo;very stable&rdquo; (p. 189)"),
-    6: ("Drop in mothers&rsquo; earnings in the birth year", "&ldquo;almost 30 percent&rdquo; (p. 189)"),
-    7: ("Drop in fathers&rsquo; earnings in the birth year", "&ldquo;no visible change&rdquo; (p. 189)"),
-    8: ("Penalty per child in year 10", "&ldquo;7-10 percentage points&rdquo; (p. 191)"),
-    9: ("Fathers in year 10", "&ldquo;essentially unaffected&rdquo; (p. 189)"),
-}
-
-
-def sb_planted():
-    """What is built in on purpose, what it means, and how the results nobody aimed at came out, misses included."""
-    Q, ev = SB_PLANT, SB_PLANT["what_an_event_study_reads"]
-    by_t = {r["event_time"]: r for r in Q["corrections_after_review"]["the_plant_moves_wages_among_women"]["by_event_time"]}
-    scored = [r for r in Q["rows"] if r["scored"]]
-    band = lambda r: r["pass_band"].replace("sum / total between ", "").replace(" and ", " to ").replace("difference ", "")
-    rows = "".join(f'<tr><td>{SB_PLANT_ROWS[r["id"]][0]}</td><td>{SB_PLANT_ROWS[r["id"]][1]}</td><td>{band(r)}</td><td class="num">{r["value"]:.3f}</td><td>{"pass" if r["passed"] else "<b>miss</b>"}</td></tr>'.replace(">-", ">−") for r in scored)
-    n_pass = sum(r["passed"] for r in scored)
-    return f"""    <section class="section" id="planted">
-        <div class="container">
-            <h2 class="section-title">What is planted</h2>
-            <p class="blurb">One effect is in {DM_FULL[0]} on purpose: the child penalty of <a href="papers.html#kleven2019">Kleven, Landais and Søgaard (2019)</a>. The program lowers what a mother can earn for each child she has, and one number was set so that the long-run penalty in earnings comes out near the paper's {100 * ev['paper']:.1f}%. Datamark quick has nothing planted.</p>
-            <p class="blurb">So you can test whether your code finds an effect that is known to be there. That is all it shows. The people are made up and the effect was written in: nothing in Datamark is evidence about Denmark.</p>
-            <p class="blurb">The effect moves wages between women in the same five-year age group (from 80 on, one group) and leaves the total as it was. Ten years after a first birth mothers earn {-by_t[10]['percent']:.1f}% less than in the same population without the effect, and women in the year before the birth {by_t[-1]['percent']:.1f}% more. An event study reads a penalty of {100 * ev['penalty']:.1f}% (standard error {100 * ev['standard_error']:.1f}). It lies this close to the paper partly because two errors nearly cancel: with nothing planted, the same code reads {100 * ev['same_event_study_with_the_switch_off']:.1f}%.</p>
-            <p class="blurb">Both versions, planted or not, also lower wages for leave, with values set by hand: in the year of every birth, and for mothers in the year after too. That is most of the reason why the drop in the birth year is too large, for fathers too.</p>
-            <h3 class="sb-h3">Results of the same paper that were not aimed at</h3>
-            <div class="table-wrap">
-            <table class="sb-fit">
-                <thead><tr><th>Result</th><th>Paper</th><th>Allowed range</th><th>{DM_FULL[0]}</th><th></th></tr></thead>
-                <tbody>{rows}</tbody>
-            </table>
-            </div>
-            <p class="note">{n_pass} pass and {len(scored) - n_pass} miss. The limits were fixed before the first planted population of this size was built, and the misses were expected. The first row passes by two mothers of 3,360. Two earlier tests with 10,000 people asked whether an event study finds the planted number; both failed and stay failed. The later test that passed asks a narrower question. <a href="{SB_PLANT_REPORT}" target="_blank" rel="noopener">The full record</a> is on GitHub.</p>
         </div>
     </section>
 """
@@ -2714,7 +3225,7 @@ def pp_bio(p):
             put("next", "", "")
         return zh_dyn('The child is a {sex}, born on {born} in {kom}. <code>MOR_ID</code> and <code>FAR_ID</code> in <code>BEF</code> lead to the parents, a {couple} aged {mother_age} and {father_age} at the birth, in the files from {parents_from}{moves}. '
                       'In {year_before} the mother earns {mother_wages_before} kroner and the father {father_wages_before}; in the birth year she earns {mother_wages_birth} and he {father_wages_birth}. '
-                      'This fall is no finding but the hand-set leave rule and, for her, the <a href="#planted">planted child penalty</a>.{later} '
+                      'This fall is no finding but the hand-set leave rule and, for her, the <a href="https://github.com/Zhurt0/beautiful-danish-data/blob/main/sandbox/README.md#what-is-planted" target="_blank" rel="noopener">planted child penalty</a>.{later} '
                       'The child redeems a first prescription on {rx}, sits {fixed_exams} fixed exams in {school_year} (mean {mean_grade}), finishes grade {class_year} on {done}{next}.', en, zh)
     if p["key"] == "graduate":
         put("sex", *{1: ("man", "男性"), 2: ("woman", "女性")}[F["sex"]])
@@ -2918,7 +3429,7 @@ def build_sandbox():
                'Employment is a job at the end of November or a firm of one\'s own. Unemployment is full-time unemployment, with people in activation counted, over the people in work and the unemployed. Both lines end in 2024, where the job file <code>IDAN</code> and the unemployment file <code>IDAP</code> end, as the real ones do.')
     out = head(
         f"{SB_NAME} | {SB_TAG}",
-        f"{SB_NAME}, the parallel universe of DST's registers: {S['start']:,} made-up people spread over all 98 Danish municipalities, in files shaped like Statistics Denmark's research registers, for writing the first version of code that will then run on the real data.",
+        f"{SB_NAME}: {S['start']:,} made-up people spread over all 98 Danish municipalities, in files shaped like Statistics Denmark's research registers, for writing the first version of code that will then run on the real data.",
         DM_DIR + "/", site=SB_NAME, body="dm",
     )
     out += dm_nav("sandbox.html")
@@ -2926,29 +3437,20 @@ def build_sandbox():
     one_in = 10
     born, gone = L["born"][::one_in], L["gone"][::one_in]
     counts = ",".join(str(x) for x in [S["start"]] + [r["population"] for r in S["by_year"]])
-    b36 = lambda v: "0123456789abcdefghijklmnopqrstuvwxyz"[v // 36] + "0123456789abcdefghijklmnopqrstuvwxyz"[v % 36]
-    town_map = switch = ""
-    if SB_MAP:   # Denmark in dots: two characters each for x and y in half units of the frame, one for shade and size
-        mw, mh = SB_MAP["width"], SB_MAP["height"]
-        dots = "".join(b36(x // 2) + b36(y // 2) + b36(3 * sh + sz)[1] for x, y, sh, sz in SB_MAP["dots"])
-        cities = "".join(f'<span class="sb-city{" l" if c in SB_MAP_LEFT else ""}" style="left:{100 * x / mw:.2f}%;top:{100 * y / mh:.2f}%" translate="no">{e(c)}</span>' for c, (x, y) in SB_MAP["cities"].items())
-        switch = '<div class="sb-switch"><button type="button" data-v="pop" aria-pressed="false">Population</button><button type="button" data-v="map" aria-pressed="true">Map</button></div>'
-        town_map = f"""<div class="sb-view" data-v="map">
-                    <div class="sb-map"><canvas id="sb-map" width="{mw}" height="{mh}" role="img" aria-label="Denmark drawn in dots, with five cities marked" data-r="{",".join(str(r) for r in SB_MAP_R)}" data-dots="{dots}"></canvas>{cities}</div>
-                    <p class="sb-town-cap">Illustration of Denmark. Dots do not represent individual locations.</p>
-                </div>
-                """
     out += f"""    <section class="hero sb-hero">
         <div class="container hero-grid">
             <div class="hero-text intro">
                 <h2 class="hero-title sb-name" translate="no"><em>{SB_NAME[:4]}</em>{SB_NAME[4:]}</h2>
                 <p class="sb-sub">{e(SB_TAG)}</p>
-                <p class="hero-lead"><b>Datamark is where the first version of your code gets written.</b> The real registers can only be opened on Statistics Denmark's research machines, so Datamark is {S['start']:,} made-up people, spread over all 98 Danish municipalities in proportion to the real population and living through {y0} to {y1}, written out in files with the real dataset names, variable names and codes. Write and test your code here, on your own or with an AI assistant, then take the code to the research machine and run it on the real data.</p>
-                <p class="dl">{dm_button("100k", "all", *DM_FULL)}</p>
+                <p class="hero-lead"><b>Datamark is where the first version of your code gets written.</b> The real registers can only be opened on Statistics Denmark's research machines, so Datamark is {S['start']:,} made-up people, spread over all 98 Danish municipalities in proportion to the real population and living through {y0} to {y1}, written out in files with the real dataset names, variable names and codes. The names and codes follow <a href="https://www.dst.dk/en/Statistik/dokumentation/Times" target="_blank" rel="noopener">Statistics Denmark's documentation of its variables</a>, the choice of registers follows the replication packages of published papers, for example in the <a href="https://www.openicpsr.org/openicpsr/search/aea/studies" target="_blank" rel="noopener">AEA Data and Code Repository</a> and on <a href="https://dataverse.harvard.edu/" target="_blank" rel="noopener">Dataverse</a>, and the moments come mainly from <a href="https://www.statbank.dk" target="_blank" rel="noopener">StatBank Denmark</a>. Write and test your code here, on your own or with an AI assistant, then take the code to the research machine and run it on the real data.</p>
+                {dm_get()}
             </div>
             <div class="sb-town">
-                {switch}
-                {town_map}<div class="sb-view" data-v="pop"{" hidden" if SB_MAP else ""}>
+                <div class="sb-switch"><button type="button" data-v="flow" aria-pressed="true">Workflow</button><button type="button" data-v="pop" aria-pressed="false">Population</button></div>
+                <div class="sb-view" data-v="flow">
+                {workflow_ring()}
+                </div>
+                <div class="sb-view" data-v="pop" hidden>
                     <canvas id="sb-lights" width="1400" height="1400" role="img" aria-label="The people of the sandbox as points of light, year by year" title="Play again" data-born="{born}" data-gone="{gone}" data-n="{counts}" data-y0="{y0 - 1}"></canvas>
                     <p class="sb-town-read"><b id="sb-lights-year">{y1}</b> <span id="sb-lights-n">{S['by_year'][-1]['population']:,}</span> people</p>
                     <p class="sb-town-cap">Each light is a person, and one person in {one_in} is shown: the oldest in the middle, newborns at the rim. A light goes out when the person dies.</p>
@@ -2956,12 +3458,11 @@ def build_sandbox():
             </div>
         </div>
     </section>
-{home_flow()}{SB_LIGHTS_JS}"""
+{SB_LIGHTS_JS}"""
     # first what shows how good the files are: the sandbox next to Denmark (the dashboard), and jobs, workplaces and firms;
     # then the downloads
     out += f"""    <section class="section" id="fit">
         <div class="container">
-            <p class="sb-sub sb-story">{e(SB_SUB)}</p>
             <h2 class="section-title">How close to Denmark</h2>
             <p class="blurb">Each chart shows the sandbox, counted from its own files, next to Denmark, from Statistics Denmark's published tables. Pick a type of municipality (Statistics Denmark's five groups, from urban to rural) or a region to split the country.</p>
 {sb_dashboard(S)}            <p class="note">{sb_note}</p>
@@ -2989,7 +3490,7 @@ def build_sandbox():
     </section>
 """
     out += sb_firms(S) + designs
-    p_download = sb_download() + sb_new() + sb_planted()
+    p_download = sb_download() + sb_new()
     # six lives, one table each
     sex = {1: "Man", 2: "Woman"}
     origin = {1: "Danish origin", 2: "Immigrant", 3: "Descendant"}
@@ -3084,6 +3585,7 @@ def build_sandbox():
         <div class="container">
             <h2 class="section-title">What the papers use</h2>
             <p class="blurb">The replication code of {U["packages"]} papers in <a href="index.html">Beautiful Danish Data</a> was read to see which registers it loads and which of their variables it names; {U["with_register"]} of them name a register. This decides what the sandbox gets next.</p>
+            <p class="note">How papers turn these variables into earnings, employment or parents' education is on <a href="definitions.html">Definitions compared</a>.</p>
             <details class="sb-more sb-rows">
                 <summary>Register by register</summary>
 {conf}            <p class="muted">The share shows how much of the papers' use of a register's variables the sandbox already has.</p>
@@ -3153,7 +3655,7 @@ def build_sandbox():
                 + '    <div class="dm-sections">\n' + sections + "    </div>\n" + DM_FOOTER)
     return {
         "sandbox.html": out,
-        "download.html": sub("download.html", "Download", f"Download {DM_FULL[0]} and {DM_QUICK[0]} by group of registers, as Stata or CSV files, and read what is planted in the full version.", p_download),
+        "download.html": sub("download.html", "Download", f"Download {DM_FULL[0]} and {DM_QUICK[0]} by group of registers, as Stata or CSV files.", p_download),
         "files.html": sub("files.html", "The files", "What is in Datamark's files: every register with its variables, how the people are spread over the 98 municipalities, and three people followed from register to register.", p_files),
         "code.html": sub("code.html", "Against real code", "How Datamark stands against the code of published papers: which registers and variables the papers use, what runs and what does not yet, and what the sandbox does not do.", p_code),
     }
@@ -3176,7 +3678,7 @@ TEACHING = [
             ("Method", "An event study. For each parent, years are counted from the birth of the first child: year 0 is the year of the birth, year &minus;1 the year before. Earnings in each of these years are compared with year &minus;1, for mothers and for fathers apart, after taking out what age and the calendar year explain (equation 1, pp. 187&ndash;188). The child penalty is the gap that opens between fathers and mothers, as a share of what mothers would have earned without the child (equation 2, p. 188)."),
             ("Registers used", "<code>BEF</code>, the population register: who is whose child, dates of birth, sex. <code>IND</code>, the income register: wages of the year before tax (<code>LOENMV_13</code>)."),
             ("Not as in the paper", "The paper has all of Denmark and keeps only parents who are seen in every year from 5 before the birth to 10 after (p. 187). Datamark covers 2008 to 2025, so that rule would leave first births of three years only, too few to tell the effect of the child from age and calendar year. The exercise therefore uses every year it has for each parent. The handout lists the other differences."),
-            ("What to expect", "In Datamark 1.1, a lasting gap near the paper&rsquo;s 19.4 percent, because it was <a href=\"sandbox.html#planted\">put there on purpose</a>. Finding it says something about the code and nothing about Denmark. A box in the handout gives numbers to check the code against. Datamark quick has no child penalty put in on purpose; an estimate there can still differ from zero, by chance or because of how the program makes its people. In both versions earnings drop in the years right after a birth, because the program gives parents leave."),
+            ("What to expect", "In Datamark 1.1, a lasting gap near the paper&rsquo;s 19.4 percent, because it was <a href=\"https://github.com/Zhurt0/beautiful-danish-data/blob/main/sandbox/README.md#what-is-planted\" target=\"_blank\" rel=\"noopener\">put there on purpose</a>. Finding it says something about the code and nothing about Denmark. A box in the handout gives numbers to check the code against. Datamark quick has no child penalty put in on purpose; an estimate there can still differ from zero, by chance or because of how the program makes its people. In both versions earnings drop in the years right after a birth, because the program gives parents leave."),
             ("Time", "90 minutes in class, and half a page of writing as homework."),
             ("You need", "Stata, a first course in regression, and two downloads of Datamark 1.1: the population files and the income files, put together in one folder."),
         ],
@@ -3235,7 +3737,7 @@ def build_teaching():
         <div class="container">
             <h2 class="section-title">What Datamark can and cannot show</h2>
             <p class="blurb">Datamark is made up. Its people, their children, their jobs and their wages are written by a computer program that was given published statistics and documentation, most of them from Statistics Denmark, and some rules set by hand. No data about real people were used.</p>
-            <p class="blurb">What you find in Datamark comes from the program, not from Denmark. <a href="sandbox.html#planted">What is planted</a> says what was put there on purpose; any other gap comes from chance or from the way the program makes its people. Finding the planted effect is a good sign for your code, not proof that it is right. It tells you nothing about Denmark: for that, read the paper.</p>
+            <p class="blurb">What you find in Datamark comes from the program, not from Denmark. <a href="https://github.com/Zhurt0/beautiful-danish-data/blob/main/sandbox/README.md#what-is-planted" target="_blank" rel="noopener">What is planted</a> says what was put there on purpose; any other gap comes from chance or from the way the program makes its people. Finding the planted effect is a good sign for your code, not proof that it is right. It tells you nothing about Denmark: for that, read the paper.</p>
             <p class="blurb">Datamark is also much smaller than Denmark. An estimate moves by chance, most of all in the quick version of {DM_QUICK_N:,} people, and an effect can be hard to see even when it is there. Saying how sure you are is part of every exercise.</p>
         </div>
     </section>
@@ -3750,6 +4252,8 @@ def build_zh(pages, datamark, put):
     if not tm:
         return 0
     (ROOT / "zh").mkdir(exist_ok=True)
+    if DV_PAGE in pages:
+        pages = {**pages, DV_PAGE: build_definitions(zh=True)}
     for page, src in pages.items():
         (ROOT / "zh" / page).write_text(put(zh_page(page, src, tm, js), None, False))
     for page, src in datamark.items():
@@ -3787,13 +4291,15 @@ def redirect_page(target):
 if __name__ == "__main__":
     built = {
         "index.html": build_index(), "papers.html": build_papers(), "variables.html": build_variables(),
-        "samples.html": build_samples(), "lifecycle.html": build_lifecycle(),
+        "breaks.html": build_breaks(), "samples.html": build_samples(), "lifecycle.html": build_lifecycle(),
         "survey.html": build_survey(), "ideas.html": build_ideas(),
     }
     if NETWORK:
         built["network.html"] = build_network(); built["schools.html"] = build_schools()
     if PUB:
         built["publication.html"] = build_publication()
+    if DEFS:
+        built[DV_PAGE] = build_definitions()
     datamark = {**build_sandbox(), "review.html": build_review(), "teaching.html": build_teaching()} if SANDBOX else {}
     relink, moved = dm_anchors(datamark) if datamark else ((lambda src, own: src), "")
     put = lambda src, own, inside: place(relink(src, own).replace("<!--dm-moved-->\n", moved), inside)
