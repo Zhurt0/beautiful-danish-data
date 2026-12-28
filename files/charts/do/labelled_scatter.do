@@ -97,6 +97,7 @@ foreach p of global left {
     quietly replace where = 10 if $place == `p'
 }
 list name high y n if named, noobs separator(0)
+if strpos("$source", "Made-up") global source "$source The names are real, the values are not."
 
 * ---------------------------------------------------------------------
 * 3. THE KEY. The bubbles of the key are rows of the same data, so that

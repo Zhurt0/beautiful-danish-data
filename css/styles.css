@@ -1240,6 +1240,7 @@ details.ch > summary:hover, details.ch[open] > summary { background: var(--secti
 .ch-two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 32px; }
 .ch-top > div > h4:first-child { margin-top: 0; }
 .ch figure img { display: block; width: 100%; height: auto; background: #fff; border: 1px solid var(--border-color); border-radius: 6px; }
+.ch-big span { display: block; margin-top: 4px; font-family: var(--sans); font-size: 0.82rem; }
 .ch figcaption { margin-top: 6px; font-family: var(--sans); font-size: 0.82rem; line-height: 1.5; color: var(--secondary-color); }
 .ch-body h4 { margin: 18px 0 5px; font-family: var(--sans); font-size: 0.9rem; color: var(--navy); }
 .ch-body p, .ch-body li { font-size: 0.92rem; line-height: 1.6; }

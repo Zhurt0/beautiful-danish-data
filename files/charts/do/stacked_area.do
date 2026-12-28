@@ -12,7 +12,9 @@
 *           stands on a flat base, so put the most important one there.
 * CAREFUL   To follow one middle layer closely, draw lines instead. By
 *           age this compares different people in the same years, not the
-*           life of one generation.
+*           life of one generation. The layer "Pension" also holds
+*           disability and early retirement pension (codes 321 to 323),
+*           not old-age pension alone.
 * RUN       do stacked_area.do "folder with the .dta files" ["folder for the picture"]
 *           with _style.do in the current folder
 * OPTIONS   None needed.

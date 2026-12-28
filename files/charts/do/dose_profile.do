@@ -5,7 +5,8 @@
 *           differ between groups?
 * EXAMPLE   Wages by the number of children at home, for women and men,
 *           in two education groups.
-* DATA      One row per person, a few ordered levels, a group, a panel.
+* DATA      One row per person and year, a few ordered levels, a group, a
+*           panel.
 * REGISTERS BEF (children in the family, age, sex), IND (income),
 *           UDDA (education)
 * METHOD    One regression per panel with level times group and dummies

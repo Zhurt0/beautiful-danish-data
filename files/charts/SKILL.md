@@ -38,11 +38,11 @@ Find out, or ask in one message: the question the figure must answer, the outcom
 
 Two types often fit. Around an event: `event_study` when there is a comparison group and the size of the effect matters, `event_lines` when the raw paths of a few groups, such as men and women, are the message.
 
-Read the whole entry of the type you choose, and of one alternative. Tell the researcher in two sentences why this type fits and what it cannot show. Name one or two entries of `featured_examples` with their links, so that they can look at published figures. Do not copy an image, a caption or code from those papers. Do not collect pages of the AEA site by program: its terms forbid it.
+Read the whole entry of the type you choose, and of one alternative. Tell the researcher in two sentences why this type fits and what it cannot show. Name one or two entries of `featured_examples` with their links, so that they can look at published figures: `aea_page` shows the chart, `doi` the paper. Do not copy an image, a caption or code from those papers. Do not collect pages of the AEA site by program: its terms forbid it.
 
 ## Fetch and adapt the do-file
 
-1. Copy `do/<slug>.do` and `do/_style.do` into one working folder (from the folder above, or from `datamark-charts.zip`). Keep the originals.
+1. Copy `do/<slug>.do` and `do/_style.do` into one working folder (from the folder above, or from `datamark-charts.zip`, which unpacks to `datamark-charts/do`). Keep the originals.
 2. Read the head of the do-file: the data it needs, the method, and the line CAREFUL.
 3. Change only the block CHANGE THESE LINES first. `globals_to_change` lists every line with its example value. `also_edit` names what stands outside the block.
 4. Check each file and variable name against `variables.dta` (it comes with the data: register, variable, text or number, meaning and codes), the [Datamark dictionary](https://zhurt0.github.io/beautiful-danish-data/datamark/files.html) or the researcher's own list. Never guess a name, a code or its meaning. If a variable is not in Datamark, say so and stop there: do not invent a column.

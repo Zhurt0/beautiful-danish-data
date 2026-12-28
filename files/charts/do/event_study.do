@@ -8,11 +8,12 @@
 * REGISTERS BEF (everybody, age and sex), FTBARN (children and their
 *           parents), IND (income)
 * METHOD    Births in different years are not thrown into one two-way
-*           fixed effects regression. Each year of birth gets its own
-*           comparison group: women born in the same year who have no
-*           child until the window has closed. Both sides come from BEF,
-*           31 December of the event year. The groups are stacked,
-*           with weights that give both sides the same mix of ages.
+*           fixed effects regression. For each year in which first
+*           children are born, the comparison is women of the same age
+*           without a child until the window closes. Both sides come
+*           from BEF, 31 December of the event year. The groups are
+*           stacked, with weights that give both sides the same mix of
+*           ages.
 * READ IT   Each dot: the change since the year before the event, for
 *           mothers minus the comparison group. Bars: 95% intervals,
 *           standard errors clustered by person.

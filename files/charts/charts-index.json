@@ -4,7 +4,7 @@
  "read_first": "SKILL.md",
  "page": "https://zhurt0.github.io/beautiful-danish-data/datamark/charts.html",
  "base_url": "https://zhurt0.github.io/beautiful-danish-data/files/charts/",
- "paths": "All file names are relative to base_url, the folder of this index. Every do-file needs do/_style.do beside it. datamark-charts.zip holds the index, the skill and all do-files, without the pictures.",
+ "paths": "All file names are relative to base_url, the folder of this index. Every do-file needs do/_style.do beside it. datamark-charts.zip holds the index, the skill and all do-files, without the pictures. Unpacked, the do-files are in datamark-charts/do: go there with cd.",
  "tested": {
   "stata": "Stata 18 SE under version 15. Not run in Stata 15 itself or at Statistics Denmark.",
   "data": "Datamark quick 1.1.0, 10,000 made-up people",
@@ -15,6 +15,7 @@
  "run": {
   "picture_name": "st_export in the last line of each do-file. Change it when you adapt a template, or the new picture replaces the old one",
   "interactive": "cd \"folder with the do-files\", then: do <slug>.do \"folder with the .dta files\" [\"folder for the picture\"]",
+  "output": "<slug>.png and <slug>.pdf in the current folder, or in the folder given as the second argument, which must exist. Files of the same name are replaced. A few seconds to about three minutes on Datamark quick.",
   "batch": "stata -b drops the quotes round a path with a space. Write the do line into a small do-file and run that. Read the log: Stata's exit code does not show an error."
  },
  "common_globals": {
@@ -23,6 +24,33 @@
   "minn": "fewest people behind a point; set it to your project's rule (synthetic and labelled_scatter: minpop, per place)"
  },
  "coverage": "The examples are the 60 charts in the American Economic Association's yearly top ten lists, 2021 to 2026, read by hand in a browser. Not the whole series. The lists rank by page views, not by quality.",
+ "lists": [
+  {
+   "list_year": 2026,
+   "aea_page": "https://www.aeaweb.org/research/chart/top-ten-charts-2026"
+  },
+  {
+   "list_year": 2025,
+   "aea_page": "https://www.aeaweb.org/research/charts/top-ten-charts-2025"
+  },
+  {
+   "list_year": 2024,
+   "aea_page": "https://www.aeaweb.org/research/charts/top-ten-charts-2024"
+  },
+  {
+   "list_year": 2023,
+   "aea_page": "https://www.aeaweb.org/research/charts/top-ten-charts-2023"
+  },
+  {
+   "list_year": 2022,
+   "aea_page": "https://www.aeaweb.org/research/charts/top-ten-charts-2022"
+  },
+  {
+   "list_year": 2021,
+   "aea_page": "https://www.aeaweb.org/research/charts/top-ten-chart-of-the-week-2021"
+  }
+ ],
+ "links": "In featured_examples, aea_page is the page of the published chart at the AEA and doi is the paper.",
  "rights": "The charts, captions and packages belong to the AEA and the authors. Follow the links; do not copy or redraw an image, and do not copy code from a package. The packages were found by title and not opened.",
  "types": [
   {
@@ -43,7 +71,7 @@
    "picture": "png/event_study.png",
    "example": "Yearly wages of women around the birth of the first child.",
    "data_shape": "One row per person and year. A date of the event. Several years before and after it. People without the event (yet).",
-   "method": "Births in different years are not thrown into one two-way fixed effects regression. Each year of birth gets its own comparison group: women born in the same year who have no child until the window has closed. Both sides come from BEF, 31 December of the event year. The groups are stacked, with weights that give both sides the same mix of ages.",
+   "method": "Births in different years are not thrown into one two-way fixed effects regression. For each year in which first children are born, the comparison is women of the same age without a child until the window closes. Both sides come from BEF, 31 December of the event year. The groups are stacked, with weights that give both sides the same mix of ages.",
    "how_to_read": "Each dot: the change since the year before the event, for mothers minus the comparison group. Bars: 95% intervals, standard errors clustered by person.",
    "careful": "The comparison group is chosen by what happens later (no child in the window). Say so in the paper. A child that is not in FTBARN is not seen: its parent counts as childless.",
    "optional_user_commands": "User commands that do parts of this: reghdfe, coefplot.",
@@ -551,7 +579,7 @@
    ],
    "registers_text": "FTBARN (children and their parents), IND (income), UDDA (education), BEF (age)",
    "needs_datamark": "1.1.0 or later (FTBARN)",
-   "datamark_can_show": "Form only. The shape is no finding.",
+   "datamark_can_show": "Nothing is planted in the quick version. A rule lowers wages in the year of a birth, for mothers more than for fathers, and for mothers by half as much in the next year; then it ends. That makes the dip and the recovery. The lines also rise with age. Two groups of mothers end above the fathers here; real Danish data show a lasting loss for mothers (Kleven, Landais and Søgaard 2019).",
    "globals_to_change": [
     {
      "name": "child",
@@ -708,7 +736,7 @@
    ],
    "registers_text": "LMDB (prescriptions), BEF (number of people)",
    "needs_datamark": "tested on 1.1.0",
-   "datamark_can_show": "Form only. The shape is no finding.",
+   "datamark_can_show": "Datamark follows yearly published numbers, so its changes fall on 1 January. The step comes from there: no event of January 2023 is built in, and the picture says nothing about a cause.",
    "globals_to_change": [
     {
      "name": "events",
@@ -2194,7 +2222,7 @@
    "do_file": "do/dose_profile.do",
    "picture": "png/dose_profile.png",
    "example": "Wages by the number of children at home, for women and men, in two education groups.",
-   "data_shape": "One row per person, a few ordered levels, a group, a panel.",
+   "data_shape": "One row per person and year, a few ordered levels, a group, a panel.",
    "method": "One regression per panel with level times group and dummies for age and year. margins gives the means as if both groups had the same ages. Standard errors clustered by person.",
    "how_to_read": "The slope of a line is the message, and the distance between the two lines at each level.",
    "careful": "People with many children differ in other ways too: this is a description. The last level holds all higher ones too.",
@@ -2360,7 +2388,7 @@
    "data_shape": "One row per person and year, a state that every person has, and a running variable: age or year.",
    "method": "Shares at each age, added up from the bottom. No model.",
    "how_to_read": "The thickness of a layer is its share. Only the lowest layer stands on a flat base, so put the most important one there.",
-   "careful": "To follow one middle layer closely, draw lines instead. By age this compares different people in the same years, not the life of one generation.",
+   "careful": "To follow one middle layer closely, draw lines instead. By age this compares different people in the same years, not the life of one generation. The layer \"Pension\" also holds disability and early retirement pension (codes 321 to 323), not old-age pension alone.",
    "optional_user_commands": "None needed.",
    "registers": [
     "AKM",
@@ -2763,7 +2791,7 @@
    ],
    "registers_text": "BEF (municipality, age), UDDA (education), IND (income)",
    "needs_datamark": "tested on 1.1.0",
-   "datamark_can_show": "Form only. The shape is no finding.",
+   "datamark_can_show": "The names of the towns are real, the people and their incomes are made up: a value here says nothing about the town. Half of the bubbles hold 45 people or fewer, so they lie far apart by chance. 21 of the 98 municipalities are left out, because fewer than 25 people aged 25 to 64 live there in the quick version.",
    "globals_to_change": [
     {
      "name": "people",

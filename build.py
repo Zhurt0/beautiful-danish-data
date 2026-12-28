@@ -1380,7 +1380,7 @@ def build_charts(zh=False):
 
     def sources(x):
         packs = x["replication_package"]
-        links = [out_link(x["doi"], T("article", "论文"))] + [out_link(u, T("replication package", "复现包") + (f" {i}" if len(packs) > 1 else "")) for i, u in enumerate(packs, 1)]
+        links = [out_link(x["aea_page"], T("chart at the AEA", "AEA 图表页"))] + [out_link(u, T("replication package", "复现包") + (f" {i}" if len(packs) > 1 else "")) for i, u in enumerate(packs, 1)]
         return " &middot; ".join(links)
 
     def code(slug):
@@ -1413,7 +1413,7 @@ def build_charts(zh=False):
             opts = "" if opts == "None needed." else opts.removeprefix("None needed. ").removeprefix("User commands that do parts of this: ").removeprefix("能完成其中一部分的用户命令：")
             do = t["do_file"].split("/")[-1]
             out += f"""                        <div class="ch-top">
-                        <figure><img src="{CH_DIR}{t["picture"]}" width="{w}" height="{h}" loading="lazy" decoding="async" alt="{T("Made-up data", "虚构数据")}{colon}{tx("example", "example")}">
+                        <figure><a class="ch-big" href="{CH_DIR}{t["picture"]}" target="_blank" rel="noopener"><img src="{CH_DIR}{t["picture"]}" width="{w}" height="{h}" loading="lazy" decoding="async" alt="{T("Made-up data", "虚构数据")}{colon}{tx("example", "example")}"><span>{T("Open the picture in full size", "打开原尺寸图片")}</span></a>
                             <figcaption>{tx("example", "example")} <b>{T("Drawn from Datamark's made-up data; the shape is no finding.", "用 Datamark 的虚构数据画成，形状不是发现。")}</b>{can}</figcaption></figure>
                         <div>
 {when}                            {tips}
@@ -1423,7 +1423,7 @@ def build_charts(zh=False):
                         <div><h4>{T("How to make it", "怎么做")}</h4><ol>
                             <li><b>{T("Data.", "数据。")}</b> {tx("data_shape", "data")} {T("Here: ", "这里用到：")}{tx("registers_text", "regs")}{stop}</li>
                             <li><b>{T("Numbers.", "计算。")}</b> {tx("method", "method")}</li>
-                            <li><b>{T("Picture.", "画图。")}</b> {T(f'Put <code>{do}</code> and <code>_style.do</code> into one folder and run <code>do {do} "folder with the .dta files"</code>.', f'把 <code>{do}</code> 和 <code>_style.do</code> 放进同一个文件夹，运行 <code>do {do} "数据文件夹"</code>。')}</li>
+                            <li><b>{T("Picture.", "画图。")}</b> {T(f'Put <code>{do}</code> and <code>_style.do</code> into one folder and run <code>do {do} "folder with the .dta files"</code>. It writes <code>{do[:-3]}.png</code> and <code>{do[:-3]}.pdf</code> there.', f'把 <code>{do}</code> 和 <code>_style.do</code> 放进同一个文件夹，运行 <code>do {do} "数据文件夹"</code>。图会存在同一处：<code>{do[:-3]}.png</code> 和 <code>{do[:-3]}.pdf</code>。')}</li>
                             <li><b>{T("Reading it.", "读图。")}</b> {tx("how_to_read", "read")}</li></ol></div>
                         <div><h4>{T("Careful", "注意")}</h4><p>{tx("careful", "careful")}</p>
                         <h4>{T("What to change", "要改哪里")}</h4>
@@ -1439,7 +1439,7 @@ def build_charts(zh=False):
 {when}                        </div><div>{tips}</div></div>
                         <h4>{T("No template", "没有模板")}</h4><p>{why}</p>
 """
-        lis = "".join(f'<li>{out_link(x["aea_page"], e(x["paper"]), keep)}<br><span class="ch-by"><span translate="no">{e(who(x))}, {e(x["journal"])}, {x["year"]}</span> &middot; {T(f"list of {x["list_year"]}, no. {x["rank"]}", f"{x["list_year"]} 年榜单第 {x["rank"]} 位")} &middot; {sources(x)}</span><br>{e(CHARTS["notes_zh"][f"{x["list_year"]}-{x["rank"]}"] if zh else x["design_in_our_words"])}</li>\n' for x in feat)
+        lis = "".join(f'<li>{out_link(x["doi"], e(x["paper"]), keep)}<br><span class="ch-by"><span translate="no">{e(who(x))}, {e(x["journal"])}, {x["year"]}</span> &middot; {T(f"list of {x["list_year"]}, no. {x["rank"]}", f"{x["list_year"]} 年榜单第 {x["rank"]} 位")} &middot; {sources(x)}</span><br>{e(CHARTS["notes_zh"][f"{x["list_year"]}-{x["rank"]}"] if zh else x["design_in_our_words"])}</li>\n' for x in feat)
         return out + f"""                        <details class="ch-code"><summary>{T(f"{n} featured chart{'s' if n > 1 else ''} of this type", f"上榜的同类图表（{n} 张）")}</summary>
                         <ul class="ch-feat">
 {lis}                        </ul></details>
@@ -1470,11 +1470,13 @@ def build_charts(zh=False):
     for g in CHARTS["groups"]:
         out += f'            <div class="ch-group" data-g="{g["key"]}">\n                <h3>{e(g[L])}</h3>\n' + "".join(card(s["slug"], s) for s in g["types"]) + "            </div>\n"
     rows = sorted(((x, t["slug"]) for t in types.values() for x in t["featured_examples"]), key=lambda r: (-r[0]["list_year"], r[0]["rank"]))
-    cols = (T("List", "榜单"), T("Paper", "论文"), T("Journal", "期刊"), T("Type of chart", "图的类型"), T("Sources", "来源"))
+    cols = (T("List", "榜单"), T("Paper", "论文"), T("Journal", "期刊"), T("Type of chart", "图的类型"), T("Links", "链接"))
     body = "".join(f'<tr data-y="{x["list_year"]}" data-t="{s}">' + "".join(f'<td data-label="{l}">{c}</td>' for l, c in zip(cols, (
         T(f'{x["list_year"]}, no. {x["rank"]}', f'{x["list_year"]} 年第 {x["rank"]} 位'),
-        f'{out_link(x["aea_page"], e(x["paper"]), keep)}<br><span class="ch-by" translate="no">{e(", ".join(x["authors"]))}</span>',
+        f'{out_link(x["doi"], e(x["paper"]), keep)}<br><span class="ch-by" translate="no">{e(", ".join(x["authors"]))}</span>',
         f'<span translate="no" title="{e(x["journal"])}">{e(CH_JOURNAL[x["journal"]])}, {x["year"]}</span>', f'<a href="#{s}">{e(name(s))}</a>', sources(x)))) + "</tr>\n" for x, s in rows)
+    years = [out_link(l["aea_page"], str(l["list_year"])) for l in reversed(CH_INDEX["lists"])]
+    years = T(", ".join(years[:-1]) + " and " + years[-1], "、".join(years))
     no_pack = sum(not x["replication_package"] for x, _ in rows)
     ask = T(f"Read {base}SKILL.md and {base}charts-index.json. Help me choose a chart that shows [what I want to show], adapt its Stata template to my variables [names], and test it on Datamark quick. Tell me what you changed and what you did not test.",
             f"请阅读 {base}SKILL.md 和 {base}charts-index.json，帮我选一种能展示［我想展示的内容］的图，把对应的 Stata 模板改成用我的变量［变量名］，并在 Datamark 快速版上试跑。告诉我你改了什么、哪些没有测试。")
@@ -1485,9 +1487,10 @@ def build_charts(zh=False):
         <div class="container">
             <h2 class="section-title">{T("Run a template", "运行模板")}</h2>
             <ol class="ch-run">
-                <li>{T(f'Download <a href="{CH_DIR}datamark-charts.zip" download>all {n_tpl} do-files</a>, or one do-file and <a href="{CH_DIR}do/_style.do" download>_style.do</a>, into one folder.', f'下载<a href="{CH_DIR}datamark-charts.zip" download>全部 {n_tpl} 个 do 文件</a>，或者只下载一个 do 文件和 <a href="{CH_DIR}do/_style.do" download>_style.do</a>，放进同一个文件夹。')}</li>
+                <li>{T(f'Download <a href="{CH_DIR}datamark-charts.zip" download>all {n_tpl} do-files</a> as a zip and unpack it. Or put one do-file and <a href="{CH_DIR}do/_style.do" download>_style.do</a> into one folder.', f'下载<a href="{CH_DIR}datamark-charts.zip" download>全部 {n_tpl} 个 do 文件</a>（zip）并解压；或者只下载一个 do 文件和 <a href="{CH_DIR}do/_style.do" download>_style.do</a>，放进同一个文件夹。')}</li>
                 <li>{T(f'Unpack <a href="{quick["url"]}">Datamark quick for Stata</a> ({dm_mb(quick)}): {DM_QUICK_N:,} made-up people.', f'解压 <a href="{quick["url"]}">Datamark 快速版（Stata）</a>（{dm_mb(quick)}）：{DM_QUICK_N:,} 个虚构的人。')}</li>
-                <li>{T('In Stata, go to the folder with <code>cd</code> and type, for example, <code>do event_study.do "folder with the .dta files"</code>.', '在 Stata 里用 <code>cd</code> 进入这个文件夹，然后输入例如 <code>do event_study.do "数据文件夹"</code>。')}</li>
+                <li>{T('In Stata, use <code>cd</code> to go to the folder with the do-files; in the unpacked zip it is <code>datamark-charts/do</code>. Then type, for example, <code>do event_study.do "folder with the .dta files"</code>.', '在 Stata 里用 <code>cd</code> 进入 do 文件所在的文件夹；解压后的 zip 里是 <code>datamark-charts/do</code>。然后输入例如 <code>do event_study.do "数据文件夹"</code>。')}</li>
+                <li>{T('After a few seconds to about three minutes the picture is in that same folder, here as <code>event_study.png</code> and <code>event_study.pdf</code>. To save it elsewhere, add an existing folder at the end: <code>do event_study.do "folder with the .dta files" "folder for the picture"</code>.', '几秒到三分钟左右，图就存在同一个文件夹里，这里是 <code>event_study.png</code> 和 <code>event_study.pdf</code>。想存到别处，在末尾加上一个已有的文件夹：<code>do event_study.do "数据文件夹" "图片文件夹"</code>。')}</li>
                 <li>{T("For your own data change the shaded lines, set <code>minn</code> to the smallest cell your project allows, and put your project's education table in place of <code>hfaudd_levels</code>. Whether a picture may leave the research server is for you and your project's rules to decide.", "换成自己的数据时，改加了底色的那几行，把 <code>minn</code> 设为项目允许的最小人数，并用项目自己的教育分类表替换 <code>hfaudd_levels</code>。图能不能带出研究服务器，由你和项目的规定决定。")}</li>
             </ol>
             <p class="note">{T("The templates use only commands that come with Stata and are written for version 15 or later. They were run in Stata 18 on Datamark quick 1.1.0, not in Stata 15 itself and not at Statistics Denmark.", "模板只用 Stata 自带的命令，按 Stata 15 及以后版本的语法编写。已在 Stata 18 中用 Datamark 快速版 1.1.0 运行过；没有在 Stata 15 本身，也没有在丹麦统计局运行过。")}</p>
@@ -1504,8 +1507,8 @@ def build_charts(zh=False):
     <section class="section" id="featured">
         <div class="container">
             <h2 class="section-title">{T(f"All {n_feat} featured charts", f"全部 {n_feat} 张上榜图表")}</h2>
-            <p class="blurb">{T(f"These are the yearly top ten lists of {y0} to {y1}, read by hand in a browser on {day}, and not the whole series. The lists rank by page views, not by quality. The charts belong to the AEA and the authors: we link to them, copy no picture, caption or code, and say in our own words how each one is drawn.",
-                                f"这里收录的是 {y0} 至 {y1} 年的年度十佳榜单，于 {day} 在浏览器里人工读取，并不是整个系列。榜单按网页浏览量排名，不代表质量。图表的权利属于 AEA 和作者：我们只给链接，不复制图片、图注或代码，每张图怎么画都用我们自己的话说明。")}</p>
+            <p class="blurb">{T(f"These are the AEA's yearly top ten lists of {years}, read by hand in a browser on {day}, and not the whole series. The lists rank by page views, not by quality. The charts belong to the AEA and the authors: we link to them, copy no picture, caption or code, and say in our own words how each one is drawn. A title leads to the paper, “chart at the AEA” to the published chart.",
+                                f"这里收录的是 AEA {years} 年的年度十佳榜单，于 {day} 在浏览器里人工读取，并不是整个系列。榜单按网页浏览量排名，不代表质量。图表的权利属于 AEA 和作者：我们只给链接，不复制图片、图注或代码，每张图怎么画都用我们自己的话说明。点标题打开论文，点“AEA 图表页”查看发表的原图。")}</p>
             <div class="ctl-row ch-filter" hidden>
                 <label>{T("Year", "年份")} <select id="ch-y"><option value="">{T("All", "全部")}</option>{"".join(f"<option>{y}</option>" for y in range(y1, y0 - 1, -1))}</select></label>
                 <label>{T("Type", "类型")} <select id="ch-k"><option value="">{T("All", "全部")}</option>{"".join(f'<option value="{s["slug"]}">{e(name(s["slug"]))}</option>' for g in CHARTS["groups"] for s in g["types"])}</select></label>
