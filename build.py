@@ -127,7 +127,7 @@ SB_NAME_NAV = "Datamark Sandbox"   # what the field guide calls it in its naviga
 NAV_MAIN = [("index.html", "Summary")]
 # Two themes: the people in the data (what the registers record) and the people who work on the data (the economists)
 NAV_GROUPS = [
-    ("Registers", [("lifecycle.html", "Life course"), ("survey.html", "Survey"), ("variables.html", "Variables"), ("definitions.html", "Definitions compared"), ("breaks.html", "What changed, and when"), ("samples.html", "Data & samples")]),
+    ("Registers", [("lifecycle.html", "Life course"), ("survey.html", "Survey"), ("variables.html", "Variables"), ("breaks.html", "What changed, and when"), ("samples.html", "Data & samples")]),
     ("Economists", [("papers.html", "Papers"), ("network.html", "Author network"), ("schools.html", "Places and fields"), ("publication.html", "Publication analysis"), ("ideas.html", "Ideas to work on")]),
 ]
 
@@ -165,8 +165,8 @@ def nav(active):
 # In this file its pages keep the names sandbox.html and teaching.html, and every link is written as if all pages lay side
 # by side; place() turns the links into the real ones when a page is written. The old addresses redirect (REDIRECTS).
 DM_DIR = "datamark"
-DM_PAGES = {"sandbox.html": "index.html", "download.html": "download.html", "files.html": "files.html", "code.html": "code.html", "review.html": "review.html", "teaching.html": "teaching.html"}
-DM_NAV = [("sandbox.html", "Overview"), ("download.html", "Download"), ("files.html", "The files"), ("code.html", "Against real code"), ("review.html", "Pre-upload review"), ("teaching.html", "Teaching")]
+DM_PAGES = {"sandbox.html": "index.html", "download.html": "download.html", "files.html": "files.html", "code.html": "code.html", "definitions.html": "definitions.html", "review.html": "review.html", "teaching.html": "teaching.html"}
+DM_NAV = [("sandbox.html", "Overview"), ("download.html", "Download"), ("files.html", "The files"), ("code.html", "Real code"), ("definitions.html", "Definitions"), ("review.html", "Review"), ("teaching.html", "Teaching")]
 
 
 def dm_nav(active):
@@ -1125,16 +1125,16 @@ def build_definitions(zh=False):
                 + '</p>\n                </div>\n            </details>\n')
         return out
 
-    out = head(T("Definitions compared | Beautiful Danish Data", "变量定义对照 | Beautiful Danish Data"),
+    out = head(f"{T('Definitions compared', '变量定义对照')} | {SB_NAME}",
                T(f'How papers on Danish register data build the same variable: {len(names)} concepts from earnings to parents\' education, with registers, variables, cut-offs, years, and the file and line in each replication package.',
-                 f"用丹麦登记数据的论文怎样构建同一个变量：从劳动收入到父母教育共 {len(names)} 个概念，列出登记库、变量、门槛、年份，以及复现包里的文件和行号。"), DV_PAGE)
-    out += nav(DV_PAGE).replace("    <header>", f'    <a class="dv-skip" href="#dvq">{T("Skip to the search box", "跳到搜索框")}</a>\n    <header>', 1)
+                 f"用丹麦登记数据的论文怎样构建同一个变量：从劳动收入到父母教育共 {len(names)} 个概念，列出登记库、变量、门槛、年份，以及复现包里的文件和行号。"), f"{DM_DIR}/{DV_PAGE}", site=SB_NAME, body="dm")
+    out += dm_nav(DV_PAGE).replace('    <header class="dm-head">', f'    <a class="dv-skip" href="#dvq">{T("Skip to the search box", "跳到搜索框")}</a>\n    <header class="dm-head">', 1) + '    <div class="dm-sections">\n'
     chips = "".join(f'<button type="button" class="chip" data-t="{dv_id(t["key"])}" aria-pressed="false">{e(t[L])}</button>' for t in DEFS["themes"])
     out += f"""    <section class="section intro dv-intro">
         <div class="container">
             <h2 class="section-title">{T("Definitions compared", "变量定义对照")}</h2>
-            <p>{T(f"Two papers can both say “employed” and mean different things. Here are {len(names)} variables and the ways papers build each, side by side, with names and codes back to about 1980; <a href='breaks.html'>what changed in the registers, and when</a>, has a page of its own. All counts are lower bounds, out of {n_pack} replication packages.",
-                  f"两篇论文都说“就业”，指的可能不是一回事。这里对照 {len(names)} 个变量：各有哪几种构建方法，1980 年前后以来名称和代码怎样变化；登记库本身<a href='breaks.html'>什么变了，何时变的</a>，另有一页。所有篇数都是下限，依据是 {n_pack} 个复现包。")}</p>
+            <p>{T(f"Two papers can both say “employed” and mean different things. Here are {len(names)} variables and the ways papers build each, side by side, with names and codes back to about 1980; <a href=\"breaks.html\">what changed in the registers, and when</a>, has a page of its own. All counts are lower bounds, out of {n_pack} replication packages.",
+                  f"两篇论文都说“就业”，指的可能不是一回事。这里对照 {len(names)} 个变量：各有哪几种构建方法，1980 年前后以来名称和代码怎样变化；登记库本身<a href=\"breaks.html\">什么变了，何时变的</a>，另有一页。所有篇数都是下限，依据是 {n_pack} 个复现包。")}</p>
             <input id="dvq" class="filter" type="search" placeholder="{T("Search: variable, register, paper, e.g. LOENMV, disposable, Kleven", "搜索变量、登记库或论文，如 LOENMV、可支配、Kleven")}" aria-label="{T("Search the definitions", "搜索变量定义")}" autocomplete="off">
             <div class="ctl-row cb-chips dv-chips"><span class="ctl-label">{T("Theme", "主题")}</span>{chips}<button type="button" class="chip ghost" id="dvall">{T("All", "全部")}</button></div>
             <details class="dv-help"><summary>{T("How to read this page", "怎样读这一页")}</summary>
@@ -1177,7 +1177,7 @@ def build_definitions(zh=False):
              "intro": T("the introduction", "说明"), "diff": T("what sets the ways apart", "做法差异"), "names": T("names over time", "名称的变迁"), "pit": T("pitfalls", "容易踩的坑"),
              "left": T("The search was cleared to show this concept.", "为显示这个概念，已清除搜索条件。"), "back": T("Back to the results", "回到搜索结果")}
     out += DV_JS.replace("@WORDS", json.dumps(words, ensure_ascii=False))
-    return out + FOOTER
+    return out + "    </div>\n" + DM_FOOTER
 
 
 def dv_links(group):
@@ -4253,8 +4253,8 @@ def build_zh(pages, datamark, put):
     if not tm:
         return 0
     (ROOT / "zh").mkdir(exist_ok=True)
-    if DV_PAGE in pages:
-        pages = {**pages, DV_PAGE: build_definitions(zh=True)}
+    if DV_PAGE in datamark:   # this page is built once in each language
+        datamark = {**datamark, DV_PAGE: build_definitions(zh=True)}
     for page, src in pages.items():
         (ROOT / "zh" / page).write_text(put(zh_page(page, src, tm, js), None, False))
     for page, src in datamark.items():
@@ -4278,7 +4278,7 @@ def sitemap(pages, with_zh):
     return out + "</urlset>\n"
 
 
-REDIRECTS = {"sandbox.html": DM_DIR + "/", "teaching.html": DM_DIR + "/teaching.html", "themes.html": "lifecycle.html", "codebook.html": "variables.html", "assistants.html": "publication.html#assistants", "acknowledgments.html": "publication.html#funding"}
+REDIRECTS = {"sandbox.html": DM_DIR + "/", "definitions.html": DM_DIR + "/definitions.html", "teaching.html": DM_DIR + "/teaching.html", "themes.html": "lifecycle.html", "codebook.html": "variables.html", "assistants.html": "publication.html#assistants", "acknowledgments.html": "publication.html#funding"}
 
 
 def redirect_page(target):
@@ -4299,10 +4299,10 @@ if __name__ == "__main__":
         built["network.html"] = build_network(); built["schools.html"] = build_schools()
     if PUB:
         built["publication.html"] = build_publication()
-    if DEFS:
-        built[DV_PAGE] = build_definitions()
     datamark = {**build_sandbox(), "review.html": build_review(), "teaching.html": build_teaching()} if SANDBOX else {}
-    relink, moved = dm_anchors(datamark) if datamark else ((lambda src, own: src), "")
+    relink, moved = dm_anchors(dict(datamark)) if datamark else ((lambda src, own: src), "")
+    if DEFS and datamark:
+        datamark[DV_PAGE] = build_definitions()
     put = lambda src, own, inside: place(relink(src, own).replace("<!--dm-moved-->\n", moved), inside)
     # "Papers per researcher" (build_productivity) is not published for now
     variables_workbook()

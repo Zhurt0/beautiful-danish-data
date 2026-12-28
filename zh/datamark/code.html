@@ -28,7 +28,7 @@
             <div class="head-right">
                 <p class="lang-switch"><a href="../../datamark/code.html" lang="en" hreflang="en">EN</a><span class="cur">中文</span></p>
                 <nav aria-label="页面">
-                    <ul><li><a href="./">概览</a></li><li><a href="download.html">下载</a></li><li><a href="files.html">文件内容</a></li><li><a href="code.html" class="active">与真实代码对照</a></li><li><a href="review.html">上传前复查</a></li><li><a href="teaching.html">教学</a></li><li class="dm-out"><a href="../index.html">Beautiful Danish Data</a></li></ul>
+                    <ul><li><a href="./">概览</a></li><li><a href="download.html">下载</a></li><li><a href="files.html">文件内容</a></li><li><a href="code.html" class="active">真实代码</a></li><li><a href="definitions.html">变量定义</a></li><li><a href="review.html">上传前复查</a></li><li><a href="teaching.html">教学</a></li><li class="dm-out"><a href="../index.html">Beautiful Danish Data</a></li></ul>
                 </nav>
             </div>
         </div>
@@ -38,7 +38,7 @@
         <div class="container">
             <h2 class="section-title">论文实际用到什么</h2>
             <p class="blurb">我们读了 <a href="../index.html">Beautiful Danish Data</a> 所收论文中 83 篇的复现代码，看它们加载哪些登记库、提到其中哪些变量；其中 58 篇提到了登记库的名称。沙盒下一步加什么由此决定。</p>
-            <p class="note">论文怎样用这些变量构建劳动收入、就业或父母教育，见<a href="../definitions.html">变量定义对照</a>。</p>
+            <p class="note">论文怎样用这些变量构建劳动收入、就业或父母教育，见<a href="definitions.html">变量定义对照</a>。</p>
             <details class="sb-more sb-rows">
                 <summary>逐个登记库来看</summary>
             <p class="blurb">每个变量如何存储也由这些代码决定，这样在这里写的代码拿到研究服务器上无需改动就能运行。代码对沙盒中的 92 个变量做过比较、类型转换或日期运算；其中 86 个在沙盒里的存储方式（文本、数值或日期）与代码的用法一致。<code>FAMILIE_ID</code>、<code>GF_NACE_DB07</code>、<code>HOVEDKNT</code>、<code>RESTOBL</code>、<code>TERMINER</code> 和 <code>UDD</code> 在不同论文里两种用法都有。Stata 文件使用小写变量名，文件名形如 <code>bef2008.dta</code>，这些代码里的 800 个 Stata 文件中有 769 个也是这样。代码会检验、但沙盒里从不出现的取值：<code>CIVST</code> 的 P、L、O；<code>TYPE_2008</code> 的 A。</p>
