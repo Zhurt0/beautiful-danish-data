@@ -191,6 +191,7 @@ def dm_nav(active):
 DM_FOOTER = f"""    <footer>
         <div class="container">
             <p>Datamark is made by <a href="{HOME}">Rentian Zhu</a>, Copenhagen Business School. It grew out of <a href="index.html">Beautiful Danish Data</a>, a field guide to economics published with Danish administrative data. The code is on <a href="https://github.com/Zhurt0/beautiful-danish-data/tree/main/sandbox" target="_blank" rel="noopener">GitHub</a>.</p>
+            <p>The names and codes follow <a href="https://www.dst.dk/en/Statistik/dokumentation/Times" target="_blank" rel="noopener">Statistics Denmark's documentation of its variables</a>, the choice of registers follows the replication packages of published papers, for example in the <a href="https://www.openicpsr.org/openicpsr/search/aea/studies" target="_blank" rel="noopener">AEA Data and Code Repository</a> and on <a href="https://dataverse.harvard.edu/" target="_blank" rel="noopener">Dataverse</a>, and the moments come mainly from <a href="https://www.statbank.dk" target="_blank" rel="noopener">StatBank Denmark</a>.</p>
             <p>AI tokens and funding were supported by Moira Daly and Anders Humlum.</p>
         </div>
     </footer>
@@ -2885,7 +2886,7 @@ def sb_bench():
 
 
 SB_NAME = "Datamark"   # the sandbox's own name, with a subtitle in English and in Danish
-SB_TAG = "Write locally. Test synthetically. Run at DST."   # the line under the name
+SB_TAG = "Code with agent. Test synthetically. Run at DST."   # the line under the name
 # The picture at the top: one person in ten a point of light on a sunflower spiral, in order of birth, so the oldest sit in
 # the middle and each year's newborns form the rim; with every person of the full version the disc would be solid. The
 # number under it counts everybody (data-n). The years play once; a click plays them again.
@@ -3442,7 +3443,7 @@ def build_sandbox():
             <div class="hero-text intro">
                 <h2 class="hero-title sb-name" translate="no"><em>{SB_NAME[:4]}</em>{SB_NAME[4:]}</h2>
                 <p class="sb-sub">{e(SB_TAG)}</p>
-                <p class="hero-lead"><b>Datamark is where the first version of your code gets written.</b> The real registers can only be opened on Statistics Denmark's research machines, so Datamark is {S['start']:,} made-up people, spread over all 98 Danish municipalities in proportion to the real population and living through {y0} to {y1}, written out in files with the real dataset names, variable names and codes. The names and codes follow <a href="https://www.dst.dk/en/Statistik/dokumentation/Times" target="_blank" rel="noopener">Statistics Denmark's documentation of its variables</a>, the choice of registers follows the replication packages of published papers, for example in the <a href="https://www.openicpsr.org/openicpsr/search/aea/studies" target="_blank" rel="noopener">AEA Data and Code Repository</a> and on <a href="https://dataverse.harvard.edu/" target="_blank" rel="noopener">Dataverse</a>, and the moments come mainly from <a href="https://www.statbank.dk" target="_blank" rel="noopener">StatBank Denmark</a>. Write and test your code here, on your own or with an AI assistant, then take the code to the research machine and run it on the real data.</p>
+                <p class="hero-lead"><b>Build and test Stata code with synthetic Danish registers before taking your code to Statistics Denmark</b> — on your own or with an AI coding agent. The real registers can only be opened on Statistics Denmark's research machines, so Datamark is {S['start']:,} made-up people, spread over all 98 Danish municipalities in proportion to the real population and living through {y0} to {y1}, written out in files with the real dataset names, variable names and codes.</p>
                 {dm_get()}
             </div>
             <div class="sb-town">
