@@ -1069,7 +1069,7 @@ body.dm header.dm-head { margin-bottom: 0; background: #fff; font-family: var(--
 body.dm header.dm-head h1 { font-family: "Heuristica", "Utopia", Georgia, serif; font-size: 1.7rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; line-height: 1.1; margin-top: 2px; }
 body.dm header.dm-head h1 a { color: var(--blue); }
 body.dm header.dm-head h1 em { font-style: normal; color: var(--navy); }
-body.dm header.dm-head nav li a { font-family: var(--cbs); font-size: 0.88rem; color: var(--navy); padding: 6px 7px; }
+body.dm header.dm-head nav li a { font-family: var(--cbs); font-size: 0.88rem; color: var(--navy); padding: 6px; }
 body.dm header.dm-head .brand { flex: 0 0 auto; }
 body.dm header.dm-head .eyebrow { white-space: nowrap; }
 body.dm header.dm-head nav li a:hover, body.dm header.dm-head nav li a.active { color: var(--blue); border-bottom-color: var(--blue); }
