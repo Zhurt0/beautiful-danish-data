@@ -1,0 +1,2932 @@
+{
+ "name": "Chart templates for Danish register data",
+ "made": "2026-12-28",
+ "read_first": "SKILL.md",
+ "page": "https://zhurt0.github.io/beautiful-danish-data/datamark/charts.html",
+ "base_url": "https://zhurt0.github.io/beautiful-danish-data/files/charts/",
+ "paths": "All file names are relative to base_url, the folder of this index. Every do-file needs do/_style.do beside it. datamark-charts.zip holds the index, the skill and all do-files, without the pictures.",
+ "tested": {
+  "stata": "Stata 18 SE under version 15. Not run in Stata 15 itself or at Statistics Denmark.",
+  "data": "Datamark quick 1.1.0, 10,000 made-up people",
+  "data_url": "https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.1.0/datamark-v1.1.0-10k-all-stata.zip",
+  "variables_file": "variables.dta in the same zip: register, variable, stored_as, label_dst, in_the_sandbox (meaning and codes)",
+  "variables": "https://zhurt0.github.io/beautiful-danish-data/datamark/files.html"
+ },
+ "run": {
+  "picture_name": "st_export in the last line of each do-file. Change it when you adapt a template, or the new picture replaces the old one",
+  "interactive": "cd \"folder with the do-files\", then: do <slug>.do \"folder with the .dta files\" [\"folder for the picture\"]",
+  "batch": "stata -b drops the quotes round a path with a space. Write the do line into a small do-file and run that. Read the log: Stata's exit code does not show an error."
+ },
+ "common_globals": {
+  "data": "first argument: folder with the registers",
+  "out": "second argument, optional: folder for the picture",
+  "minn": "fewest people behind a point; set it to your project's rule (synthetic and labelled_scatter: minpop, per place)"
+ },
+ "coverage": "The examples are the 60 charts in the American Economic Association's yearly top ten lists, 2021 to 2026, read by hand in a browser. Not the whole series. The lists rank by page views, not by quality.",
+ "rights": "The charts, captions and packages belong to the AEA and the authors. Follow the links; do not copy or redraw an image, and do not copy code from a package. The packages were found by title and not opened.",
+ "types": [
+  {
+   "slug": "event_study",
+   "name": "Event study with intervals",
+   "question": "Did the outcome move after the event, and was it flat before?",
+   "use_when": "Units are treated at a known date and you have several periods on both sides.",
+   "do_not_use_when": "Few periods before the event, or many units treated at different dates with a plain two-way fixed effects model behind the dots. Say which estimator you used.",
+   "design_advice": [
+    "Mark the base period: a dot at zero with no interval.",
+    "Put the event line between the last untreated and the first treated period.",
+    "Two or three groups: shift them sideways a little, and change marker shape as well as colour.",
+    "Print the joint test of the years before, or the average effect, in an empty corner.",
+    "Pool far-away years in one end bin and say so on the axis."
+   ],
+   "template": true,
+   "do_file": "do/event_study.do",
+   "picture": "png/event_study.png",
+   "example": "Yearly wages of women around the birth of the first child.",
+   "data_shape": "One row per person and year. A date of the event. Several years before and after it. People without the event (yet).",
+   "method": "Births in different years are not thrown into one two-way fixed effects regression. Each year of birth gets its own comparison group: women born in the same year who have no child until the window has closed. Both sides come from BEF, 31 December of the event year. The groups are stacked, with weights that give both sides the same mix of ages.",
+   "how_to_read": "Each dot: the change since the year before the event, for mothers minus the comparison group. Bars: 95% intervals, standard errors clustered by person.",
+   "careful": "The comparison group is chosen by what happens later (no child in the window). Say so in the paper. A child that is not in FTBARN is not seen: its parent counts as childless.",
+   "optional_user_commands": "User commands that do parts of this: reghdfe, coefplot.",
+   "registers": [
+    "BEF",
+    "FTBARN",
+    "IND"
+   ],
+   "registers_text": "BEF (everybody, age and sex), FTBARN (children and their parents), IND (income)",
+   "needs_datamark": "1.1.0 or later (FTBARN)",
+   "datamark_can_show": "Form only in the quick version. It has no planted effect, but a rule that lowers wages after a birth.",
+   "globals_to_change": [
+    {
+     "name": "people",
+     "example": "bef",
+     "note": "yearly files: pnr koen foed_dag"
+    },
+    {
+     "name": "child",
+     "example": "ftbarn2025",
+     "note": "register of children: foed_dag mor1 far1"
+    },
+    {
+     "name": "income",
+     "example": "ind",
+     "note": "yearly files: ind2008.dta, ind2009.dta ..."
+    },
+    {
+     "name": "y",
+     "example": "loenmv_13",
+     "note": "the outcome"
+    },
+    {
+     "name": "scale",
+     "example": "1000",
+     "note": "divide the outcome by this"
+    },
+    {
+     "name": "sex",
+     "example": "2",
+     "note": "whose event: 2 mothers, 1 fathers"
+    },
+    {
+     "name": "first",
+     "example": "2013",
+     "note": "first and last year of the event"
+    },
+    {
+     "name": "last",
+     "example": "2019"
+    },
+    {
+     "name": "pre",
+     "example": "5",
+     "note": "years before and after in the window"
+    },
+    {
+     "name": "post",
+     "example": "6"
+    },
+    {
+     "name": "agemin",
+     "example": "20",
+     "note": "age in the year of the event"
+    },
+    {
+     "name": "agemax",
+     "example": "40"
+    },
+    {
+     "name": "perone",
+     "example": "20",
+     "note": "at most so many comparisons per mother"
+    },
+    {
+     "name": "minn",
+     "example": "5",
+     "note": "fewest people behind a dot"
+    },
+    {
+     "name": "title",
+     "example": "Wages around the first birth"
+    },
+    {
+     "name": "ytitle",
+     "example": "Change since the year before the birth, 1,000 kroner"
+    },
+    {
+     "name": "xtitle",
+     "example": "Years since the birth of the first child"
+    }
+   ],
+   "also_edit": "For another event: section 2, so that it gives pnr and event (the year). The comparison group is chosen in section 3.",
+   "featured_examples": [
+    {
+     "list_year": 2026,
+     "rank": 1,
+     "aea_page": "https://www.aeaweb.org/research/chart/health-shocks-prompt-crime",
+     "paper": "Breaking Bad: How Health Shocks Prompt Crime",
+     "authors": [
+      "Steffen Andersen",
+      "Elin Colmsjö",
+      "Gianpaolo Parise",
+      "Kim Peijnenburg"
+     ],
+     "journal": "American Economic Journal: Applied Economics",
+     "year": 2026,
+     "doi": "https://doi.org/10.1257/app.20220769",
+     "design_in_our_words": "Years since diagnosis on x (6 before to 10 after, with earlier years pooled in one marked bin), change in the chance of a crime on y. Hollow circles with capped intervals, not joined. Dashed lines at zero and at the event. The average effect, also as a share of the mean, is printed in an empty corner.",
+     "replication_package": [
+      "https://doi.org/10.3886/E198861"
+     ]
+    },
+    {
+     "list_year": 2026,
+     "rank": 3,
+     "aea_page": "https://www.aeaweb.org/research/chart/government-decentralizing-development-brazil",
+     "paper": "Decentralizing Development: The Economic Impacts of Government Splits",
+     "authors": [
+      "Ricardo Dahis",
+      "Christiane Szerman"
+     ],
+     "journal": "American Economic Journal: Applied Economics",
+     "year": 2026,
+     "doi": "https://doi.org/10.1257/app.20240009",
+     "design_in_our_words": "Years from 4 before to 15 after on x, coefficient for log night light on y. Three groups set slightly apart at each year, each with its own colour and marker shape, capped intervals, one vertical line before the event.",
+     "replication_package": [
+      "https://doi.org/10.3886/E209961"
+     ]
+    },
+    {
+     "list_year": 2026,
+     "rank": 10,
+     "aea_page": "https://www.aeaweb.org/research/chart/unions-wage-higher-education",
+     "paper": "The Impact of Unions on the Wage Distribution: Evidence from Higher Education",
+     "authors": [
+      "Michael Baker",
+      "Yosh Halberstam",
+      "Kory Kroft",
+      "Alexandre Mas",
+      "Derek Messacar"
+     ],
+     "journal": "American Economic Review: Insights",
+     "year": 2026,
+     "doi": "https://doi.org/10.1257/aeri.20240722",
+     "design_in_our_words": "Year relative to the event on x, log salary on y. One panel for the average above two panels that split it, by period and by percentile of salary. Dots with intervals, groups set slightly apart, dashed line just before the first treated year.",
+     "replication_package": [
+      "https://doi.org/10.3886/E234261"
+     ]
+    },
+    {
+     "list_year": 2025,
+     "rank": 4,
+     "aea_page": "https://www.aeaweb.org/research/chart/regulating-conglomerates-energy-china",
+     "paper": "Regulating Conglomerates: Evidence from an Energy Conservation Program in China",
+     "authors": [
+      "Qiaoyi Chen",
+      "Zhao Chen",
+      "Zhikuo Liu",
+      "Juan Carlos Suárez Serrato",
+      "Daniel Yi Xu"
+     ],
+     "journal": "American Economic Review",
+     "year": 2025,
+     "doi": "https://doi.org/10.1257/aer.20211455",
+     "design_in_our_words": "Calendar years on x. Two by two panels: for each of two outcomes the coefficients with intervals on the left and the group averages behind them on the right. A vertical line marks the last year before the policy, where both groups also meet.",
+     "replication_package": [
+      "https://doi.org/10.3886/E196012"
+     ]
+    },
+    {
+     "list_year": 2025,
+     "rank": 6,
+     "aea_page": "https://www.aeaweb.org/research/chart/pay-transparency-gender-equality",
+     "paper": "Pay Transparency and Gender Equality",
+     "authors": [
+      "Jack Blundell",
+      "Emma Duchini",
+      "Ştefania Simion",
+      "Arthur Turrell"
+     ],
+     "journal": "American Economic Journal: Economic Policy",
+     "year": 2025,
+     "doi": "https://doi.org/10.1257/pol.20220766",
+     "design_in_our_words": "Calendar years on x, coefficient on y. The gap on top, men and women below, all with one scale. Each dot has a 90 and a 95 percent interval drawn over each other in two shades. Dashed line between the last untreated and the first treated year.",
+     "replication_package": [
+      "https://doi.org/10.3886/E194342"
+     ]
+    },
+    {
+     "list_year": 2024,
+     "rank": 1,
+     "aea_page": "https://www.aeaweb.org/research/charts/public-library-returns-investment",
+     "paper": "The Returns to Public Library Investment",
+     "authors": [
+      "Gregory Gilpin",
+      "Ezra Karger",
+      "Peter Nencka"
+     ],
+     "journal": "American Economic Journal: Economic Policy",
+     "year": 2024,
+     "doi": "https://doi.org/10.1257/pol.20210300",
+     "design_in_our_words": "Seven years before to seven after on x, reading score effect on y. Dark dots joined by a line, grey capped intervals, dashed line between year -1 and year 0, dotted zero line.",
+     "replication_package": [
+      "https://doi.org/10.3886/E190961"
+     ]
+    },
+    {
+     "list_year": 2024,
+     "rank": 3,
+     "aea_page": "https://www.aeaweb.org/research/charts/mandatory-retirement-judges-us",
+     "paper": "Mandatory Retirement for Judges Improved the Performance of US State Supreme Courts",
+     "authors": [
+      "Elliott Ash",
+      "W. Bentley MacLeod"
+     ],
+     "journal": "American Economic Journal: Economic Policy",
+     "year": 2024,
+     "doi": "https://doi.org/10.1257/pol.20210667",
+     "design_in_our_words": "Eight years before to eight after the reform on x, effect on a log outcome on y. Dots with plain spikes, not joined. Two joint tests are printed, one above the years before and one above the years after.",
+     "replication_package": [
+      "https://doi.org/10.3886/E185261"
+     ]
+    },
+    {
+     "list_year": 2024,
+     "rank": 9,
+     "aea_page": "https://www.aeaweb.org/research/charts/keystone-species-collapse-india",
+     "paper": "The Social Costs of Keystone Species Collapse: Evidence from the Decline of Vultures in India",
+     "authors": [
+      "Eyal Frank",
+      "Anant Sudarshan"
+     ],
+     "journal": "American Economic Review",
+     "year": 2024,
+     "doi": "https://doi.org/10.1257/aer.20230016",
+     "design_in_our_words": "Calendar years on x, effect on the death rate on y. White circles joined by a line, plain spikes, coloured zero line. Two notes with arrows date the cause and the first reports of it.",
+     "replication_package": [
+      "https://doi.org/10.3886/E196461"
+     ]
+    },
+    {
+     "list_year": 2024,
+     "rank": 10,
+     "aea_page": "https://www.aeaweb.org/research/charts/organized-crime-economic-growth",
+     "paper": "Organized Crime and Economic Growth: Evidence from Municipalities Infiltrated by the Mafia",
+     "authors": [
+      "Alessandra Fenizia",
+      "Raffaele Saggio"
+     ],
+     "journal": "American Economic Review",
+     "year": 2024,
+     "doi": "https://doi.org/10.1257/aer.20221687",
+     "design_in_our_words": "Five years before to nine after on x. Two by two panels, one per outcome, with one legend under all of them. Two groups with their own colour, marker and line pattern, so the second group, with the same event for another reason, works as a check in every panel.",
+     "replication_package": [
+      "https://doi.org/10.3886/E197843"
+     ]
+    },
+    {
+     "list_year": 2023,
+     "rank": 3,
+     "aea_page": "https://www.aeaweb.org/research/charts/early-childhood-education-adult-criminality",
+     "paper": "The Effect of Early Childhood Education on Adult Criminality: Evidence from the 1960s through 1990s",
+     "authors": [
+      "John Anders",
+      "Andrew C. Barr",
+      "Alexander A. Smith"
+     ],
+     "journal": "American Economic Journal: Economic Policy",
+     "year": 2023,
+     "doi": "https://doi.org/10.1257/pol.20200660",
+     "design_in_our_words": "Years relative to the start of the programme on x, difference in the chance of a conviction on y. Two groups set slightly apart, black circles and red squares, intervals in a paler shade for the comparison group.",
+     "replication_package": [
+      "https://doi.org/10.3886/E140241"
+     ]
+    },
+    {
+     "list_year": 2023,
+     "rank": 5,
+     "aea_page": "https://www.aeaweb.org/research/charts/gender-gap-schmoozing-southeast-asia",
+     "paper": "The Old Boys’ Club: Schmoozing and the Gender Gap",
+     "authors": [
+      "Zoë Cullen",
+      "Ricardo Perez-Truglia"
+     ],
+     "journal": "American Economic Review",
+     "year": 2023,
+     "doi": "https://doi.org/10.1257/aer.20210863",
+     "design_in_our_words": "Quarters around a change of manager (-10 to 10) on x, pay grade on y. Two panels for two directions of the change, men and women set apart in each by colour and marker, capped intervals.",
+     "replication_package": [
+      "https://doi.org/10.3886/E182243"
+     ]
+    },
+    {
+     "list_year": 2021,
+     "rank": 1,
+     "aea_page": "https://www.aeaweb.org/research/charts/childhood-insurance-medicaid-adult-health",
+     "paper": "The Long-Run Effects of Childhood Insurance Coverage: Medicaid Implementation, Adult Health, and Labor Market Outcomes",
+     "authors": [
+      "Andrew Goodman-Bacon"
+     ],
+     "journal": "American Economic Review",
+     "year": 2021,
+     "doi": "https://doi.org/10.1257/aer.20171671",
+     "design_in_our_words": "Birth year relative to the start of the programme on x, effect on y. Two outcomes on one plot, grey filled and white circles, with dotted and dashed lines for intervals. Boxes with arrows give the trend breaks. Rich but dense.",
+     "replication_package": [
+      "https://doi.org/10.3886/E130328",
+      "https://doi.org/10.3886/E127621"
+     ]
+    },
+    {
+     "list_year": 2021,
+     "rank": 9,
+     "aea_page": "https://www.aeaweb.org/research/charts/copyright-protections-scientific-innovation",
+     "paper": "Effects of Copyrights on Science: Evidence from the WWII Book Republication Program",
+     "authors": [
+      "Barbara Biasi",
+      "Petra Moser"
+     ],
+     "journal": "American Economic Journal: Microeconomics",
+     "year": 2021,
+     "doi": "https://doi.org/10.1257/mic.20190113",
+     "design_in_our_words": "Calendar years in steps of two on x, coefficient on y. Black joined dots in a dark grey band with an outline, dotted lines at zero and just after the base year.",
+     "replication_package": [
+      "https://doi.org/10.3886/E118468"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "effect_path",
+   "name": "Effect by age or time since treatment",
+   "question": "How does an effect grow or fade, when there is no period before to show?",
+   "use_when": "Trials, programmes and exposure by year: one estimate for each age or year since the start.",
+   "do_not_use_when": "If you do have years before, show them: use the event study.",
+   "design_advice": [
+    "Same scale in all panels, so programmes can be compared.",
+    "A pale band suits many joined points; capped bars suit three or four.",
+    "If treatment ends, mark the end as well as the start."
+   ],
+   "template": true,
+   "do_file": "do/effect_path.do",
+   "picture": "png/effect_path.png",
+   "example": "Personal income of people with a higher education minus that of people with a vocational education, at each age.",
+   "data_shape": "One row per person and year, two groups, and a clock: age, or years since a programme started.",
+   "method": "One regression per panel: income on age, on age times group and on calendar year. Standard errors clustered by person.",
+   "how_to_read": "The line is the gap at each age, the band its 95% interval. Both panels have one scale, so they can be compared.",
+   "careful": "Here it is a gap and not an effect: nobody drew lots for education. With a trial, put the treatment in \"high\" and the years since the start in \"clock\"; the rest stays the same. If you have years before the start, use event_study.do.",
+   "optional_user_commands": "reghdfe is faster with many fixed effects; coefplot draws the points.",
+   "registers": [
+    "IND",
+    "BEF",
+    "UDDA"
+   ],
+   "registers_text": "IND (income), BEF (age and sex), UDDA (education)",
+   "needs_datamark": "tested on 1.1.0",
+   "datamark_can_show": "A gap by age only. Datamark holds no trial.",
+   "globals_to_change": [
+    {
+     "name": "income",
+     "example": "ind",
+     "note": "yearly files: ind2008.dta ..."
+    },
+    {
+     "name": "people",
+     "example": "bef",
+     "note": "yearly files: pnr koen alder"
+    },
+    {
+     "name": "educ",
+     "example": "udda",
+     "note": "yearly files: pnr hfaudd"
+    },
+    {
+     "name": "levels",
+     "example": "hfaudd_levels",
+     "note": "education code to level, see st_educ in _style.do"
+    },
+    {
+     "name": "y",
+     "example": "perindkialt_13",
+     "note": "the outcome"
+    },
+    {
+     "name": "scale",
+     "example": "1000",
+     "note": "divide the outcome by this"
+    },
+    {
+     "name": "first",
+     "example": "2016",
+     "note": "calendar years to pool"
+    },
+    {
+     "name": "last",
+     "example": "2025"
+    },
+    {
+     "name": "agemin",
+     "example": "24"
+    },
+    {
+     "name": "agemax",
+     "example": "60"
+    },
+    {
+     "name": "minn",
+     "example": "5",
+     "note": "fewest people behind a point"
+    },
+    {
+     "name": "title",
+     "example": "Higher minus vocational education: personal income by age"
+    },
+    {
+     "name": "ytitle",
+     "example": "Gap in 1,000 kroner a year"
+    },
+    {
+     "name": "xtitle",
+     "example": "Age"
+    }
+   ],
+   "also_edit": "Section 2: high (who is compared) and clock (age, or years since the start).",
+   "featured_examples": [
+    {
+     "list_year": 2026,
+     "rank": 7,
+     "aea_page": "https://www.aeaweb.org/research/chart/gender-biased-technological-change",
+     "paper": "Gender-Biased Technological Change: Milking Machines and the Exodus of Women from Farming",
+     "authors": [
+      "Philipp Ager",
+      "Marc Goñi",
+      "Kjell G. Salvanes"
+     ],
+     "journal": "American Economic Review",
+     "year": 2026,
+     "doi": "https://doi.org/10.1257/aer.20240167",
+     "design_in_our_words": "Years of exposure (1 to 25) on x, estimate on y. Two panels with the same scale: the effect on women, and women minus men. Triangles joined by a line, thin pale interval spikes, dashed zero line.",
+     "replication_package": [
+      "https://doi.org/10.3886/E235542"
+     ]
+    },
+    {
+     "list_year": 2025,
+     "rank": 8,
+     "aea_page": "https://www.aeaweb.org/research/chart/career-guidance-financial-aid",
+     "paper": "The Long-Term Effects of Career Guidance in High School and Student Financial Aid: Evidence from a Randomized Experiment",
+     "authors": [
+      "Laetitia Renée"
+     ],
+     "journal": "American Economic Journal: Applied Economics",
+     "year": 2025,
+     "doi": "https://doi.org/10.1257/app.20230342",
+     "design_in_our_words": "Age 18 to 29 on x, effect on yearly labour income on y. Four panels on one scale, one per programme and sample. Joined black dots in a light grey band, thin zero line.",
+     "replication_package": [
+      "https://doi.org/10.3886/E197802"
+     ]
+    },
+    {
+     "list_year": 2024,
+     "rank": 8,
+     "aea_page": "https://www.aeaweb.org/research/charts/cash-transfer-conflict-niger",
+     "paper": "Cash and Conflict: Large-Scale Experimental Evidence from Niger",
+     "authors": [
+      "Patrick Premand",
+      "Dominic Rohner"
+     ],
+     "journal": "American Economic Review: Insights",
+     "year": 2024,
+     "doi": "https://doi.org/10.1257/aeri.20230069",
+     "design_in_our_words": "Four years since the first payment on x, effect on y. Two panels above each other for two ways to choose the comparison. Dots with capped intervals, zero line, and dashed lines with text where payments start and stop.",
+     "replication_package": [
+      "https://doi.org/10.3886/E192721"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "event_lines",
+   "name": "Paths around an event, several groups",
+   "question": "Do groups or places take different paths after the same kind of event?",
+   "use_when": "The comparison between groups is the message and the event is the same for all.",
+   "do_not_use_when": "When the reader must judge each line's precision. With more than about seven lines, grey out all but one.",
+   "design_advice": [
+    "Set every line to zero or 100 in the same base period.",
+    "Many lines: thin grey for all, one strong colour, black for the average.",
+    "Two questions, two signals: colour for sex, filled or hollow marker for the other split.",
+    "Print the long-run number with its standard error on the plot."
+   ],
+   "template": true,
+   "do_file": "do/event_lines.do",
+   "picture": "png/event_lines.png",
+   "example": "Wages around the first birth: mothers in three education groups, and all fathers in grey to compare.",
+   "data_shape": "One row per person and year, a date of the event, a group that is fixed before the event.",
+   "method": "Raw means. Each wage is first divided by the mean wage of people aged 25 to 54 in the same year, which takes out prices and general growth. Then each line is set to 100 in the year before the event. The same people stand behind every point.",
+   "how_to_read": "How far a line falls, and if it comes back to 100. Lines may differ before the event too: look there first.",
+   "careful": "Raw paths also hold what comes with age. For an effect with a comparison group and intervals use event_study.do.",
+   "optional_user_commands": "None needed.",
+   "registers": [
+    "FTBARN",
+    "IND",
+    "UDDA",
+    "BEF"
+   ],
+   "registers_text": "FTBARN (children and their parents), IND (income), UDDA (education), BEF (age)",
+   "needs_datamark": "1.1.0 or later (FTBARN)",
+   "datamark_can_show": "Form only. The shape is no finding.",
+   "globals_to_change": [
+    {
+     "name": "child",
+     "example": "ftbarn2025",
+     "note": "register of children: pnr foed_dag koen mor1 far1"
+    },
+    {
+     "name": "income",
+     "example": "ind",
+     "note": "yearly files: ind2008.dta ..."
+    },
+    {
+     "name": "people",
+     "example": "bef",
+     "note": "yearly files: pnr alder"
+    },
+    {
+     "name": "educ",
+     "example": "udda",
+     "note": "yearly files: pnr hfaudd"
+    },
+    {
+     "name": "levels",
+     "example": "hfaudd_levels",
+     "note": "education code to level, see st_educ in _style.do"
+    },
+    {
+     "name": "y",
+     "example": "loenmv_13",
+     "note": "the outcome"
+    },
+    {
+     "name": "first",
+     "example": "2012",
+     "note": "first and last year of the event"
+    },
+    {
+     "name": "last",
+     "example": "2020"
+    },
+    {
+     "name": "pre",
+     "example": "4",
+     "note": "years before and after in the window"
+    },
+    {
+     "name": "post",
+     "example": "5"
+    },
+    {
+     "name": "minn",
+     "example": "5",
+     "note": "fewest people behind a point"
+    },
+    {
+     "name": "title",
+     "example": "Wages around the first birth, by education of the mother"
+    },
+    {
+     "name": "ytitle",
+     "example": "Wage relative to all aged 25 to 54, year before the birth = 100"
+    },
+    {
+     "name": "xtitle",
+     "example": "Years since the birth of the first child"
+    }
+   ],
+   "also_edit": "Section 3: the groups, numbered from 1; they must be fixed before the event. Section 4: the number of groups in the check (4). Section 5: the names, the loop over the coloured groups (1/3) and the grey line (group 4). For mothers against fathers only: two groups, no grey line.",
+   "featured_examples": [
+    {
+     "list_year": 2024,
+     "rank": 6,
+     "aea_page": "https://www.aeaweb.org/research/charts/depressions-gold-standard-recovery",
+     "paper": "The Ends of 27 Big Depressions",
+     "authors": [
+      "Martin Ellison",
+      "Sang Seok Lee",
+      "Kevin Hjortshøj O’Rourke"
+     ],
+     "journal": "American Economic Review",
+     "year": 2024,
+     "doi": "https://doi.org/10.1257/aer.20221479",
+     "design_in_our_words": "Months from the event on x, index with 100 at the event on y. Two panels. Every country is a thin grey line, one country is red and thick, the average is black. A thin vertical line at the event.",
+     "replication_package": [
+      "https://doi.org/10.3886/E191743"
+     ]
+    },
+    {
+     "list_year": 2023,
+     "rank": 2,
+     "aea_page": "https://www.aeaweb.org/research/charts/job-loss-across-countries",
+     "paper": "The Unequal Consequences of Job Loss across Countries",
+     "authors": [
+      "Antoine Bertheau",
+      "Edoardo Maria Acabbi",
+      "Cristina Barceló",
+      "Andreas Gulyas",
+      "Stefano Lombardi",
+      "Raffaele Saggio"
+     ],
+     "journal": "American Economic Review: Insights",
+     "year": 2023,
+     "doi": "https://doi.org/10.1257/aeri.20220006",
+     "design_in_our_words": "Years around job loss (-5 to 5) on x, percent change against the year before on y. Earnings above, employment below. Seven countries as joined markers in different colours without intervals; one legend.",
+     "replication_package": [
+      "https://doi.org/10.3886/E172381"
+     ]
+    },
+    {
+     "list_year": 2021,
+     "rank": 10,
+     "aea_page": "https://www.aeaweb.org/research/charts/child-penalties-biological-adoptive-families",
+     "paper": "Does Biology Drive Child Penalties? Evidence from Biological and Adoptive Families",
+     "authors": [
+      "Henrik Kleven",
+      "Camille Landais",
+      "Jakob Egholt Søgaard"
+     ],
+     "journal": "American Economic Review: Insights",
+     "year": 2021,
+     "doi": "https://doi.org/10.1257/aeri.20200260",
+     "design_in_our_words": "Years around the first child (-5 to 10) on x, percent effect on earnings on y. Colour tells men from women, filled or hollow markers tell the two kinds of family. Pale bands. The long-run penalties with standard errors are printed in the corner and the event is named on the plot.",
+     "replication_package": [
+      "https://doi.org/10.3886/E120831"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "series_shock",
+   "name": "Series around a dated shock",
+   "question": "What did the raw numbers do when the shock hit?",
+   "use_when": "The date is known, data are monthly or weekly, and the jump can be seen without a model.",
+   "do_not_use_when": "Slow changes or several shocks at once. The picture alone is not a causal estimate.",
+   "design_advice": [
+    "Write the name of the event on its line.",
+    "For a policy with a start and an end, use a grey block and not two lines.",
+    "Noisy months: dots for the raw values, a smooth line on top.",
+    "Break the line where data are left out.",
+    "Two y axes are hard to read; two panels are safer."
+   ],
+   "template": true,
+   "do_file": "do/series_shock.do",
+   "picture": "png/series_shock.png",
+   "example": "Prescriptions per day for diabetes medicine (ATC A10B, which also holds the newer weight-loss injections) and, to compare, cholesterol medicine (C10A), before and after January 2023.",
+   "data_shape": "One row per event (a prescription, a job, a visit) with its date, and the date of the shock.",
+   "method": "Counts per month, per day of the month and per person, as a percent of the average of the $before months before. One straight line on each side, by newey: its standard errors allow a month to depend on the $lags months before it.",
+   "how_to_read": "Dots are the months. The step between the two lines is the message; the other series shows what a normal month does.",
+   "careful": "Datamark takes the yearly numbers from published tables, so a change between two years falls on 1 January there. In the real register the change comes on its own date. A picture of two series is not yet a causal estimate.",
+   "optional_user_commands": "None needed. lowess gives a curved line on each side.",
+   "registers": [
+    "LMDB",
+    "BEF"
+   ],
+   "registers_text": "LMDB (prescriptions), BEF (number of people)",
+   "needs_datamark": "tested on 1.1.0",
+   "datamark_can_show": "Form only. The shape is no finding.",
+   "globals_to_change": [
+    {
+     "name": "events",
+     "example": "lmdb",
+     "note": "yearly files with one row per event: pnr eksd atc3"
+    },
+    {
+     "name": "people",
+     "example": "bef",
+     "note": "yearly files, one row per person on 31 December"
+    },
+    {
+     "name": "date",
+     "example": "eksd",
+     "note": "date of the event"
+    },
+    {
+     "name": "code",
+     "example": "atc3",
+     "note": "variable that tells the two series apart"
+    },
+    {
+     "name": "code1",
+     "example": "A10B",
+     "note": "the series that should react"
+    },
+    {
+     "name": "code2",
+     "example": "C10A",
+     "note": "the series to compare with"
+    },
+    {
+     "name": "name1",
+     "example": "Diabetes medicine (A10B)"
+    },
+    {
+     "name": "name2",
+     "example": "Cholesterol medicine (C10A)"
+    },
+    {
+     "name": "shock",
+     "example": "2023m1",
+     "note": "first month after the shock"
+    },
+    {
+     "name": "sname",
+     "example": "January 2023",
+     "note": "its name on the picture"
+    },
+    {
+     "name": "before",
+     "example": "24",
+     "note": "months before and after"
+    },
+    {
+     "name": "after",
+     "example": "24"
+    },
+    {
+     "name": "lags",
+     "example": "3",
+     "note": "months that may hang together, for the standard errors"
+    },
+    {
+     "name": "minn",
+     "example": "5",
+     "note": "fewest people behind a dot"
+    },
+    {
+     "name": "title",
+     "example": "Prescriptions around a date"
+    },
+    {
+     "name": "ytitle",
+     "example": "Prescriptions per day and person, average before = 100"
+    }
+   ],
+   "also_edit": "Nothing, if the two series are codes of one variable.",
+   "featured_examples": [
+    {
+     "list_year": 2026,
+     "rank": 6,
+     "aea_page": "https://www.aeaweb.org/research/chart/work-from-home-disability",
+     "paper": "Work from Home and Disability Employment",
+     "authors": [
+      "Nicholas Bloom",
+      "Gordon B. Dahl",
+      "Dan-Olof Rooth"
+     ],
+     "journal": "American Economic Review: Insights",
+     "year": 2026,
+     "doi": "https://doi.org/10.1257/aeri.20240538",
+     "design_in_our_words": "Months on x, change since the start on y. Two panels side by side: two groups in the first, three labour market states in the second. Solid, dashed and dotted lines as well as colour, light horizontal grid. The drop dates itself, so no event line is drawn.",
+     "replication_package": [
+      "https://doi.org/10.3886/E228047"
+     ]
+    },
+    {
+     "list_year": 2025,
+     "rank": 2,
+     "aea_page": "https://www.aeaweb.org/research/chart/community-engagement-law-enforcement",
+     "paper": "Community Engagement with Law Enforcement after High-Profile Acts of Police Violence",
+     "authors": [
+      "Desmond Ang",
+      "Panka Bencsik",
+      "Jesse Bruhn",
+      "Ellora Derenoncourt"
+     ],
+     "journal": "American Economic Review: Insights",
+     "year": 2025,
+     "doi": "https://doi.org/10.1257/aeri.20230572",
+     "design_in_our_words": "Weeks of one year on x. The upper panel shows a ratio as unjoined dots, the lower one its two parts as lines on two y axes. Three vertical lines in different patterns carry their own dates and names. Lines are named on the plot.",
+     "replication_package": [
+      "https://doi.org/10.3886/E203321"
+     ]
+    },
+    {
+     "list_year": 2025,
+     "rank": 5,
+     "aea_page": "https://www.aeaweb.org/research/chart/unemployment-benefit-extensions-2014",
+     "paper": "The Impact of Unemployment Benefit Extensions on Employment: The 2014 Employment Miracle?",
+     "authors": [
+      "Marcus Hagedorn",
+      "Iourii Manovskii",
+      "Kurt Mitman"
+     ],
+     "journal": "American Economic Journal: Macroeconomics",
+     "year": 2025,
+     "doi": "https://doi.org/10.1257/mac.20200239",
+     "design_in_our_words": "Quarters on x, difference between areas on y, set to zero at the event. Two panels, one per outcome. Dots with one straight line fitted before and one after the dashed event line, so the break in trend is the message.",
+     "replication_package": [
+      "https://doi.org/10.3886/E205681"
+     ]
+    },
+    {
+     "list_year": 2024,
+     "rank": 4,
+     "aea_page": "https://www.aeaweb.org/research/charts/job-finding-unemployment-benefits",
+     "paper": "Spending and Job-Finding Impacts of Expanded Unemployment Benefits: Evidence from Administrative Micro Data",
+     "authors": [
+      "Peter Ganong",
+      "Fiona Greig",
+      "Pascal Noel",
+      "Daniel M. Sullivan",
+      "Joseph Vavra"
+     ],
+     "journal": "American Economic Review",
+     "year": 2024,
+     "doi": "https://doi.org/10.1257/aer.20220973",
+     "design_in_our_words": "Weeks on x, exit rate in percent on y from zero. One line with markers. Grey blocks cover the two periods when the supplement was paid and carry their own text; the line is broken where data are left out.",
+     "replication_package": [
+      "https://doi.org/10.3886/E198945"
+     ]
+    },
+    {
+     "list_year": 2022,
+     "rank": 2,
+     "aea_page": "https://www.aeaweb.org/research/charts/inflation-expected-realized-history",
+     "paper": "Expected and Realized Inflation in Historical Perspective",
+     "authors": [
+      "Carola Binder",
+      "Rupal Kamdar"
+     ],
+     "journal": "Journal of Economic Perspectives",
+     "year": 2022,
+     "doi": "https://doi.org/10.1257/jep.36.3.131",
+     "design_in_our_words": "Months on x, percent on y. Actual inflation above, four measures of expected inflation below, with the same time axis. Two red vertical lines run through both panels. Solid and dashed lines.",
+     "replication_package": [
+      "https://doi.org/10.3886/E166881"
+     ]
+    },
+    {
+     "list_year": 2022,
+     "rank": 10,
+     "aea_page": "https://www.aeaweb.org/research/charts/environmental-regulation-displacement-batteries",
+     "paper": "North-South Displacement Effects of Environmental Regulation: The Case of Battery Recycling",
+     "authors": [
+      "Shinsuke Tanaka",
+      "Kensuke Teshima",
+      "Eric Verhoogen"
+     ],
+     "journal": "American Economic Review: Insights",
+     "year": 2022,
+     "doi": "https://doi.org/10.1257/aeri.20210201",
+     "design_in_our_words": "Months on x, number shipped on y. Raw monthly values as dots or crosses with a smooth line for each of two destinations. Three dashed vertical lines name the steps of the law.",
+     "replication_package": [
+      "https://doi.org/10.3886/E148361"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "series_trend",
+   "name": "Long trends, one or several groups",
+   "question": "How did a level, share or gap change over the years?",
+   "use_when": "Opening figure of a paper; two to six groups; long periods.",
+   "do_not_use_when": "More than six lines in one plot, or a claim about causes.",
+   "design_advice": [
+    "Name the lines at their end instead of using a legend.",
+    "Small panels: repeat the same comparison line in each.",
+    "Colour family for the group, depth of colour for before and after tax.",
+    "Index to 100 when units differ, and name the base year.",
+    "Two y axes can make any two lines agree. Avoid them."
+   ],
+   "template": true,
+   "do_file": "do/series_trend.do",
+   "picture": "png/series_trend.png",
+   "example": "Personal income by education, people aged 30 to 59, as a percent of the average of everybody that age in the year.",
+   "data_shape": "One row per person and year, with the outcome and a group.",
+   "method": "Means by year and group. Dividing by the year's average takes prices and general growth out, so no price index is needed. No regression.",
+   "how_to_read": "100 is the average of all. A line that falls loses ground against the others; the group may still earn more kroner.",
+   "careful": "Groups change over time: who has only school in 2025 is not who had it in 2008. This picture says nothing about causes.",
+   "optional_user_commands": "None needed.",
+   "registers": [
+    "IND",
+    "BEF",
+    "UDDA"
+   ],
+   "registers_text": "IND (income), BEF (age), UDDA (education)",
+   "needs_datamark": "tested on 1.1.0",
+   "datamark_can_show": "Form only. The shape is no finding.",
+   "globals_to_change": [
+    {
+     "name": "income",
+     "example": "ind",
+     "note": "yearly files: ind2008.dta ..."
+    },
+    {
+     "name": "people",
+     "example": "bef",
+     "note": "yearly files: pnr alder"
+    },
+    {
+     "name": "educ",
+     "example": "udda",
+     "note": "yearly files: pnr hfaudd"
+    },
+    {
+     "name": "levels",
+     "example": "hfaudd_levels",
+     "note": "education code to level, see st_educ in _style.do"
+    },
+    {
+     "name": "y",
+     "example": "perindkialt_13",
+     "note": "the outcome"
+    },
+    {
+     "name": "first",
+     "example": "2008"
+    },
+    {
+     "name": "last",
+     "example": "2025"
+    },
+    {
+     "name": "agemin",
+     "example": "30"
+    },
+    {
+     "name": "agemax",
+     "example": "59"
+    },
+    {
+     "name": "minn",
+     "example": "5",
+     "note": "fewest people behind a point"
+    },
+    {
+     "name": "title",
+     "example": "Personal income by education"
+    },
+    {
+     "name": "ytitle",
+     "example": "Percent of the average income of the year, ages $agemin to $agemax"
+    }
+   ],
+   "also_edit": "The groups come from st_educ in _style.do. For other groups write your own variable educ with values from 1 and value labels, and set the loop in section 3 to their number. For a share in place of a relative income: in section 2 let rel be 100 or 0 for each person, and take the line and the text at 100 out of section 3. A code from another register: put its file name in income. The text of the note.",
+   "featured_examples": [
+    {
+     "list_year": 2025,
+     "rank": 1,
+     "aea_page": "https://www.aeaweb.org/research/chart/incarceration-immigrants-us-born",
+     "paper": "Law-Abiding Immigrants: The Incarceration Gap between Immigrants and the US-Born, 1870–2020",
+     "authors": [
+      "Ran Abramitzky",
+      "Leah Boustan",
+      "Elisa Jácome",
+      "Santiago Pérez",
+      "Juan David Torres"
+     ],
+     "journal": "American Economic Review: Insights",
+     "year": 2024,
+     "doi": "https://doi.org/10.1257/aeri.20230459",
+     "design_in_our_words": "Years over a century and a half on x, rate per 100,000 on y. Six small panels with one scale, one per group of origin; the same comparison line is repeated in each. Two colours and two markers. Points show that early years are ten years apart and late ones are yearly.",
+     "replication_package": [
+      "https://doi.org/10.3886/E197981"
+     ]
+    },
+    {
+     "list_year": 2025,
+     "rank": 9,
+     "aea_page": "https://www.aeaweb.org/research/chart/too-big-to-fail-decline",
+     "paper": "The Decline of Too Big to Fail",
+     "authors": [
+      "Antje Berndt",
+      "Darrell Duffie",
+      "Yichao Zhu"
+     ],
+     "journal": "American Economic Review",
+     "year": 2025,
+     "doi": "https://doi.org/10.1257/aer.20220846",
+     "design_in_our_words": "Months over 22 years on x, an estimated probability in percent on y. One dark line in a pale band, grey blocks behind it for recessions.",
+     "replication_package": [
+      "https://doi.org/10.3886/E199621"
+     ]
+    },
+    {
+     "list_year": 2025,
+     "rank": 10,
+     "aea_page": "https://www.aeaweb.org/research/chart/pay-cooler-day-baseball",
+     "paper": "The Willingness to Pay for a Cooler Day: Evidence from 50 Years of Major League Baseball Games",
+     "authors": [
+      "Kevin Kuruc",
+      "Melissa LoPalo",
+      "Sean O'Connor"
+     ],
+     "journal": "American Economic Journal: Applied Economics",
+     "year": 2025,
+     "doi": "https://doi.org/10.1257/app.20220606",
+     "design_in_our_words": "Weeks of a season on x, attendance as percent of the first week on y. Five lines with their own colour and dash pattern, each named at its right end. The y axis does not start at zero.",
+     "replication_package": [
+      "https://doi.org/10.3886/E192427"
+     ]
+    },
+    {
+     "list_year": 2023,
+     "rank": 1,
+     "aea_page": "https://www.aeaweb.org/research/charts/immigration-latin-america-historical-us",
+     "paper": "US Immigration from Latin America in Historical Perspective",
+     "authors": [
+      "Gordon Hanson",
+      "Pia Orrenius",
+      "Madeline Zavodny"
+     ],
+     "journal": "Journal of Economic Perspectives",
+     "year": 2023,
+     "doi": "https://doi.org/10.1257/jep.37.1.199",
+     "design_in_our_words": "Census years on x, share of the population on y. Three panels for three sets of origins and periods, four to six lines each. Colour, line pattern and hollow marker all differ, so it survives printing in grey.",
+     "replication_package": [
+      "https://doi.org/10.3886/E183147"
+     ]
+    },
+    {
+     "list_year": 2023,
+     "rank": 10,
+     "aea_page": "https://www.aeaweb.org/research/charts/infrastructure-costs-highways-us",
+     "paper": "Infrastructure Costs",
+     "authors": [
+      "Leah Brooks",
+      "Zachary Liscow"
+     ],
+     "journal": "American Economic Journal: Applied Economics",
+     "year": 2023,
+     "doi": "https://doi.org/10.1257/app.20200398",
+     "design_in_our_words": "Years on x, index with one base year at 100 on y. The series of interest is red and leaves the three possible causes far below. Names stand beside the lines in the colour of the line.",
+     "replication_package": [
+      "https://doi.org/10.3886/E144281"
+     ]
+    },
+    {
+     "list_year": 2022,
+     "rank": 1,
+     "aea_page": "https://www.aeaweb.org/research/charts/mothers-socioeconomic-status-time-spent",
+     "paper": "Inequality in Early Care Experienced by US Children",
+     "authors": [
+      "Sarah Flood",
+      "Joel McMurry",
+      "Aaron Sojourner",
+      "Matthew Wiswall"
+     ],
+     "journal": "Journal of Economic Perspectives",
+     "year": 2022,
+     "doi": "https://doi.org/10.1257/jep.36.2.199",
+     "design_in_our_words": "Survey years on x, hours on y. Two panels, total care and direct care, with the same two groups, black circles and grey squares. The two panels have different scales and neither starts at zero.",
+     "replication_package": [
+      "https://doi.org/10.3886/E163061",
+      "https://doi.org/10.3886/E165661"
+     ]
+    },
+    {
+     "list_year": 2022,
+     "rank": 3,
+     "aea_page": "https://www.aeaweb.org/research/charts/china-income-gap-rural-urban",
+     "paper": "A Survey on Income Inequality in China",
+     "authors": [
+      "Junsen Zhang"
+     ],
+     "journal": "Journal of Economic Literature",
+     "year": 2021,
+     "doi": "https://doi.org/10.1257/jel.20201495",
+     "design_in_our_words": "Years on x and two y axes, one for a ratio and one for the Gini coefficient. Two joined series in blue and red. With these two scales the lines run close together; other scales would pull them apart.",
+     "replication_package": [
+      "https://doi.org/10.3886/E119261"
+     ]
+    },
+    {
+     "list_year": 2022,
+     "rank": 4,
+     "aea_page": "https://www.aeaweb.org/research/charts/equality-predistribution-europe-us",
+     "paper": "Why Is Europe More Equal than the United States?",
+     "authors": [
+      "Thomas Blanchet",
+      "Lucas Chancel",
+      "Amory Gethin"
+     ],
+     "journal": "American Economic Journal: Applied Economics",
+     "year": 2022,
+     "doi": "https://doi.org/10.1257/app.20200703",
+     "design_in_our_words": "Years on x, share of income on y. Two panels, one per region, on one scale. Colour family tells the income group and depth of colour tells before or after tax, so four lines are read as two pairs.",
+     "replication_package": [
+      "https://doi.org/10.3886/E150641"
+     ]
+    },
+    {
+     "list_year": 2022,
+     "rank": 9,
+     "aea_page": "https://www.aeaweb.org/research/charts/monopsony-us-labor-market",
+     "paper": "Monopsony in the US Labor Market",
+     "authors": [
+      "Chen Yeh",
+      "Claudia Macaluso",
+      "Brad Hershbein"
+     ],
+     "journal": "American Economic Review",
+     "year": 2022,
+     "doi": "https://doi.org/10.1257/aer.20200025",
+     "design_in_our_words": "Census years, five years apart, on x, index with the first year at 1 on y. One black line with dots in a grey band. The band is not symmetric and very wide in one year, which is shown and not cut.",
+     "replication_package": [
+      "https://doi.org/10.3886/E162581"
+     ]
+    },
+    {
+     "list_year": 2021,
+     "rank": 3,
+     "aea_page": "https://www.aeaweb.org/research/charts/economic-inequality-preindustrial-times",
+     "paper": "Economic Inequality in Preindustrial Times: Europe and Beyond",
+     "authors": [
+      "Guido Alfani"
+     ],
+     "journal": "Journal of Economic Literature",
+     "year": 2021,
+     "doi": "https://doi.org/10.1257/jel.20191449",
+     "design_in_our_words": "Seven centuries on x, share held by the top tenth on y. Two sources in black and grey that overlap for a moment; the break between them is left open. Horizontal grid only.",
+     "replication_package": [
+      "https://doi.org/10.3886/E119067"
+     ]
+    },
+    {
+     "list_year": 2021,
+     "rank": 4,
+     "aea_page": "https://www.aeaweb.org/research/chart/inequality-pass-through-income-us",
+     "paper": "Business Incomes at the Top",
+     "authors": [
+      "Wojciech Kopczuk",
+      "Eric Zwick"
+     ],
+     "journal": "Journal of Economic Perspectives",
+     "year": 2020,
+     "doi": "https://doi.org/10.1257/jep.34.4.27",
+     "design_in_our_words": "Years on x, income share on y. The actual series and one with a part held at its value in a base year. Arrows and text at the right split the rise since that year into two parts.",
+     "replication_package": []
+    }
+   ]
+  },
+  {
+   "slug": "synthetic",
+   "name": "Treated unit against a weighted comparison",
+   "question": "What would have happened to this one place without the policy?",
+   "use_when": "One or few treated places, a long period before, many places to draw on.",
+   "do_not_use_when": "A poor fit before the policy, or a short period before it.",
+   "design_advice": [
+    "Treated solid, comparison dashed, both 100 at the last date before.",
+    "Write each step of the policy on its own line.",
+    "Show the same picture for untreated places, as a check."
+   ],
+   "template": true,
+   "do_file": "do/synthetic.do",
+   "picture": "png/synthetic.png",
+   "example": "Average wages in one municipality against a weighted average of the others. Datamark has no municipal policy: the date is a placebo, so the right answer is \"nothing\".",
+   "data_shape": "One row per place and year, no year missing, one treated place, many untreated ones, a long period before.",
+   "method": "Weights of zero or more that add up to one, chosen so that the weighted average follows the treated place before the policy (synthetic control, on the outcome only). Computed in Mata, which comes with Stata. The same is done for every other place as if it had been treated.",
+   "how_to_read": "Left: the two lines should lie together before the date. The distance after it is the estimate. Right: is the treated place outside the cloud of the untreated ones?",
+   "careful": "With few years before and many places a close fit comes easily and proves little. Look at the right panel, and at who gets weight (in the log). Take out places that the policy also reached.",
+   "optional_user_commands": "synth, a user command, also matches on other variables.",
+   "registers": [
+    "BEF",
+    "IND"
+   ],
+   "registers_text": "BEF (municipality, age), IND (wages)",
+   "needs_datamark": "tested on 1.1.0",
+   "datamark_can_show": "Form only. No municipal policy is built in, so the date is a placebo.",
+   "globals_to_change": [
+    {
+     "name": "people",
+     "example": "bef",
+     "note": "yearly files: pnr alder and the place"
+    },
+    {
+     "name": "income",
+     "example": "ind",
+     "note": "yearly files: ind2008.dta ..."
+    },
+    {
+     "name": "place",
+     "example": "kom",
+     "note": "the place, a number"
+    },
+    {
+     "name": "y",
+     "example": "loenmv_13",
+     "note": "the outcome"
+    },
+    {
+     "name": "treated",
+     "example": "851",
+     "note": "code of the treated place (851 Aalborg)"
+    },
+    {
+     "name": "tname",
+     "example": "Aalborg",
+     "note": "its name on the picture"
+    },
+    {
+     "name": "leave",
+     "example": "",
+     "note": "codes that may not be used as comparison"
+    },
+    {
+     "name": "first",
+     "example": "2008"
+    },
+    {
+     "name": "start",
+     "example": "2018",
+     "note": "first year with the policy"
+    },
+    {
+     "name": "last",
+     "example": "2025"
+    },
+    {
+     "name": "agemin",
+     "example": "25"
+    },
+    {
+     "name": "agemax",
+     "example": "59"
+    },
+    {
+     "name": "minpop",
+     "example": "40",
+     "note": "fewest people in a place in any year"
+    },
+    {
+     "name": "poor",
+     "example": "3",
+     "note": "untreated places with an error before the date of more than this many times that of the treated one are not drawn"
+    },
+    {
+     "name": "title",
+     "example": "Wages in $tname around a placebo date"
+    },
+    {
+     "name": "ytitle",
+     "example": "Average wages, `=$start - 1' = 100"
+    },
+    {
+     "name": "sname",
+     "example": "Placebo, $start",
+     "note": "the name of the date on the picture"
+    }
+   ],
+   "also_edit": "Nothing, if the place is a number and the outcome is in a yearly file with one row per person.",
+   "featured_examples": [
+    {
+     "list_year": 2022,
+     "rank": 5,
+     "aea_page": "https://www.aeaweb.org/research/charts/seattle-minimum-wage-increase",
+     "paper": "Minimum-Wage Increases and Low-Wage Employment: Evidence from Seattle",
+     "authors": [
+      "Ekaterina Jardim",
+      "Mark C. Long",
+      "Robert Plotnick",
+      "Emma van Inwegen",
+      "Jacob Vigdor",
+      "Hilary Wething"
+     ],
+     "journal": "American Economic Journal: Economic Policy",
+     "year": 2022,
+     "doi": "https://doi.org/10.1257/pol.20180578",
+     "design_in_our_words": "Quarters on x, index with 100 at the date before the policy on y. The treated city solid, its weighted comparison dashed. Three vertical lines carry the steps of the policy as text along the line.",
+     "replication_package": [
+      "https://doi.org/10.3886/E133921"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "binscatter",
+   "name": "Binned scatter with a fit, by group",
+   "question": "What shape does the relation between two variables have?",
+   "use_when": "Many observations; you want to show the form and not only a slope.",
+   "do_not_use_when": "Small samples. Do not read the spread of the dots as the spread of the data.",
+   "design_advice": [
+    "Slope and standard error in the legend, next to the group's name.",
+    "Log scale with plain numbers as labels.",
+    "A 45 degree line helps when both axes have the same unit.",
+    "Leave a far-away bin in view.",
+    "Say how many bins there are and what is controlled for."
+   ],
+   "template": true,
+   "do_file": "do/binscatter.do",
+   "picture": "png/binscatter.png",
+   "example": "Income rank of grown-up children against the income rank of their parents, for daughters and sons.",
+   "data_shape": "One row per person with both variables and a group.",
+   "method": "Ranks from 0 to 100 inside each year of birth of the child. Dots are means of $bins equal groups of the parents' rank. The line and the slope come from all persons, not from the dots. Standard errors clustered by mother, as siblings share the income of their parents.",
+   "how_to_read": "Slope 0: parents' income tells nothing. Slope 1 (grey line): ranks are handed on in full.",
+   "careful": "The dots hide the spread: people differ far more than the dots do. Without controls. With controls: regress both sides on them, add the means back and bin the residuals. In Datamark the slopes are close to zero: parents and children are linked, their incomes hardly.",
+   "optional_user_commands": "binscatter or binsreg.",
+   "registers": [
+    "BEF",
+    "IND"
+   ],
+   "registers_text": "BEF (who is whose parent), IND (income)",
+   "needs_datamark": "tested on 1.1.0",
+   "datamark_can_show": "Form only. The shape is no finding.",
+   "globals_to_change": [
+    {
+     "name": "people",
+     "example": "bef2025",
+     "note": "pnr koen foed_dag mor_id far_id"
+    },
+    {
+     "name": "income",
+     "example": "ind",
+     "note": "yearly files: ind2008.dta ..."
+    },
+    {
+     "name": "y",
+     "example": "perindkialt_13",
+     "note": "income of both generations"
+    },
+    {
+     "name": "born1",
+     "example": "1980",
+     "note": "years of birth of the children"
+    },
+    {
+     "name": "born2",
+     "example": "1995"
+    },
+    {
+     "name": "kid1",
+     "example": "2023",
+     "note": "years over which the child's income is averaged"
+    },
+    {
+     "name": "kid2",
+     "example": "2025"
+    },
+    {
+     "name": "par1",
+     "example": "2008",
+     "note": "the same for the parents"
+    },
+    {
+     "name": "par2",
+     "example": "2012"
+    },
+    {
+     "name": "bins",
+     "example": "10",
+     "note": "dots per group"
+    },
+    {
+     "name": "minn",
+     "example": "5",
+     "note": "fewest people behind a dot"
+    },
+    {
+     "name": "title",
+     "example": "Income rank of children and of their parents"
+    },
+    {
+     "name": "ytitle",
+     "example": "Mean income rank of the child, 0 to 100"
+    },
+    {
+     "name": "xtitle",
+     "example": "Income rank of the parents, 0 to 100"
+    }
+   ],
+   "also_edit": "Sections 2 and 3 build the two variables; section 3 sets group. The names of the groups stand in the legend in section 5.",
+   "featured_examples": [
+    {
+     "list_year": 2026,
+     "rank": 4,
+     "aea_page": "https://www.aeaweb.org/research/chart/management-misallocation-mexico-us",
+     "paper": "Management and Misallocation in Mexico",
+     "authors": [
+      "Nicholas Bloom",
+      "Leonardo Iacovone",
+      "Mariana Pereira-López",
+      "John Van Reenen"
+     ],
+     "journal": "American Economic Journal: Macroeconomics",
+     "year": 2026,
+     "doi": "https://doi.org/10.1257/mac.20220034",
+     "design_in_our_words": "Management score on x, number of employees on a log scale with plain numbers on y. Binned means with a straight fit for each of three groups; colour and marker shape differ. Slope and standard error stand in the legend beside the group's name.",
+     "replication_package": []
+    },
+    {
+     "list_year": 2022,
+     "rank": 7,
+     "aea_page": "https://www.aeaweb.org/research/charts/lynchings-contemporary-voting-blacks",
+     "paper": "Historical Lynchings and the Contemporary Voting Behavior of Blacks",
+     "authors": [
+      "Jhacova Williams"
+     ],
+     "journal": "American Economic Journal: Applied Economics",
+     "year": 2022,
+     "doi": "https://doi.org/10.1257/app.20190549",
+     "design_in_our_words": "Historical rate on x, share registered to vote on y, both after controls. About twenty binned means and one straight line. One far point is left in view, so the reader can judge its weight.",
+     "replication_package": [
+      "https://doi.org/10.3886/E136741"
+     ]
+    },
+    {
+     "list_year": 2021,
+     "rank": 8,
+     "aea_page": "https://www.aeaweb.org/research/charts/extended-family-dynasty-education",
+     "paper": "Dynastic Human Capital, Inequality, and Intergenerational Mobility",
+     "authors": [
+      "Adrian Adermon",
+      "Mikael Lindahl",
+      "Mårten Palme"
+     ],
+     "journal": "American Economic Review",
+     "year": 2021,
+     "doi": "https://doi.org/10.1257/aer.20190553",
+     "design_in_our_words": "Family schooling in standard deviations on x, child's grades on y. Binned means joined by lines for four ways to define the family. A grey 45 degree line shows what full persistence would look like; lines get steeper as more relatives count.",
+     "replication_package": [
+      "https://doi.org/10.3886/E123761"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "rd",
+   "name": "Regression discontinuity",
+   "question": "Does the outcome jump where a rule changes at a cutoff?",
+   "use_when": "Treatment depends on a score crossing a known cutoff that people cannot fine-tune.",
+   "do_not_use_when": "Few observations near the cutoff, or signs that people sort around it.",
+   "design_advice": [
+    "Fit each side alone and stop the line at the cutoff.",
+    "Print estimate, standard error and bandwidth in the panel.",
+    "Same number of bins on each side; say how wide they are.",
+    "Show the density of the score nearby or in the appendix."
+   ],
+   "template": true,
+   "do_file": "do/rd.do",
+   "picture": "png/rd.png",
+   "example": "Public pension and wages at age 65, in years when 65 was the state pension age.",
+   "data_shape": "One row per unit, a score with a known cutoff (here age in months on 31 December) and the outcomes.",
+   "method": "A straight line on each side inside the bandwidth, weights that fall with the distance to the cutoff (triangular), standard errors clustered by person. Dots are plain means.",
+   "how_to_read": "The gap between the two lines at the cutoff is the estimate, printed in each panel.",
+   "careful": "The bandwidth is set by hand: show others in an appendix. The log counts people on each side: nobody can choose a date of birth, but with other scores people may sort. Early retirement pay is part of the pension variable, so the share is not zero before 65. In Datamark the rule is built in and holds for the whole year. Real yearly amounts mix the months before and after the birthday, so there the change spreads over the first 12 months to the right: set \"skip\" to 12, or use a monthly register.",
+   "optional_user_commands": "rdrobust chooses the bandwidth and corrects the intervals.",
+   "registers": [
+    "BEF",
+    "IND"
+   ],
+   "registers_text": "BEF (date of birth), IND (pension and wages)",
+   "needs_datamark": "tested on 1.1.0",
+   "datamark_can_show": "Built in: the pension age of 65 is a rule in Datamark.",
+   "globals_to_change": [
+    {
+     "name": "people",
+     "example": "bef",
+     "note": "yearly files: pnr foed_dag"
+    },
+    {
+     "name": "income",
+     "example": "ind",
+     "note": "yearly files: ind2010.dta ..."
+    },
+    {
+     "name": "y1",
+     "example": "offpens_efterlon_13",
+     "note": "first outcome: any public pension"
+    },
+    {
+     "name": "y2",
+     "example": "loenmv_13",
+     "note": "second outcome: wages"
+    },
+    {
+     "name": "first",
+     "example": "2010",
+     "note": "years when the cutoff was the same for all"
+    },
+    {
+     "name": "last",
+     "example": "2018"
+    },
+    {
+     "name": "cut",
+     "example": "780",
+     "note": "the cutoff in months: 65 years"
+    },
+    {
+     "name": "width",
+     "example": "36",
+     "note": "bandwidth in months on each side"
+    },
+    {
+     "name": "binw",
+     "example": "3",
+     "note": "width of a dot in months"
+    },
+    {
+     "name": "skip",
+     "example": "0",
+     "note": "months right of the cutoff that the lines leave out"
+    },
+    {
+     "name": "minn",
+     "example": "5",
+     "note": "fewest people behind a dot"
+    },
+    {
+     "name": "title",
+     "example": "Around the state pension age"
+    },
+    {
+     "name": "name1",
+     "example": "Received a public pension, percent"
+    },
+    {
+     "name": "name2",
+     "example": "Wages, 1,000 kroner a year"
+    },
+    {
+     "name": "xtitle",
+     "example": "Age on 31 December"
+    }
+   ],
+   "also_edit": "Section 2: the score x, counted from the cutoff. Section 5: the corner of the text.",
+   "featured_examples": [
+    {
+     "list_year": 2025,
+     "rank": 7,
+     "aea_page": "https://www.aeaweb.org/research/charts/strategic-platform-adjustments-elections",
+     "paper": "Keep Your Enemies Closer: Strategic Platform Adjustments during US and French Elections",
+     "authors": [
+      "Rafael Di Tella",
+      "Randy Kotti",
+      "Caroline Le Pennec",
+      "Vincent Pons"
+     ],
+     "journal": "American Economic Review",
+     "year": 2025,
+     "doi": "https://doi.org/10.1257/aer.20231045",
+     "design_in_our_words": "Distance to the cutoff in standard deviations on x, change in similarity on y. Few binned means, a curved fit on each side that stops at the cutoff, a solid vertical line. No intervals on the picture.",
+     "replication_package": [
+      "https://doi.org/10.3886/E232001",
+      "https://doi.org/10.3886/E226001"
+     ]
+    },
+    {
+     "list_year": 2024,
+     "rank": 7,
+     "aea_page": "https://www.aeaweb.org/research/charts/polity-size-government-performance",
+     "paper": "Polity Size and Local Government Performance: Evidence from India",
+     "authors": [
+      "Veda Narasimhan",
+      "Jeffrey Weaver"
+     ],
+     "journal": "American Economic Review",
+     "year": 2024,
+     "doi": "https://doi.org/10.1257/aer.20221712",
+     "design_in_our_words": "Village population around the cutoff of 1,000 on x, one index per panel on y. Six panels. Grey dots for bin means, a straight line on each side, pale jagged lines for the intervals of the bins, vertical line at the cutoff.",
+     "replication_package": [
+      "https://doi.org/10.3886/E202444"
+     ]
+    },
+    {
+     "list_year": 2022,
+     "rank": 6,
+     "aea_page": "https://www.aeaweb.org/research/charts/political-bureaucratic-turnover-education-brazil",
+     "paper": "Political Turnover, Bureaucratic Turnover, and the Quality of Public Services",
+     "authors": [
+      "Mitra Akhtari",
+      "Diana Moreira",
+      "Laura Trucco"
+     ],
+     "journal": "American Economic Review",
+     "year": 2022,
+     "doi": "https://doi.org/10.1257/aer.20171867",
+     "design_in_our_words": "Vote margin on x, test score on y. Two panels for two grades. Binned means with a straight line on each side of a dashed cutoff. Estimate, standard error and bandwidth are printed in each panel.",
+     "replication_package": [
+      "https://doi.org/10.3886/E150323"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "threshold_density",
+   "name": "Distribution around a threshold",
+   "question": "Do people pile up at, or avoid, a certain value?",
+   "use_when": "Tax kinks, eligibility limits, social norms such as earning more than one's husband.",
+   "do_not_use_when": "Rounded values: heaps at round numbers look like behaviour.",
+   "design_advice": [
+    "Narrow bins as dots, a smooth line on each side.",
+    "Show the picture with and without those exactly at the threshold.",
+    "A second panel with a group that should not react."
+   ],
+   "template": true,
+   "do_file": "do/threshold_density.do",
+   "picture": "png/threshold_density.png",
+   "example": "The woman's share of a couple's earnings, around one half. Beside it the same women and men, paired at random.",
+   "data_shape": "One row per unit and a score with a threshold that somebody may care about.",
+   "method": "Counts in narrow bins of the score. A curve of the second degree on each side inside the bandwidth, fitted to the bins, robust standard error (HC3) of the jump. The random pairs show what the two earnings distributions alone would give: each woman gets a man whose own partner is of her age.",
+   "how_to_read": "A drop at the line in the left panel, and none in the right one, is what avoiding the threshold would look like.",
+   "careful": "The right panel is also a test of the curves: its jump should be near zero. If not, the curves do not fit; a narrower bandwidth may help. The test on bins is rough: use it to look, not to conclude. Couples with exactly one half are left out and counted in the log. Round numbers make heaps that are no behaviour: check other bin widths.",
+   "optional_user_commands": "rddensity, a user command, tests the jump without bins.",
+   "registers": [
+    "BEF",
+    "IND"
+   ],
+   "registers_text": "BEF (couples, age, sex), IND (earnings)",
+   "needs_datamark": "tested on 1.1.0",
+   "datamark_can_show": "Form only. No drop at one half is known to be built in.",
+   "globals_to_change": [
+    {
+     "name": "people",
+     "example": "bef",
+     "note": "yearly files: pnr koen alder and the partner"
+    },
+    {
+     "name": "partner",
+     "example": "e_faelle_id",
+     "note": "the partner's person number"
+    },
+    {
+     "name": "income",
+     "example": "ind",
+     "note": "yearly files: ind2022.dta ..."
+    },
+    {
+     "name": "y",
+     "example": "erhvervsindk_13",
+     "note": "earnings, own business included"
+    },
+    {
+     "name": "year",
+     "example": "2022"
+    },
+    {
+     "name": "agemin",
+     "example": "25",
+     "note": "age of the woman"
+    },
+    {
+     "name": "agemax",
+     "example": "59"
+    },
+    {
+     "name": "cut",
+     "example": "0.5",
+     "note": "the threshold of the score"
+    },
+    {
+     "name": "binw",
+     "example": "0.025",
+     "note": "width of a bin"
+    },
+    {
+     "name": "width",
+     "example": "0.25",
+     "note": "bandwidth of the curves on each side"
+    },
+    {
+     "name": "reps",
+     "example": "50",
+     "note": "rounds of random pairs"
+    },
+    {
+     "name": "seed",
+     "example": "20260101"
+    },
+    {
+     "name": "minn",
+     "example": "5",
+     "note": "fewest couples behind a dot"
+    },
+    {
+     "name": "title",
+     "example": "Who earns more in the couple, $year"
+    },
+    {
+     "name": "ytitle",
+     "example": "Percent of couples in a bin of `=100 * $binw' percentage points"
+    },
+    {
+     "name": "xtitle",
+     "example": "The woman's share of the couple's earnings"
+    }
+   ],
+   "also_edit": "Section 2: the score. The random pairs only make sense for couples. For another score put a group there that should not react, as panel 2.",
+   "featured_examples": [
+    {
+     "list_year": 2021,
+     "rank": 5,
+     "aea_page": "https://www.aeaweb.org/research/charts/coworking-couples-earnings-gender-breadwinner",
+     "paper": "Gender Identity, Coworking Spouses, and Relative Income within Households",
+     "authors": [
+      "Natalia Zinovyeva",
+      "Maryna Tverdostup"
+     ],
+     "journal": "American Economic Journal: Applied Economics",
+     "year": 2021,
+     "doi": "https://doi.org/10.1257/app.20180542",
+     "design_in_our_words": "The wife's share of the couple's earnings in narrow bins on x, share of couples on y. Two panels for two kinds of couples. Dots for the bins, a smooth line fitted on each side of a vertical line at one half; couples at exactly one half are shown both in and out.",
+     "replication_package": [
+      "https://doi.org/10.3886/E120468"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "coef_groups",
+   "name": "Estimates by group or quartile",
+   "question": "For whom is the effect large?",
+   "use_when": "One effect estimated in a few groups that were chosen in advance.",
+   "do_not_use_when": "Many groups picked after seeing the data. Overlapping intervals do not prove that two effects are equal.",
+   "design_advice": [
+    "Always draw the zero line.",
+    "Ordered groups may be joined by a thin line; unordered ones not.",
+    "Same scale when two ways to split stand side by side.",
+    "Add the p-value of the difference: neither of the two featured charts does."
+   ],
+   "template": true,
+   "do_file": "do/coef_groups.do",
+   "picture": "png/coef_groups.png",
+   "example": "The hourly wage of women against men, in four quarters of workplace size and in four quarters of age.",
+   "data_shape": "One row per person, with the outcome, who is compared (0/1) and two variables to split by.",
+   "method": "One regression of the log wage per split, with quarter times sex and dummies for age and education. Standard errors clustered by workplace. Logs are turned into percent.",
+   "how_to_read": "A dot is the gap in that quarter. The p-value asks if all four gaps are the same. Overlapping intervals do not show that two gaps are equal: use the test.",
+   "careful": "Choose the splits before you see the result. This is a gap after controls, not an effect. Join dots with a line only if the groups have an order.",
+   "optional_user_commands": "coefplot draws the same from stored estimates.",
+   "registers": [
+    "IDAN",
+    "IDAS",
+    "BEF",
+    "UDDA"
+   ],
+   "registers_text": "IDAN (jobs), IDAS (workplaces), BEF (age and sex), UDDA (education)",
+   "needs_datamark": "tested on 1.1.0",
+   "datamark_can_show": "Form only. The shape is no finding.",
+   "globals_to_change": [
+    {
+     "name": "jobs",
+     "example": "idan",
+     "note": "yearly files, one row per job: pnr lbnr type_2008"
+    },
+    {
+     "name": "places",
+     "example": "idas",
+     "note": "yearly files, one row per workplace: lbnr"
+    },
+    {
+     "name": "people",
+     "example": "bef",
+     "note": "yearly files: pnr koen alder"
+    },
+    {
+     "name": "educ",
+     "example": "udda",
+     "note": "yearly files: pnr hfaudd"
+    },
+    {
+     "name": "levels",
+     "example": "hfaudd_levels",
+     "note": "education code to level, see st_educ in _style.do"
+    },
+    {
+     "name": "year",
+     "example": "2022"
+    },
+    {
+     "name": "y",
+     "example": "smal_timeloen",
+     "note": "the outcome, taken in logs: hourly wage"
+    },
+    {
+     "name": "main",
+     "example": "type_2008 == \"H\"",
+     "note": "keeps the main job, one row per person"
+    },
+    {
+     "name": "split1",
+     "example": "antnov",
+     "note": "first split: employees at the workplace"
+    },
+    {
+     "name": "split2",
+     "example": "alder",
+     "note": "second split: age"
+    },
+    {
+     "name": "agemin",
+     "example": "25"
+    },
+    {
+     "name": "agemax",
+     "example": "64"
+    },
+    {
+     "name": "minn",
+     "example": "5",
+     "note": "fewest people behind a dot"
+    },
+    {
+     "name": "title",
+     "example": "Hourly wage of women against men, $year"
+    },
+    {
+     "name": "ytitle",
+     "example": "Gap in percent, same age and education"
+    },
+    {
+     "name": "name1",
+     "example": "Quarters of workplace size"
+    },
+    {
+     "name": "name2",
+     "example": "Quarters of age"
+    }
+   ],
+   "also_edit": "Section 2: who (1 = the group that is compared). If it is not sex: add its variable to the st_file line in section 1 and to keepusing() in section 2, and add sex to the controls. Section 3: the controls and the cluster. A small group may leave a quarter with too few people in the quick version: narrow the ages.",
+   "featured_examples": [
+    {
+     "list_year": 2026,
+     "rank": 9,
+     "aea_page": "https://www.aeaweb.org/research/chart/consumer-credit-incidence-tariffs",
+     "paper": "Consumer Credit and the Incidence of Tariffs: Evidence from the Auto Industry",
+     "authors": [
+      "Kristine W. Hankins",
+      "Morteza Momeni",
+      "David Sovich"
+     ],
+     "journal": "American Economic Review",
+     "year": 2026,
+     "doi": "https://doi.org/10.1257/aer.20230432",
+     "design_in_our_words": "Quartiles from low to high on x, effect on y. Two panels, one for income and one for credit score, on the same scale. One dot with a capped interval per quartile, joined by a thin line, zero line drawn. Black only.",
+     "replication_package": [
+      "https://doi.org/10.3886/E231722"
+     ]
+    },
+    {
+     "list_year": 2021,
+     "rank": 6,
+     "aea_page": "https://www.aeaweb.org/research/charts/corruption-test-cheating-mexico",
+     "paper": "The Power of Example: Corruption Spurs Corruption",
+     "authors": [
+      "Nicolás Ajzenman"
+     ],
+     "journal": "American Economic Journal: Applied Economics",
+     "year": 2021,
+     "doi": "https://doi.org/10.1257/app.20180612",
+     "design_in_our_words": "Quartiles 1 to 4 on x, effect on y. One dot with a wide capped interval for each, zero line. Nothing else, so the reader sees at once how uncertain each one is.",
+     "replication_package": [
+      "https://doi.org/10.3886/E118971"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "bars",
+   "name": "Bars by group",
+   "question": "How large are a few group means or effects, and do they differ?",
+   "use_when": "Two to eight groups; the size counted from zero matters.",
+   "do_not_use_when": "Many periods, or when a small difference far from zero is the point. Bars must start at zero.",
+   "design_advice": [
+    "Sort by size unless the groups have an order.",
+    "Print the difference and its p-value under the pair.",
+    "Write names and values inside wide pale bars; then no legend is needed.",
+    "Losses hang down from zero."
+   ],
+   "template": true,
+   "do_file": "do/bars.do",
+   "picture": "png/bars.png",
+   "example": "Hourly wage of women and men in four education groups.",
+   "data_shape": "One row per person, with the outcome, a group and a pair.",
+   "method": "One regression with all groups gives the means, robust standard errors and the test of the difference in each pair.",
+   "how_to_read": "The height of a bar is the mean, written at its foot. Under each pair: women minus men and the p-value of that.",
+   "careful": "Bars start at zero, always. If a small difference far from zero is the point, use dots. People at one workplace count as independent here; coef_groups.do shows how to cluster.",
+   "optional_user_commands": "None needed.",
+   "registers": [
+    "IDAN",
+    "BEF",
+    "UDDA"
+   ],
+   "registers_text": "IDAN (jobs), BEF (age and sex), UDDA (education)",
+   "needs_datamark": "tested on 1.1.0",
+   "datamark_can_show": "Form only. The shape is no finding.",
+   "globals_to_change": [
+    {
+     "name": "jobs",
+     "example": "idan",
+     "note": "yearly files, one row per job: pnr type_2008"
+    },
+    {
+     "name": "people",
+     "example": "bef",
+     "note": "yearly files: pnr koen alder"
+    },
+    {
+     "name": "educ",
+     "example": "udda",
+     "note": "yearly files: pnr hfaudd"
+    },
+    {
+     "name": "levels",
+     "example": "hfaudd_levels",
+     "note": "education code to level, see st_educ in _style.do"
+    },
+    {
+     "name": "year",
+     "example": "2022"
+    },
+    {
+     "name": "y",
+     "example": "smal_timeloen",
+     "note": "the outcome: hourly wage"
+    },
+    {
+     "name": "main",
+     "example": "type_2008 == \"H\"",
+     "note": "keeps the main job, one row per person"
+    },
+    {
+     "name": "agemin",
+     "example": "25"
+    },
+    {
+     "name": "agemax",
+     "example": "64"
+    },
+    {
+     "name": "minn",
+     "example": "5",
+     "note": "fewest people behind a bar"
+    },
+    {
+     "name": "title",
+     "example": "Hourly wage by sex and education, $year"
+    },
+    {
+     "name": "ytitle",
+     "example": "Kroner per hour in the main job, ages $agemin to $agemax"
+    }
+   ],
+   "also_edit": "Section 2: pair (two bars side by side). More than four groups: the loops in sections 3 and 4.",
+   "featured_examples": [
+    {
+     "list_year": 2026,
+     "rank": 2,
+     "aea_page": "https://www.aeaweb.org/research/chart/parental-death-labor-market",
+     "paper": "Effects of Parental Death on Labor Market Outcomes",
+     "authors": [
+      "Mathias Fjællegaard Jensen",
+      "Ning Zhang"
+     ],
+     "journal": "American Economic Review",
+     "year": 2026,
+     "doi": "https://doi.org/10.1257/aer.20240432",
+     "design_in_our_words": "Two panels, one per parent who died, each with a bar for men and a bar for women. Bars hang down from zero because the effect is a loss in percent. Intervals on the bars; the difference between the bars, its F statistic and p-value are printed under them, and the comparisons across panels below the axis.",
+     "replication_package": [
+      "https://doi.org/10.3886/E239029"
+     ]
+    },
+    {
+     "list_year": 2025,
+     "rank": 3,
+     "aea_page": "https://www.aeaweb.org/research/charts/discrimination-academic-networks-twitter",
+     "paper": "Discrimination in the Formation of Academic Networks: A Field Experiment on #EconTwitter",
+     "authors": [
+      "Nicolás Ajzenman",
+      "Bruno Ferman",
+      "Pedro C. Sant'Anna"
+     ],
+     "journal": "American Economic Review: Insights",
+     "year": 2025,
+     "doi": "https://doi.org/10.1257/aeri.20240298",
+     "design_in_our_words": "Eight groups on x, sorted from lowest to highest, share on y from zero. Pale grey bars with black intervals; the group's name and its value are written inside the bar, so no legend and no tilted labels are needed.",
+     "replication_package": [
+      "https://doi.org/10.3886/E210084"
+     ]
+    },
+    {
+     "list_year": 2021,
+     "rank": 2,
+     "aea_page": "https://www.aeaweb.org/research/charts/opioid-innovation-negative-consequences",
+     "paper": "When Innovation Goes Wrong: Technological Regress and the Opioid Epidemic",
+     "authors": [
+      "David M. Cutler",
+      "Edward L. Glaeser"
+     ],
+     "journal": "Journal of Economic Perspectives",
+     "year": 2021,
+     "doi": "https://doi.org/10.1257/jep.35.4.171",
+     "design_in_our_words": "Number of painful conditions (0, 1, 2 or more) on x. Paired bars for two periods show the share of people on the left axis; two lines show the share taking the drug on the right axis. Periods are written on the plot. No intervals.",
+     "replication_package": [
+      "https://doi.org/10.3886/E138262"
+     ]
+    },
+    {
+     "list_year": 2021,
+     "rank": 7,
+     "aea_page": "https://www.aeaweb.org/research/charts/covid-disruptions-gender-gap-academia",
+     "paper": "COVID-19 Disruptions Disproportionately Affect Female Academics",
+     "authors": [
+      "Tatyana Deryugina",
+      "Olga Shurchkov",
+      "Jenna Stearns"
+     ],
+     "journal": "AEA Papers and Proceedings",
+     "year": 2021,
+     "doi": "https://doi.org/10.1257/pandp.20211017",
+     "design_in_our_words": "Seven uses of time on x, change in hours per day on y, above and below zero. Paired bars for women and men in dark and light blue, small intervals, tilted names.",
+     "replication_package": [
+      "https://doi.org/10.3886/E139263",
+      "https://doi.org/10.3886/E131761"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "quantile",
+   "name": "Effects along the distribution",
+   "question": "Is the gap or effect the same at the bottom and at the top?",
+   "use_when": "Outcomes such as wages where the mean hides the story.",
+   "do_not_use_when": "Small groups at the far ends. An effect on a quantile is not the effect on the person who was there.",
+   "design_advice": [
+    "Quantile on x, gap on y, zero line in view.",
+    "Bands for the main groups; a marker shape for each.",
+    "Draw the mean effect as a thin line for comparison."
+   ],
+   "template": true,
+   "do_file": "do/quantile.do",
+   "picture": "png/quantile.png",
+   "example": "The hourly wage of women against men at the 10th to the 90th percentile, for people with and without higher education.",
+   "data_shape": "One row per person, with the outcome, who is compared (0/1) and a group.",
+   "method": "One quantile regression (qreg) of the log wage on sex for each percentile and group, robust standard errors. With no controls this is the percentile of women minus the percentile of men. Logs are turned into percent.",
+   "how_to_read": "A flat line: the same gap everywhere. A line that falls to the right: the gap is larger among the well paid.",
+   "careful": "This compares two distributions. It does not follow a person: an effect at the 90th percentile is not the effect on those who were there before. With controls in qreg the percentiles are those within the controls, which is another question.",
+   "optional_user_commands": "sqreg gives tests between percentiles (slow). rifhdreg, a user command, gives effects on the percentiles of all people.",
+   "registers": [
+    "IDAN",
+    "BEF",
+    "UDDA"
+   ],
+   "registers_text": "IDAN (jobs), BEF (age and sex), UDDA (education)",
+   "needs_datamark": "tested on 1.1.0",
+   "datamark_can_show": "Form only. The shape is no finding.",
+   "globals_to_change": [
+    {
+     "name": "jobs",
+     "example": "idan",
+     "note": "yearly files, one row per job: pnr type_2008"
+    },
+    {
+     "name": "people",
+     "example": "bef",
+     "note": "yearly files: pnr koen alder"
+    },
+    {
+     "name": "educ",
+     "example": "udda",
+     "note": "yearly files: pnr hfaudd"
+    },
+    {
+     "name": "levels",
+     "example": "hfaudd_levels",
+     "note": "education code to level, see st_educ in _style.do"
+    },
+    {
+     "name": "year",
+     "example": "2022"
+    },
+    {
+     "name": "y",
+     "example": "smal_timeloen",
+     "note": "the outcome, taken in logs: hourly wage"
+    },
+    {
+     "name": "ymin",
+     "example": "50",
+     "note": "lower wages are taken as errors in the hours"
+    },
+    {
+     "name": "main",
+     "example": "type_2008 == \"H\"",
+     "note": "keeps the main job, one row per person"
+    },
+    {
+     "name": "agemin",
+     "example": "25"
+    },
+    {
+     "name": "agemax",
+     "example": "64"
+    },
+    {
+     "name": "step",
+     "example": "10",
+     "note": "a dot at every 10th percentile"
+    },
+    {
+     "name": "minn",
+     "example": "5",
+     "note": "fewest people beyond a percentile"
+    },
+    {
+     "name": "title",
+     "example": "Hourly wage of women against men along the distribution, $year"
+    },
+    {
+     "name": "ytitle",
+     "example": "Gap in percent"
+    },
+    {
+     "name": "xtitle",
+     "example": "Percentile of the hourly wage"
+    }
+   ],
+   "also_edit": "Section 2: who and group. The names of the groups stand in the legend in section 4.",
+   "featured_examples": [
+    {
+     "list_year": 2026,
+     "rank": 8,
+     "aea_page": "https://www.aeaweb.org/research/chart/nonbinary-transgender-identities-earnings",
+     "paper": "Nonbinary and Transgender Identities and Earnings: Evidence from a National Census",
+     "authors": [
+      "Christopher S. Carpenter",
+      "Donn Feir",
+      "Krishna Pendakur",
+      "Casey Warman"
+     ],
+     "journal": "American Economic Review: Insights",
+     "year": 2026,
+     "doi": "https://doi.org/10.1257/aeri.20240571",
+     "design_in_our_words": "Quantiles 10 to 90 on x, earnings gap to a reference group on y, zero line at the top. Five groups with their own colour and marker, joined points, pale shaded bands for most of them. Wide sample, so bands overlap but stay readable.",
+     "replication_package": []
+    }
+   ]
+  },
+  {
+   "slug": "dose_profile",
+   "name": "Outcome along a dose, by group",
+   "question": "Does the outcome rise or fall with the amount, and does the slope differ by group?",
+   "use_when": "A few ordered levels on x: minutes, share of the year, number of children. Also two by two designs.",
+   "do_not_use_when": "Unordered categories, or levels with very few people.",
+   "design_advice": [
+    "Place the levels at their true distance on x.",
+    "Two panels with the same groups: what should react and what should not.",
+    "With only four numbers, write them on the plot."
+   ],
+   "template": true,
+   "do_file": "do/dose_profile.do",
+   "picture": "png/dose_profile.png",
+   "example": "Wages by the number of children at home, for women and men, in two education groups.",
+   "data_shape": "One row per person, a few ordered levels, a group, a panel.",
+   "method": "One regression per panel with level times group and dummies for age and year. margins gives the means as if both groups had the same ages. Standard errors clustered by person.",
+   "how_to_read": "The slope of a line is the message, and the distance between the two lines at each level.",
+   "careful": "People with many children differ in other ways too: this is a description. The last level holds all higher ones too.",
+   "optional_user_commands": "marginsplot gives a first look (it comes with Stata).",
+   "registers": [
+    "BEF",
+    "IND",
+    "UDDA"
+   ],
+   "registers_text": "BEF (children in the family, age, sex), IND (income), UDDA (education)",
+   "needs_datamark": "tested on 1.1.0",
+   "datamark_can_show": "Form only. The shape is no finding.",
+   "globals_to_change": [
+    {
+     "name": "people",
+     "example": "bef",
+     "note": "yearly files: pnr koen alder antboernf"
+    },
+    {
+     "name": "income",
+     "example": "ind",
+     "note": "yearly files: ind2018.dta ..."
+    },
+    {
+     "name": "educ",
+     "example": "udda",
+     "note": "yearly files: pnr hfaudd"
+    },
+    {
+     "name": "levels",
+     "example": "hfaudd_levels",
+     "note": "education code to level, see st_educ in _style.do"
+    },
+    {
+     "name": "y",
+     "example": "loenmv_13",
+     "note": "the outcome"
+    },
+    {
+     "name": "scale",
+     "example": "1000",
+     "note": "divide the outcome by this"
+    },
+    {
+     "name": "dose",
+     "example": "antboernf",
+     "note": "the levels on x: children in the family"
+    },
+    {
+     "name": "top",
+     "example": "3",
+     "note": "levels above this are joined to it"
+    },
+    {
+     "name": "first",
+     "example": "2018",
+     "note": "years to pool"
+    },
+    {
+     "name": "last",
+     "example": "2022"
+    },
+    {
+     "name": "agemin",
+     "example": "35"
+    },
+    {
+     "name": "agemax",
+     "example": "49"
+    },
+    {
+     "name": "minn",
+     "example": "5",
+     "note": "fewest people behind a dot"
+    },
+    {
+     "name": "title",
+     "example": "Wages by number of children at home"
+    },
+    {
+     "name": "ytitle",
+     "example": "1,000 kroner a year, ages $agemin to $agemax, same mix of ages"
+    },
+    {
+     "name": "xtitle",
+     "example": "Children in the family"
+    }
+   ],
+   "also_edit": "Section 2: group and panel. Their names stand in sections 3 and 4.",
+   "featured_examples": [
+    {
+     "list_year": 2023,
+     "rank": 7,
+     "aea_page": "https://www.aeaweb.org/research/charts/labor-supply-castes-india",
+     "paper": "Does Identity Affect Labor Supply?",
+     "authors": [
+      "Suanna Oh"
+     ],
+     "journal": "American Economic Review",
+     "year": 2023,
+     "doi": "https://doi.org/10.1257/aer.20211826",
+     "design_in_our_words": "Minutes asked for on x, share who accept on y from 0 to 1. Two panels, control tasks and identity tasks, with the same three groups of tasks in both. Joined markers in pale grey bands, one legend below.",
+     "replication_package": [
+      "https://doi.org/10.3886/E184161"
+     ]
+    },
+    {
+     "list_year": 2023,
+     "rank": 8,
+     "aea_page": "https://www.aeaweb.org/research/charts/coordination-organization-design-volatility",
+     "paper": "Coordination and Organization Design: Theory and Micro-Evidence",
+     "authors": [
+      "Wouter Dessein",
+      "Desmond (Ho-Fu) Lo",
+      "Chieko Minami"
+     ],
+     "journal": "American Economic Journal: Microeconomics",
+     "year": 2022,
+     "doi": "https://doi.org/10.1257/mic.20200307",
+     "design_in_our_words": "Two levels of uncertainty on x, amount delegated on y from zero. Two lines, one per level of the second factor, crossing each other. The four values and the names of the lines are written on the plot.",
+     "replication_package": [
+      "https://doi.org/10.3886/E138281"
+     ]
+    },
+    {
+     "list_year": 2023,
+     "rank": 9,
+     "aea_page": "https://www.aeaweb.org/research/charts/remote-hybrid-educational-consequences",
+     "paper": "The Educational Consequences of Remote and Hybrid Instruction during the Pandemic",
+     "authors": [
+      "Dan Goldhaber",
+      "Thomas J. Kane",
+      "Andrew McEachin",
+      "Emily Morton",
+      "Tyler Patterson",
+      "Douglas O. Staiger"
+     ],
+     "journal": "American Economic Review: Insights",
+     "year": 2023,
+     "doi": "https://doi.org/10.1257/aeri.20220180",
+     "design_in_our_words": "Share of the year taught remotely on x, shortfall in standard deviations on y, with a red line at zero on top. Three groups of schools by poverty, joined markers in different shapes. No intervals.",
+     "replication_package": [
+      "https://doi.org/10.3886/E179641"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "stacked_area",
+   "name": "Stacked areas",
+   "question": "What is a total made of, and how does the mix change?",
+   "use_when": "Parts add up to a whole and change slowly; three to six parts.",
+   "do_not_use_when": "When the reader must follow a middle layer closely: its base moves. Use lines.",
+   "design_advice": [
+    "Names inside the layers, arrows for the thin ones.",
+    "The most important layer at the bottom, where its base is flat.",
+    "On a log scale, layers show ratios. Say so."
+   ],
+   "template": true,
+   "do_file": "do/stacked_area.do",
+   "picture": "png/stacked_area.png",
+   "example": "What people live from at each age: work, education, benefits, pension.",
+   "data_shape": "One row per person and year, a state that every person has, and a running variable: age or year.",
+   "method": "Shares at each age, added up from the bottom. No model.",
+   "how_to_read": "The thickness of a layer is its share. Only the lowest layer stands on a flat base, so put the most important one there.",
+   "careful": "To follow one middle layer closely, draw lines instead. By age this compares different people in the same years, not the life of one generation.",
+   "optional_user_commands": "None needed.",
+   "registers": [
+    "AKM",
+    "BEF"
+   ],
+   "registers_text": "AKM (main status in the year), BEF (age)",
+   "needs_datamark": "tested on 1.1.0",
+   "datamark_can_show": "Form only. The shape is no finding.",
+   "globals_to_change": [
+    {
+     "name": "status",
+     "example": "akm",
+     "note": "yearly files: pnr and the state"
+    },
+    {
+     "name": "people",
+     "example": "bef",
+     "note": "yearly files: pnr alder"
+    },
+    {
+     "name": "state",
+     "example": "socio13",
+     "note": "the state, grouped in section 2"
+    },
+    {
+     "name": "x",
+     "example": "alder",
+     "note": "what runs on x: alder, or year"
+    },
+    {
+     "name": "first",
+     "example": "2018",
+     "note": "years to use"
+    },
+    {
+     "name": "last",
+     "example": "2022"
+    },
+    {
+     "name": "agemin",
+     "example": "16"
+    },
+    {
+     "name": "agemax",
+     "example": "85"
+    },
+    {
+     "name": "name1",
+     "example": "Work",
+     "note": "the layers, from the bottom"
+    },
+    {
+     "name": "name2",
+     "example": "Education"
+    },
+    {
+     "name": "name3",
+     "example": "Benefits"
+    },
+    {
+     "name": "name4",
+     "example": "Pension"
+    },
+    {
+     "name": "name5",
+     "example": "Other"
+    },
+    {
+     "name": "tick",
+     "example": "10",
+     "note": "distance between the labels on x"
+    },
+    {
+     "name": "minn",
+     "example": "5",
+     "note": "smallest number of people in a layer"
+    },
+    {
+     "name": "title",
+     "example": "Main status by age, $first to $last"
+    },
+    {
+     "name": "ytitle",
+     "example": "Percent of all people of that age"
+    },
+    {
+     "name": "xtitle",
+     "example": "Age"
+    }
+   ],
+   "also_edit": "Section 2: which codes go into which layer.",
+   "featured_examples": [
+    {
+     "list_year": 2026,
+     "rank": 5,
+     "aea_page": "https://www.aeaweb.org/research/chart/race-economic-well-being-us",
+     "paper": "Race and Economic Well-Being in the United States",
+     "authors": [
+      "Jean-Félix Brouillette",
+      "Charles I. Jones",
+      "Peter J. Klenow"
+     ],
+     "journal": "American Economic Review: Insights",
+     "year": 2025,
+     "doi": "https://doi.org/10.1257/aeri.20240467",
+     "design_in_our_words": "Calendar year on x, a ratio on a log scale on y, with 1 as parity. Coloured layers between 1 and the total show what each part takes away. Names stand inside the layers or point at the thin ones; there is no legend.",
+     "replication_package": [
+      "https://doi.org/10.3886/E212862"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "cdf",
+   "name": "Cumulative distributions",
+   "question": "Where in the distribution do two groups differ?",
+   "use_when": "Trials and two-group comparisons where no bin width should be chosen.",
+   "do_not_use_when": "Readers who only need the mean, or more than three groups.",
+   "design_advice": [
+    "Step lines, one solid and one dashed.",
+    "If one line lies always to the right, that group does better everywhere.",
+    "Cut the x axis where the data end."
+   ],
+   "template": true,
+   "do_file": "do/cdf.do",
+   "picture": "png/cdf.png",
+   "example": "Net wealth of people aged 35 to 44 and aged 55 to 64.",
+   "data_shape": "One row per person, with the outcome and two groups.",
+   "method": "The share of each group at or below fixed round amounts. No bin width shapes the picture as in a histogram. The log also shows the Kolmogorov-Smirnov test (ksmirnov).",
+   "how_to_read": "At any amount the height is the share who have that much or less. The line further to the right belongs to the group with more. The largest distance is marked.",
+   "careful": "A usual cumulative curve has a step for every single person and may not leave a research server. Here every step holds at least \"minn\" people: amounts with fewer are joined with the next one. The ends of the axis are cut, the shares are not.",
+   "optional_user_commands": "cumul makes the curve of single people (it comes with Stata).",
+   "registers": [
+    "IND",
+    "BEF"
+   ],
+   "registers_text": "IND (wealth), BEF (age)",
+   "needs_datamark": "tested on 1.1.0",
+   "datamark_can_show": "Form only. The shape is no finding.",
+   "globals_to_change": [
+    {
+     "name": "income",
+     "example": "ind",
+     "note": "yearly files: ind2022.dta ..."
+    },
+    {
+     "name": "people",
+     "example": "bef",
+     "note": "yearly files: pnr alder"
+    },
+    {
+     "name": "year",
+     "example": "2022"
+    },
+    {
+     "name": "y",
+     "example": "formrest_ny05",
+     "note": "the outcome: net wealth without pensions"
+    },
+    {
+     "name": "scale",
+     "example": "1000000",
+     "note": "divide the outcome by this"
+    },
+    {
+     "name": "a1",
+     "example": "35, 44",
+     "note": "ages of the first group"
+    },
+    {
+     "name": "a2",
+     "example": "55, 64",
+     "note": "ages of the second group"
+    },
+    {
+     "name": "low",
+     "example": "-1",
+     "note": "the axis, in the unit of the picture"
+    },
+    {
+     "name": "high",
+     "example": "6"
+    },
+    {
+     "name": "step",
+     "example": "0.1",
+     "note": "distance between the amounts"
+    },
+    {
+     "name": "tick",
+     "example": "1",
+     "note": "distance between the labels on x"
+    },
+    {
+     "name": "minn",
+     "example": "5",
+     "note": "fewest people in a step"
+    },
+    {
+     "name": "title",
+     "example": "Net wealth of two age groups, $year"
+    },
+    {
+     "name": "ytitle",
+     "example": "Percent of the group with this much or less"
+    },
+    {
+     "name": "xtitle",
+     "example": "Net wealth without pensions, million kroner"
+    },
+    {
+     "name": "unit",
+     "example": "million kroner"
+    },
+    {
+     "name": "name1",
+     "example": "Aged 35 to 44"
+    },
+    {
+     "name": "name2",
+     "example": "Aged 55 to 64"
+    }
+   ],
+   "also_edit": "Section 2: group, if the two groups are not ages.",
+   "featured_examples": [
+    {
+     "list_year": 2024,
+     "rank": 2,
+     "aea_page": "https://www.aeaweb.org/research/charts/college-online-learning-covid",
+     "paper": "Zooming to Class? Experimental Evidence on College Students’ Online Learning during COVID-19",
+     "authors": [
+      "Michael S. Kofoed",
+      "Lucas Gebhart",
+      "Dallas Gilmore",
+      "Ryan Moschitto"
+     ],
+     "journal": "American Economic Review: Insights",
+     "year": 2024,
+     "doi": "https://doi.org/10.1257/aeri.20230077",
+     "design_in_our_words": "Final grade on x, share of students at or below it on y. Two step lines, solid black for one group and dashed grey for the other. The distance between the lines is the effect at every grade.",
+     "replication_package": [
+      "https://doi.org/10.3886/E193362"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "raincloud",
+   "name": "Dots, box and density together",
+   "question": "What do the answers really look like: spread, heaps, tails?",
+   "use_when": "Surveys and small samples with a few groups.",
+   "do_not_use_when": "Large registers: dots merge, and single people may not be shown.",
+   "design_advice": [
+    "Dots, box and half density side by side for each group.",
+    "A mark for the mean and a line for the median.",
+    "A second panel with a longer scale beats cutting the tail without a word."
+   ],
+   "template": true,
+   "do_file": "do/raincloud.do",
+   "picture": "png/raincloud.png",
+   "example": "Average exam grade at the end of grade 9, by the education of the mother.",
+   "data_shape": "One row per person, with the outcome and a few groups.",
+   "method": "For each group a density (kdensity), a box from the 25th to the 75th percentile with the median, the mean, and single persons as dots.",
+   "how_to_read": "The hill shows the shape, the box the middle half, the dots how many people stand behind both.",
+   "careful": "Dots are single persons. They are drawn only when the data say that the people are made up: on real registers this file leaves them out by itself. Percentiles are means of the \"near\" people around them, so no number belongs to one person. Ask for your project's rules on densities.",
+   "optional_user_commands": "None needed. graph box is the plain box plot.",
+   "registers": [
+    "UDFK",
+    "BEF",
+    "UDDA"
+   ],
+   "registers_text": "UDFK (grades), BEF (the mother), UDDA (her education)",
+   "needs_datamark": "tested on 1.1.0",
+   "datamark_can_show": "Form only. The shape is no finding.",
+   "globals_to_change": [
+    {
+     "name": "grades",
+     "example": "udfk2026",
+     "note": "one row per grade: pnr skoleaar proeveform"
+    },
+    {
+     "name": "exam",
+     "example": "proeveform == \"Bundne prøvefag\" & grundskoleniveau == \"FP9\"",
+     "note": "fixed exams of grade 9"
+    },
+    {
+     "name": "y",
+     "example": "grundskolekarakter",
+     "note": "the grade"
+    },
+    {
+     "name": "people",
+     "example": "bef",
+     "note": "yearly files: pnr mor_id"
+    },
+    {
+     "name": "educ",
+     "example": "udda",
+     "note": "yearly files: pnr hfaudd"
+    },
+    {
+     "name": "levels",
+     "example": "hfaudd_levels",
+     "note": "education code to level, see st_educ in _style.do"
+    },
+    {
+     "name": "first",
+     "example": "2018",
+     "note": "years of the exam, in the summer"
+    },
+    {
+     "name": "last",
+     "example": "2022"
+    },
+    {
+     "name": "least",
+     "example": "4",
+     "note": "fewest grades behind an average"
+    },
+    {
+     "name": "dots",
+     "example": "150",
+     "note": "dots per group, a random draw; 0 = none"
+    },
+    {
+     "name": "near",
+     "example": "11",
+     "note": "people behind a percentile, an odd number"
+    },
+    {
+     "name": "seed",
+     "example": "20260101"
+    },
+    {
+     "name": "minn",
+     "example": "5",
+     "note": "fewest people behind any other number"
+    },
+    {
+     "name": "title",
+     "example": "Exam grades in grade 9 by the mother's education"
+    },
+    {
+     "name": "xtitle",
+     "example": "Average of the fixed exams, Danish seven-point scale (-3 to 12)"
+    },
+    {
+     "name": "ticks",
+     "example": "0 2 4 7 10 12",
+     "note": "labels on x"
+    }
+   ],
+   "also_edit": "Section 2: the outcome per person and the groups (educ, 1 to 4 with value labels).",
+   "featured_examples": [
+    {
+     "list_year": 2024,
+     "rank": 5,
+     "aea_page": "https://www.aeaweb.org/research/charts/pricing-carbon-expert-recommendations",
+     "paper": "Pricing Carbon: Evidence from Expert Recommendations",
+     "authors": [
+      "Moritz A. Drupp",
+      "Frikk Nesje",
+      "Robert C. Schmidt"
+     ],
+     "journal": "American Economic Journal: Economic Policy",
+     "year": 2024,
+     "doi": "https://doi.org/10.1257/pol.20220571",
+     "design_in_our_words": "Target year on x, recommended price on y. For each year the single answers as jittered dots, a box with median and quartiles and a cross for the mean, and half a density beside it. A second panel stretches the scale for the last year so its long tail fits.",
+     "replication_package": [
+      "https://doi.org/10.3886/E188642"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "labelled_scatter",
+   "name": "Scatter with named points",
+   "question": "How do places compare on two measures, and which one is where?",
+   "use_when": "Countries, municipalities or industries that readers know by name.",
+   "do_not_use_when": "Names of single firms or people. More than about a hundred points.",
+   "design_advice": [
+    "Short codes keep a crowded plot readable.",
+    "Bubble area for size, with a small key.",
+    "Colour for the region.",
+    "Name only the places you write about, and grey the rest."
+   ],
+   "template": true,
+   "do_file": "do/labelled_scatter.do",
+   "picture": "png/labelled_scatter.png",
+   "example": "Municipalities: share with a higher education and average income. The area of a bubble is the number of people.",
+   "data_shape": "One row per place with two measures, its size and its name.",
+   "method": "Means per place. No model. The log shows the correlation, with places counted by their size.",
+   "how_to_read": "Find the named places first, then see how they lie in the cloud of the others.",
+   "careful": "Name places, never single firms or people. Small places move at random: leave out those under \"minpop\" and say so.",
+   "optional_user_commands": "None needed.",
+   "registers": [
+    "BEF",
+    "UDDA",
+    "IND"
+   ],
+   "registers_text": "BEF (municipality, age), UDDA (education), IND (income)",
+   "needs_datamark": "tested on 1.1.0",
+   "datamark_can_show": "Form only. The shape is no finding.",
+   "globals_to_change": [
+    {
+     "name": "people",
+     "example": "bef",
+     "note": "yearly files: pnr alder and the place"
+    },
+    {
+     "name": "income",
+     "example": "ind",
+     "note": "yearly files: ind2022.dta ..."
+    },
+    {
+     "name": "educ",
+     "example": "udda",
+     "note": "yearly files: pnr hfaudd"
+    },
+    {
+     "name": "levels",
+     "example": "hfaudd_levels",
+     "note": "education code to level, see st_educ in _style.do"
+    },
+    {
+     "name": "place",
+     "example": "kom",
+     "note": "the place: code of the municipality"
+    },
+    {
+     "name": "names",
+     "example": "kom",
+     "note": "a file with the code and the variable name"
+    },
+    {
+     "name": "y",
+     "example": "perindkialt_13",
+     "note": "the measure on y"
+    },
+    {
+     "name": "scale",
+     "example": "1000",
+     "note": "divide it by this"
+    },
+    {
+     "name": "year",
+     "example": "2022"
+    },
+    {
+     "name": "agemin",
+     "example": "25"
+    },
+    {
+     "name": "agemax",
+     "example": "64"
+    },
+    {
+     "name": "minpop",
+     "example": "25",
+     "note": "smallest place that is shown, in people"
+    },
+    {
+     "name": "named",
+     "example": "101 147 157 461 751 851",
+     "note": "codes of the places with a name"
+    },
+    {
+     "name": "left",
+     "example": "461 851",
+     "note": "those whose name stands on the left of the dot"
+    },
+    {
+     "name": "key",
+     "example": "50 200 500",
+     "note": "sizes in the key"
+    },
+    {
+     "name": "title",
+     "example": "Education and income in the municipalities, $year"
+    },
+    {
+     "name": "ytitle",
+     "example": "Average personal income, 1,000 kroner, ages $agemin to $agemax"
+    },
+    {
+     "name": "xtitle",
+     "example": "Percent with a higher education"
+    }
+   ],
+   "also_edit": "Section 2: high, the measure on x.",
+   "featured_examples": [
+    {
+     "list_year": 2023,
+     "rank": 4,
+     "aea_page": "https://www.aeaweb.org/research/charts/climate-policies-across-countries",
+     "paper": "Carbon Border Adjustments, Climate Clubs, and Subsidy Races When Climate Policies Vary",
+     "authors": [
+      "Kimberly A. Clausing",
+      "Catherine Wolfram"
+     ],
+     "journal": "Journal of Economic Perspectives",
+     "year": 2023,
+     "doi": "https://doi.org/10.1257/jep.37.3.137",
+     "design_in_our_words": "Share of emissions covered on x, carbon price on y. One bubble per country, area for the share of world emissions, colour for the continent, the name beside each. A small key explains the sizes.",
+     "replication_package": [
+      "https://doi.org/10.3886/E192048"
+     ]
+    },
+    {
+     "list_year": 2023,
+     "rank": 6,
+     "aea_page": "https://www.aeaweb.org/research/charts/human-capital-accumulation-work",
+     "paper": "Human Capital Accumulation at Work: Estimates for the World and Implications for Development",
+     "authors": [
+      "Remi Jedwab",
+      "Paul Romer",
+      "Asif M. Islam",
+      "Roberto Samaniego"
+     ],
+     "journal": "American Economic Journal: Macroeconomics",
+     "year": 2023,
+     "doi": "https://doi.org/10.1257/mac.20210002",
+     "design_in_our_words": "Log income per person on x, return to a year of experience on y. One dot per country with its three-letter code. No fitted line. Crowded in the middle, yet any country can be found.",
+     "replication_package": [
+      "https://doi.org/10.3886/E176481"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "map",
+   "name": "Map",
+   "question": "Where is it?",
+   "use_when": "The place itself explains the result: a canal, a border, a coast.",
+   "do_not_use_when": "When the message is a ranking or a relation. Large empty areas catch the eye.",
+   "design_advice": [
+    "Same classes before and after.",
+    "Four or five shades of one colour.",
+    "Draw the thing that matters, such as the canal, on top."
+   ],
+   "template": false,
+   "do_file": null,
+   "picture": null,
+   "registers": [],
+   "globals_to_change": [],
+   "why_no_template": "Datamark has municipality codes (BEF.KOM) but no register with shapes. A map needs a boundary file from outside, with its own licence.",
+   "instead": "labelled_scatter names the places. With a boundary file: spshape2dta and grmap come with Stata 15 and later.",
+   "featured_examples": [
+    {
+     "list_year": 2022,
+     "rank": 8,
+     "aea_page": "https://www.aeaweb.org/research/charts/disrupted-trade-conflict-china",
+     "paper": "Rebel on the Canal: Disrupted Trade Access and Social Conflict in China, 1650–1911",
+     "authors": [
+      "Yiming Cao",
+      "Shuo Chen"
+     ],
+     "journal": "American Economic Review",
+     "year": 2022,
+     "doi": "https://doi.org/10.1257/aer.20201283",
+     "design_in_our_words": "Two maps side by side, before and after, with the same five grey classes. A thick black line shows the canal and dots with names the cities, so the change is seen to follow the line.",
+     "replication_package": [
+      "https://doi.org/10.3886/E157781"
+     ]
+    }
+   ]
+  }
+ ]
+}
