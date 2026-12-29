@@ -130,7 +130,7 @@ SB_NAME_NAV = "Datamark Sandbox"   # what the field guide calls it in its naviga
 NAV_MAIN = [("index.html", "Summary")]
 # Two themes: the people in the data (what the registers record) and the people who work on the data (the economists)
 NAV_GROUPS = [
-    ("Registers", [("lifecycle.html", "Life course"), ("survey.html", "Survey"), ("variables.html", "Variables"), ("breaks.html", "What changed, and when"), ("samples.html", "Data & samples")]),
+    ("Registers", [("lifecycle.html", "Life course"), ("survey.html", "Survey"), ("variables.html", "Variables"), ("definitions.html", "Definitions"), ("breaks.html", "What changed, and when"), ("samples.html", "Data & samples")]),
     ("Economists", [("papers.html", "Papers"), ("network.html", "Author network"), ("schools.html", "Places and fields"), ("publication.html", "Publication analysis"), ("ideas.html", "Ideas to work on")]),
 ]
 
@@ -168,8 +168,8 @@ def nav(active):
 # In this file its pages keep the names sandbox.html and teaching.html, and every link is written as if all pages lay side
 # by side; place() turns the links into the real ones when a page is written. The old addresses redirect (REDIRECTS).
 DM_DIR = "datamark"
-DM_PAGES = {"sandbox.html": "index.html", "download.html": "download.html", "files.html": "files.html", "code.html": "code.html", "definitions.html": "definitions.html", "charts.html": "charts.html", "review.html": "review.html", "teaching.html": "teaching.html"}
-DM_NAV = [("sandbox.html", "Overview"), ("download.html", "Download"), ("files.html", "The files"), ("code.html", "Real code"), ("definitions.html", "Definitions"), ("charts.html", "Charts"), ("review.html", "Review"), ("teaching.html", "Teaching")]
+DM_PAGES = {"sandbox.html": "index.html", "download.html": "download.html", "files.html": "files.html", "code.html": "code.html", "charts.html": "charts.html", "review.html": "review.html", "teaching.html": "teaching.html"}
+DM_NAV = [("sandbox.html", "Overview"), ("download.html", "Download"), ("files.html", "Registers"), ("charts.html", "Charts"), ("review.html", "Pre-upload check"), ("code.html", "Real code"), ("teaching.html", "Teaching")]
 
 
 def dm_nav(active):
@@ -1128,10 +1128,10 @@ def build_definitions(zh=False):
                 + '</p>\n                </div>\n            </details>\n')
         return out
 
-    out = head(f"{T('Definitions compared', '变量定义对照')} | {SB_NAME}",
+    out = head(f"{T('Definitions compared', '变量定义对照')} | Beautiful Danish Data",
                T(f'How papers on Danish register data build the same variable: {len(names)} concepts from earnings to parents\' education, with registers, variables, cut-offs, years, and the file and line in each replication package.',
-                 f"用丹麦登记数据的论文怎样构建同一个变量：从劳动收入到父母教育共 {len(names)} 个概念，列出登记库、变量、门槛、年份，以及复现包里的文件和行号。"), f"{DM_DIR}/{DV_PAGE}", site=SB_NAME, body="dm")
-    out += dm_nav(DV_PAGE).replace('    <header class="dm-head">', f'    <a class="dv-skip" href="#dvq">{T("Skip to the search box", "跳到搜索框")}</a>\n    <header class="dm-head">', 1) + '    <div class="dm-sections">\n'
+                 f"用丹麦登记数据的论文怎样构建同一个变量：从劳动收入到父母教育共 {len(names)} 个概念，列出登记库、变量、门槛、年份，以及复现包里的文件和行号。"), DV_PAGE, body="dm")
+    out += nav(DV_PAGE).replace('    <header>', f'    <a class="dv-skip" href="#dvq">{T("Skip to the search box", "跳到搜索框")}</a>\n    <header>', 1) + '    <div class="dm-sections">\n'
     chips = "".join(f'<button type="button" class="chip" data-t="{dv_id(t["key"])}" aria-pressed="false">{e(t[L])}</button>' for t in DEFS["themes"])
     out += f"""    <section class="section intro dv-intro">
         <div class="container">
@@ -1180,7 +1180,7 @@ def build_definitions(zh=False):
              "intro": T("the introduction", "说明"), "diff": T("what sets the ways apart", "做法差异"), "names": T("names over time", "名称的变迁"), "pit": T("pitfalls", "容易踩的坑"),
              "left": T("The search was cleared to show this concept.", "为显示这个概念，已清除搜索条件。"), "back": T("Back to the results", "回到搜索结果")}
     out += DV_JS.replace("@WORDS", json.dumps(words, ensure_ascii=False))
-    return out + "    </div>\n" + DM_FOOTER
+    return out + "    </div>\n" + FOOTER
 
 
 def dv_links(group):
@@ -3067,7 +3067,7 @@ if SANDBOX:   # Datamark is a site of its own in datamark/ (DM_PAGES); the field
 SB_CODE = "https://github.com/Zhurt0/beautiful-danish-data/tree/main/sandbox"
 # THE SWITCH. The version that can be downloaded and the day it came out. On the day of a release this line is the only one to change:
 # it picks data/datamark-manifest-<version>.json, and with it every download, size, version number and date on the pages.
-DM_OUT = ("1.1.0", "2026-12-28")
+DM_OUT = ("1.2.0", "2026-12-29")
 DM_BEFORE = "1.1.0"          # the version before the one that data/sandbox.json describes: registers and columns that its manifest lacks are marked as new
 DM_FULL, DM_QUICK = (f"Datamark {DM_OUT[0].rsplit('.', 1)[0]}",) * 2, ("Datamark quick", "Datamark 快速版")   # the two versions, English and Chinese
 DM_FULL_N, DM_QUICK_N = 100_000, 10_000
@@ -3462,7 +3462,7 @@ def sb_new():
     rows = "".join(f"<tr><td>{dm_title(g)}</td><td>{codes(regs)}</td></tr>\n" for g, regs in new.items() if regs)
     more = {r: [v[0] for v in SANDBOX["schema"][r]["vars"] if v[0] not in old[r]["variables"]] for r in old}
     cols = [(r, vs) for r, vs in more.items() if vs]
-    first = zh_dyn("{n} registers are new{on}; <a href=\"files.html#files\">The files</a> says what each one holds. New columns: {cols}. No value of {before} changed.",
+    first = zh_dyn("{n} registers are new{on}; the page <a href=\"files.html#files\">Registers</a> says what each one holds. New columns: {cols}. No value of {before} changed.",
                    {"n": sum(map(len, new.values())), "before": DM_BEFORE.rsplit(".", 1)[0], "on": "" if DM_AHEAD else f" in version {DM_OUT[0]}, released on {day.day} {day:%B} {day.year}",
                     "cols": "; ".join(f"{codes(vs)} in <code>{r}</code>" for r, vs in cols)},
                    {"on": "" if DM_AHEAD else f"（版本 {DM_OUT[0]}，发布于 {day.year} 年 {day.month} 月 {day.day} 日）", "cols": "；".join(f"<code>{r}</code> 的 {codes(vs)}" for r, vs in cols)})
@@ -3480,7 +3480,7 @@ def sb_new():
                 <tbody>{rows}</tbody>
             </table>
             </div>
-            <p class="blurb">The names, codes, keys and dates follow the documentation where there is any; some are read from papers' code or not verified, and <a href="files.html#files">The files</a> says which. Many published levels are missed: {tests[0]:,} of {tests[1]:,} tests against published numbers pass, and {care[0]} of {care[1]} for hospitals and health insurance. So use {SB_V} to write code, not to learn numbers. Wealth around the purchase of a home cannot be studied, and no paper's code runs from start to end.</p>
+            <p class="blurb">The names, codes, keys and dates follow the documentation where there is any; some are read from papers' code or not verified, and the page <a href="files.html#files">Registers</a> says which. Many published levels are missed: {tests[0]:,} of {tests[1]:,} tests against published numbers pass, and {care[0]} of {care[1]} for hospitals and health insurance. So use {SB_V} to write code, not to learn numbers. Wealth around the purchase of a home cannot be studied, and no paper's code runs from start to end.</p>
             <h3 class="sb-h3">Tools and education tables</h3>
             <p class="blurb">{zh_dyn('Two more downloads hold no people and serve both versions. The <a href="{a}">tools</a> ({ma}) stack the yearly files in Stata and R, read the CSV files into SAS, and {older}. The SAS programs have not been run in SAS. The <a href="{b}">education tables</a> ({mb}) give title, level, field and months of schooling for every Danish education code, as Stata and CSV files (source: Statistics Denmark, own processing).',
                                      {"a": tools["url"], "ma": dm_mb(tools), "b": tables["url"], "mb": dm_mb(tables), "older": older[0]}, {"older": older[1]})}</p>
@@ -4056,7 +4056,7 @@ def build_sandbox():
                     {"tabs": tabs, "got": f"{got.day} {got:%B} {got.year}", "readme": SB_CODE},
                     {"tabs": "、".join(S["tables"]), "got": f"{got.year} 年 {got.month} 月 {got.day} 日"})
     n_reg, n_new = len(S["schema"]), sum(x not in DM_OLD["registers"] for x in S["schema"])
-    p_files += f"""    <section class="section" id="files">
+    p_files = f"""    <section class="section" id="files">
         <div class="container">
             <h2 class="section-title">What is in the files</h2>
             {dm_soon()}
@@ -4064,7 +4064,7 @@ def build_sandbox():
 {regs}            <p class="note">The population files also list the municipalities with their region and Statistics Denmark's group of municipalities (capital, metropolitan, provincial, commuter or rural). Merge it on <code>KOM</code> to split anything into urban and rural.</p>
         </div>
     </section>
-"""
+""" + p_files      # the registers first: the page has their name
     p_code = usage + code + f"""    <section class="section" id="limits">
         <div class="container">
             <h2 class="section-title">What it does not do yet</h2>
@@ -4092,7 +4092,7 @@ def build_sandbox():
     return {
         "sandbox.html": out,
         "download.html": sub("download.html", "Download", f"Download {DM_FULL[0]} and {DM_QUICK[0]} by group of registers, as Stata or CSV files.", p_download),
-        "files.html": sub("files.html", "The files", "What is in Datamark's files: every register with its variables, how the people are spread over the 98 municipalities, and three people followed from register to register.", p_files),
+        "files.html": sub("files.html", "Registers", "What is in Datamark's files: every register with its variables, how the people are spread over the 98 municipalities, and three people followed from register to register.", p_files),
         "code.html": sub("code.html", "Against real code", "How Datamark stands against the code of published papers: which registers and variables the papers use, what runs and what does not yet, and what the sandbox does not do.", p_code),
     }
 
@@ -4263,13 +4263,13 @@ def build_review():
     raw = (ROOT / SKILL_FILE).read_text()
     front, body = re.match(r"---\n(.*?)\n---\n(.*)$", raw, re.S).groups()
     meta = dict(l.split(": ", 1) for l in front.split("\n"))
-    out = head(f"Pre-upload review | {SB_NAME}",
+    out = head(f"Pre-upload check | {SB_NAME}",
                "A skill for AI coding agents that reviews Stata do-files against Datamark before they are sent to Statistics Denmark: what the code computes, a test run, a screen for microdata, and what stays unknown.",
                DM_DIR + "/review.html", site=SB_NAME, body="dm dm-read")
     out += dm_nav("review.html")
     out += f"""    <section class="section intro dm-doc">
         <div class="container">
-            <h2 class="section-title">Pre-upload review</h2>
+            <h2 class="section-title">Pre-upload check</h2>
             <p class="blurb">A skill for AI coding agents. Before a do-file goes to Statistics Denmark, the agent reads it as an independent replication reviewer and tests it on Datamark: what the code computes, whether it runs unchanged on the made-up registers, whether anything to be sent holds microdata, and what stays unknown on the research machine.</p>
             <p><a class="dl-btn" href="{SKILL_FILE}" download>SKILL.md</a></p>
             <p class="blurb">To use it, save the file as <code>{meta["name"]}/SKILL.md</code> in the skills folder of your agent (for Claude Code, <code>~/.claude/skills/</code>), then ask the agent to review your do-file before you send it.</p>
@@ -4688,8 +4688,8 @@ def build_zh(pages, datamark, put):
     if not tm:
         return 0
     (ROOT / "zh").mkdir(exist_ok=True)
-    if DV_PAGE in datamark:   # this page and the next are built once in each language
-        datamark = {**datamark, DV_PAGE: build_definitions(zh=True)}
+    if DV_PAGE in pages:   # this page and the next are built once in each language
+        pages = {**pages, DV_PAGE: build_definitions(zh=True)}
     if CH_PAGE in datamark:
         datamark = {**datamark, CH_PAGE: build_charts(zh=True)}
     for page, src in pages.items():
@@ -4715,7 +4715,7 @@ def sitemap(pages, with_zh):
     return out + "</urlset>\n"
 
 
-REDIRECTS = {"sandbox.html": DM_DIR + "/", "definitions.html": DM_DIR + "/definitions.html", "teaching.html": DM_DIR + "/teaching.html", "themes.html": "lifecycle.html", "codebook.html": "variables.html", "assistants.html": "publication.html#assistants", "acknowledgments.html": "publication.html#funding"}
+REDIRECTS = {"sandbox.html": DM_DIR + "/", DM_DIR + "/definitions.html": "../definitions.html", "teaching.html": DM_DIR + "/teaching.html", "themes.html": "lifecycle.html", "codebook.html": "variables.html", "assistants.html": "publication.html#assistants", "acknowledgments.html": "publication.html#funding"}
 
 
 def redirect_page(target):
@@ -4739,7 +4739,7 @@ if __name__ == "__main__":
     datamark = {**build_sandbox(), "review.html": build_review(), "teaching.html": build_teaching()} if SANDBOX else {}
     relink, moved = dm_anchors(dict(datamark)) if datamark else ((lambda src, own: src), "")
     if DEFS and datamark:
-        datamark[DV_PAGE] = build_definitions()
+        built[DV_PAGE] = build_definitions()
     if CHARTS and datamark:
         ch_zip()
         datamark[CH_PAGE] = build_charts()
@@ -4747,7 +4747,7 @@ if __name__ == "__main__":
     # "Papers per researcher" (build_productivity) is not published for now
     variables_workbook()
     for old, new in REDIRECTS.items():   # pages that were merged into others, or moved, keep working as links
-        if DM_DIR in new and not datamark:
+        if DM_DIR in old + new and not datamark:
             continue
         for d in ("", "zh/"):
             (ROOT / (d + old)).write_text(redirect_page(new))

@@ -28,7 +28,7 @@
             <div class="head-right">
                 <p class="lang-switch"><a href="../../datamark/charts.html" lang="en" hreflang="en">EN</a><span class="cur">中文</span></p>
                 <nav aria-label="页面">
-                    <ul><li><a href="./">概览</a></li><li><a href="download.html">下载</a></li><li><a href="files.html">文件内容</a></li><li><a href="code.html">真实代码</a></li><li><a href="definitions.html">变量定义</a></li><li><a href="charts.html" class="active">图表</a></li><li><a href="review.html">上传前复查</a></li><li><a href="teaching.html">教学</a></li><li class="dm-out"><a href="../index.html">Beautiful Danish Data</a></li></ul>
+                    <ul><li><a href="./">概览</a></li><li><a href="download.html">下载</a></li><li><a href="files.html">登记数据</a></li><li><a href="charts.html" class="active">图表</a></li><li><a href="review.html">上传前检查</a></li><li><a href="code.html">真实代码</a></li><li><a href="teaching.html">教学</a></li><li class="dm-out"><a href="../index.html">Beautiful Danish Data</a></li></ul>
                 </nav>
             </div>
         </div>
@@ -3478,7 +3478,7 @@ st_export labelled_scatter</pre></details>
             <h2 class="section-title">运行模板</h2>
             <ol class="ch-run">
                 <li>下载<a href="../../files/charts/datamark-charts.zip" download>全部 17 个 do 文件</a>（zip）并解压；或者只下载一个 do 文件和 <a href="../../files/charts/do/_style.do" download>_style.do</a>，放进同一个文件夹。</li>
-                <li>解压 <a href="https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.1.0/datamark-v1.1.0-10k-all-stata.zip">Datamark 快速版（Stata）</a>（72 MB）：10,000 个虚构的人。</li>
+                <li>解压 <a href="https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.2.0/datamark-v1.2.0-10k-all-stata.zip">Datamark 快速版（Stata）</a>（106 MB）：10,000 个虚构的人。</li>
                 <li>在 Stata 里用 <code>cd</code> 进入 do 文件所在的文件夹；解压后的 zip 里是 <code>datamark-charts/do</code>。然后输入例如 <code>do event_study.do "数据文件夹"</code>。</li>
                 <li>几秒到三分钟左右，图就存在同一个文件夹里，这里是 <code>event_study.png</code> 和 <code>event_study.pdf</code>。想存到别处，在末尾加上一个已有的文件夹：<code>do event_study.do "数据文件夹" "图片文件夹"</code>。</li>
                 <li>换成自己的数据时，改加了底色的那几行，把 <code>minn</code> 设为项目允许的最小人数，并用项目自己的教育分类表替换 <code>hfaudd_levels</code>。图能不能带出研究服务器，由你和项目的规定决定。</li>

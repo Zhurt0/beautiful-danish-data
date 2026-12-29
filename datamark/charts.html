@@ -30,7 +30,7 @@
             <div class="head-right">
                 <p class="lang-switch"><span class="cur">EN</span><a href="../zh/datamark/charts.html" lang="zh-Hans" hreflang="zh-Hans">中文</a></p>
                 <nav aria-label="Pages">
-                    <ul><li><a href="./">Overview</a></li><li><a href="download.html">Download</a></li><li><a href="files.html">The files</a></li><li><a href="code.html">Real code</a></li><li><a href="definitions.html">Definitions</a></li><li><a href="charts.html" class="active">Charts</a></li><li><a href="review.html">Review</a></li><li><a href="teaching.html">Teaching</a></li><li class="dm-out"><a href="../index.html">Beautiful Danish Data</a></li></ul>
+                    <ul><li><a href="./">Overview</a></li><li><a href="download.html">Download</a></li><li><a href="files.html">Registers</a></li><li><a href="charts.html" class="active">Charts</a></li><li><a href="review.html">Pre-upload check</a></li><li><a href="code.html">Real code</a></li><li><a href="teaching.html">Teaching</a></li><li class="dm-out"><a href="../index.html">Beautiful Danish Data</a></li></ul>
                 </nav>
             </div>
         </div>
@@ -3480,7 +3480,7 @@ st_export labelled_scatter</pre></details>
             <h2 class="section-title">Run a template</h2>
             <ol class="ch-run">
                 <li>Download <a href="../files/charts/datamark-charts.zip" download>all 17 do-files</a> as a zip and unpack it. Or put one do-file and <a href="../files/charts/do/_style.do" download>_style.do</a> into one folder.</li>
-                <li>Unpack <a href="https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.1.0/datamark-v1.1.0-10k-all-stata.zip">Datamark quick for Stata</a> (72 MB): 10,000 made-up people.</li>
+                <li>Unpack <a href="https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.2.0/datamark-v1.2.0-10k-all-stata.zip">Datamark quick for Stata</a> (106 MB): 10,000 made-up people.</li>
                 <li>In Stata, use <code>cd</code> to go to the folder with the do-files; in the unpacked zip it is <code>datamark-charts/do</code>. Then type, for example, <code>do event_study.do "folder with the .dta files"</code>.</li>
                 <li>After a few seconds to about three minutes the picture is in that same folder, here as <code>event_study.png</code> and <code>event_study.pdf</code>. To save it elsewhere, add an existing folder at the end: <code>do event_study.do "folder with the .dta files" "folder for the picture"</code>.</li>
                 <li>For your own data change the shaded lines, set <code>minn</code> to the smallest cell your project allows, and put your project's education table in place of <code>hfaudd_levels</code>. Whether a picture may leave the research server is for you and your project's rules to decide.</li>

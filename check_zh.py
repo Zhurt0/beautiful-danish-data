@@ -1,6 +1,6 @@
 """Checks that the Chinese Datamark pages say the same as the English ones. Nothing is written. Run after build.py:  python3 check_zh.py
 
-For every page in datamark/ and its copy in zh/datamark/: the same elements in the same number, the same links and ids, and no English sentence
+For definitions.html and every page in datamark/, and their copies in zh/: the same elements in the same number, the same links and ids, and no English sentence
 left in the Chinese page. definitions.html and charts.html are written in both languages
 by build.py, and review.html quotes an English text: of these only links and ids are compared."""
 import html, re, sys
@@ -14,7 +14,7 @@ FOREIGN = re.compile(r'<code>.*?</code>|<(\w+)[^>]*(?:lang="da"|translate="no")[
 
 
 def body(page):
-    return re.sub(r"<script.*?</script>|<head>.*?</head>", "", page.read_text(encoding="utf-8"), flags=re.S)
+    return re.sub(r'<script.*?</script>|<head>.*?</head>|<p class="lang-switch">.*?</p>', "", page.read_text(encoding="utf-8"), flags=re.S)
 
 
 def english(text):
@@ -24,8 +24,8 @@ def english(text):
 
 
 bad = 0
-for page in sorted(ROOT.glob("datamark/[!.]*.html")):
-    en, zh = body(page), body(ROOT / "zh" / "datamark" / page.name)
+for page in [ROOT / "definitions.html"] + sorted(ROOT.glob("datamark/[!.]*.html")):
+    en, zh = body(page), body(ROOT / "zh" / page.relative_to(ROOT))
     wrong = []
     if page.name not in OWN:
         less = Counter(re.findall(r"<(\w+)", en))
