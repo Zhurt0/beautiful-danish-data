@@ -1218,3 +1218,59 @@ tr.dv-p > td { padding-top: 0; }
     .dv-chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; } .dv-chips .chip, .dv-chips .ctl-label { flex: none; }
 }
 
+/* Replication packages: one page holds English and Chinese; the class of <html> (none, zh or both) says which is shown */
+html:not(.zh, .both) .pk-page .zh, html.zh .pk-page .en, html:not(.zh) .pk-page .only-zh, html.both .pk-page :is(header, footer).zh { display: none !important; }
+.pk .k { display: block; }
+.pk .x .k, .pk .b i + .k, html.zh .pk .b i + .k + .k { display: inline; }
+html.both .pk h3 .zh { display: block; }
+html.both .pk .zh { color: var(--muted); }
+html.both .pk :is(span.en + span.zh:not(.k), .x .zh) { margin-left: 0.4em; }
+html.both .pk h2.en { border-bottom: 0; margin-bottom: 0; }
+html.both .pk h2.zh { font-size: 1.25rem; }
+html.both .pk h3 span.en + span.zh:not(.k) { margin-left: 0; font-size: 0.88rem; }
+.pk-page .lang-switch button { font: inherit; letter-spacing: inherit; border: 0; background: none; color: var(--secondary-color); padding: 3px 11px; cursor: pointer; }
+.pk-page .lang-switch button:hover { color: var(--accent-color); }
+.pk-page .lang-switch button[aria-pressed="true"] { background: var(--navy); color: #fff; }
+.pk-nav { display: flex; justify-content: space-between; font-size: 0.86rem; margin-bottom: 14px; }
+.pk-nav span a { margin-left: 16px; }
+.pk .only-zh, .pk .meta { font-size: 0.92rem; color: var(--muted); margin-bottom: 8px; }
+.pk .summary { max-width: 76ch; margin-bottom: 12px; }
+.pk .stats { grid-template-columns: repeat(5, minmax(0, 1fr)); margin: 26px 0 22px; }
+.pk .stats dd { font-size: 1.7rem; }
+.pk .ctl { margin: 18px 0 12px; align-items: stretch; }
+.pk .ctl .filter { width: auto; min-width: 0; margin-bottom: 0; flex: 1 1 12em; }
+.pk .ctl input.filter { flex-grow: 2; }
+.pk .hint { font-size: 0.85rem; color: var(--muted); margin-bottom: 8px; }
+.pk .flow { position: relative; display: grid; grid-template-columns: minmax(0, 0.8fr) repeat(3, minmax(0, 1.15fr)); gap: 0 34px; }
+.pk .flow svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.pk .flow path { fill: none; stroke: var(--pale); stroke-width: 1.2; }
+.pk .flow path.on { stroke: var(--blue); stroke-width: 2; }
+.pk .flow.pick path:not(.on) { opacity: 0.25; }
+.pk .col { position: relative; }
+.pk .col h3 { font-size: 1rem; color: var(--primary-color); border-bottom: 1px solid var(--border-color); padding-bottom: 6px; margin-bottom: 10px; }
+.pk .card { position: relative; background: #fff; border: 1px solid var(--border-color); border-radius: 4px; padding: 8px 11px; margin-bottom: 9px; font-size: 0.82rem; line-height: 1.5; overflow-wrap: anywhere; }
+.pk .card .kind { font-size: 0.74rem; color: var(--blue); }
+.pk .card .b { font-size: 0.78rem; color: var(--secondary-color); }
+.pk .card .b i { font-style: normal; font-weight: 700; margin-right: 0.4em; }
+.pk .card .f { font-family: var(--sans); font-size: 0.72rem; color: var(--muted); }
+.pk .card[data-k="reg"] { background: var(--section-bg); cursor: pointer; }
+.pk .card[data-k="reg"]:hover { border-color: var(--accent-color); }
+.pk .card[data-k="reg"] .t, .pk .card[data-k="var"] .t { font-weight: 700; }
+.pk .card.said, .pk .card.gone { background: none; border-style: dashed; }
+.pk .card.ext .kind { color: var(--muted); }
+.pk .pick .card { opacity: 0.3; }
+.pk .pick .card.on { opacity: 1; border-color: var(--accent-color); }
+.pk button.more { font: inherit; font-size: 0.86rem; border: 0; background: none; color: var(--accent-color); padding: 4px 0 14px; cursor: pointer; }
+.pk .none { font-size: 0.86rem; color: var(--muted); }
+.pk .low { margin-top: 26px; }
+.pk .low .defs { max-width: none; margin-bottom: 18px; }
+.pk .low .defs p { margin: 8px 0; max-width: 84ch; }
+.pk .low table { font-size: 0.86rem; }
+.pk .low td.m { font-family: var(--sans); font-size: 0.8rem; overflow-wrap: anywhere; }
+.pk .note { max-width: 84ch; }
+@media (max-width: 1200px) { .pk-page .brand { padding-right: 150px; } }
+@media (max-width: 860px) {
+    .pk .flow { grid-template-columns: 1fr; }
+    .pk .flow svg { display: none; }
+    .pk .stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}

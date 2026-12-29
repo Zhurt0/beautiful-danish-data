@@ -332,8 +332,37 @@ def defs_block(p):
 
 
 # packages/ holds one page per replication package, made outside this repository from a reading of its code;
-# each page has its own switch between English and Chinese, so there is no copy under zh/.
+# each page holds both languages, so there is no copy under zh/. build_packages() gives them the look of the site.
 PACKAGES = sorted(f.stem for f in (ROOT / "packages").glob("[a-z]*.html") if f.stem != "index")
+
+
+PK_SWITCH = ('<p class="lang-switch" role="group" aria-label="Language 语言"><button data-l="en">EN</button>'
+             '<button data-l="zh" lang="zh-Hans">中文</button><button data-l="both" lang="zh-Hans">对照</button></p>')
+
+
+def build_packages(put):
+    """Puts the header, footer and style sheet of this site around the content of each page in packages/.
+    The page holds both languages, so it gets both headers and the buttons show one of them."""
+    active = "packages/index.html"
+    tm, js = zh_table()
+
+    def shell(zh):
+        src = head("", "", active) + nav(active) + FOOTER
+        src = put(zh_page(active, src, tm, js) if zh else src, None, False)
+        src = re.sub(r'\b(href|src)="(?![a-z][a-z0-9+.-]*:|#|\.\./)([^"]*)"', r'\1="../' + ("zh/" if zh else "") + r'\2"', src)
+        src = re.sub(r'<p class="lang-switch">.*?</p>', PK_SWITCH, src)
+        cls = f' class="{"zh" if zh else "en"}"'
+        return re.search(r"<header>.*?</header>", src, re.S)[0].replace("<header", "<header" + cls), re.search(r"<footer>.*?</footer>", src, re.S)[0].replace("<footer", "<footer" + cls)
+
+    (h_en, f_en), (h_zh, f_zh) = shell(False), shell(True)
+    for name in ["index"] * bool(PACKAGES) + PACKAGES:
+        f = ROOT / "packages" / (name + ".html")
+        old = f.read_text()
+        title, desc = (html.unescape(re.search(p, old, re.S)[1]) for p in (r"<title>(.*?)</title>", r'<meta name="description" content="(.*?)">'))
+        page = re.search(r"<!--page-->.*<!--/page-->", old, re.S)[0]
+        top = head(title, desc, "packages/" + ("" if name == "index" else name + ".html"), body="pk-page")
+        top = re.sub(r'    <link rel="alternate"[^>]*>\n', "", top).replace('href="css/', 'href="../css/')
+        f.write_text(top + h_en + "\n" + h_zh + "\n" + NAV_SCRIPT + page + "\n" + f_en + "\n" + f_zh + "\n</body>\n</html>\n")
 
 
 def package_link(p):
@@ -4487,6 +4516,7 @@ if __name__ == "__main__":
         (ROOT / DM_DIR).mkdir(exist_ok=True)
         (ROOT / DM_DIR / DM_PAGES[name]).write_text(put(src, name, True))
     n_zh = build_zh(built, datamark, put)
+    build_packages(put)
     (ROOT / "sitemap.xml").write_text(sitemap(list(built) + [DM_DIR + "/" + DM_PAGES[n] for n in datamark], n_zh))
     built.update(datamark)
     print(f"built {len(built)} pages from {len(PAPERS)} papers and {len(VARS['individual']) + len(VARS['firm'])} registers" + (f", plus {n_zh} Chinese pages in zh/" if n_zh else ""))
