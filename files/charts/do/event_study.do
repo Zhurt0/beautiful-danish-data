@@ -49,6 +49,8 @@ global minn    5                // fewest people behind a dot
 global title   "Wages around the first birth"
 global ytitle  "Change since the year before the birth, 1,000 kroner"
 global xtitle  "Years since the birth of the first child"
+global colours "49 47 48"
+                                // as in Figure 1 of Andersen et al. (2026)
 * =====================================================================
 
 global source ""
@@ -59,6 +61,7 @@ if _rc {
     exit 601
 }
 run "_style.do"
+st_colours
 
 * ---------------------------------------------------------------------
 * 1. CHECK THE DATA

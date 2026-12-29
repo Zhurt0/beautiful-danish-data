@@ -1412,9 +1412,13 @@ def build_charts(zh=False):
             opts = tx("optional_user_commands", "options")
             opts = "" if opts == "None needed." else opts.removeprefix("None needed. ").removeprefix("User commands that do parts of this: ").removeprefix("能完成其中一部分的用户命令：")
             do = t["do_file"].split("/")[-1]
+            c = t["colours_as_in"]
+            x = next(x for x in feat if (x["list_year"], x["rank"]) == (c["list_year"], c["rank"]))
+            by = f'<span translate="no">{e(who(x))} ({x["year"]}), {c["figure"]}</span>'
+            hue = T("Colours as in ", "配色取自 ") + out_link(c["aea_page"], by) + stop
             out += f"""                        <div class="ch-top">
                         <figure><a class="ch-big" href="{CH_DIR}{t["picture"]}" target="_blank" rel="noopener"><img src="{CH_DIR}{t["picture"]}" width="{w}" height="{h}" loading="lazy" decoding="async" alt="{T("Made-up data", "虚构数据")}{colon}{tx("example", "example")}"><span>{T("Open the picture in full size", "打开原尺寸图片")}</span></a>
-                            <figcaption>{tx("example", "example")} <b>{T("Drawn from Datamark's made-up data; the shape is no finding.", "用 Datamark 的虚构数据画成，形状不是发现。")}</b>{can}</figcaption></figure>
+                            <figcaption>{tx("example", "example")} <b>{T("Drawn from Datamark's made-up data; the shape is no finding.", "用 Datamark 的虚构数据画成，形状不是发现。")}</b>{can} {hue}</figcaption></figure>
                         <div>
 {when}                            {tips}
                         </div>
@@ -1457,8 +1461,8 @@ def build_charts(zh=False):
     <section class="section intro ch-intro">
         <div class="container">
             <h2 class="section-title">{title}</h2>
-            <p>{T(f"Say what you want to show, and find the chart that shows it. The {len(types)} types come from the {n_feat} charts in the American Economic Association's yearly top ten lists of Featured Charts, {y0} to {y1}; for {n_tpl} of them there is Stata code of our own. Our pictures are drawn from Datamark's made-up people, so they show the form and no finding.",
-                  f"先想好要展示什么，再找能展示它的图。这 {len(types)} 种图归纳自美国经济学会（AEA）{y0} 至 {y1} 年“精选图表”（Featured Charts）年度十佳榜单上的 {n_feat} 张图，其中 {n_tpl} 种配有我们自己写的 Stata 代码。我们的图用 Datamark 里虚构的人画成，只展示形式，不是研究发现。")}</p>
+            <p>{T(f"Say what you want to show, and find the chart that shows it. The {len(types)} types come from the {n_feat} charts in the American Economic Association's yearly top ten lists of Featured Charts, {y0} to {y1}; for {n_tpl} of them there is Stata code of our own. Our pictures are drawn from Datamark's made-up people, so they show the form and no finding. The colours of each picture follow one of the featured charts, named under it.",
+                  f"先想好要展示什么，再找能展示它的图。这 {len(types)} 种图归纳自美国经济学会（AEA）{y0} 至 {y1} 年“精选图表”（Featured Charts）年度十佳榜单上的 {n_feat} 张图，其中 {n_tpl} 种配有我们自己写的 Stata 代码。我们的图用 Datamark 里虚构的人画成，只展示形式，不是研究发现。每张图的配色取自一张上榜原图，出处写在图下。")}</p>
             <p class="ch-jump"><a href="#choose">{T("Choose a chart", "选图")}</a> <a href="#run">{T("Run a template", "运行模板")}</a> <a href="#agents">{T("For AI agents", "给 AI 智能体")}</a> <a href="#featured">{T(f"All {n_feat} featured charts", f"全部 {n_feat} 张上榜图表")}</a></p>
         </div>
     </section>

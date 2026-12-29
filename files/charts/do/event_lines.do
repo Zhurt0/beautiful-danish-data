@@ -42,6 +42,8 @@ global minn    5                // fewest people behind a point
 global title   "Wages around the first birth, by education of the mother"
 global ytitle  "Wage relative to all aged 25 to 54, year before the birth = 100"
 global xtitle  "Years since the birth of the first child"
+global colours "32 64 154 | 0 142 71 | 184 41 47"
+                                // as in Figure 1 of Bertheau et al. (2023)
 * =====================================================================
 
 global source ""
@@ -52,6 +54,7 @@ if _rc {
     exit 601
 }
 run "_style.do"
+st_colours
 
 * ---------------------------------------------------------------------
 * 1. CHECK THE DATA

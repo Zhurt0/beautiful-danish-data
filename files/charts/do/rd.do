@@ -48,6 +48,9 @@ global title   "Around the state pension age"
 global name1   "Received a public pension, percent"
 global name2   "Wages, 1,000 kroner a year"
 global xtitle  "Age on 31 December"
+global colours "44 88 153 | 169 55 79"
+                                // dots, lines
+                                // as in Figure 4 of Akhtari et al. (2022)
 * =====================================================================
 
 global source ""
@@ -58,6 +61,7 @@ if _rc {
     exit 601
 }
 run "_style.do"
+st_colours
 
 * ---------------------------------------------------------------------
 * 1. CHECK THE DATA
@@ -132,7 +136,7 @@ forvalues m = -$width(12)$width {
 }
 local left = cond($skip > 0, " Left out of the lines: the first $skip months after.", "")
 forvalues k = 1/2 {
-    twoway (scatter out`k' mid, msymbol(O) mcolor($h1) mlwidth(none) msize($ms)) ///
+    twoway (scatter out`k' mid, msymbol(O) mcolor($c1) mlwidth(none) msize($ms)) ///
            (function y = `a`k'' + `b`k'' * x, range(-$width 0) n(2) lcolor($c2) lwidth(thick)) ///
            (function y = `c`k'' + `d`k'' * x, range(0 $width) n(2) lcolor($c2) lwidth(thick)), ///
         xline(0, lcolor($ref) lpattern(dash) lwidth($wref))              ///

@@ -44,6 +44,8 @@ global minn    5                // fewest people behind a dot
 global title   "Wages by number of children at home"
 global ytitle  "1,000 kroner a year, ages $agemin to $agemax, same mix of ages"
 global xtitle  "Children in the family"
+global colours "91 116 184 | 41 164 73"
+                                // as in Figure 1 of Oh (2023)
 * =====================================================================
 
 global source ""
@@ -54,6 +56,7 @@ if _rc {
     exit 601
 }
 run "_style.do"
+st_colours
 
 * ---------------------------------------------------------------------
 * 1. CHECK THE DATA

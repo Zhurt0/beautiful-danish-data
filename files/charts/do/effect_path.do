@@ -41,6 +41,9 @@ global minn    5                // fewest people behind a point
 global title   "Higher minus vocational education: personal income by age"
 global ytitle  "Gap in 1,000 kroner a year"
 global xtitle  "Age"
+global colours "35 31 32 | 0 163 99 | 219 33 41"
+                                // panel 1, panel 2, the zero line
+                                // as in Figure 4 of Ager et al. (2026)
 * =====================================================================
 
 global source ""
@@ -51,6 +54,7 @@ if _rc {
     exit 601
 }
 run "_style.do"
+st_colours
 
 * ---------------------------------------------------------------------
 * 1. CHECK THE DATA
@@ -127,7 +131,7 @@ twoway (rarea lo hi clock if panel == 1, color($p1) lwidth(none))        ///
     by(panel, rows(1) iscale(*1.2) legend(off) graphregion(color(white) margin(small)) ///
         title("$title", $ttl) subtitle("$ytitle", $sub)                  ///
         note("Line: gap at each age, years $first to $last. Band: 95% interval." "$source", $nte)) ///
-    subtitle(, $strip) yline(0, lcolor($ref) lwidth($wref))              ///
+    subtitle(, $strip) yline(0, lcolor($c3) lpattern(dash) lwidth($wref))              ///
     xlabel(`ticks'(5)`c1', $xl) ylabel(#6, $yl)                          ///
     xtitle("$xtitle", size($t1) color($ink)) ytitle("")                  ///
     plotregion(lstyle(none) margin(medsmall)) yscale(lcolor($ref)) xscale(lcolor($ref)) $size2

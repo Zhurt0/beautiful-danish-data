@@ -45,6 +45,8 @@ global xtitle  "Net wealth without pensions, million kroner"
 global unit    "million kroner"
 global name1   "Aged 35 to 44"
 global name2   "Aged 55 to 64"
+global colours "35 31 32 | 129 130 133"
+                                // as in Figure 2 of Kofoed et al. (2024)
 * =====================================================================
 
 global source ""
@@ -55,6 +57,7 @@ if _rc {
     exit 601
 }
 run "_style.do"
+st_colours
 
 * ---------------------------------------------------------------------
 * 1. CHECK THE DATA
@@ -132,8 +135,8 @@ local gxs = subinstr("`gxs'", ".", cond(abs(`gx') < 1, "0.", "."), 1)
 sort group x
 twoway (line share x if group == 1, connect(stairstep) lcolor($c1) lpattern($l1) lwidth($w)) ///
        (line share x if group == 2, connect(stairstep) lcolor($c2) lpattern($l2) lwidth($w)) ///
-       (pci `g1' `gx' `g2' `gx', lcolor($ink) lwidth(medthick)),         ///
-    text(20 `at' "Largest distance (black line):" "`gap' points at `gxs' $unit", placement(e) $box) ///
+       (pcarrowi `g1' `gx' `g2' `gx', lcolor($ink) mcolor($ink) lwidth(medthick)),         ///
+    text(20 `at' "Largest distance (arrow):" "`gap' points at `gxs' $unit", placement(e) $box) ///
     yline(50, lcolor($ref) lpattern(dash) lwidth($wref))                 ///
     xlabel($low($tick)$high, $xl) ylabel(0(25)100, $yl)                  ///
     xtitle("$xtitle", size($t1) color($ink)) ytitle("")                  ///

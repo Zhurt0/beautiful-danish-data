@@ -1,8 +1,9 @@
 * =====================================================================
 * _style.do   The common look of all chart templates.
 * =====================================================================
-* Every template runs this file first. Change a colour, a line width or
-* the size of the picture here, and all charts follow.
+* Every template runs this file first. Change a line width, a marker or
+* the size of the picture here, and all charts follow. The colours of
+* the groups stand in each template.
 * Only commands that come with Stata. Stata 15 or later (the pale bands
 * use see-through colours, "%20", which Stata 14 does not know).
 * =====================================================================
@@ -10,27 +11,28 @@ version 15
 set scheme s1color
 
 * ---------------------------------------------------------------------
-* 1. COLOURS. Four that a colour-blind reader can tell apart when they
-*    stand in this order. Blue and purple are dark, orange and green are
-*    light, so two groups (blue, orange) stay apart in a grey print too.
-*    With three or four groups the marker shape or the line pattern has
-*    to help: never use colour alone. More than four groups: grey for
-*    all, one colour for the group you write about.
+* 1. COLOURS of the groups stand in the template, in the line colours of
+*    the block CHANGE THESE LINES: red green blue, 0 to 255, parted by |.
+*    Each template takes them from one published chart of its type.
+*    st_colours turns the line into $c1 $c2 ..., and into the same colours
+*    pale for bands ($p1 ...) and at half strength for boxes and small
+*    dots ($h1 ...). Never use colour alone: the marker or the line
+*    pattern differs too, for a grey print and a colour-blind reader.
 * ---------------------------------------------------------------------
-global c1 `""31 90 150""'
-global c2 `""217 115 13""'
-global c3 `""139 58 122""'
-global c4 `""46 158 131""'
-* The same colours, pale, for bands and bars
-global p1 `""31 90 150%20""'
-global p2 `""217 115 13%20""'
-global p3 `""139 58 122%20""'
-global p4 `""46 158 131%20""'
-* Half strength, for dots under a fitted line
-global h1 `""31 90 150%50""'
-global h2 `""217 115 13%50""'
-global h3 `""139 58 122%50""'
-global h4 `""46 158 131%50""'
+capture program drop st_colours
+program define st_colours
+    local rest "$colours"
+    local i 0
+    while "`rest'" != "" {
+        gettoken one rest : rest, parse("|")
+        local one = trim("`one'")
+        if "`one'" == "|" continue
+        local ++i
+        global c`i' `""`one'""'
+        global p`i' `""`one'%20""'
+        global h`i' `""`one'%50""'
+    }
+end
 * Text, reference lines, grid
 global ink  "gs3"
 global ref  "gs9"

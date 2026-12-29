@@ -40,7 +40,7 @@
     <section class="section intro ch-intro">
         <div class="container">
             <h2 class="section-title">Charts</h2>
-            <p>Say what you want to show, and find the chart that shows it. The 18 types come from the 60 charts in the American Economic Association's yearly top ten lists of Featured Charts, 2021 to 2026; for 17 of them there is Stata code of our own. Our pictures are drawn from Datamark's made-up people, so they show the form and no finding.</p>
+            <p>Say what you want to show, and find the chart that shows it. The 18 types come from the 60 charts in the American Economic Association's yearly top ten lists of Featured Charts, 2021 to 2026; for 17 of them there is Stata code of our own. Our pictures are drawn from Datamark's made-up people, so they show the form and no finding. The colours of each picture follow one of the featured charts, named under it.</p>
             <p class="ch-jump"><a href="#choose">Choose a chart</a> <a href="#run">Run a template</a> <a href="#agents">For AI agents</a> <a href="#featured">All 60 featured charts</a></p>
         </div>
     </section>
@@ -55,7 +55,7 @@
                     <div class="ch-body">
                         <div class="ch-top">
                         <figure><a class="ch-big" href="../files/charts/png/event_study.png" target="_blank" rel="noopener"><img src="../files/charts/png/event_study.png" width="1300" height="840" loading="lazy" decoding="async" alt="Made-up data: Yearly wages of women around the birth of the first child."><span>Open the picture in full size</span></a>
-                            <figcaption>Yearly wages of women around the birth of the first child. <b>Drawn from Datamark's made-up data; the shape is no finding.</b> Form only in the quick version. It has no planted effect, but a rule that lowers wages after a birth.</figcaption></figure>
+                            <figcaption>Yearly wages of women around the birth of the first child. <b>Drawn from Datamark's made-up data; the shape is no finding.</b> Form only in the quick version. It has no planted effect, but a rule that lowers wages after a birth. Colours as in <a href="https://www.aeaweb.org/research/chart/health-shocks-prompt-crime" target="_blank" rel="noopener"><span translate="no">Andersen et al. (2026), Figure 1</span></a>.</figcaption></figure>
                         <div>
                             <h4>Use it when</h4><p>Units are treated at a known date and you have several periods on both sides.</p>
                             <h4>Not when</h4><p>Few periods before the event, or many units treated at different dates with a plain two-way fixed effects model behind the dots. Say which estimator you used.</p>
@@ -125,6 +125,8 @@ global minn    5                // fewest people behind a dot
 global title   &quot;Wages around the first birth&quot;
 global ytitle  &quot;Change since the year before the birth, 1,000 kroner&quot;
 global xtitle  &quot;Years since the birth of the first child&quot;
+global colours &quot;49 47 48&quot;
+                                // as in Figure 1 of Andersen et al. (2026)
 * =====================================================================
 </span>
 global source &quot;&quot;
@@ -135,6 +137,7 @@ if _rc {
     exit 601
 }
 run &quot;_style.do&quot;
+st_colours
 
 * ---------------------------------------------------------------------
 * 1. CHECK THE DATA
@@ -329,7 +332,7 @@ st_export event_study</pre></details>
                     <div class="ch-body">
                         <div class="ch-top">
                         <figure><a class="ch-big" href="../files/charts/png/event_lines.png" target="_blank" rel="noopener"><img src="../files/charts/png/event_lines.png" width="1300" height="840" loading="lazy" decoding="async" alt="Made-up data: Wages around the first birth: mothers in three education groups, and all fathers in grey to compare."><span>Open the picture in full size</span></a>
-                            <figcaption>Wages around the first birth: mothers in three education groups, and all fathers in grey to compare. <b>Drawn from Datamark's made-up data; the shape is no finding.</b> Nothing is planted in the quick version. A rule lowers wages in the year of a birth, for mothers more than for fathers, and for mothers by half as much in the next year; then it ends. That makes the dip and the recovery. The lines also rise with age. Two groups of mothers end above the fathers here; real Danish data show a lasting loss for mothers (Kleven, Landais and Søgaard 2019).</figcaption></figure>
+                            <figcaption>Wages around the first birth: mothers in three education groups, and all fathers in grey to compare. <b>Drawn from Datamark's made-up data; the shape is no finding.</b> Nothing is planted in the quick version. A rule lowers wages in the year of a birth, for mothers more than for fathers, and for mothers by half as much in the next year; then it ends. That makes the dip and the recovery. The lines also rise with age. Two groups of mothers end above the fathers here; real Danish data show a lasting loss for mothers (Kleven, Landais and Søgaard 2019). Colours as in <a href="https://www.aeaweb.org/research/charts/job-loss-across-countries" target="_blank" rel="noopener"><span translate="no">Bertheau et al. (2023), Figure 1</span></a>.</figcaption></figure>
                         <div>
                             <h4>Use it when</h4><p>The comparison between groups is the message and the event is the same for all.</p>
                             <h4>Not when</h4><p>When the reader must judge each line&#x27;s precision. With more than about seven lines, grey out all but one.</p>
@@ -392,6 +395,8 @@ global minn    5                // fewest people behind a point
 global title   &quot;Wages around the first birth, by education of the mother&quot;
 global ytitle  &quot;Wage relative to all aged 25 to 54, year before the birth = 100&quot;
 global xtitle  &quot;Years since the birth of the first child&quot;
+global colours &quot;32 64 154 | 0 142 71 | 184 41 47&quot;
+                                // as in Figure 1 of Bertheau et al. (2023)
 * =====================================================================
 </span>
 global source &quot;&quot;
@@ -402,6 +407,7 @@ if _rc {
     exit 601
 }
 run &quot;_style.do&quot;
+st_colours
 
 * ---------------------------------------------------------------------
 * 1. CHECK THE DATA
@@ -526,7 +532,7 @@ st_export event_lines</pre></details>
                     <div class="ch-body">
                         <div class="ch-top">
                         <figure><a class="ch-big" href="../files/charts/png/effect_path.png" target="_blank" rel="noopener"><img src="../files/charts/png/effect_path.png" width="1300" height="642" loading="lazy" decoding="async" alt="Made-up data: Personal income of people with a higher education minus that of people with a vocational education, at each age."><span>Open the picture in full size</span></a>
-                            <figcaption>Personal income of people with a higher education minus that of people with a vocational education, at each age. <b>Drawn from Datamark's made-up data; the shape is no finding.</b> A gap by age only. Datamark holds no trial.</figcaption></figure>
+                            <figcaption>Personal income of people with a higher education minus that of people with a vocational education, at each age. <b>Drawn from Datamark's made-up data; the shape is no finding.</b> A gap by age only. Datamark holds no trial. Colours as in <a href="https://www.aeaweb.org/research/chart/gender-biased-technological-change" target="_blank" rel="noopener"><span translate="no">Ager et al. (2026), Figure 4</span></a>.</figcaption></figure>
                         <div>
                             <h4>Use it when</h4><p>Trials, programmes and exposure by year: one estimate for each age or year since the start.</p>
                             <h4>Not when</h4><p>If you do have years before, show them: use the event study.</p>
@@ -588,6 +594,9 @@ global minn    5                // fewest people behind a point
 global title   &quot;Higher minus vocational education: personal income by age&quot;
 global ytitle  &quot;Gap in 1,000 kroner a year&quot;
 global xtitle  &quot;Age&quot;
+global colours &quot;35 31 32 | 0 163 99 | 219 33 41&quot;
+                                // panel 1, panel 2, the zero line
+                                // as in Figure 4 of Ager et al. (2026)
 * =====================================================================
 </span>
 global source &quot;&quot;
@@ -598,6 +607,7 @@ if _rc {
     exit 601
 }
 run &quot;_style.do&quot;
+st_colours
 
 * ---------------------------------------------------------------------
 * 1. CHECK THE DATA
@@ -674,7 +684,7 @@ twoway (rarea lo hi clock if panel == 1, color($p1) lwidth(none))        ///
     by(panel, rows(1) iscale(*1.2) legend(off) graphregion(color(white) margin(small)) ///
         title(&quot;$title&quot;, $ttl) subtitle(&quot;$ytitle&quot;, $sub)                  ///
         note(&quot;Line: gap at each age, years $first to $last. Band: 95% interval.&quot; &quot;$source&quot;, $nte)) ///
-    subtitle(, $strip) yline(0, lcolor($ref) lwidth($wref))              ///
+    subtitle(, $strip) yline(0, lcolor($c3) lpattern(dash) lwidth($wref))              ///
     xlabel(`ticks&#x27;(5)`c1&#x27;, $xl) ylabel(#6, $yl)                          ///
     xtitle(&quot;$xtitle&quot;, size($t1) color($ink)) ytitle(&quot;&quot;)                  ///
     plotregion(lstyle(none) margin(medsmall)) yscale(lcolor($ref)) xscale(lcolor($ref)) $size2
@@ -693,7 +703,7 @@ st_export effect_path</pre></details>
                     <div class="ch-body">
                         <div class="ch-top">
                         <figure><a class="ch-big" href="../files/charts/png/series_shock.png" target="_blank" rel="noopener"><img src="../files/charts/png/series_shock.png" width="1300" height="840" loading="lazy" decoding="async" alt="Made-up data: Prescriptions per day for diabetes medicine (ATC A10B, which also holds the newer weight-loss injections) and, to compare, cholesterol medicine (C10A), before and after January 2023."><span>Open the picture in full size</span></a>
-                            <figcaption>Prescriptions per day for diabetes medicine (ATC A10B, which also holds the newer weight-loss injections) and, to compare, cholesterol medicine (C10A), before and after January 2023. <b>Drawn from Datamark's made-up data; the shape is no finding.</b> Datamark follows yearly published numbers, so its changes fall on 1 January. The step comes from there: no event of January 2023 is built in, and the picture says nothing about a cause.</figcaption></figure>
+                            <figcaption>Prescriptions per day for diabetes medicine (ATC A10B, which also holds the newer weight-loss injections) and, to compare, cholesterol medicine (C10A), before and after January 2023. <b>Drawn from Datamark's made-up data; the shape is no finding.</b> Datamark follows yearly published numbers, so its changes fall on 1 January. The step comes from there: no event of January 2023 is built in, and the picture says nothing about a cause. Colours as in <a href="https://www.aeaweb.org/research/charts/environmental-regulation-displacement-batteries" target="_blank" rel="noopener"><span translate="no">Tanaka et al. (2022), Figure 2</span></a>.</figcaption></figure>
                         <div>
                             <h4>Use it when</h4><p>The date is known, data are monthly or weekly, and the jump can be seen without a model.</p>
                             <h4>Not when</h4><p>Slow changes or several shocks at once. The picture alone is not a causal estimate.</p>
@@ -760,6 +770,8 @@ global lags    3                // months that may hang together, for the standa
 global minn    5                // fewest people behind a dot
 global title   &quot;Prescriptions around a date&quot;
 global ytitle  &quot;Prescriptions per day and person, average before = 100&quot;
+global colours &quot;40 92 170 | 237 29 36&quot;
+                                // as in Figure 2 of Tanaka et al. (2022)
 * =====================================================================
 </span>
 global source &quot;&quot;
@@ -770,6 +782,7 @@ if _rc {
     exit 601
 }
 run &quot;_style.do&quot;
+st_colours
 
 * ---------------------------------------------------------------------
 * 1. CHECK THE DATA
@@ -837,12 +850,12 @@ sort series month
 list series month events n index fit, noobs sepby(series)
 
 * ---------------------------------------------------------------------
-* 4. THE PICTURE. Pale dots for the months, strong lines for the fit.
+* 4. THE PICTURE. Small dots for the months, thick lines for the fit.
 *    The lines stop at the shock, they do not run through it.
 * ---------------------------------------------------------------------
 local lines
 forvalues s = 1/2 {
-    local lines `lines&#x27; (scatter index month if series == `s&#x27;, msymbol(${m`s&#x27;}) mcolor(${h`s&#x27;}) mlwidth(none) msize($ms))
+    local lines `lines&#x27; (scatter index month if series == `s&#x27;, msymbol(${m`s&#x27;}) mcolor(${c`s&#x27;}) mlwidth(none) msize(small))
     local lines `lines&#x27; (line fit month if series == `s&#x27; &amp; !after, lcolor(${c`s&#x27;}) lpattern(${l`s&#x27;}) lwidth(thick))
     local lines `lines&#x27; (line fit month if series == `s&#x27; &amp; after, lcolor(${c`s&#x27;}) lpattern(${l`s&#x27;}) lwidth(thick))
 }
@@ -878,7 +891,7 @@ st_export series_shock</pre></details>
                     <div class="ch-body">
                         <div class="ch-top">
                         <figure><a class="ch-big" href="../files/charts/png/synthetic.png" target="_blank" rel="noopener"><img src="../files/charts/png/synthetic.png" width="1300" height="642" loading="lazy" decoding="async" alt="Made-up data: Average wages in one municipality against a weighted average of the others. Datamark has no municipal policy: the date is a placebo, so the right answer is &quot;nothing&quot;."><span>Open the picture in full size</span></a>
-                            <figcaption>Average wages in one municipality against a weighted average of the others. Datamark has no municipal policy: the date is a placebo, so the right answer is &quot;nothing&quot;. <b>Drawn from Datamark's made-up data; the shape is no finding.</b> Form only. No municipal policy is built in, so the date is a placebo.</figcaption></figure>
+                            <figcaption>Average wages in one municipality against a weighted average of the others. Datamark has no municipal policy: the date is a placebo, so the right answer is &quot;nothing&quot;. <b>Drawn from Datamark's made-up data; the shape is no finding.</b> Form only. No municipal policy is built in, so the date is a placebo. Colours as in <a href="https://www.aeaweb.org/research/charts/seattle-minimum-wage-increase" target="_blank" rel="noopener"><span translate="no">Jardim et al. (2022), Figure 5</span></a>.</figcaption></figure>
                         <div>
                             <h4>Use it when</h4><p>One or few treated places, a long period before, many places to draw on.</p>
                             <h4>Not when</h4><p>A poor fit before the policy, or a short period before it.</p>
@@ -950,6 +963,9 @@ global poor    3                // untreated places with an error before the dat
 global title   &quot;Wages in $tname around a placebo date&quot;
 global ytitle  &quot;Average wages, `=$start - 1&#x27; = 100&quot;
 global sname   &quot;Placebo, $start&quot;  // the name of the date on the picture
+global colours &quot;35 31 32 | 66 65 154 | 239 59 47&quot;
+                                // the place, its comparison, the date
+                                // as in Figure 5 of Jardim et al. (2022)
 * =====================================================================
 </span>
 global source &quot;&quot;
@@ -960,6 +976,7 @@ if _rc {
     exit 601
 }
 run &quot;_style.do&quot;
+st_colours
 
 * ---------------------------------------------------------------------
 * 1. CHECK THE DATA
@@ -1106,7 +1123,7 @@ local line = $start - 0.5
 local tick = $last - 3 * floor(($last - $first) / 3)
 quietly summarize index$treated
 local high = r(max)
-local axis xline(`line&#x27;, lcolor($ref) lpattern(dash) lwidth($wref)) xlabel(`tick&#x27;(3)$last, $xl) ylabel(#6, $yl) xtitle(&quot;&quot;) ytitle(&quot;&quot;)
+local axis xline(`line&#x27;, lcolor($c3) lwidth($wref)) xlabel(`tick&#x27;(3)$last, $xl) ylabel(#6, $yl) xtitle(&quot;&quot;) ytitle(&quot;&quot;)
 twoway (line other year, lcolor($c2) lpattern($l2) lwidth($w))           ///
        (line index$treated year, lcolor($c1) lpattern($l1) lwidth($w)),  ///
     `axis&#x27; text(`high&#x27; `line&#x27; &quot;$sname&quot;, placement(w) size($t2) color($ink)) ///
@@ -1141,11 +1158,11 @@ st_export synthetic</pre></details>
                     <div class="ch-body">
                         <div class="ch-top">
                         <figure><a class="ch-big" href="../files/charts/png/series_trend.png" target="_blank" rel="noopener"><img src="../files/charts/png/series_trend.png" width="1300" height="840" loading="lazy" decoding="async" alt="Made-up data: Personal income by education, people aged 30 to 59, as a percent of the average of everybody that age in the year."><span>Open the picture in full size</span></a>
-                            <figcaption>Personal income by education, people aged 30 to 59, as a percent of the average of everybody that age in the year. <b>Drawn from Datamark's made-up data; the shape is no finding.</b></figcaption></figure>
+                            <figcaption>Personal income by education, people aged 30 to 59, as a percent of the average of everybody that age in the year. <b>Drawn from Datamark's made-up data; the shape is no finding.</b> Colours as in <a href="https://www.aeaweb.org/research/chart/pay-cooler-day-baseball" target="_blank" rel="noopener"><span translate="no">Kuruc et al. (2025), Figure 2</span></a>.</figcaption></figure>
                         <div>
                             <h4>Use it when</h4><p>Opening figure of a paper; two to six groups; long periods.</p>
                             <h4>Not when</h4><p>More than six lines in one plot, or a claim about causes.</p>
-                            <h4>What makes the form work</h4><ul><li>Name the lines at their end instead of using a legend.</li><li>Small panels: repeat the same comparison line in each.</li><li>Colour family for the group, depth of colour for before and after tax.</li><li>Index to 100 when units differ, and name the base year.</li><li>Two y axes can make any two lines agree. Avoid them.</li></ul>
+                            <h4>What makes the form work</h4><ul><li>Name the lines at their end instead of using a legend.</li><li>Small panels: repeat the same comparison line in each.</li><li>When lines come in pairs, such as before and after tax: one colour family per group, light and dark inside the pair.</li><li>Index to 100 when units differ, and name the base year.</li><li>Two y axes can make any two lines agree. Avoid them.</li></ul>
                         </div>
                         </div>
                         <div class="ch-two">
@@ -1199,6 +1216,8 @@ global agemax  59
 global minn    5                // fewest people behind a point
 global title   &quot;Personal income by education&quot;
 global ytitle  &quot;Percent of the average income of the year, ages $agemin to $agemax&quot;
+global colours &quot;62 60 147 | 243 110 34 | 201 36 53 | 0 88 168&quot;
+                                // as in Figure 2 of Kuruc et al. (2025)
 * =====================================================================
 </span>
 global source &quot;&quot;
@@ -1209,6 +1228,7 @@ if _rc {
     exit 601
 }
 run &quot;_style.do&quot;
+st_colours
 
 * ---------------------------------------------------------------------
 * 1. CHECK THE DATA
@@ -1289,7 +1309,7 @@ st_export series_trend</pre></details>
                     <div class="ch-body">
                         <div class="ch-top">
                         <figure><a class="ch-big" href="../files/charts/png/stacked_area.png" target="_blank" rel="noopener"><img src="../files/charts/png/stacked_area.png" width="1300" height="840" loading="lazy" decoding="async" alt="Made-up data: What people live from at each age: work, education, benefits, pension."><span>Open the picture in full size</span></a>
-                            <figcaption>What people live from at each age: work, education, benefits, pension. <b>Drawn from Datamark's made-up data; the shape is no finding.</b></figcaption></figure>
+                            <figcaption>What people live from at each age: work, education, benefits, pension. <b>Drawn from Datamark's made-up data; the shape is no finding.</b> Colours as in <a href="https://www.aeaweb.org/research/chart/race-economic-well-being-us" target="_blank" rel="noopener"><span translate="no">Brouillette et al. (2025), Figure 3</span></a>.</figcaption></figure>
                         <div>
                             <h4>Use it when</h4><p>Parts add up to a whole and change slowly; three to six parts.</p>
                             <h4>Not when</h4><p>When the reader must follow a middle layer closely: its base moves. Use lines.</p>
@@ -1355,6 +1375,9 @@ global minn    5                // smallest number of people in a layer
 global title   &quot;Main status by age, $first to $last&quot;
 global ytitle  &quot;Percent of all people of that age&quot;
 global xtitle  &quot;Age&quot;
+global colours &quot;180 210 123 | 80 189 146 | 76 191 190 | 56 131 186 | 137 72 144&quot;
+                                // layers from the bottom
+                                // as in Figure 3 of Brouillette et al. (2025)
 * =====================================================================
 </span>
 global source &quot;&quot;
@@ -1365,6 +1388,7 @@ if _rc {
     exit 601
 }
 run &quot;_style.do&quot;
+st_colours
 
 * ---------------------------------------------------------------------
 * 1. CHECK THE DATA
@@ -1429,12 +1453,11 @@ local x1 = r(max)
 
 * A name stands where its layer is thick over the whole length of the
 * word. A layer that is thin everywhere has its name in the note.
-global c5    &quot;gs10&quot;                                  // the last layer
-local ink1   &quot;white&quot;                                // names on the layers
+local ink1   &quot;black&quot;                                // names on the layers
 local ink2   &quot;black&quot;
-local ink3   &quot;white&quot;
-local ink4   &quot;black&quot;
-local ink5   &quot;black&quot;
+local ink3   &quot;black&quot;
+local ink4   &quot;white&quot;
+local ink5   &quot;white&quot;
 local names
 local thin
 local half = 0.06 * (`x1&#x27; - `x0&#x27;)                    // half the length of a word
@@ -1456,12 +1479,12 @@ forvalues g = 1/5 {
 if &quot;`thin&#x27;&quot; != &quot;&quot; local thin &quot;Thin layers without a name:`thin&#x27;&quot;
 
 * ---------------------------------------------------------------------
-* 4. THE PICTURE. A white line parts the layers, so that they stay apart
-*    in a grey print.
+* 4. THE PICTURE. A thin dark line parts the layers, so that they stay
+*    apart in a grey print.
 * ---------------------------------------------------------------------
 local layers
 forvalues g = 1/5 {
-    local layers `layers&#x27; (rarea base top xvar if layer == `g&#x27;, fcolor(${c`g&#x27;}) fintensity(100) lcolor(white) lwidth(medthin))
+    local layers `layers&#x27; (rarea base top xvar if layer == `g&#x27;, fcolor(${c`g&#x27;}) fintensity(100) lcolor($ink) lwidth(vthin))
 }
 local from = $tick * ceil(`x0&#x27; / $tick)
 twoway `layers&#x27;, `names&#x27;                                                 ///
@@ -1485,7 +1508,7 @@ st_export stacked_area</pre></details>
                     <div class="ch-body">
                         <div class="ch-top">
                         <figure><a class="ch-big" href="../files/charts/png/rd.png" target="_blank" rel="noopener"><img src="../files/charts/png/rd.png" width="1300" height="642" loading="lazy" decoding="async" alt="Made-up data: Public pension and wages at age 65, in years when 65 was the state pension age."><span>Open the picture in full size</span></a>
-                            <figcaption>Public pension and wages at age 65, in years when 65 was the state pension age. <b>Drawn from Datamark's made-up data; the shape is no finding.</b> Built in: the pension age of 65 is a rule in Datamark.</figcaption></figure>
+                            <figcaption>Public pension and wages at age 65, in years when 65 was the state pension age. <b>Drawn from Datamark's made-up data; the shape is no finding.</b> Built in: the pension age of 65 is a rule in Datamark. Colours as in <a href="https://www.aeaweb.org/research/charts/political-bureaucratic-turnover-education-brazil" target="_blank" rel="noopener"><span translate="no">Akhtari et al. (2022), Figure 4</span></a>.</figcaption></figure>
                         <div>
                             <h4>Use it when</h4><p>Treatment depends on a score crossing a known cutoff that people cannot fine-tune.</p>
                             <h4>Not when</h4><p>Few observations near the cutoff, or signs that people sort around it.</p>
@@ -1554,6 +1577,9 @@ global title   &quot;Around the state pension age&quot;
 global name1   &quot;Received a public pension, percent&quot;
 global name2   &quot;Wages, 1,000 kroner a year&quot;
 global xtitle  &quot;Age on 31 December&quot;
+global colours &quot;44 88 153 | 169 55 79&quot;
+                                // dots, lines
+                                // as in Figure 4 of Akhtari et al. (2022)
 * =====================================================================
 </span>
 global source &quot;&quot;
@@ -1564,6 +1590,7 @@ if _rc {
     exit 601
 }
 run &quot;_style.do&quot;
+st_colours
 
 * ---------------------------------------------------------------------
 * 1. CHECK THE DATA
@@ -1638,7 +1665,7 @@ forvalues m = -$width(12)$width {
 }
 local left = cond($skip &gt; 0, &quot; Left out of the lines: the first $skip months after.&quot;, &quot;&quot;)
 forvalues k = 1/2 {
-    twoway (scatter out`k&#x27; mid, msymbol(O) mcolor($h1) mlwidth(none) msize($ms)) ///
+    twoway (scatter out`k&#x27; mid, msymbol(O) mcolor($c1) mlwidth(none) msize($ms)) ///
            (function y = `a`k&#x27;&#x27; + `b`k&#x27;&#x27; * x, range(-$width 0) n(2) lcolor($c2) lwidth(thick)) ///
            (function y = `c`k&#x27;&#x27; + `d`k&#x27;&#x27; * x, range(0 $width) n(2) lcolor($c2) lwidth(thick)), ///
         xline(0, lcolor($ref) lpattern(dash) lwidth($wref))              ///
@@ -1667,7 +1694,7 @@ st_export rd</pre></details>
                     <div class="ch-body">
                         <div class="ch-top">
                         <figure><a class="ch-big" href="../files/charts/png/threshold_density.png" target="_blank" rel="noopener"><img src="../files/charts/png/threshold_density.png" width="1300" height="642" loading="lazy" decoding="async" alt="Made-up data: The woman&#x27;s share of a couple&#x27;s earnings, around one half. Beside it the same women and men, paired at random."><span>Open the picture in full size</span></a>
-                            <figcaption>The woman&#x27;s share of a couple&#x27;s earnings, around one half. Beside it the same women and men, paired at random. <b>Drawn from Datamark's made-up data; the shape is no finding.</b> Form only. No drop at one half is known to be built in.</figcaption></figure>
+                            <figcaption>The woman&#x27;s share of a couple&#x27;s earnings, around one half. Beside it the same women and men, paired at random. <b>Drawn from Datamark's made-up data; the shape is no finding.</b> Form only. No drop at one half is known to be built in. Colours as in <a href="https://www.aeaweb.org/research/charts/coworking-couples-earnings-gender-breadwinner" target="_blank" rel="noopener"><span translate="no">Zinovyeva and Tverdostup (2021), Figure 9</span></a>.</figcaption></figure>
                         <div>
                             <h4>Use it when</h4><p>Tax kinks, eligibility limits, social norms such as earning more than one&#x27;s husband.</p>
                             <h4>Not when</h4><p>Rounded values: heaps at round numbers look like behaviour.</p>
@@ -1737,6 +1764,9 @@ global minn    5                // fewest couples behind a dot
 global title   &quot;Who earns more in the couple, $year&quot;
 global ytitle  &quot;Percent of couples in a bin of `=100 * $binw&#x27; percentage points&quot;
 global xtitle  &quot;The woman&#x27;s share of the couple&#x27;s earnings&quot;
+global colours &quot;116 190 234 | 63 99 124&quot;
+                                // dots, curves
+                                // as in Figure 9 of Zinovyeva and Tverdostup (2021)
 * =====================================================================
 </span>
 global source &quot;&quot;
@@ -1747,6 +1777,7 @@ if _rc {
     exit 601
 }
 run &quot;_style.do&quot;
+st_colours
 
 * ---------------------------------------------------------------------
 * 1. CHECK THE DATA
@@ -1858,7 +1889,7 @@ bysort panel (fit): replace note = &quot;&quot; if _n &gt; 1
 * 4. THE PICTURE
 * ---------------------------------------------------------------------
 local c = 100 * $cut
-twoway (scatter share x, msymbol(O) mcolor($h1) mlwidth(none) msize($ms)) ///
+twoway (scatter share x, msymbol(O) mcolor($c1) mlwidth(none) msize($ms)) ///
        (line fit x if over == 0, sort lcolor($c2) lwidth(thick))         ///
        (line fit x if over == 1, sort lcolor($c2) lwidth(thick))         ///
        (scatter notey notex, msymbol(none) mlabel(note) mlabposition(3) mlabgap(0) mlabcolor($ink) mlabsize($t2)), ///
@@ -1885,7 +1916,7 @@ st_export threshold_density</pre></details>
                     <div class="ch-body">
                         <div class="ch-top">
                         <figure><a class="ch-big" href="../files/charts/png/binscatter.png" target="_blank" rel="noopener"><img src="../files/charts/png/binscatter.png" width="1300" height="840" loading="lazy" decoding="async" alt="Made-up data: Income rank of grown-up children against the income rank of their parents, for daughters and sons."><span>Open the picture in full size</span></a>
-                            <figcaption>Income rank of grown-up children against the income rank of their parents, for daughters and sons. <b>Drawn from Datamark's made-up data; the shape is no finding.</b></figcaption></figure>
+                            <figcaption>Income rank of grown-up children against the income rank of their parents, for daughters and sons. <b>Drawn from Datamark's made-up data; the shape is no finding.</b> Colours as in <a href="https://www.aeaweb.org/research/chart/management-misallocation-mexico-us" target="_blank" rel="noopener"><span translate="no">Bloom et al. (2026), Figure 3</span></a>.</figcaption></figure>
                         <div>
                             <h4>Use it when</h4><p>Many observations; you want to show the form and not only a slope.</p>
                             <h4>Not when</h4><p>Small samples. Do not read the spread of the dots as the spread of the data.</p>
@@ -1950,6 +1981,8 @@ global minn    5                // fewest people behind a dot
 global title   &quot;Income rank of children and of their parents&quot;
 global ytitle  &quot;Mean income rank of the child, 0 to 100&quot;
 global xtitle  &quot;Income rank of the parents, 0 to 100&quot;
+global colours &quot;36 75 131 | 52 153 97&quot;
+                                // as in Figure 3 of Bloom et al. (2026)
 * =====================================================================
 </span>
 global source &quot;&quot;
@@ -1960,6 +1993,7 @@ if _rc {
     exit 601
 }
 run &quot;_style.do&quot;
+st_colours
 
 * ---------------------------------------------------------------------
 * 1. CHECK THE DATA
@@ -2067,7 +2101,7 @@ st_export binscatter</pre></details>
                     <div class="ch-body">
                         <div class="ch-top">
                         <figure><a class="ch-big" href="../files/charts/png/dose_profile.png" target="_blank" rel="noopener"><img src="../files/charts/png/dose_profile.png" width="1300" height="642" loading="lazy" decoding="async" alt="Made-up data: Wages by the number of children at home, for women and men, in two education groups."><span>Open the picture in full size</span></a>
-                            <figcaption>Wages by the number of children at home, for women and men, in two education groups. <b>Drawn from Datamark's made-up data; the shape is no finding.</b></figcaption></figure>
+                            <figcaption>Wages by the number of children at home, for women and men, in two education groups. <b>Drawn from Datamark's made-up data; the shape is no finding.</b> Colours as in <a href="https://www.aeaweb.org/research/charts/labor-supply-castes-india" target="_blank" rel="noopener"><span translate="no">Oh (2023), Figure 1</span></a>.</figcaption></figure>
                         <div>
                             <h4>Use it when</h4><p>A few ordered levels on x: minutes, share of the year, number of children. Also two by two designs.</p>
                             <h4>Not when</h4><p>Unordered categories, or levels with very few people.</p>
@@ -2132,6 +2166,8 @@ global minn    5                // fewest people behind a dot
 global title   &quot;Wages by number of children at home&quot;
 global ytitle  &quot;1,000 kroner a year, ages $agemin to $agemax, same mix of ages&quot;
 global xtitle  &quot;Children in the family&quot;
+global colours &quot;91 116 184 | 41 164 73&quot;
+                                // as in Figure 1 of Oh (2023)
 * =====================================================================
 </span>
 global source &quot;&quot;
@@ -2142,6 +2178,7 @@ if _rc {
     exit 601
 }
 run &quot;_style.do&quot;
+st_colours
 
 * ---------------------------------------------------------------------
 * 1. CHECK THE DATA
@@ -2242,7 +2279,7 @@ st_export dose_profile</pre></details>
                     <div class="ch-body">
                         <div class="ch-top">
                         <figure><a class="ch-big" href="../files/charts/png/bars.png" target="_blank" rel="noopener"><img src="../files/charts/png/bars.png" width="1300" height="840" loading="lazy" decoding="async" alt="Made-up data: Hourly wage of women and men in four education groups."><span>Open the picture in full size</span></a>
-                            <figcaption>Hourly wage of women and men in four education groups. <b>Drawn from Datamark's made-up data; the shape is no finding.</b></figcaption></figure>
+                            <figcaption>Hourly wage of women and men in four education groups. <b>Drawn from Datamark's made-up data; the shape is no finding.</b> Colours as in <a href="https://www.aeaweb.org/research/chart/parental-death-labor-market" target="_blank" rel="noopener"><span translate="no">Jensen and Zhang (2026), Figure 2</span></a>.</figcaption></figure>
                         <div>
                             <h4>Use it when</h4><p>Two to eight groups; the size counted from zero matters.</p>
                             <h4>Not when</h4><p>Many periods, or when a small difference far from zero is the point. Bars must start at zero.</p>
@@ -2299,6 +2336,9 @@ global agemax  64
 global minn    5                // fewest people behind a bar
 global title   &quot;Hourly wage by sex and education, $year&quot;
 global ytitle  &quot;Kroner per hour in the main job, ages $agemin to $agemax&quot;
+global colours &quot;222 117 121 | 118 135 164 | 144 32 35 | 34 91 126 | 237 28 37&quot;
+                                // women, men, their intervals, the zero line
+                                // as in Figure 2 of Jensen and Zhang (2026)
 * =====================================================================
 </span>
 global source &quot;&quot;
@@ -2309,6 +2349,7 @@ if _rc {
     exit 601
 }
 run &quot;_style.do&quot;
+st_colours
 
 * ---------------------------------------------------------------------
 * 1. CHECK THE DATA
@@ -2359,8 +2400,9 @@ forvalues g = 1/4 {
 postclose `R&#x27;
 
 * ---------------------------------------------------------------------
-* 4. THE PICTURE. Pale bars with a strong edge keep the interval and the
-*    number readable. One of the two is darker, for a grey print. The tests are the second and third line of the
+* 4. THE PICTURE. Soft bars and dark intervals keep the interval and the
+*    number readable. The two bars look alike in a grey print, so the note
+*    says which comes first. The tests are the second and third line of the
 *    group&#x27;s name. More groups: change the 4 in the loops.
 * ---------------------------------------------------------------------
 local xlabs
@@ -2377,15 +2419,15 @@ list, noobs sepby(educ)
 generate double x = 3 * (educ - 1) + pair
 generate double foot = 0
 generate str8 value = string(b, &quot;%4.0f&quot;)
-twoway (bar b x if pair == 1, barwidth(0.92) fcolor($h1) lcolor($c1) lwidth(thin)) ///
-       (bar b x if pair == 2, barwidth(0.92) fcolor($p2) lcolor($c2) lwidth(thin)) ///
-       (rcap lo hi x if pair == 1, lcolor($c1) lwidth($wci))             ///
-       (rcap lo hi x if pair == 2, lcolor($c2) lwidth($wci))             ///
-       (scatter foot x, msymbol(none) mlabel(value) mlabposition(12) mlabcolor($ink) mlabsize($t1)), ///
+twoway (bar b x if pair == 1, barwidth(0.92) fcolor($c1) lcolor($c1) lwidth(thin)) ///
+       (bar b x if pair == 2, barwidth(0.92) fcolor($c2) lcolor($c2) lwidth(thin)) ///
+       (rcap lo hi x if pair == 1, lcolor($c3) lwidth($wci))             ///
+       (rcap lo hi x if pair == 2, lcolor($c4) lwidth($wci))             ///
+       (scatter foot x, msymbol(none) mlabel(value) mlabposition(12) mlabcolor(black) mlabsize($t1)), ///
     xlabel(`xlabs&#x27;, labsize($t2) labcolor($ink) nogrid noticks)          ///
-    ylabel(#6, $yl) yscale(range(0)) xtitle(&quot;&quot;) ytitle(&quot;&quot;) subtitle(&quot;$ytitle&quot;, $sub)    ///
+    ylabel(#6, $yl) yscale(range(0)) yline(0, lcolor($c5) lwidth($wci)) xtitle(&quot;&quot;) ytitle(&quot;&quot;) subtitle(&quot;$ytitle&quot;, $sub)    ///
     title(&quot;$title&quot;, $ttl) legend(order(1 &quot;Women&quot; 2 &quot;Men&quot;) rows(1) $leg)          ///
-    note(&quot;Bars: means. Lines: 95% intervals. Difference: women minus men.&quot; &quot;$source&quot;, $nte) ///
+    note(&quot;Bars: means, women left, men right. Lines: 95% intervals. Difference: women minus men.&quot; &quot;$source&quot;, $nte) ///
     $look $size1
 st_export bars</pre></details>
                         <details class="ch-code"><summary>4 featured charts of this type</summary>
@@ -2403,7 +2445,7 @@ st_export bars</pre></details>
                     <div class="ch-body">
                         <div class="ch-top">
                         <figure><a class="ch-big" href="../files/charts/png/coef_groups.png" target="_blank" rel="noopener"><img src="../files/charts/png/coef_groups.png" width="1300" height="642" loading="lazy" decoding="async" alt="Made-up data: The hourly wage of women against men, in four quarters of workplace size and in four quarters of age."><span>Open the picture in full size</span></a>
-                            <figcaption>The hourly wage of women against men, in four quarters of workplace size and in four quarters of age. <b>Drawn from Datamark's made-up data; the shape is no finding.</b></figcaption></figure>
+                            <figcaption>The hourly wage of women against men, in four quarters of workplace size and in four quarters of age. <b>Drawn from Datamark's made-up data; the shape is no finding.</b> Colours as in <a href="https://www.aeaweb.org/research/chart/consumer-credit-incidence-tariffs" target="_blank" rel="noopener"><span translate="no">Hankins et al. (2026), Figure 9</span></a>.</figcaption></figure>
                         <div>
                             <h4>Use it when</h4><p>One effect estimated in a few groups that were chosen in advance.</p>
                             <h4>Not when</h4><p>Many groups picked after seeing the data. Overlapping intervals do not prove that two effects are equal.</p>
@@ -2470,6 +2512,8 @@ global title   &quot;Hourly wage of women against men, $year&quot;
 global ytitle  &quot;Gap in percent, same age and education&quot;
 global name1   &quot;Quarters of workplace size&quot;
 global name2   &quot;Quarters of age&quot;
+global colours &quot;35 31 32&quot;
+                                // as in Figure 9 of Hankins et al. (2026)
 * =====================================================================
 </span>
 global source &quot;&quot;
@@ -2480,6 +2524,7 @@ if _rc {
     exit 601
 }
 run &quot;_style.do&quot;
+st_colours
 
 * ---------------------------------------------------------------------
 * 1. CHECK THE DATA
@@ -2577,7 +2622,7 @@ st_export coef_groups</pre></details>
                     <div class="ch-body">
                         <div class="ch-top">
                         <figure><a class="ch-big" href="../files/charts/png/quantile.png" target="_blank" rel="noopener"><img src="../files/charts/png/quantile.png" width="1300" height="840" loading="lazy" decoding="async" alt="Made-up data: The hourly wage of women against men at the 10th to the 90th percentile, for people with and without higher education."><span>Open the picture in full size</span></a>
-                            <figcaption>The hourly wage of women against men at the 10th to the 90th percentile, for people with and without higher education. <b>Drawn from Datamark's made-up data; the shape is no finding.</b></figcaption></figure>
+                            <figcaption>The hourly wage of women against men at the 10th to the 90th percentile, for people with and without higher education. <b>Drawn from Datamark's made-up data; the shape is no finding.</b> Colours as in <a href="https://www.aeaweb.org/research/chart/nonbinary-transgender-identities-earnings" target="_blank" rel="noopener"><span translate="no">Carpenter et al. (2026), Figure 1</span></a>.</figcaption></figure>
                         <div>
                             <h4>Use it when</h4><p>Outcomes such as wages where the mean hides the story.</p>
                             <h4>Not when</h4><p>Small groups at the far ends. An effect on a quantile is not the effect on the person who was there.</p>
@@ -2643,6 +2688,8 @@ global minn    5                // fewest people beyond a percentile
 global title   &quot;Hourly wage of women against men along the distribution, $year&quot;
 global ytitle  &quot;Gap in percent&quot;
 global xtitle  &quot;Percentile of the hourly wage&quot;
+global colours &quot;39 91 169 | 219 33 41&quot;
+                                // as in Figure 1 of Carpenter et al. (2026)
 * =====================================================================
 </span>
 global source &quot;&quot;
@@ -2653,6 +2700,7 @@ if _rc {
     exit 601
 }
 run &quot;_style.do&quot;
+st_colours
 
 * ---------------------------------------------------------------------
 * 1. CHECK THE DATA
@@ -2741,7 +2789,7 @@ st_export quantile</pre></details>
                     <div class="ch-body">
                         <div class="ch-top">
                         <figure><a class="ch-big" href="../files/charts/png/cdf.png" target="_blank" rel="noopener"><img src="../files/charts/png/cdf.png" width="1300" height="840" loading="lazy" decoding="async" alt="Made-up data: Net wealth of people aged 35 to 44 and aged 55 to 64."><span>Open the picture in full size</span></a>
-                            <figcaption>Net wealth of people aged 35 to 44 and aged 55 to 64. <b>Drawn from Datamark's made-up data; the shape is no finding.</b></figcaption></figure>
+                            <figcaption>Net wealth of people aged 35 to 44 and aged 55 to 64. <b>Drawn from Datamark's made-up data; the shape is no finding.</b> Colours as in <a href="https://www.aeaweb.org/research/charts/college-online-learning-covid" target="_blank" rel="noopener"><span translate="no">Kofoed et al. (2024), Figure 2</span></a>.</figcaption></figure>
                         <div>
                             <h4>Use it when</h4><p>Trials and two-group comparisons where no bin width should be chosen.</p>
                             <h4>Not when</h4><p>Readers who only need the mean, or more than three groups.</p>
@@ -2807,6 +2855,8 @@ global xtitle  &quot;Net wealth without pensions, million kroner&quot;
 global unit    &quot;million kroner&quot;
 global name1   &quot;Aged 35 to 44&quot;
 global name2   &quot;Aged 55 to 64&quot;
+global colours &quot;35 31 32 | 129 130 133&quot;
+                                // as in Figure 2 of Kofoed et al. (2024)
 * =====================================================================
 </span>
 global source &quot;&quot;
@@ -2817,6 +2867,7 @@ if _rc {
     exit 601
 }
 run &quot;_style.do&quot;
+st_colours
 
 * ---------------------------------------------------------------------
 * 1. CHECK THE DATA
@@ -2894,8 +2945,8 @@ local gxs = subinstr(&quot;`gxs&#x27;&quot;, &quot;.&quot;, cond(abs(`gx&#x27;) 
 sort group x
 twoway (line share x if group == 1, connect(stairstep) lcolor($c1) lpattern($l1) lwidth($w)) ///
        (line share x if group == 2, connect(stairstep) lcolor($c2) lpattern($l2) lwidth($w)) ///
-       (pci `g1&#x27; `gx&#x27; `g2&#x27; `gx&#x27;, lcolor($ink) lwidth(medthick)),         ///
-    text(20 `at&#x27; &quot;Largest distance (black line):&quot; &quot;`gap&#x27; points at `gxs&#x27; $unit&quot;, placement(e) $box) ///
+       (pcarrowi `g1&#x27; `gx&#x27; `g2&#x27; `gx&#x27;, lcolor($ink) mcolor($ink) lwidth(medthick)),         ///
+    text(20 `at&#x27; &quot;Largest distance (arrow):&quot; &quot;`gap&#x27; points at `gxs&#x27; $unit&quot;, placement(e) $box) ///
     yline(50, lcolor($ref) lpattern(dash) lwidth($wref))                 ///
     xlabel($low($tick)$high, $xl) ylabel(0(25)100, $yl)                  ///
     xtitle(&quot;$xtitle&quot;, size($t1) color($ink)) ytitle(&quot;&quot;)                  ///
@@ -2916,7 +2967,7 @@ st_export cdf</pre></details>
                     <div class="ch-body">
                         <div class="ch-top">
                         <figure><a class="ch-big" href="../files/charts/png/raincloud.png" target="_blank" rel="noopener"><img src="../files/charts/png/raincloud.png" width="1300" height="840" loading="lazy" decoding="async" alt="Made-up data: Average exam grade at the end of grade 9, by the education of the mother."><span>Open the picture in full size</span></a>
-                            <figcaption>Average exam grade at the end of grade 9, by the education of the mother. <b>Drawn from Datamark's made-up data; the shape is no finding.</b></figcaption></figure>
+                            <figcaption>Average exam grade at the end of grade 9, by the education of the mother. <b>Drawn from Datamark's made-up data; the shape is no finding.</b> Colours as in <a href="https://www.aeaweb.org/research/charts/pricing-carbon-expert-recommendations" target="_blank" rel="noopener"><span translate="no">Drupp et al. (2024), Figure 1</span></a>.</figcaption></figure>
                         <div>
                             <h4>Use it when</h4><p>Surveys and small samples with a few groups.</p>
                             <h4>Not when</h4><p>Large registers: dots merge, and single people may not be shown.</p>
@@ -2981,6 +3032,9 @@ global minn    5                // fewest people behind any other number
 global title   &quot;Exam grades in grade 9 by the mother&#x27;s education&quot;
 global xtitle  &quot;Average of the fixed exams, Danish seven-point scale (-3 to 12)&quot;
 global ticks   &quot;0 2 4 7 10 12&quot;  // labels on x
+global colours &quot;221 99 40 | 37 160 109 | 107 108 178 | 231 41 138&quot;
+                                // one per group; the fourth is ours
+                                // as in Figure 1 of Drupp et al. (2024)
 * =====================================================================
 </span>
 global source &quot;&quot;
@@ -2991,6 +3045,7 @@ if _rc {
     exit 601
 }
 run &quot;_style.do&quot;
+st_colours
 
 * ---------------------------------------------------------------------
 * 1. CHECK THE DATA
@@ -3085,14 +3140,18 @@ local hills
 forvalues g = 1/`G&#x27; {
     quietly generate double lo`g&#x27; = `G&#x27; + 1 - `g&#x27; + 0.12 in 1/60
     quietly generate double hi`g&#x27; = lo`g&#x27; + 0.36 * gd`g&#x27; / `top&#x27;
-    local hills `hills&#x27; (rarea lo`g&#x27; hi`g&#x27; gx`g&#x27;, sort fcolor($p1) lcolor($c1) lwidth(thin))
+    local hills `hills&#x27; (rarea lo`g&#x27; hi`g&#x27; gx`g&#x27;, sort fcolor(${c`g&#x27;}) lcolor(${c`g&#x27;}) lwidth(thin))
 }
 * the dots: a random draw, spread a little up and down
 sort educ u
 by educ: generate byte draw = _n &lt;= $dots
 generate double doty = base - 0.17 - 0.2 * runiform()
 local rain
-if $dots &gt; 0 local rain (scatter doty y if draw, msymbol(o) mcolor($h1) mlwidth(none) msize(small))
+local boxes
+forvalues g = 1/`G&#x27; {
+    if $dots &gt; 0 local rain `rain&#x27; (scatter doty y if draw &amp; educ == `g&#x27;, msymbol(o) mcolor(${h`g&#x27;}) mlwidth(none) msize(small))
+    local boxes `boxes&#x27; (rbar p25 p75 at if at == `G&#x27; + 1 - `g&#x27;, horizontal barwidth(0.14) fcolor(${h`g&#x27;}) lcolor($ink) lwidth(thin))
+}
 generate double lomid = at - 0.09
 generate double himid = at + 0.09
 local dotnote = cond($dots &gt; 0, &quot;Dots: up to $dots pupils drawn at random. &quot;, &quot;&quot;)
@@ -3101,15 +3160,15 @@ local dotnote = cond($dots &gt; 0, &quot;Dots: up to $dots pupils drawn at rando
 * 4. THE PICTURE. Hill above, box in the middle, dots below.
 * ---------------------------------------------------------------------
 twoway `hills&#x27; `rain&#x27;                                                    ///
-       (rbar p25 p75 at, horizontal barwidth(0.14) fcolor(white) lcolor($ink) lwidth(thin)) ///
+       `boxes&#x27;                                                           ///
        (rspike lomid himid p50, lcolor($ink) lwidth(thick))              ///
-       (scatter at mean, msymbol(D) mfcolor($c2) mlcolor($c2) msize(medsmall)), ///
+       (scatter at mean, msymbol(X) mcolor(black) msize(large)), ///
     ylabel(`ylabs&#x27;, angle(0) labsize($t1) labcolor($ink) nogrid noticks) ///
     yscale(range(0.55 `=`G&#x27; + 0.55&#x27;) lstyle(none)) ytitle(&quot;&quot;)            ///
     xlabel($ticks, labsize($t2) labcolor($ink) grid glcolor($grid) glwidth($wref) tlcolor($ref)) ///
     xtitle(&quot;$xtitle&quot;, size($t1) color($ink)) legend(off)                 ///
     title(&quot;$title&quot;, $ttl)                                                ///
-    note(&quot;Box: middle half and median. Diamond: mean. The hills end at the 2nd and 98th percentile.&quot; &quot;`dotnote&#x27;Exams $first to $last.&quot; &quot;$source&quot;, $nte) ///
+    note(&quot;Box: middle half and median. Cross: mean. The hills end at the 2nd and 98th percentile.&quot; &quot;`dotnote&#x27;Exams $first to $last.&quot; &quot;$source&quot;, $nte) ///
     graphregion(color(white) margin(small)) plotregion(lstyle(none) margin(medsmall)) xscale(lcolor($ref)) $size1
 st_export raincloud</pre></details>
                         <details class="ch-code"><summary>1 featured chart of this type</summary>
@@ -3127,7 +3186,7 @@ st_export raincloud</pre></details>
                     <div class="ch-body">
                         <div class="ch-top">
                         <figure><a class="ch-big" href="../files/charts/png/labelled_scatter.png" target="_blank" rel="noopener"><img src="../files/charts/png/labelled_scatter.png" width="1300" height="840" loading="lazy" decoding="async" alt="Made-up data: Municipalities: share with a higher education and average income. The area of a bubble is the number of people."><span>Open the picture in full size</span></a>
-                            <figcaption>Municipalities: share with a higher education and average income. The area of a bubble is the number of people. <b>Drawn from Datamark's made-up data; the shape is no finding.</b> The names of the towns are real, the people and their incomes are made up: a value here says nothing about the town. Half of the bubbles hold 45 people or fewer, so they lie far apart by chance. 21 of the 98 municipalities are left out, because fewer than 25 people aged 25 to 64 live there in the quick version.</figcaption></figure>
+                            <figcaption>Municipalities: share with a higher education and average income. The area of a bubble is the number of people. <b>Drawn from Datamark's made-up data; the shape is no finding.</b> The names of the towns are real, the people and their incomes are made up: a value here says nothing about the town. Half of the bubbles hold 45 people or fewer, so they lie far apart by chance. 21 of the 98 municipalities are left out, because fewer than 25 people aged 25 to 64 live there in the quick version. Colours as in <a href="https://www.aeaweb.org/research/charts/climate-policies-across-countries" target="_blank" rel="noopener"><span translate="no">Clausing and Wolfram (2023), Figure 1</span></a>.</figcaption></figure>
                         <div>
                             <h4>Use it when</h4><p>Countries, municipalities or industries that readers know by name.</p>
                             <h4>Not when</h4><p>Names of single firms or people. More than about a hundred points.</p>
@@ -3191,6 +3250,9 @@ global key     &quot;50 200 500&quot;     // sizes in the key
 global title   &quot;Education and income in the municipalities, $year&quot;
 global ytitle  &quot;Average personal income, 1,000 kroner, ages $agemin to $agemax&quot;
 global xtitle  &quot;Percent with a higher education&quot;
+global colours &quot;6 76 161&quot;
+                                // the named places
+                                // as in Figure 1 of Clausing and Wolfram (2023)
 * =====================================================================
 </span>
 global source &quot;&quot;
@@ -3201,6 +3263,7 @@ if _rc {
     exit 601
 }
 run &quot;_style.do&quot;
+st_colours
 
 * ---------------------------------------------------------------------
 * 1. CHECK THE DATA

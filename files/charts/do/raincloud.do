@@ -44,6 +44,9 @@ global minn    5                // fewest people behind any other number
 global title   "Exam grades in grade 9 by the mother's education"
 global xtitle  "Average of the fixed exams, Danish seven-point scale (-3 to 12)"
 global ticks   "0 2 4 7 10 12"  // labels on x
+global colours "221 99 40 | 37 160 109 | 107 108 178 | 231 41 138"
+                                // one per group; the fourth is ours
+                                // as in Figure 1 of Drupp et al. (2024)
 * =====================================================================
 
 global source ""
@@ -54,6 +57,7 @@ if _rc {
     exit 601
 }
 run "_style.do"
+st_colours
 
 * ---------------------------------------------------------------------
 * 1. CHECK THE DATA
@@ -148,14 +152,18 @@ local hills
 forvalues g = 1/`G' {
     quietly generate double lo`g' = `G' + 1 - `g' + 0.12 in 1/60
     quietly generate double hi`g' = lo`g' + 0.36 * gd`g' / `top'
-    local hills `hills' (rarea lo`g' hi`g' gx`g', sort fcolor($p1) lcolor($c1) lwidth(thin))
+    local hills `hills' (rarea lo`g' hi`g' gx`g', sort fcolor(${c`g'}) lcolor(${c`g'}) lwidth(thin))
 }
 * the dots: a random draw, spread a little up and down
 sort educ u
 by educ: generate byte draw = _n <= $dots
 generate double doty = base - 0.17 - 0.2 * runiform()
 local rain
-if $dots > 0 local rain (scatter doty y if draw, msymbol(o) mcolor($h1) mlwidth(none) msize(small))
+local boxes
+forvalues g = 1/`G' {
+    if $dots > 0 local rain `rain' (scatter doty y if draw & educ == `g', msymbol(o) mcolor(${h`g'}) mlwidth(none) msize(small))
+    local boxes `boxes' (rbar p25 p75 at if at == `G' + 1 - `g', horizontal barwidth(0.14) fcolor(${h`g'}) lcolor($ink) lwidth(thin))
+}
 generate double lomid = at - 0.09
 generate double himid = at + 0.09
 local dotnote = cond($dots > 0, "Dots: up to $dots pupils drawn at random. ", "")
@@ -164,14 +172,14 @@ local dotnote = cond($dots > 0, "Dots: up to $dots pupils drawn at random. ", ""
 * 4. THE PICTURE. Hill above, box in the middle, dots below.
 * ---------------------------------------------------------------------
 twoway `hills' `rain'                                                    ///
-       (rbar p25 p75 at, horizontal barwidth(0.14) fcolor(white) lcolor($ink) lwidth(thin)) ///
+       `boxes'                                                           ///
        (rspike lomid himid p50, lcolor($ink) lwidth(thick))              ///
-       (scatter at mean, msymbol(D) mfcolor($c2) mlcolor($c2) msize(medsmall)), ///
+       (scatter at mean, msymbol(X) mcolor(black) msize(large)), ///
     ylabel(`ylabs', angle(0) labsize($t1) labcolor($ink) nogrid noticks) ///
     yscale(range(0.55 `=`G' + 0.55') lstyle(none)) ytitle("")            ///
     xlabel($ticks, labsize($t2) labcolor($ink) grid glcolor($grid) glwidth($wref) tlcolor($ref)) ///
     xtitle("$xtitle", size($t1) color($ink)) legend(off)                 ///
     title("$title", $ttl)                                                ///
-    note("Box: middle half and median. Diamond: mean. The hills end at the 2nd and 98th percentile." "`dotnote'Exams $first to $last." "$source", $nte) ///
+    note("Box: middle half and median. Cross: mean. The hills end at the 2nd and 98th percentile." "`dotnote'Exams $first to $last." "$source", $nte) ///
     graphregion(color(white) margin(small)) plotregion(lstyle(none) margin(medsmall)) xscale(lcolor($ref)) $size1
 st_export raincloud

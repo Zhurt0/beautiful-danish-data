@@ -46,6 +46,8 @@ global lags    3                // months that may hang together, for the standa
 global minn    5                // fewest people behind a dot
 global title   "Prescriptions around a date"
 global ytitle  "Prescriptions per day and person, average before = 100"
+global colours "40 92 170 | 237 29 36"
+                                // as in Figure 2 of Tanaka et al. (2022)
 * =====================================================================
 
 global source ""
@@ -56,6 +58,7 @@ if _rc {
     exit 601
 }
 run "_style.do"
+st_colours
 
 * ---------------------------------------------------------------------
 * 1. CHECK THE DATA
@@ -123,12 +126,12 @@ sort series month
 list series month events n index fit, noobs sepby(series)
 
 * ---------------------------------------------------------------------
-* 4. THE PICTURE. Pale dots for the months, strong lines for the fit.
+* 4. THE PICTURE. Small dots for the months, thick lines for the fit.
 *    The lines stop at the shock, they do not run through it.
 * ---------------------------------------------------------------------
 local lines
 forvalues s = 1/2 {
-    local lines `lines' (scatter index month if series == `s', msymbol(${m`s'}) mcolor(${h`s'}) mlwidth(none) msize($ms))
+    local lines `lines' (scatter index month if series == `s', msymbol(${m`s'}) mcolor(${c`s'}) mlwidth(none) msize(small))
     local lines `lines' (line fit month if series == `s' & !after, lcolor(${c`s'}) lpattern(${l`s'}) lwidth(thick))
     local lines `lines' (line fit month if series == `s' & after, lcolor(${c`s'}) lpattern(${l`s'}) lwidth(thick))
 }

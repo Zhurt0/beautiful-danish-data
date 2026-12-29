@@ -36,6 +36,9 @@ global agemax  64
 global minn    5                // fewest people behind a bar
 global title   "Hourly wage by sex and education, $year"
 global ytitle  "Kroner per hour in the main job, ages $agemin to $agemax"
+global colours "222 117 121 | 118 135 164 | 144 32 35 | 34 91 126 | 237 28 37"
+                                // women, men, their intervals, the zero line
+                                // as in Figure 2 of Jensen and Zhang (2026)
 * =====================================================================
 
 global source ""
@@ -46,6 +49,7 @@ if _rc {
     exit 601
 }
 run "_style.do"
+st_colours
 
 * ---------------------------------------------------------------------
 * 1. CHECK THE DATA
@@ -96,8 +100,9 @@ forvalues g = 1/4 {
 postclose `R'
 
 * ---------------------------------------------------------------------
-* 4. THE PICTURE. Pale bars with a strong edge keep the interval and the
-*    number readable. One of the two is darker, for a grey print. The tests are the second and third line of the
+* 4. THE PICTURE. Soft bars and dark intervals keep the interval and the
+*    number readable. The two bars look alike in a grey print, so the note
+*    says which comes first. The tests are the second and third line of the
 *    group's name. More groups: change the 4 in the loops.
 * ---------------------------------------------------------------------
 local xlabs
@@ -114,14 +119,14 @@ list, noobs sepby(educ)
 generate double x = 3 * (educ - 1) + pair
 generate double foot = 0
 generate str8 value = string(b, "%4.0f")
-twoway (bar b x if pair == 1, barwidth(0.92) fcolor($h1) lcolor($c1) lwidth(thin)) ///
-       (bar b x if pair == 2, barwidth(0.92) fcolor($p2) lcolor($c2) lwidth(thin)) ///
-       (rcap lo hi x if pair == 1, lcolor($c1) lwidth($wci))             ///
-       (rcap lo hi x if pair == 2, lcolor($c2) lwidth($wci))             ///
-       (scatter foot x, msymbol(none) mlabel(value) mlabposition(12) mlabcolor($ink) mlabsize($t1)), ///
+twoway (bar b x if pair == 1, barwidth(0.92) fcolor($c1) lcolor($c1) lwidth(thin)) ///
+       (bar b x if pair == 2, barwidth(0.92) fcolor($c2) lcolor($c2) lwidth(thin)) ///
+       (rcap lo hi x if pair == 1, lcolor($c3) lwidth($wci))             ///
+       (rcap lo hi x if pair == 2, lcolor($c4) lwidth($wci))             ///
+       (scatter foot x, msymbol(none) mlabel(value) mlabposition(12) mlabcolor(black) mlabsize($t1)), ///
     xlabel(`xlabs', labsize($t2) labcolor($ink) nogrid noticks)          ///
-    ylabel(#6, $yl) yscale(range(0)) xtitle("") ytitle("") subtitle("$ytitle", $sub)    ///
+    ylabel(#6, $yl) yscale(range(0)) yline(0, lcolor($c5) lwidth($wci)) xtitle("") ytitle("") subtitle("$ytitle", $sub)    ///
     title("$title", $ttl) legend(order(1 "Women" 2 "Men") rows(1) $leg)          ///
-    note("Bars: means. Lines: 95% intervals. Difference: women minus men." "$source", $nte) ///
+    note("Bars: means, women left, men right. Lines: 95% intervals. Difference: women minus men." "$source", $nte) ///
     $look $size1
 st_export bars

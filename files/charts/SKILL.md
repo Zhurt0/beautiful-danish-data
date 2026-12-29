@@ -49,7 +49,7 @@ Read the whole entry of the type you choose, and of one alternative. Tell the re
 5. Keep the checks that stop with STOPPED, and keep `minn`. Ask for the project's own smallest cell and put it there. `synthetic` and `labelled_scatter` use `minpop`.
 6. Give the picture its own name in the last line, `st_export`, or it replaces the template's picture.
 7. Use only commands that come with Stata. A user command in `optional_user_commands` is an option for researchers who have it on their server.
-8. Change colours, widths and sizes in `_style.do`, not in the template.
+8. Colours stand in the line `colours` of the block CHANGE THESE LINES; `colours_as_in` names the featured chart they follow. Widths, markers and sizes stand in `_style.do`.
 9. If the change alters the sample, the comparison group or the method, say it in plain words. Rewrite the head of the file and the note under the picture so that they stay true.
 
 ## Test it on Datamark

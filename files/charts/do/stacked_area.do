@@ -45,6 +45,9 @@ global minn    5                // smallest number of people in a layer
 global title   "Main status by age, $first to $last"
 global ytitle  "Percent of all people of that age"
 global xtitle  "Age"
+global colours "180 210 123 | 80 189 146 | 76 191 190 | 56 131 186 | 137 72 144"
+                                // layers from the bottom
+                                // as in Figure 3 of Brouillette et al. (2025)
 * =====================================================================
 
 global source ""
@@ -55,6 +58,7 @@ if _rc {
     exit 601
 }
 run "_style.do"
+st_colours
 
 * ---------------------------------------------------------------------
 * 1. CHECK THE DATA
@@ -119,12 +123,11 @@ local x1 = r(max)
 
 * A name stands where its layer is thick over the whole length of the
 * word. A layer that is thin everywhere has its name in the note.
-global c5    "gs10"                                  // the last layer
-local ink1   "white"                                // names on the layers
+local ink1   "black"                                // names on the layers
 local ink2   "black"
-local ink3   "white"
-local ink4   "black"
-local ink5   "black"
+local ink3   "black"
+local ink4   "white"
+local ink5   "white"
 local names
 local thin
 local half = 0.06 * (`x1' - `x0')                    // half the length of a word
@@ -146,12 +149,12 @@ forvalues g = 1/5 {
 if "`thin'" != "" local thin "Thin layers without a name:`thin'"
 
 * ---------------------------------------------------------------------
-* 4. THE PICTURE. A white line parts the layers, so that they stay apart
-*    in a grey print.
+* 4. THE PICTURE. A thin dark line parts the layers, so that they stay
+*    apart in a grey print.
 * ---------------------------------------------------------------------
 local layers
 forvalues g = 1/5 {
-    local layers `layers' (rarea base top xvar if layer == `g', fcolor(${c`g'}) fintensity(100) lcolor(white) lwidth(medthin))
+    local layers `layers' (rarea base top xvar if layer == `g', fcolor(${c`g'}) fintensity(100) lcolor($ink) lwidth(vthin))
 }
 local from = $tick * ceil(`x0' / $tick)
 twoway `layers', `names'                                                 ///

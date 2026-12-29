@@ -1,6 +1,6 @@
 {
  "name": "Chart templates for Danish register data",
- "made": "2026-12-28",
+ "made": "2026-12-29",
  "read_first": "SKILL.md",
  "page": "https://zhurt0.github.io/beautiful-danish-data/datamark/charts.html",
  "base_url": "https://zhurt0.github.io/beautiful-danish-data/files/charts/",
@@ -50,6 +50,7 @@
    "aea_page": "https://www.aeaweb.org/research/charts/top-ten-chart-of-the-week-2021"
   }
  ],
+ "colours": "The line colours of each do-file holds the red, green and blue of one featured chart of its type, read from the published picture; colours_as_in says which.",
  "links": "In featured_examples, aea_page is the page of the published chart at the AEA and doi is the paper.",
  "rights": "The charts, captions and packages belong to the AEA and the authors. Follow the links; do not copy or redraw an image, and do not copy code from a package. The packages were found by title and not opened.",
  "types": [
@@ -162,9 +163,20 @@
     {
      "name": "xtitle",
      "example": "Years since the birth of the first child"
+    },
+    {
+     "name": "colours",
+     "example": "49 47 48",
+     "note": "as in Figure 1 of Andersen et al. (2026)"
     }
    ],
    "also_edit": "For another event: section 2, so that it gives pnr and event (the year). The comparison group is chosen in section 3.",
+   "colours_as_in": {
+    "figure": "Figure 1",
+    "list_year": 2026,
+    "rank": 1,
+    "aea_page": "https://www.aeaweb.org/research/chart/health-shocks-prompt-crime"
+   },
    "featured_examples": [
     {
      "list_year": 2026,
@@ -493,9 +505,20 @@
     {
      "name": "xtitle",
      "example": "Age"
+    },
+    {
+     "name": "colours",
+     "example": "35 31 32 | 0 163 99 | 219 33 41",
+     "note": "panel 1, panel 2, the zero line as in Figure 4 of Ager et al. (2026)"
     }
    ],
    "also_edit": "Section 2: high (who is compared) and clock (age, or years since the start).",
+   "colours_as_in": {
+    "figure": "Figure 4",
+    "list_year": 2026,
+    "rank": 7,
+    "aea_page": "https://www.aeaweb.org/research/chart/gender-biased-technological-change"
+   },
    "featured_examples": [
     {
      "list_year": 2026,
@@ -645,9 +668,20 @@
     {
      "name": "xtitle",
      "example": "Years since the birth of the first child"
+    },
+    {
+     "name": "colours",
+     "example": "32 64 154 | 0 142 71 | 184 41 47",
+     "note": "as in Figure 1 of Bertheau et al. (2023)"
     }
    ],
    "also_edit": "Section 3: the groups, numbered from 1; they must be fixed before the event. Section 4: the number of groups in the check (4). Section 5: the names, the loop over the coloured groups (1/3) and the grey line (group 4). For mothers against fathers only: two groups, no grey line.",
+   "colours_as_in": {
+    "figure": "Figure 1",
+    "list_year": 2023,
+    "rank": 2,
+    "aea_page": "https://www.aeaweb.org/research/charts/job-loss-across-countries"
+   },
    "featured_examples": [
     {
      "list_year": 2024,
@@ -812,9 +846,20 @@
     {
      "name": "ytitle",
      "example": "Prescriptions per day and person, average before = 100"
+    },
+    {
+     "name": "colours",
+     "example": "40 92 170 | 237 29 36",
+     "note": "as in Figure 2 of Tanaka et al. (2022)"
     }
    ],
    "also_edit": "Nothing, if the two series are codes of one variable.",
+   "colours_as_in": {
+    "figure": "Figure 2",
+    "list_year": 2022,
+    "rank": 10,
+    "aea_page": "https://www.aeaweb.org/research/charts/environmental-regulation-displacement-batteries"
+   },
    "featured_examples": [
     {
      "list_year": 2026,
@@ -937,7 +982,7 @@
    "design_advice": [
     "Name the lines at their end instead of using a legend.",
     "Small panels: repeat the same comparison line in each.",
-    "Colour family for the group, depth of colour for before and after tax.",
+    "When lines come in pairs, such as before and after tax: one colour family per group, light and dark inside the pair.",
     "Index to 100 when units differ, and name the base year.",
     "Two y axes can make any two lines agree. Avoid them."
    ],
@@ -1012,9 +1057,20 @@
     {
      "name": "ytitle",
      "example": "Percent of the average income of the year, ages $agemin to $agemax"
+    },
+    {
+     "name": "colours",
+     "example": "62 60 147 | 243 110 34 | 201 36 53 | 0 88 168",
+     "note": "as in Figure 2 of Kuruc et al. (2025)"
     }
    ],
    "also_edit": "The groups come from st_educ in _style.do. For other groups write your own variable educ with values from 1 and value labels, and set the loop in section 3 to their number. For a share in place of a relative income: in section 2 let rel be 100 or 0 for each person, and take the line and the text at 100 out of section 3. A code from another register: put its file name in income. The text of the note.",
+   "colours_as_in": {
+    "figure": "Figure 2",
+    "list_year": 2025,
+    "rank": 10,
+    "aea_page": "https://www.aeaweb.org/research/chart/pay-cooler-day-baseball"
+   },
    "featured_examples": [
     {
      "list_year": 2025,
@@ -1318,9 +1374,20 @@
      "name": "sname",
      "example": "Placebo, $start",
      "note": "the name of the date on the picture"
+    },
+    {
+     "name": "colours",
+     "example": "35 31 32 | 66 65 154 | 239 59 47",
+     "note": "the place, its comparison, the date as in Figure 5 of Jardim et al. (2022)"
     }
    ],
    "also_edit": "Nothing, if the place is a number and the outcome is in a yearly file with one row per person.",
+   "colours_as_in": {
+    "figure": "Figure 5",
+    "list_year": 2022,
+    "rank": 5,
+    "aea_page": "https://www.aeaweb.org/research/charts/seattle-minimum-wage-increase"
+   },
    "featured_examples": [
     {
      "list_year": 2022,
@@ -1438,9 +1505,20 @@
     {
      "name": "xtitle",
      "example": "Income rank of the parents, 0 to 100"
+    },
+    {
+     "name": "colours",
+     "example": "36 75 131 | 52 153 97",
+     "note": "as in Figure 3 of Bloom et al. (2026)"
     }
    ],
    "also_edit": "Sections 2 and 3 build the two variables; section 3 sets group. The names of the groups stand in the legend in section 5.",
+   "colours_as_in": {
+    "figure": "Figure 3",
+    "list_year": 2026,
+    "rank": 4,
+    "aea_page": "https://www.aeaweb.org/research/chart/management-misallocation-mexico-us"
+   },
    "featured_examples": [
     {
      "list_year": 2026,
@@ -1593,9 +1671,20 @@
     {
      "name": "xtitle",
      "example": "Age on 31 December"
+    },
+    {
+     "name": "colours",
+     "example": "44 88 153 | 169 55 79",
+     "note": "dots, lines as in Figure 4 of Akhtari et al. (2022)"
     }
    ],
    "also_edit": "Section 2: the score x, counted from the cutoff. Section 5: the corner of the text.",
+   "colours_as_in": {
+    "figure": "Figure 4",
+    "list_year": 2022,
+    "rank": 6,
+    "aea_page": "https://www.aeaweb.org/research/charts/political-bureaucratic-turnover-education-brazil"
+   },
    "featured_examples": [
     {
      "list_year": 2025,
@@ -1755,9 +1844,20 @@
     {
      "name": "xtitle",
      "example": "The woman's share of the couple's earnings"
+    },
+    {
+     "name": "colours",
+     "example": "116 190 234 | 63 99 124",
+     "note": "dots, curves as in Figure 9 of Zinovyeva and Tverdostup (2021)"
     }
    ],
    "also_edit": "Section 2: the score. The random pairs only make sense for couples. For another score put a group there that should not react, as panel 2.",
+   "colours_as_in": {
+    "figure": "Figure 9",
+    "list_year": 2021,
+    "rank": 5,
+    "aea_page": "https://www.aeaweb.org/research/charts/coworking-couples-earnings-gender-breadwinner"
+   },
    "featured_examples": [
     {
      "list_year": 2021,
@@ -1886,9 +1986,20 @@
     {
      "name": "name2",
      "example": "Quarters of age"
+    },
+    {
+     "name": "colours",
+     "example": "35 31 32",
+     "note": "as in Figure 9 of Hankins et al. (2026)"
     }
    ],
    "also_edit": "Section 2: who (1 = the group that is compared). If it is not sex: add its variable to the st_file line in section 1 and to keepusing() in section 2, and add sex to the controls. Section 3: the controls and the cluster. A small group may leave a quarter with too few people in the quick version: narrow the ages.",
+   "colours_as_in": {
+    "figure": "Figure 9",
+    "list_year": 2026,
+    "rank": 9,
+    "aea_page": "https://www.aeaweb.org/research/chart/consumer-credit-incidence-tariffs"
+   },
    "featured_examples": [
     {
      "list_year": 2026,
@@ -2010,9 +2121,20 @@
     {
      "name": "ytitle",
      "example": "Kroner per hour in the main job, ages $agemin to $agemax"
+    },
+    {
+     "name": "colours",
+     "example": "222 117 121 | 118 135 164 | 144 32 35 | 34 91 126 | 237 28 37",
+     "note": "women, men, their intervals, the zero line as in Figure 2 of Jensen and Zhang (2026)"
     }
    ],
    "also_edit": "Section 2: pair (two bars side by side). More than four groups: the loops in sections 3 and 4.",
+   "colours_as_in": {
+    "figure": "Figure 2",
+    "list_year": 2026,
+    "rank": 2,
+    "aea_page": "https://www.aeaweb.org/research/chart/parental-death-labor-market"
+   },
    "featured_examples": [
     {
      "list_year": 2026,
@@ -2184,9 +2306,20 @@
     {
      "name": "xtitle",
      "example": "Percentile of the hourly wage"
+    },
+    {
+     "name": "colours",
+     "example": "39 91 169 | 219 33 41",
+     "note": "as in Figure 1 of Carpenter et al. (2026)"
     }
    ],
    "also_edit": "Section 2: who and group. The names of the groups stand in the legend in section 4.",
+   "colours_as_in": {
+    "figure": "Figure 1",
+    "list_year": 2026,
+    "rank": 8,
+    "aea_page": "https://www.aeaweb.org/research/chart/nonbinary-transgender-identities-earnings"
+   },
    "featured_examples": [
     {
      "list_year": 2026,
@@ -2309,9 +2442,20 @@
     {
      "name": "xtitle",
      "example": "Children in the family"
+    },
+    {
+     "name": "colours",
+     "example": "91 116 184 | 41 164 73",
+     "note": "as in Figure 1 of Oh (2023)"
     }
    ],
    "also_edit": "Section 2: group and panel. Their names stand in sections 3 and 4.",
+   "colours_as_in": {
+    "figure": "Figure 1",
+    "list_year": 2023,
+    "rank": 7,
+    "aea_page": "https://www.aeaweb.org/research/charts/labor-supply-castes-india"
+   },
    "featured_examples": [
     {
      "list_year": 2023,
@@ -2477,9 +2621,20 @@
     {
      "name": "xtitle",
      "example": "Age"
+    },
+    {
+     "name": "colours",
+     "example": "180 210 123 | 80 189 146 | 76 191 190 | 56 131 186 | 137 72 144",
+     "note": "layers from the bottom as in Figure 3 of Brouillette et al. (2025)"
     }
    ],
    "also_edit": "Section 2: which codes go into which layer.",
+   "colours_as_in": {
+    "figure": "Figure 3",
+    "list_year": 2026,
+    "rank": 5,
+    "aea_page": "https://www.aeaweb.org/research/chart/race-economic-well-being-us"
+   },
    "featured_examples": [
     {
      "list_year": 2026,
@@ -2610,9 +2765,20 @@
     {
      "name": "name2",
      "example": "Aged 55 to 64"
+    },
+    {
+     "name": "colours",
+     "example": "35 31 32 | 129 130 133",
+     "note": "as in Figure 2 of Kofoed et al. (2024)"
     }
    ],
    "also_edit": "Section 2: group, if the two groups are not ages.",
+   "colours_as_in": {
+    "figure": "Figure 2",
+    "list_year": 2024,
+    "rank": 2,
+    "aea_page": "https://www.aeaweb.org/research/charts/college-online-learning-covid"
+   },
    "featured_examples": [
     {
      "list_year": 2024,
@@ -2739,9 +2905,20 @@
      "name": "ticks",
      "example": "0 2 4 7 10 12",
      "note": "labels on x"
+    },
+    {
+     "name": "colours",
+     "example": "221 99 40 | 37 160 109 | 107 108 178 | 231 41 138",
+     "note": "one per group; the fourth is ours as in Figure 1 of Drupp et al. (2024)"
     }
    ],
    "also_edit": "Section 2: the outcome per person and the groups (educ, 1 to 4 with value labels).",
+   "colours_as_in": {
+    "figure": "Figure 1",
+    "list_year": 2024,
+    "rank": 5,
+    "aea_page": "https://www.aeaweb.org/research/charts/pricing-carbon-expert-recommendations"
+   },
    "featured_examples": [
     {
      "list_year": 2024,
@@ -2876,9 +3053,20 @@
     {
      "name": "xtitle",
      "example": "Percent with a higher education"
+    },
+    {
+     "name": "colours",
+     "example": "6 76 161",
+     "note": "the named places as in Figure 1 of Clausing and Wolfram (2023)"
     }
    ],
    "also_edit": "Section 2: high, the measure on x.",
+   "colours_as_in": {
+    "figure": "Figure 1",
+    "list_year": 2023,
+    "rank": 4,
+    "aea_page": "https://www.aeaweb.org/research/charts/climate-policies-across-countries"
+   },
    "featured_examples": [
     {
      "list_year": 2023,

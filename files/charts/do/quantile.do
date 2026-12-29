@@ -45,6 +45,8 @@ global minn    5                // fewest people beyond a percentile
 global title   "Hourly wage of women against men along the distribution, $year"
 global ytitle  "Gap in percent"
 global xtitle  "Percentile of the hourly wage"
+global colours "39 91 169 | 219 33 41"
+                                // as in Figure 1 of Carpenter et al. (2026)
 * =====================================================================
 
 global source ""
@@ -55,6 +57,7 @@ if _rc {
     exit 601
 }
 run "_style.do"
+st_colours
 
 * ---------------------------------------------------------------------
 * 1. CHECK THE DATA

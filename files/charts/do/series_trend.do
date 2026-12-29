@@ -37,6 +37,8 @@ global agemax  59
 global minn    5                // fewest people behind a point
 global title   "Personal income by education"
 global ytitle  "Percent of the average income of the year, ages $agemin to $agemax"
+global colours "62 60 147 | 243 110 34 | 201 36 53 | 0 88 168"
+                                // as in Figure 2 of Kuruc et al. (2025)
 * =====================================================================
 
 global source ""
@@ -47,6 +49,7 @@ if _rc {
     exit 601
 }
 run "_style.do"
+st_colours
 
 * ---------------------------------------------------------------------
 * 1. CHECK THE DATA

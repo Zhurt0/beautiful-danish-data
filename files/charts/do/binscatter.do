@@ -44,6 +44,8 @@ global minn    5                // fewest people behind a dot
 global title   "Income rank of children and of their parents"
 global ytitle  "Mean income rank of the child, 0 to 100"
 global xtitle  "Income rank of the parents, 0 to 100"
+global colours "36 75 131 | 52 153 97"
+                                // as in Figure 3 of Bloom et al. (2026)
 * =====================================================================
 
 global source ""
@@ -54,6 +56,7 @@ if _rc {
     exit 601
 }
 run "_style.do"
+st_colours
 
 * ---------------------------------------------------------------------
 * 1. CHECK THE DATA

@@ -46,6 +46,8 @@ global title   "Hourly wage of women against men, $year"
 global ytitle  "Gap in percent, same age and education"
 global name1   "Quarters of workplace size"
 global name2   "Quarters of age"
+global colours "35 31 32"
+                                // as in Figure 9 of Hankins et al. (2026)
 * =====================================================================
 
 global source ""
@@ -56,6 +58,7 @@ if _rc {
     exit 601
 }
 run "_style.do"
+st_colours
 
 * ---------------------------------------------------------------------
 * 1. CHECK THE DATA

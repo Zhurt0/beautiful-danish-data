@@ -43,6 +43,9 @@ global key     "50 200 500"     // sizes in the key
 global title   "Education and income in the municipalities, $year"
 global ytitle  "Average personal income, 1,000 kroner, ages $agemin to $agemax"
 global xtitle  "Percent with a higher education"
+global colours "6 76 161"
+                                // the named places
+                                // as in Figure 1 of Clausing and Wolfram (2023)
 * =====================================================================
 
 global source ""
@@ -53,6 +56,7 @@ if _rc {
     exit 601
 }
 run "_style.do"
+st_colours
 
 * ---------------------------------------------------------------------
 * 1. CHECK THE DATA

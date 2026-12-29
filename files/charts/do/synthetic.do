@@ -51,6 +51,9 @@ global poor    3                // untreated places with an error before the dat
 global title   "Wages in $tname around a placebo date"
 global ytitle  "Average wages, `=$start - 1' = 100"
 global sname   "Placebo, $start"  // the name of the date on the picture
+global colours "35 31 32 | 66 65 154 | 239 59 47"
+                                // the place, its comparison, the date
+                                // as in Figure 5 of Jardim et al. (2022)
 * =====================================================================
 
 global source ""
@@ -61,6 +64,7 @@ if _rc {
     exit 601
 }
 run "_style.do"
+st_colours
 
 * ---------------------------------------------------------------------
 * 1. CHECK THE DATA
@@ -207,7 +211,7 @@ local line = $start - 0.5
 local tick = $last - 3 * floor(($last - $first) / 3)
 quietly summarize index$treated
 local high = r(max)
-local axis xline(`line', lcolor($ref) lpattern(dash) lwidth($wref)) xlabel(`tick'(3)$last, $xl) ylabel(#6, $yl) xtitle("") ytitle("")
+local axis xline(`line', lcolor($c3) lwidth($wref)) xlabel(`tick'(3)$last, $xl) ylabel(#6, $yl) xtitle("") ytitle("")
 twoway (line other year, lcolor($c2) lpattern($l2) lwidth($w))           ///
        (line index$treated year, lcolor($c1) lpattern($l1) lwidth($w)),  ///
     `axis' text(`high' `line' "$sname", placement(w) size($t2) color($ink)) ///

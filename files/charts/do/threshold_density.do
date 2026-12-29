@@ -49,6 +49,9 @@ global minn    5                // fewest couples behind a dot
 global title   "Who earns more in the couple, $year"
 global ytitle  "Percent of couples in a bin of `=100 * $binw' percentage points"
 global xtitle  "The woman's share of the couple's earnings"
+global colours "116 190 234 | 63 99 124"
+                                // dots, curves
+                                // as in Figure 9 of Zinovyeva and Tverdostup (2021)
 * =====================================================================
 
 global source ""
@@ -59,6 +62,7 @@ if _rc {
     exit 601
 }
 run "_style.do"
+st_colours
 
 * ---------------------------------------------------------------------
 * 1. CHECK THE DATA
@@ -170,7 +174,7 @@ bysort panel (fit): replace note = "" if _n > 1
 * 4. THE PICTURE
 * ---------------------------------------------------------------------
 local c = 100 * $cut
-twoway (scatter share x, msymbol(O) mcolor($h1) mlwidth(none) msize($ms)) ///
+twoway (scatter share x, msymbol(O) mcolor($c1) mlwidth(none) msize($ms)) ///
        (line fit x if over == 0, sort lcolor($c2) lwidth(thick))         ///
        (line fit x if over == 1, sort lcolor($c2) lwidth(thick))         ///
        (scatter notey notex, msymbol(none) mlabel(note) mlabposition(3) mlabgap(0) mlabcolor($ink) mlabsize($t2)), ///
