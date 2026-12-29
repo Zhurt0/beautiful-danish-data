@@ -1,0 +1,7 @@
+id,register,year,what,expected,low,high,source,address,note
+D1_2013,INDSLUT,2013,rows in the file,92084.833,91837.638,92332.028,"DST, list of datasets",https://www.dst.dk/extranet/ForskningVariabellister/,people under 15 and people abroad are in the real file and not in IND: known to miss
+D1_2015,INDSLUT,2015,rows in the file,90455.872,90210.873,90700.871,"DST, list of datasets",https://www.dst.dk/extranet/ForskningVariabellister/,people under 15 and people abroad are in the real file and not in IND: known to miss
+D1_2018,INDSLUT,2018,rows in the file,90468.312,90223.296,90713.327,"DST, list of datasets",https://www.dst.dk/extranet/ForskningVariabellister/,people under 15 and people abroad are in the real file and not in IND: known to miss
+D1_2020,INDSLUT,2020,rows in the file,90357.534,90112.669,90602.4,"DST, list of datasets",https://www.dst.dk/extranet/ForskningVariabellister/,people under 15 and people abroad are in the real file and not in IND: known to miss
+D1_2022,INDSLUT,2022,rows in the file,91145.431,90899.5,91391.362,"DST, list of datasets",https://www.dst.dk/extranet/ForskningVariabellister/,people under 15 and people abroad are in the real file and not in IND: known to miss
+D1_2025,INDSLUT,2025,rows in the file,99426.118,99169.258,99682.977,"DST, list of datasets",https://www.dst.dk/extranet/ForskningVariabellister/,people under 15 and people abroad are in the real file and not in IND: known to miss

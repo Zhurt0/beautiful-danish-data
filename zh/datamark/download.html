@@ -16,7 +16,7 @@
     <meta property="og:title" content="下载 | Datamark">
     <meta property="og:description" content="按登记库分组下载 Datamark 1.1 和 Datamark 快速版，有 Stata 和 CSV 两种格式。">
     <meta property="og:url" content="https://zhurt0.github.io/beautiful-danish-data/zh/datamark/download.html">
-    <link rel="stylesheet" href="../../css/styles.css?v=ac9809ad">
+    <link rel="stylesheet" href="../../css/styles.css?v=c259f3aa">
 </head>
 <body class="dm">
     <header class="dm-head">
@@ -59,11 +59,35 @@
     </section>
     <section class="section" id="new">
         <div class="container">
-            <h2 class="section-title">1.1 的新内容</h2>
-            <p class="blurb">当前版本为 1.1.0，发布于 2026 年 12 月 28 日。新增三个登记库：死因（<code>DODSAASG</code>）、子女与父母（<code>FTBARN</code>）和来源（<code>IEPE</code>）。<code>IDAN</code>、<code>IDAP</code> 和 <code>RAS</code> 的末尾增加了十个工作变量，例如工作经验和入职年份；<code>IND</code> 的末尾增加了 25 个收入变量，例如各类养老金和各类津贴。1.0 中的数值一个也没有改变。</p>
-            <p class="blurb">新变量的名称、类型和关联都是对的，但水平很粗略：与公布数字对比的 141 项检验中有 25 项通过，死因的 45 项中有 42 项通过。用它们来写代码，不要用来了解丹麦。</p>
+            <h2 class="section-title">1.2 的新内容</h2>
+            <p class="blurb"><b>Datamark 1.2 尚未发布。这些页面介绍的是它；下载仍是 1.1.0 版。</b></p>
+            <p class="blurb">新增 51 个登记库；每个登记库的内容见<a href="files.html#files">文件内容</a>页。新增的列：<code>BEF</code> 的 <code>ADRESSE_ID</code>；<code>IND</code> 的 <code>OMFANG</code> <code>DSPSUM</code>；<code>KRSI</code> 的 <code>SIG_INRMARK</code>；<code>UDDA</code> 的 <code>HFINSTNR</code> <code>ALMINSTNR</code> <code>ERHINSTNR</code>。1.1 中的数值一个也没有改变。</p>
+            <div class="table-wrap">
+            <table class="sb-fit">
+                <thead><tr><th>组别</th><th>新登记库</th></tr></thead>
+                <tbody><tr><td>人口</td><td><code>BEFADR</code> <code>BEFBOP</code> <code>FLYT</code> <code>FTDB</code> <code>DAGI</code> <code>BUA</code></td></tr>
+<tr><td>收入</td><td><code>FAIK</code> <code>INDSLUT</code></td></tr>
+<tr><td>工资统计</td><td><code>LON</code> <code>LONN</code> <code>FIDA</code> <code>DREAM</code></td></tr>
+<tr><td>教育</td><td><code>UDG</code> <code>UDGK</code> <code>VEUV</code></td></tr>
+<tr><td>财富</td><td><code>INPI</code> <code>DMRB</code> <code>FORMBIL</code> <code>BOL</code> <code>EJER</code> <code>EJVK</code> <code>EJSA</code> <code>FORMEJER</code> <code>FORMAND</code></td></tr>
+<tr><td>健康</td><td><code>LPR_ADM</code> <code>LPR_DIAG</code> <code>LPR_BES</code> <code>SYIN</code> <code>SYHB</code> <code>PSYK_ADM</code> <code>PSYK_DIAG</code> <code>PSYK_PERS</code> <code>MFR</code> <code>MFR_NYFOEDTE</code></td></tr>
+<tr><td>医疗保险</td><td><code>SSSY</code></td></tr>
+<tr><td>银行账户</td><td><code>RAW_URTE_PERS</code> <code>RAW_IRTE_PERS</code></td></tr>
+<tr><td>犯罪</td><td><code>KROF</code> <code>KRIN</code></td></tr>
+<tr><td>贸易</td><td><code>UHDI</code> <code>UH_VARER</code> <code>FIRE</code> <code>FIKS</code> <code>MOMS</code> <code>FATI</code> <code>IFATS</code> <code>OFATS</code> <code>VARS</code> <code>VARK</code> <code>FUI</code> <code>FUI_FORSK</code></td></tr>
+</tbody>
+            </table>
+            </div>
+            <p class="blurb">名称、代码、键和日期在有文档时与文档一致；有些取自论文的代码或未经核实，<a href="files.html#files">文件内容</a>页会注明。许多水平与公布的数字不符：1,514 项与公布数字的对比检验中有 535 项通过，医院和医疗保险的 149 项中有 59 项通过。所以请用 1.2 来写代码，不要把其中的数字当作丹麦的实际情况。不能用来研究购房前后的财富变化，也没有一篇论文的代码能从头跑到尾。</p>
             <h3 class="sb-h3">工具和教育表</h3>
-            <p class="blurb">另有两个下载不含任何人的数据，两个版本通用。<a href="https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.1.0/datamark-v1.1.0-tools.zip">工具</a>（19 KB）可在 Stata 和 R 中合并各年文件，把 CSV 文件读入 SAS，并列出旧代码使用的变量名。其中的 SAS 程序尚未在 SAS 中运行过。<a href="https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.1.0/datamark-v1.1.0-education-tables.zip">教育表</a>（5.7 MB）给出每个丹麦教育代码的名称、级别、领域和受教育月数，有 Stata 和 CSV 两种格式（来源：丹麦统计局，经我们处理）。</p>
+            <p class="blurb">另有两个下载不含任何人的数据，两个版本通用。<a href="https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.1.0/datamark-v1.1.0-tools.zip">工具</a>（19 KB）可在 Stata 和 R 中合并各年文件，把 CSV 文件读入 SAS，并列出旧代码使用的名称。其中的 SAS 程序尚未在 SAS 中运行过。<a href="https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.1.0/datamark-v1.1.0-education-tables.zip">教育表</a>（5.7 MB）给出每个丹麦教育代码的名称、级别、领域和受教育月数，有 Stata 和 CSV 两种格式（来源：丹麦统计局，经我们处理）。</p>
+        </div>
+    </section>
+    <section class="section" id="new-1-1">
+        <div class="container">
+            <h2 class="section-title">1.1 的新内容</h2>
+            <p class="blurb">目前可下载的仍是 1.1.0 版，发布于 2026 年 12 月 28 日。它新增了三个登记库：死因（<code>DODSAASG</code>）、子女与父母（<code>FTBARN</code>）和来源（<code>IEPE</code>）。<code>IDAN</code>、<code>IDAP</code> 和 <code>RAS</code> 的末尾增加了十个工作变量，例如工作经验和入职年份；<code>IND</code> 的末尾增加了 25 个收入变量，例如各类养老金和各类津贴。1.0 中的数值一个也没有改变。</p>
+            <p class="blurb">新变量的名称、类型和关联都是对的，但水平很粗略：与公布数字对比的 141 项检验中有 25 项通过，死因的 45 项中有 42 项通过。用它们来写代码，不要用来了解丹麦。</p>
         </div>
     </section>
     </div>

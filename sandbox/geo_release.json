@@ -1,10 +1,10 @@
 {
  "build": {
-  "version": "1.1.0",
+  "version": "1.2.0",
   "size": "100k",
   "start": 100000,
   "seed": 20080101,
-  "label": "Datamark 1.1.0, 100k, made-up: child penalty PLANTED (Kleven et al. 2019)",
+  "label": "Datamark 1.2.0, 100k, made-up: child penalty PLANTED (Kleven et al. 2019)",
   "is_planted": true
  },
  "what": "sandbox/geo_check.py: the spread over Denmark against the bands of sandbox/geo_tests.json. A band is for 100,000 people; 'at_this_size' rescales its noise part only and decides nothing.",

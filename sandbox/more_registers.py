@@ -116,6 +116,7 @@ SCHEMA = {
         ("SIG_GER7", lab("KRSI", "SIG_GER7"), "The offence, as AFG_GER7 in KRAF."),
         ("SIG_SIGTALD", lab("KRSI", "SIG_SIGTALD"), "Age on the day of the charge."),
         ("SIG_KONFANT", lab("KRSI", "SIG_KONFANT"), "Number of further charges decided together with this one."),
+        ("SIG_INRMARK", lab("KRSI", "SIG_INRMARK"), "Kind of person number: 1 correct. There is one value here, so it cannot be analysed. The real register also has 0 not stated, 2 unknown or missing, as for many foreigners, 3 a foreigner whose day of birth is not known, 5 a person who is not identified, 7 and 8 firms, 9 others. New in 1.2, so it is the last column."),
     ]),
     "KRAN": ("Kriminalstatistik anmeldelser",
              "Reported offences: one row per police report, with or without a charge, in the file of the year it was registered. No person identifier. One file per year",
@@ -495,7 +496,7 @@ def crime(G, files, rnd):
                     kraf[y].append([pnr, j, d.isoformat(), code(off, d7, y), int(typ), TYPKO.get(typ, ""), age_on(pnr, d), ub, "2" if ub else "0", be, "2" if be else "0", int(fine), extra, 1])
                     sig = max(fifteen, d - timedelta(days=rnd.randint(20, 400)))
                     done = max(fifteen, sig - timedelta(days=rnd.randint(0, 120)))
-                    krsi[sig.year].append([pnr, j, sig.isoformat(), done.isoformat(), done.isoformat(), code(off, d7, sig.year), age_on(pnr, sig), extra])
+                    krsi[sig.year].append([pnr, j, sig.isoformat(), done.isoformat(), done.isoformat(), code(off, d7, sig.year), age_on(pnr, sig), extra, 1])
                     for _ in range(extra):
                         kj = journr(y)
                         k7 = rnd.choice(_ger7[off])
@@ -503,7 +504,7 @@ def crime(G, files, rnd):
                         krko[y].append([pnr, j, kj, code(off, k7, y), TYPKO.get(typ, "")])
                         ksig = max(fifteen, sig - timedelta(days=rnd.randint(0, 60)))
                         kdone = max(fifteen, ksig - timedelta(days=rnd.randint(0, 120)))
-                        krsi[ksig.year].append([pnr, kj, ksig.isoformat(), kdone.isoformat(), kdone.isoformat(), code(off, k7, ksig.year), age_on(pnr, ksig), 0])
+                        krsi[ksig.year].append([pnr, kj, ksig.isoformat(), kdone.isoformat(), kdone.isoformat(), code(off, k7, ksig.year), age_on(pnr, ksig), 0, 1])
                     last[pnr] = y
     new = reports(G, files, krsi, full, code, rng(G, "kran", 17))   # case numbers with the year of the report, for all four files
     for y in range(G.Y0, G.Y1 + 1):

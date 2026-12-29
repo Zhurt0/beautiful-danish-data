@@ -1,0 +1,76 @@
+{
+ "tests": {
+  "homes": [
+   117,
+   541
+  ],
+  "families": [
+   66,
+   99
+  ],
+  "owners": [
+   22,
+   195
+  ],
+  "education_registers": [
+   10,
+   18
+  ],
+  "trade": [
+   5,
+   25
+  ],
+  "pensions_cars": [
+   115,
+   317
+  ],
+  "psychiatry_births": [
+   43,
+   62
+  ],
+  "pay_registers": [
+   10,
+   74
+  ],
+  "crime": [
+   62,
+   72
+  ],
+  "foreign_firms": [
+   54,
+   57
+  ],
+  "sales": [
+   25,
+   27
+  ],
+  "research": [
+   6,
+   12
+  ],
+  "deduction": [
+   0,
+   6
+  ],
+  "bank_accounts": [
+   0,
+   9
+  ]
+ },
+ "tests_health": {
+  "patients": [
+   8,
+   38
+  ],
+  "sssy": [
+   51,
+   111
+  ]
+ },
+ "loads": {
+  "todays_names": 460,
+  "satisfied": 679,
+  "statements": 1776,
+  "papers": 78
+ }
+}

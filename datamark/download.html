@@ -17,7 +17,7 @@
     <meta property="og:url" content="https://zhurt0.github.io/beautiful-danish-data/datamark/download.html">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="../css/styles.css?v=ac9809ad">
+    <link rel="stylesheet" href="../css/styles.css?v=c259f3aa">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 </head>
 <body class="dm">
@@ -61,11 +61,35 @@
     </section>
     <section class="section" id="new">
         <div class="container">
-            <h2 class="section-title">New in 1.1</h2>
-            <p class="blurb">This is version 1.1.0, released on 28 December 2026. Three registers are new: causes of death (<code>DODSAASG</code>), children and their parents (<code>FTBARN</code>) and origin (<code>IEPE</code>). Ten job variables, such as work experience and year of hiring, stand at the end of <code>IDAN</code>, <code>IDAP</code> and <code>RAS</code>, and 25 income variables, such as kinds of pensions and benefits, at the end of <code>IND</code>. No value of 1.0 changed.</p>
-            <p class="blurb">The new variables have the right names, types and links, but their levels are rough: of 141 tests against published numbers 25 pass, and for the causes of death 42 of 45. Use them to write code, not to learn about Denmark.</p>
+            <h2 class="section-title">New in 1.2</h2>
+            <p class="blurb"><b>Datamark 1.2 is not released yet. These pages describe it; the downloads are still those of 1.1.0.</b></p>
+            <p class="blurb">51 registers are new; <a href="files.html#files">The files</a> says what each one holds. New columns: <code>ADRESSE_ID</code> in <code>BEF</code>; <code>OMFANG</code> <code>DSPSUM</code> in <code>IND</code>; <code>SIG_INRMARK</code> in <code>KRSI</code>; <code>HFINSTNR</code> <code>ALMINSTNR</code> <code>ERHINSTNR</code> in <code>UDDA</code>. No value of 1.1 changed.</p>
+            <div class="table-wrap">
+            <table class="sb-fit">
+                <thead><tr><th>Group</th><th>New registers</th></tr></thead>
+                <tbody><tr><td>Population</td><td><code>BEFADR</code> <code>BEFBOP</code> <code>FLYT</code> <code>FTDB</code> <code>DAGI</code> <code>BUA</code></td></tr>
+<tr><td>Income</td><td><code>FAIK</code> <code>INDSLUT</code></td></tr>
+<tr><td>Pay statistics</td><td><code>LON</code> <code>LONN</code> <code>FIDA</code> <code>DREAM</code></td></tr>
+<tr><td>Education</td><td><code>UDG</code> <code>UDGK</code> <code>VEUV</code></td></tr>
+<tr><td>Wealth</td><td><code>INPI</code> <code>DMRB</code> <code>FORMBIL</code> <code>BOL</code> <code>EJER</code> <code>EJVK</code> <code>EJSA</code> <code>FORMEJER</code> <code>FORMAND</code></td></tr>
+<tr><td>Health</td><td><code>LPR_ADM</code> <code>LPR_DIAG</code> <code>LPR_BES</code> <code>SYIN</code> <code>SYHB</code> <code>PSYK_ADM</code> <code>PSYK_DIAG</code> <code>PSYK_PERS</code> <code>MFR</code> <code>MFR_NYFOEDTE</code></td></tr>
+<tr><td>Health insurance</td><td><code>SSSY</code></td></tr>
+<tr><td>Bank accounts</td><td><code>RAW_URTE_PERS</code> <code>RAW_IRTE_PERS</code></td></tr>
+<tr><td>Crime</td><td><code>KROF</code> <code>KRIN</code></td></tr>
+<tr><td>Trade</td><td><code>UHDI</code> <code>UH_VARER</code> <code>FIRE</code> <code>FIKS</code> <code>MOMS</code> <code>FATI</code> <code>IFATS</code> <code>OFATS</code> <code>VARS</code> <code>VARK</code> <code>FUI</code> <code>FUI_FORSK</code></td></tr>
+</tbody>
+            </table>
+            </div>
+            <p class="blurb">The names, codes, keys and dates follow the documentation where there is any; some are read from papers' code or not verified, and <a href="files.html#files">The files</a> says which. Many published levels are missed: 535 of 1,514 tests against published numbers pass, and 59 of 149 for hospitals and health insurance. So use 1.2 to write code, not to learn numbers. Wealth around the purchase of a home cannot be studied, and no paper's code runs from start to end.</p>
             <h3 class="sb-h3">Tools and education tables</h3>
             <p class="blurb">Two more downloads hold no people and serve both versions. The <a href="https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.1.0/datamark-v1.1.0-tools.zip">tools</a> (19 KB) stack the yearly files in Stata and R, read the CSV files into SAS, and list the names that older code uses. The SAS programs have not been run in SAS. The <a href="https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.1.0/datamark-v1.1.0-education-tables.zip">education tables</a> (5.7 MB) give title, level, field and months of schooling for every Danish education code, as Stata and CSV files (source: Statistics Denmark, own processing).</p>
+        </div>
+    </section>
+    <section class="section" id="new-1-1">
+        <div class="container">
+            <h2 class="section-title">New in 1.1</h2>
+            <p class="blurb">Version 1.1.0, released on 28 December 2026, is still the one to download. Three registers were new in it: causes of death (<code>DODSAASG</code>), children and their parents (<code>FTBARN</code>) and origin (<code>IEPE</code>). Ten job variables, such as work experience and year of hiring, stand at the end of <code>IDAN</code>, <code>IDAP</code> and <code>RAS</code>, and 25 income variables, such as kinds of pensions and benefits, at the end of <code>IND</code>. No value of 1.0 changed.</p>
+            <p class="blurb">The new variables have the right names, types and links, but their levels are rough: of 141 tests against published numbers 25 pass, and for the causes of death 42 of 45. Use them to write code, not to learn about Denmark.</p>
         </div>
     </section>
     </div>

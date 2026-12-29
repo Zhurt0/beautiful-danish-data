@@ -54,19 +54,27 @@ def as_dates(path, names, which):
     open(path, "wb").write(raw)
 
 
-def frame(path):
+def kind(reg, c):
+    """How a variable is stored: by its name, unless this register has it another way (SKALA is a text in UDGK)."""
+    return S.get("types_in", {}).get(f"{reg}.{c}") or TYPES[c]
+
+
+def frame(path, reg):
     """The CSV as a data frame, and the names of its date variables that are written as numbers of days."""
     early = set()
+    number = S.get("number_in", {}).get(os.path.basename(path)[:-4], [])     # text in the other years and a number in this file
     df = pd.read_csv(path, dtype=str, keep_default_na=False)
     for c in df.columns:
-        k = TYPES[c]
+        k = "number" if c in number else kind(reg, c)
         if k == "text":
             df[c] = df[c].astype(str)
-        elif k == "date" and (df[c].str[:4].where(df[c] != "", "9999") < "1700").any():
-            # a date before 1678 does not fit pandas' dates (ANM_SLUTDATO has 1599-12-31): days since 1 January 1960,
+        elif k == "date" and not df[c].str[:4].where(df[c] != "", "2000").between("1700", "2200").all():
+            # a date before 1678 or after 2261 does not fit pandas' dates (ANM_SLUTDATO has 1599-12-31, BOP_VTIL 9999-12-31): days since 1 January 1960,
             # as Stata counts them, and export() gives the variable its %td format in the file afterwards
             df[c] = df[c].map(lambda v: (_dt.date.fromisoformat(v) - _dt.date(1960, 1, 1)).days if v else None).astype("float64")
             early.add(c.lower())
+        elif k == "datetime":
+            df[c] = pd.to_datetime(df[c].where(df[c] != "", None), format="%Y-%m-%dT%H:%M:%S")
         elif k == "date":
             df[c] = pd.to_datetime(df[c].where(df[c] != "", None), format="%Y-%m-%d")
         else:
@@ -90,10 +98,10 @@ def export(job):
     """One register file: CSV in, .dta out, read back and compared. Runs in a worker; returns the names of the two files and the SHA-256 of the CSV."""
     src, out, f = job
     name = f[:-4]
-    df, early = frame(os.path.join(src, f))
-    n_rows, cols = len(df), list(df.columns)
-    dates = {c.lower(): "td" for c in cols if TYPES[c] == "date" and c.lower() not in early}
     reg = re.match(r"[A-Z_]+", name).group(0)
+    df, early = frame(os.path.join(src, f), reg)
+    n_rows, cols = len(df), list(df.columns)
+    dates = {c.lower(): "td" for c in cols if kind(reg, c) == "date" and c.lower() not in early} | {c.lower(): "tc" for c in cols if kind(reg, c) == "datetime"}
     labels = {c.lower(): LABEL[(reg, c)][:80] for c in cols}
     df.columns = [c.lower() for c in cols]
     target = os.path.join(out, stata_name(name) + ".dta")
@@ -169,8 +177,11 @@ def main():
     done.append("kom.dta")
     # the level of each education code (merge on hfaudd), and the list of all variables with what the sandbox puts in them
     for name, numbers, labels in (("hfaudd_levels", ("hfaudd",), {"hfaudd": "Code of the education", "title": "Name of the education", "level": "Level", "level_name": "Name of the level"}),
-                                  ("variables", ("last_year",), {"register": "Register", "variable": "Variable (lower case in the Stata files)", "stored_as": "Text, number or date", "label_dst": "Statistics Denmark's label",
-                                                                 "in_the_sandbox": "What the sandbox puts there", "last_year": "Last year in the files, if it ends early"})):
+                                  ("variables", ("last_year",), {"register": "Register", "variable": "Variable (lower case in the Stata files)", "stored_as": "Text, number, date, or date and time", "label_dst": "Statistics Denmark's label",
+                                                                 "in_the_sandbox": "What the sandbox puts there", "last_year": "Last year in the files, if it ends early"}),
+                                  ("diag99_icd10", (), {"first_code": "First code of the range", "last_code": "Last code of the range", "diag99": "Group (diag99 in syin, pdomd in syhb)", "name_dst": "Statistics Denmark's name of the group"})):
+        if not os.path.exists(os.path.join(src, name + ".csv")) and name == "diag99_icd10":     # a build without the patient register
+            continue
         d = pd.read_csv(os.path.join(src, name + ".csv"), dtype=str, keep_default_na=False)
         read[name + ".csv"] = sha256(os.path.join(src, name + ".csv"))
         d.columns = [c.lower() for c in d.columns]
@@ -192,10 +203,48 @@ From version 0.10 udfk2026.dta (school grades, one file for all school years; th
 From version 0.11 pensform2014.dta to pensform2025.dta (pension wealth, one row per scheme; the real register starts in 2014).
 From version 1.1 dodsaasg2022.dta (causes of death, one file for all years; it ends with the deaths of 2022, like the real one),
 ftbarn2025.dta (children and their parents) and iepe2025.dta (origin), one file each, copied from bef.
+From version 1.2 the patient register, 2008 to 2018: lpr_adm2008.dta (contacts), lpr_diag2008.dta (diagnoses) and
+lpr_bes2008.dta (visits), joined on recnum, and syin2008.dta (admissions) and syhb2008.dta (inpatients) computed from them.
+A stay in hospital here changes nobody's pay, work or medicine. diag99_icd10.dta has the 101 groups of diagnoses.
+Also from version 1.2 the health insurance register, sssy2008.dta to sssy2025.dta: services of general practitioners, specialists,
+dentists, physiotherapists, psychologists and others. Who uses care does not depend on income, work or education here.
+From version 1.2 the homes: adresse_id in bef, befbop2025.dta (who lived at which address from when to when) and befadr2026.dta (the
+addresses), one file each; flyt2008.dta to flyt2025.dta (moves); bol2008.dta (the housing census, which ends in 2008). To bring bol to
+people: bef (adresse_id) to befadr (kom, bopikom) to bol. An address or a stay that still lasts ends on 31dec9999.
+From version 1.2 faik2008.dta to faik2025.dta (income of families; merge on familie_id; famhoejstudda is text, and a number in
+faik2015), ftdb2012.dta (the closed fertility database, one file), dagi2008.dta to dagi2014.dta (children in day care on 1 October)
+and bua2015.dta (children placed in care, one file of spells). The last two follow the child's age and not the parents.
+From version 1.2 ejer2008.dta to ejer2023.dta (who owns which home on 1 October), ejvk2008.dta to ejvk2023.dta (public valuation of these
+homes), ejsa2024.dta (sales since 2009, one file), formejer2008.dta to formejer2025.dta (real estate in people's wealth; adds up to koejd in
+ind) and formand2008.dta to formand2025.dta (shares in co-operative homes). ejer and koejd disagree about who owns: do not join them.
+And udg2026.dta (averages of upper secondary school), udgk2026.dta (its single subjects; skala is a text there and a number in udg)
+and veuv2025.dta (courses for adults), one file each for all years. A course here changes nobody's pay or work, and does not follow schooling.
+And psyk_adm2019.dta (contacts with psychiatric wards that ended from 2008 to 2018), psyk_diag2019.dta (their diagnoses) and
+psyk_pers2019.dta (days of visits), one file each, joined on recnum; mfr2008.dta to mfr2018.dta (births, one file a year) and
+mfr_nyfoedte2025.dta (births from 2019). A contact changes nobody's pay, work or medicine; weight at birth follows nothing about the parents.
+And lon2008.dta to lon2010.dta and lonn2009.dta to lonn2024.dta (the pay statistics: one row per job, the same jobs in both in 2009 and 2010),
+fida2008.dta to fida2024.dta (the key from person to firm, with dates) and dream2025.dta (industry, municipality and degree of work of every
+month, one row per person; the weekly benefits y_... are not there). Wages and hours are those of idan.
+Also from version 1.2 what the firms of firm do: uhdi2008.dta and uhdi2009.dta, and by month uh_varer2010.dta to uh_varer2024.dta
+(foreign trade in goods), fire2008.dta to fire2021.dta (accounts), fiks2008.dta to fiks2022.dta and moms2008.dta, moms2009.dta
+(purchases and sales in the VAT returns). Trade changes nobody's pay. The key of fire is cvrnr in 2008 and hoved_cvr_nr from 2009.
+Which of them are owned abroad is in fati2008.dta to fati2020.dta and ifats2009.dta to ifats2021.dta (key hoved_cvr_nr), what they own abroad
+in ofats2009.dta to ofats2024.dta. Also from version 1.2, about people: inpi2008.dta to inpi2025.dta (contributions to pensions; a contribution through an
+employer is a share of the wage), dmrb2008.dta to dmrb2025.dta (their cars, joined on ejer_pnr) and formbil2008.dta to formbil2018.dta (what a family's
+cars are worth, joined on familie_id).
+And krof2008.dta to krof2025.dta (victims of the crimes in kran, joined on journr) and krin2008.dta to krin2025.dta (arrests, custody and prison
+terms). People here go on working and earning while they are in prison: do not study work, pay or health around it. A day of release that the
+real file would not know is 31dec1599.
+Also from version 1.2 vars2008.dta to vars2024.dta and vark2008.dta to vark2024.dta (what manufacturers sell by quarter and good, and buy by year and good,
+in thousands of kroner; uh_varer is in kroner), fui2008.dta and fui_forsk2009.dta to fui_forsk2024.dta (the survey of research: use the weight cw, and take -9999,
+not asked, out before you add up) and indslut2011.dta to indslut2025.dta (the tax deduction for work in the home; hardly any pensioners among its users).
+And raw_urte_pers2008.dta to raw_urte_pers2025.dta (loans) and raw_irte_pers2008.dta to raw_irte_pers2025.dta (deposits): people's bank accounts, one row per
+person, account and entry. They only split the debt, deposits and interest of ind. Do not study interest rates, arrears or changes of bank with them. Add up the
+rows of an account first: a correction is an entry with minus and a new one. That a joint account (code 4) has half its balance on each row is a guess.
 kom.dta lists the municipalities with their region and Statistics Denmark's group of municipalities (komgrp: 1 capital,
 2 metropolitan, 3 provincial, 4 commuter, 5 rural); merge it on kom to split anything into urban and rural.
 Variable names are in lower case. Text, numbers and dates are stored the way published replication code treats them;
-dates are Stata daily dates (%td). Variable labels are Statistics Denmark's. The CSV download has the same content,
+dates are Stata daily dates (%td), and registmp of the bank accounts is a date and time (%tc). Variable labels are Statistics Denmark's. The CSV download has the same content,
 with the official dataset names (BEF200812) and upper-case variable names. variables.dta lists every variable,
 hfaudd_levels.dta the level of each education code (merge it on hfaudd).
 """

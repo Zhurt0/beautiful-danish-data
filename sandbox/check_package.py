@@ -50,9 +50,9 @@ def small(folder, people, version="9.9.9", without=()):
         if note:
             mark()
     def mark():
-        regs = [f for f in names(c, ".csv") if f[:-4] not in ("variables", "kom", "hfaudd_levels")]
+        regs = [f for f in names(c, ".csv") if f not in P.LISTS["csv"]]
         json.dump({"version": version, "seed": 1, "start": people, "n_files": len(regs), "name": "Datamark", "is_planted": False, "plant_note": "Nothing is planted.", "variant": "", "label": "small"}, open(meta, "w"))
-        json.dump({"version": version, "seed": 1, "start": people, "csv": {f: hashlib.sha256(open(os.path.join(c, f), "rb").read()).hexdigest() for f in regs + ["kom.csv", "hfaudd_levels.csv", "variables.csv"]}}, open(os.path.join(s, P.MARK), "w"))
+        json.dump({"version": version, "seed": 1, "start": people, "csv": {f: hashlib.sha256(open(os.path.join(c, f), "rb").read()).hexdigest() for f in regs + sorted(P.LISTS["csv"] & set(names(c)))}}, open(os.path.join(s, P.MARK), "w"))
     regs_ = [r for r in P.GROUP_OF if r not in without]
     for r in regs_:
         put(r, 2008, people, note=False)
@@ -61,6 +61,9 @@ def small(folder, people, version="9.9.9", without=()):
     pd.DataFrame({"kom": ["101"], "name": ["Copenhagen"]}).to_stata(os.path.join(s, "kom.dta"), write_index=False, version=118)
     open(os.path.join(c, "hfaudd_levels.csv"), "w").write("HFAUDD,title\n1009,Grade 9\n")
     pd.DataFrame({"hfaudd": ["1009"], "title": ["Grade 9"]}).to_stata(os.path.join(s, "hfaudd_levels.dta"), write_index=False, version=118)
+    if "SYIN" in regs_:                       # the list that goes with a register
+        open(os.path.join(c, "diag99_icd10.csv"), "w").write("first_code,last_code\nDA00,DA64\n")
+        pd.DataFrame({"first_code": ["DA00"], "last_code": ["DA64"]}).to_stata(os.path.join(s, "diag99_icd10.dta"), write_index=False, version=118)
     pd.read_csv(os.path.join(c, "variables.csv")).to_stata(os.path.join(s, "variables.dta"), write_index=False, version=118)
     open(os.path.join(c, "README.md"), "w").write("made up\n")
     open(os.path.join(c, "._BEF200812.csv"), "w").write("not a CSV")
@@ -145,17 +148,24 @@ def main():
              run(c2, s2, two[1], *v2, "--only-all").returncode, run(c1, s1, two[1], *v1, "--all", "--add").returncode]
     test("--add: two sizes in one manifest, in either order", codes == [0] * 4 and open(os.path.join(two[0], "SHA256SUMS")).read() == open(os.path.join(two[1], "SHA256SUMS")).read())
     m2 = json.load(open(os.path.join(two[0], "manifest.json")))
-    test("... 18 zips of one size and 2 of the other", Counter(z["size"] for z in m2["files"]) == {"1k": 18, "2k": 2})
+    test("... 26 zips of one size and 6 of the other", Counter(z["size"] for z in m2["files"]) == {"1k": 26, "2k": 6})
     test("... and a size packed as one zip gives that zip", [z["group"] for z in P.zips_for(m2, ["IND"], "2k", "csv")] == ["all"])
+    test("... which has all registers but those with a zip of their own", all(("SSSY" in z["registers"]) == (z["group"] == "health-insurance") and ({"RAW_URTE_PERS", "RAW_IRTE_PERS"} & set(z["registers"]) != set()) == (z["group"] == "bank-accounts") for z in m2["files"]) and [z["group"] for z in P.zips_for(m2, ["SSSY"], "2k", "csv")] == ["health-insurance", "all"]
+         and [z["group"] for z in P.zips_for(m2, ["SSSY"], "1k", "csv")] == ["population", "health-insurance"])
     test("... and the one-file registers say what they cover", m2["sizes"]["1k"]["covers"]["DOD"] == {"variable": "DODDATO", "first": "2008-05-05", "last": "2008-05-05"})
-    test("... but not the one whose rows have no date", {r for r, v in P.ONE_FILE.items() if not v} == {"IEPE"} and set(m2["sizes"]["1k"]["covers"]) == {r for r, v in P.ONE_FILE.items() if v} and m2["registers"]["IEPE"]["one_file"])
+    test("... but not the one whose rows have no date", {r for r, v in P.ONE_FILE.items() if not v} == {"IEPE", "PSYK_DIAG", "DREAM"} and set(m2["sizes"]["1k"]["covers"]) == {r for r, v in P.ONE_FILE.items() if v} and m2["registers"]["IEPE"]["one_file"])
     c0, s0, _, m0 = small(os.path.join(made, "old"), 1000, "1.0.0", tuple(P.ADDED))     # a build of 1.0, before the later registers
     r = run(c0, s0, os.path.join(made, "old_out"), "--meta", m0)
     head = json.load(open(os.path.join(made, "old_out", "manifest.json"))) if r.returncode == 0 else {"registers": P.ADDED, "groups": {}}
-    test("a build of 1.0.0 without the registers added since is packed", not set(P.ADDED) & set(head["registers"]) and head["groups"]["health"] == {"what": "Prescriptions and cancer", "registers": ["LMDB", "T_TUMOR"], "requires": ["population"]} and head["groups"]["population"]["registers"] == ["BEF", "DOD"] and "origin" not in head["groups"]["population"]["what"], r.stderr.strip()[-110:])
+    test("a build of 1.0.0 without the registers added since is packed", not set(P.ADDED) & set(head["registers"]) and head["groups"]["health"] == {"what": "Prescriptions and cancer", "registers": ["LMDB", "T_TUMOR"], "requires": ["population"]} and head["groups"]["population"]["registers"] == ["BEF", "DOD"] and "origin" not in head["groups"]["population"]["what"] and not {"earnings", "trade", "health-insurance", "bank-accounts"} & set(head["groups"]), r.stderr.strip()[-110:])
     c0, s0, _, m0 = small(os.path.join(made, "short"), 1000, "1.1.0-dev", tuple(P.ADDED))
     r = run(c0, s0, os.path.join(made, "short_out"), "--meta", m0)
     test("... and a build of 1.1 without them is not", r.returncode != 0 and "no files for DODSAASG, FTBARN, IEPE" in r.stderr, r.stderr.strip()[-110:])
+    later = tuple(r for r, (v, _) in P.ADDED.items() if v > (1, 1))
+    c0, s0, _, m0 = small(os.path.join(made, "one_one"), 1000, "1.1.0", later)     # a build of 1.1, before the patient register
+    r = run(c0, s0, os.path.join(made, "one_one_out"), "--meta", m0)
+    head = json.load(open(os.path.join(made, "one_one_out", "manifest.json"))) if r.returncode == 0 else {"groups": {"health": None}}
+    test("... and one of 1.1.0 without the patient register", head["groups"]["health"] == {"what": "Prescriptions, cancer and causes of death", "registers": ["LMDB", "T_TUMOR", "DODSAASG"], "requires": ["population"]} and head["groups"]["education"]["registers"] == ["UDDA", "UDFK"] and not {"health-insurance", "bank-accounts"} & set(head["groups"]), r.stderr.strip()[-110:])
     c0, s0, _, m0 = small(os.path.join(made, "long"), 1000, "1.0.0")
     r = run(c0, s0, os.path.join(made, "long_out"), "--meta", m0)
     test("... nor a build of 1.0.0 with them", r.returncode != 0 and "came later" in r.stderr, r.stderr.strip()[-110:])

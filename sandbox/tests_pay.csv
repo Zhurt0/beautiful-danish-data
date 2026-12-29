@@ -1,0 +1,75 @@
+id,register,what,source,address,year,expected,lowest,highest,kind,note
+L1-2010,LONN,rows,"DST, list of datasets, number of rows",https://www.dst.dk/extranet/ForskningVariabellister/Oversigt%20over%20registre.html,2010,39947.0,39432.0,40462.0,seen,prototype 42005: miss
+L2-2010-p-NEDRE,LONN,private: hours at or below the published nedre (195.99 kr.),StatBank SLON50,https://www.statbank.dk/SLON50,2010,25.0,24.29,25.71,seen,prototype 21.7: miss
+L2-2010-p-MEDIAN,LONN,private: hours at or below the published median (243.83 kr.),StatBank SLON50,https://www.statbank.dk/SLON50,2010,50.0,49.18,50.82,seen,prototype 45.62: miss
+L2-2010-p-OVRE,LONN,private: hours at or below the published ovre (316.1 kr.),StatBank SLON50,https://www.statbank.dk/SLON50,2010,75.0,74.29,75.71,seen,prototype 74.36: pass
+L2-2010-a-NEDRE,LONN,all: hours at or below the published nedre (204.9 kr.),StatBank SLON50,https://www.statbank.dk/SLON50,2010,25.0,24.41,25.59,seen,prototype 25.12: pass
+L2-2010-a-MEDIAN,LONN,all: hours at or below the published median (250.22 kr.),StatBank SLON50,https://www.statbank.dk/SLON50,2010,50.0,49.32,50.68,seen,prototype 47.81: miss
+L2-2010-a-OVRE,LONN,all: hours at or below the published ovre (310.47 kr.),StatBank SLON50,https://www.statbank.dk/SLON50,2010,75.0,74.41,75.59,seen,prototype 71.65: miss
+L3-2010,LONN,women's share of full-time employees,StatBank SLON50,https://www.statbank.dk/SLON50,2010,50.37,49.74,50.99,seen,prototype 48.77: miss
+L1-2015,LONN,rows,"DST, list of datasets, number of rows",https://www.dst.dk/extranet/ForskningVariabellister/Oversigt%20over%20registre.html,2015,40526.0,40008.0,41045.0,seen,prototype 41066: miss
+L2-2015-p-NEDRE,LONN,private: hours at or below the published nedre (213.34 kr.),StatBank LONS50,https://www.statbank.dk/LONS50,2015,25.0,24.28,25.72,seen,prototype 21.78: miss
+L2-2015-p-MEDIAN,LONN,private: hours at or below the published median (267.85 kr.),StatBank LONS50,https://www.statbank.dk/LONS50,2015,50.0,49.17,50.83,seen,prototype 46.43: miss
+L2-2015-p-OVRE,LONN,private: hours at or below the published ovre (352.42 kr.),StatBank LONS50,https://www.statbank.dk/LONS50,2015,75.0,74.28,75.72,seen,prototype 75.43: pass
+L2-2015-a-NEDRE,LONN,all: hours at or below the published nedre (221.81 kr.),StatBank LONS50,https://www.statbank.dk/LONS50,2015,25.0,24.4,25.6,seen,prototype 24.55: pass
+L2-2015-a-MEDIAN,LONN,all: hours at or below the published median (271.24 kr.),StatBank LONS50,https://www.statbank.dk/LONS50,2015,50.0,49.31,50.69,seen,prototype 46.9: miss
+L2-2015-a-OVRE,LONN,all: hours at or below the published ovre (339.08 kr.),StatBank LONS50,https://www.statbank.dk/LONS50,2015,75.0,74.4,75.6,seen,prototype 70.84: miss
+L3-2015,LONN,women's share of full-time employees,StatBank LONS50,https://www.statbank.dk/LONS50,2015,50.0,49.37,50.63,seen,prototype 47.85: miss
+L1-2020,LONN,rows,"DST, list of datasets, number of rows",https://www.dst.dk/extranet/ForskningVariabellister/Oversigt%20over%20registre.html,2020,45014.0,44467.0,45560.0,seen,prototype 42424: miss
+L2-2020-p-NEDRE,LONN,private: hours at or below the published nedre (233.31 kr.),StatBank LONS50,https://www.statbank.dk/LONS50,2020,25.0,24.29,25.71,seen,prototype 18.96: miss
+L2-2020-p-MEDIAN,LONN,private: hours at or below the published median (295.85 kr.),StatBank LONS50,https://www.statbank.dk/LONS50,2020,50.0,49.18,50.82,seen,prototype 42.96: miss
+L2-2020-p-OVRE,LONN,private: hours at or below the published ovre (391.69 kr.),StatBank LONS50,https://www.statbank.dk/LONS50,2020,75.0,74.29,75.71,seen,prototype 73.79: miss
+L2-2020-a-NEDRE,LONN,all: hours at or below the published nedre (243.33 kr.),StatBank LONS50,https://www.statbank.dk/LONS50,2020,25.0,24.41,25.59,seen,prototype 21.73: miss
+L2-2020-a-MEDIAN,LONN,all: hours at or below the published median (300.09 kr.),StatBank LONS50,https://www.statbank.dk/LONS50,2020,50.0,49.32,50.68,seen,prototype 43.49: miss
+L2-2020-a-OVRE,LONN,all: hours at or below the published ovre (378.11 kr.),StatBank LONS50,https://www.statbank.dk/LONS50,2020,75.0,74.41,75.59,seen,prototype 69.35: miss
+L3-2020,LONN,women's share of full-time employees,StatBank LONS50,https://www.statbank.dk/LONS50,2020,48.95,48.33,49.57,seen,prototype 47.66: miss
+D1-2008,FIDA,rows,"DST, list of datasets, number of rows",https://www.dst.dk/extranet/ForskningVariabellister/Oversigt%20over%20registre.html,2008,102282.0,101458.0,103106.0,seen,prototype 60335: miss
+D1-2015,FIDA,rows,"DST, list of datasets, number of rows",https://www.dst.dk/extranet/ForskningVariabellister/Oversigt%20over%20registre.html,2015,95067.0,94273.0,95862.0,seen,prototype 69780: miss
+D1-2020,FIDA,rows,"DST, list of datasets, number of rows",https://www.dst.dk/extranet/ForskningVariabellister/Oversigt%20over%20registre.html,2020,103096.0,102269.0,103923.0,seen,prototype 71860: miss
+D1-2024,FIDA,rows,"DST, list of datasets, number of rows",https://www.dst.dk/extranet/ForskningVariabellister/Oversigt%20over%20registre.html,2024,102701.0,101875.0,103526.0,seen,prototype 74865: miss
+S-2010-p-NEDRE,LONN,private: hours worked at or below the published nedre of standardised earnings (164.72 kr.),StatBank SLON50,https://www.statbank.dk/SLON50,2010,25,24.29,25.71,new,FORTJ_STAND; band as for FORTJ_PRAE
+S-2010-p-MEDIAN,LONN,private: hours worked at or below the published median of standardised earnings (204.77 kr.),StatBank SLON50,https://www.statbank.dk/SLON50,2010,50,49.18,50.82,new,FORTJ_STAND; band as for FORTJ_PRAE
+S-2010-p-OVRE,LONN,private: hours worked at or below the published ovre of standardised earnings (265.27 kr.),StatBank SLON50,https://www.statbank.dk/SLON50,2010,75,74.29,75.71,new,FORTJ_STAND; band as for FORTJ_PRAE
+S-2010-a-NEDRE,LONN,all: hours worked at or below the published nedre of standardised earnings (170.44 kr.),StatBank SLON50,https://www.statbank.dk/SLON50,2010,25,24.41,25.59,new,FORTJ_STAND; band as for FORTJ_PRAE
+S-2010-a-MEDIAN,LONN,all: hours worked at or below the published median of standardised earnings (207.09 kr.),StatBank SLON50,https://www.statbank.dk/SLON50,2010,50,49.32,50.68,new,FORTJ_STAND; band as for FORTJ_PRAE
+S-2010-a-OVRE,LONN,all: hours worked at or below the published ovre of standardised earnings (256.24 kr.),StatBank SLON50,https://www.statbank.dk/SLON50,2010,75,74.41,75.59,new,FORTJ_STAND; band as for FORTJ_PRAE
+S-2015-p-NEDRE,LONN,private: hours worked at or below the published nedre of standardised earnings (178.12 kr.),StatBank LONS50,https://www.statbank.dk/LONS50,2015,25,24.28,25.72,new,FORTJ_STAND; band as for FORTJ_PRAE
+S-2015-p-MEDIAN,LONN,private: hours worked at or below the published median of standardised earnings (223.47 kr.),StatBank LONS50,https://www.statbank.dk/LONS50,2015,50,49.17,50.83,new,FORTJ_STAND; band as for FORTJ_PRAE
+S-2015-p-OVRE,LONN,private: hours worked at or below the published ovre of standardised earnings (293.99 kr.),StatBank LONS50,https://www.statbank.dk/LONS50,2015,75,74.28,75.72,new,FORTJ_STAND; band as for FORTJ_PRAE
+S-2015-a-NEDRE,LONN,all: hours worked at or below the published nedre of standardised earnings (183.75 kr.),StatBank LONS50,https://www.statbank.dk/LONS50,2015,25,24.4,25.6,new,FORTJ_STAND; band as for FORTJ_PRAE
+S-2015-a-MEDIAN,LONN,all: hours worked at or below the published median of standardised earnings (223.33 kr.),StatBank LONS50,https://www.statbank.dk/LONS50,2015,50,49.31,50.69,new,FORTJ_STAND; band as for FORTJ_PRAE
+S-2015-a-OVRE,LONN,all: hours worked at or below the published ovre of standardised earnings (278.12 kr.),StatBank LONS50,https://www.statbank.dk/LONS50,2015,75,74.4,75.6,new,FORTJ_STAND; band as for FORTJ_PRAE
+S-2020-p-NEDRE,LONN,private: hours worked at or below the published nedre of standardised earnings (193.76 kr.),StatBank LONS50,https://www.statbank.dk/LONS50,2020,25,24.29,25.71,new,FORTJ_STAND; band as for FORTJ_PRAE
+S-2020-p-MEDIAN,LONN,private: hours worked at or below the published median of standardised earnings (245.08 kr.),StatBank LONS50,https://www.statbank.dk/LONS50,2020,50,49.18,50.82,new,FORTJ_STAND; band as for FORTJ_PRAE
+S-2020-p-OVRE,LONN,private: hours worked at or below the published ovre of standardised earnings (324.61 kr.),StatBank LONS50,https://www.statbank.dk/LONS50,2020,75,74.29,75.71,new,FORTJ_STAND; band as for FORTJ_PRAE
+S-2020-a-NEDRE,LONN,all: hours worked at or below the published nedre of standardised earnings (200.6 kr.),StatBank LONS50,https://www.statbank.dk/LONS50,2020,25,24.41,25.59,new,FORTJ_STAND; band as for FORTJ_PRAE
+S-2020-a-MEDIAN,LONN,all: hours worked at or below the published median of standardised earnings (246.07 kr.),StatBank LONS50,https://www.statbank.dk/LONS50,2020,50,49.32,50.68,new,FORTJ_STAND; band as for FORTJ_PRAE
+S-2020-a-OVRE,LONN,all: hours worked at or below the published ovre of standardised earnings (309.62 kr.),StatBank LONS50,https://www.statbank.dk/LONS50,2020,75,74.41,75.59,new,FORTJ_STAND; band as for FORTJ_PRAE
+H-2015-M,LONN,"private: share of full-time employees paid by the hour, men",StatBank LONS50,https://www.statbank.dk/LONS50,2015,34.6,33.36,35.84,new,the draw knows neither sex nor age: at risk
+H-2015-K,LONN,"private: share of full-time employees paid by the hour, women",StatBank LONS50,https://www.statbank.dk/LONS50,2015,18.52,17.14,19.9,new,the draw knows neither sex nor age: at risk
+H-2015-20,LONN,"private: share of full-time employees paid by the hour, ages 20-24",StatBank LONS50,https://www.statbank.dk/LONS50,2015,57.81,53.6,62.01,new,the draw knows neither sex nor age: miss expected
+H-2015-25,LONN,"private: share of full-time employees paid by the hour, ages 25-29",StatBank LONS50,https://www.statbank.dk/LONS50,2015,34.9,31.51,38.28,new,the draw knows neither sex nor age: miss expected
+H-2015-40,LONN,"private: share of full-time employees paid by the hour, ages 40-44",StatBank LONS50,https://www.statbank.dk/LONS50,2015,23.31,20.95,25.67,new,the draw knows neither sex nor age: at risk
+H-2015-60,LONN,"private: share of full-time employees paid by the hour, ages 60-on",StatBank LONS50,https://www.statbank.dk/LONS50,2015,25.89,22.49,29.28,new,the draw knows neither sex nor age: at risk
+H-2020-M,LONN,"private: share of full-time employees paid by the hour, men",StatBank LONS50,https://www.statbank.dk/LONS50,2020,35.76,34.59,36.93,new,the draw knows neither sex nor age: at risk
+H-2020-K,LONN,"private: share of full-time employees paid by the hour, women",StatBank LONS50,https://www.statbank.dk/LONS50,2020,20.39,19.04,21.74,new,the draw knows neither sex nor age: at risk
+H-2020-20,LONN,"private: share of full-time employees paid by the hour, ages 20-24",StatBank LONS50,https://www.statbank.dk/LONS50,2020,61.01,57.19,64.82,new,the draw knows neither sex nor age: miss expected
+H-2020-25,LONN,"private: share of full-time employees paid by the hour, ages 25-29",StatBank LONS50,https://www.statbank.dk/LONS50,2020,32.71,29.8,35.62,new,the draw knows neither sex nor age: miss expected
+H-2020-40,LONN,"private: share of full-time employees paid by the hour, ages 40-44",StatBank LONS50,https://www.statbank.dk/LONS50,2020,24.78,22.3,27.25,new,the draw knows neither sex nor age: at risk
+H-2020-60,LONN,"private: share of full-time employees paid by the hour, ages 60-on",StatBank LONS50,https://www.statbank.dk/LONS50,2020,29.33,26.42,32.25,new,the draw knows neither sex nor age: at risk
+F-2010-K,DREAM,"sum of GRAD, mean of October to December, women",StatBank LBESK60,https://www.statbank.dk/LBESK60,2010,18115,17838,18392,new,"measures the jobs of BFL, not DREAM: at risk"
+F-2010-M,DREAM,"sum of GRAD, mean of October to December, men",StatBank LBESK60,https://www.statbank.dk/LBESK60,2010,20086,19810,20363,new,"measures the jobs of BFL, not DREAM: at risk"
+F-2015-K,DREAM,"sum of GRAD, mean of October to December, women",StatBank LBESK60,https://www.statbank.dk/LBESK60,2015,17592,17315,17868,new,"measures the jobs of BFL, not DREAM: at risk"
+F-2015-M,DREAM,"sum of GRAD, mean of October to December, men",StatBank LBESK60,https://www.statbank.dk/LBESK60,2015,20228,19951,20504,new,"measures the jobs of BFL, not DREAM: at risk"
+F-2020-K,DREAM,"sum of GRAD, mean of October to December, women",StatBank LBESK60,https://www.statbank.dk/LBESK60,2020,18158,17881,18434,new,"measures the jobs of BFL, not DREAM: at risk"
+F-2020-M,DREAM,"sum of GRAD, mean of October to December, men",StatBank LBESK60,https://www.statbank.dk/LBESK60,2020,21065,20788,21342,new,"measures the jobs of BFL, not DREAM: at risk"
+F-2024-K,DREAM,"sum of GRAD, mean of October to December, women",StatBank LBESK60,https://www.statbank.dk/LBESK60,2024,19322,19046,19599,new,"measures the jobs of BFL, not DREAM: at risk"
+F-2024-M,DREAM,"sum of GRAD, mean of October to December, men",StatBank LBESK60,https://www.statbank.dk/LBESK60,2024,22468,22191,22745,new,"measures the jobs of BFL, not DREAM: at risk"
+W-2010-K,DREAM,"people with BRANCHE, mean of October to December, women",StatBank LBESK60,https://www.statbank.dk/LBESK60,2010,22313,22026,22600,new,"measures the jobs of BFL, not DREAM: at risk"
+W-2010-M,DREAM,"people with BRANCHE, mean of October to December, men",StatBank LBESK60,https://www.statbank.dk/LBESK60,2010,23059,22772,23347,new,"measures the jobs of BFL, not DREAM: at risk"
+W-2015-K,DREAM,"people with BRANCHE, mean of October to December, women",StatBank LBESK60,https://www.statbank.dk/LBESK60,2015,21937,21651,22223,new,"measures the jobs of BFL, not DREAM: at risk"
+W-2015-M,DREAM,"people with BRANCHE, mean of October to December, men",StatBank LBESK60,https://www.statbank.dk/LBESK60,2015,23330,23043,23618,new,"measures the jobs of BFL, not DREAM: at risk"
+W-2020-K,DREAM,"people with BRANCHE, mean of October to December, women",StatBank LBESK60,https://www.statbank.dk/LBESK60,2020,22601,22314,22888,new,"measures the jobs of BFL, not DREAM: at risk"
+W-2020-M,DREAM,"people with BRANCHE, mean of October to December, men",StatBank LBESK60,https://www.statbank.dk/LBESK60,2020,24224,23936,24513,new,"measures the jobs of BFL, not DREAM: at risk"
+W-2024-K,DREAM,"people with BRANCHE, mean of October to December, women",StatBank LBESK60,https://www.statbank.dk/LBESK60,2024,24183,23895,24471,new,"measures the jobs of BFL, not DREAM: at risk"
+W-2024-M,DREAM,"people with BRANCHE, mean of October to December, men",StatBank LBESK60,https://www.statbank.dk/LBESK60,2024,25957,25669,26245,new,"measures the jobs of BFL, not DREAM: at risk"

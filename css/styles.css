@@ -740,7 +740,9 @@ html[lang^="zh"] .sb-hero .hero-title { font-family: 'Libre Baskerville', 'Baske
 .sb-regs details.sb-reg[open] { grid-column: 1 / -1; border-color: var(--accent-color); }
 .sb-regs summary { list-style: none; cursor: pointer; color: var(--secondary-color); line-height: 1.45; }
 .sb-regs summary::-webkit-details-marker { display: none; }
-.sb-regs summary code { display: block; width: fit-content; font-size: 0.95rem; font-weight: 700; color: var(--ink); background: var(--mist); border-radius: 6px; padding: 1px 9px; margin: 0 0 8px; }
+.sb-regs summary code { display: inline-block; font-size: 0.95rem; font-weight: 700; color: var(--ink); background: var(--mist); border-radius: 6px; padding: 1px 9px; margin: 0 0 8px; }
+.sb-mark { font-family: var(--sans); font-size: 0.72rem; font-weight: 700; color: var(--accent-color); }
+.sb-what { display: block; }
 .sb-regs summary::after { content: attr(data-label); display: block; margin-top: 8px; font-family: var(--sans); font-size: 0.74rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
 .sb-regs details[open] > summary { margin-bottom: 12px; }
 @media (max-width: 900px) { .sb-regs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

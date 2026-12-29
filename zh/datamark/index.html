@@ -16,7 +16,7 @@
     <meta property="og:title" content="Datamark | 与智能体一起编写，在合成数据上测试，到 DST 运行">
     <meta property="og:description" content="Datamark：100,000 个虚构的人分布在丹麦全部 98 个市镇，文件结构与丹麦统计局的研究用登记数据一致，用来写出第一版代码，之后再在真实数据上运行。">
     <meta property="og:url" content="https://zhurt0.github.io/beautiful-danish-data/zh/datamark/">
-    <link rel="stylesheet" href="../../css/styles.css?v=ac9809ad">
+    <link rel="stylesheet" href="../../css/styles.css?v=c259f3aa">
 </head>
 <body class="dm">
     <header class="dm-head">
@@ -38,7 +38,8 @@
             <div class="hero-text intro">
                 <h2 class="hero-title sb-name" translate="no"><em>Data</em>mark</h2>
                 <p class="sb-sub">与智能体一起编写，在合成数据上测试，到 DST 运行。</p>
-                <p class="hero-lead"><b>先用合成的丹麦登记数据编写和测试 Stata 代码，再把代码带到丹麦统计局</b>——可以自己写，也可以和 AI 编程智能体一起写。真实的登记库只能在丹麦统计局的研究服务器上打开，所以 Datamark 虚构了 100,000 个人，按丹麦真实人口的比例分布在全部 98 个市镇，从 2008 年生活到 2025 年，写成文件，数据集名称、变量名和代码都是真实的。</p>
+                <p class="hero-lead"><b>先用合成的丹麦登记数据编写和测试 Stata 代码，再把代码带到丹麦统计局</b>——可以自己写，也可以和 AI 编程智能体一起写。真实的登记库只能在丹麦统计局的研究服务器上打开，所以 Datamark 虚构了 100,000 个人，按丹麦真实人口的比例分布在全部 98 个市镇，从 2008 年生活到 2025 年，写成 74 个登记库，数据集名称、变量名和代码都是真实的。</p>
+                <p class="blurb"><b>Datamark 1.2 尚未发布。这些页面介绍的是它；下载仍是 1.1.0 版。</b></p>
                 <p class="dm-get"><a class="dm-get-btn" href="https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.1.0/datamark-v1.1.0-100k-all-stata.zip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg><span><b>下载 Datamark 1.1</b><small translate="no">Stata &middot; 731 MB</small></span></a>
                 <a class="dm-get-more" href="download.html">CSV 版和更小的文件</a></p>
             </div>
@@ -182,7 +183,7 @@
     <section class="section" id="designs">
         <div class="container">
             <h2 class="section-title">三个研究设计，其中一个效应是植入的</h2>
-            <p class="blurb">我们在 Datamark 1.1 上运行了三个来自已发表论文的研究设计。第一个应当找到植入的效应。另外两个没有植入任何效应：它们显示的是偶然，或者是人口生成方式的副作用。图中文字为英文。</p>
+            <p class="blurb">我们在 Datamark 1.2 上运行了三个来自已发表论文的研究设计。第一个应当找到植入的效应。另外两个没有植入任何效应：它们显示的是偶然，或者是人口生成方式的副作用。图中文字为英文。</p>
             <div class="sb-bench">
                 <figure><a href="../../files/sandbox/benchmark-child-penalty.png"><img src="../../files/sandbox/benchmark-child-penalty.png" width="1170" height="754" loading="lazy" alt="第一个孩子出生前后父母的劳动收入"></a><figcaption>第一个孩子。植入的效应，依据 Kleven、Landais 和 Søgaard（2019）。十年后父亲与母亲之间的差距是 19.7%（标准误 2.2）。</figcaption></figure>
                 <figure><a href="../../files/sandbox/benchmark-firm-movers.png"><img src="../../files/sandbox/benchmark-firm-movers.png" width="1170" height="754" loading="lazy" alt="更换工作场所者的工资，按离开和加入的工作场所的工资水平分组"></a><figcaption>换工作场所。没有植入。从工资最低的四分之一工作场所换到最高的四分之一，小时工资上升 5.0%；反过来换，同样上升 5.0%：在这里，换工作的方向对工资没有影响。</figcaption></figure>

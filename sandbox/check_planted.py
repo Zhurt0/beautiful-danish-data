@@ -160,7 +160,7 @@ def test_6b(scratch, seed, doc, reuse=False, keep=False):
     else:
         used = [e for e in json.load(open(os.path.join(town, "sandbox", "planted.json")))["effects"] if e["parameter"] == "kappa"][0]["value"]
         n, p = md5s(N), md5s(P)
-        bef = [f for f in n if f.startswith("BEF")]
+        bef = [f for f in n if f.startswith("BEF2")]
         keys = [f for f in os.listdir(os.path.join(town, "files", "sandbox")) if f.endswith("-answer-key.csv") and not f.startswith(".")]
         # the pair must be a pair: same people and births, one town without the effect, one with this kappa and one answer key
         pair_ok = used == kappa and all(n[f] == p.get(f) for f in bef) and "planted_child_penalty.csv" in p and "planted_child_penalty.csv" not in n and len(keys) == 1
@@ -293,7 +293,7 @@ def main():
         for c in range(len(h0)):
             if {shape(r[c]) for r in r0} != {shape(r[c]) for r in r1}:
                 type_bad.append((f, h0[c], sorted({shape(r[c]) for r in r0}), sorted({shape(r[c]) for r in r1})))
-    pnr_bad = [f for f in null if f.startswith(("BEF", "IND")) and (null[f] != plant[f]) and [r[0] for r in ind[f][1]] != [r[0] for r in ind[f][3]]]
+    pnr_bad = [f for f in null if f.startswith(("BEF2", "IND")) and (null[f] != plant[f]) and [r[0] for r in ind[f][1]] != [r[0] for r in ind[f][3]]]
     cn = json.load(open(os.path.join(os.path.dirname(os.path.dirname(N)), "data", "sandbox.json")))
     cp = json.load(open(os.path.join(os.path.dirname(os.path.dirname(P)), "data", "sandbox.json")))
     conf_ok = cn["conformance"] == cp["conformance"] and cn["types"] == cp["types"] and null["variables.csv"] == plant["variables.csv"]
@@ -329,7 +329,7 @@ def main():
     sex = {}
     kids = defaultdict(list)
     for f in null:
-        if f.startswith("BEF"):
+        if f.startswith("BEF2"):
             head, bef = table(os.path.join(N, f))
             for r in bef:
                 sex[r[0]] = r[head.index("KOEN")]
@@ -642,7 +642,7 @@ def structure_100k(N, P, doc):
     key = pd.read_csv(os.path.join(town, "files", "sandbox", truth["key_file"]), dtype={"PNR": str})
     sexes = {}
     for f in n:
-        if f.startswith("BEF"):
+        if f.startswith("BEF2"):
             sexes.update(pd.read_csv(os.path.join(N, f), dtype=str, usecols=["PNR", "KOEN"]).set_index("PNR").KOEN.to_dict())
     rows_ok = bool((key.PNR.map(sexes) == "2").all() and (key.CHILDREN >= 1).all() and all(wages[str(y)].get(q) == w for q, y, w in zip(key.PNR, key.YEAR, key.LOENMV_13)))
     t10, (b0, b1) = e["sample"]["event_time"], e["sample"]["first_births"]
@@ -702,7 +702,7 @@ def T_on_seed(scratch, seed, doc, reuse=False, keep=False, judgment=False):
         used = [e for e in json.load(open(os.path.join(town, "sandbox", "planted.json")))["effects"] if e["parameter"] == "kappa"][0]["value"]
         about = json.load(open(os.path.join(town, "data", "sandbox.json")))
         n, p = md5s(N), md5s(P)
-        bef = [f for f in n if f.startswith("BEF")]
+        bef = [f for f in n if f.startswith("BEF2")]
         assert json.load(open(os.path.join(town, "sandbox", "planted.json"))) == doc, "the planted population in the scratch folder was built with another planted.json than the one given"
         assert used == kappa and about["start"] == PEOPLE and all(n[f] == p.get(f) for f in bef) and "planted_child_penalty.csv" in p and "planted_child_penalty.csv" not in n, "not a null and a planted population of this seed, size and kappa"
         if seed == REG["published_seed"] and REGISTERED_SIZE:

@@ -1,0 +1,565 @@
+id,what,source,address,year,expected,lowest,highest,note,scored
+F2014K1824,"people with a co-operative home, women 1824",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2014,256.4,207.4,305.4,,yes
+F2014M1824,"people with a co-operative home, men 1824",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2014,186.5,144.3,228.7,,yes
+F2014K2529,"people with a co-operative home, women 2529",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2014,318.1,265.1,371.1,,yes
+F2014M2529,"people with a co-operative home, men 2529",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2014,288.1,237.3,338.9,,yes
+F2014K3034,"people with a co-operative home, women 3034",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2014,268.1,219.1,317.2,,yes
+F2014M3034,"people with a co-operative home, men 3034",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2014,272.1,222.7,321.5,,yes
+F2014K3539,"people with a co-operative home, women 3539",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2014,235.4,188.8,282.0,,yes
+F2014M3539,"people with a co-operative home, men 3539",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2014,239.1,192.2,286.0,,yes
+F2014K4044,"people with a co-operative home, women 4044",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2014,208.7,164.5,252.9,,yes
+F2014M4044,"people with a co-operative home, men 4044",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2014,214.1,169.3,258.8,,yes
+F2014K4549,"people with a co-operative home, women 4549",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2014,197.5,154.4,240.7,,yes
+F2014M4549,"people with a co-operative home, men 4549",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2014,194.4,151.5,237.2,,yes
+F2014K5054,"people with a co-operative home, women 5054",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2014,180.4,139.1,221.7,,yes
+F2014M5054,"people with a co-operative home, men 5054",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2014,166.2,126.5,205.9,,yes
+F2014K5559,"people with a co-operative home, women 5559",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2014,172.7,132.3,213.0,,yes
+F2014M5559,"people with a co-operative home, men 5559",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2014,145.8,108.6,183.0,,yes
+F2014K6064,"people with a co-operative home, women 6064",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2014,188.5,146.5,230.5,,yes
+F2014M6064,"people with a co-operative home, men 6064",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2014,142.0,105.3,178.7,,yes
+F2014K6569,"people with a co-operative home, women 6569",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2014,226.8,181.0,272.6,,yes
+F2014M6569,"people with a co-operative home, men 6569",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2014,159.6,120.8,198.4,,yes
+F2014K7074,"people with a co-operative home, women 7074",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2014,212.3,168.3,256.4,,yes
+F2014M7074,"people with a co-operative home, men 7074",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2014,142.5,106.0,179.0,,yes
+F2014K7579,"people with a co-operative home, women 7579",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2014,179.8,139.7,219.9,,yes
+F2014M7579,"people with a co-operative home, men 7579",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2014,109.9,78.1,141.7,,yes
+F2014K8084,"people with a co-operative home, women 8084",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2014,139.2,104.0,174.3,,yes
+F2014M8084,"people with a co-operative home, men 8084",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2014,75.4,49.2,101.6,,yes
+F2014K8589,"people with a co-operative home, women 8589",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2014,86.8,58.9,114.6,,yes
+F2014M8589,"people with a co-operative home, men 8589",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2014,39.6,20.6,58.6,,yes
+F2014K9099,"people with a co-operative home, women 9099",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2014,40.7,21.4,60.0,,yes
+F2014M9099,"people with a co-operative home, men 9099",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2014,14.2,2.8,25.6,,yes
+F2015K1824,"people with a co-operative home, women 1824",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2015,256.9,207.9,306.0,,yes
+F2015M1824,"people with a co-operative home, men 1824",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2015,188.2,145.8,230.6,,yes
+F2015K2529,"people with a co-operative home, women 2529",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2015,321.4,268.1,374.7,,yes
+F2015M2529,"people with a co-operative home, men 2529",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2015,288.8,237.9,339.8,,yes
+F2015K3034,"people with a co-operative home, women 3034",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2015,264.1,215.4,312.8,,yes
+F2015M3034,"people with a co-operative home, men 3034",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2015,263.6,214.9,312.3,,yes
+F2015K3539,"people with a co-operative home, women 3539",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2015,225.6,180.0,271.2,,yes
+F2015M3539,"people with a co-operative home, men 3539",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2015,226.2,180.6,271.9,,yes
+F2015K4044,"people with a co-operative home, women 4044",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2015,214.6,169.8,259.3,,yes
+F2015M4044,"people with a co-operative home, men 4044",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2015,216.9,171.9,261.9,,yes
+F2015K4549,"people with a co-operative home, women 4549",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2015,194.7,151.9,237.5,,yes
+F2015M4549,"people with a co-operative home, men 4549",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2015,190.1,147.8,232.5,,yes
+F2015K5054,"people with a co-operative home, women 5054",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2015,190.8,148.4,233.2,,yes
+F2015M5054,"people with a co-operative home, men 5054",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2015,176.4,135.6,217.3,,yes
+F2015K5559,"people with a co-operative home, women 5559",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2015,174.9,134.3,215.4,,yes
+F2015M5559,"people with a co-operative home, men 5559",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2015,147.5,110.1,185.0,,yes
+F2015K6064,"people with a co-operative home, women 6064",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2015,188.4,146.5,230.4,,yes
+F2015M6064,"people with a co-operative home, men 6064",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2015,145.4,108.3,182.5,,yes
+F2015K6569,"people with a co-operative home, women 6569",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2015,218.9,173.8,263.9,,yes
+F2015M6569,"people with a co-operative home, men 6569",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2015,155.7,117.4,194.1,,yes
+F2015K7074,"people with a co-operative home, women 7074",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2015,221.8,176.8,266.9,,yes
+F2015M7074,"people with a co-operative home, men 7074",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2015,148.7,111.3,186.0,,yes
+F2015K7579,"people with a co-operative home, women 7579",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2015,182.3,141.8,222.7,,yes
+F2015M7579,"people with a co-operative home, men 7579",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2015,111.9,79.7,144.0,,yes
+F2015K8084,"people with a co-operative home, women 8084",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2015,140.2,105.0,175.5,,yes
+F2015M8084,"people with a co-operative home, men 8084",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2015,76.7,50.2,103.2,,yes
+F2015K8589,"people with a co-operative home, women 8589",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2015,85.8,58.1,113.5,,yes
+F2015M8589,"people with a co-operative home, men 8589",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2015,39.6,20.6,58.6,,yes
+F2015K9099,"people with a co-operative home, women 9099",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2015,40.9,21.6,60.3,,yes
+F2015M9099,"people with a co-operative home, men 9099",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2015,15.6,3.6,27.6,,yes
+F2016K1824,"people with a co-operative home, women 1824",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2016,248.9,200.6,297.3,,yes
+F2016M1824,"people with a co-operative home, men 1824",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2016,185.7,143.5,227.8,,yes
+F2016K2529,"people with a co-operative home, women 2529",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2016,324.8,271.3,378.4,,yes
+F2016M2529,"people with a co-operative home, men 2529",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2016,288.5,237.5,339.4,,yes
+F2016K3034,"people with a co-operative home, women 3034",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2016,261.4,212.9,309.9,,yes
+F2016M3034,"people with a co-operative home, men 3034",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2016,260.3,211.9,308.8,,yes
+F2016K3539,"people with a co-operative home, women 3539",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2016,217.7,172.9,262.6,,yes
+F2016M3539,"people with a co-operative home, men 3539",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2016,215.0,170.5,259.6,,yes
+F2016K4044,"people with a co-operative home, women 4044",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2016,209.6,165.3,253.8,,yes
+F2016M4044,"people with a co-operative home, men 4044",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2016,211.2,166.7,255.6,,yes
+F2016K4549,"people with a co-operative home, women 4549",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2016,192.3,149.8,234.9,,yes
+F2016M4549,"people with a co-operative home, men 4549",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2016,186.6,144.7,228.6,,yes
+F2016K5054,"people with a co-operative home, women 5054",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2016,198.9,155.6,242.2,,yes
+F2016M5054,"people with a co-operative home, men 5054",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2016,183.4,141.7,225.1,,yes
+F2016K5559,"people with a co-operative home, women 5559",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2016,175.8,135.1,216.5,,yes
+F2016M5559,"people with a co-operative home, men 5559",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2016,149.1,111.4,186.7,,yes
+F2016K6064,"people with a co-operative home, women 6064",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2016,189.2,147.1,231.2,,yes
+F2016M6064,"people with a co-operative home, men 6064",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2016,144.8,107.7,181.9,,yes
+F2016K6569,"people with a co-operative home, women 6569",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2016,210.4,166.3,254.6,,yes
+F2016M6569,"people with a co-operative home, men 6569",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2016,149.4,111.8,187.0,,yes
+F2016K7074,"people with a co-operative home, women 7074",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2016,230.5,184.5,276.5,,yes
+F2016M7074,"people with a co-operative home, men 7074",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2016,154.7,116.6,192.8,,yes
+F2016K7579,"people with a co-operative home, women 7579",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2016,184.7,143.9,225.4,,yes
+F2016M7579,"people with a co-operative home, men 7579",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2016,115.8,83.1,148.6,,yes
+F2016K8084,"people with a co-operative home, women 8084",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2016,140.5,105.2,175.9,,yes
+F2016M8084,"people with a co-operative home, men 8084",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2016,79.7,52.7,106.7,,yes
+F2016K8589,"people with a co-operative home, women 8589",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2016,85.8,58.1,113.5,,yes
+F2016M8589,"people with a co-operative home, men 8589",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2016,38.3,19.7,57.0,,yes
+F2016K9099,"people with a co-operative home, women 9099",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2016,44.3,24.2,64.4,,yes
+F2016M9099,"people with a co-operative home, men 9099",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2016,15.8,3.8,27.9,,yes
+F2017K1824,"people with a co-operative home, women 1824",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2017,233.9,187.0,280.8,,yes
+F2017M1824,"people with a co-operative home, men 1824",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2017,173.8,133.0,214.6,,yes
+F2017K2529,"people with a co-operative home, women 2529",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2017,322.7,269.2,376.2,,yes
+F2017M2529,"people with a co-operative home, men 2529",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2017,285.6,234.8,336.4,,yes
+F2017K3034,"people with a co-operative home, women 3034",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2017,257.7,209.5,305.9,,yes
+F2017M3034,"people with a co-operative home, men 3034",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2017,252.9,205.1,300.8,,yes
+F2017K3539,"people with a co-operative home, women 3539",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2017,208.0,164.2,251.8,,yes
+F2017M3539,"people with a co-operative home, men 3539",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2017,207.1,163.3,250.8,,yes
+F2017K4044,"people with a co-operative home, women 4044",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2017,203.2,159.6,246.7,,yes
+F2017M4044,"people with a co-operative home, men 4044",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2017,201.6,158.2,245.0,,yes
+F2017K4549,"people with a co-operative home, women 4549",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2017,190.2,147.9,232.5,,yes
+F2017M4549,"people with a co-operative home, men 4549",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2017,186.1,144.3,228.0,,yes
+F2017K5054,"people with a co-operative home, women 5054",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2017,203.5,159.7,247.3,,yes
+F2017M5054,"people with a co-operative home, men 5054",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2017,188.7,146.4,231.0,,yes
+F2017K5559,"people with a co-operative home, women 5559",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2017,179.8,138.7,221.0,,yes
+F2017M5559,"people with a co-operative home, men 5559",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2017,152.3,114.3,190.4,,yes
+F2017K6064,"people with a co-operative home, women 6064",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2017,187.9,146.0,229.9,,yes
+F2017M6064,"people with a co-operative home, men 6064",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2017,145.4,108.2,182.5,,yes
+F2017K6569,"people with a co-operative home, women 6569",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2017,200.9,157.7,244.0,,yes
+F2017M6569,"people with a co-operative home, men 6569",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2017,144.8,107.8,181.8,,yes
+F2017K7074,"people with a co-operative home, women 7074",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2017,232.6,186.4,278.9,,yes
+F2017M7074,"people with a co-operative home, men 7074",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2017,156.0,117.8,194.3,,yes
+F2017K7579,"people with a co-operative home, women 7579",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2017,190.6,149.2,232.1,,yes
+F2017M7579,"people with a co-operative home, men 7579",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2017,119.0,85.7,152.2,,yes
+F2017K8084,"people with a co-operative home, women 8084",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2017,140.5,105.1,175.9,,yes
+F2017M8084,"people with a co-operative home, men 8084",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2017,82.4,54.9,109.8,,yes
+F2017K8589,"people with a co-operative home, women 8589",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2017,91.3,62.8,119.9,,yes
+F2017M8589,"people with a co-operative home, men 8589",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2017,38.7,19.9,57.5,,yes
+F2017K9099,"people with a co-operative home, women 9099",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2017,43.4,23.5,63.3,,yes
+F2017M9099,"people with a co-operative home, men 9099",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2017,15.8,3.8,27.8,,yes
+F2018K1824,"people with a co-operative home, women 1824",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2018,215.6,170.5,260.8,,yes
+F2018M1824,"people with a co-operative home, men 1824",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2018,162.1,122.7,201.6,,yes
+F2018K2529,"people with a co-operative home, women 2529",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2018,321.1,267.6,374.5,,yes
+F2018M2529,"people with a co-operative home, men 2529",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2018,279.5,229.1,329.8,,yes
+F2018K3034,"people with a co-operative home, women 3034",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2018,254.2,206.2,302.1,,yes
+F2018M3034,"people with a co-operative home, men 3034",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2018,250.8,203.1,298.5,,yes
+F2018K3539,"people with a co-operative home, women 3539",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2018,197.2,154.5,240.0,,yes
+F2018M3539,"people with a co-operative home, men 3539",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2018,199.4,156.4,242.3,,yes
+F2018K4044,"people with a co-operative home, women 4044",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2018,197.9,154.9,240.9,,yes
+F2018M4044,"people with a co-operative home, men 4044",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2018,192.1,149.7,234.6,,yes
+F2018K4549,"people with a co-operative home, women 4549",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2018,192.0,149.5,234.5,,yes
+F2018M4549,"people with a co-operative home, men 4549",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2018,183.3,141.8,224.9,,yes
+F2018K5054,"people with a co-operative home, women 5054",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2018,205.7,161.7,249.7,,yes
+F2018M5054,"people with a co-operative home, men 5054",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2018,188.2,146.0,230.4,,yes
+F2018K5559,"people with a co-operative home, women 5559",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2018,185.3,143.5,227.1,,yes
+F2018M5559,"people with a co-operative home, men 5559",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2018,160.1,121.1,199.1,,yes
+F2018K6064,"people with a co-operative home, women 6064",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2018,187.1,145.3,229.0,,yes
+F2018M6064,"people with a co-operative home, men 6064",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2018,144.2,107.2,181.2,,yes
+F2018K6569,"people with a co-operative home, women 6569",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2018,196.6,153.9,239.4,,yes
+F2018M6569,"people with a co-operative home, men 6569",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2018,144.4,107.5,181.3,,yes
+F2018K7074,"people with a co-operative home, women 7074",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2018,236.0,189.4,282.6,,yes
+F2018M7074,"people with a co-operative home, men 7074",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2018,156.5,118.1,194.8,,yes
+F2018K7579,"people with a co-operative home, women 7579",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2018,191.3,149.6,232.9,,yes
+F2018M7579,"people with a co-operative home, men 7579",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2018,121.5,87.9,155.1,,yes
+F2018K8084,"people with a co-operative home, women 8084",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2018,147.8,111.5,184.1,,yes
+F2018M8084,"people with a co-operative home, men 8084",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2018,85.5,57.5,113.5,,yes
+F2018K8589,"people with a co-operative home, women 8589",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2018,86.9,59.1,114.7,,yes
+F2018M8589,"people with a co-operative home, men 8589",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2018,40.3,21.1,59.5,,yes
+F2018K9099,"people with a co-operative home, women 9099",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2018,44.5,24.4,64.7,,yes
+F2018M9099,"people with a co-operative home, men 9099",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2018,15.4,3.5,27.2,,yes
+F2019K1824,"people with a co-operative home, women 1824",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2019,198.6,155.2,242.0,,yes
+F2019M1824,"people with a co-operative home, men 1824",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2019,150.8,112.7,188.9,,yes
+F2019K2529,"people with a co-operative home, women 2529",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2019,317.2,264.0,370.4,,yes
+F2019M2529,"people with a co-operative home, men 2529",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2019,276.9,226.7,327.1,,yes
+F2019K3034,"people with a co-operative home, women 3034",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2019,252.7,204.9,300.5,,yes
+F2019M3034,"people with a co-operative home, men 3034",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2019,247.0,199.6,294.4,,yes
+F2019K3539,"people with a co-operative home, women 3539",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2019,187.6,145.8,229.3,,yes
+F2019M3539,"people with a co-operative home, men 3539",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2019,187.8,146.0,229.5,,yes
+F2019K4044,"people with a co-operative home, women 4044",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2019,189.2,147.1,231.3,,yes
+F2019M4044,"people with a co-operative home, men 4044",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2019,181.1,139.9,222.4,,yes
+F2019K4549,"people with a co-operative home, women 4549",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2019,194.1,151.4,236.8,,yes
+F2019M4549,"people with a co-operative home, men 4549",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2019,183.8,142.1,225.4,,yes
+F2019K5054,"people with a co-operative home, women 5054",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2019,202.3,158.7,245.9,,yes
+F2019M5054,"people with a co-operative home, men 5054",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2019,183.1,141.4,224.7,,yes
+F2019K5559,"people with a co-operative home, women 5559",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2019,192.8,150.2,235.4,,yes
+F2019M5559,"people with a co-operative home, men 5559",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2019,167.0,127.2,206.8,,yes
+F2019K6064,"people with a co-operative home, women 6064",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2019,187.2,145.4,229.1,,yes
+F2019M6064,"people with a co-operative home, men 6064",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2019,146.3,109.0,183.5,,yes
+F2019K6569,"people with a co-operative home, women 6569",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2019,195.0,152.4,237.5,,yes
+F2019M6569,"people with a co-operative home, men 6569",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2019,143.6,106.7,180.4,,yes
+F2019K7074,"people with a co-operative home, women 7074",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2019,226.7,181.0,272.4,,yes
+F2019M7074,"people with a co-operative home, men 7074",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2019,153.3,115.3,191.3,,yes
+F2019K7579,"people with a co-operative home, women 7579",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2019,200.7,158.0,243.5,,yes
+F2019M7579,"people with a co-operative home, men 7579",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2019,128.8,94.1,163.4,,yes
+F2019K8084,"people with a co-operative home, women 8084",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2019,149.0,112.5,185.5,,yes
+F2019M8084,"people with a co-operative home, men 8084",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2019,86.3,58.1,114.5,,yes
+F2019K8589,"people with a co-operative home, women 8589",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2019,89.1,60.9,117.3,,yes
+F2019M8589,"people with a co-operative home, men 8589",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2019,41.2,21.8,60.6,,yes
+F2019K9099,"people with a co-operative home, women 9099",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2019,45.2,24.9,65.5,,yes
+F2019M9099,"people with a co-operative home, men 9099",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2019,16.6,4.3,28.9,,yes
+F2020K1824,"people with a co-operative home, women 1824",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2020,189.7,147.2,232.1,,yes
+F2020M1824,"people with a co-operative home, men 1824",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2020,146.1,108.6,183.6,,yes
+F2020K2529,"people with a co-operative home, women 2529",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2020,307.6,255.1,360.1,,yes
+F2020M2529,"people with a co-operative home, men 2529",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2020,273.4,223.5,323.4,,yes
+F2020K3034,"people with a co-operative home, women 3034",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2020,249.0,201.5,296.6,,yes
+F2020M3034,"people with a co-operative home, men 3034",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2020,239.9,193.1,286.8,,yes
+F2020K3539,"people with a co-operative home, women 3539",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2020,179.9,139.0,220.8,,yes
+F2020M3539,"people with a co-operative home, men 3539",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2020,179.2,138.4,220.0,,yes
+F2020K4044,"people with a co-operative home, women 4044",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2020,176.4,135.8,217.1,,yes
+F2020M4044,"people with a co-operative home, men 4044",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2020,168.9,129.0,208.7,,yes
+F2020K4549,"people with a co-operative home, women 4549",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2020,195.1,152.2,237.9,,yes
+F2020M4549,"people with a co-operative home, men 4549",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2020,181.7,140.3,223.1,,yes
+F2020K5054,"people with a co-operative home, women 5054",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2020,195.6,152.7,238.5,,yes
+F2020M5054,"people with a co-operative home, men 5054",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2020,178.3,137.2,219.4,,yes
+F2020K5559,"people with a co-operative home, women 5559",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2020,201.5,158.0,245.0,,yes
+F2020M5559,"people with a co-operative home, men 5559",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2020,174.5,133.9,215.2,,yes
+F2020K6064,"people with a co-operative home, women 6064",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2020,186.9,145.1,228.7,,yes
+F2020M6064,"people with a co-operative home, men 6064",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2020,147.3,109.9,184.7,,yes
+F2020K6569,"people with a co-operative home, women 6569",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2020,192.8,150.4,235.1,,yes
+F2020M6569,"people with a co-operative home, men 6569",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2020,144.0,107.1,180.8,,yes
+F2020K7074,"people with a co-operative home, women 7074",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2020,219.4,174.4,264.3,,yes
+F2020M7074,"people with a co-operative home, men 7074",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2020,150.0,112.4,187.5,,yes
+F2020K7579,"people with a co-operative home, women 7579",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2020,208.7,165.1,252.3,,yes
+F2020M7579,"people with a co-operative home, men 7579",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2020,135.1,99.6,170.6,,yes
+F2020K8084,"people with a co-operative home, women 8084",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2020,152.8,115.8,189.8,,yes
+F2020M8084,"people with a co-operative home, men 8084",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2020,88.9,60.3,117.4,,yes
+F2020K8589,"people with a co-operative home, women 8589",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2020,91.8,63.2,120.3,,yes
+F2020M8589,"people with a co-operative home, men 8589",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2020,44.1,24.0,64.1,,yes
+F2020K9099,"people with a co-operative home, women 9099",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2020,46.4,25.9,67.0,,yes
+F2020M9099,"people with a co-operative home, men 9099",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2020,14.9,3.2,26.7,,yes
+F2021K1824,"people with a co-operative home, women 1824",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2021,181.6,140.0,223.2,,yes
+F2021M1824,"people with a co-operative home, men 1824",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2021,137.8,101.3,174.2,,yes
+F2021K2529,"people with a co-operative home, women 2529",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2021,298.2,246.4,350.0,,yes
+F2021M2529,"people with a co-operative home, men 2529",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2021,267.9,218.4,317.4,,yes
+F2021K3034,"people with a co-operative home, women 3034",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2021,241.2,194.3,288.1,,yes
+F2021M3034,"people with a co-operative home, men 3034",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2021,234.3,187.9,280.6,,yes
+F2021K3539,"people with a co-operative home, women 3539",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2021,172.9,132.7,213.0,,yes
+F2021M3539,"people with a co-operative home, men 3539",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2021,171.0,131.0,211.0,,yes
+F2021K4044,"people with a co-operative home, women 4044",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2021,167.4,127.7,207.0,,yes
+F2021M4044,"people with a co-operative home, men 4044",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2021,157.7,119.1,196.2,,yes
+F2021K4549,"people with a co-operative home, women 4549",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2021,188.5,146.4,230.6,,yes
+F2021M4549,"people with a co-operative home, men 4549",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2021,175.9,135.2,216.7,,yes
+F2021K5054,"people with a co-operative home, women 5054",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2021,192.9,150.3,235.5,,yes
+F2021M5054,"people with a co-operative home, men 5054",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2021,172.7,132.3,213.2,,yes
+F2021K5559,"people with a co-operative home, women 5559",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2021,207.6,163.5,251.8,,yes
+F2021M5559,"people with a co-operative home, men 5559",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2021,180.5,139.2,221.9,,yes
+F2021K6064,"people with a co-operative home, women 6064",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2021,188.4,146.4,230.4,,yes
+F2021M6064,"people with a co-operative home, men 6064",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2021,148.3,110.8,185.8,,yes
+F2021K6569,"people with a co-operative home, women 6569",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2021,192.7,150.4,235.1,,yes
+F2021M6569,"people with a co-operative home, men 6569",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2021,144.2,107.3,181.1,,yes
+F2021K7074,"people with a co-operative home, women 7074",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2021,209.3,165.3,253.3,,yes
+F2021M7074,"people with a co-operative home, men 7074",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2021,145.1,108.2,182.1,,yes
+F2021K7579,"people with a co-operative home, women 7579",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2021,215.0,170.7,259.3,,yes
+F2021M7579,"people with a co-operative home, men 7579",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2021,140.4,104.2,176.6,,yes
+F2021K8084,"people with a co-operative home, women 8084",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2021,153.2,116.1,190.3,,yes
+F2021M8084,"people with a co-operative home, men 8084",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2021,92.2,63.1,121.4,,yes
+F2021K8589,"people with a co-operative home, women 8589",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2021,93.9,65.0,122.9,,yes
+F2021M8589,"people with a co-operative home, men 8589",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2021,45.1,24.8,65.4,,yes
+F2021K9099,"people with a co-operative home, women 9099",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2021,49.1,28.0,70.3,,yes
+F2021M9099,"people with a co-operative home, men 9099",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2021,14.7,3.1,26.3,,yes
+F2022K1824,"people with a co-operative home, women 1824",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2022,172.0,131.5,212.5,,yes
+F2022M1824,"people with a co-operative home, men 1824",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2022,129.8,94.4,165.2,,yes
+F2022K2529,"people with a co-operative home, women 2529",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2022,289.5,238.4,340.6,,yes
+F2022M2529,"people with a co-operative home, men 2529",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2022,258.9,210.2,307.6,,yes
+F2022K3034,"people with a co-operative home, women 3034",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2022,239.9,193.1,286.7,,yes
+F2022M3034,"people with a co-operative home, men 3034",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2022,238.7,191.9,285.6,,yes
+F2022K3539,"people with a co-operative home, women 3539",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2022,169.3,129.6,209.1,,yes
+F2022M3539,"people with a co-operative home, men 3539",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2022,165.2,125.9,204.6,,yes
+F2022K4044,"people with a co-operative home, women 4044",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2022,156.8,118.3,195.2,,yes
+F2022M4044,"people with a co-operative home, men 4044",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2022,150.1,112.5,187.7,,yes
+F2022K4549,"people with a co-operative home, women 4549",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2022,181.2,139.9,222.5,,yes
+F2022M4549,"people with a co-operative home, men 4549",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2022,167.9,128.0,207.7,,yes
+F2022K5054,"people with a co-operative home, women 5054",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2022,188.1,146.0,230.2,,yes
+F2022M5054,"people with a co-operative home, men 5054",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2022,170.7,130.5,210.9,,yes
+F2022K5559,"people with a co-operative home, women 5559",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2022,212.5,167.8,257.2,,yes
+F2022M5559,"people with a co-operative home, men 5559",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2022,184.2,142.5,226.0,,yes
+F2022K6064,"people with a co-operative home, women 6064",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2022,191.2,148.9,233.5,,yes
+F2022M6064,"people with a co-operative home, men 6064",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2022,152.5,114.5,190.6,,yes
+F2022K6569,"people with a co-operative home, women 6569",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2022,192.4,150.1,234.8,,yes
+F2022M6569,"people with a co-operative home, men 6569",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2022,142.5,105.8,179.2,,yes
+F2022K7074,"people with a co-operative home, women 7074",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2022,200.0,157.0,243.0,,yes
+F2022M7074,"people with a co-operative home, men 7074",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2022,140.7,104.3,177.1,,yes
+F2022K7579,"people with a co-operative home, women 7579",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2022,219.5,174.7,264.3,,yes
+F2022M7579,"people with a co-operative home, men 7579",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2022,144.5,107.7,181.2,,yes
+F2022K8084,"people with a co-operative home, women 8084",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2022,155.6,118.2,193.1,,yes
+F2022M8084,"people with a co-operative home, men 8084",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2022,96.1,66.3,125.9,,yes
+F2022K8589,"people with a co-operative home, women 8589",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2022,95.1,65.9,124.3,,yes
+F2022M8589,"people with a co-operative home, men 8589",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2022,49.9,28.6,71.3,,yes
+F2022K9099,"people with a co-operative home, women 9099",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2022,50.5,29.1,71.9,,yes
+F2022M9099,"people with a co-operative home, men 9099",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2022,14.5,3.0,26.1,,yes
+F2023K1824,"people with a co-operative home, women 1824",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2023,163.2,123.7,202.7,,yes
+F2023M1824,"people with a co-operative home, men 1824",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2023,123.0,88.5,157.5,,yes
+F2023K2529,"people with a co-operative home, women 2529",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2023,279.3,229.0,329.6,,yes
+F2023M2529,"people with a co-operative home, men 2529",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2023,252.1,204.0,300.3,,yes
+F2023K3034,"people with a co-operative home, women 3034",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2023,243.6,196.4,290.8,,yes
+F2023M3034,"people with a co-operative home, men 3034",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2023,239.5,192.6,286.5,,yes
+F2023K3539,"people with a co-operative home, women 3539",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2023,165.9,126.5,205.3,,yes
+F2023M3539,"people with a co-operative home, men 3539",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2023,163.9,124.7,203.1,,yes
+F2023K4044,"people with a co-operative home, women 4044",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2023,149.0,111.6,186.5,,yes
+F2023M4044,"people with a co-operative home, men 4044",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2023,143.0,106.3,179.8,,yes
+F2023K4549,"people with a co-operative home, women 4549",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2023,173.5,133.1,213.9,,yes
+F2023M4549,"people with a co-operative home, men 4549",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2023,160.2,121.3,199.1,,yes
+F2023K5054,"people with a co-operative home, women 5054",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2023,189.6,147.3,231.8,,yes
+F2023M5054,"people with a co-operative home, men 5054",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2023,167.1,127.3,206.8,,yes
+F2023K5559,"people with a co-operative home, women 5559",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2023,212.8,168.1,257.5,,yes
+F2023M5559,"people with a co-operative home, men 5559",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2023,182.5,141.0,224.1,,yes
+F2023K6064,"people with a co-operative home, women 6064",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2023,194.9,152.2,237.7,,yes
+F2023M6064,"people with a co-operative home, men 6064",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2023,158.8,120.0,197.6,,yes
+F2023K6569,"people with a co-operative home, women 6569",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2023,191.4,149.1,233.6,,yes
+F2023M6569,"people with a co-operative home, men 6569",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2023,141.5,104.9,178.0,,yes
+F2023K7074,"people with a co-operative home, women 7074",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2023,192.7,150.5,235.0,,yes
+F2023M7074,"people with a co-operative home, men 7074",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2023,138.6,102.5,174.7,,yes
+F2023K7579,"people with a co-operative home, women 7579",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2023,220.8,175.8,265.7,,yes
+F2023M7579,"people with a co-operative home, men 7579",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2023,143.3,106.7,179.9,,yes
+F2023K8084,"people with a co-operative home, women 8084",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2023,156.3,118.7,194.0,,yes
+F2023M8084,"people with a co-operative home, men 8084",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2023,100.5,70.0,131.0,,yes
+F2023K8589,"people with a co-operative home, women 8589",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2023,97.3,67.8,126.8,,yes
+F2023M8589,"people with a co-operative home, men 8589",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2023,51.0,29.4,72.6,,yes
+F2023K9099,"people with a co-operative home, women 9099",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2023,49.4,28.2,70.5,,yes
+F2023M9099,"people with a co-operative home, men 9099",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2023,15.1,3.3,26.9,,yes
+F2024K1824,"people with a co-operative home, women 1824",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2024,154.2,115.8,192.6,,yes
+F2024M1824,"people with a co-operative home, men 1824",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2024,117.5,83.8,151.2,,yes
+F2024K2529,"people with a co-operative home, women 2529",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2024,270.9,221.3,320.5,,yes
+F2024M2529,"people with a co-operative home, men 2529",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2024,243.0,195.7,290.2,,yes
+F2024K3034,"people with a co-operative home, women 3034",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2024,247.4,199.8,295.0,,yes
+F2024M3034,"people with a co-operative home, men 3034",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2024,243.7,196.3,291.0,,yes
+F2024K3539,"people with a co-operative home, women 3539",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2024,166.2,126.8,205.7,,yes
+F2024M3539,"people with a co-operative home, men 3539",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2024,164.5,125.2,203.8,,yes
+F2024K4044,"people with a co-operative home, women 4044",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2024,143.0,106.2,179.7,,yes
+F2024M4044,"people with a co-operative home, men 4044",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2024,136.7,100.8,172.7,,yes
+F2024K4549,"people with a co-operative home, women 4549",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2024,167.8,128.0,207.6,,yes
+F2024M4549,"people with a co-operative home, men 4549",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2024,152.1,114.1,190.0,,yes
+F2024K5054,"people with a co-operative home, women 5054",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2024,191.2,148.8,233.6,,yes
+F2024M5054,"people with a co-operative home, men 5054",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2024,167.8,128.0,207.7,,yes
+F2024K5559,"people with a co-operative home, women 5559",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2024,210.6,166.1,255.0,,yes
+F2024M5559,"people with a co-operative home, men 5559",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2024,177.5,136.5,218.5,,yes
+F2024K6064,"people with a co-operative home, women 6064",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2024,203.8,160.1,247.5,,yes
+F2024M6064,"people with a co-operative home, men 6064",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2024,168.4,128.4,208.3,,yes
+F2024K6569,"people with a co-operative home, women 6569",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2024,191.5,149.3,233.8,,yes
+F2024M6569,"people with a co-operative home, men 6569",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2024,143.1,106.3,179.9,,yes
+F2024K7074,"people with a co-operative home, women 7074",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2024,191.1,149.0,233.1,,yes
+F2024M7074,"people with a co-operative home, men 7074",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2024,137.6,101.6,173.6,,yes
+F2024K7579,"people with a co-operative home, women 7579",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2024,214.0,169.7,258.3,,yes
+F2024M7579,"people with a co-operative home, men 7579",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2024,140.4,104.1,176.6,,yes
+F2024K8084,"people with a co-operative home, women 8084",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2024,166.6,127.7,205.5,,yes
+F2024M8084,"people with a co-operative home, men 8084",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2024,104.2,73.1,135.3,,yes
+F2024K8589,"people with a co-operative home, women 8589",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2024,98.7,68.9,128.5,,yes
+F2024M8589,"people with a co-operative home, men 8589",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2024,50.5,28.9,72.0,,yes
+F2024K9099,"people with a co-operative home, women 9099",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2024,48.6,27.6,69.6,,yes
+F2024M9099,"people with a co-operative home, men 9099",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2024,16.5,4.2,28.8,,yes
+F2025K1824,"people with a co-operative home, women 1824",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2025,104.8,73.0,136.7,,yes
+F2025M1824,"people with a co-operative home, men 1824",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2025,77.3,49.8,104.7,,yes
+F2025K2529,"people with a co-operative home, women 2529",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2025,250.8,203.0,298.7,,yes
+F2025M2529,"people with a co-operative home, men 2529",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2025,217.8,172.9,262.7,,yes
+F2025K3034,"people with a co-operative home, women 3034",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2025,259.4,210.7,308.0,,yes
+F2025M3034,"people with a co-operative home, men 3034",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2025,252.2,204.1,300.4,,yes
+F2025K3539,"people with a co-operative home, women 3539",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2025,175.4,134.9,215.9,,yes
+F2025M3539,"people with a co-operative home, men 3539",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2025,173.8,133.4,214.1,,yes
+F2025K4044,"people with a co-operative home, women 4044",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2025,142.2,105.6,178.9,,yes
+F2025M4044,"people with a co-operative home, men 4044",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2025,135.4,99.6,171.2,,yes
+F2025K4549,"people with a co-operative home, women 4549",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2025,158.4,119.7,197.0,,yes
+F2025M4549,"people with a co-operative home, men 4549",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2025,144.6,107.6,181.6,,yes
+F2025K5054,"people with a co-operative home, women 5054",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2025,191.0,148.6,233.3,,yes
+F2025M5054,"people with a co-operative home, men 5054",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2025,169.0,129.0,209.0,,yes
+F2025K5559,"people with a co-operative home, women 5559",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2025,200.6,157.2,244.0,,yes
+F2025M5559,"people with a co-operative home, men 5559",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2025,171.9,131.5,212.2,,yes
+F2025K6064,"people with a co-operative home, women 6064",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2025,208.1,163.9,252.2,,yes
+F2025M6064,"people with a co-operative home, men 6064",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2025,172.6,132.2,213.1,,yes
+F2025K6569,"people with a co-operative home, women 6569",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2025,190.2,148.0,232.3,,yes
+F2025M6569,"people with a co-operative home, men 6569",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2025,143.6,106.7,180.5,,yes
+F2025K7074,"people with a co-operative home, women 7074",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2025,188.3,146.5,230.1,,yes
+F2025M7074,"people with a co-operative home, men 7074",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2025,136.0,100.2,171.8,,yes
+F2025K7579,"people with a co-operative home, women 7579",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2025,205.9,162.4,249.4,,yes
+F2025M7579,"people with a co-operative home, men 7579",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2025,137.4,101.5,173.2,,yes
+F2025K8084,"people with a co-operative home, women 8084",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2025,174.7,134.9,214.6,,yes
+F2025M8084,"people with a co-operative home, men 8084",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2025,108.2,76.5,139.9,,yes
+F2025K8589,"people with a co-operative home, women 8589",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2025,103.4,72.9,133.9,,yes
+F2025M8589,"people with a co-operative home, men 8589",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2025,52.5,30.6,74.5,,yes
+F2025K9099,"people with a co-operative home, women 9099",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2025,55.3,33.0,77.6,,yes
+F2025M9099,"people with a co-operative home, men 9099",StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2025,20.2,6.6,33.8,,yes
+S2009,owner homes left by everybody in the year,StatBank EJEN88 over BOLRD,https://www.statistikbanken.dk/EJEN88,2009,1167.3,1081.1,1253.4,at risk,yes
+S2010,owner homes left by everybody in the year,StatBank EJEN88 over BOLRD,https://www.statistikbanken.dk/EJEN88,2010,1355.3,1262.8,1447.8,at risk,yes
+S2011,owner homes left by everybody in the year,StatBank EJEN88 over BOLRD,https://www.statistikbanken.dk/EJEN88,2011,1126.8,1042.1,1211.6,at risk,yes
+S2012,owner homes left by everybody in the year,StatBank EJEN88 over BOLRD,https://www.statistikbanken.dk/EJEN88,2012,1159.2,1073.4,1245.1,at risk,yes
+S2013,owner homes left by everybody in the year,StatBank EJEN88 over BOLRD,https://www.statistikbanken.dk/EJEN88,2013,1182.7,1095.9,1269.4,at risk,yes
+S2014,owner homes left by everybody in the year,StatBank EJEN88 over BOLRD,https://www.statistikbanken.dk/EJEN88,2014,1356.2,1263.6,1448.8,"miss expected: 3.3 to 4.3 per cent of owner homes a year in a prototype, 4.0 to 7.4 published",yes
+S2015,owner homes left by everybody in the year,StatBank EJEN88 over BOLRD,https://www.statistikbanken.dk/EJEN88,2015,1618.2,1517.5,1718.8,"miss expected: 3.3 to 4.3 per cent of owner homes a year in a prototype, 4.0 to 7.4 published",yes
+S2016,owner homes left by everybody in the year,StatBank EJEN88 over BOLRD,https://www.statistikbanken.dk/EJEN88,2016,1620.0,1519.3,1720.8,"miss expected: 3.3 to 4.3 per cent of owner homes a year in a prototype, 4.0 to 7.4 published",yes
+S2017,owner homes left by everybody in the year,StatBank EJEN88 over BOLRD,https://www.statistikbanken.dk/EJEN88,2017,1767.1,1662.2,1872.0,"miss expected: 3.3 to 4.3 per cent of owner homes a year in a prototype, 4.0 to 7.4 published",yes
+S2018,owner homes left by everybody in the year,StatBank EJEN88 over BOLRD,https://www.statistikbanken.dk/EJEN88,2018,1742.0,1637.7,1846.2,"miss expected: 3.3 to 4.3 per cent of owner homes a year in a prototype, 4.0 to 7.4 published",yes
+S2019,owner homes left by everybody in the year,StatBank EJEN88 over BOLRD,https://www.statistikbanken.dk/EJEN88,2019,1783.9,1678.5,1889.3,"miss expected: 3.3 to 4.3 per cent of owner homes a year in a prototype, 4.0 to 7.4 published",yes
+S2020,owner homes left by everybody in the year,StatBank EJEN88 over BOLRD,https://www.statistikbanken.dk/EJEN88,2020,2038.7,1926.5,2150.8,"miss expected: 3.3 to 4.3 per cent of owner homes a year in a prototype, 4.0 to 7.4 published",yes
+S2021,owner homes left by everybody in the year,StatBank EJEN88 over BOLRD,https://www.statistikbanken.dk/EJEN88,2021,2167.8,2052.4,2283.2,"miss expected: 3.3 to 4.3 per cent of owner homes a year in a prototype, 4.0 to 7.4 published",yes
+S2022,owner homes left by everybody in the year,StatBank EJEN88 over BOLRD,https://www.statistikbanken.dk/EJEN88,2022,1544.8,1446.2,1643.4,"miss expected: 3.3 to 4.3 per cent of owner homes a year in a prototype, 4.0 to 7.4 published",yes
+S2023,owner homes left by everybody in the year,StatBank EJEN88 over BOLRD,https://www.statistikbanken.dk/EJEN88,2023,1600.9,1500.7,1701.2,"miss expected: 3.3 to 4.3 per cent of owner homes a year in a prototype, 4.0 to 7.4 published",yes
+S2024,owner homes left by everybody in the year,StatBank EJEN88 over BOLRD,https://www.statistikbanken.dk/EJEN88,2024,1649.3,1547.7,1750.9,"miss expected: 3.3 to 4.3 per cent of owner homes a year in a prototype, 4.0 to 7.4 published",yes
+O101,homes of owners in Copenhagen,StatBank BOL101,https://www.statistikbanken.dk/BOL101,2008,902.6,832.5,972.6,at risk: who owns knows no municipality,yes
+O147,homes of owners in Frederiksberg,StatBank BOL101,https://www.statistikbanken.dk/BOL101,2008,210.9,177.8,243.9,at risk: who owns knows no municipality,yes
+O151,homes of owners in Ballerup,StatBank BOL101,https://www.statistikbanken.dk/BOL101,2008,153.8,128.2,179.5,at risk: who owns knows no municipality,yes
+O153,homes of owners in Brøndby,StatBank BOL101,https://www.statistikbanken.dk/BOL101,2008,99.2,77.7,120.6,at risk: who owns knows no municipality,yes
+O155,homes of owners in Dragør,StatBank BOL101,https://www.statistikbanken.dk/BOL101,2008,90.0,76.9,103.0,at risk: who owns knows no municipality,yes
+O157,homes of owners in Gentofte,StatBank BOL101,https://www.statistikbanken.dk/BOL101,2008,362.7,330.4,395.1,at risk: who owns knows no municipality,yes
+O159,homes of owners in Gladsaxe,StatBank BOL101,https://www.statistikbanken.dk/BOL101,2008,232.2,201.8,262.5,at risk: who owns knows no municipality,yes
+O161,homes of owners in Glostrup,StatBank BOL101,https://www.statistikbanken.dk/BOL101,2008,67.0,49.9,84.1,at risk: who owns knows no municipality,yes
+O163,homes of owners in Herlev,StatBank BOL101,https://www.statistikbanken.dk/BOL101,2008,81.6,62.6,100.6,at risk: who owns knows no municipality,yes
+O165,homes of owners in Albertslund,StatBank BOL101,https://www.statistikbanken.dk/BOL101,2008,81.4,62.2,100.6,at risk: who owns knows no municipality,yes
+O167,homes of owners in Hvidovre,StatBank BOL101,https://www.statistikbanken.dk/BOL101,2008,174.8,148.3,201.3,at risk: who owns knows no municipality,yes
+O169,homes of owners in Høje-Taastrup,StatBank BOL101,https://www.statistikbanken.dk/BOL101,2008,235.5,209.5,261.5,at risk: who owns knows no municipality,yes
+O173,homes of owners in Lyngby-Taarbæk,StatBank BOL101,https://www.statistikbanken.dk/BOL101,2008,228.4,199.8,256.9,at risk: who owns knows no municipality,yes
+O175,homes of owners in Rødovre,StatBank BOL101,https://www.statistikbanken.dk/BOL101,2008,129.2,106.3,152.1,at risk: who owns knows no municipality,yes
+O183,homes of owners in Ishøj,StatBank BOL101,https://www.statistikbanken.dk/BOL101,2008,80.2,62.7,97.6,at risk: who owns knows no municipality,yes
+O185,homes of owners in Tårnby,StatBank BOL101,https://www.statistikbanken.dk/BOL101,2008,182.9,158.5,207.3,at risk: who owns knows no municipality,yes
+O187,homes of owners in Vallensbæk,StatBank BOL101,https://www.statistikbanken.dk/BOL101,2008,93.2,80.8,105.6,at risk: who owns knows no municipality,yes
+O190,homes of owners in Furesø,StatBank BOL101,https://www.statistikbanken.dk/BOL101,2008,194.8,171.8,217.8,at risk: who owns knows no municipality,yes
+O201,homes of owners in Allerød,StatBank BOL101,https://www.statistikbanken.dk/BOL101,2008,139.1,122.8,155.5,at risk: who owns knows no municipality,yes
+O210,homes of owners in Fredensborg,StatBank BOL101,https://www.statistikbanken.dk/BOL101,2008,202.4,179.1,225.6,at risk: who owns knows no municipality,yes
+O217,homes of owners in Helsingør,StatBank BOL101,https://www.statistikbanken.dk/BOL101,2008,282.1,252.0,312.3,at risk: who owns knows no municipality,yes
+O219,homes of owners in Hillerød,StatBank BOL101,https://www.statistikbanken.dk/BOL101,2008,255.9,229.9,282.0,at risk: who owns knows no municipality,yes
+O223,homes of owners in Hørsholm,StatBank BOL101,https://www.statistikbanken.dk/BOL101,2008,131.1,112.4,149.9,at risk: who owns knows no municipality,yes
+O230,homes of owners in Rudersdal,StatBank BOL101,https://www.statistikbanken.dk/BOL101,2008,306.1,278.6,333.6,at risk: who owns knows no municipality,yes
+O240,homes of owners in Egedal,StatBank BOL101,https://www.statistikbanken.dk/BOL101,2008,284.3,263.8,304.8,at risk: who owns knows no municipality,yes
+O250,homes of owners in Frederikssund,StatBank BOL101,https://www.statistikbanken.dk/BOL101,2008,259.1,235.3,283.0,at risk: who owns knows no municipality,yes
+O253,homes of owners in Greve,StatBank BOL101,https://www.statistikbanken.dk/BOL101,2008,274.7,249.2,300.2,at risk: who owns knows no municipality,yes
+O259,homes of owners in Køge,StatBank BOL101,https://www.statistikbanken.dk/BOL101,2008,287.0,258.4,315.7,at risk: who owns knows no municipality,yes
+O260,homes of owners in Halsnæs,StatBank BOL101,https://www.statistikbanken.dk/BOL101,2008,195.8,175.2,216.3,at risk: who owns knows no municipality,yes
+O265,homes of owners in Roskilde,StatBank BOL101,https://www.statistikbanken.dk/BOL101,2008,385.6,351.2,419.9,at risk: who owns knows no municipality,yes
+O269,homes of owners in Solrød,StatBank BOL101,https://www.statistikbanken.dk/BOL101,2008,129.0,113.7,144.4,at risk: who owns knows no municipality,yes
+O270,homes of owners in Gribskov,StatBank BOL101,https://www.statistikbanken.dk/BOL101,2008,285.7,266.1,305.4,at risk: who owns knows no municipality,yes
+O306,homes of owners in Odsherred,StatBank BOL101,https://www.statistikbanken.dk/BOL101,2008,229.7,209.0,250.3,at risk: who owns knows no municipality,yes
+O316,homes of owners in Holbæk,StatBank BOL101,https://www.statistikbanken.dk/BOL101,2008,355.6,324.6,386.7,at risk: who owns knows no municipality,yes
+O320,homes of owners in Faxe,StatBank BOL101,https://www.statistikbanken.dk/BOL101,2008,214.5,193.2,235.9,at risk: who owns knows no municipality,yes
+O326,homes of owners in Kalundborg,StatBank BOL101,https://www.statistikbanken.dk/BOL101,2008,290.6,264.5,316.6,at risk: who owns knows no municipality,yes
+O329,homes of owners in Ringsted,StatBank BOL101,https://www.statistikbanken.dk/BOL101,2008,168.0,146.3,189.7,at risk: who owns knows no municipality,yes
+O330,homes of owners in Slagelse,StatBank BOL101,https://www.statistikbanken.dk/BOL101,2008,366.4,332.5,400.3,at risk: who owns knows no municipality,yes
+O336,homes of owners in Stevns,StatBank BOL101,https://www.statistikbanken.dk/BOL101,2008,156.3,140.5,172.1,at risk: who owns knows no municipality,yes
+O340,homes of owners in Sorø,StatBank BOL101,https://www.statistikbanken.dk/BOL101,2008,178.4,157.8,199.0,at risk: who owns knows no municipality,yes
+O350,homes of owners in Lejre,StatBank BOL101,https://www.statistikbanken.dk/BOL101,2008,189.9,174.3,205.4,at risk: who owns knows no municipality,yes
+O360,homes of owners in Lolland,StatBank BOL101,https://www.statistikbanken.dk/BOL101,2008,288.1,261.8,314.3,at risk: who owns knows no municipality,yes
+O370,homes of owners in Næstved,StatBank BOL101,https://www.statistikbanken.dk/BOL101,2008,444.7,410.5,479.0,at risk: who owns knows no municipality,yes
+O376,homes of owners in Guldborgsund,StatBank BOL101,https://www.statistikbanken.dk/BOL101,2008,387.4,357.4,417.5,at risk: who owns knows no municipality,yes
+O390,homes of owners in Vordingborg,StatBank BOL101,https://www.statistikbanken.dk/BOL101,2008,289.1,262.7,315.4,at risk: who owns knows no municipality,yes
+O400,homes of owners in Bornholm,StatBank BOL101,https://www.statistikbanken.dk/BOL101,2008,283.2,259.5,306.9,at risk: who owns knows no municipality,yes
+O410,homes of owners in Middelfart,StatBank BOL101,https://www.statistikbanken.dk/BOL101,2008,231.6,209.3,253.9,at risk: who owns knows no municipality,yes
+O420,homes of owners in Assens,StatBank BOL101,https://www.statistikbanken.dk/BOL101,2008,256.7,234.6,278.8,at risk: who owns knows no municipality,yes
+O430,homes of owners in Faaborg-Midtfyn,StatBank BOL101,https://www.statistikbanken.dk/BOL101,2008,324.7,299.0,350.4,at risk: who owns knows no municipality,yes
+O440,homes of owners in Kerteminde,StatBank BOL101,https://www.statistikbanken.dk/BOL101,2008,137.2,118.7,155.8,at risk: who owns knows no municipality,yes
+O450,homes of owners in Nyborg,StatBank BOL101,https://www.statistikbanken.dk/BOL101,2008,177.6,156.1,199.1,at risk: who owns knows no municipality,yes
+O461,homes of owners in Odense,StatBank BOL101,https://www.statistikbanken.dk/BOL101,2008,743.6,690.8,796.3,at risk: who owns knows no municipality,yes
+O479,homes of owners in Svendborg,StatBank BOL101,https://www.statistikbanken.dk/BOL101,2008,2.0,-1.6,5.6,at risk: who owns knows no municipality,yes
+O480,homes of owners in Nordfyns,StatBank BOL101,https://www.statistikbanken.dk/BOL101,2008,193.9,175.4,212.3,at risk: who owns knows no municipality,yes
+O482,homes of owners in Langeland,StatBank BOL101,https://www.statistikbanken.dk/BOL101,2008,89.7,75.8,103.6,at risk: who owns knows no municipality,yes
+O492,homes of owners in Ærø,StatBank BOL101,https://www.statistikbanken.dk/BOL101,2008,47.7,38.4,57.1,at risk: who owns knows no municipality,yes
+O510,homes of owners in Haderslev,StatBank BOL101,https://www.statistikbanken.dk/BOL101,2008,303.9,275.0,332.7,at risk: who owns knows no municipality,yes
+O530,homes of owners in Billund,StatBank BOL101,https://www.statistikbanken.dk/BOL101,2008,154.1,135.5,172.7,at risk: who owns knows no municipality,yes
+O540,homes of owners in Sønderborg,StatBank BOL101,https://www.statistikbanken.dk/BOL101,2008,388.8,354.6,423.0,at risk: who owns knows no municipality,yes
+O550,homes of owners in Tønder,StatBank BOL101,https://www.statistikbanken.dk/BOL101,2008,242.9,219.1,266.7,at risk: who owns knows no municipality,yes
+O561,homes of owners in Esbjerg,StatBank BOL101,https://www.statistikbanken.dk/BOL101,2008,525.7,484.6,566.7,at risk: who owns knows no municipality,yes
+O563,homes of owners in Fanø,StatBank BOL101,https://www.statistikbanken.dk/BOL101,2008,24.5,17.8,31.3,at risk: who owns knows no municipality,yes
+O573,homes of owners in Varde,StatBank BOL101,https://www.statistikbanken.dk/BOL101,2008,312.9,288.1,337.7,at risk: who owns knows no municipality,yes
+O575,homes of owners in Vejen,StatBank BOL101,https://www.statistikbanken.dk/BOL101,2008,249.8,226.8,272.8,at risk: who owns knows no municipality,yes
+O580,homes of owners in Aabenraa,StatBank BOL101,https://www.statistikbanken.dk/BOL101,2008,322.5,293.2,351.8,at risk: who owns knows no municipality,yes
+O607,homes of owners in Fredericia,StatBank BOL101,https://www.statistikbanken.dk/BOL101,2008,230.8,203.1,258.5,at risk: who owns knows no municipality,yes
+O615,homes of owners in Horsens,StatBank BOL101,https://www.statistikbanken.dk/BOL101,2008,425.0,390.8,459.2,at risk: who owns knows no municipality,yes
+O621,homes of owners in Kolding,StatBank BOL101,https://www.statistikbanken.dk/BOL101,2008,436.2,400.7,471.6,at risk: who owns knows no municipality,yes
+O630,homes of owners in Vejle,StatBank BOL101,https://www.statistikbanken.dk/BOL101,2008,556.3,517.2,595.4,at risk: who owns knows no municipality,yes
+O657,homes of owners in Herning,StatBank BOL101,https://www.statistikbanken.dk/BOL101,2008,457.7,423.4,492.0,at risk: who owns knows no municipality,yes
+O661,homes of owners in Holstebro,StatBank BOL101,https://www.statistikbanken.dk/BOL101,2008,323.3,295.2,351.4,at risk: who owns knows no municipality,yes
+O665,homes of owners in Lemvig,StatBank BOL101,https://www.statistikbanken.dk/BOL101,2008,137.4,121.1,153.7,at risk: who owns knows no municipality,yes
+O671,homes of owners in Struer,StatBank BOL101,https://www.statistikbanken.dk/BOL101,2008,136.6,119.3,154.0,at risk: who owns knows no municipality,yes
+O706,homes of owners in Syddjurs,StatBank BOL101,https://www.statistikbanken.dk/BOL101,2008,265.0,242.8,287.2,at risk: who owns knows no municipality,yes
+O707,homes of owners in Norddjurs,StatBank BOL101,https://www.statistikbanken.dk/BOL101,2008,233.1,210.4,255.8,at risk: who owns knows no municipality,yes
+O710,homes of owners in Favrskov,StatBank BOL101,https://www.statistikbanken.dk/BOL101,2008,285.5,262.8,308.2,at risk: who owns knows no municipality,yes
+O727,homes of owners in Odder,StatBank BOL101,https://www.statistikbanken.dk/BOL101,2008,126.9,110.2,143.6,at risk: who owns knows no municipality,yes
+O730,homes of owners in Randers,StatBank BOL101,https://www.statistikbanken.dk/BOL101,2008,474.1,437.0,511.3,at risk: who owns knows no municipality,yes
+O740,homes of owners in Silkeborg,StatBank BOL101,https://www.statistikbanken.dk/BOL101,2008,474.5,439.1,510.0,at risk: who owns knows no municipality,yes
+O741,homes of owners in Samsø,StatBank BOL101,https://www.statistikbanken.dk/BOL101,2008,29.6,22.7,36.5,at risk: who owns knows no municipality,yes
+O746,homes of owners in Skanderborg,StatBank BOL101,https://www.statistikbanken.dk/BOL101,2008,339.0,312.9,365.2,at risk: who owns knows no municipality,yes
+O751,homes of owners in Aarhus,StatBank BOL101,https://www.statistikbanken.dk/BOL101,2008,1033.9,968.2,1099.7,at risk: who owns knows no municipality,yes
+O756,homes of owners in Ikast-Brande,StatBank BOL101,https://www.statistikbanken.dk/BOL101,2008,234.0,211.3,256.7,at risk: who owns knows no municipality,yes
+O760,homes of owners in Ringkøbing-Skjern,StatBank BOL101,https://www.statistikbanken.dk/BOL101,2008,367.9,341.0,394.8,at risk: who owns knows no municipality,yes
+O766,homes of owners in Hedensted,StatBank BOL101,https://www.statistikbanken.dk/BOL101,2008,297.7,275.6,319.8,at risk: who owns knows no municipality,yes
+O773,homes of owners in Morsø,StatBank BOL101,https://www.statistikbanken.dk/BOL101,2008,144.6,127.6,161.5,at risk: who owns knows no municipality,yes
+O779,homes of owners in Skive,StatBank BOL101,https://www.statistikbanken.dk/BOL101,2008,274.9,249.2,300.6,at risk: who owns knows no municipality,yes
+O787,homes of owners in Thisted,StatBank BOL101,https://www.statistikbanken.dk/BOL101,2008,299.2,275.2,323.3,at risk: who owns knows no municipality,yes
+O791,homes of owners in Viborg,StatBank BOL101,https://www.statistikbanken.dk/BOL101,2008,519.4,484.4,554.4,at risk: who owns knows no municipality,yes
+O810,homes of owners in Brønderslev,StatBank BOL101,https://www.statistikbanken.dk/BOL101,2008,222.2,200.7,243.6,at risk: who owns knows no municipality,yes
+O813,homes of owners in Frederikshavn,StatBank BOL101,https://www.statistikbanken.dk/BOL101,2008,364.9,333.9,395.8,at risk: who owns knows no municipality,yes
+O820,homes of owners in Vesthimmerlands,StatBank BOL101,https://www.statistikbanken.dk/BOL101,2008,232.6,210.5,254.6,at risk: who owns knows no municipality,yes
+O825,homes of owners in Læsø,StatBank BOL101,https://www.statistikbanken.dk/BOL101,2008,15.7,11.0,20.4,at risk: who owns knows no municipality,yes
+O840,homes of owners in Rebild,StatBank BOL101,https://www.statistikbanken.dk/BOL101,2008,190.1,172.5,207.7,at risk: who owns knows no municipality,yes
+O846,homes of owners in Mariagerfjord,StatBank BOL101,https://www.statistikbanken.dk/BOL101,2008,252.5,229.0,276.1,at risk: who owns knows no municipality,yes
+O849,homes of owners in Jammerbugt,StatBank BOL101,https://www.statistikbanken.dk/BOL101,2008,262.9,242.7,283.0,at risk: who owns knows no municipality,yes
+O851,homes of owners in Aalborg,StatBank BOL101,https://www.statistikbanken.dk/BOL101,2008,846.7,791.9,901.5,at risk: who owns knows no municipality,yes
+O860,homes of owners in Hjørring,StatBank BOL101,https://www.statistikbanken.dk/BOL101,2008,402.7,372.4,433.0,at risk: who owns knows no municipality,yes
+N,"homes of owners in Denmark, 1 January 2009",StatBank BOLRD,https://www.statistikbanken.dk/BOLRD,2008,26178.3,25890.1,26466.5,at risk: 54 to 56 per cent of families owned in a prototype,yes
+REJ1,per cent of owners (everybody in the home) with 1 room,StatBank BOL203,https://www.statistikbanken.dk/BOL203,2008,0.32,0.21,0.43,,yes
+REJ2,per cent of owners (everybody in the home) with 2 rooms,StatBank BOL203,https://www.statistikbanken.dk/BOL203,2008,2.89,2.56,3.22,,yes
+REJ3,per cent of owners (everybody in the home) with 3 rooms,StatBank BOL203,https://www.statistikbanken.dk/BOL203,2008,11.29,10.67,11.9,,yes
+REJ4,per cent of owners (everybody in the home) with 4 rooms,StatBank BOL203,https://www.statistikbanken.dk/BOL203,2008,28.63,27.75,29.51,,yes
+REJ5,per cent of owners (everybody in the home) with 5 rooms,StatBank BOL203,https://www.statistikbanken.dk/BOL203,2008,27.03,26.16,27.9,,yes
+REJ6,per cent of owners (everybody in the home) with 6 or more rooms,StatBank BOL203,https://www.statistikbanken.dk/BOL203,2008,29.84,28.95,30.74,,yes
+RLEJ1,per cent of tenants (everybody in the home) with 1 room,StatBank BOL203,https://www.statistikbanken.dk/BOL203,2008,6.11,5.62,6.6,,yes
+RLEJ2,per cent of tenants (everybody in the home) with 2 rooms,StatBank BOL203,https://www.statistikbanken.dk/BOL203,2008,24.1,23.23,24.97,,yes
+RLEJ3,per cent of tenants (everybody in the home) with 3 rooms,StatBank BOL203,https://www.statistikbanken.dk/BOL203,2008,33.15,32.2,34.11,,yes
+RLEJ4,per cent of tenants (everybody in the home) with 4 rooms,StatBank BOL203,https://www.statistikbanken.dk/BOL203,2008,24.98,24.1,25.86,,yes
+RLEJ5,per cent of tenants (everybody in the home) with 5 rooms,StatBank BOL203,https://www.statistikbanken.dk/BOL203,2008,6.46,5.96,6.96,,yes
+RLEJ6,per cent of tenants (everybody in the home) with 6 or more rooms,StatBank BOL203,https://www.statistikbanken.dk/BOL203,2008,5.2,4.75,5.65,,yes
+U125-0,people aged 0-5 in detached houses,StatBank BOL201,https://www.statistikbanken.dk/BOL201,2008,4298.3,4148.4,4448.3,,yes
+U130-0,people aged 0-5 in terraced houses,StatBank BOL201,https://www.statistikbanken.dk/BOL201,2008,834.4,735.5,933.2,,yes
+U140-0,people aged 0-5 in flats,StatBank BOL201,https://www.statistikbanken.dk/BOL201,2008,1936.9,1800.2,2073.6,,yes
+U125-1,people aged 6-11 in detached houses,StatBank BOL201,https://www.statistikbanken.dk/BOL201,2008,4924.6,4778.2,5071.0,,yes
+U130-1,people aged 6-11 in terraced houses,StatBank BOL201,https://www.statistikbanken.dk/BOL201,2008,871.1,770.2,972.0,,yes
+U140-1,people aged 6-11 in flats,StatBank BOL201,https://www.statistikbanken.dk/BOL201,2008,1504.3,1378.3,1630.3,,yes
+U125-2,people aged 12-17 in detached houses,StatBank BOL201,https://www.statistikbanken.dk/BOL201,2008,5219.4,5070.3,5368.5,,yes
+U130-2,people aged 12-17 in terraced houses,StatBank BOL201,https://www.statistikbanken.dk/BOL201,2008,937.7,833.2,1042.3,,yes
+U140-2,people aged 12-17 in flats,StatBank BOL201,https://www.statistikbanken.dk/BOL201,2008,1461.2,1335.9,1586.5,,yes
+U125-3,people aged 18-24 in detached houses,StatBank BOL201,https://www.statistikbanken.dk/BOL201,2008,3029.3,2870.9,3187.6,,yes
+U130-3,people aged 18-24 in terraced houses,StatBank BOL201,https://www.statistikbanken.dk/BOL201,2008,709.2,616.6,801.9,,yes
+U140-3,people aged 18-24 in flats,StatBank BOL201,https://www.statistikbanken.dk/BOL201,2008,3857.2,3693.9,4020.5,,yes
+U125-4,people aged 25-29 in detached houses,StatBank BOL201,https://www.statistikbanken.dk/BOL201,2008,1685.8,1560.4,1811.2,,yes
+U130-4,people aged 25-29 in terraced houses,StatBank BOL201,https://www.statistikbanken.dk/BOL201,2008,469.2,393.6,544.8,,yes
+U140-4,people aged 25-29 in flats,StatBank BOL201,https://www.statistikbanken.dk/BOL201,2008,3326.7,3191.6,3461.7,,yes
+U125-5,people aged 30-39 in detached houses,StatBank BOL201,https://www.statistikbanken.dk/BOL201,2008,7060.6,6848.4,7272.7,,yes
+U130-5,people aged 30-39 in terraced houses,StatBank BOL201,https://www.statistikbanken.dk/BOL201,2008,1503.3,1370.1,1636.5,,yes
+U140-5,people aged 30-39 in flats,StatBank BOL201,https://www.statistikbanken.dk/BOL201,2008,4925.0,4720.9,5129.2,,yes
+U125-6,people aged 40-49 in detached houses,StatBank BOL201,https://www.statistikbanken.dk/BOL201,2008,9272.0,9057.5,9486.6,,yes
+U130-6,people aged 40-49 in terraced houses,StatBank BOL201,https://www.statistikbanken.dk/BOL201,2008,1761.8,1618.2,1905.3,,yes
+U140-6,people aged 40-49 in flats,StatBank BOL201,https://www.statistikbanken.dk/BOL201,2008,3686.8,3495.1,3878.5,,yes
+U125-7,people aged 50-59 in detached houses,StatBank BOL201,https://www.statistikbanken.dk/BOL201,2008,8173.7,7972.6,8374.7,,yes
+U130-7,people aged 50-59 in terraced houses,StatBank BOL201,https://www.statistikbanken.dk/BOL201,2008,1768.7,1626.3,1911.2,,yes
+U140-7,people aged 50-59 in flats,StatBank BOL201,https://www.statistikbanken.dk/BOL201,2008,2967.8,2793.4,3142.2,,yes
+U125-8,people aged 60-69 in detached houses,StatBank BOL201,https://www.statistikbanken.dk/BOL201,2008,7193.6,6998.1,7389.2,,yes
+U130-8,people aged 60-69 in terraced houses,StatBank BOL201,https://www.statistikbanken.dk/BOL201,2008,1823.9,1680.6,1967.2,,yes
+U140-8,people aged 60-69 in flats,StatBank BOL201,https://www.statistikbanken.dk/BOL201,2008,2745.5,2577.9,2913.1,,yes
+U125-9,people aged 70-79 in detached houses,StatBank BOL201,https://www.statistikbanken.dk/BOL201,2008,3358.4,3209.2,3507.6,,yes
+U130-9,people aged 70-79 in terraced houses,StatBank BOL201,https://www.statistikbanken.dk/BOL201,2008,1289.2,1171.6,1406.7,,yes
+U140-9,people aged 70-79 in flats,StatBank BOL201,https://www.statistikbanken.dk/BOL201,2008,1935.7,1800.5,2070.9,,yes
+U125-10,people aged 80-89 in detached houses,StatBank BOL201,https://www.statistikbanken.dk/BOL201,2008,1230.3,1127.6,1332.9,,yes
+U130-10,people aged 80-89 in terraced houses,StatBank BOL201,https://www.statistikbanken.dk/BOL201,2008,801.9,711.5,892.4,,yes
+U140-10,people aged 80-89 in flats,StatBank BOL201,https://www.statistikbanken.dk/BOL201,2008,1363.7,1258.8,1468.5,,yes
+U125-11,people aged 90 and over in detached houses,StatBank BOL201,https://www.statistikbanken.dk/BOL201,2008,145.1,106.4,183.8,,yes
+U130-11,people aged 90 and over in terraced houses,StatBank BOL201,https://www.statistikbanken.dk/BOL201,2008,160.2,120.2,200.3,,yes
+U140-11,people aged 90 and over in flats,StatBank BOL201,https://www.statistikbanken.dk/BOL201,2008,313.1,266.6,359.6,,yes
+M2008,moves inside a municipality,StatBank FLY33,https://www.statistikbanken.dk/FLY33,2008,9837.1,9494.0,10180.2,miss expected: the lives have a fifth of them,yes
+M2009,moves inside a municipality,StatBank FLY33,https://www.statistikbanken.dk/FLY33,2009,9613.0,9273.4,9952.6,miss expected: the lives have a fifth of them,yes
+M2010,moves inside a municipality,StatBank FLY33,https://www.statistikbanken.dk/FLY33,2010,9818.3,9475.4,10161.1,miss expected: the lives have a fifth of them,yes
+M2011,moves inside a municipality,StatBank FLY33,https://www.statistikbanken.dk/FLY33,2011,9772.6,9430.5,10114.7,miss expected: the lives have a fifth of them,yes
+M2012,moves inside a municipality,StatBank FLY33,https://www.statistikbanken.dk/FLY33,2012,9908.9,9564.7,10253.2,miss expected: the lives have a fifth of them,yes
+M2013,moves inside a municipality,StatBank FLY33,https://www.statistikbanken.dk/FLY33,2013,9816.5,9473.7,10159.3,miss expected: the lives have a fifth of them,yes
+M2014,moves inside a municipality,StatBank FLY33,https://www.statistikbanken.dk/FLY33,2014,9663.1,9322.7,10003.5,miss expected: the lives have a fifth of them,yes
+M2015,moves inside a municipality,StatBank FLY33,https://www.statistikbanken.dk/FLY33,2015,9910.7,9566.5,10255.0,miss expected: the lives have a fifth of them,yes
+M2016,moves inside a municipality,StatBank FLY33,https://www.statistikbanken.dk/FLY33,2016,9610.5,9270.9,9950.1,miss expected: the lives have a fifth of them,yes
+M2017,moves inside a municipality,StatBank FLY33,https://www.statistikbanken.dk/FLY33,2017,9847.4,9504.1,10190.7,miss expected: the lives have a fifth of them,yes
+M2018,moves inside a municipality,StatBank FLY33,https://www.statistikbanken.dk/FLY33,2018,9731.3,9389.8,10072.8,miss expected: the lives have a fifth of them,yes
+M2019,moves inside a municipality,StatBank FLY33,https://www.statistikbanken.dk/FLY33,2019,9644.2,9304.1,9984.3,miss expected: the lives have a fifth of them,yes
+M2020,moves inside a municipality,StatBank FLY33,https://www.statistikbanken.dk/FLY33,2020,9897.2,9553.2,10241.3,miss expected: the lives have a fifth of them,yes
+M2021,moves inside a municipality,StatBank FLY33,https://www.statistikbanken.dk/FLY33,2021,10004.0,9658.3,10349.7,miss expected: the lives have a fifth of them,yes
+M2022,moves inside a municipality,StatBank FLY33,https://www.statistikbanken.dk/FLY33,2022,9517.8,9179.7,9855.9,miss expected: the lives have a fifth of them,yes
+M2023,moves inside a municipality,StatBank FLY33,https://www.statistikbanken.dk/FLY33,2023,8888.4,8560.6,9216.3,miss expected: the lives have a fifth of them,yes
+M2024,moves inside a municipality,StatBank FLY33,https://www.statistikbanken.dk/FLY33,2024,8648.4,8324.6,8972.2,miss expected: the lives have a fifth of them,yes
+M2025,moves inside a municipality,StatBank FLY33,https://www.statistikbanken.dk/FLY33,2025,8786.2,8460.1,9112.2,miss expected: the lives have a fifth of them,yes
+E125,detached houses nobody is registered in,StatBank BOL101,https://www.statistikbanken.dk/BOL101,2008,1057.6,973.8,1141.3,in the draw,no
+E130,terraced houses nobody is registered in,StatBank BOL101,https://www.statistikbanken.dk/BOL101,2008,362.9,313.9,412.0,in the draw,no
+E140,flats nobody is registered in,StatBank BOL101,https://www.statistikbanken.dk/BOL101,2008,1605.1,1501.9,1708.3,in the draw,no
+E150,student hostels nobody is registered in,StatBank BOL101,https://www.statistikbanken.dk/BOL101,2008,140.6,110.0,171.1,in the draw,no
+E565,holiday homes nobody is registered in,StatBank BOL101,https://www.statistikbanken.dk/BOL101,2008,4146.2,3980.3,4312.1,in the draw,no
+C2008,people with a co-operative home,rows of Statistics Denmark's FORMAND,https://www.dst.dk/extranet/ForskningVariabellister/Datasaetlister/FORMAND%20-%20Formue%20og%20g%C3%A6ld%20formue%20andel.html,2008,5283.7,5062.2,5505.1,in the draw,no
+C2009,people with a co-operative home,rows of Statistics Denmark's FORMAND,https://www.dst.dk/extranet/ForskningVariabellister/Datasaetlister/FORMAND%20-%20Formue%20og%20g%C3%A6ld%20formue%20andel.html,2009,5273.6,5052.3,5494.8,in the draw,no
+C2010,people with a co-operative home,rows of Statistics Denmark's FORMAND,https://www.dst.dk/extranet/ForskningVariabellister/Datasaetlister/FORMAND%20-%20Formue%20og%20g%C3%A6ld%20formue%20andel.html,2010,5254.4,5033.5,5475.3,in the draw,no
+C2011,people with a co-operative home,rows of Statistics Denmark's FORMAND,https://www.dst.dk/extranet/ForskningVariabellister/Datasaetlister/FORMAND%20-%20Formue%20og%20g%C3%A6ld%20formue%20andel.html,2011,5273.5,5052.2,5494.8,in the draw,no
+C2012,people with a co-operative home,rows of Statistics Denmark's FORMAND,https://www.dst.dk/extranet/ForskningVariabellister/Datasaetlister/FORMAND%20-%20Formue%20og%20g%C3%A6ld%20formue%20andel.html,2012,5266.0,5044.9,5487.2,in the draw,no
+C2013,people with a co-operative home,rows of Statistics Denmark's FORMAND,https://www.dst.dk/extranet/ForskningVariabellister/Datasaetlister/FORMAND%20-%20Formue%20og%20g%C3%A6ld%20formue%20andel.html,2013,5319.8,5097.6,5542.1,in the draw,no
+C2014,people with a co-operative home,StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2014,5325.4,5103.0,5547.7,in the draw,no
+C2015,people with a co-operative home,StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2015,5344.5,5121.7,5567.2,in the draw,no
+C2016,people with a co-operative home,StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2016,5329.6,5107.1,5552.1,in the draw,no
+C2017,people with a co-operative home,StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2017,5272.5,5051.0,5493.9,in the draw,no
+C2018,people with a co-operative home,StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2018,5217.9,4997.5,5438.3,in the draw,no
+C2019,people with a co-operative home,StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2019,5154.3,4935.1,5373.4,in the draw,no
+C2020,people with a co-operative home,StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2020,5089.5,4871.6,5307.4,in the draw,no
+C2021,people with a co-operative home,StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2021,5003.7,4787.6,5219.9,in the draw,no
+C2022,people with a co-operative home,StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2022,4940.1,4725.2,5155.0,in the draw,no
+C2023,people with a co-operative home,StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2023,4877.5,4663.8,5091.1,in the draw,no
+C2024,people with a co-operative home,StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2024,4843.4,4630.5,5056.4,in the draw,no
+C2025,people with a co-operative home,StatBank FORMUE11,https://www.statistikbanken.dk/FORMUE11,2025,4729.7,4519.1,4940.3,in the draw,no

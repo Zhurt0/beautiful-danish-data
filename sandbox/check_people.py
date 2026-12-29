@@ -114,7 +114,7 @@ def check_json(P):
     notes = {(r["register"], r["variable"]): r["in_the_sandbox"] for r in csv.DictReader(open(OUT / "variables.csv", encoding="utf-8"))}
     kom = {r["KOM"]: r["name"] for r in csv.DictReader(open(OUT / "kom.csv", encoding="utf-8"))}
     edu = {r["HFAUDD"]: r for r in csv.DictReader(open(OUT / "hfaudd_levels.csv", encoding="utf-8"))}
-    bef_files = sorted(f.stem for f in OUT.glob("BEF*.csv") if not f.name.startswith("."))
+    bef_files = sorted(f.stem for f in OUT.glob("BEF2*.csv") if not f.name.startswith("."))
     for p in P["people"]:
         who = p["key"]
         # the timeline
@@ -194,18 +194,18 @@ def check_json(P):
             d, j = F["degree_date"], F["job_start"]
             m_after, m_job = int(d[:4]) * 12 + int(d[5:7]), int(j[:4]) * 12 + int(j[5:7]) - 1      # months counted from year 0: the one after the degree, the one of the job
             ym = lambda m: f"{m // 12}-{m % 12 + 1:02d}"
-            akm_years = sorted(year_of(f.stem) for f in OUT.glob("AKM*.csv") if not f.name.startswith("."))
+            akm_years = sorted(year_of(f.stem) for f in OUT.glob("AKM2*.csv") if not f.name.startswith("."))
             worked = {
                 "degree_title": title(F["degree_code"]), "degree_level": edu[F["degree_code"]]["level_name"],
                 "degree_year": int(d[:4]), "job_year": int(j[:4]), "months_without_pay": m_job - m_after, "no_pay_from": ym(m_after), "no_pay_to": ym(m_job - 1),
                 "spell_first": int(d[:4]), "spell_last": int(j[:4]) - 1,
                 "ras_means": F["ras_means"] if note_says(notes, "RAS", "SOC_STATUS_KODE", F["ras_code"], F["ras_means"]) else "?",
                 "work_kom_name": name(F["work_kom"]), "home_kom_name": name(F["home_kom"]),
-                "last_year": max(year_of(f.stem) for f in OUT.glob("IND*.csv") if not f.name.startswith(".")),
+                "last_year": max(year_of(f.stem) for f in OUT.glob("IND2*.csv") if not f.name.startswith(".")),
                 "years_after": sum(y >= int(j[:4]) for y in akm_years),
             }
         else:
-            socio = {year_of(f.stem): match(f.stem, {"PNR": pnr})[0]["SOCIO13"] for f in sorted(OUT.glob("AKM*.csv")) if not f.name.startswith(".")}
+            socio = {year_of(f.stem): match(f.stem, {"PNR": pnr})[0]["SOCIO13"] for f in sorted(OUT.glob("AKM2*.csv")) if not f.name.startswith(".")}
             r_ = min(y for y, v in socio.items() if v == "322")
             spouse = next((r["AEGTE_ID"] for f in bef_files for r in match(f, {"PNR": pnr}) if r["AEGTE_ID"]), None)
             worked = {

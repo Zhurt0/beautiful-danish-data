@@ -1,0 +1,14 @@
+id,year,what,lowest,highest,source,address
+Fa-2010,2010,"exports of manufacturers that are goods of their own division, per cent",75,100,"the design (1 less the published share of goods bought and sold again, and the kinds that no manufacturer of the division makes)",
+Fr-2010,2010,"the same, firms that report their sales",75,100,the design,
+H-2010,2010,"exports of other goods over turnover, firms that report, per cent",0,8.9,"StatBank OMS6, goods bought and sold again over all turnover, B and C",https://www.statistikbanken.dk/OMS6
+Fa-2015,2015,"exports of manufacturers that are goods of their own division, per cent",75,100,"the design (1 less the published share of goods bought and sold again, and the kinds that no manufacturer of the division makes)",
+Fr-2015,2015,"the same, firms that report their sales",75,100,the design,
+H-2015,2015,"exports of other goods over turnover, firms that report, per cent",0,13.0,"StatBank OMS6, goods bought and sold again over all turnover, B and C",https://www.statistikbanken.dk/OMS6
+Fa-2021,2021,"exports of manufacturers that are goods of their own division, per cent",75,100,"the design (1 less the published share of goods bought and sold again, and the kinds that no manufacturer of the division makes)",
+Fr-2021,2021,"the same, firms that report their sales",75,100,the design,
+H-2021,2021,"exports of other goods over turnover, firms that report, per cent",0,16.7,"StatBank OMS6, goods bought and sold again over all turnover, B and C",https://www.statistikbanken.dk/OMS6
+K-C14-other,,"exports in trade.json, clothing makers: miscellaneous manufactures, where clothes are, per cent",90,100,"the design; weak, the rule gives it",
+K-C15-other,,"exports in trade.json, leather and shoe makers: miscellaneous manufactures, where shoes are, per cent",90,100,"the design; weak, the rule gives it",
+K-C19-fuel,,"exports in trade.json, refineries: fuel, per cent",90,100,"the design; weak, the rule gives it",
+K-C21-chemicals,,"exports in trade.json, medicine makers: chemicals, where medicine is, per cent",90,100,"the design; weak, the rule gives it",

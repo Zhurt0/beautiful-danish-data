@@ -1,0 +1,29 @@
+PSOC_STATUS_KODE,PSTILL,title or reason
+110,12,"Selvstaendige / Momsbetaler: PSTILL splits the self-employed in four (12, 13, 14, 19); 12 as in ronchi2026"
+112,11,Arbejdsgiver
+120,20,Medhjaelpende aegtefaelle
+131,31,ledelsesarbejde / Topledere
+132,32,hoejeste niveau
+133,34,mellemniveau
+134,35,grundniveau
+135,36,Andre loenmodtagere
+136,37,u.n.a.
+200,40,Arbejdsloes
+311,45,Beskaeftiget uden loen
+312,57,Feriedagpenge / Delvis ledighed: only in ronchi2026
+313,46,Vejledning og opkvalificering / Uddannelsesforanstaltning
+314,52,Ledighedsydelse
+315,41,Orlov fra ledighed
+316,42,Barselsdagpenge
+317,43,Sygedagpenge
+318,95,Kontanthjaelp
+319,97,Integrationsydelse / Introduktionsydelse
+320,49,Revalidering
+411,93,Foertidspension
+412,50,Efterloen
+413,56,Fleksydelse
+414,92,Folkepension
+415,94,Anden pension / Tjenestemandspension
+511,91,Under uddannelse; ronchi2026 has 96
+512,96,Boern og unge
+513,90,Oevrige uden for arbejdsstyrken

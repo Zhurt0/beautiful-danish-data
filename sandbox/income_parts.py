@@ -95,6 +95,8 @@ ADDED = [       # (variable, what the sandbox puts there[, years])
     ("KAPINDKP", "Capital income for tax: QRENTIND - RENTUDGPR. Business and other capital income are missing, so it is more negative than the published total."),
     ("PERINDKP", "Personal income for tax: PERSONINDK - SLUTBID - the rest of DAGPENGE_KONTANT_13, which counts as tax-free because it is mostly child and housing benefit. The formula is ours, from the parts in the tax statistics; pension contributions are not deducted."),
     ("QSPLINDK", "Taxable income: PERINDKP + KAPINDKP - LIGNFRDP, as in the tax statistics. Share income is not in it. Deficits carried forward and the business tax scheme are missing; a few are negative."),
+    ("OMFANG", "Tax liability: 1 fully taxable all year, at least 15 years old, and living in Denmark at both ends of the year. There is one value here, so it cannot be analysed: everybody in IND is. The real files also have 2 not here all year or died in it, 3 pay from Denmark but not taxable here (from 2002), 4 children under 15 without income and people who are not taxable, 5 died and not assessed (from 2002). Keep 1 in your code."),
+    ("DSPSUM", "Special pension contribution, 1 per cent of earnings from 1998 to 2003: 0, in the file of 2008 only, the last one of the real register. There is one value here, so it cannot be analysed: the scheme had ended.", (None, 2008)),
 ]
 NEW = [a[0] for a in ADDED]
 TEXT = {"BESKST02"}
@@ -345,6 +347,7 @@ def after(G, files, rnd, rnd_amounts):
             x["KAPINDKP"] = x["QRENTIND"] - x["RENTUDGPR"]
             x["PERINDKP"] = x["PERSONINDK"] - x["SLUTBID"] - (x["DAGPENGE_KONTANT_13"] - x["ARBLHUMV"] - x["KONTHJ"] - x["ADAGP"] - x["BDAGP"])
             x["QSPLINDK"] = x["PERINDKP"] + x["KAPINDKP"] - x["LIGNFRDP"]
+            x["OMFANG"], x["DSPSUM"] = 1, 0                # one value for everybody here
             r += [x[n] for n in names[old:]]
 
 
@@ -354,7 +357,7 @@ def checks(G, files):
     assert [v[0] for v in G.SCHEMA["IND"][3]][-len(NEW):] == NEW, "IND: the new variables are not the last"
     for a in ADDED:     # the years of Statistics Denmark's list (it gives none for ADAGP)
         first, last = _LIST[a[0]][2:4]
-        assert a[0] == "ADAGP" or int(first) <= G.Y0 * 100 + 12 and int(last) == (201312 if len(a) > 2 else G.Y1 * 100 + 12), f"IND: {a[0]} has other years in Statistics Denmark's list"
+        assert a[0] == "ADAGP" or int(first) <= G.Y0 * 100 + 12 and int(last) == (a[2][1] if len(a) > 2 else G.Y1) * 100 + 12, f"IND: {a[0]} has other years in Statistics Denmark's list"
     born = {p.pnr: p.born for p in G.ALL}
     law = lambda b: 65 if b < "1954-01-01" else 65.5 if b < "1954-07-01" else 66 if b < "1955-01-01" else 66.5 if b < "1955-07-01" else 67     # written out again, not read from the table
     old_enough = {q: (b.year * 12 + b.month - 1 + 12 * law(b.isoformat())) // 12 for q, b in born.items()}                                        # the year the state pension age is reached
@@ -364,7 +367,7 @@ def checks(G, files):
         if name not in files:
             continue
         names, old = columns(G, y)
-        assert len(names) - old == (25 if y <= 2013 else 22) and len({len(r) for r in files[name]} | {len(names)}) == 1, f"{name}: a row with the wrong number of columns"
+        assert len(names) - old == (27 if y == 2008 else 26 if y <= 2013 else 23) and len({len(r) for r in files[name]} | {len(names)}) == 1, f"{name}: a row with the wrong number of columns"
         rows = [dict(zip(names, r)) for r in files[name]]
         atp, akm, out = contributions(G, y, files, born), {r[0]: r for r in files[f"AKM{y}12"]}, unemployed(G, y, files)
         scheme = {r[0] for r in files[f"PENSFORM{y}"] if r[3] == "A"} if f"PENSFORM{y}" in files else None

@@ -4,8 +4,10 @@
 Run `python3 build.py` after editing data/papers.json or data/variables.json.
 """
 from datetime import date
+from itertools import groupby
 import hashlib
 import html
+import importlib.util
 import re
 import json
 import math
@@ -3063,11 +3065,11 @@ SANDBOX = json.loads(_SB.read_text()) if _SB.exists() else None
 if SANDBOX:   # Datamark is a site of its own in datamark/ (DM_PAGES); the field guide links to it once
     NAV_MAIN.append(("sandbox.html", SB_NAME_NAV))
 SB_CODE = "https://github.com/Zhurt0/beautiful-danish-data/tree/main/sandbox"
-SB_COUNT = {8: "Eight", 9: "Nine", 10: "Ten", 11: "Eleven", 12: "Twelve", 13: "Thirteen", 14: "Fourteen", 15: "Fifteen", 16: "Sixteen", 17: "Seventeen", 18: "Eighteen", 19: "Nineteen", 20: "Twenty", 21: "Twenty-one", 22: "Twenty-two", 23: "Twenty-three"}
-# The names of the two versions (English, Chinese), and what a release build leaves for this page. All of it has to be of one
-# version; sandbox/README.md, "Run it", has the commands in order.
-DM_FULL, DM_QUICK = ("Datamark 1.1", "Datamark 1.1"), ("Datamark quick", "Datamark 快速版")
-DM_RELEASED = "2026-12-28"   # the day of the release, "2026-12-31": set here at the release, and nowhere else; None leaves the date off the page
+# THE SWITCH. The version that can be downloaded and the day it came out. On the day of a release this line is the only one to change:
+# it picks data/datamark-manifest-<version>.json, and with it every download, size, version number and date on the pages.
+DM_OUT = ("1.1.0", "2026-12-28")
+DM_BEFORE = "1.1.0"          # the version before the one that data/sandbox.json describes: registers and columns that its manifest lacks are marked as new
+DM_FULL, DM_QUICK = (f"Datamark {DM_OUT[0].rsplit('.', 1)[0]}",) * 2, ("Datamark quick", "Datamark 快速版")   # the two versions, English and Chinese
 DM_FULL_N, DM_QUICK_N = 100_000, 10_000
 
 
@@ -3076,20 +3078,30 @@ def _dm_json(path):
     return json.loads(f.read_text()) if f.exists() else None
 
 
-DM = _dm_json("data/datamark-manifest.json")                                  # package.py --page-copy: names, sizes and addresses of the downloads
+DM = _dm_json(f"data/datamark-manifest-{DM_OUT[0]}.json")                     # package.py --page-copy: names, sizes and addresses of the downloads
+DM_OLD = _dm_json(f"data/datamark-manifest-{DM_BEFORE}.json")
+DM_CHECKS = _dm_json("data/datamark-checks.json")                             # release_counts.py: how many tests pass, and how much of the papers' code finds its files
 SB_GEO = _dm_json("sandbox/geo_release.json")                                 # geo_check.py --release: the spread over Denmark
 SB_DESIGNS = _dm_json("sandbox/loop/benchmarks/results/published.json")       # run.py --published, then figures.py: the four figures
 SB_PLANT = _dm_json("sandbox/planted_100k/results.json")                      # the planted effect as judged and measured
+SB_V, DM_AHEAD = "", False   # the version the pages describe, and whether it is still ahead of the one that can be downloaded
 if SANDBOX:
     _v, _bad = SANDBOX["version"], []
+    _num = lambda v: tuple(int(x) for x in v.split("-")[0].split("."))
+    SB_V, DM_AHEAD = "{}.{}".format(*_num(_v)), _num(_v) > _num(DM_OUT[0])
+    if not DM_AHEAD and _v != DM_OUT[0]:
+        _bad.append(f"data/sandbox.json is of version {_v}, and the downloads are {DM_OUT[0]}")
     if (SANDBOX["start"], SANDBOX.get("is_planted")) != (DM_FULL_N, True):
         _bad.append(f"data/sandbox.json is not the full version of {DM_FULL_N:,} people with the planted effect")
-    if not DM or DM["version"] != _v or not {"100k", "10k"} <= set(DM["sizes"]):
-        _bad.append(f"data/datamark-manifest.json is missing or not the manifest of both sizes of {_v}")
+    if not DM or DM["version"] != DM_OUT[0] or not {"100k", "10k"} <= set(DM["sizes"]):
+        _bad.append(f"data/datamark-manifest-{DM_OUT[0]}.json is missing or not the manifest of both sizes of {DM_OUT[0]}")
     elif not DM["sizes"]["100k"]["is_planted"] or DM["sizes"]["10k"]["is_planted"] or not all(z["url"] for z in DM["files"] + DM["other_files"]):
-        _bad.append("data/datamark-manifest.json: the full version must be planted, the quick one not, and every file must have an address")
+        _bad.append(f"data/datamark-manifest-{DM_OUT[0]}.json: the full version must be planted, the quick one not, and every file must have an address")
+    if not DM_OLD or not DM_CHECKS:
+        _bad.append(f"data/datamark-manifest-{DM_BEFORE}.json or data/datamark-checks.json is missing")
     for _d, _f in ((SB_GEO, "sandbox/geo_release.json"), (SB_DESIGNS, "sandbox/loop/benchmarks/results/published.json")):
-        if not _d or [_d.get("build", {}).get(k) for k in ("version", "start", "is_planted")] != [_v, DM_FULL_N, True]:
+        _b = (_d or {}).get("build", {})
+        if _b.get("version") not in ({_v, DM_OUT[0]} if DM_AHEAD else {_v}) or (_b.get("start"), _b.get("is_planted")) != (DM_FULL_N, True):
             _bad.append(f"{_f} is missing or was not made from the full version of {_v}")
     if _bad:
         raise SystemExit("The Datamark pages cannot be built (sandbox/README.md, \"Run it\"):\n  " + "\n  ".join(_bad))
@@ -3100,12 +3112,60 @@ SB_GEO_REPORT = "https://github.com/Zhurt0/beautiful-danish-data/blob/main/sandb
 SB_PLANT_REPORT = "https://github.com/Zhurt0/beautiful-danish-data/blob/main/sandbox/planted_100k/RESULTS.md"
 SB_README = "https://github.com/Zhurt0/beautiful-danish-data/blob/main/sandbox/README.md"
 SB_LIMITS = [
-    "{n} registers so far. Hospital visits and housing are not there yet, and firm accounts only in outline.",
+    "{n} registers so far. The hospital registers end in 2018, because they changed in 2019, and the housing census is there for one day, 31 December 2008.",
+    "KOM and REG in BEF, KOM in BOL and PSOC_STATUS_KODE in IDAP are numbers in the Stata files here and text at Statistics Denmark. Convert them first, or code that runs here stops there.",
+    "Some columns hold one value, such as KOERETOEJART in DMRB, because every vehicle here is a passenger car. They are there so that code runs. Nothing can be analysed with them, and code that forgets to choose looks right here and is wrong on the real data.",
+    "Wealth around the purchase of a home cannot be studied: owners are picked partly by the real estate they have in later years, and the register of owners and the income file often disagree about who owns.",
+    "Events in the new registers lead to nothing. A hospital stay, a diagnosis, a course or a prison term changes nobody's pay, work or benefits.",
     "Unemployment is laid over incomes that were drawn first. The totals follow the published tables, but a person's benefits do not always fit the unemployment.",
     "The files start in 2008. Many papers use earlier years, and registers that ended before then, such as FAIN.",
-    "KOM and REG in BEF and PSOC_STATUS_KODE in IDAP are numbers in the Stata files here and text at Statistics Denmark. Convert them first, or code that runs here stops there.",
     "Some behaviour has no published table behind it and is set by hand, for example when young adults leave home and when couples move in together.",
 ]
+# Limits that a register's own text in data/sandbox.json (sandbox/dictionary.py) does not say. sandbox/README.md, "Where it does not", has the numbers.
+_HOME = "Do not study who becomes an owner, or wealth around the purchase or sale of a home: owners are picked partly by the real estate they have in later years, and the real estate in IND goes on and off from year to year."
+_KOM = "{} is a number in the Stata files here, and papers' code treats it as text: convert it first."
+_SENTENCED = "Do not study the age or sex of the people sentenced to prison: far too many are under 18 or women."
+_FAMILIES = "Do not study types of family over time: single fathers are almost absent in 2008 and then grow in number for no real reason."
+_FIRST = "Do not study firms over time: turnover falls to about a fifth when a firm gets its first employee"
+_FIRMS = _FIRST + ", and in education it collapses from 2013 to 2014."
+_BIRTHS = "Do not study the time between births: some brothers and sisters are born too close together."
+SB_NOTES = {
+    "BEF": "KOM and REG are numbers in the Stata files here and text at Statistics Denmark: convert them first. " + _FAMILIES,
+    "IDAP": "PSOC_STATUS_KODE is a number in the Stata files here and text at Statistics Denmark: convert it first.",
+    "BEFADR": "Homes that are let have no earlier tenants. " + _KOM.format("KOM"),
+    "BEFBOP": "Nobody has an address before the one of 31 December 2007.",
+    "FLYT": "Moves inside a municipality are far too few: only those of people who leave their parents or a partner.",
+    "BOL": "KOM is a number in the Stata files here and text at Statistics Denmark: convert it first. Do not join the census with the wealth in IND: the two disagree about who owns.",
+    "EJER": _HOME + " " + _KOM.format("KOM"), "EJVK": _HOME + " " + _KOM.format("KOM"), "FORMEJER": _HOME,
+    "EJSA": "There are too few sales, and prices do not follow the size or the place of the home. " + _HOME + " " + _KOM.format("KOM_KD"),
+    "FAIK": "Do not study who becomes an owner or a tenant: most changes of FAMBOLIGFORM are in families that did not move, and EJER picks owners partly by the real estate they have in later years. " + _FAMILIES,
+    "FTBARN": _BIRTHS, "FTDB": _BIRTHS,
+    "MFR": "Do not study care of newborns: children born much too early go home as others do.",
+    "DAGI": "Who is in day care follows age and municipality and knows nothing else of the family.",
+    "LPR_ADM": "Do not study death after a diagnosis: who lives and who dies was settled before.",
+    "LPR_DIAG": "Codes have five characters here and five or more in the real files: test the beginning of a code.",
+    "SSSY": "Do not study how long treatment lasts.",
+    "PSYK_ADM": "Do not study who has which illness.",
+    "PSYK_DIAG": "Do not study the finer codes.",
+    "UDG": "Grades follow the parents' education much less than in Denmark.",
+    "LON": "Do not compare the public with the private sector.",
+    "LONN": "Do not compare the public with the private sector, and do not study bonuses, pensions or overtime.",
+    "DREAM": "Do not study anything by month: a year's pay is spread evenly over the days of a job.",
+    "FIRE": _FIRST + ".",
+    "FIKS": _FIRMS + " The exports to countries outside the EU are goods only; the real box has more.",
+    "FIRM": _FIRMS + " Accounts do not add up over time: do not build capital stocks or production functions on them.",
+    "INPI": "Which kind of pension people pay into is made up.",
+    "DMRB": "Who has a car follows sex, age and the first municipality, and no partner, child, wage or job.",
+    "FORMBIL": "A car does not lose value here. A few are worth millions: use the median, not the mean.",
+    "FATI": "An owner abroad changes nothing in the firm.", "IFATS": "An owner abroad changes nothing in the firm.",
+    "VEUV": "AFSLUTN, how a course ended, is not here. SAS takes a missing column as empty, so code that keeps passed courses runs without an error and finds that nobody passed.",
+    "KRAF": _SENTENCED, "KRIN": _SENTENCED,
+    "KROF": "Do not count victims per case.",
+    "VARK": "From 2017 on a firm's purchases follow its accounts at a fixed share: do not study how they change.",
+    "FUI": "Use the weight, and mind -9999, which marks what was not asked.",
+    "FUI_FORSK": "Use the weight, and mind -9999, which marks what was not asked.",
+    "INDSLUT": "Do not study who uses the deduction.",
+}
 SB_PEOPLE = _dm_json("data/people.json")                                      # sandbox/people.py: three people followed across the registers
 _SBU = ROOT / "sandbox" / "usage.json"
 SB_USAGE = json.loads(_SBU.read_text()) if _SBU.exists() else None
@@ -3371,21 +3431,74 @@ def dm_button(size, group, en, zh):
     return f'<a class="dl-btn" href="{z["url"]}">' + zh_dyn("{what} for Stata ({mb})", {"what": en, "mb": dm_mb(z)}, {"what": zh}) + "</a>"
 
 
+def dm_soon():
+    """The line that says that the pages are ahead of the downloads; nothing once DM_OUT is the version they describe."""
+    if not DM_AHEAD:
+        return ""
+    return f'<p class="blurb"><b>Datamark {SB_V} is not released yet. These pages describe it; the downloads are still those of {DM_OUT[0]}.</b></p>'
+
+
+def dm_groups():
+    """The groups of the downloads and their registers, from sandbox/package.py, so that a new register is on the pages as soon as it is packed."""
+    spec = importlib.util.spec_from_file_location("package", ROOT / "sandbox" / "package.py")
+    pack = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(pack)
+    groups = {g: [r for r in regs if r in SANDBOX["schema"]] for g, (_, regs) in pack.GROUPS.items()}
+    left = set(SANDBOX["schema"]) - {r for regs in groups.values() for r in regs}
+    if left:
+        raise SystemExit(f"sandbox/package.py has no group for {sorted(left)}")
+    return {g: regs for g, regs in groups.items() if regs}
+
+
+def dm_title(group):
+    return "Pay statistics" if group == "earnings" else group.replace("-", " ").capitalize()   # "Earnings" is a variable of papers, with a Chinese word of its own
+
+
 def sb_new():
-    """What 1.1 adds, how far the new columns are from Denmark, and the two downloads that hold no people."""
-    v, day = SANDBOX["version"], date.fromisoformat(DM_RELEASED) if DM_RELEASED else None
-    first = zh_dyn("This is version {v}{on}. Three registers are new: causes of death (<code>DODSAASG</code>), children and their parents (<code>FTBARN</code>) and origin (<code>IEPE</code>). Ten job variables, such as work experience and year of hiring, stand at the end of <code>IDAN</code>, <code>IDAP</code> and <code>RAS</code>, and 25 income variables, such as kinds of pensions and benefits, at the end of <code>IND</code>. No value of 1.0 changed.",
-                   {"v": v, "on": f", released on {day.day} {day:%B} {day.year}" if day else ""}, {"on": f"，发布于 {day.year} 年 {day.month} 月 {day.day} 日" if day else ""})
+    """What the version adds, by group, how far it is from Denmark, and the two downloads that hold no people. Before the release the section of the version that can be downloaded follows."""
+    day, C, old = date.fromisoformat(DM_OUT[1]), DM_CHECKS, DM_OLD["registers"]
+    codes = lambda names: " ".join(f"<code>{x}</code>" for x in names)
+    new = {g: [r for r in regs if r not in old] for g, regs in dm_groups().items()}
+    rows = "".join(f"<tr><td>{dm_title(g)}</td><td>{codes(regs)}</td></tr>\n" for g, regs in new.items() if regs)
+    more = {r: [v[0] for v in SANDBOX["schema"][r]["vars"] if v[0] not in old[r]["variables"]] for r in old}
+    cols = [(r, vs) for r, vs in more.items() if vs]
+    first = zh_dyn("{n} registers are new{on}; <a href=\"files.html#files\">The files</a> says what each one holds. New columns: {cols}. No value of {before} changed.",
+                   {"n": sum(map(len, new.values())), "before": DM_BEFORE.rsplit(".", 1)[0], "on": "" if DM_AHEAD else f" in version {DM_OUT[0]}, released on {day.day} {day:%B} {day.year}",
+                    "cols": "; ".join(f"{codes(vs)} in <code>{r}</code>" for r, vs in cols)},
+                   {"on": "" if DM_AHEAD else f"（版本 {DM_OUT[0]}，发布于 {day.year} 年 {day.month} 月 {day.day} 日）", "cols": "；".join(f"<code>{r}</code> 的 {codes(vs)}" for r, vs in cols)})
+    tests, care = ([sum(x[k] for x in C[part].values()) for k in (0, 1)] for part in ("tests", "tests_health"))
     tools, tables = (next(z for z in DM["common_files"] if z["name"].endswith(f"-{t}.zip")) for t in ("tools", "education-tables"))
-    # 25 of 141 and 42 of 45: sandbox/check_additions.py and check_deaths.py on this build (sandbox/README.md, "Versions")
+    older = ("list the names that older code uses", "列出旧代码使用的名称") if DM_AHEAD else ("write the files under the names that older code opens", "按旧代码打开的文件名写出文件")   # the tools of 1.1 have only the list
     return f"""    <section class="section" id="new">
+        <div class="container">
+            <h2 class="section-title">New in {SB_V}</h2>
+            {dm_soon()}
+            <p class="blurb">{first}</p>
+            <div class="table-wrap">
+            <table class="sb-fit">
+                <thead><tr><th>Group</th><th>New registers</th></tr></thead>
+                <tbody>{rows}</tbody>
+            </table>
+            </div>
+            <p class="blurb">The names, codes, keys and dates follow the documentation where there is any; some are read from papers' code or not verified, and <a href="files.html#files">The files</a> says which. Many published levels are missed: {tests[0]:,} of {tests[1]:,} tests against published numbers pass, and {care[0]} of {care[1]} for hospitals and health insurance. So use {SB_V} to write code, not to learn numbers. Wealth around the purchase of a home cannot be studied, and no paper's code runs from start to end.</p>
+            <h3 class="sb-h3">Tools and education tables</h3>
+            <p class="blurb">{zh_dyn('Two more downloads hold no people and serve both versions. The <a href="{a}">tools</a> ({ma}) stack the yearly files in Stata and R, read the CSV files into SAS, and {older}. The SAS programs have not been run in SAS. The <a href="{b}">education tables</a> ({mb}) give title, level, field and months of schooling for every Danish education code, as Stata and CSV files (source: Statistics Denmark, own processing).',
+                                     {"a": tools["url"], "ma": dm_mb(tools), "b": tables["url"], "mb": dm_mb(tables), "older": older[0]}, {"older": older[1]})}</p>
+        </div>
+    </section>
+""" + (sb_new_out(day) if DM_AHEAD else "")
+
+
+def sb_new_out(day):
+    """What 1.1, still the version to download, added. Shown until DM_OUT is 1.2.0; delete it then."""
+    first = zh_dyn("Version {v}, released on {on}, is still the one to download. Three registers were new in it: causes of death (<code>DODSAASG</code>), children and their parents (<code>FTBARN</code>) and origin (<code>IEPE</code>). Ten job variables, such as work experience and year of hiring, stand at the end of <code>IDAN</code>, <code>IDAP</code> and <code>RAS</code>, and 25 income variables, such as kinds of pensions and benefits, at the end of <code>IND</code>. No value of 1.0 changed.",
+                   {"v": DM_OUT[0], "on": f"{day.day} {day:%B} {day.year}"}, {"on": f"{day.year} 年 {day.month} 月 {day.day} 日"})
+    # 25 of 141 and 42 of 45: sandbox/check_additions.py and check_deaths.py on the build of 1.1.0
+    return f"""    <section class="section" id="new-1-1">
         <div class="container">
             <h2 class="section-title">New in 1.1</h2>
             <p class="blurb">{first}</p>
             <p class="blurb">The new variables have the right names, types and links, but their levels are rough: of 141 tests against published numbers 25 pass, and for the causes of death 42 of 45. Use them to write code, not to learn about Denmark.</p>
-            <h3 class="sb-h3">Tools and education tables</h3>
-            <p class="blurb">{zh_dyn('Two more downloads hold no people and serve both versions. The <a href="{a}">tools</a> ({ma}) stack the yearly files in Stata and R, read the CSV files into SAS, and list the names that older code uses. The SAS programs have not been run in SAS. The <a href="{b}">education tables</a> ({mb}) give title, level, field and months of schooling for every Danish education code, as Stata and CSV files (source: Statistics Denmark, own processing).',
-                                     {"a": tools["url"], "ma": dm_mb(tools), "b": tables["url"], "mb": dm_mb(tables)})}</p>
         </div>
     </section>
 """
@@ -3404,7 +3517,9 @@ def sb_download():
     def cell(size, g):
         return "<td>" + "<br>".join(f'<a href="{z["url"]}">{lab}</a> <span class="muted" style="white-space: nowrap">{dm_mb(z)}</span>' for lab, z in (("Stata", dm_zip(size, g)), ("CSV", dm_zip(size, g, "csv")))) + "</td>"
     rows = "".join(f'<tr><td style="white-space: normal">{e(d["what"])}</td><td>{" ".join(f"<code>{r}</code>" for r in d["registers"])}</td>{cell("100k", g)}{cell("10k", g)}</tr>\n' for g, d in DM["groups"].items())
-    rows += f'<tr><td><b>All of the above</b></td><td></td>{cell("100k", "all")}{cell("10k", "all")}</tr>'
+    apart = [f"<code>{r}</code>" for d in DM["groups"].values() for r in d["registers"] if r not in dm_zip("100k", "all")["registers"]]   # too large for the zip of everything
+    every = zh_dyn("<b>All of the above but {apart}</b>", {"apart": ", ".join(apart)}, {"apart": "、".join(apart)}) if apart else "<b>All of the above</b>"
+    rows += f'<tr><td>{every}</td><td></td>{cell("100k", "all")}{cell("10k", "all")}</tr>'
     base = DM["files"][0]["url"].rsplit("/", 1)[0]
     more = zh_dyn('The answer to the planted effect is kept apart: <a href="{key}">for each mother and year</a> ({mb}) and <a href="{sum}">summed up</a>. For scripts and AI assistants, <a href="{base}/manifest.json">manifest.json</a> lists what is in every file; <a href="{base}/SHA256SUMS">SHA256SUMS</a> has the checksums.',
                   {"key": dm_file("100k", "answer-key")["url"], "mb": dm_mb(dm_file("100k", "answer-key")), "sum": dm_file("100k", "planted_child_penalty")["url"], "base": base})
@@ -3700,11 +3815,32 @@ def sb_places():
                 <li>Flows between two municipalities. Most pairs of a home and a work municipality are empty: {pairs['sandbox']:,.0f} of 9,506 have a commuter in {pairs['data_year']}, against {pairs['published']:,.0f} in Denmark.</li>
                 <li>Migration. Nobody immigrates or emigrates, so the population does not grow and grows older than Denmark&#x27;s. Immigrants and descendants fall from {o0['sandbox']:.1f}% in 2008 to {o1['sandbox']:.1f}% in 2025, while in Denmark they rise from {o0['published']:.1f}% to {o1['published']:.1f}%.</li>
                 <li>Local character. The industry of a workplace is drawn for the whole country, and every municipality has two made-up institutions at each level of education, whatever its size.</li>
-                <li>Families and places. A move does not take account of relatives, so families drift apart over the years. There are no addresses and no parishes.</li>
+                <li>Families and places. A move does not take account of relatives, so families drift apart over the years. An address is only a number: there are no roads, parishes or neighbours.</li>
             </ul>
         </div>
     </section>
 """
+
+
+def sb_vars(variables):
+    """The variables of a register: name, Statistics Denmark's label, text, and whether the row stands for a run of five or more that differ only in a number, such as the months of DREAM."""
+    same = lambda v: tuple(re.sub(r"\d+", "#", x) for x in (v[0], v[2]))
+    for _, run in groupby(variables, key=same):
+        run = list(run)
+        if len(run) < 5:
+            yield from ((*v[:3], False) for v in run)
+        else:
+            yield f"{run[0][0]} ... {run[-1][0]}", run[0][1], run[0][2], True
+
+
+def sb_var_row(name, label, what, is_run):
+    """One variable as a row. A remark of ours inside a Danish label becomes English text, and **...** in a text becomes bold."""
+    danish, remark, _ = label.partition(" (no label in Statistics Denmark's list)")
+    lab = f'<td><span lang="da">{e(danish)}</span> <span class="muted">{e(remark.strip())}</span></td>' if remark else f'<td lang="da">{e(label)}</td>'
+    text = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", e(what))
+    if is_run:
+        text = f'<span>{text}</span> <span>This is the first column; each of the others is for the year or month in its own name.</span>'
+    return f"<tr><td><code>{name}</code></td>{lab}<td>{text}</td></tr>"
 
 
 def build_sandbox():
@@ -3727,7 +3863,8 @@ def build_sandbox():
             <div class="hero-text intro">
                 <h2 class="hero-title sb-name" translate="no"><em>{SB_NAME[:4]}</em>{SB_NAME[4:]}</h2>
                 <p class="sb-sub">{e(SB_TAG)}</p>
-                <p class="hero-lead"><b>Build and test Stata code with synthetic Danish registers before taking your code to Statistics Denmark</b> — on your own or with an AI coding agent. The real registers can only be opened on Statistics Denmark's research machines, so Datamark is {S['start']:,} made-up people, spread over all 98 Danish municipalities in proportion to the real population and living through {y0} to {y1}, written out in files with the real dataset names, variable names and codes.</p>
+                <p class="hero-lead"><b>Build and test Stata code with synthetic Danish registers before taking your code to Statistics Denmark</b> — on your own or with an AI coding agent. The real registers can only be opened on Statistics Denmark's research machines, so Datamark is {S['start']:,} made-up people, spread over all 98 Danish municipalities in proportion to the real population and living through {y0} to {y1}, written out as {len(S["schema"])} registers with the real dataset names, variable names and codes.</p>
+                {dm_soon()}
                 {dm_get()}
             </div>
             <div class="sb-town">
@@ -3762,9 +3899,10 @@ def build_sandbox():
         n_en, n_zh = {2: ("Two", "两"), 3: ("Three", "三"), 4: ("Four", "四"), 5: ("Five", "五")}[len(shown)]
         rest = {1: ("the other", "另外一个", "it shows", "它显示"), 2: ("the other two", "另外两个", "they show", "它们显示"), 3: ("the other three", "另外三个", "they show", "它们显示"),
                 4: ("the other four", "另外四个", "they show", "它们显示")}[len(shown) - 1]
+        ran = "Datamark " + SB_DESIGNS["build"]["version"].rsplit(".", 1)[0]
         d_title = zh_dyn("{n} designs, one planted effect", {"n": n_en}, {"n": n_zh})
         d_blurb = zh_dyn("{n} research designs from published papers were run on {full}. The first should find the effect that is planted. No effect has been built in for {rest}: what {show} is chance, or a side effect of the way the population is made.",
-                         {"n": n_en, "full": DM_FULL[0], "rest": rest[0], "show": rest[2]}, {"n": n_zh, "full": DM_FULL[1], "rest": rest[1], "show": rest[3]})
+                         {"n": n_en, "full": ran, "rest": rest[0], "show": rest[2]}, {"n": n_zh, "rest": rest[1], "show": rest[3]})
         designs = f"""    <section class="section" id="designs">
         <div class="container">
             <h2 class="section-title">{d_title}</h2>
@@ -3822,13 +3960,20 @@ def build_sandbox():
     })();
     </script>
 """
-    # the files, register by register
+    # the files, register by register, in the groups of the downloads: the first sentence of a register's text stands on the card, the rest inside
     regs = ""
-    for reg, r in S["schema"].items():
-        rows = "".join(f'<tr><td><code>{v}</code></td><td lang="da">{e(lab)}</td><td>{e(what)}</td></tr>' for v, lab, what in r["vars"])
-        regs += f"""            <details class="sb-reg">
-                <summary data-label="{S["rows"][reg]:,} rows"><code>{reg}</code> {e(r["what"])}</summary>
-                <p class="muted">Files: {e(r["files"])}. {S["rows"][reg]:,} rows in all.</p>
+    for group, names in dm_groups().items():
+        cards = ""
+        for reg in names:
+            r = S["schema"][reg]
+            line, _, rest = r["what"].partition(". ")
+            inside = "".join(f'<p class="blurb">{e(x)}</p>' for x in (rest and rest + ".", SB_NOTES.get(reg, "")) if x)
+            files = zh_dyn("Files: {files}. {n} rows in all.", {"files": e(r["files"]), "n": f"{S['rows'][reg]:,}"}, {"files": e(r["files"]).replace(" ... ", " … ").replace(", ", "、")})
+            rows = "".join(sb_var_row(*v) for v in sb_vars(r["vars"]))
+            mark = "" if reg in DM_OLD["registers"] else f'<span class="sb-mark">{SB_V}</span>'
+            cards += f"""            <details class="sb-reg">
+                <summary data-label="{S["rows"][reg]:,} rows"><code>{reg}</code>{mark}<span class="sb-what">{e(line)}</span></summary>
+                {inside}<p class="muted">{files}</p>
                 <div class="table-wrap">
                 <table>
                     <thead><tr><th>Variable</th><th>Statistics Denmark's label</th><th>In the sandbox</th></tr></thead>
@@ -3836,6 +3981,10 @@ def build_sandbox():
                 </table>
                 </div>
             </details>
+"""
+        regs += f"""            <h3 class="sb-h3">{dm_title(group)}</h3>
+            <div class="sb-regs">
+{cards}            </div>
 """
     usage = ""
     if SB_USAGE:
@@ -3859,7 +4008,7 @@ def build_sandbox():
             codes = [f"<code>{v}</code>" for v in c["mixed"]]
             vals = {v: [x for x in xs if len(x) == 1 or x.isdigit()] for v, xs in c["never"].items()}
             conf = '            <p class="blurb">' + zh_dyn(
-                'The same code decides how each variable is stored, so that code written here runs on the research machine; the exceptions are under <a href="#limits">What it does not do yet</a>. The code compares, converts or applies date functions to {checked} of the sandbox variables; {agree} are stored the way it treats them, as text, number or date. Different papers treat {mixed} both ways. The Stata files use lower-case variable names and names like <code>bef2008.dta</code>, as {low} of the {files} Stata files in that code do. Values the code tests for that the sandbox never has: {never}.',
+                'The same code decides how each variable is stored, so that code written here runs on the research machine; the exceptions are under <a href="#limits">What it does not do yet</a>. The code compares, converts or applies date functions to {checked} of the sandbox variables; {agree} are stored the way it treats them, as text, number or date. Different papers treat {mixed} both ways. The Stata files use lower-case variable names and names like <code>bef2008.dta</code>, as {low} of the {files} Stata files in that code do. Some values the code tests for are never here, and such code finds nobody: for example {never}.',
                 {"checked": c["checked"], "agree": c["agree"], "low": low, "files": low + up, "mixed": " and ".join(codes),
                  "never": "; ".join(f"<code>{v}</code> " + ", ".join(xs) for v, xs in vals.items())},
                 {"mixed": "、".join(codes[:-1]) + " 和 " + codes[-1] if len(codes) > 1 else "".join(codes),
@@ -3890,12 +4039,13 @@ def build_sandbox():
         ks = [(str(K["papers"]), "Papers checked"), (f"{K['low']}–{K['high']}%", "Register statements that would run"),
               (f"{K['computes']} / {K['defs']}", "Derived variables that compute"), (f"{K['alive']} / {K['conditions']}", "Conditions that fire")]
         kst = "".join(f"<div><dt>{e(l)}</dt><dd>{v}</dd></div>" for v, l in ks)
+        U = DM_CHECKS["loads"]
         code = f"""    <section class="section" id="code">
         <div class="container">
             <h2 class="section-title">Against real code</h2>
-            <p class="blurb">The test of a sandbox is whether code written for the real registers runs on it. The code that builds the data of {K['papers']} papers in <a href="index.html">Beautiful Danish Data</a> was read line by line and checked against the files. It was read, not run. These checks were made on version 0.9, with 10,000 people, and have not been made again for this one.</p>
+            <p class="blurb">The test of a sandbox is whether code written for the real registers runs on it. The code that builds the data of {K['papers']} papers in <a href="index.html">Beautiful Danish Data</a> was read line by line and checked against the files. It was read, not run. These checks were made on version 0.9, with 10,000 people, and have not been made again for this one. About half the conditions never fired in them, because that version had no duplicates, no missing values and none of the odd codes that cleaning code is written for.</p>
             <dl class="stats sb-stats sb-code">{kst}</dl>
-            <p class="blurb">No script runs to its end yet. The usual first stop is a file from before {y0} or a variable under an older name. About half the conditions never fire, because the sandbox has no duplicates, no missing values and none of the odd codes that cleaning code is written for. The next versions work on these gaps.</p>
+            <p class="blurb">For version {SB_V} only the first step was counted again, whether the files and columns that the code asks for are there. Of {U['statements']:,} statements that load data of {y0} or later, in the code of {U['papers']} papers, {U['todays_names']} find all they need under today's names. With the files that the new programs for older names write, {U['satisfied']} do, but many of those older names are guessed. No script runs to its end yet. The usual first stop is a file from before {y0} or a variable under an older name. The next versions work on these gaps.</p>
             <p class="note">The reading of the code is imperfect: in a check of 101 sampled facts 94 were right, and about one in five of the cleaning steps in the code were missed. The <a href="{SB_REPORT}" target="_blank" rel="noopener">full report</a> has the tables, and four such designs on version 0.6, averaged over 20 populations of 10,000 people built with other seeds.</p>
         </div>
     </section>
@@ -3905,14 +4055,13 @@ def build_sandbox():
     sb_src = zh_dyn('Rates come from StatBank tables {tabs}, retrieved on {got}. Variable names, labels and codes follow Statistics Denmark\'s research variable lists and TIMES documentation; drug codes are from the ATC/DDD Index of the WHO Collaborating Centre for Drug Statistics Methodology. The full list of simplifications is in the <a href="{readme}" target="_blank" rel="noopener">README</a>.',
                     {"tabs": tabs, "got": f"{got.day} {got:%B} {got.year}", "readme": SB_CODE},
                     {"tabs": "、".join(S["tables"]), "got": f"{got.year} 年 {got.month} 月 {got.day} 日"})
-    n_reg = SB_COUNT[len(S["schema"])]
+    n_reg, n_new = len(S["schema"]), sum(x not in DM_OLD["registers"] for x in S["schema"])
     p_files += f"""    <section class="section" id="files">
         <div class="container">
             <h2 class="section-title">What is in the files</h2>
-            <p class="blurb">{n_reg} registers so far. Open one to see its variables.</p>
-            <div class="sb-regs">
-{regs}            </div>
-            <p class="note">The population files also list the municipalities with their region and Statistics Denmark's group of municipalities (capital, metropolitan, provincial, commuter or rural). Merge it on <code>KOM</code> to split anything into urban and rural.</p>
+            {dm_soon()}
+            <p class="blurb">{n_reg} registers, in the groups of the downloads; {n_new} are new in {SB_V} and marked with it. Open one to see its limits and its variables. STYLISED means set by hand, without a published number behind it.</p>
+{regs}            <p class="note">The population files also list the municipalities with their region and Statistics Denmark's group of municipalities (capital, metropolitan, provincial, commuter or rural). Merge it on <code>KOM</code> to split anything into urban and rural.</p>
         </div>
     </section>
 """
@@ -3923,13 +4072,14 @@ def build_sandbox():
             <ul class="sb-limits">
 {"".join(f"                <li>{e(x.format(n=n_reg))}</li>" + chr(10) for x in SB_LIMITS)}            </ul>
             <h3 class="sb-h3" id="errors">What the data are not good for</h3>
-            <p class="blurb">Errors found after 1.0 are still in 1.1, because no older value was changed, and they give wrong answers without any message. The worst five: many siblings are born too close together (7,455 of 59,938 pairs are 2 to 200 days apart); unemployment and cash benefits go to many people in steady work; people vanish from the income, job and prescription files in the year they die; homes and savings jump from year to year; and everybody reaches the state pension at 65. So do not study birth spacing, benefits, the last year of life, wealth over time or retirement here. The <a href="{SB_README}#known-errors" target="_blank" rel="noopener">README</a> has the longer list with counts.</p>
+            <p class="blurb">Errors found after 1.0 are still in {SB_V}, because no older value was changed, and they give wrong answers without any message. The worst five: many siblings are born too close together (7,455 of 59,938 pairs are 2 to 200 days apart); unemployment and cash benefits go to many people in steady work; people vanish from the income, job and prescription files in the year they die; homes and savings jump from year to year; and everybody reaches the state pension at 65. So do not study birth spacing, benefits, the last year of life, wealth over time or retirement here. The <a href="{SB_README}#known-errors" target="_blank" rel="noopener">README</a> has the longer list with counts.</p>
             <p class="blurb">Three more were found in December 2026. Do not study types of family over time: single fathers are almost absent in 2008 and then grow in number for no real reason. Do not study the age or sex of the people sentenced to prison: far too many are under 18 or women. Do not study firms over time: turnover falls to about a fifth when a firm gets its first employee, and in education it collapses from 2013 to 2014.</p>
             <details class="defs sb-src">
                 <summary>Sources</summary>
                 <p class="note">{sb_src}</p>
                 <p class="note">The cancer register follows the Danish Health Data Authority's documentation of its table and its yearly reports of new cancer cases. The school grades also use figures published by the Ministry of Children and Education.</p>
                 <p class="note">The causes of death follow published numbers of Statistics Denmark, Eurostat and the Danish Health Data Authority, processed further by us. Most of the finer codes are shared out by a rule and must not be studied.</p>
+                <p class="note">The registers new in {SB_V} also follow published numbers and documentation of Statistics Denmark, the Danish Health Data Authority and Eurostat, processed further by us. The README names the source of each.</p>
             </details>
         </div>
     </section>
@@ -3953,7 +4103,7 @@ TEACH_DESC = "Classroom exercises that rebuild well-known papers on Danish regis
 TEACH_WARNING = "Datamark is made up. Nobody in it exists. What you find in it is not evidence about Denmark. The exercise teaches the method; the paper tells you the result."
 # One entry per exercise. Text fields are HTML and are written to the page as they are; each is one key in data/zh.json (keep apostrophes out of them).
 # "files" are looked for in files/teaching/<key>/ and a button is shown only for a file that is there.
-# "box" is the version of Datamark that the check numbers in the handout belong to.
+# "box" lists the versions of Datamark that the check numbers in the handout hold for.
 TEACHING = [
     {
         "key": "child-penalty",
@@ -3964,12 +4114,12 @@ TEACHING = [
             ("Method", "An event study. For each parent, years are counted from the birth of the first child: year 0 is the year of the birth, year &minus;1 the year before. Earnings in each of these years are compared with year &minus;1, for mothers and for fathers apart, after taking out what age and the calendar year explain (equation 1, pp. 187&ndash;188). The child penalty is the gap that opens between fathers and mothers, as a share of what mothers would have earned without the child (equation 2, p. 188)."),
             ("Registers used", "<code>BEF</code>, the population register: who is whose child, dates of birth, sex. <code>IND</code>, the income register: wages of the year before tax (<code>LOENMV_13</code>)."),
             ("Not as in the paper", "The paper has all of Denmark and keeps only parents who are seen in every year from 5 before the birth to 10 after (p. 187). Datamark covers 2008 to 2025, so that rule would leave first births of three years only, too few to tell the effect of the child from age and calendar year. The exercise therefore uses every year it has for each parent. The handout lists the other differences."),
-            ("What to expect", "In Datamark 1.1, a lasting gap near the paper&rsquo;s 19.4 percent, because it was <a href=\"https://github.com/Zhurt0/beautiful-danish-data/blob/main/sandbox/README.md#what-is-planted\" target=\"_blank\" rel=\"noopener\">put there on purpose</a>. Finding it says something about the code and nothing about Denmark. A box in the handout gives numbers to check the code against. Datamark quick has no child penalty put in on purpose; an estimate there can still differ from zero, by chance or because of how the program makes its people. In both versions earnings drop in the years right after a birth, because the program gives parents leave."),
+            ("What to expect", "In the full version, a lasting gap near the paper&rsquo;s 19.4 percent, because it was <a href=\"https://github.com/Zhurt0/beautiful-danish-data/blob/main/sandbox/README.md#what-is-planted\" target=\"_blank\" rel=\"noopener\">put there on purpose</a>. Finding it says something about the code and nothing about Denmark. A box in the handout gives numbers to check the code against. Datamark quick has no child penalty put in on purpose; an estimate there can still differ from zero, by chance or because of how the program makes its people. In both versions earnings drop in the years right after a birth, because the program gives parents leave."),
             ("Time", "90 minutes in class, and half a page of writing as homework."),
-            ("You need", "Stata, a first course in regression, and two downloads of Datamark 1.1: the population files and the income files, put together in one folder."),
+            ("You need", "Stata, a first course in regression, and two downloads of the full version: the population files and the income files, put together in one folder."),
         ],
         "files": [("handout.pdf", "Handout"), ("student.do", "Stata file to complete"), ("solution.do", "Solution in Stata"), ("solution.R", "Solution in R"), ("teacher_notes.pdf", "Notes for teachers, with answers")],
-        "box": "1.1.0",
+        "box": ["1.1.0", "1.2.0"],
         "groups": [("population", "Data: population", "数据：人口"), ("income", "Data: income", "数据：收入")],
     },
 ]
@@ -3991,11 +4141,11 @@ def build_teaching():
         rows = "".join(f"<div><dt>{label}</dt><dd>{text}</dd></div>" for label, text in x["rows"])
         files = "".join(f'<a class="dl-btn" href="{TEACH_DIR}{x["key"]}/{name}" download>{label}</a>'
                         for name, label in x["files"] if (ROOT / TEACH_DIR / x["key"] / name).exists())
-        if x["box"] != S["version"]:
-            raise SystemExit(f"the handout of {x['key']} is for version {x['box']}, and the files are {S['version']}: run the exercise again and renew its box")
+        if DM_OUT[0] not in x["box"]:
+            raise SystemExit(f"the handout of {x['key']} is for {', '.join(x['box'])}, and the downloads are {DM_OUT[0]}: run the exercise again, and add the version to its box or renew the handout")
         data = " ".join(dm_button("100k", g, en, zh) for g, en, zh in x["groups"])
         checks = zh_dyn("The data are the same files as under <a href=\"sandbox.html#download\">Download</a>. The check numbers in the handout are for version {version}, with {people} people; on any other version or size your numbers will differ.",
-                        {"version": x["box"], "people": f"{DM_FULL_N:,}"})
+                        {"version": DM_OUT[0], "people": f"{DM_FULL_N:,}"})
         out += f"""    <section class="section idea" id="{x['key']}">
         <div class="container">
             <h3 class="idea-title"><span class="idea-n">{n}</span>{x['title']}</h3>

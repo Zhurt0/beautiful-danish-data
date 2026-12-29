@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Datamark: a made-up population whose lives are written out as register files.
 
-    python3 sandbox/generate.py                      Datamark 1.1: 100,000 people, one effect planted (planted.json)
+    python3 sandbox/generate.py                      Datamark 1.2: 100,000 people, one effect planted (planted.json)
     DATAMARK_N=10000 python3 sandbox/generate.py     Datamark quick: 10,000 other people, nothing planted
 
 Nobody in these files exists. The simulation starts from the published age, sex and marital-status structure of Denmark
@@ -41,13 +41,34 @@ import deaths_register as DEA   # and the causes of death
 import children_register as CHI # and two copies of what BEF says: children and their parents, and origin
 import experience as EXP        # and the job variables added at the end of IDAN, IDAP and RAS
 import income_parts as INP      # and the parts of income added at the end of IND
+import patients_register as LPR # and the patient register, 2008 to 2018
+import sssy_register as SSY     # and the health insurance register: general practitioners, specialists, dentists and others
+import homes_register as HOM    # and the homes: addresses, stays, moves and the housing census
+import families_register as FAM # and families and children: the fertility database, family income, day care, children placed in care
+import owners_register as OWN   # and the owners: who owns which home, its valuation, sales, and real estate in people's wealth
+import leavers_register as LEA  # and the grades of upper secondary school, with three school numbers at the end of UDDA
+import courses_register as COU  # and the courses for adults
+import psychiatry_register as PSY   # and the psychiatric part of the patient register
+import births_register as BIR   # and the medical birth registers
+import pay_register as PAY      # and the pay statistics, the key from person to firm and DREAM's months of work
+import trade_register as TRA    # and the firms' trade in goods over the border
+import accounts_register as ACC # and their accounts, and purchases and sales in the VAT returns
+import contributions_register as CON   # and what people pay into pensions
+import cars_register as CAR     # and their cars, and what a family's cars are worth
+import foreign_firms as FOR     # and the firms owned abroad, and what firms own abroad
+import sales_register as SAL    # and what manufacturers sell and buy, good by good
+import research_register as RES # and the survey of firms' research
+import deduction_register as DED   # and the deduction for work in the home
+import bank_accounts as BAN     # and people's accounts in banks, as the banks report them
+import victims_register as VIC  # and the victims of reported crimes
+import imprisonment_register as IMP   # and arrests, custody and prison terms
 import where as WHERE           # and the municipality every household lives in (the new geography)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 OUT = os.path.join(HERE, "out")   # the folder of the CSV files; while a build runs, main() points this at out.part, and out is replaced only by a finished build
 C = json.load(open(os.path.join(HERE, "calibration.json")))
-VERSION, N0, SEED = "1.1.0", 100_000, 20080101   # other scripts read this line by pattern
+VERSION, N0, SEED = "1.2.0", 100_000, 20080101   # other scripts read this line by pattern
 N_OWN = N0   # the size the files in the repository are built at
 try:
     N0 = int(os.environ.get("DATAMARK_N") or N0)   # the size can be set from outside
@@ -126,7 +147,7 @@ if PLANT:
                   "Finding it says something about your code and nothing about Denmark."
                   + ("" if PLANT_FITS else f" Its strength was not calibrated or judged at {N0:,} people."))
 else:
-    PLANT_NOTE = "Nothing is planted in these files: no paper's result has been built into them." + (" The child penalty of Datamark 1.1 (the full version) is not here." if not PLANT_FITS else "")
+    PLANT_NOTE = "Nothing is planted in these files: no paper's result has been built into them." + (" The child penalty of Datamark 1.2 (the full version) is not here." if not PLANT_FITS else "")
 assert len(LABEL) <= 80, LABEL
 KEY, KEYCHECK = [], Counter()   # the answer key: a row per mother and year; and how many people without a load were checked against it
 ND = NormalDist()
@@ -297,15 +318,39 @@ SCHEMA.update(GRA.SCHEMA)
 SCHEMA.update(PEN.SCHEMA)
 SCHEMA.update(DEA.SCHEMA)
 SCHEMA.update(CHI.SCHEMA)
+SCHEMA.update(LPR.SCHEMA)
+SCHEMA.update(SSY.SCHEMA)
+SCHEMA.update(HOM.SCHEMA)
+SCHEMA.update(FAM.SCHEMA)
+SCHEMA.update(OWN.SCHEMA)
+SCHEMA.update(LEA.SCHEMA)
+SCHEMA.update(COU.SCHEMA)
+SCHEMA.update(PSY.SCHEMA)
+SCHEMA.update(BIR.SCHEMA)
+PAY.extend(SCHEMA, Y0, Y1)
+SCHEMA.update(TRA.SCHEMA)
+SCHEMA.update(ACC.SCHEMA)
+SCHEMA.update(CON.SCHEMA)
+SCHEMA.update(CAR.SCHEMA)
+SCHEMA.update(FOR.SCHEMA)
+SCHEMA.update(VIC.SCHEMA)
+SCHEMA.update(IMP.SCHEMA)
+SCHEMA.update(SAL.SCHEMA)
+SCHEMA.update(RES.SCHEMA)
+SCHEMA.update(DED.SCHEMA)
+SCHEMA.update(BAN.SCHEMA)
 EXP.extend(SCHEMA)   # version 1.1: new variables go at the end of a register, so the columns before them stay as they were
 INP.extend(SCHEMA)
-TEXT = MORE.TEXT | CAN.TEXT | GRA.TEXT | PEN.TEXT | DEA.TEXT | CHI.TEXT | INP.TEXT | {"PNR", "DISCO08_LOEN_INDK", "FOEDREG_KODE", "IGINSTNR", "BESKST13", "MOR_ID", "FAR_ID", "AEGTE_ID", "E_FAELLE_ID", "CIVST", "ARBNR", "CVRNR", "LBNR", "TYPE_2008", "DISCO_KODE", "DISCO08_ALLE_INDK_13",
+HOM.extend(SCHEMA)
+LEA.extend(SCHEMA)
+TEXT = MORE.TEXT | CAN.TEXT | GRA.TEXT | PEN.TEXT | DEA.TEXT | CHI.TEXT | INP.TEXT | LPR.TEXT | SSY.TEXT | HOM.TEXT | FAM.TEXT | OWN.TEXT | LEA.TEXT | COU.TEXT | PSY.TEXT | BIR.TEXT | PAY.TEXT | TRA.TEXT | ACC.TEXT | CAR.TEXT | FOR.TEXT | VIC.TEXT | IMP.TEXT | SAL.TEXT | RES.TEXT | DED.TEXT | BAN.TEXT | {"PNR", "DISCO08_LOEN_INDK", "FOEDREG_KODE", "IGINSTNR", "BESKST13", "MOR_ID", "FAR_ID", "AEGTE_ID", "E_FAELLE_ID", "CIVST", "ARBNR", "CVRNR", "LBNR", "TYPE_2008", "DISCO_KODE", "DISCO08_ALLE_INDK_13",
         "ATC", "ATC1", "ATC2", "ATC3", "ATC4"}
-DATES = MORE.DATES | CAN.DATES | GRA.DATES | PEN.DATES | DEA.DATES | {"FOED_DAG", "ALM_VFRA", "ERH_VFRA", "BOP_VFRA", "CIV_VFRA", "HF_VFRA", "IG_VFRA", "DODDATO", "EKSD"}
+DATES = MORE.DATES | CAN.DATES | GRA.DATES | PEN.DATES | DEA.DATES | LPR.DATES | SSY.DATES | HOM.DATES | FAM.DATES | OWN.DATES | LEA.DATES | COU.DATES | PSY.DATES | BIR.DATES | PAY.DATES | CAR.DATES | VIC.DATES | IMP.DATES | SAL.DATES | RES.DATES | DED.DATES | BAN.DATES | {"FOED_DAG", "ALM_VFRA", "ERH_VFRA", "BOP_VFRA", "CIV_VFRA", "HF_VFRA", "IG_VFRA", "DODDATO", "EKSD"}
 MIXED = {"KOM": "number here; about as many papers treat it as text", "FAMILIE_ID": "number here; some papers destring it",
          "UDD": "number here; one paper compares it with text", "LBNR": "text here; one paper compares it with a number",
          "E_FAELLE_ID": "text here; one paper compares it with a number", "AEGTE_ID": "text here, as the papers that destring it imply"}
-kind = lambda v: "text" if v in TEXT else "date" if v in DATES else "number"
+KINDS = LEA.KINDS   # (register, variable) -> how it is stored there, where a name is stored in another way elsewhere
+kind = lambda v, reg="": KINDS.get((reg, v)) or ("text" if v in TEXT else "date" if v in DATES else "datetime" if v in BAN.DATETIMES else "number")
 
 
 def in_file(v, y):
@@ -429,7 +474,7 @@ def new_fam():
 
 class P:
     __slots__ = ("pnr", "sex", "born", "died", "mor", "far", "mom", "dad", "kids", "kom", "bop", "civ", "civd", "partner", "spouse", "aegte",
-                 "home", "fam", "ie", "land", "ez", "level", "path", "perm", "emp", "tr", "se", "own", "cap", "pens", "n", "w", "stb", "hfk", "debt", "inc", "job", "occ", "freg", "inst", "occl", "nonemp", "selfw", "med", "drug", "led", "ledn", "bfl", "w0", "ld", "jobhome")
+                 "home", "fam", "ie", "land", "ez", "level", "path", "perm", "emp", "tr", "se", "own", "cap", "pens", "n", "w", "stb", "hfk", "debt", "inc", "job", "occ", "freg", "inst", "occl", "nonemp", "selfw", "med", "drug", "led", "ledn", "bfl", "w0", "ld", "jobhome", "stays")
 
     def __init__(s, sex, born):
         s.pnr, s.sex, s.born, s.died = new_pnr(sex), sex, born, None
@@ -443,6 +488,7 @@ class P:
         s.w = 0.5   # had wages last year: 1 yes, 0 no, 0.5 not known yet
         s.w0, s.ld = 0.5, 0   # planted effect: the same without her own load (the answer key), and this year's load (her children, counted to a maximum)
         s.stb = s.hfk = s.debt = None   # citizenship, source of education and a taste for borrowing, drawn when first needed
+        s.stays = []       # the homes the person has lived in, each with its first day (homes_register.py)
         s.jobhome = None   # the municipality the person lived in when the job was taken, or last kept after a move home
         s.inc = s.job = s.occ = s.occl = s.nonemp = s.selfw = None   # this year's incomes, workplace, occupation, status without work
         s.freg, s.inst = None, {}   # where the birth was registered (FOEDREG_KODE); the institution of each education in progress
@@ -573,11 +619,13 @@ def marry(w, m, d):
     w.civd = m.civd = d
 
 
-def move(p, kom, d, y):
-    """Move a person and the children living with them."""
+def move(p, kom, d, y, home=None):
+    """Move a person and the children living with them, to a home nobody has lived in or to the home given."""
+    home = HOM.new(kom) if home is None else home
     for q in [p] + [k for k in p.kids if k.home is p]:
         WHERE.moved(q, kom, y)   # the shortages of the two municipalities, and the year's count of moves
         q.kom, q.bop = kom, max(d, q.born)   # a child born later in the year than the household's move has lived there since birth
+        HOM.lives(q, home, q.bop)
 
 
 def init():
@@ -718,8 +766,10 @@ def init():
             ms = household(p)
             k = WHERE.settle(ms, next((q for q in ms[:2] if q.sex == 2), p), Y0 - 1, kin=WHERE.kin(ms))
             WHERE.placed(ms, k, Y0 - 1)
+            home = HOM.new(k)
             for q in ms:
                 q.kom = k
+                HOM.lives(q, home, q.bop)
 
 
 def child_of(c, mother, father):
@@ -758,8 +808,10 @@ def die(p, d, y):
                 k.home = other
                 if k.kom != other.kom:
                     k.kom, k.bop = other.kom, d
+                HOM.joins(k, other, d)
             else:
                 k.home, k.fam = None, new_fam()   # no parent left; under 18 this is a child not living with a parent
+                HOM.share(k)
     LOG[y]["deaths"] += 1
     for area in INSIDE[p.kom]:
         DASH[y][area]["deaths"] += 1
@@ -769,6 +821,8 @@ def leave_home(p, d, y, far=None):
     p.home, p.fam = None, new_fam()
     if far if far is not None else R.random() < 0.45:   # STYLISED: nearly half leave for another municipality
         move(p, WHERE.settle([p], p, y, origin=p.kom), d, y)
+    else:
+        HOM.lives(p, HOM.new(p.kom), d)
     p.bop = d
     LOG[y]["left_home"] += 1
 
@@ -805,6 +859,7 @@ def year(y, living):
                 if w.home is not None:
                     leave_home(w, d, y, far=False)
                 c.home, c.kom, c.bop = w, w.kom, d
+                HOM.lives(c, HOM.now(w), d)
                 for area in INSIDE[w.kom]:
                     DASH[y][area]["births"] += 1
                 if w.ie == 1 or (father is not None and father.ie == 1):
@@ -877,12 +932,14 @@ def year(y, living):
             kids = [k for q in (w, m) for k in q.kids if k.home is q]
             w.partner, m.partner = m, w
             w.fam = m.fam = new_fam()
+            if stay.home is not None:   # they begin in the home of somebody's parents
+                HOM.share(stay)
             for q in (w, m):
                 if q.home is not None:
                     q.home = None
                     LOG[y]["left_home"] += 1
             stay.bop = d if stay.bop is None else stay.bop
-            move(mover, stay.kom, d, y)
+            move(mover, stay.kom, d, y, HOM.now(stay))
             LOG[y]["moved_in_together"] += 1
     # leaving the parents' home
     for p in living:
@@ -895,9 +952,10 @@ def year(y, living):
     for p in WHERE.who_moves(y, living):
         d = date(y, 1, 1) + days(RU.randrange((date(y + 1, 1, 1) - date(y, 1, 1)).days))   # from the stream of where people live
         k = WHERE.settle(household(p), p, y, origin=p.kom)
+        home = HOM.new(k)
         for q in (p, p.partner):
             if q is not None:
-                move(q, k, d, y)
+                move(q, k, d, y, home)
                 LOG[y]["moves"] += 1 + sum(1 for c in q.kids if c.home is q)
     return living
 
@@ -1056,7 +1114,10 @@ def wealth(y, living, owner, borrower):
                     continue
                 chosen = sorted(sorted(L, key=lambda pn: has[t](*pn), reverse=True)[:k], key=lambda pn: amt[t](*pn))
                 for r, (p, _) in enumerate(chosen):
-                    v[p.pnr][var] += round(scale * q((r + 0.5) / k))
+                    amount = round(scale * q((r + 0.5) / k))
+                    v[p.pnr][var] += amount
+                    if var == "KOEJD":
+                        OWN.part(y, p.pnr, t, amount)                 # its parts, for FORMEJER
         out.update(v)
     return out
 
@@ -1727,7 +1788,7 @@ def checks(files):
     return True
 
 
-BIG = {}   # the files with too many rows to keep (BFL, LMDB): name -> number of rows; each is in OUT from the moment it is made
+BIG = {}   # the files with too many rows to keep (BFL, LMDB, the patient register, SSSY, FAIK, the owners, UDGK, VEUV, psychiatry, the birth registers, the pay statistics, FIDA, DREAM, the firms' trade, accounts and VAT returns, contributions, cars, firms across the border, manufacturers' goods, research, the deduction for work in the home, people's bank accounts): name -> number of rows; each is in OUT from the moment it is made
 
 
 def name_of(name):
@@ -1813,6 +1874,22 @@ def main():
     CHI.after(sys.modules[__name__], files)                       # nothing is drawn: FTBARN and IEPE are read off BEF
     EXP.after(sys.modules[__name__], files, MORE.rng(sys.modules[__name__], "experience", 23), MORE.rng(sys.modules[__name__], "hiring", 24))   # new columns only; it reads the monthly file BFL from disk
     INP.after(sys.modules[__name__], files, MORE.rng(sys.modules[__name__], "income", 25), MORE.rng(sys.modules[__name__], "benefits", 26))   # after EXP.after and PEN.after: it reads ATPXX and PENSFORM
+    LPR.after(sys.modules[__name__], files, BIG, MORE.rng(sys.modules[__name__], "patients", 29))   # after DEA.after: it reads DODSAASG, and LMDB from disk; 28 is reserved
+    BIR.after(sys.modules[__name__], files, BIG, SEED + 42)       # after LPR.after and CHI.after
+    SSY.after(sys.modules[__name__], files, BIG, MORE.rng(sys.modules[__name__], "services", 30))   # after BIR.after: it reads BEF, DOD, the days of pregnancy in MFR, and the diabetes medicine in LMDB from disk
+    LEA.after(sys.modules[__name__], files, BIG, SEED + 27, SEED + 35)   # after GRA.after: it reads UDFK
+    COU.after(sys.modules[__name__], files, BIG, SEED + 36)
+    PSY.after(sys.modules[__name__], files, BIG, SEED + 41)       # after LPR.after: it reads LPR_ADM and LMDB from disk
+    PAY.after(sys.modules[__name__], files, BIG, SEED + 43)       # after EXP.after and INP.after: it reads ATP_BELOEB, the kinds of benefits, FIRM, and BFL from disk
+    trade = TRA.after(sys.modules[__name__], files, BIG, MORE.rng(sys.modules[__name__], "trade", 37))         # it reads FIRM, the firms of IDAN2023 and IDAN2024, and no pay
+    ACC.after(sys.modules[__name__], files, BIG, MORE.rng(sys.modules[__name__], "accounts", 38), trade)       # it reads FIRM and the trade
+    CON.after(sys.modules[__name__], files, BIG, MORE.rng(sys.modules[__name__], "contributions", 39))         # it reads PENSFORM and the wage in IND, of which a contribution is a share
+    CAR.after(sys.modules[__name__], files, BIG, MORE.rng(sys.modules[__name__], "cars", 40))                  # it reads BEF only
+    FOR.after(sys.modules[__name__], files, BIG, MORE.rng(sys.modules[__name__], "owned abroad", 46), MORE.rng(sys.modules[__name__], "affiliates abroad", 47))   # it reads FIRM and no pay
+    RES.after(sys.modules[__name__], files, BIG, MORE.rng(sys.modules[__name__], "research", 48))              # it reads FIRM; pay only as the limit of a firm's wages for research
+    SAL.after(sys.modules[__name__], files, BIG, MORE.rng(sys.modules[__name__], "sales", 49), trade)          # after TRA.after and ACC.after: it reads the trade and the accounts from disk
+    DED.after(sys.modules[__name__], files, BIG, MORE.rng(sys.modules[__name__], "deduction", 51))             # after INP.after: it reads LIGNFRDP
+    BAN.after(sys.modules[__name__], files, BIG, MORE.rng(sys.modules[__name__], "bank accounts", 50))         # after INP.after: it splits the debt, deposits and interest of IND, and reads who owns a home and who is a couple
     checks(files)
     if PLANT:   # the answer key must be the wage already dealt for every man and every woman without a load
         assert KEYCHECK["men"] and KEYCHECK["women without a load"] and not KEYCHECK["differ"], f"answer key: {dict(KEYCHECK)}"
@@ -1824,6 +1901,32 @@ def main():
     CHI.checks(sys.modules[__name__], files)
     EXP.checks(sys.modules[__name__], files)
     INP.checks(sys.modules[__name__], files)
+    LPR.checks(sys.modules[__name__], files, BIG)
+    SSY.checks(sys.modules[__name__], files, BIG)
+    LEA.checks(sys.modules[__name__], files, BIG)
+    COU.checks(sys.modules[__name__], files, BIG)
+    PSY.checks(sys.modules[__name__], files, BIG)
+    BIR.checks(sys.modules[__name__], files, BIG)
+    PAY.checks(sys.modules[__name__], files, BIG)
+    TRA.checks(sys.modules[__name__], files, BIG)
+    ACC.checks(sys.modules[__name__], files, BIG, trade)
+    CON.checks(sys.modules[__name__], files, BIG)
+    CAR.checks(sys.modules[__name__], files, BIG)
+    FOR.checks(sys.modules[__name__], files, BIG)
+    RES.checks(sys.modules[__name__], files, BIG)
+    SAL.checks(sys.modules[__name__], files, BIG)
+    DED.checks(sys.modules[__name__], files, BIG)
+    BAN.checks(sys.modules[__name__], files, BIG)
+    HOM.after(sys.modules[__name__], files, MORE.rng(sys.modules[__name__], "homes", 31))   # it reads IND and REAL and adds a column to BEF; 30 is the health insurance register's
+    HOM.checks(sys.modules[__name__], files)
+    FAM.after(sys.modules[__name__], files, BIG, MORE.rng(sys.modules[__name__], "day care", 32), MORE.rng(sys.modules[__name__], "placements", 33))   # after HOM.after: it reads the table of homes
+    FAM.checks(sys.modules[__name__], files, BIG)
+    OWN.after(sys.modules[__name__], files, BIG, MORE.rng(sys.modules[__name__], "owners", 34))   # after HOM.after: it writes out whose homes they are
+    OWN.checks(sys.modules[__name__], files, BIG)
+    VIC.after(sys.modules[__name__], files, HOM.T, SEED + 44)      # after HOM.after: a victim lived in the municipality of the case on its day
+    VIC.checks(sys.modules[__name__], files, HOM.T)
+    IMP.after(sys.modules[__name__], files, HOM.T, SEED + 45)             # after VIC.after, LPR.after and PSY.after: nobody is in prison and in a hospital, or a victim, on one day
+    IMP.checks(sys.modules[__name__], files, HOM.T)
     for name in files:                                            # the occupation codes of 2010 are not in the files before
         if name.startswith("AKM") and int(name[3:7]) < 2010:
             files[name] = [[r[0], r[1], r[3], r[4]] for r in files[name]]
@@ -1841,10 +1944,11 @@ def main():
     for name, rows in files.items():
         table(name + ".csv", header(name), rows)
     table("variables.csv", ["register", "variable", "stored_as", "label_dst", "in_the_sandbox", "last_year"],
-          ([reg, v[0], kind(v[0]), v[1], v[2], v[3][1] if len(v) > 3 else ""] for reg, (_, _, _, vs) in SCHEMA.items() for v in vs))
+          ([reg, v[0], kind(v[0], reg), v[1], v[2], v[3][1] if len(v) > 3 else ""] for reg, (_, _, _, vs) in SCHEMA.items() for v in vs))
     table("hfaudd_levels.csv", ["HFAUDD", "title", "level", "level_name"], ([c, t, lv, LEVEL_NAME[lv]] for lv, codes in EDU.items() for c, t in codes))
     # KOMGRP: Statistics Denmark's groups of municipalities, 1 capital ... 5 rural
     table("kom.csv", ["KOM", "name", "REG", "KOMGRP", "group"], ([k, C["kom"][k][0], C["kom"][k][2], GRP.get(k, ""), C["groups"].get(GRP.get(k), "")] for k in KOMS))
+    table("diag99_icd10.csv", ["first_code", "last_code", "DIAG99", "name_dst"], LPR.lookup())   # the key from diagnosis codes to the groups of SYIN and SYHB
     about = open(os.path.join(HERE, "README.md"), encoding="utf-8").read()
     title, rest = about.split("\n", 1)                              # the text is one for both sizes; the lines under its title say which files these are
     about = f"{title}\n\n**The files beside this text: {NAME} {VERSION}, {N0:,} made-up people. {PLANT_NOTE}**\n{rest}"
@@ -1866,6 +1970,8 @@ def main():
             w = csv.writer(fh, lineterminator="\n")
             w.writerow(["PNR", "YEAR", "CHILDREN", "FIRST_BIRTH", "LOENMV_13", "LOENMV_13_WITHOUT_HER_LOAD"])
             w.writerows(r[:6] for r in sorted(KEY))
+    homes = WORK + "-homes.csv"   # whose homes they are and who takes over: for check_homes.py; no download has it
+    HOM.write(homes + ".part")
     done = ABOUT
     summary(files, living, zpath + ".part", conf, truth, done + ".part")
     # The build is whole: it takes the place of the last one. sandbox.json goes first and comes back last, so that
@@ -1886,6 +1992,7 @@ def main():
         os.replace(key + ".part", key)
     elif os.path.exists(key):   # the key of an earlier build with the effect on does not describe these files
         os.remove(key)
+    os.replace(homes + ".part", homes)
     os.replace(done + ".part", done)
 
 
@@ -2059,7 +2166,7 @@ def summary(files, living, zpath, conf=None, truth=None, about=None):
          "seed": SEED, "start": N0, "years": [Y0, Y1], "people_ever": len(ALL), "zip_mb": round(os.path.getsize(zpath) / 1e6, 1),
          "rows": {k: sum(len(v) for n, v in files.items() if name_of(n)[0] == k) + sum(n_ for n, n_ in BIG.items() if name_of(n)[0] == k) for k in SCHEMA},
          "n_files": len(files) + len(BIG),
-         "tables": {**C["tables"], **MORE.M["tables"]}, "retrieved": C["retrieved"], "conformance": conf, "types": {v[0]: kind(v[0]) for d in SCHEMA.values() for v in d[3]},
+         "tables": {**C["tables"], **MORE.M["tables"]}, "retrieved": C["retrieved"], "conformance": conf, "types": {v[0]: kind(v[0]) for d in SCHEMA.values() for v in d[3]}, "number_in": FAM.NUMBER_IN, "types_in": {f"{r}.{v}": k for (r, v), k in KINDS.items()},
          "by_year": [{"year": y, **{k: LOG[y][k] for k in ("population", "births", "deaths", "weddings", "divorces", "moved_in_together", "moved_apart", "left_home", "moves", "job_changes", "workplaces", "prescriptions")}}
                      for y in range(Y0, Y1 + 1)],
          "schema": {reg: {"title": t, "what": w, "files": f, "vars": [list(v[:3]) for v in vs]} for reg, (t, w, f, vs) in SCHEMA.items()}}

@@ -1,0 +1,579 @@
+{
+"retrieved": "2026-12-27",
+"years": [
+2008,
+2018
+],
+"sources": [
+{
+"name": "Danish Health Data Authority, Udvalgte nøgletal for sygehusvæsenet og praksisområdet 2009-2018, tables 7, 8, 33, 36, 37, 38",
+"address": "https://cdn.sundhedsdatastyrelsen.dk/sundhedsdatastyrelsen/media/16250/Udvalgte%20noegletal%20for%20sygehusvaesenet%20og%20praksisomraadet%202009_2018%20(PDF).pdf",
+"terms": "https://www.esundhed.dk/Anvendelsesvilkaar",
+"retrieved": "2026-12-27",
+"used_for": "patients, stays and visits"
+},
+{
+"name": "Danish Health Data Authority, psychiatric diagnoses 2016 to 2025",
+"address": "https://cdn1.gopublic.dk/sundhedsdatastyrelsen/Media/639268744150118031/praevalens-og-incidensopgoerelser-af-psykiatriske-diagnoser_2026.XLSX",
+"terms": "https://www.esundhed.dk/Anvendelsesvilkaar",
+"retrieved": "2026-12-27",
+"used_for": "first contacts and contacts in ten years by diagnosis, 2018"
+},
+{
+"name": "StatBank AMBU002: Out-patients in somatics and psychiatry",
+"address": "https://www.statistikbanken.dk/AMBU002",
+"terms": "https://www.dst.dk/en/presse/kildeangivelse",
+"retrieved": "2026-12-27",
+"used_for": "visits per patient (2021), sex by age (2023)"
+},
+{
+"name": "StatBank INDL002: Hospital patients in somatics and psychiatry",
+"address": "https://www.statistikbanken.dk/INDL002",
+"terms": "https://www.dst.dk/en/presse/kildeangivelse",
+"retrieved": "2026-12-27",
+"used_for": "stays per patient (2019)"
+},
+{
+"name": "Statistics Denmark, research registers: rows of DRGPSYK_HEL",
+"address": "https://www.dst.dk/extranet/ForskningVariabellister/Datasaetlister/DRGPSYK_HEL%20-%20Landspatientregistret%20psykiatri%20takster%20%E2%80%93%20Station%C3%A6re%20patienter.html",
+"terms": "https://www.dst.dk/en/presse/kildeangivelse",
+"retrieved": "2026-12-27",
+"used_for": "inpatient contacts a year"
+},
+{
+"name": "Statistics Denmark, research registers: rows of DRGPSYK_AMB",
+"address": "https://www.dst.dk/extranet/ForskningVariabellister/Datasaetlister/DRGPSYK_AMB%20-%20Landspatientregistret%20psykiatri%20takster%20%E2%80%93%20Ambulante%20patienter.html",
+"terms": "https://www.dst.dk/en/presse/kildeangivelse",
+"retrieved": "2026-12-27",
+"used_for": "the level of 2008 against 2009"
+},
+{
+"name": "Eurostat hlth_co_disch1, Denmark, chapter F",
+"address": "https://ec.europa.eu/eurostat/databrowser/view/hlth_co_disch1",
+"terms": "https://ec.europa.eu/eurostat/help/copyright-notice",
+"retrieved": "2026-12-27",
+"used_for": "inpatients by sex and age, 2016"
+},
+{
+"name": "Eurostat hlth_co_inpst, Denmark, chapter F",
+"address": "https://ec.europa.eu/eurostat/databrowser/view/hlth_co_inpst",
+"terms": "https://ec.europa.eu/eurostat/help/copyright-notice",
+"retrieved": "2026-12-27",
+"used_for": "average stay by diagnosis, 2016"
+}
+],
+"by_year": {
+"adult": {
+"inpatients": {
+"2009": 22886,
+"2010": 23648,
+"2011": 23200,
+"2012": 23861,
+"2013": 23924,
+"2014": 24011,
+"2015": 23700,
+"2016": 23578,
+"2017": 23569,
+"2018": 24235
+},
+"stays": {
+"2009": 35311,
+"2010": 37082,
+"2011": 36602,
+"2012": 38152,
+"2013": 39167,
+"2014": 39800,
+"2015": 40252,
+"2016": 40798,
+"2017": 40926,
+"2018": 42593
+},
+"outpatients": {
+"2009": 101498,
+"2010": 101696,
+"2011": 103946,
+"2012": 107872,
+"2013": 113533,
+"2014": 124009,
+"2015": 128555,
+"2016": 129733,
+"2017": 131092,
+"2018": 131872
+},
+"visits": {
+"2009": 1051355,
+"2010": 1075942,
+"2011": 1124821,
+"2012": 1219719,
+"2013": 1273073,
+"2014": 1395761,
+"2015": 1448140,
+"2016": 1460223,
+"2017": 1408044,
+"2018": 1361958
+}
+},
+"child": {
+"inpatients": {
+"2009": 1840,
+"2010": 1925,
+"2011": 1865,
+"2012": 2115,
+"2013": 2048,
+"2014": 2159,
+"2015": 2065,
+"2016": 1998,
+"2017": 2055,
+"2018": 2056
+},
+"stays": {
+"2009": 2242,
+"2010": 2457,
+"2011": 2343,
+"2012": 2633,
+"2013": 2683,
+"2014": 2958,
+"2015": 2903,
+"2016": 2851,
+"2017": 2851,
+"2018": 2890
+},
+"outpatients": {
+"2009": 27197,
+"2010": 29452,
+"2011": 31041,
+"2012": 32494,
+"2013": 33957,
+"2014": 37143,
+"2015": 38787,
+"2016": 38771,
+"2017": 40538,
+"2018": 41012
+},
+"visits": {
+"2009": 204751,
+"2010": 220685,
+"2011": 231175,
+"2012": 244312,
+"2013": 252179,
+"2014": 280968,
+"2015": 298246,
+"2016": 300090,
+"2017": 308370,
+"2018": 318243
+}
+}
+},
+"stays_by_length": {
+"under a day": 8925,
+"one night": 8262,
+"more": 28296
+},
+"by_age": {
+"0-18": {
+"inpatients": 2056,
+"stays": 2890,
+"outpatients": 41012,
+"visits": 318243,
+"patients": 41263
+},
+"19-39": {
+"inpatients": 9836,
+"stays": 17800,
+"outpatients": 64023,
+"visits": 745065,
+"patients": 65607
+},
+"40-64": {
+"inpatients": 10506,
+"stays": 19277,
+"outpatients": 44956,
+"visits": 467617,
+"patients": 47846
+},
+"65-74": {
+"inpatients": 2202,
+"stays": 3237,
+"outpatients": 9598,
+"visits": 68335,
+"patients": 10385
+},
+"75-84": {
+"inpatients": 1247,
+"stays": 1641,
+"outpatients": 10063,
+"visits": 56014,
+"patients": 10495
+},
+"85+": {
+"inpatients": 538,
+"stays": 638,
+"outpatients": 5281,
+"visits": 24927,
+"patients": 5528
+},
+"all": {
+"inpatients": 26239,
+"stays": 45483,
+"outpatients": 171408,
+"visits": 1680201,
+"patients": 177496
+}
+},
+"by_group": {
+"adult": {
+"F0": {
+"inpatients": 1373,
+"stays": 1714,
+"outpatients": 14085,
+"visits": 69676,
+"patients": 14793
+},
+"F1": {
+"inpatients": 5975,
+"stays": 10415,
+"outpatients": 7830,
+"visits": 24652,
+"patients": 11765
+},
+"F2": {
+"inpatients": 6703,
+"stays": 12911,
+"outpatients": 22243,
+"visits": 390960,
+"patients": 23478
+},
+"F3": {
+"inpatients": 5127,
+"stays": 7149,
+"outpatients": 25703,
+"visits": 265740,
+"patients": 27079
+},
+"F4": {
+"inpatients": 5149,
+"stays": 6217,
+"outpatients": 31904,
+"visits": 245829,
+"patients": 34742
+},
+"F5": {
+"inpatients": 425,
+"stays": 614,
+"outpatients": 4461,
+"visits": 46827,
+"patients": 4624
+},
+"F6": {
+"inpatients": 1195,
+"stays": 2469,
+"outpatients": 10983,
+"visits": 170858,
+"patients": 11335
+},
+"F7": {
+"inpatients": 235,
+"stays": 426,
+"outpatients": 2596,
+"visits": 11872,
+"patients": 2682
+},
+"F8": {
+"inpatients": 267,
+"stays": 407,
+"outpatients": 2246,
+"visits": 14917,
+"patients": 2362
+},
+"F9": {
+"inpatients": 291,
+"stays": 347,
+"outpatients": 6125,
+"visits": 43446,
+"patients": 6271
+},
+"F99": {
+"inpatients": 274,
+"stays": 291,
+"outpatients": 1206,
+"visits": 4731,
+"patients": 1434
+},
+"other": {
+"inpatients": 5025,
+"stays": 6425,
+"outpatients": 20931,
+"visits": 74301,
+"patients": 24377
+}
+},
+"child": {
+"F0": {
+"inpatients": 5,
+"stays": 5,
+"outpatients": 34,
+"visits": 131,
+"patients": 35
+},
+"F1": {
+"inpatients": 125,
+"stays": 135,
+"outpatients": 760,
+"visits": 1182,
+"patients": 846
+},
+"F2": {
+"inpatients": 295,
+"stays": 450,
+"outpatients": 1086,
+"visits": 15653,
+"patients": 1158
+},
+"F3": {
+"inpatients": 246,
+"stays": 324,
+"outpatients": 1845,
+"visits": 17151,
+"patients": 1932
+},
+"F4": {
+"inpatients": 835,
+"stays": 988,
+"outpatients": 6922,
+"visits": 42801,
+"patients": 7312
+},
+"F5": {
+"inpatients": 213,
+"stays": 291,
+"outpatients": 1733,
+"visits": 25707,
+"patients": 1766
+},
+"F6": {
+"inpatients": 83,
+"stays": 146,
+"outpatients": 632,
+"visits": 6492,
+"patients": 653
+},
+"F7": {
+"inpatients": 35,
+"stays": 49,
+"outpatients": 890,
+"visits": 3903,
+"patients": 898
+},
+"F8": {
+"inpatients": 221,
+"stays": 251,
+"outpatients": 8120,
+"visits": 60257,
+"patients": 8179
+},
+"F9": {
+"inpatients": 244,
+"stays": 301,
+"outpatients": 17744,
+"visits": 124156,
+"patients": 17811
+},
+"F99": {
+"inpatients": 22,
+"stays": 23,
+"outpatients": 147,
+"visits": 505,
+"patients": 163
+},
+"other": {
+"inpatients": 414,
+"stays": 494,
+"outpatients": 6064,
+"visits": 20797,
+"patients": 6311
+}
+}
+},
+"ten_years": {
+"contact": {
+"child": {
+"ADHD": 27360,
+"conduct": 4900,
+"F3": 4785,
+"anxiety": 8825,
+"autism": 19700,
+"F7": 12110,
+"OCD": 3460,
+"F2": 2075,
+"F50": 3585,
+"stress": 16630,
+"any": 64595
+},
+"adult": {
+"ADHD": 37070,
+"conduct": 3630,
+"F3": 159700,
+"anxiety": 73205,
+"autism": 14720,
+"F7": 21395,
+"OCD": 13575,
+"F2": 50890,
+"F50": 14965,
+"stress": 142635,
+"any": 359980
+}
+},
+"first": {
+"child": {
+"ADHD": 4530,
+"conduct": 590,
+"F3": 1465,
+"anxiety": 2090,
+"autism": 3470,
+"F7": 1730,
+"OCD": 580,
+"F2": 715,
+"F50": 885,
+"stress": 4015,
+"any": 14595
+},
+"adult": {
+"ADHD": 2175,
+"conduct": 140,
+"F3": 13760,
+"anxiety": 8100,
+"autism": 980,
+"F7": 1310,
+"OCD": 890,
+"F2": 3490,
+"F50": 715,
+"stress": 13185,
+"any": 39115
+}
+}
+},
+"rows": {
+"inpatients": {
+"2008": 45221,
+"2009": 49058,
+"2010": 50338,
+"2011": 52270,
+"2012": 53340,
+"2013": 54606,
+"2014": 54862,
+"2015": 54508,
+"2016": 52688,
+"2017": 54812,
+"2018": 55298
+},
+"visits": {
+"2008": 1324228,
+"2009": 1379236,
+"2010": 1385198,
+"2011": 1463996,
+"2012": 1659325,
+"2013": 1758144,
+"2014": 1930237,
+"2015": 2012467,
+"2016": 2039724,
+"2017": 1814118,
+"2018": 1757147
+}
+},
+"visits_per_patient": [
+46308,
+22039,
+13420,
+18270,
+21689,
+33456
+],
+"stays_per_patient": [
+16518,
+3848,
+2452,
+892
+],
+"sex_by_age": {
+"1-17": [
+23888,
+17959
+],
+"18-39": [
+29085,
+41929
+],
+"40-64": [
+17447,
+19061
+],
+"65-74": [
+3213,
+3581
+],
+"75-84": [
+3353,
+4012
+],
+"85-": [
+998,
+1676
+]
+},
+"discharges": {
+"1": {
+"Y1-4": 42,
+"Y10-14": 217,
+"Y15-19": 846,
+"Y20-24": 1952,
+"Y25-29": 2169,
+"Y30-34": 2001,
+"Y35-39": 2258,
+"Y40-44": 2776,
+"Y45-49": 2950,
+"Y5-9": 83,
+"Y50-54": 3155,
+"Y55-59": 2314,
+"Y60-64": 1704,
+"Y65-69": 1238,
+"Y70-74": 955,
+"Y75-79": 602,
+"Y80-84": 454,
+"Y85-89": 284,
+"Y90-94": 144,
+"Y_GE95": 28,
+"Y_LT1": 27
+},
+"2": {
+"Y1-4": 25,
+"Y10-14": 448,
+"Y15-19": 2333,
+"Y20-24": 2683,
+"Y25-29": 2065,
+"Y30-34": 1678,
+"Y35-39": 1608,
+"Y40-44": 2016,
+"Y45-49": 1921,
+"Y5-9": 61,
+"Y50-54": 2076,
+"Y55-59": 1750,
+"Y60-64": 1412,
+"Y65-69": 1110,
+"Y70-74": 1049,
+"Y75-79": 840,
+"Y80-84": 705,
+"Y85-89": 529,
+"Y90-94": 295,
+"Y_GE95": 95,
+"Y_LT1": 23
+}
+},
+"nights": {
+"F00-F03": 12.2,
+"F10": 3.0,
+"F11-F19": 11.7,
+"F20-F29": 29.3,
+"F30-F39": 24.3,
+"F_OTH": 14.1
+}
+}

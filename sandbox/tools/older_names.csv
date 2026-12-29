@@ -3,17 +3,32 @@ BEF,EFALLE,E_FAELLE_ID,same thing,yes,label of E_FAELLE_ID is E_faelle; EFALLE i
 BEF,CFALLE,E_FAELLE_ID,replaced,yes,"partner in the C-family, FAIN 1980-2007 (C_FAELLE_ID there); BEF has the E-family's partner",https://www.dst.dk/da/Statistik/dokumentation/Times/cpr-oplysninger/c-faelle-id
 BEF,PNRM,MOR_ID,same thing,yes,"PNRM is documented in FTDB, ADOP and FODT, not in BEF; bingley2020 line 36 renames one to the other",https://www.dst.dk/da/Statistik/dokumentation/Times/moduldata-for-befolkning-og-valg/mor-id
 BEF,PNRF,FAR_ID,same thing,yes,as PNRM,https://www.dst.dk/da/Statistik/dokumentation/Times/moduldata-for-befolkning-og-valg/far-id
-BEF,BOPIKOM,ADRESSE_ID,replaced,no,"address inside the municipality, used with KOM; the key between the two is BEFADR",https://www.dst.dk/da/Statistik/dokumentation/Times/forskningsservice/bopikom
+BEF,BOPIKOM,ADRESSE_ID,replaced,yes,"address inside the municipality, used with KOM; the key between the two is BEFADR",https://www.dst.dk/da/Statistik/dokumentation/Times/forskningsservice/bopikom
 BEF,OPGIKOM,,gone,no,entrance address inside the municipality; now in BEFADR,https://www.dst.dk/da/Statistik/dokumentation/Times/forskningsservice/opgikom
 UDDA,UDD_N,UDD,same thing,yes,"number version of UDD, by use in code only",
 UDDA,HFPRIA,,gone,no,months of the highest education; two papers say it ends with 2014; take the months from the education table on HFAUDD,https://www.dst.dk/da/Statistik/dokumentation/Times/uddannelseregister/pria
 UDDA,HFFSP,,gone,no,"8-digit education code; page: the classification no longer exists, replaced by DISCED-15",https://www.dst.dk/da/Statistik/dokumentation/Times/fravaer/hffsp
 IDAP,ATP_AAR,ATPXX,renamed,yes,history 18 June 2024: ATP_AAR and ATPAAR in IDAP2008-2022 become ATPXX,https://www.dst.dk/extranet/ForskningVariabellister/Registerhistorik/IDAP.html
 IDAP,ATPAAR,ATPXX,renamed,yes,as ATP_AAR,https://www.dst.dk/extranet/ForskningVariabellister/Registerhistorik/IDAP.html
-IDAN,TYPE,TYPE_2008,renamed,yes,"history 24 September 2018, files from 2008; the value 3 is gone, B is new: change the values too",https://www.dst.dk/extranet/ForskningVariabellister/Registerhistorik/IDAN.html
+IDAN,TYPE,TYPE_2008,renamed,yes,"history 24 September 2018, files from 2008; the codes mean the same; only 3, the most important job outside November, is gone, and such a job is E: choose one by hours or pay",https://www.dst.dk/extranet/ForskningVariabellister/Registerhistorik/IDAN.html
 IDAN,ANSDAGE,ANSDAGE_2008,renamed,yes,history 24 September 2018 and 22 November 2021,https://www.dst.dk/extranet/ForskningVariabellister/Registerhistorik/IDAN.html
 REAL,RESTKNT,,gone,no,"history 18 September 2017: became RESTKNT_IND, which is not on today's list either",https://www.dst.dk/extranet/ForskningVariabellister/Registerhistorik/REAL.html
 REAL,LAANNR2018,LAANNR,renamed,yes,"history 8 March 2024, length 14; the old LAANNR of length 10 is LAANNR10",https://www.dst.dk/extranet/ForskningVariabellister/Registerhistorik/REAL.html
 PENSFORM,KONTRAKTNR,PF_KTRAKNR_DST,replaced,yes,"KONTRAKTNR",https://www.dst.dk/da/Statistik/dokumentation/Times/moduldata-for-formue-og-gaeld/pensionsformue/pf-ktraknr-dst
 UDFK,FREMMODT,,gone,no,"history 21 November 2022: replaced by UDEBLIVELSE, where J means absent; neither name is on today's list",https://www.dst.dk/extranet/ForskningVariabellister/Registerhistorik/UDFK.html
 IDAP,ADRESSE,,gone,no,history 1 July 2017: split into KOM and OPGIKOM; neither is on today's list of IDAP,https://www.dst.dk/extranet/ForskningVariabellister/Registerhistorik/IDAP.html
+FTDB,PNR,PNRB,same thing,yes,"the child; druedahl2022, rossinslater2020 and dustmann2021 read it as pnr, brenoe2020 as pnrb, which is the name on the list",https://www.dst.dk/da/Statistik/dokumentation/Times/fertilitetsdatabasen--afsluttet-/pnrb
+FAIK,FAMKOEJD_NY05,FAMEJENDOMSVURDERING,renamed,yes,"the page says so: another name, the same content",https://www.dst.dk/da/Statistik/dokumentation/Times/familieindkomst/famejendomsvurdering
+EJER,EJDNR,EJENDOMSNUMMER,renamed,yes,"as in EJVK; crawley2023 (ejendomsskift.sas) reads the old name to 2016 and the new one from 2017",https://www.dst.dk/extranet/ForskningVariabellister/Registerhistorik/EJVK.html
+EJER,KOMNR,KOM,renamed,yes,as EJDNR,https://www.dst.dk/extranet/ForskningVariabellister/Registerhistorik/EJVK.html
+EJVK,EJDNR,EJENDOMSNUMMER,renamed,yes,"history 30 November 2017: KOMNR and EJDNR renamed, for all years",https://www.dst.dk/extranet/ForskningVariabellister/Registerhistorik/EJVK.html
+EJVK,KOMNR,KOM,renamed,yes,as EJDNR,https://www.dst.dk/extranet/ForskningVariabellister/Registerhistorik/EJVK.html
+EJSA,EJDNR,EJENDOMSNUMMER,renamed,yes,"by use in code only (andersen2022, andersen2021ej); renamed in EJVK in 2017",
+EJSA,KOM,KOM_KD,same thing,yes,"by use in code only (andersen2022, andersen2021ej); KOM_KD is the name on the list",
+EJSA,KDATO,KONT_OMREGN_DATO,renamed,yes,the page says so,https://www.dst.dk/da/Statistik/dokumentation/Times/ejendomssalg/kont-omregn-dato
+EJSA,SKDATO,SKOEDE_DATO,renamed,yes,the page says so,https://www.dst.dk/da/Statistik/dokumentation/Times/ejendomssalg/skoede-dato
+FORMEJER,EJDNR,EJENDOMSNUMMER,renamed,yes,"by use in code only (crawley2023, andersen2024restat); renamed in EJVK in 2017",
+FIDA,JURNR,CVRNR,renamed,yes,"the list has JURNR to 1998 and CVRNR from 1999; hummels2025 asks for the old name in all years",https://www.dst.dk/extranet/ForskningVariabellister/Oversigt%20over%20registre.html
+KRIN,FGSLKOD,IND_FGSLKOD,renamed,yes,"by use in code only (dustmann2021 first_child.do:89), files to 2004",
+KRIN,FGSLDTO620,IND_FGSLDTO,renamed,yes,"by use in code only (dustmann2021 first_child.do:89-109): a number yymmdd without leading zeros, today a date",
+KRIN,LOSLDTO620,IND_LOESLDTO,renamed,yes,"by use in code only (dustmann2021 first_child.do:89-109): a number yymmdd without leading zeros, today a date",

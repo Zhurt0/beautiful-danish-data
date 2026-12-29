@@ -1,48 +1,99 @@
-# Datamark 1.1
+# Datamark 1.2
 
 Datamark is 100,000 made-up people, spread over all 98 Danish municipalities in proportion to the real population and
 living through 2008 to 2025, written out as files shaped like Statistics Denmark's research registers. Nobody in these
 files exists. The point is to let you write and test code against files with the real dataset names, variable names and
 codes before you sit at the research machine.
 
-| | Datamark 1.1 | Datamark quick |
+| | Datamark 1.2 | Datamark quick |
 |---|---|---|
-| Version | 1.1.0 | 1.1.0 |
+| Version | 1.2.0 | 1.2.0 |
 | People at the start | 100,000 | 10,000 |
 | Planted on purpose | a child penalty, from one paper (see "What is planted") | nothing |
 | In file names | `100k` | `10k` |
-| Data label in Stata | `Datamark 1.1.0, 100k, made-up: child penalty PLANTED (Kleven et al. 2019)` | `Datamark quick 1.1.0, 10k, made-up: nothing planted` |
+| Data label in Stata | `Datamark 1.2.0, 100k, made-up: child penalty PLANTED (Kleven et al. 2019)` | `Datamark quick 1.2.0, 10k, made-up: nothing planted` |
 
 File names inside the downloads, variables and codes are the same in both; the people are others, so never combine the two.
+
+New in 1.2, on top of 1.1: the patient register for 2008 to 2018 (`LPR_ADM`, `LPR_DIAG`, `LPR_BES`, and `SYIN` and `SYHB` computed from them) and more registers of nearly every kind:
+
+- health: the health insurance register (`SSSY`: general practitioners, specialists, dentists and others), psychiatry (`PSYK_ADM`, `PSYK_DIAG`, `PSYK_PERS`) and births (`MFR`, `MFR_NYFOEDTE`);
+- homes: an address for everybody (`ADRESSE_ID`, the new last column of `BEF`), addresses and stays with their dates (`BEFADR`, `BEFBOP`), moves (`FLYT`), the housing census of 2008 (`BOL`), who owns which home
+  (`EJER`), its public valuation (`EJVK`), sales (`EJSA`), and the real estate and co-operative homes in people's wealth (`FORMEJER`, `FORMAND`);
+- families and children: the income of families (`FAIK`), the closed fertility database (`FTDB`), children in day care (`DAGI`) and children placed in care (`BUA`);
+- education: the grades of upper secondary school (`UDG`, `UDGK`), courses for adults (`VEUV`), and three school numbers at the end of `UDDA`;
+- jobs and pay: the pay statistics (`LON`, `LONN`), the key from person to firm (`FIDA`) and the months of work of `DREAM`, without its weeks;
+- pensions and cars: what people pay into pensions (`INPI`), their cars (`DMRB`, `FORMBIL`);
+- firms: what they trade, earn, buy and sell (`UHDI`, `UH_VARER`, `FIRE`, `FIKS`, `MOMS`), those owned abroad (`FATI`, `IFATS`) or with affiliates abroad (`OFATS`), the goods that manufacturers sell and buy (`VARS`, `VARK`) and the survey of research (`FUI`, `FUI_FORSK`);
+- tax: the deduction for work in the home (`INDSLUT`);
+- bank accounts: people's loans and deposits, account by account (`RAW_URTE_PERS`, `RAW_IRTE_PERS`). They split the debt and deposits of `IND` and say nothing new: **not for studies of interest rates**;
+- crime: the victims of reported crimes (`KROF`), and arrests, custody and prison terms (`KRIN`).
+
+**No value of 1.1.0 changed**, so its errors are still here: see "Known errors". The new registers are for writing code, not for learning numbers. Names, codes, keys and dates follow the documentation, but of 1,514 tests against published numbers written for
+the registers of 1.2 only 535 pass, and of 149 for the hospital register and the health insurance 59. Wealth around the purchase of a home cannot be studied, no published paper's code runs from start to end, and the SAS programs were never run in SAS.
 
 New in 1.1: three registers, the causes of death (`DODSAASG`), children and their parents (`FTBARN`) and origin (`IEPE`); ten job variables at the end of
 `IDAN`, `IDAP` and `RAS`; 25 income variables at the end of `IND`; and two downloads without people, tools and education tables. The people are those of 1.0.0 and
 **no value of 1.0.0 changed**: see "Versions". The errors of 1.0.0 are therefore still here: see "Known errors".
 
+## Find your way
+
+| You want to know | Look under |
+|---|---|
+| Which zip to fetch | [Downloads](#downloads) |
+| Which file holds what, and one row per what | [What is in the files](#what-is-in-the-files); every variable: `variables.csv` |
+| How to join the files, and dates and types that trip up code | after the table of [What is in the files](#what-is-in-the-files), and [Tools](#tools) |
+| Programs that stack the years or make files under older names | [Tools](#tools), [Files under older names](#files-under-older-names) |
+| What an education code means | [Education tables](#education-tables) |
+| What is built in on purpose | [What is planted](#what-is-planted) |
+| What is wrong, register by register | [Where it does not](#where-it-does-not) |
+| Errors that give wrong answers without a message | [Known errors](#known-errors) |
+
+Counts in this text are those of the version with 100,000 people, unless it says otherwise.
+
+**Do not use it for.** Nothing here says anything about Denmark. Besides, these have no sense even as practice, because the files contradict themselves or hold only chance; "Where it does not" has the numbers.
+
+| Files | Do not study |
+|---|---|
+| `BEF`, `FTBARN`, `FTDB`, `MFR` | the time between births, twins, brothers and sisters; types of family over time; newborns who need care |
+| `EJER`, `EJVK`, `EJSA`, `FORMEJER`, `FAIK` | who becomes an owner or a tenant; wealth around the purchase or sale of a home |
+| `IND`, `AKM` | tax brackets; retirement and early retirement; benefits of people in work; the year of a death |
+| `RAW_URTE_PERS`, `RAW_IRTE_PERS` | interest rates, arrears, changes of bank |
+| `INDSLUT`, `INPI`, `DMRB` | who uses the deduction, which kind of pension, who has a car |
+| `LPR_ADM` and the other hospital files, `SSSY`, `PSYK_ADM` | what an illness does to pay, work or benefits, or what leads to it: nothing does |
+| `KRIN`, `KROF` | work, pay or health around prison; the age and sex of prisoners; violence by a partner |
+| `UDG`, `UDGK`, `VEUV`, `UDFK` | schools and neighbours; parents and grades; what a course brings |
+| `DAGI`, `BUA` | parents of children in care or day care |
+| `LON`, `LONN` | bonuses and other parts of pay; anything by month |
+| `FIRM`, `FIRE`, `FIKS`, `MOMS`, `VARS`, `VARK`, `FATI`, `OFATS` | firms over time (turnover falls to about a fifth with the first employee), the goods a firm sells, foreign owners |
+
 ## Downloads
 
-The files are in the release `v1.1.0` on GitHub. An address is `https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.1.0/` followed by the name of the file:
+The files are in the release `v1.2.0` on GitHub. An address is `https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.2.0/` followed by the name of the file:
 
-- `datamark-v1.1.0-<size>-<group>-<format>.zip`, with size `100k` or `10k`, format `stata` or `csv`, and group
-  `population` (`BEF`, `DOD`, `FTBARN`, `IEPE`, and the lists), `income` (`IND`), `jobs` (`IDAN`, `IDAP`, `IDAS`, `RAS`, `AKM`, `FIRM`),
-  `payroll` (`BFL`), `education` (`UDDA`, `UDFK`), `wealth` (`PENSFORM`, `REAL`), `health` (`LMDB`, `T_TUMOR`, `DODSAASG`), `crime`
-  (`KRAN`, `KRSI`, `KRAF`, `KRKO`), or `all`. Every group needs `population` to add age, sex, municipality or family.
-- `datamark-v1.1.0-100k-answer-key.csv` and `datamark-v1.1.0-100k-planted_child_penalty.csv`: the answer to the planted
+- `datamark-v1.2.0-<size>-<group>-<format>.zip`, with size `100k` or `10k`, format `stata` or `csv`, and group
+  `population` (`BEF`, `DOD`, and the lists; from 1.1 also `FTBARN` and `IEPE`, from 1.2 `BEFADR`, `BEFBOP`, `FLYT`, `FTDB`, `DAGI` and `BUA`), `income` (`IND`; from 1.2 also `FAIK` and `INDSLUT`), `jobs` (`IDAN`, `IDAP`, `IDAS`, `RAS`, `AKM`, `FIRM`),
+  `payroll` (`BFL`), from 1.2 `earnings` (`LON`, `LONN`, `FIDA`, `DREAM`), `education` (`UDDA`, `UDFK`; from 1.2 also `UDG`, `UDGK`, `VEUV`),
+  `wealth` (`PENSFORM`, `REAL`; from 1.2 also `INPI`, `DMRB`, `FORMBIL`, `BOL`, `EJER`, `EJVK`, `EJSA`, `FORMEJER` and `FORMAND`),
+  `health` (`LMDB`, `T_TUMOR`; from 1.1 also `DODSAASG`, from 1.2 `LPR_ADM`, `LPR_DIAG`, `LPR_BES`, `SYIN`, `SYHB`, `PSYK_ADM`, `PSYK_DIAG`, `PSYK_PERS`, `MFR`, `MFR_NYFOEDTE` and `diag99_icd10`), from 1.2 `health-insurance` (`SSSY`),
+  `crime` (`KRAN`, `KRSI`, `KRAF`, `KRKO`; from 1.2 also `KROF` and `KRIN`), from 1.2 `trade` (`UHDI`, `UH_VARER`, `FIRE`, `FIKS`, `MOMS`, `FATI`, `IFATS`, `OFATS`, `VARS`, `VARK`, `FUI`, `FUI_FORSK`; `FIRM` is in `jobs`) and `bank-accounts` (`RAW_URTE_PERS`, `RAW_IRTE_PERS`), or `all`.
+  Every group needs `population` to add age, sex, municipality or family. `SSSY` is by far the largest register, and the bank accounts are large and not for every use, so each is always a zip of its own: `all` holds everything but these two.
+- `datamark-v1.2.0-100k-answer-key.csv` and `datamark-v1.2.0-100k-planted_child_penalty.csv`: the answer to the planted
   effect, per mother and year and summed up. They are in no zip. In the first, `LOENMV_13` is what the mother earns and
   `LOENMV_13_WITHOUT_HER_LOAD` what she would earn if she alone did not carry the effect. It has every mother in
   the income files; the 0.1933 below is for those with a first birth in 2008 to 2015, ten years on.
-- `datamark-v1.1.0-<size>-dashboard.csv`: the yearly rates behind the charts of the page.
+- `datamark-v1.2.0-<size>-dashboard.csv`: the yearly rates behind the charts of the page.
 - `manifest.json`: what is in every zip, with sizes and checksums, for a script or an agent (`package.py` describes it).
   `SHA256SUMS`: check with `shasum -a 256 -c SHA256SUMS`.
-- Two zips that are the same for both sizes: `datamark-v1.1.0-tools.zip` ("Tools" below) and
-  `datamark-v1.1.0-education-tables.zip` ("Education tables" below).
+- Two zips that are the same for both sizes: `datamark-v1.2.0-tools.zip` ("Tools" below) and
+  `datamark-v1.2.0-education-tables.zip` ("Education tables" below).
 
 Each zip has a short `README-<name of the zip>.txt` that says which version its files are. The Stata files say it in their
 data label too; the CSV files do not, and their names are the same in both sizes. Keep the two in separate folders.
 
 ## What is planted
 
-One effect is built into Datamark 1.1 (as into 1.0) on purpose: the child penalty in earnings of Kleven, Landais and Søgaard (2019),
+One effect is built into Datamark 1.2 (as into 1.0 and 1.1) on purpose: the child penalty in earnings of Kleven, Landais and Søgaard (2019),
 "Children and Gender Inequality: Evidence from Denmark", *American Economic Journal: Applied Economics* 11(4): 181-209,
 https://doi.org/10.1257/app.20180010. The people of Datamark are made up, so finding it says something about your code and
 nothing about Denmark. Datamark quick has nothing planted. No other paper's result is planted in either. That does not
@@ -73,7 +124,7 @@ sixteen years, does not work on 18 years of files.
 **What was not aimed at.** One number was tuned, the long-run penalty in earnings. These results of the same paper were
 not, and the bands were fixed before the first planted population of this size was built. Six pass and three miss:
 
-| Result | Paper | Band | Datamark 1.0 and 1.1 | |
+| Result | Paper | Band | Datamark 1.0 to 1.2 | |
 |---|---|---|---|---|
 | Participation penalty, year 10 | 0.130, Figure 1C, p. 190 | 0.065 to 0.260 | 0.066 | pass |
 | Hours penalty among those working, year 10 | 0.097, Figure 1B, p. 190 | 0.049 to 0.194 | 0.070 | pass |
@@ -100,9 +151,19 @@ The text below calls it the sandbox. Do not use it to learn about Denmark. Resul
 
 | Files | Register | Rows |
 |---|---|---|
-| `BEF200712.csv` ... `BEF202512.csv` | Population, everyone living in the sandbox on 31 December | one per person |
+| `BEF200712.csv` ... `BEF202512.csv` | Population, everyone living in the sandbox on 31 December; from 1.2 with the address | one per person |
+| `BEFBOP202512.csv` (from 1.2) | Stays: who lived at which address, from which day to which | one per person and stay |
+| `BEFADR202609.csv` (from 1.2) | Addresses, with their municipality and the key to `BOL` | one per address |
+| `FLYT2008.csv` ... `FLYT2025.csv` (from 1.2) | Moves inside Denmark | one per person and move |
+| `BOL200812.csv` (from 1.2) | The housing census on 31 December 2008: dwellings, with or without people. The real register ends there | one per dwelling |
+| `EJER2008.csv` ... `EJER2023.csv` (from 1.2) | Owners of the homes people live in, on 1 October. The real register ends in 2023. It does not agree with the wealth in `IND`: read "Two answers to who owns" below | one per owner and home |
+| `EJVK2008.csv` ... `EJVK2023.csv` (from 1.2) | Public valuation of these homes. The real register ends in 2023 | one per home |
+| `EJSA2024.csv` (from 1.2) | Sales of homes, 2009 to 2024 | one per sale |
+| `FORMEJER2008.csv` ... `FORMEJER2025.csv` (from 1.2) | Real estate in people's wealth on 31 December; adds up to `KOEJD` in `IND` | one per person and property |
+| `FORMAND2008.csv` ... `FORMAND2025.csv` (from 1.2) | Shares in housing co-operatives on 31 December | one per grown-up in a co-operative home |
 | `UDDA200809.csv` ... `UDDA202509.csv` | Highest completed education on 30 September | one per person with an education |
 | `IND200812.csv` ... `IND202512.csv` | Income in the calendar year and wealth on 31 December, people aged 15 or more; from 1.1 also the kinds of pensions, benefits and interest, share income and taxable income | one per person |
+| `FAIK200812.csv` ... `FAIK202512.csv` (from 1.2) | Income and wealth of families: `IND` added up over everybody in the family, with the family's highest education, status and kind of home | one per family |
 | `IDAN2008.csv` ... `IDAN2024.csv` | Jobs held in the year; from 1.1 also the year of hiring and ATP contributions | one per job |
 | `IDAS2008.csv` ... `IDAS2023.csv` | Workplaces with employees in November | one per workplace |
 | `IDAP2008.csv` ... `IDAP2024.csv` | Share of the year unemployed, gross and net; sex, age in November and the year's wages; from 1.1 also work experience, ATP contributions and weeks unemployed | one per person |
@@ -112,30 +173,95 @@ The text below calls it the sandbox. Do not use it to learn about Denmark. Resul
 | `RAS200811.csv` ... `RAS202411.csv` | Labour-market status at the end of November; from 1.1 also full time or part time | one per person for the main status, plus one per further job |
 | `BFL200812.csv` ... `BFL202512.csv` | Employee jobs month by month | one per job and calendar month |
 | `FIRM2008.csv` ... `FIRM2022.csv` | Firms | one per firm |
+| `UHDI2008.csv`, `UHDI2009.csv` (from 1.2) | Foreign trade in goods by year | one per firm, direction, good and country |
+| `UH_VARER2010.csv` ... `UH_VARER2024.csv` (from 1.2) | Foreign trade in goods by month; it replaced `UHDI` | one per firm, direction, good, country and month |
+| `FIRE2008.csv` ... `FIRE2021.csv` (from 1.2) | Accounts of private firms, in thousands of kroner | one per firm in the industries the statistics cover |
+| `FIKS200812.csv` ... `FIKS202212.csv` (from 1.2) | Purchases and sales in the VAT returns, in thousands of kroner | one per firm and month, firms with more than 50,000 kroner of turnover |
+| `MOMS2008.csv`, `MOMS2009.csv` (from 1.2) | The same by year: the sum of `FIKS` | one per firm |
+| `FATI2008.csv` ... `FATI2020.csv` (from 1.2) | Firms with an owner abroad | one per such firm |
+| `IFATS2009.csv` ... `IFATS2021.csv` (from 1.2) | The same firms in the register that follows `FATI`; the key is `HOVED_CVR_NR` | one per such firm |
+| `OFATS2009.csv` ... `OFATS2024.csv` (from 1.2) | What firms own abroad | one per firm, country and industry of its affiliates |
+| `VARS2008.csv` ... `VARS2024.csv` (from 1.2) | What manufacturers sell of their own goods, in thousands of kroner | one per firm, quarter and good |
+| `VARK2008.csv` ... `VARK2024.csv` (from 1.2) | What manufacturers buy: materials, packaging and services, in thousands of kroner | one per firm and good |
+| `FUI2008.csv`, `FUI_FORSK2009.csv` ... `FUI_FORSK2024.csv` (from 1.2) | The survey of research in firms. **A handful of firms carry the money** | one per firm asked, with a weight |
+| `INDSLUT2011.csv` ... `INDSLUT2025.csv` (from 1.2) | The tax deduction for work in the home. **Hardly any pensioners among its users** | one per person in `IND` |
+| `RAW_URTE_PERS200812.csv` ... `RAW_URTE_PERS202512.csv` (from 1.2) | People's loans in banks and other companies, as these report them to the tax agency; older code says `urte` or `urtepers`. **Do not study interest rates with it** | one per person, account and entry |
+| `RAW_IRTE_PERS200812.csv` ... `RAW_IRTE_PERS202512.csv` (from 1.2) | People's deposits, the same way; older code says `irte` or `irtepers` | one per person, account and entry |
+| `INPI2008.csv` ... `INPI2025.csv` (from 1.2) | Contributions to pensions in the year | one per person with a contribution |
+| `DMRB2008.csv` ... `DMRB2025.csv` (from 1.2) | Passenger cars of private people on 31 December | one per car |
+| `FORMBIL2008.csv` ... `FORMBIL2018.csv` (from 1.2) | What a family's cars are worth | one per family with a car |
 | `KRSI200812.csv` ... `KRSI202512.csv` | Charges | one per charge |
 | `KRAN200812.csv` ... `KRAN202512.csv` | Reported offences, with or without a charge; no person identifier | one per police report |
 | `KRAF200812.csv` ... `KRAF202512.csv` | Decisions in criminal cases | one per decision |
 | `KRKO200812.csv` ... `KRKO202512.csv` | Further charges decided with a main case | one per further charge |
+| `KROF200812.csv` ... `KROF202512.csv` (from 1.2) | Victims of reported crimes | one per victim and case |
+| `KRIN200812.csv` ... `KRIN202512.csv` (from 1.2) | Arrests, custody and prison terms begun in the year. **Not for studies of work, pay or health around prison**: see "Where it does not" | one per arrest, stay in custody or sentence |
 | `REAL2012.csv` ... `REAL2025.csv` | Mortgage-credit loans | one per borrower and loan |
 | `T_TUMOR2025.csv` | The cancer register: tumours diagnosed 2008 to 2025 | one per tumour |
-| `DODSAASG2022.csv` (new in 1.1) | Causes of death: deaths of 2008 to 2022 | one per death, at most one per person |
-| `FTBARN2025.csv` (new in 1.1) | Children and their parents: everyone ever in `BEF` who has a mother or a father there | one per child |
-| `IEPE2025.csv` (new in 1.1) | Origin: everyone ever in `BEF` | one per person |
+| `DODSAASG2022.csv` (from 1.1) | Causes of death: deaths of 2008 to 2022 | one per death, at most one per person |
+| `LPR_ADM2008.csv` ... `LPR_ADM2018.csv` (from 1.2) | The patient register: contacts with public somatic hospitals that ended in the year | one per contact; a stay has one per ward |
+| `LPR_DIAG2008.csv` ... `LPR_DIAG2018.csv` (from 1.2) | Diagnoses of these contacts, joined on `RECNUM`; no `PNR` | one per diagnosis, the main one included |
+| `LPR_BES2008.csv` ... `LPR_BES2018.csv` (from 1.2) | Days of outpatient visits, joined on `RECNUM`; no `PNR` | one per contact and day |
+| `SYIN2008.csv` ... `SYIN2018.csv` (from 1.2) | Admissions, computed from the inpatients in `LPR_ADM` | one per admission to a ward |
+| `SYHB2008.csv` ... `SYHB2018.csv` (from 1.2) | Inpatients, computed from `SYIN` | one per person with an admission that ended in the year |
+| `SSSY2008.csv` ... `SSSY2025.csv` (from 1.2) | The health insurance register: services of general practitioners, doctors out of hours, specialists, dentists, physiotherapists, chiropractors, foot therapists, psychologists and laboratories | one per kind of service on a bill; a visit can have several |
+| `PSYK_ADM2019.csv` (from 1.2) | Contacts with psychiatric wards that ended from 2008 to 2018, all years in one file | one per contact; a stay has one per ward |
+| `PSYK_DIAG2019.csv` (from 1.2) | Diagnoses of these contacts, joined on `RECNUM`; no `PNR` | one per diagnosis, the main one included |
+| `PSYK_PERS2019.csv` (from 1.2) | Days of their outpatient visits, joined on `RECNUM`; no `PNR` | one per contact and day |
+| `MFR2008.csv` ... `MFR2018.csv` (from 1.2) | The medical birth register: live births of the year | one per child |
+| `MFR_NYFOEDTE2025.csv` (from 1.2) | The medical birth register from 2019, all years in one file | one per child |
+| `LONN2009.csv` ... `LONN2024.csv` (from 1.2) | The pay statistics: jobs in the public sector and in private firms with 10 or more full-time employees | one per job of more than a month |
+| `LON2008.csv` ... `LON2010.csv` (from 1.2) | The same under its older names; 2009 and 2010 are the jobs of `LONN` | one per job of more than a month |
+| `FIDA2008.csv` ... `FIDA2024.csv` (from 1.2) | The key from person to workplace and firm, with dates | one per row of `IDAN` |
+| `DREAM202512.csv` (from 1.2) | Industry, municipality and degree of work of every month since January 2008; **without the weekly benefits** | one per person who worked or had a benefit to live on |
+| `FTBARN2025.csv` (from 1.1) | Children and their parents: everyone ever in `BEF` who has a mother or a father there | one per child |
+| `FTDB2012.csv` (from 1.2) | The older register of children and their parents, closed with this file: born by 2012 | one per child |
+| `DAGI2008.csv` ... `DAGI2014.csv` (from 1.2) | Children of 0 to 13 in day care on 1 October. The real register ends there | one per child in care |
+| `BUA2015.csv` (from 1.2) | Children and young people placed outside their home, up to 2015 | one per spell |
+| `IEPE2025.csv` (from 1.1) | Origin: everyone ever in `BEF` | one per person |
 | `UDFK202607.csv` | Grades in primary and lower secondary school, school years 2007/2008 to 2024/2025 | one per pupil, school year, exam and kind of assessment |
+| `UDG202609.csv` (from 1.2) | Averages of upper secondary school, exams from 1977 on | one per person with such an education taken in Denmark |
+| `UDGK202609.csv` (from 1.2) | Its single subjects: exams and grades for the year's work, stx and hf from 1998, hhx and htx from 2004 | one per person, subject, level and kind of grade |
+| `VEUV2025.csv` (from 1.2) | Courses for adults, from 2008 on | one per person and course |
 | `PENSFORM2014.csv` ... `PENSFORM2025.csv` | Pension wealth on 31 December, people aged 18 or more | one per pension scheme of a person at a provider |
 | `variables.csv` (`variables.dta`) | Every variable, Statistics Denmark's label and what the sandbox puts there | |
+| `diag99_icd10.csv` (`diag99_icd10.dta`; from 1.2) | The key from diagnosis codes to the 101 groups of `SYIN` and `SYHB`; if several ranges hold a code, the one whose first code is longest counts (`DN950` before `DN95`), and of two as long the one that begins later, which is the narrower one (`DZ21` alone before `DZ20` to `DZ29`) | one per range |
 | `hfaudd_levels.csv`, `kom.csv` (`hfaudd_levels.dta`, `kom.dta`) | Level of each education code; municipality names, regions and groups of municipalities | |
 
-`KRAN` has no person in it: a row is a police report, and `JOURNR` links it to `KRSI` and `KRAF`.
-Comma-separated, one header row, dates as `YYYY-MM-DD`, empty field for missing. `PNR` links everything else.
+`KRAN` has no person in it: a row is a police report, and `JOURNR` links it to `KRSI`, `KRAF`, `KROF` and `KRIN`. `LPR_DIAG` and `LPR_BES` have none either: `RECNUM` links them to `LPR_ADM`, and in the same way `PSYK_DIAG` and `PSYK_PERS` to `PSYK_ADM`.
+In `MFR` the child is `CPR_BARN` and the parents are `CPR_MODER` and `CPR_FADER`; in `MFR_NYFOEDTE` they are `PNR_BARN`, `PNR_MOR` and `PNR_FAR`.
+`UHDI`, `UH_VARER`, `FIRE`, `FIKS` and `MOMS` are about firms, like `FIRM`: join them to it, and through `IDAN` to people, on `CVRNR`. **In `FIRE` that key is called `HOVED_CVR_NR` from 2009**, and in `IFATS` always. `FATI`, `IFATS`, `OFATS`, `VARS`, `VARK`, `FUI` and `FUI_FORSK` are about firms too.
+`VAERDI` in `VARS` and `VARK` is in thousands of kroner and `VRD` in `UH_VARER` in kroner. The first eight digits of `VARENR` in `VARS` are `VARE` of `UH_VARER`.
+In `RAW_URTE_PERS` and `RAW_IRTE_PERS` add up the rows of an account (`PNR`, `KTO_NR`) first: a correction is an entry, the same with minus, and the right one. A joint account has a row for each of the couple, with half the amount. The year is `INDK_AAR` to 2019 and `_INDK_AAR` from 2020. `REGISTMP` is a date and time, `2009-01-14T03:12:45` (`%tc` in Stata).
+In `DMRB` the person is `EJER_PNR`; `FORMBIL` has no person, only `FAMILIE_ID`, the family of `BEF` in the same year.
+Comma-separated, one header row, dates as `YYYY-MM-DD`, empty field for missing. **Read as text what `variables.csv` calls text in `stored_as`** (`dtype=str` in pandas, `colClasses` in R): goods, industries, addresses and diagnosis groups begin with a zero here and there, and a plain read drops it. `PNR` links everything else, except `BEFADR` (joined on `ADRESSE_ID`), `BOL`, `FAIK` (joined on `FAMILIE_ID` with `BEF` of the same 31 December) and `FTDB` (the child is `PNRB`).
+
+**Two rows can be alike.** `PNR`, `ARBNR` and `CVRNR` together are not a key of `IDAN`: 15 of 1.2 million rows share them with another (mostly a main and a second job at one workplace), so a many-to-one merge of `LONN` or `FIDA` on them stops in Stata, and a join in R or pandas doubles the row: keep one row first, or add `TYPE_2008`, `LOENTIMER` or the pay to the key.
+Whole rows repeat in `SSSY` (1.6 of 27.5 million), `LMDB` (50,326 of 16.4 million), `SYIN` (58) and `FIDA` (9). They are events of their own, not copies: do not run `duplicates drop`.
+
+**From people to dwellings** it takes two steps, as with the real files: `BEF` to `BEFADR` on `ADRESSE_ID`, then `BEFADR` to `BOL` on `KOM` and `BOPIKOM`. `BOPIKOM` repeats from one municipality to the next, so never use it alone; the same
+holds for `EJENDOMSNUMMER`. The real `BEF` has no `BOPIKOM` in Statistics Denmark's list of today; code that asks `BEF` for it was written for older deliveries. A stay or an address that still lasts ends on 9999-12-31 (in Stata 31dec9999): what the real files
+have there is not verified, so do not test for that one date. In `KRIN` a day of release that is not known is 1599-12-31 (`31dec1599`): leave it out before you count days. `BOP_VTIL` is the last day of the stay itself: who lived where on a day `d` is `bop_vfra <= d & bop_vtil >= d` (with `bop_vtil > d` everybody who moves on the next day is lost, on 31 December too). Somebody who dies on day `d` is still there; `BEF` leaves out who died on 31 December. An owned flat has two property numbers: its own is in `EJERLEJLIGHEDSNUMMER`, `EJENDOMSNUMMER` is that of the building.
+**From homes to owners, valuations and sales:** `EJER`, `EJVK` and `FORMEJER` join on `KOM` and `EJENDOMSNUMMER` (`KOM_KD` in `EJSA`). That number is the one in `BOL` for a house, and `EJERLEJLIGHEDSNUMMER` for an owned flat; code that takes `EJENDOMSNUMMER` from `BOL` for every home finds no owner for any flat, as with the real files.
+
+**Two answers to "who owns", and they do not agree.** `EJER`, `EJVK` and `EJSA` follow the home: whoever owns it owns it until moving out, so every change of owner is a sale, a move, a break-up or a death. `KOEJD` in `IND`, and `FORMEJER` with it, goes on and off from year to year; that is a flaw of version 1.0.
+In the full version (1) 7.6 per cent of the rows of grown-ups have a home in `EJER` and no `KOEJD`, and 5.6 per cent the other way round; (2) 10 per cent of the borrowers in `REAL` own nothing in `EJER`; (3) 50 per cent of the loans of owners have another property number than their home;
+(4) the value of a home in `EJVK` and the same person's in `FORMEJER` go together only loosely (correlation 0.58 in logarithms). (5) **who owns looks ahead**: a home is an owner's if somebody in it has `KOEJD` in half of all the years they live there, later ones included. Of the families that move and had no real estate in that year and the two before, 37, 54 and 67 per cent of the owners in `EJER` have some one, two and three years later, and 7, 12 and 16 per cent of the others: buying seems to make people rich in houses little by little. Do not study wealth around a purchase or a sale.
+**Do not join `EJER` or `EJVK` with the wealth in `IND` to study wealth, before or after a purchase.** Use them to write the code that finds owners, buyers, sellers, prices and dates.
 
 Every register comes as one file per year, as at Statistics Denmark. What differs is what a row covers: a person or
-a firm for the year (`BEF`, `IND`, `AKM`, `IDAP`, `UDDA`, `FIRM`), a job or a loan for the year (`IDAN`, `REAL`), a
+a firm for the year (`BEF`, `IND`, `AKM`, `IDAP`, `UDDA`, `FIRM`), a job or a loan for the year (`IDAN`, `REAL`, and from 1.2 `LON`, `LONN` and `FIDA`), a
 person's status at the end of November (`RAS`), a job in one calendar month (`BFL`), or a dated event (`LMDB`, `DOD`,
-`KRSI`, `KRAF`, `KRAN`, `T_TUMOR`), a grade (`UDFK`), or a pension scheme at the end of the year (`PENSFORM`). In the real registers `BEF` also comes quarterly; the sandbox writes only the file for
-December. `DOD`, `T_TUMOR`, `UDFK`, `DODSAASG`, `FTBARN` and `IEPE` are one file for all years. `UDFK202607` is the name of the real file at the end of 2026;
+`KRSI`, `KRAF`, `KRAN`, `T_TUMOR`, and from 1.2 `LPR_ADM`, `SYIN`, `SSSY`, `FLYT`, `KROF` and `KRIN`), a grade (`UDFK`), or a pension scheme at the end of the year (`PENSFORM`). In the real registers `BEF` also comes quarterly; the sandbox writes only the file for
+December. `DOD`, `T_TUMOR`, `UDFK`, `DODSAASG`, `FTBARN`, `IEPE`, and from 1.2 `BEFADR`, `BEFBOP`, `FTDB`, `BUA` and `EJSA` are one file for all years. `UDFK202607` is the name of the real file at the end of 2026;
 it changes with every delivery, so write it in one place in the code (in Stata the file is `udfk2026.dta`). The real cancer table is `t_tumor`, with no year in its name.
-`RAS`, `BFL`, `KRSI`, `KRAF`, `KRKO`, `REAL`, `T_TUMOR`, `UDFK` and `PENSFORM` have more than one row per person in a file.
+`RAS`, `BFL`, `KRSI`, `KRAF`, `KRKO`, `REAL`, `T_TUMOR`, `UDFK`, `PENSFORM`, `LPR_ADM`, `SYIN`, `SSSY`, `BEFBOP`, `FLYT`, `BUA`, `FORMEJER`, `LON`, `LONN`, `FIDA`, `DMRB`, `KROF` and `KRIN` have more than one row per person in a file.
+`UDG`, `UDGK` and `VEUV` are one file for all years too; `UDGK` and `VEUV` have more than one row per person, and `UDG` does in the real register. `UDG202609` and `UDGK202609` are the names of the real files at the end of 2026
+(in Stata `udg2026.dta`, `udgk2026.dta`, `veuv2025.dta`). **`SKALA` is a number in `UDG` and `UDFK` (13, 7) and a text in `UDGK` (`13-skala`, `7-trinsskala`)**, as papers' code has it.
+`PSYK_ADM2019`, `PSYK_DIAG2019` and `PSYK_PERS2019` are one file for all years as well, with the names of the real files, though no contact here is from 2019 (in Stata `psyk_adm2019.dta` and so on). Papers' code calls them `psykadm2018`, `lpsyadm2016` or `psyk_admv`: change the name.
+`MFR` has a file for every year; code that opens one file with many years (`mfr2014` with births from 1997 on) has to stack them.
+`DREAM202512` is one file with 670 columns, named by its last month as at Statistics Denmark (in Stata `dream2025.dta`): change the name in code that opens `DREAM202012` or `dream201912`. The real one has over 3,000 columns, more than half of them weeks.
+The real `FIDA` calls the firm `JURNR` to 1998 and `CVRNR` since; one paper's code asks for `jurnr` in all years: rename it, or let `datamark_old_names` add it.
 `DODSAASG2022` ends with the deaths of 2022, like the real file, which is closed (the register `DODSAARSAGER` takes over; it is
 not here). The year in the name is the last year in the file, so code that names an earlier delivery (`DODSAASG2017`) needs
 the year changed. The code of the two papers that were read for this register does not run unchanged
@@ -150,6 +276,7 @@ Statistics Denmark's list shows only the files of 2025. Papers' code names earli
 all years with a column for the year): change the name to the 2025 file. `IE_TYPE` and `OPR_LAND` never change for a person here,
 so that file serves for every year, but it has no year in it. One paper's code keeps only person numbers of 12 digits; those here have 10,
 so that line empties the file.
+`FTDB2012` is the older sister of `FTBARN2025`: the same children, those born by the end of 2012, with the parents' years of birth and whether a child died. New code should use `FTBARN`. Three of the four open papers that read it call the child `pnr`; here it has the name on Statistics Denmark's list, `pnrb`.
 `PENSFORM` starts in 2014, the first year of the real register; there is no file for 2008 to 2013. Its three bonus
 amounts (`ANDAKKRGUBLB`, `ANDKOLBONUSBLB`, `ANDSAEBONUSBLB`) are given per contract and repeated on every row of the
 contract, as in the real register: count them once per `PF_KTRAKNR_DST` and year, or use `PF_BONUS_DST` and `PF_FORMUE`, which can be summed.
@@ -161,7 +288,7 @@ daily dates, and text or numbers as described under "Checked against real code".
 
 ## Tools
 
-New in 1.1, in `datamark-v1.1.0-tools.zip`, here in `tools/`. No data is in them.
+From 1.1, in `datamark-v1.2.0-tools.zip`, here in `tools/`. No data is in them.
 
 | File | What it does |
 |---|---|
@@ -169,12 +296,17 @@ New in 1.1, in `datamark-v1.1.0-tools.zip`, here in `tools/`. No data is in them
 | `datamark_stack.R` | The same in R, from the Stata or the CSV files: `source("datamark_stack.R"); bef <- datamark_stack("C:/datamark/stata", "bef")` (needs `data.table`, and `haven` for `.dta`) |
 | `datamark_import.sas` | Reads the CSV files into SAS under Statistics Denmark's names (`BEF200812`), and makes stacked views. **Not run in SAS** |
 | `make_sas_import.py` | Writes that program from the CSV files of a build |
-| `older_names.csv` | 18 names that older code uses, what the variable is called today, and where that is written |
+| `older_names.csv` | 33 names that older code uses, what the variable is called today, and where that is written |
+| `datamark_old_names.do`, `.R`, `.sas` | Write Datamark's files under the names that older code opens (`indh2009.dta`, `fam2010.dta`, `idapupd01v.dta`): "Files under older names" below. **The SAS version was not run in SAS** |
+| `uhdi_from_uh_varer.do`, `.R` | Foreign trade by year under its older name from 2010 (`uhdi2010.dta`): adds up the months of `UH_VARER` and calls `UHV_LAND` `LAND`; `STATISTIKKODE` stays. Statistics Denmark closed `UHDI` in April 2025; projects from before then can still have it |
+| `old_files.csv`, `old_columns.csv`, `psoc_to_pstill.csv` | What those programs make, from what, and whether that is documented or guessed |
 
 Statistics Denmark hands out one dataset per period and no stacked one, so the stacked files are not in the download: code that
 opens `bef.dta` stops there, code that stacks the yearly files runs. The column is called `aar` and is a number, as in
 Statistics Denmark's own example programs; the scripts can also use the names of older projects (`befupdv` with
-`befupdsourceyear`). `DOD`, `T_TUMOR`, `UDFK`, `DODSAASG`, `FTBARN` and `IEPE` are one file already.
+`befupdsourceyear`). `VARK` has `AAR` itself, as text: that column stays as it is. `DOD`, `T_TUMOR`, `UDFK`, `DODSAASG`, `FTBARN`, `IEPE`, `BEFADR`, `BEFBOP`, `FTDB`, `BUA`, `EJSA`, `UDG`, `UDGK`, `VEUV`, `PSYK_ADM`, `PSYK_DIAG`, `PSYK_PERS`, `MFR_NYFOEDTE` and `DREAM` are one file already.
+The scripts also stack the patient register (`lpr_adm lpr_diag lpr_bes syin syhb`), `mfr`, `lon`, `lonn`, `fida`, the firms' files (`uhdi uh_varer fire fiks moms vars vark fui fui_forsk`), `krof`, `krin`, `indslut`,
+and the health insurance register (`sssy`; 27.5 million rows in the full version, so give it some years only, or expect Stata to need about 2 to 3 GB of memory).
 
 The SAS program: a script took it apart and compared the names, their order, the types and the declared lengths with every CSV file
 (`check_sas_import.py`). That SAS accepts it, its macros and its views are not verified. Reading the Stata files with
@@ -191,15 +323,60 @@ The SAS program: a script took it apart and compared the names, their order, the
 - **`KOM` and `REG` in `BEF` and `PSOC_STATUS_KODE` in `IDAP` are text at Statistics Denmark** (its update histories: length 3 and 2,
   and text). In Datamark's Stata files they are numbers, so `keep if kom == 101` runs here and stops there with a type mismatch. In your
   code, bring them to one type first (`capture destring kom, replace`, or `capture tostring kom, replace`): that works in both places. The SAS program declares them as text.
+- **`KOM` in `BOL` is text too at Statistics Denmark** (length 3 for all years, since 11 July 2017), and code that reads `BEFADR` compares it with quoted codes. In Datamark's Stata files it is a number in both, like `KOM` in `BEF`, so that the files join here.
+  So it is in `EJER`, `EJVK`, `EJSA` and `FORMEJER`; papers' code treats it as text in the first three, no page says it, and the SAS program declares it as text in all four.
+- **`EJENDOMSNUMMER` was `EJDNR` and `KOM` was `KOMNR`** in the files of `EJER` and `EJVK` up to 2016, and older code uses those names. The files here have today's names in every year.
+- **`EJER` is 1 October**, not 1 January or 31 December, and `EJDVBLB` in `EJVK` is the valuation of 1 October of the year before (`VURDAARDTO`). `EJERPCT` is 1 for the whole property; it was 100 up to 2006.
+- **`EJERSTART_DTO`** is in `EJER` from 2010 only. In 2008 and 2009 Stata takes the name as short for `ejerstart_dto_txt`, which is text; `set varabbrev off` prevents that everywhere.
+- **`EJERSTART_DTO_TXT`** is yymmdd as text here in every year. Code that reads it as a date for some years (2014 to 2016 in one paper) needs a line for that. The form is taken from papers' code and is not verified, as is that of `VURDAARDTO` (two digits).
+- **`FAMHOEJSTUDDA` in `FAIK` is text, and a number in the file of 2015.** So it seems to be at Statistics Denmark: three papers' SAS code makes a number of it in every other year and then stacks the years. No page says it. Make it one type
+  before you stack: `capture destring famhoejstudda, replace` works in every year. The stacking scripts make it text; the SAS program makes no view over all years of `FAIK` for this reason.
 - **`PNR` has 10 characters here.** The code of six papers assumes 12: one drops every number of another length, others write a number
   back as text of 12 with zeros in front, and then nobody is left or matched here. Which length the
   files on the research machine have is not verified; take it from the file and do not write it into the code.
 - Names in older code that are not here, and mostly no longer at Statistics Denmark (`EFALLE`, `PNRM`, `HFPRIA`, `ATP_AAR` and others), are in `older_names.csv`.
-  They are not offered as columns, because code that uses them stops on today's registers.
+  They are not in Datamark's files, because code that uses them stops on today's registers. To run old code as it is, let
+  `datamark_old_names` write files that have them. Ten of them it does not make:
+  - Rename by hand: `FAMKOEJD_NY05` in `FAIK` (`FAMEJENDOMSVURDERING`) and `FGSLKOD` in `KRIN` (`IND_FGSLKOD`).
+  - Not only another name: `FGSLDTO620` and `LOSLDTO620` in `KRIN` were numbers yymmdd without leading zeros (80312 is 12 March 2008); `IND_FGSLDTO` and `IND_LOESLDTO` are dates. Leave out 1599-12-31, no date, or it becomes 991231, a day in 1999.
+    Stata: `generate long losldto620 = real(string(ind_loesldto, "%tdYYNNDD")) if year(ind_loesldto) > 1600`; R: `ifelse(d > as.Date("1600-01-01"), as.numeric(format(d, "%y%m%d")), NA)`; SAS: `if year(IND_LOESLDTO) > 1600 then LOSLDTO620 = input(put(IND_LOESLDTO, yymmddn6.), 6.);`.
+  - In another file: `BOPIKOM` and `OPGIKOM` of `BEF`; join `BEFADR` on `ADRESSE_ID` ("From people to dwellings" above).
+  - Not the same thing, or gone: `CFALLE` in `BEF` (the partner in the C-family, which ended in 2007; `E_FAELLE_ID` is the partner in the E-family), `RESTKNT` in `REAL`, `FREMMODT` in `UDFK` and `ADRESSE` in `IDAP`.
+- `TYPE` in `IDAN` is `TYPE_2008` today, and its letters mean the same. Only the value 3, the most important job outside November, is gone from 2008: such a job is `E`, and code that looks for `3` finds nobody. Choose one by hours or pay, as Statistics Denmark's history of `IDAN` says.
+
+### Files under older names
+
+Programs written ten years ago open `indh`, `idapall`, `personer`, `uddany` or `lpradm` and read `HFPRIA` or `PSTILL`. None of
+these file names is on Statistics Denmark's list of registers today. `datamark_old_names` makes the files from Datamark's own, in a folder of your own, so
+that such a program can be followed line by line. **It is for running old code here. Write new code on today's names.** Nothing is drawn: every value is copied, recoded or counted.
+
+```
+do datamark_old_names.do "C:/datamark/stata" "C:/datamark/old" "indh indk uddany" 2009 2013 both plain "" "C:/datamark/education/stata"
+indh <- datamark_old("C:/datamark/stata", "indh", 2009:2013, education = "C:/datamark/education/stata")
+%old_file(personer, 2008, 2018);
+```
+
+- **37 older files**: `indh`, `indk`, `formue` (`IND`); `personer`, `familie`, `fam`, `efamdata` (`BEF`); `idapall`, `idapall5`, `persondata`, `grund`
+  (one row per person, joined from several registers); `uddany`, `uddaupd`, `_udd` (`UDDA`); `indupd`; `dode` (`DOD`); eight names of the patient
+  register such as `lpradm` and `lpr_pop`; three with parents and children (`FTBARN`); `kvindeboern` and `fertilitet` (`FTDB`); `psykadm` and `lpsyadm` (`PSYK_ADM`); `ofre` (`KROF`); and `fui` (`FUI` and `FUI_FORSK` in one, with `K_TOTAL` added up without `-9999`); and `urte`, `urtepers`, `irte` and `irtepers` (the bank accounts, with `YEAR` and `KTO_FINAL`). **22 of today's files** with older columns behind their own.
+- **Every column has a mark.** `old_columns.csv` gives the source, the years, the evidence and the address. *Documented* means that Statistics Denmark
+  says it: on its list, on the page of the variable or in the history of the register. *Guessed* means anything else, also when a paper's own program
+  renames the one to the other. Of the 240 different columns (and `CVRNR` of `FIRE`, documented) 110 are guessed in every file and 15 more in some. Of the 37 files only `fam` is
+  documented as a file, and its column names are from code. That a program runs on a guessed column does not say that its result means the same.
+- **The year of `fam` and `efamdata` is that of 1 January**: `fam2009` is made from `bef2008`. The option `date BEF` changes it.
+- **No year before 2008** (`BEF`: 2007), and no `FAIN`. A column that Datamark cannot fill in a year is left out and named in the log. It is there but
+  empty only where the real one ended: `PSTILL` in `IDAP` after 2007, for example, in a stack over the years.
+- `HFPRIA` is counted from the state of the education table in 2015, less 12 months up to 2011. That the real column changed in 2012 is from one group's code.
+  `HFFSP` is empty for seven codes (8 per cent of the people in `UDDA`) that are younger than its classification. Without the folder of education tables these columns are left out, of the yearly files and of a stack.
+- What the SAS program declares as text is text in its older files too, also under an older name: `KOM` and `REG` (`BKOM`, `KOMNR`) and `PSOC_STATUS_KODE` (`JOB_P_SOCIO_KODE`). In the Stata and R versions these are numbers, as in Datamark's Stata files.
+- Options: the names of updated views (`idapupd01v`), the year inside the names (`loenmv2009`; a name that would be longer than Stata's 32 letters stays as it is), months as text, and empty columns that code only drops by name (`CPRTYPE`,
+  `CPRTJEK`). Datamark does not have these and does not know what is in them.
+- Checked with 10,000 people: Stata and R give the same tables, and the main files were counted again from the CSV files. Of the SAS version only the SQL was run, in
+  another program (`check_old_names_sas.py`). That SAS accepts it is not verified.
 
 ## Education tables
 
-New in 1.1, in `datamark-v1.1.0-education-tables.zip`, made by `education_tables.py`. A register gives an education as a
+From 1.1, in `datamark-v1.2.0-education-tables.zip`, made by `education_tables.py`. A register gives an education as a
 code of four digits. What it means (title, level, field, months of schooling) stands in lookup tables, which many papers' code reads from
 Statistics Denmark's own folder on the research machine. These are such tables for **all** codes, made from the education register that
 Statistics Denmark publishes (https://www.dst.dk/da/Statistik/dokumentation/metode/uddannelsesregistret, read on 25 December 2026; the addresses and hashes are in
@@ -209,7 +386,7 @@ Statistics Denmark publishes (https://www.dst.dk/da/Statistik/dokumentation/meto
 |---|---|---|
 | `audd_klassifikation` | 5,656 | One row per completed education (`AUDD`): title, months (`PRIA`), main area, level, type, field, ISCED 2011, the older 8-digit code of 2015 (`AFSP1E`), `MARK`. Merge it on `HFAUDD` in `UDDA` |
 | `udd_klassifikation` | 4,470 | The same for programmes (`UDD`) |
-| `n_...`, `c_...` | | 66 small tables under the names that papers' code uses, for example `n_audd_pria_l1lx_k` and `n_audd_hoved_l1l5_k`; `n_` has the code as a number, `c_` as text |
+| `n_...`, `c_...` | | 66 pairs of small tables under the names that papers' code uses, for example `n_audd_pria_l1lx_k` and `n_audd_hoved_l1l5_k`; `n_` has the code as a number, `c_` as text |
 | `uddan_2008_audd` and five more | 4,137 or 2,937 | The older classification in one wide table |
 | `education_texts`, `audd_versions` | | The texts of all groups; the main area in the versions of 2018 and 2024 |
 
@@ -305,7 +482,7 @@ Christiansø, which belongs to no municipality, has nobody.
   (99,351 people at the end of 2025), and it grows older faster. Immigrants and descendants fall from 6.9% to 6.2%,
   while in Denmark they rise from 9.5% to 16.8%; only where they live is steered.
 - **Industries have no map.** The industry of a workplace is drawn for the whole country.
-- **Parishes and addresses** do not exist. `FOEDREG_KODE` holds a municipality, and everyone born before 2008 was "born"
+- **Parishes, roads and neighbours** do not exist. From 1.2 there are addresses, but every one is a building of its own. `FOEDREG_KODE` holds a municipality, and everyone born before 2008 was "born"
   where they lived at the start.
 - **Education.** Two made-up institutions per municipality and level, whatever the size of the municipality.
 - **Moves** do not follow a job or the family: many keep the job, and relatives drift apart over the years.
@@ -314,7 +491,7 @@ Where each of these comes from, and every number set by hand, is under "Where it
 
 ### Yearly rates
 
-`datamark-v1.1.0-<size>-dashboard.csv` holds the yearly rates shown on the page (unemployment, employment,
+`datamark-v1.2.0-<size>-dashboard.csv` holds the yearly rates shown on the page (unemployment, employment,
 income, births, deaths, marriages, age and education), for the sandbox and for Denmark, by group and by region.
 
 ## How it is made
@@ -398,7 +575,8 @@ fit better than the spread. What misses:
 - `SLUTBID`: the three medians pass; 1.3 to 1.6 points too few people are at or below the third quartile, and up to 1.3 points too few people have it (women pass in 2010 and 2016). `QSPLINDK`: 2 to 3 points too many people at or below the median, and in 2016 and 2022 half a point too few at or below the third quartile.
 - `QPENSNY` (2010): the number of people passes, the amounts are a little too high.
 
-The other four tests are about the register `UDG`, which is not made. Nothing was changed because of a result.
+The other four tests are about grades from upper secondary school (`UDG`, new in 1.2), and one passes: at 28 to 30 too many people have a grade below 5 (23 per cent of those with a higher education, published 17; 65 of those without, published 53) and too few with a higher education have 9 or more (23, published 27).
+Nothing was changed because of a result.
 
 A review of the first build of these variables found three rules that contradicted Statistics Denmark's own definitions or the law, and they were corrected: a pension from ATP was paid to people below the state pension age,
 people under 20 were insured against unemployment, and `HELTID_32_KODE` was 0 for people without a job on 30 November. A fourth, `ATPSAML`, had a rounding error of a krone. The 141 tests were run again, with the same bands:
@@ -413,6 +591,159 @@ Authority. `cancer_register.py` makes it from three public files of the authorit
 `cancer.json`: its documentation of the table `t_tumor` (variables, code lists and the ICD-10 codes in use, with the
 dates each code is valid) and its yearly reports "Nye kræfttilfælde i Danmark" for 2016 and 2024 (new cases by sex,
 group of cancers and year, 2007 to 2024, by age for 2024, and by primary site, with each site's ICD-10 codes).
+
+The patient register is made by `patients_register.py` from what `fetch_patients.py` puts in `patients.json`. **Published**, by year, sex and age, are how many people are inpatients, outpatients and
+emergency patients (StatBank tables IND03, AMB03, SKAD03); patients, admissions, bed days and visits of each of 101 groups of diagnoses (IND04, AMB04, SKAD04); the acute admissions (IND01), the reasons of emergency visits (SKAD05);
+by year, the outpatient contacts (rows of `SYAM` in Statistics Denmark's list of research registers), the caesareans (Eurostat hlth_co_proc2) and the stays with a night (Eurostat hlth_co_disch1); and that 38 per cent of
+deaths were in hospital in 2016 (Danish Health Data Authority). **Set by hand (STYLISED)** is nearly everything about which person it is, on which days, and which code inside a group; the list is at the top of `patients_register.py`, each choice in one place.
+Who it is depends on sex, age and a weight drawn at random, and on nothing about work, money or home. What is known about a life comes first: births, deaths and their causes, tumours, medicine for diabetes. A diagnosis of pregnancy lies at a day before a birth that suits it, with every birth taken to be at term (false labour before and after 37 weeks fits the days of pregnancy in `MFR`), one of childbed within six weeks after a birth, and a lost pregnancy never near one. Codes, their days of use and the rules for empty fields are from the Danish Health Data Authority's reporting rules for
+2013 and 2016 and Statistics Denmark's pages on its hospital statistics. Not verified: that a contact lies in the file of the year it ends, the form of `RECNUM`, that `V_SENGDAGE` counts a stay of one day as 1 (documented for `IANTDG`), and `C_INDM` of emergency rooms.
+`V_BEHDAGE` is there and empty in every row, because the rules say it must be blank for contacts that begin after 2001.
+
+Sources of this register: Statistics Denmark, the StatBank tables named (https://www.statistikbanken.dk/ and the name of the table) with FOLK1A and FOD, the hospital statistics in TIMES (https://www.dst.dk/da/Statistik/dokumentation/Times/sygehusbenyttelse), the key from ICD-10 to the groups
+(https://dst.dk/ext/velfaerd/Emne_Syghusb_diagrp--pdf) and the list of research registers (terms: https://www.dst.dk/en/presse/kildeangivelse); Eurostat, tables hlth_co_disch1 and hlth_co_proc2 (https://ec.europa.eu/eurostat/databrowser/view/hlth_co_disch1, accessed 26 December 2026; terms:
+https://ec.europa.eu/eurostat/help/copyright-notice); the Danish Health Data Authority, deaths by place (https://sundhedsdatabank.dk/behandling-og-pleje/livets-afslutning-menu/doedssted; terms: https://www.esundhed.dk/Anvendelsesvilkaar). The numbers were added up and turned into
+shares; none of the sources is responsible for the result. `patients.json` has the address, terms and day of each.
+
+The health insurance register (`SSSY`) is made by `sssy_register.py` from what `fetch_sssy.py` puts in `sssy.json`. **Published**, for every year, sex and single year of age, are how many people have each kind of contact with a general practitioner
+and a service of each of 33 specialities, and how many contacts they have (StatBank tables SYGP2, SYGK2, SYGPS2, SYGKS2); by year what each kind costs (SYGU2, SYGUS2); by region the doctors out of hours, X-ray and the laboratory in Copenhagen (SYGP1 and the others); the share in insurance group 2 by municipality (SYGSIK);
+the rows of general practice, the two shifts out of hours, the rows taken back and the rows with a child mark, to 2019 (Statistics Denmark's tables of the register), and the dental services by group from 2014 and the practices by municipality (Danish Health Data Authority).
+**Set by hand (STYLISED)** is who it is, how contacts spread over people, how long a course of treatment lasts, the days, the clinic, and which code stands for a kind; the list is at the top of `sssy_register.py`, each choice in one place. Who it is depends on sex, age and a value drawn at random (four fifths of it for life), for the kinds that differ between
+regions on the region too, and for foot therapists and the diabetes course on medicine for diabetes. **The draw reads no pay, work, benefits, income or education.** Births bring checks of the mother and the child; births and deaths limit the days.
+The ages at which somebody can be referred to a psychologist for depression or anxiety are those of the law of the day (executive orders 674 of 2008, 300 of 2011, 663 of 2012 and 989 of 2019, https://www.retsinformation.dk/eli/lta/2012/663 and the like).
+The service codes in `SPECIALE` are those of three lists: Statistics Denmark's codes with names (the last list is for 2007), the documentation of its statistic, and the Danish Health Data Authority's list of dental services. The fee schedules of the Danish Regions (okportal.dk) are the full source of codes, their years and fees, but state no terms of
+reuse. So nothing is taken from them. **When a code ended or began** is here only where the documentation of the statistic, a table of StatBank or an executive order shows it (codes of 0106, 0107, 0120, 0211, 0311, chiropractors, foot therapists and dental examinations; `sssy.json` has the address for each). There, and where no list has a code, `SPECIALE` has the two digits of the speciality.
+All other codes are used in every year, though the list is of 2007 and some have been replaced since: look up the codes of your years before you write them into a program. The codes of `YDTYP` are Statistics Denmark's too; its list has several codes with one name (`01` to `05` are all general practitioner), and here it is always the last one of the name.
+Not verified: the length and ranges of `YDERNR`, which of the codes with one name `YDTYP` really uses (one paper takes `5` for general practitioners), that weeks are ISO weeks, `YDLTID` `0`, empty `SPEC80`, and **whose `PNR` stands on a row with `BARNMAK` `1`**: here it is the mother's, but the documentation of the statistic says that the person is set to unknown, so a join on these rows may find nobody in the real file.
+
+Sources of this register: Statistics Denmark, the StatBank tables named (https://www.statistikbanken.dk/ and the name of the table) with FOLK1A and FOD, the pages on the variables (https://www.dst.dk/da/Statistik/dokumentation/Times/sygesikringsstatistik), the documentation of the statistic
+(https://www.dst.dk/da/Statistik/dokumentation/statistikdokumentation/laegebesoeg) and of `SPECIALE`, `YDLTID`, `YDLANT` and `BARNMAK` (https://www.dst.dk/da/TilSalg/data-til-forskning/generelt-om-data/dokumentation-af-data/hoejkvalitetsvariable/sygesikring---ydelser; terms: https://www.dst.dk/en/presse/kildeangivelse);
+the Danish Health Data Authority, dental services to adults (https://sundhedsdatabank.dk/behandling-og-pleje/tandpleje-menu/voksentandplejen) and general practice (https://sundhedsdatabank.dk/sundhedsvaesenets-rammer/laeger-og-tilmeldte-patienter-i-almen-praksis-menu/laeger-og-tilmeldte-patienter-i-almen-praksis; terms:
+https://www.esundhed.dk/Anvendelsesvilkaar); executive orders 1101 of 2007, 491 of 2011, 935 and 936 of 2013, 331 and 332 of 2015 and 581 of 2018 (https://www.retsinformation.dk/eli/lta/2015/331 and the like; laws and orders are not subject to copyright, https://www.retsinformation.dk/eli/lta/2023/1093, section 9), read 26 to 28 December 2026.
+The numbers were added up and turned into shares; none of the sources is responsible for the result. `sssy.json` has the address, terms and day of each.
+**Figures that are secret.** StatBank writes `..` where a figure would show too few people or firms. In the registers of 1.2 that is never read as 0: what the published figures leave of the published total is shared out over the secret ones (`secret_figures.py`; the division among them is STYLISED), and where the total is secret too, each `fetch_*.py` says what stands for it.
+It matters for contacts with general practitioners and specialists at high ages from 2021 (`SSSY`), for the goods that clothing, shoe, oil and medicine makers trade (`UH_VARER`), a little for the hours absent of small groups of occupations (`LON`, `LONN`) and for affiliates in Africa and Oceania (`OFATS`), and hardly at all for emergency rooms (`LPR_ADM`). `check_sources.py` asks StatBank again and compares.
+The homes (`ADRESSE_ID`, `BEFADR`, `BEFBOP`, `FLYT`, `BOL`) are made by `homes_register.py` from what `fetch_homes.py` puts in `homes.json`. **Who lives with whom, since when and in which municipality was there already**: the generator now writes down every home when somebody
+moves into it, and that draws nothing. A household that moves gets another address, whoever joins it takes its address, whoever stays keeps it. **Whose home it is** is not drawn either: an owner's, for as long as the household lives there, if some grown-up has real estate in `IND`
+(`KOEJD`) in at least half of those years, else let. **An owner's home that is left** goes, with its address and its property number, to a family that moves into an owner's home in the same municipality within a year; so a home that is sold can be followed from one owner to the next in `BEFBOP`. A home
+that is let gets no second tenant (STYLISED), and an owner's home for which nobody comes is sold to somebody outside the files. **Published** are: the kind of house by municipality, tenure and household (StatBank BOL104), for student hostels and institutions also by age (BOL201); rooms and size by kind of house
+and household (BOL103); owners and years of construction (BOL101); the dwellings nobody is registered in (BOL101); how many people have a co-operative home (FORMUE11, and before 2014 the rows of `FORMAND` in Statistics Denmark's list of datasets) and in which municipalities (EJERFOF1). The kind of house is drawn once, on the day the first
+household moves in, and nothing that happens later changes it. **Set by hand (STYLISED)**: who buys from whom, values inside a published class, the last classes (at most 8 rooms and 250 square metres, no house before 1850), 50 as the code of all public owners, and the first and last day of an address, which are those of its people. The
+tables of dwellings begin on 1 January 2010 and are used for the census of 2008. The list of choices is at the top of `homes_register.py`.
+Codes are from Statistics Denmark's pages; `homes.json` has the address of each. The number of digits of `ADRESSE_ID` and `BOPIKOM` and the date for a stay that lasts are not verified. The page of `EJENDOMSNUMMER` says six digits; here it has seven, like `EJDNR` in `REAL`, so that a home and its loan can have one number.
+Sources: Statistics Denmark, the StatBank tables named (https://www.statistikbanken.dk/ and the name of the table), the documentation in TIMES and the lists of research registers (terms: https://www.dst.dk/da/presse/kildeangivelse, read 27 December 2026). The numbers were added up and turned into shares; Statistics Denmark is not responsible for the result.
+
+`check_homes.py` compares the homes of the full version with 541 published numbers that are not used to make them (people with a co-operative home by sex, age and year; sales; homes of owners by municipality; rooms of owners and tenants; people by age and kind of house; moves inside a municipality), and
+`check_no_effect_homes.py` tests that nothing happens to pay, work, benefits, medicine, hospital stays and deaths around a move or a purchase. Both lists were committed before the code. **117 of 541 pass**: 72 of 360 on co-operative homes, 30 of 98 municipalities, 13 of 36 on age and kind of house, 2 of 12 on rooms, and none on sales (16), moves inside a municipality (18) and homes of owners in Denmark (1).
+People with a co-operative home are far too young: of those aged 18 to 29 nearly three times as many have one as in Denmark, of those aged 45 to 84 half as many. Nothing happens around a move or a purchase: 194 of 194 numbers are inside the band.
+
+Families and children (`FAIK`, `FTDB`, `DAGI`, `BUA`) are made by `families_register.py` from what `fetch_families.py` puts in `families.json`. **In `FAIK` and `FTDB` nothing is drawn.** `FAIK` adds up the column of `IND` that Statistics Denmark's page of each variable names, over everybody
+in the family, children under 25 at home included. The others follow the rules on their pages: the family's education is that of one grown-up (highest main group, then most months, then latest; the code is a group of four digits of the older classification and not `HFAUDD`), its status is `SOCIO13` of the grown-up with
+the highest income without wealth, `FAMBOLIGFORM` is 1 if the home is the owner's (as in `BOL`) and has an imputed rent, `FAMBOLIGTYPE` is the kind of house of the address in every year. `FTDB` copies `FTBARN`, `BEF` and the deaths up to 2012; twins are one mother's children born on one day or the day after.
+**Day care** (`DAGI`): the chance of each kind of care is the published number of children of that age in it (StatBank PAS11, every year) over the children of that age (FOLK1A), times what is usual in the municipality (PAS11 for 2009, 2010, 2012 and 2013). **Children placed in care** (`BUA`): how many of each sex and age are in care
+at the end of a year (BU03B), how many are placed anew (ANBIVS4), the legal ground (BU03B) and the kind of place by age (BU02B). Each of the two has a random stream of its own (32 and 33). **Set by hand (STYLISED)**: one random number for each child decides on day care in all years, so that a child stays where it is until its age moves it on;
+institutions are made up, nearly always one of a kind in a municipality; the municipality that runs a place is the one the child lives in; everybody is fully taxable; a placement lasts at least over one New Year, and children in care at the end of 2007 began at an age that fits steady chances. The list of choices is at the top of `families_register.py`.
+Sources: Statistics Denmark, the StatBank tables named (https://www.statistikbanken.dk/ and the name of the table) with PAS22, the documentation in TIMES and the education register (terms: https://www.dst.dk/da/presse/kildeangivelse, read 27 December 2026). `families.json` has the address of each page. The numbers were added up and turned into
+shares; Statistics Denmark is not responsible for the result.
+
+`check_families.py` compares them in the full version with 99 published numbers that are not used to make them (families by education, in an owner's home, and their average disposable income; family day care and kindergarten by region and in five municipalities; children in care by age and place; placements without consent), and
+`check_no_effect_families.py` tests that nothing happens to the child's health or the parents' pay, work and benefits around a first year in day care or a first placement. Both were committed before the code. **66 of 99 pass**: 34 of 35 on day care, 30 of 31 on children placed in care, 2 of 33 on families (too many owners, too few with basic school only,
+too little income in families with children: all faults of `IND` and `UDDA`). Nothing happens around day care or a placement: 146 of 146 numbers are inside the band.
+
+The owners (`EJER`, `EJVK`, `EJSA`, `FORMEJER`, `FORMAND`) are made by `owners_register.py` from what `fetch_owners.py` puts in `owners.json`. **Who owns is not drawn**: in an owner's home (see above) it is the grown-ups with real estate in `IND` in at least half of the years they live there, or the one with most such years,
+in equal shares, from the day they become owners until they leave. **A sale** is every time everybody has left such a home; the buyer is the household that takes it over, and if none does, `EJERFORH_EFTER_SALG` is 0. **The value of a home** is one level for all its time (the middle of what its owners have in it by their wealth, against the middle of the year)
+times the price index of its kind (StatBank EJ67); the public valuation is that over the published ratio of price to valuation (EJEN88). Free trade, transfers inside a family and others have their published shares of the year, and the two last are cheaper by the published ratios (EJEN88). `FORMEJER` cuts `KOEJD` into the three parts it was
+made of: the home, a holiday home (its municipality by BOL101) and other property (its kind by EJDFOE1). `FORMAND` has the published mean value of a co-operative home in the municipality and year (EJERFOF1), spread as the holders' values are (FORMUE11; before 2014 as in 2014), in equal parts for the grown-ups who live there. Random stream 34 draws the kind of transfer,
+the holiday homes and other property, and the value of co-operative homes, and nothing else. **Set by hand (STYLISED)**: equal shares; deed and take-over on one day; one code of property for each published group; most transfers inside a family are between people who are not related; prices do not depend on size, and there is no haggling. The list of choices is at the top of
+`owners_register.py`. Sources: Statistics Denmark, the StatBank tables named (https://www.statistikbanken.dk/ and the name of the table) and the documentation in TIMES (terms: https://www.dst.dk/da/presse/kildeangivelse, read 27 December 2026). `owners.json` has the address of each page. The numbers were turned into shares and ratios; Statistics Denmark is not responsible for the result.
+
+`check_owners.py` compares them in the full version with 195 published numbers that are not used to make them (rows of `FORMEJER`; families with real estate and its value by region; flats among houses and flats; homes with an owner; prices, valuations and flats among sales by year; co-operative homes of single people and couples), and
+`check_no_effect_owners.py` tests that nothing happens to pay, work, benefits, medicine, hospital stays and deaths around a first home or a home given up, and that a first birth makes nobody an owner. Both were committed before the code. **22 of 195 pass**: 18 of the 78 on families and flats by region, 1 of 32 on prices, 3 of 16 on flats among sales, none on rows, homes with an owner, valuations and co-operative homes. The files have the right names, codes and links; their
+levels are not Denmark's. Prices are about a quarter too low and valuations a sixth, homes with an owner 55 per cent in 2008 (52 published) and 54 in 2023 (48), and in the capital region 55 per cent of families own something (41 and, in 2024, 36 published).
+**The second program says FAIL: 132 of 136 numbers are inside the band.** The four outside are men's pay around a first home. Men who will own earn 18 to 21 per cent more than others in all seven years, and since pay grows with the years, the difference in kroner grows too. Against the pay of others in the same year
+it does not move (20.0 per cent more in the year before, 20.6 in the year, 20.2 three years after). So compare owners with others in per cent or logarithms, not in kroner. Nothing happens around a home given up or a first birth.
+Psychiatry (`PSYK_ADM`, `PSYK_DIAG`, `PSYK_PERS`) is made by `psychiatry_register.py` from what `fetch_psychiatry.py` puts in `psychiatry.json`. **Published** are how many adults and children are inpatients and outpatients, their stays and visits, by year 2009 to 2018, by age, by twelve groups of
+diagnosis and by length of stay (Danish Health Data Authority); who has a contact for one of ten kinds of diagnosis in ten years, and for the first time (the same); sex by age and how often people come (StatBank AMBU002, INDL002); inpatients by sex and age and the average stay by diagnosis (Eurostat);
+and the number of ward contacts a year (rows of `DRGPSYK_HEL` in Statistics Denmark's list). The Authority counts people with a diagnosis from chapter F on a medical ward too: those are in `LPR_ADM`, and **both registers together meet the published number of people**. **Set by hand (STYLISED)** are which person it is, which days, which code inside a group, how often
+people come back and the second illness; the list is at the top of the program. Visits are counted as physical attendance, 0.62 of the older published number, which is what the Authority's newer figures count. The weights of the groups were set so that the ten kinds of diagnosis are met in 2018: that is a fit, not a test.
+People who ever redeem medicine for the mind, and people who ever have a diagnosis from chapter F in `LPR_ADM`, are more often patients, whatever the year; nothing else in a life matters but age, sex and chance.
+
+The birth registers (`MFR`, `MFR_NYFOEDTE`) are made by `births_register.py` from what `fetch_births.py` puts in `births.json`. Children, parents and days are copied from `FTBARN`, deliveries, caesareans, births at home (the child has `DZ381`, born outside a hospital) and bed days from `LPR_ADM`. **Published** are weight and length by year and sex to 2018 (StatBank FODV, FODL), births before 28, 32 and 37 and from 42 weeks,
+smokers and births at home (Danish Health Data Authority), weeks 37 to 41 (Wu and others 2015), smoking and BMI (Hoegh and others 2020) and Apgar scores (He and others 2022). **Set by hand (STYLISED)** are the order in which light and early go together, single values inside a class, and that smoking and BMI stay with a mother.
+
+Sources of these registers, read 27 December 2026: the Danish Health Data Authority (Sundhedsdatastyrelsen), "Udvalgte nøgletal for sygehusvæsenet og praksisområdet 2009-2018", "Psykiatriske diagnoser (2016-)", "Fødsler i Danmark 2015-2025", two news items on births at home, the documentation of the birth register and the reporting rules of 2016
+(terms: https://www.esundhed.dk/Anvendelsesvilkaar); Statistics Denmark, StatBank tables AMBU002, INDL002, FODV and FODL and the list of research registers (terms: https://www.dst.dk/en/presse/kildeangivelse); Eurostat, tables hlth_co_disch1 and hlth_co_inpst (https://ec.europa.eu/eurostat/databrowser/view/hlth_co_inpst, accessed 27 December 2026;
+terms: https://ec.europa.eu/eurostat/help/copyright-notice); three articles under CC BY 4.0: https://doi.org/10.1371/journal.pone.0144754, https://doi.org/10.1111/aogs.13700 and https://doi.org/10.3389/fmed.2021.796544. Every address is in `psychiatry.json` and `births.json`. The numbers were scaled and turned into shares; none of the sources is responsible for the result.
+
+The pay statistics (`LON`, `LONN`), the key `FIDA` and `DREAM`'s months of work are made by `pay_register.py` from the jobs that are already there (`IDAN`, the months in `BFL`, `FIRM`, `BEF`, `IND`) and from what `fetch_pay.py` puts in `pay.json`. **One thing is drawn**: whether a job is paid by the hour or by a salary, by the published share
+of the sector and main group of occupation (StatBank LONS20, before 2013 SLON21). **Published** are the parts of the pay (pension, payment while absent, for inconvenient hours, overtime, benefits in kind, irregular payments, holidays) by sector, main group and form of pay (the same tables), and the hours absent by sector, sex and main group (FRA020). **By Statistics Denmark's formulas** are the hours
+worked, the basic pay and the pay an ordinary hour, one formula for each sector and form of pay. **Set by hand (STYLISED)**: the pay in `IDAN` is all pay but pension; 25 days of holiday; overtime is paid at half the basic pay on top; which firm is public; 2010 stands for the pay of 2008 and 2009 and 2013 for the absence before it.
+In `DREAM` the job with the most pay in a month gives industry and municipality, and the degree of work is hours over 160.33, at most 1 a job, added up (the manual of STAR, the Danish Agency for Labour Market and Recruitment, version 51). Western countries are those of Statistics Denmark's definition, the United Kingdom among them; the manual's own list leaves it out.
+
+Sources of these registers, read 28 December 2026: Statistics Denmark, StatBank tables LONS20, SLON21, FRA020 and FOLK2 (https://www.statbank.dk/ and the name of the table), the pages of the variables (https://www.dst.dk/da/Statistik/dokumentation/Times/loenstatistik), the structure of earnings (https://www.dst.dk/en/Statistik/dokumentation/documentationofstatistics/structure-of-earnings)
+and the definition of western countries (https://www.dst.dk/da/Statistik/dokumentation/statistikdokumentation/befolkningsfremskrivning/indhold), all CC BY 4.0 (https://www.dst.dk/en/presse/kildeangivelse); STAR, "DREAM vejledning version 51" (https://www.dst.dk/ext/36881106234/0/forskning/DREAM-Manual-Version-51--pdf; only codes and rules are taken). The numbers were turned into shares; none of the sources is responsible for the result.
+
+The grades of upper secondary school (`UDG`, `UDGK`) are made by `leavers_register.py` from what `fetch_leavers.py` puts in `leavers.json`. **Published** are how many averages lie below 5, between 5 and 9 and from 9 on, by exam year (StatBank STATUSV6), the shares from 10, 11 and 12 on, and the means by programme and
+sex (two articles of Statistics Denmark). **By law** are the scale, the subjects and levels, the weights, the bonus for extra subjects at level A and how an average comes out of the grades: 30 laws and orders from 1995 to 2017, by number and year in `leavers.json`.
+**Set by hand (STYLISED)** is who has which average (a rank with weight 0.45 on the person's schooling, 0.55 on what the exams of grade 9 add to that, and chance), which optional subjects somebody has, which exams are drawn and how grades spread; the list is at the top of the program. The weight 0.45 is fitted on one table, the averages of people aged 28 to 30 in 2020 with and
+without a higher education. The draw reads no pay, work, benefits or health. Every person's rows in `UDGK` give exactly `KARAKTER_UDD`; `check_education_registers.py` computes it again from the orders in code of its own.
+
+Courses for adults (`VEUV`) are made by `courses_register.py` from what `fetch_courses.py` puts in `courses.json`. **Published** are how many people take each of 446 educations in a year, by sex and four age groups, and how much of a full year they study (StatBank VEU20; its 2025 has only half a year, so 2025 has the numbers of 2024).
+**Set by hand** are the dates, the school, and which number (`UDD`) under the 8-digit code of the table: 385 of the 446 codes have several, each as likely.
+
+Sources of these registers: Statistics Denmark, StatBank STATUSV6 and VEU20 (https://www.statistikbanken.dk/ and the name of the table), the articles https://www.dst.dk/da/Statistik/nyheder-analyser-publ/bagtal/2018/2018-06-26-karaktergennemsnittet-stiger-for-alle-grupper-af-studenter and
+https://www.dst.dk/da/Statistik/nyheder-analyser-publ/bagtal/2022/2022-06-30-studenter-karaktergennemsnit, and the value sets (https://www.dst.dk/da/Statistik/dokumentation/Times/uddannelsesdata/karakterer--fag-i-gymnasiet/fag-txt and the pages beside it; terms: CC BY 4.0, https://www.dst.dk/en/presse/kildeangivelse);
+laws and orders on https://www.retsinformation.dk/eli/lta/ with year and number (no copyright). Read 27 December 2026. The numbers were changed here, and Statistics Denmark is not responsible for the result.
+The firms' trade (`UHDI`, `UH_VARER`) is made by `trade_register.py` from what `fetch_trade.py` puts in `trade.json`. **Published** are how many firms import and export and for how much, by industry and size (StatBank tables DKTEC1 and DKTEC01), with how many
+countries (DKTEC4, DKTEC04), the kinds of goods of each industry (TEC02DK), and the goods, countries, kilograms and second units (KN8Y: the largest goods and countries, 82 per cent of all trade). Statistics Denmark's key from goods to the trade classification
+SITC joins the last two. **What manufacturers export are mostly goods that their own industry makes**, by the list of industrial products of Commission Regulation (EU) 2015/1711, which names for each industry the goods of the Combined Nomenclature (`made_by` in `trade.json`; coal, oil and gas are tied by hand).
+**Set by hand (STYLISED)** is which firm it is, how its value is spread over goods, countries and months, a price of its own, and that a manufacturer's next good is one of its industry with a chance of 85 per cent. The kinds of goods that clothing makers, shoe makers, refineries and medicine makers trade are secret, and the total too:
+for exports the goods they make stand for them, with the value Denmark exports, for imports the kinds of all manufacturers. Weights of ships are secret for most countries and worked out from the others. The draw reads the industry, the full-time employees and the turnover of a firm, no pay.
+The accounts and VAT returns (`FIRE`, `FIKS`, `MOMS`) are made by `accounts_register.py` from what `fetch_accounts.py` puts in `accounts.json`. `FIRM` gives turnover, pay, assets, fixed assets, equity, result and investment; **published** shares by industry divide them up (REGN1,
+REGN2; Eurostat's structural business statistics for goods for resale and social costs; the input-output table NAIO1 for energy and rent), and the months and the purchases over sales of an industry are those of the VAT statistics (FIKS33, FIKS55, FIKS1). The formulas of the sums are Statistics
+Denmark's. **Set by hand** are how far a firm lies from its industry, and the items no table divides: `LIBE`, `FMAA`, `LGL`, `UFKV`, `HLUL`, `ELUL`. Each choice is a constant at the top of the module.
+
+Sources of these registers: Statistics Denmark, the StatBank tables named and FOLK1A (https://www.statistikbanken.dk/ and the name of the table), "Udenrigshandel og betalingsbalance, Kilder og metoder 2018", appendix 6 B (https://www.dst.dk/pubfile/28426/metode2018), the grouping of DB07 into 127 industries and the
+list of research registers (terms: https://www.dst.dk/en/presse/kildeangivelse); Commission Regulation (EU) 2015/1711, read at https://www.legislation.gov.uk/eur/2015/1711 (terms: Commission Decision 2011/833/EU, reuse with the source named); Eurostat, tables sbs_na_ind_r2, sbs_na_con_r2, sbs_na_dt_r2 and sbs_na_1a_se_r2 (https://ec.europa.eu/eurostat/databrowser/view/sbs_na_ind_r2, accessed 27 December 2026; terms:
+https://ec.europa.eu/eurostat/help/copyright-notice). The numbers were added up and turned into shares; neither source is responsible for the result.
+
+What manufacturers sell and buy (`VARS`, `VARK`) is made by `sales_register.py` from what `fetch_sales.py` puts in `sales.json`. **Published** are the share of own goods in the turnover of 34 industries and its quarters (OMS6, OMS5), the sales, quantity and unit of every good (VARER1 and the yearly lists of
+units), and what 12 industries buy by chapter, good, kind of packaging and service (RAAV1, RAAV, RAAV2, RAAV3). The firm's turnover, accounts and trade are given: in `VARS` a firm's goods add up to its turnover times the share of its industry, or to less where its exports of goods without a row there need the room, and it sells of each good at least the value and the quantity that it exports of it; in `VARK` goods and packaging add up to `KRHE` in `FIRE`, and
+the goods it imports come first, by Statistics Denmark's key from eight to six digits. **Set by hand (STYLISED)** are which goods, among those the firm's industry makes or buys, how many (so that the rows of 2015 are those of the real files over 57), how the value is spread, and a price of the firm's own. What a firm exports of a good has the quantity of `UH_VARER`, the rest the firm's price of these exports times a factor of its own; other goods go by the published quantity per krone, and a published
+one more than five times off the median of the good is replaced by that of the nearest year. A firm has one list of goods for life, but not every good has a row in every year. Random stream 49.
+The survey of research (`FUI`, `FUI_FORSK`) is made by `research_register.py` from what `fetch_research.py` puts in `research.json`. **Published**, by four sizes of firm and year, are money for research by kind of cost, purchases by supplier, people and full-time years (FORSK01, FORSK02, FORSK03, FORSK05, FORSK113, FORSK114), the share of firms with research, a department for it
+and purchases (releases of 2014 and 2015), the 22,000 firms of the frame and the rows of the real files. **Set by hand** are the industries and the least size of the frame, which firm does research (by size and industry, for life, never by pay), which of the smaller firms are asked, and how the money of a size is spread; wages for research are at most half of a firm's pay, and a full-time year of research costs much the same in all firms of a size. Random stream 48.
+The deduction for work in the home (`INDSLUT`) is made by `deduction_register.py` from what `fetch_deduction.py` puts in `deduction.json`. **Published** is its sum per taxpayer and year (PSKAT2), and **the law** sets the ceiling of each year (15,000 kroner in 2011, 6,600 in 2023). **Set by hand** are the mean of those who have it, 60 per cent of the ceiling, and who: a leaning for life,
+three times as strong for people who own their home in most years. Nobody has more than `LIGNFRDP` less `FRADRAGBES` leaves room for. Random stream 51.
+People's bank accounts (`RAW_URTE_PERS`, `RAW_IRTE_PERS`) are made by `bank_accounts.py` from what `fetch_bank_accounts.py` puts in `bank_accounts.json`. **They only split what `IND` has**: per person and year balances add up to `BANKGAELD` and `BANKAKT`, interest on loans to `RUDGBANK` x `BANKGAELD` / (`BANKGAELD` + `PANTGAELD`) plus `RENTUDIO`, interest on deposits to
+`QRENTIND` x `BANKAKT` / `INDESTPI`. **Published** are the share of the five largest banks and the Herfindahl index, loans for house purchase as a share of the debt, the rate by kind of loan and its deciles, the share of people behind on loans (another concept than the mark), and the rows of the real files of 2008, of which 60 per cent per inhabitant are made. **Set by hand (STYLISED)** is all the rest:
+how many accounts, a second bank (25 per cent) and a change of bank (4 per cent a year), which couples have a joint account, the companies that are no banks, a centre that sends for the 15 smallest banks, corrections (2 per cent), years left (nine of ten loans that are not for a home have no end, 99), and days and times. Random stream 50.
+
+Sources of the bank accounts, read 28 December 2026: Danmarks Nationalbank through StatBank (DNRUUPI, DNRUPPPI, MPK18), Statistics Denmark (FOLK1A, the list of datasets, and the PDF "Variabelliste - Udviklings- og Forenklingsstyrelsen" with the codes; terms: https://www.dst.dk/en/presse/kildeangivelse); European Central Bank, structural financial indicators
+(https://data-api.ecb.europa.eu, series SSI.A.DK.122C.S10.X.A1.Z0Z.Z and H10, means of 2007 to 2025; terms: https://www.ecb.europa.eu/services/using-our-site/disclaimer/html/index.en.html); Eurostat, table ilc_mdes08 (terms: https://ec.europa.eu/eurostat/help/copyright-notice). The figures were processed here. The tax agency's guides were read; they state no terms, so nothing of them is stored.
+Sources of the registers of goods, research and the deduction: Statistics Denmark, the StatBank tables named and FOLK1A (https://www.statbank.dk/ and the name of the table), the lists of units and the key between goods (https://www.dst.dk/kn10 and https://www.dst.dk/ext/vejledninger/IKV-varekatalog-noegle--xlsx), the releases https://www.dst.dk/da/Statistik/nyheder-analyser-publ/nyt/NytHtml?cid=19092
+and https://www.dst.dk/da/Statistik/nyheder-analyser-publ/nyt/NytHtml?cid=20681, the documentation of the statistics (https://www.dst.dk/da/Statistik/dokumentation/statistikdokumentation/forskning-og-udvikling-i-erhvervslivet and the pages of industriens-salg-af-varer and industriens-koeb-af-varer-og-tjenester; terms: https://www.dst.dk/en/presse/kildeangivelse, read 28 December 2026).
+The ceilings are those of the Danish Tax Assessment Act, section 8 V, worked out with the regulation numbers of the Ministry of Taxation (https://svmn.dk/tal-og-metode/satser/skattehistorik/reguleringstallet-i-psl-20-en-historisk-oversigt) and compared with its report of 2021 and the tax agency's legal guide (https://info.skat.dk/data.aspx?oid=2061725); acts have no copyright.
+The numbers were divided, filled in and turned into shares; Statistics Denmark is not responsible for the result.
+
+The victims of reported crimes (`KROF`) are made by `victims_register.py`, and arrests, custody and prison terms (`KRIN`) by `imprisonment_register.py`, from what `fetch_victims_prison.py` puts in `victims.json` and `imprisonment.json`. Nothing in `KRAN`, `KRSI` or `KRAF` changes.
+**Published** are, for victims, how many each kind of offence has in every year, the nine-digit offences, and how often each sex and age is a victim in periods of six years (StatBank STRAF5; who the victims of 2008, 2013, 2018, 2023 and 2025 were is left out, for the tests); for arrests, how many each kind of offence has and how many go on to
+custody, from 2015 on (STRAF70; the years before use those of 2015). **By law** is the time served: two thirds of a sentence but at least two months, a partly suspended one whole, less the days in custody (criminal code, sections 38 and 86). **Set by hand (STYLISED)**: which case and which person in the municipality of the case; whose
+charge leads to an arrest, how long custody lasts, the wait for prison (three months on average), and which jail or prison. No draw reads pay, work, benefits or family. Random streams 44 and 45. The list of choices is at the top of the two programs.
+Sources: Statistics Denmark, StatBank STRAF5 and STRAF70 (https://www.statistikbanken.dk/ and the name of the table) and the pages with the codes (https://www.dst.dk/da/Statistik/dokumentation/Times/kriminalstatistik/ofr-ger9 and the others; terms: https://www.dst.dk/en/presse/kildeangivelse, read 28 December 2026); the criminal code,
+consolidated act 1851 of 2021 (https://www.retsinformation.dk/eli/lta/2021/1851). The numbers were added up; Statistics Denmark is not responsible for the result.
+
+The contributions to pensions (`INPI`) are made by `contributions_register.py` from what `fetch_contributions.py` puts in `contributions.json`. **Published** are how many people pay in through an employer and how many privately, and how much on average, by sex, six age groups and
+year (StatBank table PENINDB1), and the yearly limits in law. **Set by hand (STYLISED)** are who it is, what part of the wage it is, and **the whole split by kind of pension**, which follows the schemes a person has in `PENSFORM`.
+The cars (`DMRB`, `FORMBIL`) are made by `cars_register.py` from what `fetch_cars.py` puts in `cars.json`. **Published** are how many people of a sex and age have a car and the quartiles of its value (FORMUE11), private cars and families (BIL82, BIL710, BIL800 by
+municipality), the age of cars (BIL8), their fuel by age (BIL21), and the new and used cars households buy (BIL600, BIL56). **Set by hand** are who has one, which car is sold, the days, and that a person's place among the values stays for life. The draw reads sex, age and the first municipality, nothing else.
+The firms across the border (`FATI`, `IFATS`, `OFATS`) are made by `foreign_firms.py` from what `fetch_foreign_firms.py` puts in `foreign_firms.json`. **Published** are the shares of firms and of employees in foreign hands by industry (IFATSF1), the countries of the owners (Eurostat), the affiliates abroad by
+country, region and industry and their employees (OFATS1, OFATS3, OFATS4), the industries of the parents (Eurostat), and that there are about 5,000 parents (the documentation of the statistics, without a year). **Set by hand** is which firm it is, by size and never by pay, and how affiliates and their employees are spread.
+
+Sources of these registers: Statistics Denmark, the StatBank tables named and FOLK1A (https://www.statbank.dk/ and the name of the table) and the documentation of the affiliates abroad
+(https://www.dst.dk/da/Statistik/dokumentation/statistikdokumentation/danske-datterselskaber-i-udlandet; terms: https://www.dst.dk/en/presse/kildeangivelse); Eurostat, tables fats_g1b_08, fats_ctrl, fats_out2_r2 and fats_out_dom
+(https://ec.europa.eu/eurostat/databrowser/view/fats_g1b_08, accessed 28 December 2026; terms: https://ec.europa.eu/eurostat/help/copyright-notice). The numbers were added up and turned into shares; neither source is responsible for the result. The limits for pensions are from the Danish tax agency's legal
+guide (https://info.skat.dk/data.aspx?oid=2048285) and, for the years between, from the tables of the publisher Themis (https://themis.dk/synopsis/docs/Oversigt_over_beloebsgraenser_2011_2025.html).
 
 The causes of death (`DODSAASG`) are made by `deaths_register.py` from what `fetch_deaths.py` puts in `deaths.json`. How many
 die of each of 26 causes (the 24 groups of the register's A list, Covid-19, and cause not stated), by year, sex and age, is StatBank
@@ -477,10 +808,12 @@ packages and records, for every sandbox variable, whether the code compares it w
 `destring` or `tostring` it, or applies date functions to it, and which code values it tests for. `generate.py` stops if
 the way it stores a variable disagrees with that evidence.
 
-- 92 sandbox variables are handled in the code in a way that shows their type; 86 are stored that way here. The other six
+- 93 sandbox variables are handled in the code in a way that shows their type; 87 are stored that way here. The other six
   (`FAMILIE_ID`, `GF_NACE_DB07`, `HOVEDKNT`, `RESTOBL`, `TERMINER`, `UDD`) are treated both ways by different papers.
+- In the firms' files of 1.2 industry, legal form and, in `FIRE`, municipality are text, because a paper's code destrings them there; in `FIRM` they are numbers.
 - Identifiers (`PNR`, `MOR_ID`, `FAR_ID`, `MOR1`, `FAR1`, `CVRNR`, `ARBNR`, `LBNR`) are text, as are `CIVST`, `TYPE_2008`, occupation and
   ATC codes. Municipality, country, education and industry codes are numbers, so an industry code has no leading zero.
+  Not so in the firms' files of 1.2 and in `LON`, `LONN` and `DREAM`: there an industry code is text and keeps its zero (`011100`; in `FIRE` four digits, `0510`). Bring one of the two to the type of the other before you compare them.
 - 769 of the 800 Stata files in the packages write variable names in lower case, and most build file names from the
   register and the year. The Stata download follows both.
 - The code tests for a few values the sandbox never has: `CIVST` P, L and O (registered partnerships) and `TYPE_2008` A
@@ -510,8 +843,50 @@ script reached its end (`loop/DYNAMIC.md`).
 
 ## Where it does not
 
+- **Columns with one value** (from 1.2; a few older columns, such as `I_BEFOLKNINGEN_KODE` in `RAS`, are constant too). Some columns that papers' code names hold one value here, because Datamark has only one kind of the thing. They are in when that value is true here and documented, so that the code runs. **Nothing can be analysed with them**, and code that forgets to choose looks right here and is wrong on the real data.
+  The text of each in `variables.csv` names the other values. A column whose value is not documented is not here. `check_one_value.py` checks them all.
+
+  | Register | Column | Here |
+  |---|---|---|
+  | `IND` | `OMFANG`; `DSPSUM` (2008 only) | 1, fully taxable all year; 0, the scheme ended in 2003 |
+  | `KRSI`, `KRIN`, `KROF` | `SIG_INRMARK`, `IND_INRMARK`, `OFR_INRMARK` | 1, a correct person number |
+  | `KRIN` | `IND_UBSTRFKO`, `IND_UBSTRFLG`; `IND_OVERFKOD` | 0, as in the real files since 2007; `-`, no transfer |
+  | `EJER`, `EJSA` | `EJERFORHKOD`, `EJERFORH_FOR_SALG` | 10, private people (empty for sales of 2009, before the variable began) |
+  | `EJSA`, `FORMAND` | `DELSALG`; `EJENDOMTYPE` | 0, the whole property is sold; 46, co-operative dwelling |
+  | `DMRB` | `KOERETOEJART`; `EJERSEKTOR` | 1, passenger car; `CPR`, a private household |
+  | `INPI` | `ARBPEN13`, `PRIPEN13` | 0: index-linked schemes could be made only from 1957 to 1971 |
+  | `UHDI`, `UH_VARER` | `STATISTIKKODE` | `A`, the firm's own report |
+  | `LON`, `LONN` | `OPRANDEL` | 1: no job is missing, so each stands for itself |
+  | `FAIK` | `FAMRESTINDK_13` | 0, because `RESUINK_13` is |
+  | `FTDB` | `MADOPT` | 1, not adopted |
+  | `MFR_NYFOEDTE` | `FOEDSEL`, `LEVENDEFOEDTDOEDFOEDT`, `ANTALBOERNIFOEDSLEN`, `ANTALLEVENDEFOEDTEIFOEDSLEN`, `BARNSNUMMERIFOEDSLEN`; `DOEDFOERSTEAAR_BARN` | 1: no twins, no stillbirths; empty: no child born from 2019 on dies in its first year |
+  | `LPR_ADM` | `V_BEHDAGE` | empty, as the rules ask for contacts that begin after 2001 |
+
+  `AKM` has no `OMFANG`: it holds children too, and they have other codes, which changed from year to year.
 - Nobody immigrates or emigrates, so the population ages faster than Denmark's.
-- Every family is its own household. Only moves between municipalities are simulated, not moves within one.
+- Every family is its own household. Only moves between municipalities are simulated, not moves within one; in `FLYT` those inside a municipality are only the ones of people who leave their parents or a partner, about a sixth of Denmark's.
+- **Two families at one address** (from 1.2): about one couple in eight is founded in the home of somebody's parents. `BEF` has them as a family and a household of their own, without a date of moving. They share the address until one of the two moves, but `ANTPERSH`, `ANTBOERNH` and `HUSTYPE` count each family alone.
+  So count households by `FAMILIE_ID` here, not by `ADRESSE_ID`. A few children who go to the other parent when one dies (in 132 rows of `BEF` in the full version, 14 in the quick one) have the day of the move in `BEFBOP` and `FLYT` but an older `BOP_VFRA` in `BEF`.
+- **Children live with the mother when their parents live apart**, unless the parents broke up here after 2007. Of the children under 18 whose living parents have two homes nobody lives with the father on 31 December 2007, 1.7 per cent in 2008, 5.9 in 2013 and 9.3 in 2025; published are 11.4 per cent on 1 January 2008 and 15.5 in 2026
+  (StatBank BRN9). So the number of single fathers rises in `HUSTYPE`, and in `FAMTYPE` of `FAIK`, and nobody planted it. This is `BEF` of version 1.0. Do not study types of family over time.
+- In the quick version one person (1 row of `BEFBOP`) has two stays at one address that follow each other day by day, because `BEF` has a day of moving in the middle of the stay. `FLYT` has no move there. Join such rows before you count stays.
+- **Rooms in `BOL`** are counted to 8. Statistics Denmark's value set for `ANTAL_VAERELSER` ends with `5-`, five or more, and has `0` (no kitchen) and `UOPL` (not stated). How the real file stores them is not verified: write code that groups five and more, and that does not stop at a text.
+- **`BOL` and `IND` disagree about who owns** (from 1.2). `KOEJD` goes on and off from year to year; the home does not. In about 12 of 100 homes and years somebody owns by the one and nobody by the other. In `REAL` a home has the property number of `BOL` in fewer than half of the rows, because
+  a new loan gets a new number there. Do not join `BOL` with the wealth in `IND` to study wealth.
+- **Owners** (from 1.2): `EJER` has only people, and only the home they live in: no companies, associations or public owners, no let homes, land or holiday homes, so `EJERFORHKOD` is 10 in every row. `FORMEJER` has holiday homes and other property, at most one of each for a person,
+  and they are not in `EJER`. Nobody sells without moving out; nobody inherits; 8 per cent of the sales go to nobody in Datamark (40 in the quick version, whose municipalities are small). There are too few sales: `EJSA` has 32 per cent fewer than Denmark in 2009, 26 in 2010, 11 to 14 in 2011 to 2013 and 23 to 42 from 2014 on, by the day of takeover. (The tests count the homes that owners leave: 11 to 21 per cent too few until 2013.) Nobody under 18 buys a home. Three homes in ten have two owners. No auctions (`OVERDRAG_KD` 3). Prices follow the wealth of the owners and not the size or the place of the home, so a hedonic regression finds nothing. In Denmark public valuations were frozen for
+  years; here they follow prices. In 3 per cent of its rows `FORMAND` has somebody who has a main home in `FORMEJER` in the same year.
+- **Homes that are let have no history** (from 1.2): no earlier tenants, no neighbours, no blocks of flats. Nobody has an address before the one of 31 December 2007. Who moved into a student hostel at 20 and never moved again still lives there at 37, with a family if there is one: from 2009 to 2025 the people in hostels (`FAMBOLIGTYPE` 5 in `FAIK`) go from 514 to 1,515, children among them from 4 to 15 per cent and people of 30 and over from 8 to 23.
+  In Denmark they grow by a third, and 3 to 4 per cent are children (StatBank BOL201). Do not study who lives in a hostel.
+- **Day care and placements know nothing of the family** (from 1.2). Who is in `DAGI` follows age and municipality, who is in `BUA` age and sex. In Denmark both depend strongly on the parents' work, income, health and schooling. Here every such link is zero, so do not study
+  who uses day care, who is placed, or what comes of it. Brothers and sisters are drawn apart. `BEF` keeps a child in care at home with the parents. `BUA` and `KRIN` do not know each other either: 6 sentences or stays in custody up to 2015 begin while the person, under 18 or in aftercare, is placed somewhere else, a foster family for example.
+- **`DAGI` has everybody**, while the real register misses institutions, above all school care at free schools; its measures of coverage (`PCTKOM`, `PCTYD`) are not here. An institution here is "the kindergarten of the municipality", so there is nothing to learn from comparing institutions.
+- **`BUA` has no youth sanction, imprisonment or remand** (`PGF` 130, 160, 170; about 1 in 100 of the children in care), because no placement here is linked to a criminal case; the one youth sanction in `KRAF` of the full version (`AFG_AFGTYP3` 118, in 2010) is not in `BUA`. The children in it are few: 672 in the full version, 73 in the quick one.
+- **`FAIK` shows the flaws of `IND`.** Too many families own their home: 49, 49 and 47 per cent in 2008, 2016 and 2024 in the full version; 48, 45 and 43 are published. Of 100 families 6 have real estate in `FAMEJENDOMSVURDERING` and are no owners in `FAMBOLIGFORM`, and 2 are owners without any: the home stays an owner's while `KOEJD` goes on and off.
+  **Do not study who becomes an owner or a tenant with `FAMBOLIGFORM`**: by the rule on its page an owner's family must also have an imputed rent, which goes on and off in `IND`, so 85 per cent of the 24,759 changes from one year to the next happen in families that did not move. `EJER` does not help: it picks owners partly by the real estate they have in later years (point 5 of "Two answers to who owns").
+  Farmhouses are counted as detached houses in `FAMBOLIGTYPE`, and nobody is less than fully taxable, so code that takes such families out takes out nobody but children who live alone.
+- `FTDB` marks as twins only children of the starting population who are born on one day or the day after by chance, as Statistics Denmark's rule says: 11 of the 20 pairs have two birthdays, so do not look for twins by equal dates. Nobody born from 2008 on has a twin.
+  **Do not study the time between births in `FTDB`** (nor in `FTBARN`, below): 14 per cent of a mother's successive births are 2 to 200 days apart, which is impossible. The dates are those of `BEF` in version 1.0. Nobody is stillborn or adopted (`MADOPT` is 1 for all).
 - Same-sex couples and registered partnerships are not simulated.
 - Incomes leave out fees and other personal income, so totals are slightly below the published ones.
 - The parts of the public transfers (`DAGPENGE_KONTANT_13`, `OFFPENS_EFTERLON_13`, `OVRIG_OVERFORSEL_13`) add up to
@@ -704,7 +1079,10 @@ script reached its end (`loop/DYNAMIC.md`).
 - `FIRM`: turnover and total assets are the published amount per full-time employee in the firm's industry times a
   factor that stays with the firm; fixed assets and equity are parts of the assets by the industry's published shares.
   Nothing links them to the firm's wages. Accounts are published to 2013; later years follow turnover. Value added, profit for the year and exports are not there. Legal form uses one
-  code for each published group of forms. A firm is known only through its workplaces and owners in the sandbox.
+  code for each published group of forms. Three things nobody planted and every study of firms over time meets, here and in `FIRE` and `FIKS`, which copy them.
+  **First employees**: a firm with employees has the turnover per employee of its industry, one without a turnover of its own, so turnover falls to about a fifth when a firm gets its first employee and is four times as large when it has none again.
+  **Education, health and social care** (DB07 85 to 88; `FIRE` has no such firms): between 2013 and 2014 the turnover of firms in education falls from 3.9 to 0.5 billion kroner, because the published numbers behind it change, and many firms without employees are so small to 2013 that `FIKS` does not have them.
+  **Accounts do not add up over time**: assets, fixed assets and equity are drawn anew each year around the firm's level, so fixed assets do not move with investment less depreciation, nor equity with the result. Do not build capital stocks, investment rates or production functions on them. A firm is known only through its workplaces and owners in the sandbox.
 - Crime: who is charged and convicted is set by hand (a leaning that stays with the person, and twice the chance after a
   decision in the last two years); it does not depend on income, education or family. Sentence lengths, fines, the time
   from offence to charge to decision, and how many further charges a case has are set by hand. Every decision has one
@@ -712,6 +1090,29 @@ script reached its end (`loop/DYNAMIC.md`).
   information. Before 2020 the detailed offence code is drawn evenly among the codes of its group that Statistics
   Denmark's list does not mark as out of use; the list does not say when each code came into use. Where the published
   table gives several kinds of decision together (211 and 212, 411 to 414), they are split by hand.
+- **`KRIN`: do not study work, pay or health around a stay in prison.** People here go on working and earning while they are inside, because the lives were made without prison: of 214 people in the full version whose sentence of more than nine months began before 2025, 129 have a normal wage (over 100,000 kroner) the year after. `KRAF`
+  has had the same contradiction since 0.7; this register shows it day by day. And stays in hospital, births and days as a victim never fall inside, because the start of a sentence is laid so: that is no effect of prison either.
+  - **The day of release is missing (1599-12-31) for every eighth sentence**, and for 170 of the 227 longer than nine months: it stands only if it came by 31 January after the year of the file. That the real files are drawn early in the next year follows from Statistics Denmark's page on `IND_FGSLDTO`; the day is ours. Take the
+    length from `AFG_UBSTRFLG` in `KRAF`, as one paper's code does. An arrest that goes on to custody has 1599-12-31 too, and so has custody that goes straight on to the sentence (`IND_LOESLKOD` 5): the day stands only on the last row of a course.
+  - **Too many young people and too many women serve sentences**: 8.4 per cent of the sentences begun are of people of 15 to 17 (published 2.2, StatBank STRAF47 from 2008 on) and 13.1 per cent of women (6.1). `KRAF` of version 1.0 sentences them; here all are in ordinary prisons. Do not study either.
+  - **Custody can be shorter than the sentence it stands for.** A sentence served before the decision (`AFG_AFGTYP3` 115) is a stay in custody up to the decision; where the charge, a night in a hospital or a new offence lies in between it begins later, in 12 of 53 cases. The arrest is then later than the charge, so join arrests to `KRSI` by `JOURNR` and not by the date.
+  - **9 long sentences have no row**, because no free time was found for them within 1,000 days, besides the 28 that never begin (a death, or after 2025). So a join of `KRAF` to `KRIN` loses a few long sentences.
+  - Who is arrested follows the offence and nothing else, so 14 per cent of the arrested are women (published 10). There are 12 per cent fewer arrests than published, scaled, nearly all of them missing for driving under the influence (2220): there Denmark has more arrests than Datamark has charges, so here everybody charged with it is arrested. In 2025 there are far fewer still, because charges whose
+    decision comes after 2025 are not in `KRSI`.
+  - `IND_UBSTRFKO` and `IND_UBSTRFLG` are 0, as in the real files since 2007: do not look for the length there. `IND_OVERFKOD` is `-`, because nobody is moved here; the real files have a row with `X` for each transfer. Not here: `IND_GER9`, `IND_AFGIVKOD`, people who serve a fine, sentences served at home, youth sanctions, parole. `IND_LOESLKOD` is empty for sentences,
+    `IND_AFGOEDTO` and `IND_AFGTYPKO` for arrests and custody; whether they are in the real files is not verified.
+- `KROF`: victims.
+  - **Violence by a partner cannot be studied here**: a victim is drawn by sex, age and municipality and has nothing to do with the person charged in the case. Nor are victims poorer than others, or victims again more often than chance.
+  - **Do not count victims per case**: before 2020 45 per cent of the cases with a victim have more than one, up to 8 (from 2020 3 per cent), because `KRAN` has every offence of a kind as often as the others and so too few reports of the common ones. The offence of a victim follows the published numbers of the year as far as there are reports of it; a rare offence never gets more than five times its number, and 1 per cent of the victims find no case.
+  - A nine-digit offence is used only in the years in which it is in Statistics Denmark's list, so codes change in 2013, 2017, 2019, 2021 and 2023 as there. Careless conduct at a birth is left out: no table says who its victim is.
+  - Nobody is killed: homicide and the other offences whose victim dies are not here, because these people live on. Deaths by violence are in `DODSAASG`. `OFR_KATEGORI`, `OFR_GERKOD` and `BOPIKOM` are not here either.
+  - Tests of `KROF` and `KRIN`: `check_crime.py` (72 published numbers in `tests_crime.csv`, bands fixed before the code) reads all rows a second time, with other code, against ten other registers; `check_no_effect_crime.py` looks at pay, work, benefits, medicine, hospital and deaths around a first time as a victim and a first prison term.
+    With 100,000 people every rule holds and 62 of the 72 published numbers are met: 62 of 69 on who the victims are (four of the seven misses are victims of theft in 2008, who were older than in the years after), and none of the 3 on women among the arrested. All 238 numbers around the two events are inside the band.
+- **Do the registers of 1.2 agree with each other?** `check_agreement.py` holds them against one another with code of its own: 57 rules on people, days, homes, families, children, jobs, firms, cars, goods, research, the deduction for work in the home and bank accounts, and all hold at both sizes. No register has anybody before birth or after death; nobody is in prison, in a hospital, in a psychiatric ward or in childbirth on one day;
+  `FAIK` has the families of `BEF`, `FTDB`, `MFR` and `FTBARN` the same children and parents, `FIDA`, `LON` and `LONN` the jobs of `IDAN`, `FORMBIL` the families of the owners in `DMRB`, and an owner in `EJER` lives in the municipality of the property. What does not know each other: a course in `VEUV` can fall on a night in a hospital (1.1 per cent of the courses)
+  or a stay in prison (0.2), a service in `SSSY` or a move on a day in prison (0.02 and 0.05), and a victim can be in a hospital on the day (0.1).
+  Visits are looked at less strictly than stays: 174 somatic visits and 14 emergency visits fall inside a stay on a psychiatric ward, and 46 psychiatric and 134 somatic visits inside a prison sentence. That happens in life too; here it is chance. Nor do children in care (`BUA`) and prison know each other.
+  `check_reviewed.py` holds 33 further rules on the finished rows that two reviews found broken in a first version. Who owns is the known exception: "Two answers to who owns" above.
 - `REAL`: Statistics Denmark's list names this register's variables without describing them. What each variable means
   here is read from the code of six papers and is not verified; `RBTYPE`, `VALUTA`, `RSTSEP45` and `RSTJN105` are left
   out because their meaning is not clear, and so are eight names that one paper asks for and Statistics Denmark's list
@@ -860,6 +1261,197 @@ script reached its end (`loop/DYNAMIC.md`).
     numbers for 2008 to 2014 found), the causes on the certificate and the autopsy (no published numbers by cause), and
     names without documented values.
   - The papers' code differs in the case of the names: in the Stata file they are lower case, like everywhere else here.
+- The patient register (`LPR_ADM`, `LPR_DIAG`, `LPR_BES`, `SYIN`, `SYHB`). Numbers here are those of the full version.
+  - **Illness has no effect.** A stay in hospital changes nobody's pay, job, benefits or medicine, and code will not stop to say so. **Nor does it change survival**: apart from deaths in hospital, who lives and who dies was settled before the register was made. Of people aged 65 or more, 7 per cent die within a year of leaving
+    hospital after a first heart attack and 14 per cent after a broken hip, against 6 and 9 per cent of others of their sex and age. Three rules make that gap, not the illness: people who die in hospital or of cancer are given contacts first, and stays are dealt out by calendar year, so somebody who dies in June has as many that year as others, all of them in the months before. So do not study death after a diagnosis.
+  - **An event study around a stay finds nothing, and that is right.** The draw reads no pay, no work and no benefits, so people with a stay differ from others only by chance. `check_no_effect.py` compares people with their first stay in 2011 to 2018 with others of the same sex, birth year and region, from three years before to three years after, births and deaths apart:
+    all 78 differences in pay, work and benefits are inside a band fixed before the build, the largest 1.5 standard errors. In Denmark people outside work are in hospital more often (StatBank INDP04); that is left out on purpose, because it would put a dip before every stay that no illness made. Two things are still there. **Births**: many first stays of women are
+    births, and pay does fall after a birth here ("What is planted"), so leave out admissions for pregnancy and childbirth (`IANTF`) before you look at illness. **Deaths**: a stay can be the last, and a person's pay ends with the life.
+    The files of the register are the same, byte for byte, in a build without the planted child penalty.
+  - **What not to study:** the code inside one of the 101 groups, further diagnoses (type `B`), the days between contacts, days of the week and seasons, regions, education, families. The draw knows nothing about the last three. Rare diseases are far too common, because Eurostat's table joins them in large remainders that are shared out equally; those that are gone or never caught in Denmark (smallpox, cholera, plague, rabies and others) are left out.
+  - **Codes have five characters here and five or more in the real files**: test the beginning of a code (`substr(c_adiag, 1, 4) == "DI21"`), not the whole of it.
+  - A stay is one row per ward. 53,632 of 252,927 admissions are moves: the row before has `C_UDM` `F` and ends on the day the next one starts, sometimes in the file of the year before. 15 per cent of admissions begin and end on one day. How many ward stays are moves is not published:
+    two numbers bound it between a half and all of the gap to Eurostat's count, and two thirds was chosen. Each ward is acute or planned by itself, and **the wards of a stay often have unrelated main diagnoses**: leaving out first wards for symptoms, observation or no illness, 48 per cent of moves go to another of the 101 groups. A stay joined from its wards has the diagnosis of whichever ward you pick.
+  - `C_PATTYPE` `3`, the emergency room, ends with contacts that began in 2013. From 2014 an emergency visit is `2` with `C_INDM` `1`. Before 2014 `C_INDM` is empty for outpatients, and `C_KONTAARS` is empty for outpatients and for admissions without an injury; from 2014 it is empty for planned contacts.
+  - **No outpatient contact goes on over New Year.** Real courses can run for years, so a real yearly file holds many contacts that began in earlier years. Taking the year from the file or from `D_INDDTO` gives the same here and not there.
+  - Visits are not tied to admissions, with two exceptions: a contact for a heart attack (`DI21`, `DI22`) or a broken thigh (`DS72`) is only had by somebody admitted with one, that day or before. For every other disease follow-up without an admission is common, also where that is unlikely, so take the date of an illness from admissions only.
+  - Apart from those two, no emergency visit leads to an admission; in reality many acute admissions start there. Nobody misses an appointment (`C_UDM` `7`). Injuries fall evenly over the year; other visits fall on Mondays to Fridays (all but 1 in 1,000), public holidays included.
+  - `T_TUMOR` starts in 2008, so cancers found before are missing there: 64 per cent of the contacts for cancer in 2008 are of people without a tumour of that group in `T_TUMOR`, 14 per cent in 2013 and 4 in 2018. Of the 2,062 people who die of cancer in 2012 to 2018, 36 have no contact for cancer in any year.
+  - Medicine: nine in ten places for diabetes go to people who redeem A10, and type 1 or 2 follows the medicine: `DE10` only for people who redeem insulin in 2008 to 2018 (four who die of it apart), `DE14` for those under 20 without any. No other disease is linked to medicine: somebody with `DJ44` need not redeem R03.
+  - Births: 10,516 of the 11,335 births of 2008 to 2018 have a delivery contact, with `DZ370` as a further diagnosis. 319 births came less than 240 days after the mother's last one, a flaw of `BEF`, and give her none. No woman has twins, and no caesarean takes the womb (`DO822`). Preterm birth and low weight (`DP07`) are found in the first week and only as `DP071` and `DP073`. The codes every newborn has in the real register (weight, length, weeks) are not here, so
+    birth weight is not in these files; it is in `MFR`.
+  - Deaths: 4,198 people die in hospital, with the cause in `DODSAASG` as the main diagnosis if it is a code that can be one, else with a code of its group; after a cause from outside, with an injury or a poisoning that goes with it (hanging: `DT71`), by a list made by hand. Nobody who was found dead (`R989`) dies in hospital, and nobody has a visit on the day of death.
+  - Rows: 1.05 contacts and 1.18 diagnoses per person in 2018, against 1.17 and 2.68 in the real files, because contacts without a visit, diagnoses of the referral and codes of the newborn are not here.
+  - Tests (`check_patients.py`, `tests_lpr.csv`, bands fixed before the first build of 100,000): 8 of 38 pass (11 before secret figures of emergency patients, 0.04 per cent of them, were filled in: that drew the register anew, and of the tests near the edge of a band five were lost and two won). Of the 30 misses 20 are 2 to 12 per cent off. The others: people with one bed day in the year -17 per cent, with 5 to 9 days +18 and with 10 to 19 days +25;
+    people aged 1 to 19 who are both in- and outpatients +30; diabetes as the dominant diagnosis +13, back pain -13; emergency visits for attempted suicide +37; inpatients with long higher education +55, with basic school -22, single persons -16. The draw knows nothing about education and families, and nothing about regions (-10 to +12).
+    So use these files to write code, not to learn levels.
+  - The files end in 2018 because the register changed in 2019 (LPR3), which is not here. Neither are hospitals, wards and specialities, hours, the referral, `C_TILDIAG`, `C_SEX`, operations and examinations, unfinished contacts (`UAF_*`) and private hospitals (`PRIV_*`). Psychiatry has files of its own (below).
+- The health insurance register (`SSSY`). Numbers here are those of the full version.
+  - **Use of care does not differ by income, work or education here.** In Denmark it does, much: in 2018, 28 per cent of the poorest and 68 per cent of the richest quarter of those aged 30 to 59 had contact with a dentist (StatBank SYGIND); here 53 and 55 per cent, and that small difference is age. So never use these files to study who uses care.
+    The draw leaves it out on purpose: a link would put a change in pay or work around visits that no visit made. Nor is there a difference by origin, family or, for most kinds, region.
+  - **A visit has no effect.** It changes nobody's pay, job, benefits or medicine, and code will not stop to say so. `check_no_effect_sssy.py` compares people with a first visit to a psychologist, a psychiatrist or a physiotherapist, or a first talk (`806101`), in 2011 to 2018 with others of the same sex, birth year and region, from three years before to three years after:
+    all 351 differences in pay, work and benefits are inside a band fixed before the build, the largest 2.2 standard errors. One of the nine groups keeps births in. The files are the same, byte for byte, in a build without the planted child penalty.
+  - Five links are there. **Births**: checks of pregnant women (`808110` to `808140`; none for the 537 births of 2008 to 2025 that come less than 240 days after the mother's last one, a flaw of `BEF`) and small children (`808211` to `808217`), so an event study around a first pregnancy check shows the birth and its fall in pay; mothers have no more talks and no more psychologists than others. **Deaths** end the visits; visits do not rise before. **Talks** (`806101`) follow
+    the published numbers by sex and age, so more women than men have them: compare within sex and age. **A move** to another municipality brings another clinic, and one to another region changes the doctor out of hours. **Diabetes**: nine in ten places at the foot therapist for diabetics (speciality 54), and the diabetes course (`800107`, to 2014), go to people who redeem A10 in the year.
+    No other illness brings a visit: not a stay in `LPR_ADM`, not a tumour, not a prescription. A visit can fall in a week in hospital, and more visits do not mean a sicker person.
+  - **Courses of treatment do not stop at New Year**, but how long they last is set by hand (`LASTS` in `sssy_register.py`): on average 8 years for free physiotherapy for the chronically ill (speciality 62), riding for them (65) and foot therapists for diabetes, scars and arthritis (54, 59, 60), 4 years for 57, 58 and 64, 2 for psychiatrists (24, 26), 1 for 55, half a year
+    for psychologists (63) and a quarter for the others. So 87 per cent of the patients of speciality 62 are there the year after, 63 of those of psychiatrists and 33 of those of psychologists. For foot therapists of diabetics (54) it is 67: their course rests in years without diabetes medicine, and in `LMDB` only two in three who redeem it in a year do so in the next. Do not study how long treatment lasts. For general practitioners, dentists and laboratories the people are drawn anew every year, and a value that each has for life brings many back (67 per cent at the dentist).
+    Who has a first visit after years without one has few later: that is regression to the mean, not an effect.
+  - **`SPECIALE` has six digits only where a source that may be reused names a code and none says that it had ended; 2.2 per cent of the rows have the two digits of the speciality alone** (which ones: `variables.csv`). `substr(speciale, 1, 2)` works on all rows, a list of six-digit codes misses these. Most kinds have one or two codes, chosen by hand: do not study codes. **Some codes stand here in years in which they had been replaced** (the list of names is of 2007, and most ends are not documented in a source that may be reused): check the codes of your years.
+    `802149` (the test for mental illness) stands once a year on everybody with a talk and on nobody else. `802147`, `802148` and `804106` exist, but nothing is published on how often, so they are not here.
+  - **Fees are means**: all services of a kind cost the same in a year (published expenses over contacts), a first visit as much as the next, a filling as much as a check-up. Talks, prevention and checks have the fee of a daytime consultation. The yearly basic fee of general practitioners is not in the register, so fees do not add up to all expenses of StatBank.
+  - Rows: 15.0 per person in 2018 against 16.6 in the real file. A visit to a specialist is one row here with the whole fee, and laboratories have one row a year per person; the real file has more. General practice has as many as the real one.
+  - `KONTAKT` `0` does not mean no visit: laboratories, X-ray before 2021 and foot therapists before June 2011 (they had no agreement) have no contacts in the published tables either. For dentists an examination or a control is a contact, cleaning and fillings are not. In 2008 preventive services (`502920`) still counted.
+  - Doctors out of hours: in Midtjylland speciality `80` in all years, in Syddanmark and Sjælland mostly `83`, in Nordjylland `83` from 2016, in Hovedstaden `82` to 2013 and almost nothing after; in Sjælland almost nothing from 2023, all as in the published tables. From 2021 all have `80`: take `YDTYP` `10` (here `YDLTID` `8` and `9`, and `SPEC80` `71`, `73` and `75`, mark the same rows). Code that looks for specialities 81 to 89 misses Midtjylland, in the real files too.
+  - `HONUGE` and `AFRPER` are the week and month of the visit; real bills come later, some in the next year. The days around New Year whose week belongs to the other year have no visits. No visit falls on a weekend except out of hours; public holidays are included, and there are no seasons.
+  - Clinics: 361 general practices, with 26 to 471 patients in 2018 and half of them under 243; real ones have about 3,000. In that size most municipalities here would have a single practice, and clinic and municipality would be the same thing, so they were made smaller: 2 municipalities have one, 43 have two, Copenhagen has 42.
+    With 10,000 people there are 196, of about 50 people. Which practice of the municipality somebody has is chance, so clinics do not differ in anything but by luck. None closes, and nobody changes clinic without moving to another municipality. Other providers have three numbers per region and speciality; a person has one for each speciality and changes it in one of ten years with a visit.
+  - Ages, on the day of the service: lung function (`807113`) from 6, a talk (`806101`) from 15, the electrocardiogram (`807156`) from 18 and a smear (`802102`) from 20, set by hand. The first check of a pregnancy (`808110`) lies 6 to 10 weeks after it began by `MFR` and `MFR_NYFOEDTE`. Referrals for depression (`630211`) and anxiety (`630311`) by the law: from 18, to 37 and 28 until June 2012, anxiety to 38 until September 2019.
+  - Insurance group 2: the published shares fall from 0.7 per cent in 2008 to 0.2 in 2025, so people leave it: of those in it 11 per cent are in group 1 the year after.
+  - `PATTYP` is not here, because Statistics Denmark says not to use it and lists it for the older register only; two of six papers read it. Names are in small letters in the Stata files: code that writes `SPEC2` needs `rename spec2 SPEC2`. `PNR` has 10 characters, and two papers keep only 12.
+  - Talks, prevention and checks together (kind 210 of the published tables) are not forced to the published number, and from 2015 there are fewer: up to 3 per cent fewer contacts than published for people of their sex and age (6 in 2025), and women of 30 to 39 have 6 to 16 per cent fewer (22 in 2025). Per head of all people the gap is 3 to 9 per cent (11 in 2025), because the mix of ages here is not Denmark's. The checks follow the births here, and what then is missing is not filled with talks. 2025 has too few checks of pregnant women, because births of 2026 are not known. Yearly fees for the chronically ill (from 2018), services for Covid-19, interpreters and tourists are not here, nor are `CPRTJEK`, `CPRTYPE`, `VERSION` and `REGISTRERINGSTID`. The files start in 2008; the real register in 2005, and `SYSI` before it.
+  - Tests (`check_sssy.py`, `tests_sssy.csv`, bands fixed before the first build of 100,000): 51 of 111 pass (49 before the courses of treatment and the clinics were corrected; no band was moved and nothing was changed for a test). The draw gives the number of people for each kind of provider alone; the tests ask what it does not see. People seen by specialists or by physiotherapists, psychologists and the like, by age (a count of another authority): 22 of 36, misses 2 to 11 per cent.
+    In contact with a general practitioner, a specialist or anybody, by age: 19 of 36, misses 1 to 4 per cent, the bands are narrow. By region: 2 of 10; for specialists +8 to +15 per cent in the west and -15 in Hovedstaden, because the draw knows no regions there. Any dental service by age: 5 of 14, misses 3 to 7 per cent.
+    Rows by group of specialities: 2 of 13 (the share of rows with YDLANT 1, 95.8 per cent against 97.6, misses too, the rows with YDLTID 1 pass); dentists -14, physiotherapists -9 to -21, foot therapists -26, psychologists -6, specialists -49 and laboratories -95 per cent (the last two were expected), all rows together -9 in 2018 and -5 in 2024 (inside the band). How contacts spread over people is not published; the one with most has 443 in 2018, half of those with any have 7 or fewer.
+    So use these files to write code, not to learn levels.
+- Psychiatry (`PSYK_ADM`, `PSYK_DIAG`, `PSYK_PERS`).
+  - **A contact changes nothing, and nothing leads to one in that year**: no pay, work, benefits, medicine, stay in hospital or death. In Denmark people outside work are over-represented; not here. Suicides in `DODSAASG` have no more contacts than others. Two traits are linked, for a whole life and not by date: people who ever redeem
+    antipsychotics, antidepressants or ADHD medicine come about six times as often, and people with a diagnosis from chapter F in `LPR_ADM` four times. So users of such medicine are over-represented among patients, but nobody starts a medicine because of a contact, and somebody with schizophrenia need not redeem `N05A`.
+  - **Published numbers of psychiatric patients count `LPR_ADM` too**: a person with alcohol poisoning on a medical ward has a diagnosis from chapter F and no row here. To compare with them, take both registers.
+  - **No emergency visits** (`C_PATTYPE` `3`, contacts begun before 2014). Their number was not found in a source that can be opened; these people are among the outpatients, so there are too many of those in 2008 to 2013. Code that selects `c_pattype=3` finds nobody.
+  - **`C_KONTAARS`, the reason of the contact, is not here.** No count by reason was found, and empty for everybody would be wrong: in the real file it is empty only from 2014, and required for inpatients until June 2009. Code that names it stops.
+  - No self-harm and no assault (`DX60` to `DY09`): allowed as diagnoses here, but nobody publishes their number. `C_TILDIAG` holds only the substance with `DF11`, `DF15` and `DF16`. Code that looks for victims of violence in it finds none.
+  - An outpatient contact can run over several years, unlike in `LPR_ADM`. All end by 2018, so courses that would go on are cut there. Contacts that ended before 2008 are not here, so "first contact" means first since 2008: a person's first row of 2008 to 2010 often is not the first.
+  - How many people have had each of ten kinds of diagnosis in ten years is met for 2018, mostly within 10 per cent; how many get one of them for the first time in a year is too high for most kinds, by up to a half and more, because second illnesses are written down from the first contacts on. The total of first contacts fits.
+  - **The diagnosis does not follow sex**, which counts only for whether somebody is a patient: 44 per cent of the people with an eating disorder (`DF50`) are men, 54 per cent of those with an alcohol disorder (`DF10`) women, and ADHD and autism are nearly even. In Denmark they are not. Do not study who has which illness.
+  - Codes have five characters. Do not study the code inside a group (`DF32` against `DF33`), second diagnoses, days between contacts, regions, education or families.
+  - Not here: hospital, ward, speciality, acute or planned, the referral, the legal terms of a stay, coercion, electroshock, staff and place of a visit.
+- Births (`MFR`, `MFR_NYFOEDTE`).
+  - **Weight, length, days of pregnancy and Apgar score follow nothing about the parents** (not smoking, BMI, age, income or education) and nothing later follows them. In Denmark children of smokers are small for their weeks twice as often. Smoking and BMI follow no age, income or education either. Many papers study exactly these links; here they are zero.
+  - **Brothers and sisters have nothing in common**: neither weight nor weeks, and a caesarean is as likely after a caesarean (22 per cent) as after none (22). Designs with siblings find nothing.
+  - **Children born much too early go home as others do**: `SENGEDAGE_BEREGNET_BARN` has a middle value of 2 days for those born before 28 weeks, where weeks or months in hospital are usual. `LPR_ADM` does not know how early a child is born beyond `DP073`. Do not study neonatal care.
+  - The registers change in 2019: other names, other codes for "not stated" (empty or `99` in `MFR`, `-1` in `MFR_NYFOEDTE`), and no smoking here from then on, because its codes changed that year. Weight and length from 2019 have the distribution of 2018.
+  - **No twins and no stillbirths**: no child is born with another here from 2008 on (`FTBARN` has a few pairs from before). From 2019 the columns on them hold one value each. To 2018 `LEVENDE_ELLER_DOEDFOEDT`, `FLERFOLDSFOEDSEL_BEREGNET`, `BARNSNUMMER_FLERFOLDSFOEDSEL` and `FLERFOLDSGRAVIDITET` are not here, because how the real file writes a live birth or a single one is not documented; the same goes for `ANTALDOEDFOEDTEIFOEDSLEN`. Code that names them stops.
+  - Days of pregnancy are empty for 4 births in 100, because the mother's births lie too close together in `BEF`. 7 births in 100 of `MFR` have no diagnosis of the delivery: births at home, whose child has `DZ381` in `LPR_ADM`, and more often a gap of `LPR_ADM` here, whose child has `DZ380`.
+  - `PARITET` counts the mother's children in `BEF`; fourth and later children are far too few. Hardly any child dies in its first year (one of 17,778 born 2008 to 2025 at 100,000 people), so `DOEDSDATO_BARN` and `ALDERVEDDOED_DAGE_BARN` are empty but for that one, and wholly empty in the quick version.
+  - Not here: the mother's height and weight, head, belly and placenta, visits to midwife and doctor, the markers whose diagnoses are not documented, induction, pain relief, bleeding, tears, hospital and hour; from 2019 everything that needs hospital contacts, because `LPR_ADM` ends in 2018.
+  - Tests of psychiatry and births: `check_psychiatry_births.py` (62 published numbers in `tests_psychiatry_births.csv`, bands fixed before the code, 28 of them compared with a prototype before; and 59 rules every row must keep) and `check_no_effect_psychiatry.py` (nothing happens around a first contact).
+    Every rule holds at both sizes, and all 184 numbers around a first contact are inside the band. With 100,000 people 43 of the 62 published numbers are met (20 of the 34 that were compared with nothing before). **Missed:** patients by region (5 of 10; the draw knows no region: 40 per cent too many in North Jutland in 2010, 17 too few in Southern Denmark in 2018); people alive with schizophrenia (`DF20`), less than half (Denmark's number also counts people last seen before 2008; how much of the gap that is was not measured); psychiatric outpatients who are somatic outpatients in the same year (39 against 53 of 100); men with one of ten kinds of diagnosis in ten years (14 per cent too many); first contacts in all in 2016 (12 per cent too few), for psychosis too many; and fourth and later children. Children small or large for their weeks have no test, because the growth curve behind the published shares was not found in a source that can be opened.
+- The pay statistics (`LON`, `LONN`).
+  - **Do not compare the sectors.** `SEKTOR` is read off legal form and industry, and Datamark's firms know only municipalities: the public sector is much too small, the state smaller still, and no firm is a region (`4` does not occur; before 2013 the code list has only three sectors).
+  - **Absence is flat.** `TIMFRA` is the published share of the group (own and children's sickness, accidents at work) for everybody in it, so no illness, birth or stay in hospital shows in it. The real `TIMFRA` holds paid leave after a birth, for women in private offices even filled in by age.
+  - **The form of pay follows occupation and sector and nothing else.** In Denmark most people under 25 are paid by the hour; not here. Holidays, public holidays and overtime follow from it and the hours, with no draw. There are no trainees, so the young earn too much.
+  - Pay and hours are those of the job in `IDAN`, so what holds there holds here: (`FORTJ_PRAE` - `PENSION_PRAE`) x `TIMPRAE` + `ATP_BELOEB` is `BREDT_LOEN_BELOEB`, to rounding. **In the version with the child penalty it is here too.** The parts of the pay are the same shares for everybody in a group: do not study bonuses, pensions or overtime.
+  - **`SFG_PRAE` and `SFG_STAND`, the special holiday allowance, are filled for salaries only**, as Statistics Denmark's page says. For people paid by the hour it works out a made-up allowance to compare pay; that is in `FORTJ_STAND` here and in no column, so `FORTJ_STAND` cannot be added up from its parts for them.
+  - `FUNK` is DISCO-08 in every year. The real files have an older classification (DISCOLOEN 2004) before 2010.
+  - `LON` 2009 and 2010 are `LONN` under older names; in reality `LON` has a few per cent more rows. `BFER` holds pay during holidays and, for salaries, the special holiday allowance; one paper's code fills it from the allowance alone in the years of `LONN`, so what it builds jumps between 2010 and 2011.
+  - `BRAFIR` and `KOMFIR` are empty for firms that are new since 2022, when `FIRM` ends, and such firms count as private. Statistics Denmark weights with `OPRANDEL` x `TIMPRAE`: write it so, although `OPRANDEL` is 1 for all here.
+  - Not here: `DSEJER` (its codes are on no page), `ANSFORM`, `HGRP`, `MKOM`, `ALPOSNR`, `SEKTORKODE`, `SENR`, `PRODNR`, `FUNKKOD`, and in `LON` `NW`, `MFTJ`, `NWPENS`, `SMFTJPENS`, `MPENS`, `MPERS`, `FERIE_SH`, `DAGPGOD` and `JUBGRAT`. Not verified: the limit of 8 hours a week and the decimals.
+- `FIDA`: nothing is drawn. The real file has about 1.2 rows for each of `IDAN`; what the others are is not documented. `PSTILL`, `SSTILL`, `ARBGNR`, `LBNR` and `DSKOD` ended by 2007, so code that asks for them stops, as it would on the real files of these years.
+- `DREAM`.
+  - **The weekly benefits (`Y_0801` and on) are not here**, because Datamark holds benefits by year and weeks would be invented. Code that asks for them stops. Never fill them with blanks: a blank week means that somebody supports himself.
+  - **Do not study births or anything else by month.** A year's pay is spread evenly over the days of a job, so `GRAD` falls long before a birth, not at it, and inside a job nothing ever changes.
+  - `GRAD` is a number with four decimals; how the real file stores it is not documented. `NYKOM` is a number like `KOM` in `BEF`, `ARBSTED` a text of three digits.
+  - Not here: weeks and months before 2008, `KON` and `VIRKFORM` (their codes are not in the manual), `CIVILSTAND`, the unemployment insurance funds (`AK2008` ...), `INDT`, `DA_`, `MATCH_`, `VISIT_` and the dates of interviews. Nobody moves in or out of the country.
+  - Tests of `LON`, `LONN`, `FIDA` and `DREAM`: `check_pay_registers.py` (74 published numbers in `tests_pay.csv`, bands fixed before the code, 28 of them compared with a prototype before, which missed 24; and 48 rules every row must keep) and `check_no_effect_pay.py` (being paid by the hour leads to nothing).
+    Every rule holds at both sizes, and all 134 numbers around a new job paid by the hour are inside the band. With 100,000 people 10 of the 74 published numbers are met. **Missed:** the number of jobs in the pay statistics by 1 to 6 per cent; the lower half of the pay, which is too high (in 2015 22 per cent of private hours are paid at or below the published lower quartile and 46 at or below the median, in 2020 19 and 43), and pay an ordinary hour the same way;
+    who is paid by the hour by age and sex (in 2015 34 per cent of private employees aged 20 to 24 against 58, 26 per cent of women against 19); `FIDA` has 27 to 41 per cent fewer rows than the real file, because Datamark has too few short jobs; and in `DREAM` 4 to 9 per cent too many people have a job in a month of the last quarter, while the men's hours add up to 4 to 6 per cent too few. The last two are the jobs of version 1.0.
+- Grades of upper secondary school (`UDG`, `UDGK`).
+  - **Grades follow the parents' education much less than in Denmark**: do not study parents and grades here. Good grades and good wages go together, because both follow the same rank in schooling; that is an association, and nobody planted an effect of grades.
+  - **A quarter of the leavers come from each of the four programmes; in Denmark more than half come from stx.** A mean over all programmes must be weighted, or it is too low.
+  - 932 people in the full version who brought an upper secondary education from abroad (`HF_KILDE` 3 or 9 in `UDDA`) have no row, because no Danish school reported one.
+  - **Two scales.** 13 and 7 do not mix: `SKALA` changes for hf with the exams of 2007 and for the others with those of 2008, by the year the pupils started. In Denmark some have the other scale than their year (pupils under the old rules who finished in 2008, hf taken in single subjects); here nobody has.
+  - One row per person in `UDG`. In the real file a person can have several, from other educations too (health and social care, eux, bachelor projects, master's theses), which are not here. Code should sort and pick.
+  - Not verified: whether the real `KARAKTER_UDD` holds the bonus for extra subjects at level A. Here it does (the published means do). Statistics Denmark also keeps a result with the bonus under another name (`JUST_EKSAMENSRESULTAT_7SKALA`), which speaks against it, and the value set, which goes above 120, speaks for it.
+  - `UDGK`: no published number by subject was found that may be reused, so the means of the subjects say nothing and there is no test of them. The compulsory subjects are the law's; lines of study and optional subjects are typical combinations. `NIVEAU` is empty for hf on the 13-point scale.
+    Not here: the short internal exams of the introductory term from 2017 on, rows of the overall result and `INSTNR_BEVIS`, `GYM_FAG`, `COESA` and the columns `STUDYPROGRAM1` to `4`. In which year `Årskarakter ...` became `Afsluttende standpunktskarakter ...` in `TESTTYPE` is set by hand: 2020.
+  - A diploma of the three-year programmes has ten exams, and from 2020 one more for each subject at level A above four, as the ministry's guide says. Nobody with the 7-point scale has less than 2.0 before bonus and rounding.
+  - **Schools mean nothing**: every municipality has two for each level, Copenhagen too, and chance decides who goes where, so half of the brothers and sisters at one address go to different schools. Do not study schools, neighbours or siblings at school.
+  - The school numbers `HFINSTNR`, `ALMINSTNR`, `ERHINSTNR` at the end of `UDDA` and `INSTNR` are made up like `IGINSTNR`, and empty for educations finished before the first file: code that keeps real numbers finds nobody.
+- Courses for adults (`VEUV`).
+  - **A course changes nothing, and nothing leads to one**: no pay, job, benefits, education in `UDDA` or health. In Denmark people out of work and with short schooling take more courses. Whoever studies who takes courses, or what they bring, finds noise here.
+  - **`AFSLUTN`, how the course ended, is not here**, because no published number says how often each code occurs. Code that keeps passed courses does not stop in SAS: it takes the missing column as empty and finds that nobody passed (humlum2025 does so).
+  - Danish for foreigners (`UDD` 1301, 1302, 1303 and 3319) goes to immigrants only. Nobody immigrates to Datamark, so those who learn Danish here have lived in the country since before 2008, and in the youngest groups there are too few of them in later years.
+  - Use the level and the field of `UDD` (the education tables), not the number. Several numbers of one field are dealt out evenly, and a number can stand in years in which the education did not exist, because the list has no dates. Two are kept to their time: `1511` (SOF) from 2017 and `3319` (labour-market Danish) to June 2017.
+  - `AKOMFANG` is a number here (5000 is half a year). Statistics Denmark's page writes `05000` and says that the leading 0 must stay, so the real one may be text: bring it to a number first. A few educations have an extent of 1, a ten-thousandth of a year, because the published full-time equivalents round to nothing.
+  - Tests of `UDG`, `UDGK`, `VEUV` and the new columns of `UDDA`: `check_education_registers.py` (18 published numbers in `tests_education.csv`, bands fixed before the code; and 22 rules every row must keep) and `check_no_effect_courses.py` (nothing happens around a first course).
+    Every rule holds at both sizes, and all 264 numbers around a first course are inside the band. With 100,000 people 10 of the 18 published numbers are met: the means by region (a weak test) and three of the six by the parents' education. **Missed:** leavers whose father or mother has basic school only have a mean 0.9 to 1.0 too high (three of four), and the schooling of people on courses (21 per cent have basic school against 32 in Denmark).
+- The firms' trade, accounts and VAT returns (`UHDI`, `UH_VARER`, `FIRE`, `FIKS`, `MOMS`). Numbers here are those of the full version.
+  - **Trade has no effect.** A firm's imports and exports change nobody's pay or job, and world demand moves a firm's exports only through the national totals of its goods, never its wages. Inside a division, size and year the firms that export pay 0.6 per cent more than others (standard error 1.1). So a
+    study of trade and pay, with whatever instrument, has to find nothing here. `check_trade.py` looks at the firms that start to trade from three years before to three years after: pay, employees and turnover per employee stay inside a band fixed before the first build.
+  - **Few firms.** 481 to 512 firms import and 214 to 230 export in a year, 48 and 22 in the quick version, where trade is good for running code and for nothing else. One exporter has 16 per cent of the exports of 2015 and ten have 66. A firm that trades goes on until it closes, so starts are rare (55 between 2011 and 2019 with three years before and after) and stops nearly absent; in reality many firms trade in some years only.
+  - **Exports are too small**: 145 billion kroner in 17 years where the published averages give 169, imports 158 where they give 174, because no firm sells more abroad than its own turnover allows and `FIRM` has few very large firms. Before that, 13 per cent of the trade in 2015 is left out: Statistics Denmark gives it to no size of firm.
+    In the real files such trade has `STATISTIKKODE` `O` (estimates, SE number 12852150) or `I` (buyers without a VAT number, 09999981). Here it is always `A`.
+  - **Goods.** Without repair and installation (division 33), 94 per cent of what manufacturers export (2010, 2015 and 2021) are goods that their division of industry makes, 9 to 12 per cent of their class of four digits; exports of other goods are 2 to 3 per cent of the turnover of the firms with 10 employees or more (`check_trade_goods.py`, 13 bars fixed before the code, all reached).
+    Four of these bars follow from the rule. For clothes, shoes, oil and medicine Statistics Denmark keeps the kinds of goods secret, so there the split is a guess; in imports it is one too. Printers, who export little, still export other goods only. **So do firms of division 33**, which make no goods: they have a tenth of all exports of manufacturers, and with them 84 to 85 per cent fits.
+  - **Real files are longer.** One line a month for a firm, good and country is a valid form, but the real `UH_VARER` has two to eleven times as many, because it holds lines of declarations. Add up before you count or merge. The same goods and countries stay with a firm; a code that is abolished (2012, 2017, 2022) gives way to another good, not to its successor.
+  - `ENHEDSKODETEKST`, `LANDETEKST`, `VARETEKST` and the other variables of `UH_VARER` without published contents are not here. `ENHEDSKODE` is `0` for goods without a second unit and empty for the others, whose codes are not published.
+  - Goods bought (`KVV`, `KRHE`, `KENE`) are at least the goods a firm imports in `UHDI` and `UH_VARER`, and no more goods for resale are left (`HLUL`) than there were and were bought. Ports (522210) are not in `FIRE`, as in the real register.
+  - **`FIRE` says what `FIRM` says**, in thousands of kroner: `OMS` is `GF_OMS`, `XPO` is `GF_LGAGMV`, and so on. The real registers are made apart and differ. All accounts balance. In about one row in eight pay and result leave too little of the turnover (some are more than all of it, a flaw of `FIRM`), and other income (`ADR`) is raised until
+    they do: it adds up to 5 per cent of turnover, published 2 to 4. Do not study `ADR` or the firms where it is large.
+  - `FIRE` has 57,825 rows in 14 years, 4 to 15 per cent too many: Statistics Denmark leaves out firms below a limit it does not publish. 30 per cent of the rows are firms without employees; `FIRM` has only their turnover, and the rest is the published share of the smallest firms. Operating income per
+    person is too high: 27 to 36 per cent of the firms lie at or below the published median, because turnover per person in `FIRM` is too high.
+  - Of `FIRE`'s real 130 to 150 variables 58 are here. Dividends (`UDBY`) and the source of the accounts (`JKOD`) are not, because no share of them is published; the code of two papers stops on them. `KRHE`, `KVV`, `KENE`, `DLG` and `KOMKOD2007` end in 2016, as in the real register. A firm's first year has no opening stock of its own: it is the closing one.
+  - `FIKS` and `MOMS`: exports and imports are goods alone, because trade in services is not simulated; nobody files a joint return. Firms with up to 5 million kroner of sales report by half-year and those up to 50 million by quarter (to 2013 up to 1 and 15 million), as documented, and have the industry's months inside: **a month of a small firm is a formula, in the real files too**.
+    `EKSPORT_3LANDE` holds the exports of goods to countries outside the EU here. The real one is box C of the VAT return, which also has goods and services sold without VAT in Denmark and to the EU: do not take it for exports outside the EU.
+    That `EXPORTMV` and `IMPORT` of 2008 and 2009 are the trade outside the EU, next to `EXPORTEU` and `IMPORTEU`, is read from a paper's code. The unit of `MOMS` is taken from `FIKS`.
+  - All five are made from `FIRM`. In a build without the planted child penalty `FIRM` has other firms (that was so before), so these files differ too. With another pay and everything else the same, `UHDI` and `UH_VARER` do not change by a byte.
+  - Tests (`check_trade.py`, `tests_trade.csv`, bands fixed before the code): 5 of 25 pass. Firms that both import and export pass in all three years, and so does income per person in construction in 2010 and 2015. (Manufacturing in 2010 passed until the purchases had to be at least the imports; now 45.0 per cent lie at or below the median, and the band begins at 45.6.) Misses: rows of `UH_VARER` 23 to 36 per cent under those of the real files in the same form (the traders of no known size are not here), rows of `FIRE`
+    4 to 15 per cent over, firms in `FIKS` 11 to 17 per cent under, and income per person. In part 1 of the program every finished file is counted again from the CSV files, with other code, and everything holds.
+- Contributions to pensions, cars, and firms across the border (`INPI`, `DMRB`, `FORMBIL`, `FATI`, `IFATS`, `OFATS`). Numbers here are those of the full version.
+  - **The real `DMRB` holds every vehicle, of firms too: keep `KOERETOEJART` 1 and `EJERSEKTOR` `CPR` there.** Here that changes nothing, so a program written here does not show whether you forgot it. `E_GYLDIGTIL` (how an ownership that goes on is written is not documented) and
+    `STANDARDPRISDKK` (the price when new; none is published) are not here, and code that names them stops.
+  - **The split of `INPI` by kind of pension is made up.** No published number was found, so do not study which kind people pay into. The totals by sex, age group and year are published ones. `PRIPEN33` has neither a published number of people nor an amount; it is not in `QPRIPEN`, and 415 to 616 people a year have it and nothing else, so for all private saving add the two. From 2014 nobody pays into a kind of scheme they do not have in `PENSFORM`: who has no lifelong pension pays no more than the limits of the others.
+  - In 2010 and 2011 `ARBPEN11` repeats `ARBPEN11_2012` + `ARBPEN18` (and the same for `PRIPEN`): add up the old names or the new ones, never both.
+  - **An employer's contribution is a share of the wage, so the planted child penalty shows in it.** A private one follows no wage and no event of the year, `PRIPEN33` included: it is the same part of the year's limit for life. (Schemes in `PENSFORM` come with the first wages, and a private contribution waits four years after that; in 2014, the first file, it does not.)
+  - **2013 and 2014 are breaks.** In 2013 private contributors fall by 45 per cent, as published (lump-sum pensions lost their tax deduction). In 2014 `PENSFORM` begins, and from then on everybody here has a scheme there; some stop and others begin for that reason alone.
+    From 2014 2.1 per cent of the employers' contributors of the published table find no person with a wage and a scheme, most of them women of 35 to 64, and are missing. The file has 40,500 rows in 2014 where the real one, scaled down, has 43,900, because too many people have both kinds of contribution.
+  - The largest kind of a person's contribution is another one than the year before for 0.7 per cent at most ages and for 5.6 per cent at 65, because schemes of `PENSFORM` end at the five-year ages. A limit of the law is kept as if one could not pay in more; in real files people do.
+  - **Who has a car follows sex, age and the municipality in the first file, nothing else**: no partner, child, wage or job. So couples with children have too few cars (7,030 families against 8,715 in 2018) and single people too many (10,813 against 9,723), parents do not buy one at a birth, and who moves to Copenhagen keeps the car
+    (36 per cent of its families have one in 2018, published 27 in 2009). Do not study who has a car. People keep a car until the published share of their age group falls or the car is replaced; about a quarter of the cars change hands in a year.
+  - The value in `FORMBIL` is the owner's place in the published values of the age group, not the value of the car in `DMRB`: a new car does not raise it, **and a car does not lose value**: the same single car is worth no less a year later in 83 of 100 cases. A few cars are worth many millions (the largest in 2009 25 million kroner), and 20 families hold 3.6 per cent of the value of that year. Use the middle, not the mean.
+  - Only public and private limited companies are owned abroad (`JUR_VIRK_FORM` 60 and 80); partnerships, funds and branches, which can be in the real files, are not.
+  - **An owner abroad means nothing.** Foreign-owned firms pay between 4 per cent less and 4 per cent more than others of the same section and size, by the year; nothing happens in the year of a take-over (`check_foreign_firms.py`; 61 firms, so only large effects would show). In 2008 too few employees work in them (10 per cent, published 19), from 2015 about as many as published.
+    The number of firms jumps in 2015 because the real statistics changed. An owner's country does not follow the industry, and a firm once foreign-owned never comes back.
+  - **`OFATS` rests on one number**: "about 5,000" parents in Denmark, without a year. That makes 90 firms here, with 200 to 260 affiliates. One firm can decide an average: do not study their size. `DS_OMSDKK` and the two costs are not here.
+  - With 10,000 people 11 to 28 firms are foreign-owned and 9 have affiliates abroad: for running code only.
+  - Tests (`check_pensions_cars.py`, `check_foreign_firms.py`; tables `tests_pensions_cars.csv`, `tests_foreign_firms.csv`; bands fixed before the code). `INPI`: 110 of 216 cells and 5 of 18 totals pass. `DMRB`: none of 72, `FORMBIL`: none of 11 (2 to 7 per cent too few families); that the cars would miss was said beforehand.
+    `FATI` and `OFATS`: 54 of 57 pass, but the bands are wide, because a few large firms decide. Around a first car, a first private contribution, a first payment into `PRIPEN33` and a first birth, 198 numbers on pay, work, benefits, medicine, hospital, deaths, cars and contributions stay inside a band fixed beforehand.
+- What manufacturers sell and buy, research in firms, and the deduction for work in the home (`VARS`, `VARK`, `FUI`, `FUI_FORSK`, `INDSLUT`). Numbers here are those of the full version.
+  - **`VARS`: add up by firm, quarter and good first.** Here every firm is one unit (`FAG_NR`); a real firm can have several, and from 2021 probably a row for each kind of sale. The lines for services, resale and other turnover (`0000000011` to `0000000090`) are not here, because no page says which number is which, nor are
+    `VARETYPE`, `TJENESTE_TEKST`, `SAFLBNR` and `BRANCHE_HIST_START` (what a date there looks like is not documented). So the few firms of industries that make no goods, such as repair, are missing.
+  - A firm reports with 10 full-time employees in `FIRM` of the year before, as documented, or a turnover above 100 million kroner; in 2008 the employees are those of the year itself, because there is no file before it.
+  - A good that a firm exports it sells for at least its export, and in at least that quantity, but **only the largest of its exports are its own goods**: small ones, and goods its industry does not make, are bought and sold again and have no row in `VARS`. Of what the firms in `VARS` export in 2015, 74 per cent has a row there.
+    The goods in `VARS` and these other exports are together never more than the turnover; where they fill it, nothing is left for services or other goods sold at home. 7.6 per cent of the value in the files is of goods of which StatBank shows no sale in the year.
+  - Five firms hold half of the turnover, and which goods a firm sells or buys is drawn. **Do not study the assortment of firms.** Goods come and go: in 81 of 986 pairs of years a firm sells a good in the first and not in the second, because its code ended, it was not exported, nobody in Denmark sold it, or the exports took the room. That is no product dropped. The price per unit moves more than five times from one year to the next in 26 of 3,951 cases, mostly with the published figures of the trade statistics. `MAENGDE` is in the unit in which StatBank publishes; whether the real file has that unit or that of the questionnaire (often kilograms) is not verified.
+  - **`VARK` does not fit the imports: work out no purchases at home and no import shares of inputs.** Of the firm-years in `VARK` with imports of input goods, 50 of 277 import more of them than the firm buys of all goods and packaging, and single goods too are bought for less than their import. The accounts and the trade were drawn before `VARK`,
+    which has to add up to the accounts; read what is left over as goods bought to be sold again, which `VARK` leaves out. In 15 of 399 firm-years the goods are more than all purchases in `FIKS`, because `KRHE` in `FIRE` already is.
+  - `000100` in `VARK` (Ikke fordelte varer, goods not distributed) is a line of StatBank's table, 8 per cent of the raw materials and parts. It is no heading of the nomenclature, so a merge by the first four digits loses it.
+  - `VARK`: from 2017, when `KRHE` ends, purchases keep the firm's last share of `XVA`, from 2022 of turnover. In Denmark they rise in 2023 because Statistics Denmark checked the largest firms again; here they do not.
+  - **`FUI`, `FUI_FORSK`: use the weight and mind `-9999`.** It marks what was not asked (the suppliers in Denmark and abroad in 2015 to 2018, `K_ANDRE` from 2019): code that adds the columns up as they are gets nonsense, here as there. **One firm alone has 22 to 34 per cent of the money** and the largest eight together 83 to 92 per cent, so an average says nothing. A firm keeps on doing research as long as it is in the
+    frame and the published share does not fall. 13 of the real 80 to 170 columns on money and people and up to 15 on suppliers are here, nothing on innovation. That a firm without research has 0 and not a blank is not verified.
+    **Do not look for all large firms there.** Every firm with 100 full-time employees or 1 billion kroner is asked, but only in the industries of the frame: about half of the firms of that size in `FIRM` (33 of 63 in 2015: schools, homes for the old, hospitals, shops, hotels) are in others and never there. Statistics Denmark does not publish its list of industries; ours is set by hand.
+  - **`INDSLUT`: do not study who uses the deduction.** It has to fit into `LIGNFRDP`, whose other deductions follow earnings alone here, so 32 to 35 per cent of the people, most of them 65 or older, can never have it, and 3 to 8 per cent of the users are that old. The law asks for no earnings. Home owners have it more often because they were drawn so. The ceiling was 6,600 kroner in 2023 and 50,000 in 2021: Statistics
+    Denmark's page of the variable stops at 18,000. Of the real 25 columns two are here. The real file has 8 to 17 per cent more rows, children and people abroad.
+  - With 10,000 people 8 to 11 firms are in `VARS`, one or two in `VARK`, and 8 to 10 are asked about research: for running code only.
+  - Tests (`check_sales.py`, `check_research.py`, `check_deduction.py`, `check_no_effect_deduction.py`; bands fixed before the code). `VARS` and `VARK`: 25 of 27 pass; the bands are wide and the rows of 2015 were used to set the number of goods (set again on 29 December 2026, when a review had led to other firms and goods), so a pass says little. The money for research by industry: 6 of 12 pass, because the draw knows only sizes and four industries that lean to it: finance is too small in all three years, business services in 2015 and 2022, information in 2009.
+    Rows of `INDSLUT`: none of 6, as said beforehand. Around a first deduction 134 numbers on pay, work, benefits, medicine, hospital, deaths and births stay inside a band fixed beforehand, and 36 on pay, employees and turnover around a firm's first research (few firms, so only large effects would show).
+- People's bank accounts (`RAW_URTE_PERS`, `RAW_IRTE_PERS`). Numbers here are those of the full version.
+  - **Do not study interest rates, spreads or the return on deposits.** `IND` holds debt and interest that were drawn apart, and the accounts only split both. Interest over debt in 2015 has a median of 2.0 per cent, the middle half goes from 0.1 to 5.7, and one in twenty has more than 181. All interest over all debt is 3.27 per cent; 4.44 is published. `RNT_FOD_PCT` has the published
+    level but does not agree with interest over balance. Code on rates runs and finds noise.
+  - **That each row of a joint account has half the amount is our guess.** Statistics Denmark says only "the balance of the account". If the real rows hold the whole, a sum over people counts joint accounts twice there and not here: check it on the real files before you add up. How many couples have one is set by hand; 27 per cent of the people in `IND` have one for deposits and 7 per cent one for loans.
+  - **Do not study arrears, changes of bank or the opening of accounts.** The mark for arrears (`REST_MARK_KOD` 2) has the share of people who are behind on loans in a Eurostat survey, another concept, and follows nothing but having a bank loan of one's own with a balance or interest in an earlier year. Changes of bank are drawn.
+  - **A jump of a balance is not an event.** In `IND` 13 to 19 per cent of the bank debtors lose all their debt from one year to the next. The accounts do not close then: the balance goes to 0.
+  - **A loan of type 53 that opens or closes is mostly no home bought or sold.** It follows `LEJEV_EGEN_BOLIG` in `IND`, which goes on and off from year to year: of the people whose loan ends for that reason 94 per cent live at the same address as the year before and 40 per cent are still owners in `EJER`; of those who get one 91 per cent have not moved and 40 per cent were owners already.
+    Joint accounts end with the same column too, and when a couple parts or one of them dies: in 41 per cent of the cases the two still live together at the same address. Take homes from `EJER` and couples from `BEF`.
+  - **An account that is closed has a last row with the balance 0**, joint accounts too, unless its owner is no longer in `IND`. Years left (`REST_LB_AAR_ANT`) fall by one a year; after the last the loan is closed, six times in ten with money on it the year before, and a new one with another number follows at the same bank. That looks like a refinancing and is none.
+  - Interest on deposits is below 0 for 35 and 43 per cent of the accounts that have any in 2021 and 2022, and above 0 for the others; the sum is above 0 in both years.
+  - Everybody of 18 or more in `IND` has a loan account, used or not: 40 per cent of the people have one and no bank debt. So a row is no loan; look at the balance.
+  - All interest of people without debt on 31 December (`RENTUDIO`) is on a loan from a company that is no bank, with the balance 0 and no branch: 14 per cent of the people in 2015. In the real `IND` it is "other interest", so learn nothing from this link.
+  - **No bank is in `FIRM`**: its four banks have one employee between them. A join of `OP_SE_NR` with `FIRM` finds nobody, and a program that groups lenders by the firm found (faccini2026) puts them all into one. For the 15 smallest banks `OP_SE_NR` is the centre that sends their data and `IBERT_SE_NR` the bank.
+  - `KTOTYPE_KOD` of the deposits has one value (13) to 2018. The other documented codes do not occur, and neither do the owner codes 1, 2, 5 and U. The real files have far more rows in some years (25 million loans in 2013, 39 in 2017, 14 in 2020), for reasons Statistics Denmark does not give; that is not copied. Accounts of firms (`RAW_URTE_VIRK`, `RAW_IRTE_VIRK`) are not here.
+  - `KTOTYPE_KOD` and `REST_MARK_KOD` are text, as two papers have them and a third does not. The form of `BANKRGIST_NR`, `KTO_NR` and `REGISTMP` in the real files is not verified; here a missing branch is blank, in one project it was `08386677`.
+  - Tests (`check_bank_accounts.py`, `check_no_effect_accounts.py`; table `tests_bank_accounts.csv`; bands fixed before the code). Interest over balances: 0 of 9 pass, and none was expected to. Around a first year in arrears, a new bank and a joint account 391 numbers on pay, work, benefits, medicine, hospital, debt, deaths and births stay inside a band fixed beforehand; 14 more, on debt before arrears, cannot differ by the way the people are compared.
 - `FTBARN` has 5 of the real 34 variables and `IEPE` 3 of 6. The numbers here are those of the full version.
   - Who has a row is set by hand (STYLISED): everyone with a mother or a father in `BEF`, 111,758 of 117,778 people. That the real file asks for a link to a parent is
     known only of the older database that ended in 2012. Everybody of Danish origin has a mother here, however old (53,398 rows are of people born before
@@ -885,7 +1477,7 @@ script reached its end (`loop/DYNAMIC.md`).
 
 ## Known errors
 
-Most were found after 1.0.0 was published. They are still here, because 1.1 changes no older value. Worst first. The first twelve give wrong answers without any error message.
+Most were found after 1.0.0 was published. They are still here, because neither 1.1 nor 1.2 changes an older value. Worst first. The first twelve give wrong answers without any error message.
 The counts are of the version with 100,000 people; a row is one person in one year unless said otherwise. The 10,000 version comes from the same code and was not counted.
 
 1. Siblings are born too close together: 7,455 of 59,938 pairs are 2 to 200 days apart. Birth spacing, twins and sibling comparisons fail.
@@ -917,6 +1509,16 @@ for and does not find (`sandbox/loop/gaps.csv`), where the variable is in Statis
 
 ## Versions
 
+- 1.2.0: more registers, and one key. Health: the patient register, 55 files for 2008 to 2018 (`LPR_ADM`, `LPR_DIAG`, `LPR_BES`, `SYIN`, `SYHB`) with the key from diagnosis codes to groups, `diag99_icd10.csv`;
+  the health insurance register, 18 files (`SSSY`), 27.5 million rows, in a zip of its own; `PSYK_ADM2019`, `PSYK_DIAG2019` and `PSYK_PERS2019`; `MFR2008` to `MFR2018` and `MFR_NYFOEDTE2025`.
+  Homes: `ADRESSE_ID` at the end of `BEF`, `BEFADR`, `BEFBOP`, `FLYT` and `BOL200812`; the owners: `EJER` and `EJVK` (16 files each), `EJSA2024`, `FORMEJER` and `FORMAND` (18 files each). Families and children: `FAIK` (18 files), `FTDB2012`, `DAGI2008` to `DAGI2014` and `BUA2015`.
+  Education: `UDG202609`, `UDGK202609`, `VEUV2025`, and `HFINSTNR`, `ALMINSTNR` and `ERHINSTNR` at the end of `UDDA`. Jobs and pay: `LONN2009` to `LONN2024`, `LON2008` to `LON2010`, `FIDA2008` to `FIDA2024` and `DREAM202512`, in a zip of their own (`earnings`).
+  Firms, in a zip of their own (`trade`): foreign trade in goods (`UHDI`, `UH_VARER`), accounts (`FIRE`), purchases and sales in the VAT returns (`FIKS`, `MOMS`), firms owned abroad and with affiliates abroad (`FATI`, `IFATS`, `OFATS`), manufacturers' goods (`VARS`, `VARK`, 17 files each) and the survey of research (`FUI2008`, `FUI_FORSK2009` to `FUI_FORSK2024`). Contributions to pensions (`INPI`) and cars (`DMRB`, `FORMBIL`).
+  The tax deduction for work in the home (`INDSLUT2011` to `INDSLUT2025`), with the income. People's bank accounts (`RAW_URTE_PERS200812` to `RAW_URTE_PERS202512`, `RAW_IRTE_PERS200812` to `RAW_IRTE_PERS202512`), 6.0 million rows, in a zip of their own (`bank-accounts`).
+  Crime: victims (`KROF`), and arrests, custody and prison terms (`KRIN`), 18 files each.
+  Columns with one value ("Where it does not"), 29 in 17 registers. Two of these registers are older: `SIG_INRMARK` at the end of `KRSI`, `OMFANG` and, in 2008, `DSPSUM` at the end of `IND`.
+  **Every other CSV file is the same byte for byte**, `BEF`, `UDDA`, `IND` and `KRSI` once their new last columns are cut off; only `variables.csv` (1,322 more lines, 670 of them the months of `DREAM`) and `README.md` differ. The Stata files have a new data label.
+  And no data, but a tool: programs that write the files under the names older code opens ("Files under older names").
 - 1.1.0: three more registers: `DODSAASG` (causes of death, one file, deaths of 2008 to 2022),
   `FTBARN` (children and their parents) and `IEPE` (origin), one file each, copied from `BEF`.
   Ten job variables at the end of three registers: `ANSAAR` and `ATP_BELOEB` (`IDAN`); `ERHVER`, `ERHVER79`, `ATPXX`, `LEDIGHED_BRUTTO`,
@@ -1010,13 +1612,30 @@ python3 sandbox/fetch_cancer.py <dir>  # the cancer register's documentation and
 python3 sandbox/fetch_grades.py        # the school grades: value sets and published means
 python3 sandbox/fetch_pensions.py      # pension wealth: value sets, the rules for the amounts and the published tables
 python3 sandbox/fetch_deaths.py <dir>  # causes of death: published tables, the groups and the codes (needs openpyxl, xlrd and pdftotext; it says which files <dir> has to hold)
+python3 sandbox/fetch_patients.py      # the patient register: published patients, admissions, bed days and visits by diagnosis, the codes and the key to the groups (pdftotext checks the key)
+python3 sandbox/fetch_sssy.py          # the health insurance register: published people, contacts and expenses, codes, dental services and practices (needs openpyxl)
+python3 sandbox/fetch_homes.py         # the homes: published dwellings, who owns them, rooms, years of construction, co-operative homes; reads the pages with the codes
+python3 sandbox/fetch_owners.py        # owners: price index, kinds of transfer, valuations, co-operative homes; reads the pages with the rules
+python3 sandbox/fetch_families.py      # families and children: published day care, children placed in care, the groups of the education codes; reads the pages with the rules
+python3 sandbox/fetch_psychiatry.py    # psychiatry: published patients, stays, visits and diagnoses (needs openpyxl and pdftotext)
+python3 sandbox/fetch_births.py        # births: published weights and lengths; compares the typed numbers with their sources (needs pdftotext)
+python3 sandbox/fetch_pay.py           # the pay statistics: published parts of the pay, forms of pay and absence
+python3 sandbox/fetch_leavers.py       # the grades of upper secondary school: published averages, value sets, and the list of laws and orders
+python3 sandbox/fetch_courses.py       # courses for adults: published participants by education, sex and age
+python3 sandbox/fetch_trade.py <dir>   # foreign trade by firm, good and country (StatBank; 440 MB, kept in <dir>; pdftotext checks the key to the kinds of goods)
+python3 sandbox/fetch_victims_prison.py   # victims, arrests and custody: published numbers, the nine-digit offences and the places; reads the pages with the rules
+python3 sandbox/fetch_accounts.py      # accounts by industry, months of the VAT returns, energy and rent, goods for resale
+python3 sandbox/fetch_sales.py         # manufacturers' goods: published sales and purchases by good, units, quarters (needs openpyxl; after fetch_trade.py and fetch_accounts.py)
+python3 sandbox/fetch_research.py      # research in firms: published money, suppliers and people by size of firm
+python3 sandbox/fetch_deduction.py     # the deduction for work in the home: its sum and, from the law, its ceiling
+python3 sandbox/fetch_bank_accounts.py # people's bank accounts: sizes of the banks, rates, loans for house purchase, people behind on loans
 python3 sandbox/fetch_experience.py    # the job variables of 1.1: published tables of experience, ATP and hiring years
 python3 sandbox/fetch_income_parts.py  # the income variables of 1.1: published benefits, pensions, interest rates and deductions, and the rates of law
 python3 sandbox/fetch_education.py     # the education register, for the education tables; other bytes every day, so check_education.py's row counts change with it
 ```
 
-**Datamark 1.1** (100,000 people, the child penalty planted; it took 15 minutes and 5.1 GiB of memory on the machine
-where it was measured):
+**Datamark 1.2** (100,000 people, the child penalty planted; 1.0 took 15 minutes and 5.1 GiB of memory on the machine
+where it was measured, 1.2 an hour to an hour and a half and 6 GiB with other programs running):
 
 ```
 python3 sandbox/generate.py                        # sandbox/out/, data/sandbox.json
@@ -1038,7 +1657,7 @@ The Stata files and the downloads (pandas needed):
 ```
 python3 sandbox/export_stata.py                    # sandbox/out_stata/
 DATAMARK_N=10000 python3 sandbox/export_stata.py   # sandbox/out_stata-10k/
-U=https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.1.0
+U=https://github.com/Zhurt0/beautiful-danish-data/releases/download/v1.2.0
 C=<the commit the files were built at; it is "commit" in the release's manifest.json>
 python3 sandbox/package.py sandbox/out sandbox/out_stata <empty folder> --all --base-url $U --commit $C
 python3 sandbox/package.py sandbox/out-10k sandbox/out_stata-10k <the same folder> --meta data/sandbox-10k.json --all --add --base-url $U --commit $C
@@ -1054,11 +1673,38 @@ python3 sandbox/check_older_names.py sandbox/out
 python3 sandbox/education_tables.py all <empty folder>
 python3 sandbox/check_education.py <that folder> sandbox/out sandbox/out-10k               # check_education.do and .R: the merges in Stata and R
 Rscript sandbox/check_stack.R sandbox/tools sandbox/out_stata sandbox/out                  # check_stack.do: the same in Stata, called inside Stata
+python3 sandbox/check_trade.py sandbox/out                                                 # the firms' trade, accounts and VAT returns: every file counted again, the tests, and that trade means nothing for pay
+python3 sandbox/check_trade_goods.py sandbox/out                                           # do manufacturers export the goods of their own industry?
+python3 sandbox/check_sources.py sandbox/out                                               # secret figures in the JSON files against StatBank (network), and the years of the service codes of SSSY
+python3 sandbox/check_pensions_cars.py sandbox/out                                         # contributions, cars and their values: the same, and that nothing happens around a first car, a first private contribution or a first birth
+python3 sandbox/check_foreign_firms.py sandbox/out                                         # firms across the border: the same, and that a foreign owner means nothing
+python3 sandbox/check_sales.py sandbox/out                                                 # what manufacturers sell and buy: against the trade and the accounts, and the tests
+python3 sandbox/check_research.py sandbox/out                                              # the survey of research: against the published numbers, and that research means nothing
+python3 sandbox/check_deduction.py sandbox/out                                             # the deduction for work in the home; check_no_effect_deduction.py: nothing happens around a first one
+python3 sandbox/check_bank_accounts.py sandbox/out                                         # people's bank accounts against IND, row by row; check_no_effect_accounts.py: nothing happens around arrears, a new bank or a joint account
+python3 sandbox/check_agreement.py sandbox/out                                             # do the registers of 1.2 agree on people, homes, families, children, firms and days?
+python3 sandbox/check_reviewed.py sandbox/out                                              # 33 rules on the finished rows that reviews found broken in a first version of 1.2
+python3 sandbox/check_crime.py sandbox/out                                                 # victims, arrests, custody and prison: every row read again, and the tests; check_no_effect_crime.py: nothing happens around them
+Rscript sandbox/check_uhdi.R sandbox/tools sandbox/out_stata sandbox/out <work>             # after tools/uhdi_from_uh_varer.do inside Stata, with 2008 2021 stack
 ```
 
-The page needs four things from these builds, and `build.py` stops if they are not of one version:
+The older names come from one table, `tools/old_names_spec.py`. A new register adds its lines there; then write the programs again and check them on the
+10,000 build (the folder of the work files needs about 1 GB; the education tables are those of `education_tables.py`):
+
+```
+python3 sandbox/tools/make_old_names.py
+do sandbox/check_old_names.do sandbox/tools sandbox/out_stata-10k <education>/stata <work>  # inside Stata: makes every file in every shape
+python3 sandbox/check_old_names.py sandbox/out-10k <work> <education>/csv
+Rscript sandbox/check_old_names.R sandbox/tools sandbox/out_stata-10k <education>/stata <work>
+python3 sandbox/check_old_names_sas.py sandbox/out-10k <work> <education>/csv
+```
+
+The pages need five things from these builds:
 `data/sandbox.json` (after `export_stata.py`), a copy of the manifest (`python3 sandbox/package.py --page-copy <folder>/manifest.json`
-writes `data/datamark-manifest.json`), the check of the spread over Denmark (`geo_check.py --release` writes
-`geo_release.json`), and the four figures (`loop/benchmarks/run.py --published`, then `loop/benchmarks/figures.py`).
+writes `data/datamark-manifest-<version>.json`), the check of the spread over Denmark (`geo_check.py --release` writes
+`geo_release.json`), the four figures (`loop/benchmarks/run.py --published`, then `loop/benchmarks/figures.py`), and the count of
+passed tests (`python3 sandbox/release_counts.py <logs of the check programs> --loads ...` writes `data/datamark-checks.json`).
+`DM_OUT` in `build.py` names the version that can be downloaded: it is the one line to change on the day of a release. Until then the pages
+describe the new version, say that it is not released, and link to the files of the old one; after it `build.py` stops if the five are not of one version.
 
 Python 3.12 or later. `generate.py` needs only the standard library; the same seed gives the same files.
