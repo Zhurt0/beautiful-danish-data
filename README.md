@@ -7,7 +7,7 @@ Live site: https://zhurt0.github.io/beautiful-danish-data/
 Ten pages, each also in Chinese under `zh/`. The header shows five and puts the rest under "More":
 
 1. **Summary** (`index.html`): a short front page with the headline figures and a three-tab preview drawn from the data at build time.
-1. **Papers** (`papers.html`): one-paragraph summaries of the papers, grouped by journal, with a search box and the note on how papers were selected.
+1. **Papers** (`papers.html`): one-paragraph summaries of the papers, grouped by journal, with a search box and the note on how papers were selected. `packages/` has one page for each of 150 replication packages: which registers its code reads, how the sample is made, and what is estimated (AI-written notes, in English and Chinese; the code itself stays in the official packages).
 1. **Life course** (`lifecycle.html`): themes and life course in one page. A figure walks down a road from birth to old age; each stop lists what the registers record at that age and the papers on the matching themes. The stops are defined in `STAGES` in `build.py`.
 1. **Data & samples** (`samples.html`): one sortable table with each paper's data period, sample size, level and datasets.
 1. **Variables** (`variables.html`): every variable definition taken from the papers, grouped by what it measures, followed by the Statistics Denmark registers and their variables. The same content is written to `files/beautiful-danish-data-variables.xlsx` at build time.

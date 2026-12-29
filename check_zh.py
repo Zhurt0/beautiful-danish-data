@@ -32,7 +32,7 @@ for page in [ROOT / "definitions.html"] + sorted(ROOT.glob("datamark/[!.]*.html"
         less.subtract(Counter(re.findall(r"<(\w+)", zh)))
         wrong += [f"{n} more <{t}> in English" for t, n in less.items() if n]
         wrong += [f"not translated: {x[:120]}" for _, attr, t in LEAF.findall(zh) if 'lang="da"' not in attr and 'translate="no"' not in attr and (x := english(t))]
-    values = lambda s, name: Counter(x.replace("../../", "../") for x in re.findall(rf'\b{name}="([^"]+)"', s) if not re.search(r"\.\./(zh/)?datamark/", x))   # not the switch of language
+    values = lambda s, name: Counter(re.sub(r"^(?:\.\./)*(packages/.*?)(?:#zh)?$", r"\1", x.replace("../../", "../")) for x in re.findall(rf'\b{name}="([^"]+)"', s) if not re.search(r"\.\./(zh/)?datamark/", x))   # not the switch of language
     links, ids = ([values(s, name) for s in (en, zh)] for name in ("href", "id"))
     wrong += [f"only in one language: {x}" for a, b in (links, ids) for x in (a - b) + (b - a)]
     bad += len(wrong)
