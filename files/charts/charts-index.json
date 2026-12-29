@@ -2,7 +2,7 @@
  "name": "Chart templates for Danish register data",
  "made": "2026-12-29",
  "read_first": "SKILL.md",
- "page": "https://zhurt0.github.io/beautiful-danish-data/datamark/charts.html",
+ "page": "https://zhurt0.github.io/figure-out/",
  "base_url": "https://zhurt0.github.io/beautiful-danish-data/files/charts/",
  "paths": "All file names are relative to base_url, the folder of this index. Every do-file needs do/_style.do beside it. datamark-charts.zip holds the index, the skill and all do-files, without the pictures. Unpacked, the do-files are in datamark-charts/do: go there with cd.",
  "tested": {

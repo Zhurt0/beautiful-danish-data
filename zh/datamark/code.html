@@ -16,7 +16,7 @@
     <meta property="og:title" content="与真实代码对照 | Datamark">
     <meta property="og:description" content="Datamark 与已发表论文的代码对照：论文用到哪些登记库和变量，哪些能运行、哪些还不能，以及沙盒目前做不到的事。">
     <meta property="og:url" content="https://zhurt0.github.io/beautiful-danish-data/zh/datamark/code.html">
-    <link rel="stylesheet" href="../../css/styles.css?v=c259f3aa">
+    <link rel="stylesheet" href="../../css/styles.css?v=2110fb3e">
 </head>
 <body class="dm">
     <header class="dm-head">
@@ -28,7 +28,7 @@
             <div class="head-right">
                 <p class="lang-switch"><a href="../../datamark/code.html" lang="en" hreflang="en">EN</a><span class="cur">中文</span></p>
                 <nav aria-label="页面">
-                    <ul><li><a href="./">概览</a></li><li><a href="download.html">下载</a></li><li><a href="files.html">登记数据</a></li><li><a href="charts.html">图表</a></li><li><a href="review.html">上传前检查</a></li><li><a href="code.html" class="active">真实代码</a></li><li><a href="teaching.html">教学</a></li><li class="dm-out"><a href="../index.html">Beautiful Danish Data</a></li></ul>
+                    <ul><li><a href="./">概览</a></li><li><a href="download.html">下载</a></li><li><a href="files.html">登记数据</a></li><li><a href="https://zhurt0.github.io/figure-out/zh/">图表</a></li><li><a href="review.html">上传前检查</a></li><li><a href="code.html" class="active">真实代码</a></li><li><a href="teaching.html">教学</a></li><li class="dm-out"><a href="../index.html">Beautiful Danish Data</a></li></ul>
                 </nav>
             </div>
         </div>
@@ -60,6 +60,7 @@
             <dl class="stats sb-stats sb-code"><div><dt>核对的论文</dt><dd>5</dd></div><div><dt>可运行的登记数据语句</dt><dd>50–96%</dd></div><div><dt>能算出的派生变量</dt><dd>58 / 137</dd></div><div><dt>会触发的条件</dt><dd>166 / 395</dd></div></dl>
             <p class="blurb">1.2 版只重新统计了第一步，即代码所需的文件和列是否存在：78 篇论文的代码中，有 1,776 条语句读取 2008 年或以后的数据，其中 460 条用现在的名称就能找到所需的全部内容。加上处理旧名称的新程序写出的文件，则有 679 条，但其中许多旧名称是推测的。目前还没有一个脚本能跑到底。最常见的第一个卡点是 2008 年以前的文件，或者用旧名字的变量。接下来的版本会补上这些缺口。</p>
             <p class="note">对代码的解读并不完美：抽查 101 条，94 条正确，代码里的清洗步骤约有五分之一没有读到。<a href="https://github.com/Zhurt0/beautiful-danish-data/blob/main/sandbox/loop/PHASE1.md" target="_blank" rel="noopener">完整报告</a>（英文）里有各项表格，以及四个这样的设计在 0.6 版上的结果（用其他种子生成的 20 个 10,000 人人口的平均）。</p>
+            <p class="blurb">画图可用这 <a href="../../files/charts/datamark-charts.zip" download>17 个 Stata 图表模板</a>，它们直接从登记文件开始。如果已经有估计结果，<a href="https://zhurt0.github.io/figure-out/zh/">Figure Out</a> 有美国经济学会全部 60 张精选图表的代码。</p>
         </div>
     </section>
     <section class="section" id="limits">

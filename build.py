@@ -11,7 +11,6 @@ import importlib.util
 import re
 import json
 import math
-import struct
 import urllib.parse
 from pathlib import Path
 
@@ -168,8 +167,9 @@ def nav(active):
 # In this file its pages keep the names sandbox.html and teaching.html, and every link is written as if all pages lay side
 # by side; place() turns the links into the real ones when a page is written. The old addresses redirect (REDIRECTS).
 DM_DIR = "datamark"
-DM_PAGES = {"sandbox.html": "index.html", "download.html": "download.html", "files.html": "files.html", "code.html": "code.html", "charts.html": "charts.html", "review.html": "review.html", "teaching.html": "teaching.html"}
-DM_NAV = [("sandbox.html", "Overview"), ("download.html", "Download"), ("files.html", "Registers"), ("charts.html", "Charts"), ("review.html", "Pre-upload check"), ("code.html", "Real code"), ("teaching.html", "Teaching")]
+FIGURES = "https://zhurt0.github.io/figure-out/"      # the charts have a site of their own, Figure Out
+DM_PAGES = {"sandbox.html": "index.html", "download.html": "download.html", "files.html": "files.html", "code.html": "code.html", "review.html": "review.html", "teaching.html": "teaching.html"}
+DM_NAV = [("sandbox.html", "Overview"), ("download.html", "Download"), ("files.html", "Registers"), (FIGURES, "Charts"), ("review.html", "Pre-upload check"), ("code.html", "Real code"), ("teaching.html", "Teaching")]
 
 
 def dm_nav(active):
@@ -1318,288 +1318,6 @@ DV_JS = """    <script>
         });
         list('.lang-switch a').forEach(function (a) { a.addEventListener('click', function () { a.href = a.href.split('#')[0] + location.hash; }); });
         if (box.value) run();
-        go();
-    })();
-    </script>
-"""
-
-
-# ---------- Charts: which form fits, and a Stata template for each ----------
-# files/charts/ holds what people and agents take away: charts-index.json (every type in English, with settings and the
-# featured charts), SKILL.md, the do-files and their pictures. data/charts.json has the chooser and the Chinese texts.
-CH_PAGE, CH_DIR = "charts.html", "files/charts/"
-_CH = ROOT / "data" / "charts.json"
-CHARTS = json.loads(_CH.read_text()) if _CH.exists() else None
-CH_INDEX = json.loads((ROOT / CH_DIR / "charts-index.json").read_text()) if CHARTS else None
-CH_READ = date(2026, 12, 28)      # the day the yearly lists were read in a browser
-CH_JOURNAL = {"American Economic Review": "AER", "American Economic Review: Insights": "AER: Insights", "American Economic Journal: Applied Economics": "AEJ: Applied",
-              "American Economic Journal: Economic Policy": "AEJ: Economic Policy", "American Economic Journal: Macroeconomics": "AEJ: Macro",
-              "American Economic Journal: Microeconomics": "AEJ: Micro", "Journal of Economic Perspectives": "JEP", "Journal of Economic Literature": "JEL", "AEA Papers and Proceedings": "AEA P&P"}
-
-
-def ch_glyphs():
-    """One small drawing per chart type, as symbols: f a dot, a the line that matters, d a dashed reference line, b a pale area.
-    The looks are attributes, because a rule of the stylesheet that names a parent does not reach a drawing shown with <use>."""
-    looks = {"f": 'fill="#4967AA" stroke="none"', "a": 'stroke="#4967AA" stroke-width="2"', "d": 'stroke-dasharray="3 3" stroke-width="1.2"', "b": 'fill="#C9E0F5" stroke="none"'}
-    dot = lambda *ps: "".join(f'<circle class="f" cx="{x}" cy="{y}" r="2.2"/>' for x, y in ps)
-    line = lambda pts, c="": f'<polyline class="{c}" points="{pts}"/>' if c else f'<polyline points="{pts}"/>'
-    bars = lambda *bs: "".join(f'<path d="M{x} {a}V{b}"/>' for x, a, b in bs)
-    G = {
-        "event_study": line("26 3 26 33", "d") + bars((8, 7, 15), (18, 6, 14), (34, 19, 29), (43, 17, 27), (51, 13, 23)) + dot((8, 11), (18, 10), (34, 24), (43, 22), (51, 18)),
-        "event_lines": line("24 3 24 33", "d") + line("4 14 23 12 30 27 40 20 52 17") + line("4 11 23 12 30 15 40 10 52 6", "a"),
-        "effect_path": '<path class="b" d="M4 24 20 17 36 10 52 3V15L36 19 20 25 4 32Z"/>' + line("4 28 20 21 36 14 52 9", "a"),
-        "series_shock": line("29 3 29 33", "d") + line("4 25 27 22", "a") + line("31 12 52 8", "a") + dot((8, 27), (17, 21), (37, 13), (46, 7)),
-        "synthetic": line("30 3 30 33", "d") + line("4 28 14 24 30 18 40 9 52 5", "a") + line("4 28 14 24 30 18 40 16 52 13", "d"),
-        "series_trend": line("4 9 16 11 28 7 40 9 52 5", "a") + line("4 20 16 18 28 21 40 18 52 19") + line("4 28 16 30 28 28 40 31 52 30"),
-        "stacked_area": '<path class="b" d="M4 18 20 14 36 18 52 9V32H4Z"/><path d="M4 9 20 6 36 10 52 4M4 18 20 14 36 18 52 9M4 32H52"/>',
-        "rd": line("28 3 28 33", "d") + line("4 28 27 23", "a") + line("29 13 52 7", "a") + dot((9, 29), (18, 23), (37, 13), (46, 7)),
-        "threshold_density": line("30 3 30 33", "d") + line("5 31 14 23 22 12 29 7", "a") + line("31 17 38 21 46 28 52 31", "a"),
-        "binscatter": line("4 29 52 7", "a") + dot((8, 26), (18, 24), (28, 17), (38, 15), (48, 8)),
-        "dose_profile": line("6 28 21 22 36 15 50 8", "a") + line("6 29 21 28 36 25 50 24") + dot((6, 28), (21, 22), (36, 15), (50, 8)),
-        "bars": '<path class="b" d="M6 32V20h8V32ZM30 32V14h8V32Z"/><path d="M16 32V12h8V32M40 32V6h8V32M3 32H53"/>',
-        "coef_groups": line("3 7 53 7", "d") + bars((9, 11, 21), (22, 15, 25), (35, 19, 31), (48, 13, 23)) + dot((9, 16), (22, 20), (35, 25), (48, 18)),
-        "quantile": '<path class="b" d="M4 7 20 10 36 14 52 21V32L36 23 20 19 4 17Z"/>' + line("4 12 20 14 36 18 52 27", "a") + line("4 4 52 4", "d"),
-        "cdf": line("4 32 12 32 12 24 20 24 20 14 28 14 28 7 38 7 38 4 52 4", "a") + line("4 32 20 32 20 27 29 27 29 18 38 18 38 10 46 10 46 4 52 4", "d"),
-        "raincloud": '<path class="b" d="M6 15C18 15 20 3 28 3S38 15 50 15Z"/><path d="M18 19H38V25H18ZM28 19V25"/>' + dot((13, 31), (23, 31), (29, 31), (36, 31), (46, 31)),
-        "labelled_scatter": dot((14, 25), (27, 13), (41, 18)) + '<path d="M18 25H28M31 13H44M45 18H53"/><circle cx="20" cy="17" r="1.4"/><circle cx="35" cy="27" r="1.4"/><circle cx="9" cy="12" r="1.4"/>',
-        "map": '<path class="b" d="M12 5 28 8 30 20 18 31 7 22Z"/><path d="M12 5 28 8 30 20 18 31 7 22ZM28 8 45 4 50 19 38 28 30 20"/>',
-    }
-    draw = lambda v: re.sub(r'class="(\w)"', lambda m: looks[m.group(1)], v)
-    return '<svg class="ch-defs" aria-hidden="true" width="0" height="0">' + "".join(f'<symbol id="g-{k}" viewBox="0 0 56 36">{draw(v)}</symbol>' for k, v in G.items()) + "</svg>"
-
-
-def ch_zip():
-    """All do-files with the index and the skill, as one folder; the same input gives the same bytes."""
-    import zipfile
-    names = ["SKILL.md", "charts-index.json", "do/_style.do"] + [t["do_file"] for t in CH_INDEX["types"] if t["template"]]
-    with zipfile.ZipFile(ROOT / CH_DIR / "datamark-charts.zip", "w", zipfile.ZIP_DEFLATED) as z:
-        for n in names:
-            z.writestr(zipfile.ZipInfo("datamark-charts/" + n, (2026, 1, 1, 0, 0, 0)), (ROOT / CH_DIR / n).read_bytes(), zipfile.ZIP_DEFLATED)
-
-
-def build_charts(zh=False):
-    L = "zh" if zh else "en"
-    T = lambda en, cn: cn if zh else en
-    types = {t["slug"]: t for t in CH_INDEX["types"]}
-    n_feat, n_tpl = sum(len(t["featured_examples"]) for t in types.values()), sum(t["template"] for t in types.values())
-    y0, y1 = (f(x["list_year"] for t in types.values() for x in t["featured_examples"]) for f in (min, max))
-    name = lambda s: CHARTS["types_zh"][s]["name"] if zh else types[s]["name"]
-    colon, stop, semi = T(": ", "："), T(".", "。"), T("; ", "；")
-    keep = ' translate="no"'
-    out_link = lambda url, text, attr="": f'<a href="{e(url)}" target="_blank" rel="noopener"{attr}>{text}</a>'
-
-    def ref(x):
-        """The full reference, with the DOI as a link."""
-        return f'<span translate="no">{e(x["citation"])}</span> {out_link(x["doi"], e(x["doi"].removeprefix("https://")), keep)}'
-
-    def sources(x):
-        packs = x["replication_package"]
-        links = [out_link(x["aea_page"], T("chart at the AEA", "AEA 图表页"))] + [out_link(u, T("replication package", "复现包") + (f" {i}" if len(packs) > 1 else "")) for i, u in enumerate(packs, 1)]
-        return " &middot; ".join(links)
-
-    def code(slug):
-        """The do-file as text, with the block of lines to change shaded."""
-        src = (ROOT / CH_DIR / types[slug]["do_file"]).read_text()
-        m = re.search(r"^\* =+ CHANGE THESE LINES =+\n(.*?)^\* =+\n", src, re.S | re.M)
-        for g in types[slug]["globals_to_change"]:
-            assert re.search(rf"^global {g['name']}\s", m.group(1), re.M), (slug, g["name"])
-        return e(src[:m.start()]) + f'<span class="ch-set">{e(m.group(0))}</span>' + e(src[m.end():].rstrip("\n"))
-
-    def card(slug, show):
-        t, z = types[slug], CHARTS["types_zh"][slug]
-        val = {g["name"]: g["example"] for g in t["globals_to_change"]}
-        fill = lambda s: re.sub(r"\$(\w+)", lambda m: val[m.group(1)], s)
-        tx = lambda en, cn: e(fill(z[cn] if zh else t[en]))
-        feat = t["featured_examples"]
-        n = len(feat)
-        out = f"""                <details class="ch" id="{slug}">
-                    <summary><svg class="ch-g" aria-hidden="true"><use href="#g-{slug}"/></svg><span class="ch-q">{e(show[L])}</span><span class="ch-t">{e(name(slug))}</span><span class="ch-n">{T(f"{n} featured", f"上榜 {n} 张")}</span></summary>
-                    <div class="ch-body">
-"""
-        when = f"""                            <h4>{T("Use it when", "适合")}</h4><p>{tx("use_when", "use")}</p>
-                            <h4>{T("Not when", "不适合")}</h4><p>{tx("do_not_use_when", "no")}</p>
-"""
-        tips = f'<h4>{T("What makes the form work", "这种图好在哪里、怎么画清楚")}</h4><ul>{"".join(f"<li>{e(x)}</li>" for x in (z["tips"] if zh else t["design_advice"]))}</ul>'
-        if t["template"]:
-            w, h = struct.unpack(">II", (ROOT / CH_DIR / t["picture"]).read_bytes()[16:24])
-            can = "" if t["datamark_can_show"] == "Form only. The shape is no finding." else " " + tx("datamark_can_show", "can")
-            opts = tx("optional_user_commands", "options")
-            opts = "" if opts == "None needed." else opts.removeprefix("None needed. ").removeprefix("User commands that do parts of this: ").removeprefix("能完成其中一部分的用户命令：")
-            do = t["do_file"].split("/")[-1]
-            c = t["colours_as_in"]
-            hue = T(f"Colours as in {c['figure']} of: ", f"配色取自下文的 {c['figure']}：") + ref(c) + " &middot; " + out_link(c["aea_page"], T("chart at the AEA", "AEA 图表页")) + stop
-            out += f"""                        <div class="ch-top">
-                        <figure><a class="ch-big" href="{CH_DIR}{t["picture"]}" target="_blank" rel="noopener"><img src="{CH_DIR}{t["picture"]}" width="{w}" height="{h}" loading="lazy" decoding="async" alt="{T("Made-up data", "虚构数据")}{colon}{tx("example", "example")}"><span>{T("Open the picture in full size", "打开原尺寸图片")}</span></a>
-                            <figcaption>{tx("example", "example")} <b>{T("Drawn from Datamark's made-up data; the shape is no finding.", "用 Datamark 的虚构数据画成，形状不是发现。")}</b>{can} {hue}</figcaption></figure>
-                        <div>
-{when}                            {tips}
-                        </div>
-                        </div>
-                        <div class="ch-two">
-                        <div><h4>{T("How to make it", "怎么做")}</h4><ol>
-                            <li><b>{T("Data.", "数据。")}</b> {tx("data_shape", "data")} {T("Here: ", "这里用到：")}{tx("registers_text", "regs")}{stop}</li>
-                            <li><b>{T("Numbers.", "计算。")}</b> {tx("method", "method")}</li>
-                            <li><b>{T("Picture.", "画图。")}</b> {T(f'Put <code>{do}</code> and <code>_style.do</code> into one folder and run <code>do {do} "folder with the .dta files"</code>. It writes <code>{do[:-3]}.png</code> and <code>{do[:-3]}.pdf</code> there.', f'把 <code>{do}</code> 和 <code>_style.do</code> 放进同一个文件夹，运行 <code>do {do} "数据文件夹"</code>。图会存在同一处：<code>{do[:-3]}.png</code> 和 <code>{do[:-3]}.pdf</code>。')}</li>
-                            <li><b>{T("Reading it.", "读图。")}</b> {tx("how_to_read", "read")}</li></ol></div>
-                        <div><h4>{T("Careful", "注意")}</h4><p>{tx("careful", "careful")}</p>
-                        <h4>{T("What to change", "要改哪里")}</h4>
-                        <p>{T("The shaded lines of the code: files, outcome, years, ages, titles, and the fewest people behind a point.", "代码里加了底色的那几行：文件、结果变量、年份、年龄、标题，以及每个点背后的最少人数。")} {T("Beyond them", "此外")}{colon}{tx("also_edit", "also")}{f' <span class="ch-opt">{T("Commands you may have, not needed here", "可选的其他命令，这里用不到")}{colon}{opts}</span>' if opts else ""}</p></div>
-                        </div>
-                        <details class="ch-code"><summary>{T("The Stata code", "Stata 代码")} <span translate="no">{do}</span></summary>
-                        <p class="ch-act"><button type="button" class="chip ch-copy" data-copy="code-{slug}" hidden>{T("Copy", "复制")}</button> <a href="{CH_DIR}{t["do_file"]}" download>{T("Download", "下载")} {do}</a> &middot; <a href="{CH_DIR}do/_style.do" download>{T("and", "以及")} _style.do</a></p>
-                        <pre id="code-{slug}" tabindex="0" role="region" aria-label="{T("Stata code", "Stata 代码")}" translate="no" lang="en">{code(slug)}</pre></details>
-"""
-        else:
-            why = T(e(t["why_no_template"]) + " The scatter with named points can name the places instead. With a boundary file, <code>spshape2dta</code> and <code>grmap</code> come with Stata 15 and later; we have not tried them.", e(z.get("why", "")) + e(z.get("instead", "")))
-            out += f"""                        <div class="ch-two"><div>
-{when}                        </div><div>{tips}</div></div>
-                        <h4>{T("No template", "没有模板")}</h4><p>{why}</p>
-"""
-        lis = "".join(f'<li>{ref(x)}<br><span class="ch-by">{T(f"list of {x["list_year"]}, no. {x["rank"]}", f"{x["list_year"]} 年榜单第 {x["rank"]} 位")} &middot; {sources(x)}</span><br>{e(CHARTS["notes_zh"][f"{x["list_year"]}-{x["rank"]}"] if zh else x["design_in_our_words"])}</li>\n' for x in feat)
-        return out + f"""                        <details class="ch-code"><summary>{T(f"{n} featured chart{'s' if n > 1 else ''} of this type", f"上榜的同类图表（{n} 张）")}</summary>
-                        <ul class="ch-feat">
-{lis}                        </ul></details>
-                        <p class="ch-by"><a href="#{slug}">{T("Link to this chart", "本条链接")}</a></p>
-                    </div>
-                </details>
-"""
-
-    title, base = T("Charts", "图表"), SITE + CH_DIR
-    quick = dm_zip("10k", "all")
-    out = head(f"{title} | {SB_NAME}", T(f"Which chart shows it? {len(types)} chart types from the American Economic Association's Featured Charts of {y0} to {y1}, with when to use each, and Stata templates that run on made-up Danish registers.",
-                                          f"该用哪种图？从美国经济学会 {y0} 至 {y1} 年精选图表归纳出的 {len(types)} 种图：何时用、何时不用，以及能在虚构的丹麦登记数据上运行的 Stata 模板。"), f"{DM_DIR}/{CH_PAGE}", site=SB_NAME, body="dm")
-    out += dm_nav(CH_PAGE) + f"""    {ch_glyphs()}
-    <div class="dm-sections">
-    <section class="section intro ch-intro">
-        <div class="container">
-            <h2 class="section-title">{title}</h2>
-            <p>{T(f"Say what you want to show, and find the chart that shows it. The {len(types)} types come from the {n_feat} charts in the American Economic Association's yearly top ten lists of Featured Charts, {y0} to {y1}; for {n_tpl} of them there is Stata code of our own. Our pictures are drawn from Datamark's made-up people, so they show the form and no finding. The colours of each picture follow one of the featured charts, cited in full under it. If your figure follows one of these charts, cite its paper.",
-                  f"先想好要展示什么，再找能展示它的图。这 {len(types)} 种图归纳自美国经济学会（AEA）{y0} 至 {y1} 年“精选图表”（Featured Charts）年度十佳榜单上的 {n_feat} 张图，其中 {n_tpl} 种配有我们自己写的 Stata 代码。我们的图用 Datamark 里虚构的人画成，只展示形式，不是研究发现。每张图的配色取自一张上榜原图，图下写有完整引用。如果你的图参照了其中某一张，请引用那篇论文。")}</p>
-            <p class="ch-jump"><a href="#choose">{T("Choose a chart", "选图")}</a> <a href="#run">{T("Run a template", "运行模板")}</a> <a href="#agents">{T("For AI agents", "给 AI 智能体")}</a> <a href="#featured">{T(f"All {n_feat} featured charts", f"全部 {n_feat} 张上榜图表")}</a></p>
-        </div>
-    </section>
-    <section class="section" id="choose">
-        <div class="container">
-            <h2 class="section-title">{T("What do you want to show?", "你想展示什么？")}</h2>
-            <div class="ctl-row ch-chips" role="group" aria-label="{T("What do you want to show?", "你想展示什么？")}" hidden><button type="button" class="chip on" data-g="" aria-pressed="true">{T("All", "全部")}</button>{"".join(f'<button type="button" class="chip" data-g="{g["key"]}" aria-pressed="false">{e(g[L])}</button>' for g in CHARTS["groups"])}</div>
-"""
-    for g in CHARTS["groups"]:
-        out += f'            <div class="ch-group" data-g="{g["key"]}">\n                <h3>{e(g[L])}</h3>\n' + "".join(card(s["slug"], s) for s in g["types"]) + "            </div>\n"
-    rows = sorted(((x, t["slug"]) for t in types.values() for x in t["featured_examples"]), key=lambda r: (-r[0]["list_year"], r[0]["rank"]))
-    cols = (T("List", "榜单"), T("Paper", "论文"), T("Journal", "期刊"), T("Type of chart", "图的类型"), T("Links", "链接"))
-    body = "".join(f'<tr data-y="{x["list_year"]}" data-t="{s}">' + "".join(f'<td data-label="{l}">{c}</td>' for l, c in zip(cols, (
-        T(f'{x["list_year"]}, no. {x["rank"]}', f'{x["list_year"]} 年第 {x["rank"]} 位'),
-        f'{out_link(x["doi"], e(x["paper"]), keep)}<br><span class="ch-by" translate="no">{e(", ".join(x["authors"]))}</span>',
-        f'<span translate="no" title="{e(x["journal"])}">{e(CH_JOURNAL[x["journal"]])} {e(x["citation"].split(x["journal"] + " ")[-1].rstrip("."))}, {x["year"]}</span>', f'<a href="#{s}">{e(name(s))}</a>', sources(x)))) + "</tr>\n" for x, s in rows)
-    years = [out_link(l["aea_page"], str(l["list_year"])) for l in reversed(CH_INDEX["lists"])]
-    years = T(", ".join(years[:-1]) + " and " + years[-1], "、".join(years))
-    no_pack = sum(not x["replication_package"] for x, _ in rows)
-    ask = T(f"Read {base}SKILL.md and {base}charts-index.json. Help me choose a chart that shows [what I want to show], adapt its Stata template to my variables [names], and test it on Datamark quick. Tell me what you changed and what you did not test.",
-            f"请阅读 {base}SKILL.md 和 {base}charts-index.json，帮我选一种能展示［我想展示的内容］的图，把对应的 Stata 模板改成用我的变量［变量名］，并在 Datamark 快速版上试跑。告诉我你改了什么、哪些没有测试。")
-    day = T(f"{CH_READ.day} {CH_READ:%B %Y}", f"{CH_READ.year} 年 {CH_READ.month} 月 {CH_READ.day} 日")
-    out += f"""        </div>
-    </section>
-    <section class="section" id="run">
-        <div class="container">
-            <h2 class="section-title">{T("Run a template", "运行模板")}</h2>
-            <ol class="ch-run">
-                <li>{T(f'Download <a href="{CH_DIR}datamark-charts.zip" download>all {n_tpl} do-files</a> as a zip and unpack it. Or put one do-file and <a href="{CH_DIR}do/_style.do" download>_style.do</a> into one folder.', f'下载<a href="{CH_DIR}datamark-charts.zip" download>全部 {n_tpl} 个 do 文件</a>（zip）并解压；或者只下载一个 do 文件和 <a href="{CH_DIR}do/_style.do" download>_style.do</a>，放进同一个文件夹。')}</li>
-                <li>{T(f'Unpack <a href="{quick["url"]}">Datamark quick for Stata</a> ({dm_mb(quick)}): {DM_QUICK_N:,} made-up people.', f'解压 <a href="{quick["url"]}">Datamark 快速版（Stata）</a>（{dm_mb(quick)}）：{DM_QUICK_N:,} 个虚构的人。')}</li>
-                <li>{T('In Stata, use <code>cd</code> to go to the folder with the do-files; in the unpacked zip it is <code>datamark-charts/do</code>. Then type, for example, <code>do event_study.do "folder with the .dta files"</code>.', '在 Stata 里用 <code>cd</code> 进入 do 文件所在的文件夹；解压后的 zip 里是 <code>datamark-charts/do</code>。然后输入例如 <code>do event_study.do "数据文件夹"</code>。')}</li>
-                <li>{T('After a few seconds to about three minutes the picture is in that same folder, here as <code>event_study.png</code> and <code>event_study.pdf</code>. To save it elsewhere, add an existing folder at the end: <code>do event_study.do "folder with the .dta files" "folder for the picture"</code>.', '几秒到三分钟左右，图就存在同一个文件夹里，这里是 <code>event_study.png</code> 和 <code>event_study.pdf</code>。想存到别处，在末尾加上一个已有的文件夹：<code>do event_study.do "数据文件夹" "图片文件夹"</code>。')}</li>
-                <li>{T("For your own data change the shaded lines, set <code>minn</code> to the smallest cell your project allows, and put your project's education table in place of <code>hfaudd_levels</code>. Whether a picture may leave the research server is for you and your project's rules to decide.", "换成自己的数据时，改加了底色的那几行，把 <code>minn</code> 设为项目允许的最小人数，并用项目自己的教育分类表替换 <code>hfaudd_levels</code>。图能不能带出研究服务器，由你和项目的规定决定。")}</li>
-            </ol>
-            <p class="note">{T("The templates use only commands that come with Stata and are written for version 15 or later. They were run in Stata 18 on Datamark quick 1.1.0, not in Stata 15 itself and not at Statistics Denmark.", "模板只用 Stata 自带的命令，按 Stata 15 及以后版本的语法编写。已在 Stata 18 中用 Datamark 快速版 1.1.0 运行过；没有在 Stata 15 本身，也没有在丹麦统计局运行过。")}</p>
-        </div>
-    </section>
-    <section class="section" id="agents">
-        <div class="container">
-            <h2 class="section-title">{T("For AI agents", "给 AI 智能体")}</h2>
-            <p class="blurb">{T(f'<a href="{CH_DIR}charts-index.json">charts-index.json</a> lists every type with its question, data shape, settings, code and featured charts. <a href="{CH_DIR}SKILL.md">SKILL.md</a> says how to choose, adapt, test and hand over. Paste this into your agent and fill in the brackets:', f'<a href="{CH_DIR}charts-index.json">charts-index.json</a> 列出每种图回答的问题、所需的数据形状、设定、代码和上榜图表；<a href="{CH_DIR}SKILL.md">SKILL.md</a> 说明怎样选图、改写、测试和交付。把下面这段话贴给你的智能体，并填好方括号：')}</p>
-            <pre id="ch-ask" class="ch-ask" translate="no">{e(ask)}</pre>
-            <p><button type="button" class="chip ch-copy" data-copy="ch-ask" hidden>{T("Copy", "复制")}</button></p>
-        </div>
-    </section>
-    <section class="section" id="featured">
-        <div class="container">
-            <h2 class="section-title">{T(f"All {n_feat} featured charts", f"全部 {n_feat} 张上榜图表")}</h2>
-            <p class="blurb">{T(f"These are the AEA's yearly top ten lists of {years}, read by hand in a browser on {day}, and not the whole series. The lists rank by page views, not by quality. The charts belong to the AEA and the authors: we link to them, copy no picture, caption or code, and say in our own words how each one is drawn. A title leads to the paper, “chart at the AEA” to the published chart.",
-                                f"这里收录的是 AEA {years} 年的年度十佳榜单，于 {day} 在浏览器里人工读取，并不是整个系列。榜单按网页浏览量排名，不代表质量。图表的权利属于 AEA 和作者：我们只给链接，不复制图片、图注或代码，每张图怎么画都用我们自己的话说明。点标题打开论文，点“AEA 图表页”查看发表的原图。")}</p>
-            <div class="ctl-row ch-filter" hidden>
-                <label>{T("Year", "年份")} <select id="ch-y"><option value="">{T("All", "全部")}</option>{"".join(f"<option>{y}</option>" for y in range(y1, y0 - 1, -1))}</select></label>
-                <label>{T("Type", "类型")} <select id="ch-k"><option value="">{T("All", "全部")}</option>{"".join(f'<option value="{s["slug"]}">{e(name(s["slug"]))}</option>' for g in CHARTS["groups"] for s in g["types"])}</select></label>
-                <span id="ch-c" class="muted" aria-live="polite"></span>
-            </div>
-            <table class="ch-table">
-                <thead><tr>{"".join(f"<th>{c}</th>" for c in cols)}</tr></thead>
-                <tbody>
-{body}                </tbody>
-            </table>
-            <p class="note">{T(f"The replication packages were found by title and not opened; for {no_pack} papers none was found.", f"复现包是按论文标题找到的，没有打开过；有 {no_pack} 篇论文没有找到复现包。")}</p>
-        </div>
-    </section>
-"""
-    words = {"n": T("{n} of {t} charts", "共 {t} 张，符合条件的有 {n} 张"), "ok": T("Copied", "已复制"), "no": T("Press Ctrl or Cmd and C", "请按 Ctrl/Cmd + C")}
-    if zh:      # no space after a Chinese full stop, colon or semicolon
-        out = re.sub(r"([。：；])(</b>|</span>)? +(?=\S)", r"\1\2", out)
-    return out + CH_JS.replace("@WORDS", json.dumps(words, ensure_ascii=False)) + "    </div>\n" + DM_FOOTER
-
-
-CH_JS = """    <script>
-    (function () {
-        var W = @WORDS, byId = function (i) { return document.getElementById(i); };
-        var list = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
-        var chips = list('.ch-chips .chip'), groups = list('.ch-group'), cards = list('details.ch'), rows = list('.ch-table tbody tr');
-        list('.ch-chips, .ch-filter, .ch-copy').forEach(function (x) { x.hidden = false; });
-        function pick(k) {
-            chips.forEach(function (b) { var on = b.getAttribute('data-g') === k; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
-            groups.forEach(function (g) { g.hidden = k !== '' && g.getAttribute('data-g') !== k; });
-        }
-        chips.forEach(function (b) { b.addEventListener('click', function () { pick(b.getAttribute('data-g')); }); });
-        /* the address of a chart opens its card, also when another group is shown */
-        function go() {
-            var d = byId(location.hash.slice(1));
-            if (!d || !d.classList.contains('ch')) return;
-            if (d.parentNode.hidden) pick('');
-            d.open = true; d.scrollIntoView();
-        }
-        window.addEventListener('hashchange', go);
-        document.addEventListener('click', function (ev) {
-            var a = ev.target.closest && ev.target.closest('a[href^="#"]');
-            if (a && a.getAttribute('href') === location.hash) go();
-        });
-        cards.forEach(function (d) {
-            d.addEventListener('toggle', function () {
-                if (d.open && location.hash !== '#' + d.id) history.replaceState(null, '', '#' + d.id);
-                if (!d.open && location.hash === '#' + d.id) history.replaceState(null, '', location.pathname + location.search);
-            });
-        });
-        list('.lang-switch a').forEach(function (a) { a.addEventListener('click', function () { a.href = a.href.split('#')[0] + location.hash; }); });
-        /* copy: the clipboard needs https, so a page opened from the disk marks the text and uses the old command */
-        list('.ch-copy').forEach(function (b) {
-            var was = b.textContent;
-            function say(t) { b.textContent = t; setTimeout(function () { b.textContent = was; }, 2000); }
-            function old(el) {
-                var r = document.createRange(), s = window.getSelection();
-                r.selectNodeContents(el); s.removeAllRanges(); s.addRange(r);
-                var ok = false; try { ok = document.execCommand('copy'); } catch (x) { ok = false; }
-                if (ok) s.removeAllRanges();
-                say(ok ? W.ok : W.no);
-            }
-            b.setAttribute('aria-live', 'polite');
-            b.addEventListener('click', function () {
-                var el = byId(b.getAttribute('data-copy'));
-                if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(el.textContent).then(function () { say(W.ok); }, function () { old(el); });
-                else old(el);
-            });
-        });
-        var y = byId('ch-y'), k = byId('ch-k');
-        function filter() {
-            var n = 0;
-            rows.forEach(function (r) { r.hidden = !((!y.value || r.getAttribute('data-y') === y.value) && (!k.value || r.getAttribute('data-t') === k.value)); if (!r.hidden) n++; });
-            byId('ch-c').textContent = W.n.replace('{n}', n).replace('{t}', rows.length);
-        }
-        y.addEventListener('change', filter); k.addEventListener('change', filter); filter();
         go();
     })();
     </script>
@@ -4059,6 +3777,7 @@ def build_sandbox():
             <dl class="stats sb-stats sb-code">{kst}</dl>
             <p class="blurb">For version {SB_V} only the first step was counted again, whether the files and columns that the code asks for are there. Of {U['statements']:,} statements that load data of {y0} or later, in the code of {U['papers']} papers, {U['todays_names']} find all they need under today's names. With the files that the new programs for older names write, {U['satisfied']} do, but many of those older names are guessed. No script runs to its end yet. The usual first stop is a file from before {y0} or a variable under an older name. The next versions work on these gaps.</p>
             <p class="note">The reading of the code is imperfect: in a check of 101 sampled facts 94 were right, and about one in five of the cleaning steps in the code were missed. The <a href="{SB_REPORT}" target="_blank" rel="noopener">full report</a> has the tables, and four such designs on version 0.6, averaged over 20 populations of 10,000 people built with other seeds.</p>
+            <p class="blurb">For figures, <a href="files/charts/datamark-charts.zip" download>17 chart templates</a> in Stata start from the register files. <a href="{FIGURES}">Figure Out</a> has code for all 60 charts featured by the American Economic Association, for estimates you already have.</p>
         </div>
     </section>
 """
@@ -4690,6 +4409,7 @@ def zh_page(page, src, tm, js):
     out = out.replace('src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"', 'src="../vendor/d3.min.js"')
     out = re.sub(r'(?<=["\'(])(css|files|vendor)/', r"../\1/", out)
     out = re.sub(r'href="(packages/[\w-]+\.html)"', r'href="../\1#zh"', out)
+    out = out.replace(f'href="{FIGURES}"', f'href="{FIGURES}zh/"')
     sw_en = f'<p class="lang-switch"><span class="cur">EN</span><a href="zh/{page}" lang="zh-Hans" hreflang="zh-Hans">中文</a></p>'
     assert sw_en in out, page
     out = out.replace(sw_en, f'<p class="lang-switch"><a href="../{page}" lang="en" hreflang="en">EN</a><span class="cur">中文</span></p>')
@@ -4701,10 +4421,8 @@ def build_zh(pages, datamark, put):
     if not tm:
         return 0
     (ROOT / "zh").mkdir(exist_ok=True)
-    if DV_PAGE in pages:   # this page and the next are built once in each language
+    if DV_PAGE in pages:   # built once in each language
         pages = {**pages, DV_PAGE: build_definitions(zh=True)}
-    if CH_PAGE in datamark:
-        datamark = {**datamark, CH_PAGE: build_charts(zh=True)}
     for page, src in pages.items():
         (ROOT / "zh" / page).write_text(put(zh_page(page, src, tm, js), None, False))
     for page, src in datamark.items():
@@ -4730,7 +4448,7 @@ def sitemap(pages, with_zh):
     return out + "</urlset>\n"
 
 
-REDIRECTS = {"sandbox.html": DM_DIR + "/", DM_DIR + "/definitions.html": "../definitions.html", "teaching.html": DM_DIR + "/teaching.html", "themes.html": "lifecycle.html", "codebook.html": "variables.html", "assistants.html": "publication.html#assistants", "acknowledgments.html": "publication.html#funding"}
+REDIRECTS = {"sandbox.html": DM_DIR + "/", DM_DIR + "/definitions.html": "../definitions.html", DM_DIR + "/charts.html": FIGURES, "teaching.html": DM_DIR + "/teaching.html", "themes.html": "lifecycle.html", "codebook.html": "variables.html", "assistants.html": "publication.html#assistants", "acknowledgments.html": "publication.html#funding"}
 
 
 def redirect_page(target):
@@ -4755,9 +4473,6 @@ if __name__ == "__main__":
     relink, moved = dm_anchors(dict(datamark)) if datamark else ((lambda src, own: src), "")
     if DEFS and datamark:
         built[DV_PAGE] = build_definitions()
-    if CHARTS and datamark:
-        ch_zip()
-        datamark[CH_PAGE] = build_charts()
     put = lambda src, own, inside: place(relink(src, own).replace("<!--dm-moved-->\n", moved), inside)
     # "Papers per researcher" (build_productivity) is not published for now
     variables_workbook()
@@ -4765,7 +4480,7 @@ if __name__ == "__main__":
         if DM_DIR in old + new and not datamark:
             continue
         for d in ("", "zh/"):
-            (ROOT / (d + old)).write_text(redirect_page(new))
+            (ROOT / (d + old)).write_text(redirect_page(new.replace(FIGURES, FIGURES + d)))
     for name, src in built.items():
         (ROOT / name).write_text(put(src, None, False))
     for name, src in datamark.items():
