@@ -15,6 +15,12 @@
 *           who had it in 2008. This picture says nothing about causes.
 * RUN       do series_trend.do "folder with the .dta files" ["folder for the picture"]
 *           with _style.do in the current folder
+* COLOURS   As in Figure 2 of: Kuruc, Kevin, Melissa LoPalo, and Sean
+*           O'Connor. 2025. "The Willingness to Pay for a Cooler Day:
+*           Evidence from 50 Years of Major League Baseball Games."
+*           American Economic Journal: Applied Economics 17 (1):
+*           126–159. https://doi.org/10.1257/app.20220606 Cite it if
+*           your picture keeps them.
 * OPTIONS   None needed.
 * =====================================================================
 version 15

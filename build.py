@@ -1374,9 +1374,9 @@ def build_charts(zh=False):
     keep = ' translate="no"'
     out_link = lambda url, text, attr="": f'<a href="{e(url)}" target="_blank" rel="noopener"{attr}>{text}</a>'
 
-    def who(x):
-        a = ["Di Tella" if n.endswith("Di Tella") else n.split()[-1] for n in x["authors"]]
-        return a[0] if len(a) == 1 else f"{a[0]} and {a[1]}" if len(a) == 2 else f"{a[0]} et al."
+    def ref(x):
+        """The full reference, with the DOI as a link."""
+        return f'<span translate="no">{e(x["citation"])}</span> {out_link(x["doi"], e(x["doi"].removeprefix("https://")), keep)}'
 
     def sources(x):
         packs = x["replication_package"]
@@ -1413,9 +1413,7 @@ def build_charts(zh=False):
             opts = "" if opts == "None needed." else opts.removeprefix("None needed. ").removeprefix("User commands that do parts of this: ").removeprefix("能完成其中一部分的用户命令：")
             do = t["do_file"].split("/")[-1]
             c = t["colours_as_in"]
-            x = next(x for x in feat if (x["list_year"], x["rank"]) == (c["list_year"], c["rank"]))
-            by = f'<span translate="no">{e(who(x))} ({x["year"]}), {c["figure"]}</span>'
-            hue = T("Colours as in ", "配色取自 ") + out_link(c["aea_page"], by) + stop
+            hue = T(f"Colours as in {c['figure']} of: ", f"配色取自下文的 {c['figure']}：") + ref(c) + " &middot; " + out_link(c["aea_page"], T("chart at the AEA", "AEA 图表页")) + stop
             out += f"""                        <div class="ch-top">
                         <figure><a class="ch-big" href="{CH_DIR}{t["picture"]}" target="_blank" rel="noopener"><img src="{CH_DIR}{t["picture"]}" width="{w}" height="{h}" loading="lazy" decoding="async" alt="{T("Made-up data", "虚构数据")}{colon}{tx("example", "example")}"><span>{T("Open the picture in full size", "打开原尺寸图片")}</span></a>
                             <figcaption>{tx("example", "example")} <b>{T("Drawn from Datamark's made-up data; the shape is no finding.", "用 Datamark 的虚构数据画成，形状不是发现。")}</b>{can} {hue}</figcaption></figure>
@@ -1443,7 +1441,7 @@ def build_charts(zh=False):
 {when}                        </div><div>{tips}</div></div>
                         <h4>{T("No template", "没有模板")}</h4><p>{why}</p>
 """
-        lis = "".join(f'<li>{out_link(x["doi"], e(x["paper"]), keep)}<br><span class="ch-by"><span translate="no">{e(who(x))}, {e(x["journal"])}, {x["year"]}</span> &middot; {T(f"list of {x["list_year"]}, no. {x["rank"]}", f"{x["list_year"]} 年榜单第 {x["rank"]} 位")} &middot; {sources(x)}</span><br>{e(CHARTS["notes_zh"][f"{x["list_year"]}-{x["rank"]}"] if zh else x["design_in_our_words"])}</li>\n' for x in feat)
+        lis = "".join(f'<li>{ref(x)}<br><span class="ch-by">{T(f"list of {x["list_year"]}, no. {x["rank"]}", f"{x["list_year"]} 年榜单第 {x["rank"]} 位")} &middot; {sources(x)}</span><br>{e(CHARTS["notes_zh"][f"{x["list_year"]}-{x["rank"]}"] if zh else x["design_in_our_words"])}</li>\n' for x in feat)
         return out + f"""                        <details class="ch-code"><summary>{T(f"{n} featured chart{'s' if n > 1 else ''} of this type", f"上榜的同类图表（{n} 张）")}</summary>
                         <ul class="ch-feat">
 {lis}                        </ul></details>
@@ -1461,8 +1459,8 @@ def build_charts(zh=False):
     <section class="section intro ch-intro">
         <div class="container">
             <h2 class="section-title">{title}</h2>
-            <p>{T(f"Say what you want to show, and find the chart that shows it. The {len(types)} types come from the {n_feat} charts in the American Economic Association's yearly top ten lists of Featured Charts, {y0} to {y1}; for {n_tpl} of them there is Stata code of our own. Our pictures are drawn from Datamark's made-up people, so they show the form and no finding. The colours of each picture follow one of the featured charts, named under it.",
-                  f"先想好要展示什么，再找能展示它的图。这 {len(types)} 种图归纳自美国经济学会（AEA）{y0} 至 {y1} 年“精选图表”（Featured Charts）年度十佳榜单上的 {n_feat} 张图，其中 {n_tpl} 种配有我们自己写的 Stata 代码。我们的图用 Datamark 里虚构的人画成，只展示形式，不是研究发现。每张图的配色取自一张上榜原图，出处写在图下。")}</p>
+            <p>{T(f"Say what you want to show, and find the chart that shows it. The {len(types)} types come from the {n_feat} charts in the American Economic Association's yearly top ten lists of Featured Charts, {y0} to {y1}; for {n_tpl} of them there is Stata code of our own. Our pictures are drawn from Datamark's made-up people, so they show the form and no finding. The colours of each picture follow one of the featured charts, cited in full under it. If your figure follows one of these charts, cite its paper.",
+                  f"先想好要展示什么，再找能展示它的图。这 {len(types)} 种图归纳自美国经济学会（AEA）{y0} 至 {y1} 年“精选图表”（Featured Charts）年度十佳榜单上的 {n_feat} 张图，其中 {n_tpl} 种配有我们自己写的 Stata 代码。我们的图用 Datamark 里虚构的人画成，只展示形式，不是研究发现。每张图的配色取自一张上榜原图，图下写有完整引用。如果你的图参照了其中某一张，请引用那篇论文。")}</p>
             <p class="ch-jump"><a href="#choose">{T("Choose a chart", "选图")}</a> <a href="#run">{T("Run a template", "运行模板")}</a> <a href="#agents">{T("For AI agents", "给 AI 智能体")}</a> <a href="#featured">{T(f"All {n_feat} featured charts", f"全部 {n_feat} 张上榜图表")}</a></p>
         </div>
     </section>
@@ -1478,7 +1476,7 @@ def build_charts(zh=False):
     body = "".join(f'<tr data-y="{x["list_year"]}" data-t="{s}">' + "".join(f'<td data-label="{l}">{c}</td>' for l, c in zip(cols, (
         T(f'{x["list_year"]}, no. {x["rank"]}', f'{x["list_year"]} 年第 {x["rank"]} 位'),
         f'{out_link(x["doi"], e(x["paper"]), keep)}<br><span class="ch-by" translate="no">{e(", ".join(x["authors"]))}</span>',
-        f'<span translate="no" title="{e(x["journal"])}">{e(CH_JOURNAL[x["journal"]])}, {x["year"]}</span>', f'<a href="#{s}">{e(name(s))}</a>', sources(x)))) + "</tr>\n" for x, s in rows)
+        f'<span translate="no" title="{e(x["journal"])}">{e(CH_JOURNAL[x["journal"]])} {e(x["citation"].split(x["journal"] + " ")[-1].rstrip("."))}, {x["year"]}</span>', f'<a href="#{s}">{e(name(s))}</a>', sources(x)))) + "</tr>\n" for x, s in rows)
     years = [out_link(l["aea_page"], str(l["list_year"])) for l in reversed(CH_INDEX["lists"])]
     years = T(", ".join(years[:-1]) + " and " + years[-1], "、".join(years))
     no_pack = sum(not x["replication_package"] for x, _ in rows)

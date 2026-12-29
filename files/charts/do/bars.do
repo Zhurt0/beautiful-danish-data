@@ -14,6 +14,11 @@
 *           as independent here; coef_groups.do shows how to cluster.
 * RUN       do bars.do "folder with the .dta files" ["folder for the picture"]
 *           with _style.do in the current folder
+* COLOURS   As in Figure 2 of: Jensen, Mathias Fjællegaard, and Ning
+*           Zhang. 2026. "Effects of Parental Death on Labor Market
+*           Outcomes." American Economic Review 116 (5): 1811–1836.
+*           https://doi.org/10.1257/aer.20240432 Cite it if your
+*           picture keeps them.
 * OPTIONS   None needed.
 * =====================================================================
 version 15

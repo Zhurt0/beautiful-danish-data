@@ -50,7 +50,8 @@
    "aea_page": "https://www.aeaweb.org/research/charts/top-ten-chart-of-the-week-2021"
   }
  ],
- "colours": "The line colours of each do-file holds the red, green and blue of one featured chart of its type, read from the published picture; colours_as_in says which.",
+ "colours": "The line colours of each do-file holds the red, green and blue of one featured chart of its type, read from the published picture; colours_as_in says which and gives the full reference.",
+ "cite": "If a figure follows a featured chart in form or colours, cite that paper: citation and doi stand in colours_as_in and in featured_examples. The references were checked against Crossref on 29 December 2026.",
  "links": "In featured_examples, aea_page is the page of the published chart at the AEA and doi is the paper.",
  "rights": "The charts, captions and packages belong to the AEA and the authors. Follow the links; do not copy or redraw an image, and do not copy code from a package. The packages were found by title and not opened.",
  "types": [
@@ -175,6 +176,8 @@
     "figure": "Figure 1",
     "list_year": 2026,
     "rank": 1,
+    "citation": "Andersen, Steffen, Elin Colmsjö, Gianpaolo Parise, and Kim Peijnenburg. 2026. \"Breaking Bad: How Health Shocks Prompt Crime.\" American Economic Journal: Applied Economics 18 (1): 88–119.",
+    "doi": "https://doi.org/10.1257/app.20220769",
     "aea_page": "https://www.aeaweb.org/research/chart/health-shocks-prompt-crime"
    },
    "featured_examples": [
@@ -190,6 +193,7 @@
       "Kim Peijnenburg"
      ],
      "journal": "American Economic Journal: Applied Economics",
+     "citation": "Andersen, Steffen, Elin Colmsjö, Gianpaolo Parise, and Kim Peijnenburg. 2026. \"Breaking Bad: How Health Shocks Prompt Crime.\" American Economic Journal: Applied Economics 18 (1): 88–119.",
      "year": 2026,
      "doi": "https://doi.org/10.1257/app.20220769",
      "design_in_our_words": "Years since diagnosis on x (6 before to 10 after, with earlier years pooled in one marked bin), change in the chance of a crime on y. Hollow circles with capped intervals, not joined. Dashed lines at zero and at the event. The average effect, also as a share of the mean, is printed in an empty corner.",
@@ -207,6 +211,7 @@
       "Christiane Szerman"
      ],
      "journal": "American Economic Journal: Applied Economics",
+     "citation": "Dahis, Ricardo, and Christiane Szerman. 2026. \"Decentralizing Development: The Economic Impacts of Government Splits.\" American Economic Journal: Applied Economics 18 (3): 220–253.",
      "year": 2026,
      "doi": "https://doi.org/10.1257/app.20240009",
      "design_in_our_words": "Years from 4 before to 15 after on x, coefficient for log night light on y. Three groups set slightly apart at each year, each with its own colour and marker shape, capped intervals, one vertical line before the event.",
@@ -227,6 +232,7 @@
       "Derek Messacar"
      ],
      "journal": "American Economic Review: Insights",
+     "citation": "Baker, Michael, Yosh Halberstam, Kory Kroft, Alexandre Mas, and Derek Messacar. 2026. \"The Impact of Unions on the Wage Distribution: Evidence from Higher Education.\" American Economic Review: Insights 8 (2): 196–213.",
      "year": 2026,
      "doi": "https://doi.org/10.1257/aeri.20240722",
      "design_in_our_words": "Year relative to the event on x, log salary on y. One panel for the average above two panels that split it, by period and by percentile of salary. Dots with intervals, groups set slightly apart, dashed line just before the first treated year.",
@@ -247,6 +253,7 @@
       "Daniel Yi Xu"
      ],
      "journal": "American Economic Review",
+     "citation": "Chen, Qiaoyi, Zhao Chen, Zhikuo Liu, Juan Carlos Suárez Serrato, and Daniel Yi Xu. 2025. \"Regulating Conglomerates: Evidence from an Energy Conservation Program in China.\" American Economic Review 115 (2): 408–447.",
      "year": 2025,
      "doi": "https://doi.org/10.1257/aer.20211455",
      "design_in_our_words": "Calendar years on x. Two by two panels: for each of two outcomes the coefficients with intervals on the left and the group averages behind them on the right. A vertical line marks the last year before the policy, where both groups also meet.",
@@ -266,6 +273,7 @@
       "Arthur Turrell"
      ],
      "journal": "American Economic Journal: Economic Policy",
+     "citation": "Blundell, Jack, Emma Duchini, Ştefania Simion, and Arthur Turrell. 2025. \"Pay Transparency and Gender Equality.\" American Economic Journal: Economic Policy 17 (2): 418–445.",
      "year": 2025,
      "doi": "https://doi.org/10.1257/pol.20220766",
      "design_in_our_words": "Calendar years on x, coefficient on y. The gap on top, men and women below, all with one scale. Each dot has a 90 and a 95 percent interval drawn over each other in two shades. Dashed line between the last untreated and the first treated year.",
@@ -284,6 +292,7 @@
       "Peter Nencka"
      ],
      "journal": "American Economic Journal: Economic Policy",
+     "citation": "Gilpin, Gregory, Ezra Karger, and Peter Nencka. 2024. \"The Returns to Public Library Investment.\" American Economic Journal: Economic Policy 16 (2): 78–109.",
      "year": 2024,
      "doi": "https://doi.org/10.1257/pol.20210300",
      "design_in_our_words": "Seven years before to seven after on x, reading score effect on y. Dark dots joined by a line, grey capped intervals, dashed line between year -1 and year 0, dotted zero line.",
@@ -301,6 +310,7 @@
       "W. Bentley MacLeod"
      ],
      "journal": "American Economic Journal: Economic Policy",
+     "citation": "Ash, Elliott, and W. Bentley MacLeod. 2024. \"Mandatory Retirement for Judges Improved the Performance of US State Supreme Courts.\" American Economic Journal: Economic Policy 16 (1): 518–548.",
      "year": 2024,
      "doi": "https://doi.org/10.1257/pol.20210667",
      "design_in_our_words": "Eight years before to eight after the reform on x, effect on a log outcome on y. Dots with plain spikes, not joined. Two joint tests are printed, one above the years before and one above the years after.",
@@ -318,6 +328,7 @@
       "Anant Sudarshan"
      ],
      "journal": "American Economic Review",
+     "citation": "Frank, Eyal, and Anant Sudarshan. 2024. \"The Social Costs of Keystone Species Collapse: Evidence from the Decline of Vultures in India.\" American Economic Review 114 (10): 3007–3040.",
      "year": 2024,
      "doi": "https://doi.org/10.1257/aer.20230016",
      "design_in_our_words": "Calendar years on x, effect on the death rate on y. White circles joined by a line, plain spikes, coloured zero line. Two notes with arrows date the cause and the first reports of it.",
@@ -335,6 +346,7 @@
       "Raffaele Saggio"
      ],
      "journal": "American Economic Review",
+     "citation": "Fenizia, Alessandra, and Raffaele Saggio. 2024. \"Organized Crime and Economic Growth: Evidence from Municipalities Infiltrated by the Mafia.\" American Economic Review 114 (7): 2171–2200.",
      "year": 2024,
      "doi": "https://doi.org/10.1257/aer.20221687",
      "design_in_our_words": "Five years before to nine after on x. Two by two panels, one per outcome, with one legend under all of them. Two groups with their own colour, marker and line pattern, so the second group, with the same event for another reason, works as a check in every panel.",
@@ -353,6 +365,7 @@
       "Alexander A. Smith"
      ],
      "journal": "American Economic Journal: Economic Policy",
+     "citation": "Anders, John, Andrew C. Barr, and Alexander A. Smith. 2023. \"The Effect of Early Childhood Education on Adult Criminality: Evidence from the 1960s through 1990s.\" American Economic Journal: Economic Policy 15 (1): 37–69.",
      "year": 2023,
      "doi": "https://doi.org/10.1257/pol.20200660",
      "design_in_our_words": "Years relative to the start of the programme on x, difference in the chance of a conviction on y. Two groups set slightly apart, black circles and red squares, intervals in a paler shade for the comparison group.",
@@ -370,6 +383,7 @@
       "Ricardo Perez-Truglia"
      ],
      "journal": "American Economic Review",
+     "citation": "Cullen, Zoë, and Ricardo Perez-Truglia. 2023. \"The Old Boys’ Club: Schmoozing and the Gender Gap.\" American Economic Review 113 (7): 1703–1740.",
      "year": 2023,
      "doi": "https://doi.org/10.1257/aer.20210863",
      "design_in_our_words": "Quarters around a change of manager (-10 to 10) on x, pay grade on y. Two panels for two directions of the change, men and women set apart in each by colour and marker, capped intervals.",
@@ -386,6 +400,7 @@
       "Andrew Goodman-Bacon"
      ],
      "journal": "American Economic Review",
+     "citation": "Goodman-Bacon, Andrew. 2021. \"The Long-Run Effects of Childhood Insurance Coverage: Medicaid Implementation, Adult Health, and Labor Market Outcomes.\" American Economic Review 111 (8): 2550–2593.",
      "year": 2021,
      "doi": "https://doi.org/10.1257/aer.20171671",
      "design_in_our_words": "Birth year relative to the start of the programme on x, effect on y. Two outcomes on one plot, grey filled and white circles, with dotted and dashed lines for intervals. Boxes with arrows give the trend breaks. Rich but dense.",
@@ -404,6 +419,7 @@
       "Petra Moser"
      ],
      "journal": "American Economic Journal: Microeconomics",
+     "citation": "Biasi, Barbara, and Petra Moser. 2021. \"Effects of Copyrights on Science: Evidence from the WWII Book Republication Program.\" American Economic Journal: Microeconomics 13 (4): 218–260.",
      "year": 2021,
      "doi": "https://doi.org/10.1257/mic.20190113",
      "design_in_our_words": "Calendar years in steps of two on x, coefficient on y. Black joined dots in a dark grey band with an outline, dotted lines at zero and just after the base year.",
@@ -517,6 +533,8 @@
     "figure": "Figure 4",
     "list_year": 2026,
     "rank": 7,
+    "citation": "Ager, Philipp, Marc Goñi, and Kjell G. Salvanes. 2026. \"Gender-Biased Technological Change: Milking Machines and the Exodus of Women from Farming.\" American Economic Review 116 (1): 246–286.",
+    "doi": "https://doi.org/10.1257/aer.20240167",
     "aea_page": "https://www.aeaweb.org/research/chart/gender-biased-technological-change"
    },
    "featured_examples": [
@@ -531,6 +549,7 @@
       "Kjell G. Salvanes"
      ],
      "journal": "American Economic Review",
+     "citation": "Ager, Philipp, Marc Goñi, and Kjell G. Salvanes. 2026. \"Gender-Biased Technological Change: Milking Machines and the Exodus of Women from Farming.\" American Economic Review 116 (1): 246–286.",
      "year": 2026,
      "doi": "https://doi.org/10.1257/aer.20240167",
      "design_in_our_words": "Years of exposure (1 to 25) on x, estimate on y. Two panels with the same scale: the effect on women, and women minus men. Triangles joined by a line, thin pale interval spikes, dashed zero line.",
@@ -547,6 +566,7 @@
       "Laetitia Renée"
      ],
      "journal": "American Economic Journal: Applied Economics",
+     "citation": "Renée, Laetitia. 2025. \"The Long-Term Effects of Career Guidance in High School and Student Financial Aid: Evidence from a Randomized Experiment.\" American Economic Journal: Applied Economics 17 (2): 165–183.",
      "year": 2025,
      "doi": "https://doi.org/10.1257/app.20230342",
      "design_in_our_words": "Age 18 to 29 on x, effect on yearly labour income on y. Four panels on one scale, one per programme and sample. Joined black dots in a light grey band, thin zero line.",
@@ -564,6 +584,7 @@
       "Dominic Rohner"
      ],
      "journal": "American Economic Review: Insights",
+     "citation": "Premand, Patrick, and Dominic Rohner. 2024. \"Cash and Conflict: Large-Scale Experimental Evidence from Niger.\" American Economic Review: Insights 6 (1): 137–153.",
      "year": 2024,
      "doi": "https://doi.org/10.1257/aeri.20230069",
      "design_in_our_words": "Four years since the first payment on x, effect on y. Two panels above each other for two ways to choose the comparison. Dots with capped intervals, zero line, and dashed lines with text where payments start and stop.",
@@ -680,6 +701,8 @@
     "figure": "Figure 1",
     "list_year": 2023,
     "rank": 2,
+    "citation": "Bertheau, Antoine, Edoardo Maria Acabbi, Cristina Barceló, Andreas Gulyas, Stefano Lombardi, and Raffaele Saggio. 2023. \"The Unequal Consequences of Job Loss across Countries.\" American Economic Review: Insights 5 (3): 393–408.",
+    "doi": "https://doi.org/10.1257/aeri.20220006",
     "aea_page": "https://www.aeaweb.org/research/charts/job-loss-across-countries"
    },
    "featured_examples": [
@@ -694,6 +717,7 @@
       "Kevin Hjortshøj O’Rourke"
      ],
      "journal": "American Economic Review",
+     "citation": "Ellison, Martin, Sang Seok Lee, and Kevin Hjortshøj O’Rourke. 2024. \"The Ends of 27 Big Depressions.\" American Economic Review 114 (1): 134–168.",
      "year": 2024,
      "doi": "https://doi.org/10.1257/aer.20221479",
      "design_in_our_words": "Months from the event on x, index with 100 at the event on y. Two panels. Every country is a thin grey line, one country is red and thick, the average is black. A thin vertical line at the event.",
@@ -715,6 +739,7 @@
       "Raffaele Saggio"
      ],
      "journal": "American Economic Review: Insights",
+     "citation": "Bertheau, Antoine, Edoardo Maria Acabbi, Cristina Barceló, Andreas Gulyas, Stefano Lombardi, and Raffaele Saggio. 2023. \"The Unequal Consequences of Job Loss across Countries.\" American Economic Review: Insights 5 (3): 393–408.",
      "year": 2023,
      "doi": "https://doi.org/10.1257/aeri.20220006",
      "design_in_our_words": "Years around job loss (-5 to 5) on x, percent change against the year before on y. Earnings above, employment below. Seven countries as joined markers in different colours without intervals; one legend.",
@@ -733,6 +758,7 @@
       "Jakob Egholt Søgaard"
      ],
      "journal": "American Economic Review: Insights",
+     "citation": "Kleven, Henrik, Camille Landais, and Jakob Egholt Søgaard. 2021. \"Does Biology Drive Child Penalties? Evidence from Biological and Adoptive Families.\" American Economic Review: Insights 3 (2): 183–198.",
      "year": 2021,
      "doi": "https://doi.org/10.1257/aeri.20200260",
      "design_in_our_words": "Years around the first child (-5 to 10) on x, percent effect on earnings on y. Colour tells men from women, filled or hollow markers tell the two kinds of family. Pale bands. The long-run penalties with standard errors are printed in the corner and the event is named on the plot.",
@@ -858,6 +884,8 @@
     "figure": "Figure 2",
     "list_year": 2022,
     "rank": 10,
+    "citation": "Tanaka, Shinsuke, Kensuke Teshima, and Eric Verhoogen. 2022. \"North-South Displacement Effects of Environmental Regulation: The Case of Battery Recycling.\" American Economic Review: Insights 4 (3): 271–288.",
+    "doi": "https://doi.org/10.1257/aeri.20210201",
     "aea_page": "https://www.aeaweb.org/research/charts/environmental-regulation-displacement-batteries"
    },
    "featured_examples": [
@@ -872,6 +900,7 @@
       "Dan-Olof Rooth"
      ],
      "journal": "American Economic Review: Insights",
+     "citation": "Bloom, Nicholas, Gordon B. Dahl, and Dan-Olof Rooth. 2026. \"Work from Home and Disability Employment.\" American Economic Review: Insights 8 (2): 179–195.",
      "year": 2026,
      "doi": "https://doi.org/10.1257/aeri.20240538",
      "design_in_our_words": "Months on x, change since the start on y. Two panels side by side: two groups in the first, three labour market states in the second. Solid, dashed and dotted lines as well as colour, light horizontal grid. The drop dates itself, so no event line is drawn.",
@@ -891,6 +920,7 @@
       "Ellora Derenoncourt"
      ],
      "journal": "American Economic Review: Insights",
+     "citation": "Ang, Desmond, Panka Bencsik, Jesse Bruhn, and Ellora Derenoncourt. 2025. \"Community Engagement with Law Enforcement after High-Profile Acts of Police Violence.\" American Economic Review: Insights 7 (1): 124–140.",
      "year": 2025,
      "doi": "https://doi.org/10.1257/aeri.20230572",
      "design_in_our_words": "Weeks of one year on x. The upper panel shows a ratio as unjoined dots, the lower one its two parts as lines on two y axes. Three vertical lines in different patterns carry their own dates and names. Lines are named on the plot.",
@@ -909,6 +939,7 @@
       "Kurt Mitman"
      ],
      "journal": "American Economic Journal: Macroeconomics",
+     "citation": "Hagedorn, Marcus, Iourii Manovskii, and Kurt Mitman. 2025. \"The Impact of Unemployment Benefit Extensions on Employment: The 2014 Employment Miracle?\" American Economic Journal: Macroeconomics 17 (4): 168–203.",
      "year": 2025,
      "doi": "https://doi.org/10.1257/mac.20200239",
      "design_in_our_words": "Quarters on x, difference between areas on y, set to zero at the event. Two panels, one per outcome. Dots with one straight line fitted before and one after the dashed event line, so the break in trend is the message.",
@@ -929,6 +960,7 @@
       "Joseph Vavra"
      ],
      "journal": "American Economic Review",
+     "citation": "Ganong, Peter, Fiona Greig, Pascal Noel, Daniel M. Sullivan, and Joseph Vavra. 2024. \"Spending and Job-Finding Impacts of Expanded Unemployment Benefits: Evidence from Administrative Micro Data.\" American Economic Review 114 (9): 2898–2939.",
      "year": 2024,
      "doi": "https://doi.org/10.1257/aer.20220973",
      "design_in_our_words": "Weeks on x, exit rate in percent on y from zero. One line with markers. Grey blocks cover the two periods when the supplement was paid and carry their own text; the line is broken where data are left out.",
@@ -946,6 +978,7 @@
       "Rupal Kamdar"
      ],
      "journal": "Journal of Economic Perspectives",
+     "citation": "Binder, Carola, and Rupal Kamdar. 2022. \"Expected and Realized Inflation in Historical Perspective.\" Journal of Economic Perspectives 36 (3): 131–155.",
      "year": 2022,
      "doi": "https://doi.org/10.1257/jep.36.3.131",
      "design_in_our_words": "Months on x, percent on y. Actual inflation above, four measures of expected inflation below, with the same time axis. Two red vertical lines run through both panels. Solid and dashed lines.",
@@ -964,6 +997,7 @@
       "Eric Verhoogen"
      ],
      "journal": "American Economic Review: Insights",
+     "citation": "Tanaka, Shinsuke, Kensuke Teshima, and Eric Verhoogen. 2022. \"North-South Displacement Effects of Environmental Regulation: The Case of Battery Recycling.\" American Economic Review: Insights 4 (3): 271–288.",
      "year": 2022,
      "doi": "https://doi.org/10.1257/aeri.20210201",
      "design_in_our_words": "Months on x, number shipped on y. Raw monthly values as dots or crosses with a smooth line for each of two destinations. Three dashed vertical lines name the steps of the law.",
@@ -1069,6 +1103,8 @@
     "figure": "Figure 2",
     "list_year": 2025,
     "rank": 10,
+    "citation": "Kuruc, Kevin, Melissa LoPalo, and Sean O'Connor. 2025. \"The Willingness to Pay for a Cooler Day: Evidence from 50 Years of Major League Baseball Games.\" American Economic Journal: Applied Economics 17 (1): 126–159.",
+    "doi": "https://doi.org/10.1257/app.20220606",
     "aea_page": "https://www.aeaweb.org/research/chart/pay-cooler-day-baseball"
    },
    "featured_examples": [
@@ -1085,6 +1121,7 @@
       "Juan David Torres"
      ],
      "journal": "American Economic Review: Insights",
+     "citation": "Abramitzky, Ran, Leah Boustan, Elisa Jácome, Santiago Pérez, and Juan David Torres. 2024. \"Law-Abiding Immigrants: The Incarceration Gap between Immigrants and the US-Born, 1870–2020.\" American Economic Review: Insights 6 (4): 453–471.",
      "year": 2024,
      "doi": "https://doi.org/10.1257/aeri.20230459",
      "design_in_our_words": "Years over a century and a half on x, rate per 100,000 on y. Six small panels with one scale, one per group of origin; the same comparison line is repeated in each. Two colours and two markers. Points show that early years are ten years apart and late ones are yearly.",
@@ -1103,6 +1140,7 @@
       "Yichao Zhu"
      ],
      "journal": "American Economic Review",
+     "citation": "Berndt, Antje, Darrell Duffie, and Yichao Zhu. 2025. \"The Decline of Too Big to Fail.\" American Economic Review 115 (3): 945–974.",
      "year": 2025,
      "doi": "https://doi.org/10.1257/aer.20220846",
      "design_in_our_words": "Months over 22 years on x, an estimated probability in percent on y. One dark line in a pale band, grey blocks behind it for recessions.",
@@ -1121,6 +1159,7 @@
       "Sean O'Connor"
      ],
      "journal": "American Economic Journal: Applied Economics",
+     "citation": "Kuruc, Kevin, Melissa LoPalo, and Sean O'Connor. 2025. \"The Willingness to Pay for a Cooler Day: Evidence from 50 Years of Major League Baseball Games.\" American Economic Journal: Applied Economics 17 (1): 126–159.",
      "year": 2025,
      "doi": "https://doi.org/10.1257/app.20220606",
      "design_in_our_words": "Weeks of a season on x, attendance as percent of the first week on y. Five lines with their own colour and dash pattern, each named at its right end. The y axis does not start at zero.",
@@ -1139,6 +1178,7 @@
       "Madeline Zavodny"
      ],
      "journal": "Journal of Economic Perspectives",
+     "citation": "Hanson, Gordon, Pia Orrenius, and Madeline Zavodny. 2023. \"US Immigration from Latin America in Historical Perspective.\" Journal of Economic Perspectives 37 (1): 199–222.",
      "year": 2023,
      "doi": "https://doi.org/10.1257/jep.37.1.199",
      "design_in_our_words": "Census years on x, share of the population on y. Three panels for three sets of origins and periods, four to six lines each. Colour, line pattern and hollow marker all differ, so it survives printing in grey.",
@@ -1156,6 +1196,7 @@
       "Zachary Liscow"
      ],
      "journal": "American Economic Journal: Applied Economics",
+     "citation": "Brooks, Leah, and Zachary Liscow. 2023. \"Infrastructure Costs.\" American Economic Journal: Applied Economics 15 (2): 1–30.",
      "year": 2023,
      "doi": "https://doi.org/10.1257/app.20200398",
      "design_in_our_words": "Years on x, index with one base year at 100 on y. The series of interest is red and leaves the three possible causes far below. Names stand beside the lines in the colour of the line.",
@@ -1175,6 +1216,7 @@
       "Matthew Wiswall"
      ],
      "journal": "Journal of Economic Perspectives",
+     "citation": "Flood, Sarah, Joel McMurry, Aaron Sojourner, and Matthew Wiswall. 2022. \"Inequality in Early Care Experienced by US Children.\" Journal of Economic Perspectives 36 (2): 199–222.",
      "year": 2022,
      "doi": "https://doi.org/10.1257/jep.36.2.199",
      "design_in_our_words": "Survey years on x, hours on y. Two panels, total care and direct care, with the same two groups, black circles and grey squares. The two panels have different scales and neither starts at zero.",
@@ -1192,6 +1234,7 @@
       "Junsen Zhang"
      ],
      "journal": "Journal of Economic Literature",
+     "citation": "Zhang, Junsen. 2021. \"A Survey on Income Inequality in China.\" Journal of Economic Literature 59 (4): 1191–1239.",
      "year": 2021,
      "doi": "https://doi.org/10.1257/jel.20201495",
      "design_in_our_words": "Years on x and two y axes, one for a ratio and one for the Gini coefficient. Two joined series in blue and red. With these two scales the lines run close together; other scales would pull them apart.",
@@ -1210,6 +1253,7 @@
       "Amory Gethin"
      ],
      "journal": "American Economic Journal: Applied Economics",
+     "citation": "Blanchet, Thomas, Lucas Chancel, and Amory Gethin. 2022. \"Why Is Europe More Equal than the United States?\" American Economic Journal: Applied Economics 14 (4): 480–518.",
      "year": 2022,
      "doi": "https://doi.org/10.1257/app.20200703",
      "design_in_our_words": "Years on x, share of income on y. Two panels, one per region, on one scale. Colour family tells the income group and depth of colour tells before or after tax, so four lines are read as two pairs.",
@@ -1228,6 +1272,7 @@
       "Brad Hershbein"
      ],
      "journal": "American Economic Review",
+     "citation": "Yeh, Chen, Claudia Macaluso, and Brad Hershbein. 2022. \"Monopsony in the US Labor Market.\" American Economic Review 112 (7): 2099–2138.",
      "year": 2022,
      "doi": "https://doi.org/10.1257/aer.20200025",
      "design_in_our_words": "Census years, five years apart, on x, index with the first year at 1 on y. One black line with dots in a grey band. The band is not symmetric and very wide in one year, which is shown and not cut.",
@@ -1244,6 +1289,7 @@
       "Guido Alfani"
      ],
      "journal": "Journal of Economic Literature",
+     "citation": "Alfani, Guido. 2021. \"Economic Inequality in Preindustrial Times: Europe and Beyond.\" Journal of Economic Literature 59 (1): 3–44.",
      "year": 2021,
      "doi": "https://doi.org/10.1257/jel.20191449",
      "design_in_our_words": "Seven centuries on x, share held by the top tenth on y. Two sources in black and grey that overlap for a moment; the break between them is left open. Horizontal grid only.",
@@ -1261,6 +1307,7 @@
       "Eric Zwick"
      ],
      "journal": "Journal of Economic Perspectives",
+     "citation": "Kopczuk, Wojciech, and Eric Zwick. 2020. \"Business Incomes at the Top.\" Journal of Economic Perspectives 34 (4): 27–51.",
      "year": 2020,
      "doi": "https://doi.org/10.1257/jep.34.4.27",
      "design_in_our_words": "Years on x, income share on y. The actual series and one with a part held at its value in a base year. Arrows and text at the right split the rise since that year into two parts.",
@@ -1386,6 +1433,8 @@
     "figure": "Figure 5",
     "list_year": 2022,
     "rank": 5,
+    "citation": "Jardim, Ekaterina, Mark C. Long, Robert Plotnick, Emma van Inwegen, Jacob Vigdor, and Hilary Wething. 2022. \"Minimum-Wage Increases and Low-Wage Employment: Evidence from Seattle.\" American Economic Journal: Economic Policy 14 (2): 263–314.",
+    "doi": "https://doi.org/10.1257/pol.20180578",
     "aea_page": "https://www.aeaweb.org/research/charts/seattle-minimum-wage-increase"
    },
    "featured_examples": [
@@ -1403,6 +1452,7 @@
       "Hilary Wething"
      ],
      "journal": "American Economic Journal: Economic Policy",
+     "citation": "Jardim, Ekaterina, Mark C. Long, Robert Plotnick, Emma van Inwegen, Jacob Vigdor, and Hilary Wething. 2022. \"Minimum-Wage Increases and Low-Wage Employment: Evidence from Seattle.\" American Economic Journal: Economic Policy 14 (2): 263–314.",
      "year": 2022,
      "doi": "https://doi.org/10.1257/pol.20180578",
      "design_in_our_words": "Quarters on x, index with 100 at the date before the policy on y. The treated city solid, its weighted comparison dashed. Three vertical lines carry the steps of the policy as text along the line.",
@@ -1517,6 +1567,8 @@
     "figure": "Figure 3",
     "list_year": 2026,
     "rank": 4,
+    "citation": "Bloom, Nicholas, Leonardo Iacovone, Mariana Pereira-López, and John Van Reenen. 2026. \"Management and Misallocation in Mexico.\" American Economic Journal: Macroeconomics 18 (2): 429–456.",
+    "doi": "https://doi.org/10.1257/mac.20220034",
     "aea_page": "https://www.aeaweb.org/research/chart/management-misallocation-mexico-us"
    },
    "featured_examples": [
@@ -1532,6 +1584,7 @@
       "John Van Reenen"
      ],
      "journal": "American Economic Journal: Macroeconomics",
+     "citation": "Bloom, Nicholas, Leonardo Iacovone, Mariana Pereira-López, and John Van Reenen. 2026. \"Management and Misallocation in Mexico.\" American Economic Journal: Macroeconomics 18 (2): 429–456.",
      "year": 2026,
      "doi": "https://doi.org/10.1257/mac.20220034",
      "design_in_our_words": "Management score on x, number of employees on a log scale with plain numbers on y. Binned means with a straight fit for each of three groups; colour and marker shape differ. Slope and standard error stand in the legend beside the group's name.",
@@ -1546,6 +1599,7 @@
       "Jhacova Williams"
      ],
      "journal": "American Economic Journal: Applied Economics",
+     "citation": "Williams, Jhacova. 2022. \"Historical Lynchings and the Contemporary Voting Behavior of Blacks.\" American Economic Journal: Applied Economics 14 (3): 224–253.",
      "year": 2022,
      "doi": "https://doi.org/10.1257/app.20190549",
      "design_in_our_words": "Historical rate on x, share registered to vote on y, both after controls. About twenty binned means and one straight line. One far point is left in view, so the reader can judge its weight.",
@@ -1564,6 +1618,7 @@
       "Mårten Palme"
      ],
      "journal": "American Economic Review",
+     "citation": "Adermon, Adrian, Mikael Lindahl, and Mårten Palme. 2021. \"Dynastic Human Capital, Inequality, and Intergenerational Mobility.\" American Economic Review 111 (5): 1523–1548.",
      "year": 2021,
      "doi": "https://doi.org/10.1257/aer.20190553",
      "design_in_our_words": "Family schooling in standard deviations on x, child's grades on y. Binned means joined by lines for four ways to define the family. A grey 45 degree line shows what full persistence would look like; lines get steeper as more relatives count.",
@@ -1683,6 +1738,8 @@
     "figure": "Figure 4",
     "list_year": 2022,
     "rank": 6,
+    "citation": "Akhtari, Mitra, Diana Moreira, and Laura Trucco. 2022. \"Political Turnover, Bureaucratic Turnover, and the Quality of Public Services.\" American Economic Review 112 (2): 442–493.",
+    "doi": "https://doi.org/10.1257/aer.20171867",
     "aea_page": "https://www.aeaweb.org/research/charts/political-bureaucratic-turnover-education-brazil"
    },
    "featured_examples": [
@@ -1698,6 +1755,7 @@
       "Vincent Pons"
      ],
      "journal": "American Economic Review",
+     "citation": "Di Tella, Rafael, Randy Kotti, Caroline Le Pennec, and Vincent Pons. 2025. \"Keep Your Enemies Closer: Strategic Platform Adjustments during US and French Elections.\" American Economic Review 115 (8): 2488–2528.",
      "year": 2025,
      "doi": "https://doi.org/10.1257/aer.20231045",
      "design_in_our_words": "Distance to the cutoff in standard deviations on x, change in similarity on y. Few binned means, a curved fit on each side that stops at the cutoff, a solid vertical line. No intervals on the picture.",
@@ -1716,6 +1774,7 @@
       "Jeffrey Weaver"
      ],
      "journal": "American Economic Review",
+     "citation": "Narasimhan, Veda, and Jeffrey Weaver. 2024. \"Polity Size and Local Government Performance: Evidence from India.\" American Economic Review 114 (11): 3385–3426.",
      "year": 2024,
      "doi": "https://doi.org/10.1257/aer.20221712",
      "design_in_our_words": "Village population around the cutoff of 1,000 on x, one index per panel on y. Six panels. Grey dots for bin means, a straight line on each side, pale jagged lines for the intervals of the bins, vertical line at the cutoff.",
@@ -1734,6 +1793,7 @@
       "Laura Trucco"
      ],
      "journal": "American Economic Review",
+     "citation": "Akhtari, Mitra, Diana Moreira, and Laura Trucco. 2022. \"Political Turnover, Bureaucratic Turnover, and the Quality of Public Services.\" American Economic Review 112 (2): 442–493.",
      "year": 2022,
      "doi": "https://doi.org/10.1257/aer.20171867",
      "design_in_our_words": "Vote margin on x, test score on y. Two panels for two grades. Binned means with a straight line on each side of a dashed cutoff. Estimate, standard error and bandwidth are printed in each panel.",
@@ -1856,6 +1916,8 @@
     "figure": "Figure 9",
     "list_year": 2021,
     "rank": 5,
+    "citation": "Zinovyeva, Natalia, and Maryna Tverdostup. 2021. \"Gender Identity, Coworking Spouses, and Relative Income within Households.\" American Economic Journal: Applied Economics 13 (4): 258–284.",
+    "doi": "https://doi.org/10.1257/app.20180542",
     "aea_page": "https://www.aeaweb.org/research/charts/coworking-couples-earnings-gender-breadwinner"
    },
    "featured_examples": [
@@ -1869,6 +1931,7 @@
       "Maryna Tverdostup"
      ],
      "journal": "American Economic Journal: Applied Economics",
+     "citation": "Zinovyeva, Natalia, and Maryna Tverdostup. 2021. \"Gender Identity, Coworking Spouses, and Relative Income within Households.\" American Economic Journal: Applied Economics 13 (4): 258–284.",
      "year": 2021,
      "doi": "https://doi.org/10.1257/app.20180542",
      "design_in_our_words": "The wife's share of the couple's earnings in narrow bins on x, share of couples on y. Two panels for two kinds of couples. Dots for the bins, a smooth line fitted on each side of a vertical line at one half; couples at exactly one half are shown both in and out.",
@@ -1998,6 +2061,8 @@
     "figure": "Figure 9",
     "list_year": 2026,
     "rank": 9,
+    "citation": "Hankins, Kristine W., Morteza Momeni, and David Sovich. 2026. \"Consumer Credit and the Incidence of Tariffs: Evidence from the Auto Industry.\" American Economic Review 116 (2): 627–673.",
+    "doi": "https://doi.org/10.1257/aer.20230432",
     "aea_page": "https://www.aeaweb.org/research/chart/consumer-credit-incidence-tariffs"
    },
    "featured_examples": [
@@ -2012,6 +2077,7 @@
       "David Sovich"
      ],
      "journal": "American Economic Review",
+     "citation": "Hankins, Kristine W., Morteza Momeni, and David Sovich. 2026. \"Consumer Credit and the Incidence of Tariffs: Evidence from the Auto Industry.\" American Economic Review 116 (2): 627–673.",
      "year": 2026,
      "doi": "https://doi.org/10.1257/aer.20230432",
      "design_in_our_words": "Quartiles from low to high on x, effect on y. Two panels, one for income and one for credit score, on the same scale. One dot with a capped interval per quartile, joined by a thin line, zero line drawn. Black only.",
@@ -2028,6 +2094,7 @@
       "Nicolás Ajzenman"
      ],
      "journal": "American Economic Journal: Applied Economics",
+     "citation": "Ajzenman, Nicolás. 2021. \"The Power of Example: Corruption Spurs Corruption.\" American Economic Journal: Applied Economics 13 (2): 230–257.",
      "year": 2021,
      "doi": "https://doi.org/10.1257/app.20180612",
      "design_in_our_words": "Quartiles 1 to 4 on x, effect on y. One dot with a wide capped interval for each, zero line. Nothing else, so the reader sees at once how uncertain each one is.",
@@ -2133,6 +2200,8 @@
     "figure": "Figure 2",
     "list_year": 2026,
     "rank": 2,
+    "citation": "Jensen, Mathias Fjællegaard, and Ning Zhang. 2026. \"Effects of Parental Death on Labor Market Outcomes.\" American Economic Review 116 (5): 1811–1836.",
+    "doi": "https://doi.org/10.1257/aer.20240432",
     "aea_page": "https://www.aeaweb.org/research/chart/parental-death-labor-market"
    },
    "featured_examples": [
@@ -2146,6 +2215,7 @@
       "Ning Zhang"
      ],
      "journal": "American Economic Review",
+     "citation": "Jensen, Mathias Fjællegaard, and Ning Zhang. 2026. \"Effects of Parental Death on Labor Market Outcomes.\" American Economic Review 116 (5): 1811–1836.",
      "year": 2026,
      "doi": "https://doi.org/10.1257/aer.20240432",
      "design_in_our_words": "Two panels, one per parent who died, each with a bar for men and a bar for women. Bars hang down from zero because the effect is a loss in percent. Intervals on the bars; the difference between the bars, its F statistic and p-value are printed under them, and the comparisons across panels below the axis.",
@@ -2164,6 +2234,7 @@
       "Pedro C. Sant'Anna"
      ],
      "journal": "American Economic Review: Insights",
+     "citation": "Ajzenman, Nicolás, Bruno Ferman, and Pedro C. Sant'Anna. 2025. \"Discrimination in the Formation of Academic Networks: A Field Experiment on #EconTwitter.\" American Economic Review: Insights 7 (3): 357–375.",
      "year": 2025,
      "doi": "https://doi.org/10.1257/aeri.20240298",
      "design_in_our_words": "Eight groups on x, sorted from lowest to highest, share on y from zero. Pale grey bars with black intervals; the group's name and its value are written inside the bar, so no legend and no tilted labels are needed.",
@@ -2181,6 +2252,7 @@
       "Edward L. Glaeser"
      ],
      "journal": "Journal of Economic Perspectives",
+     "citation": "Cutler, David M., and Edward L. Glaeser. 2021. \"When Innovation Goes Wrong: Technological Regress and the Opioid Epidemic.\" Journal of Economic Perspectives 35 (4): 171–196.",
      "year": 2021,
      "doi": "https://doi.org/10.1257/jep.35.4.171",
      "design_in_our_words": "Number of painful conditions (0, 1, 2 or more) on x. Paired bars for two periods show the share of people on the left axis; two lines show the share taking the drug on the right axis. Periods are written on the plot. No intervals.",
@@ -2199,6 +2271,7 @@
       "Jenna Stearns"
      ],
      "journal": "AEA Papers and Proceedings",
+     "citation": "Deryugina, Tatyana, Olga Shurchkov, and Jenna Stearns. 2021. \"COVID-19 Disruptions Disproportionately Affect Female Academics.\" AEA Papers and Proceedings 111: 164–168.",
      "year": 2021,
      "doi": "https://doi.org/10.1257/pandp.20211017",
      "design_in_our_words": "Seven uses of time on x, change in hours per day on y, above and below zero. Paired bars for women and men in dark and light blue, small intervals, tilted names.",
@@ -2318,6 +2391,8 @@
     "figure": "Figure 1",
     "list_year": 2026,
     "rank": 8,
+    "citation": "Carpenter, Christopher S., Donn Feir, Krishna Pendakur, and Casey Warman. 2026. \"Nonbinary and Transgender Identities and Earnings: Evidence from a National Census.\" American Economic Review: Insights 8 (1): 36–52.",
+    "doi": "https://doi.org/10.1257/aeri.20240571",
     "aea_page": "https://www.aeaweb.org/research/chart/nonbinary-transgender-identities-earnings"
    },
    "featured_examples": [
@@ -2333,6 +2408,7 @@
       "Casey Warman"
      ],
      "journal": "American Economic Review: Insights",
+     "citation": "Carpenter, Christopher S., Donn Feir, Krishna Pendakur, and Casey Warman. 2026. \"Nonbinary and Transgender Identities and Earnings: Evidence from a National Census.\" American Economic Review: Insights 8 (1): 36–52.",
      "year": 2026,
      "doi": "https://doi.org/10.1257/aeri.20240571",
      "design_in_our_words": "Quantiles 10 to 90 on x, earnings gap to a reference group on y, zero line at the top. Five groups with their own colour and marker, joined points, pale shaded bands for most of them. Wide sample, so bands overlap but stay readable.",
@@ -2454,6 +2530,8 @@
     "figure": "Figure 1",
     "list_year": 2023,
     "rank": 7,
+    "citation": "Oh, Suanna. 2023. \"Does Identity Affect Labor Supply?\" American Economic Review 113 (8): 2055–2083.",
+    "doi": "https://doi.org/10.1257/aer.20211826",
     "aea_page": "https://www.aeaweb.org/research/charts/labor-supply-castes-india"
    },
    "featured_examples": [
@@ -2466,6 +2544,7 @@
       "Suanna Oh"
      ],
      "journal": "American Economic Review",
+     "citation": "Oh, Suanna. 2023. \"Does Identity Affect Labor Supply?\" American Economic Review 113 (8): 2055–2083.",
      "year": 2023,
      "doi": "https://doi.org/10.1257/aer.20211826",
      "design_in_our_words": "Minutes asked for on x, share who accept on y from 0 to 1. Two panels, control tasks and identity tasks, with the same three groups of tasks in both. Joined markers in pale grey bands, one legend below.",
@@ -2484,6 +2563,7 @@
       "Chieko Minami"
      ],
      "journal": "American Economic Journal: Microeconomics",
+     "citation": "Dessein, Wouter, Desmond (Ho-Fu) Lo, and Chieko Minami. 2022. \"Coordination and Organization Design: Theory and Micro-Evidence.\" American Economic Journal: Microeconomics 14 (4): 804–843.",
      "year": 2022,
      "doi": "https://doi.org/10.1257/mic.20200307",
      "design_in_our_words": "Two levels of uncertainty on x, amount delegated on y from zero. Two lines, one per level of the second factor, crossing each other. The four values and the names of the lines are written on the plot.",
@@ -2505,6 +2585,7 @@
       "Douglas O. Staiger"
      ],
      "journal": "American Economic Review: Insights",
+     "citation": "Goldhaber, Dan, Thomas J. Kane, Andrew McEachin, Emily Morton, Tyler Patterson, and Douglas O. Staiger. 2023. \"The Educational Consequences of Remote and Hybrid Instruction during the Pandemic.\" American Economic Review: Insights 5 (3): 377–392.",
      "year": 2023,
      "doi": "https://doi.org/10.1257/aeri.20220180",
      "design_in_our_words": "Share of the year taught remotely on x, shortfall in standard deviations on y, with a red line at zero on top. Three groups of schools by poverty, joined markers in different shapes. No intervals.",
@@ -2633,6 +2714,8 @@
     "figure": "Figure 3",
     "list_year": 2026,
     "rank": 5,
+    "citation": "Brouillette, Jean-Félix, Charles I. Jones, and Peter J. Klenow. 2025. \"Race and Economic Well-Being in the United States.\" American Economic Review: Insights 7 (4): 429–446.",
+    "doi": "https://doi.org/10.1257/aeri.20240467",
     "aea_page": "https://www.aeaweb.org/research/chart/race-economic-well-being-us"
    },
    "featured_examples": [
@@ -2647,6 +2730,7 @@
       "Peter J. Klenow"
      ],
      "journal": "American Economic Review: Insights",
+     "citation": "Brouillette, Jean-Félix, Charles I. Jones, and Peter J. Klenow. 2025. \"Race and Economic Well-Being in the United States.\" American Economic Review: Insights 7 (4): 429–446.",
      "year": 2025,
      "doi": "https://doi.org/10.1257/aeri.20240467",
      "design_in_our_words": "Calendar year on x, a ratio on a log scale on y, with 1 as parity. Coloured layers between 1 and the total show what each part takes away. Names stand inside the layers or point at the thin ones; there is no legend.",
@@ -2777,6 +2861,8 @@
     "figure": "Figure 2",
     "list_year": 2024,
     "rank": 2,
+    "citation": "Kofoed, Michael S., Lucas Gebhart, Dallas Gilmore, and Ryan Moschitto. 2024. \"Zooming to Class? Experimental Evidence on College Students’ Online Learning during COVID-19.\" American Economic Review: Insights 6 (3): 324–340.",
+    "doi": "https://doi.org/10.1257/aeri.20230077",
     "aea_page": "https://www.aeaweb.org/research/charts/college-online-learning-covid"
    },
    "featured_examples": [
@@ -2792,6 +2878,7 @@
       "Ryan Moschitto"
      ],
      "journal": "American Economic Review: Insights",
+     "citation": "Kofoed, Michael S., Lucas Gebhart, Dallas Gilmore, and Ryan Moschitto. 2024. \"Zooming to Class? Experimental Evidence on College Students’ Online Learning during COVID-19.\" American Economic Review: Insights 6 (3): 324–340.",
      "year": 2024,
      "doi": "https://doi.org/10.1257/aeri.20230077",
      "design_in_our_words": "Final grade on x, share of students at or below it on y. Two step lines, solid black for one group and dashed grey for the other. The distance between the lines is the effect at every grade.",
@@ -2917,6 +3004,8 @@
     "figure": "Figure 1",
     "list_year": 2024,
     "rank": 5,
+    "citation": "Drupp, Moritz A., Frikk Nesje, and Robert C. Schmidt. 2024. \"Pricing Carbon: Evidence from Expert Recommendations.\" American Economic Journal: Economic Policy 16 (4): 68–99.",
+    "doi": "https://doi.org/10.1257/pol.20220571",
     "aea_page": "https://www.aeaweb.org/research/charts/pricing-carbon-expert-recommendations"
    },
    "featured_examples": [
@@ -2931,6 +3020,7 @@
       "Robert C. Schmidt"
      ],
      "journal": "American Economic Journal: Economic Policy",
+     "citation": "Drupp, Moritz A., Frikk Nesje, and Robert C. Schmidt. 2024. \"Pricing Carbon: Evidence from Expert Recommendations.\" American Economic Journal: Economic Policy 16 (4): 68–99.",
      "year": 2024,
      "doi": "https://doi.org/10.1257/pol.20220571",
      "design_in_our_words": "Target year on x, recommended price on y. For each year the single answers as jittered dots, a box with median and quartiles and a cross for the mean, and half a density beside it. A second panel stretches the scale for the last year so its long tail fits.",
@@ -3065,6 +3155,8 @@
     "figure": "Figure 1",
     "list_year": 2023,
     "rank": 4,
+    "citation": "Clausing, Kimberly A., and Catherine Wolfram. 2023. \"Carbon Border Adjustments, Climate Clubs, and Subsidy Races When Climate Policies Vary.\" Journal of Economic Perspectives 37 (3): 137–162.",
+    "doi": "https://doi.org/10.1257/jep.37.3.137",
     "aea_page": "https://www.aeaweb.org/research/charts/climate-policies-across-countries"
    },
    "featured_examples": [
@@ -3078,6 +3170,7 @@
       "Catherine Wolfram"
      ],
      "journal": "Journal of Economic Perspectives",
+     "citation": "Clausing, Kimberly A., and Catherine Wolfram. 2023. \"Carbon Border Adjustments, Climate Clubs, and Subsidy Races When Climate Policies Vary.\" Journal of Economic Perspectives 37 (3): 137–162.",
      "year": 2023,
      "doi": "https://doi.org/10.1257/jep.37.3.137",
      "design_in_our_words": "Share of emissions covered on x, carbon price on y. One bubble per country, area for the share of world emissions, colour for the continent, the name beside each. A small key explains the sizes.",
@@ -3097,6 +3190,7 @@
       "Roberto Samaniego"
      ],
      "journal": "American Economic Journal: Macroeconomics",
+     "citation": "Jedwab, Remi, Paul Romer, Asif M. Islam, and Roberto Samaniego. 2023. \"Human Capital Accumulation at Work: Estimates for the World and Implications for Development.\" American Economic Journal: Macroeconomics 15 (3): 191–223.",
      "year": 2023,
      "doi": "https://doi.org/10.1257/mac.20210002",
      "design_in_our_words": "Log income per person on x, return to a year of experience on y. One dot per country with its three-letter code. No fitted line. Crowded in the middle, yet any country can be found.",
@@ -3135,6 +3229,7 @@
       "Shuo Chen"
      ],
      "journal": "American Economic Review",
+     "citation": "Cao, Yiming, and Shuo Chen. 2022. \"Rebel on the Canal: Disrupted Trade Access and Social Conflict in China, 1650–1911.\" American Economic Review 112 (5): 1555–1590.",
      "year": 2022,
      "doi": "https://doi.org/10.1257/aer.20201283",
      "design_in_our_words": "Two maps side by side, before and after, with the same five grey classes. A thick black line shows the canal and dots with names the cities, so the change is seen to follow the line.",

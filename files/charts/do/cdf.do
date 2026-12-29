@@ -17,6 +17,13 @@
 *           next one. The ends of the axis are cut, the shares are not.
 * RUN       do cdf.do "folder with the .dta files" ["folder for the picture"]
 *           with _style.do in the current folder
+* COLOURS   As in Figure 2 of: Kofoed, Michael S., Lucas Gebhart,
+*           Dallas Gilmore, and Ryan Moschitto. 2024. "Zooming to
+*           Class? Experimental Evidence on College Students’ Online
+*           Learning during COVID-19." American Economic Review:
+*           Insights 6 (3): 324–340.
+*           https://doi.org/10.1257/aeri.20230077 Cite it if your
+*           picture keeps them.
 * OPTIONS   cumul makes the curve of single people (it comes with Stata).
 * =====================================================================
 version 15

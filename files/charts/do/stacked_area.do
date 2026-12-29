@@ -17,6 +17,12 @@
 *           not old-age pension alone.
 * RUN       do stacked_area.do "folder with the .dta files" ["folder for the picture"]
 *           with _style.do in the current folder
+* COLOURS   As in Figure 3 of: Brouillette, Jean-Félix, Charles I.
+*           Jones, and Peter J. Klenow. 2025. "Race and Economic
+*           Well-Being in the United States." American Economic Review:
+*           Insights 7 (4): 429–446.
+*           https://doi.org/10.1257/aeri.20240467 Cite it if your
+*           picture keeps them.
 * OPTIONS   None needed.
 * =====================================================================
 version 15

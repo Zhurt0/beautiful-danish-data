@@ -17,6 +17,12 @@
 *           If you have years before the start, use event_study.do.
 * RUN       do effect_path.do "folder with the .dta files" ["folder for the picture"]
 *           with _style.do in the current folder
+* COLOURS   As in Figure 4 of: Ager, Philipp, Marc Goñi, and Kjell G.
+*           Salvanes. 2026. "Gender-Biased Technological Change:
+*           Milking Machines and the Exodus of Women from Farming."
+*           American Economic Review 116 (1): 246–286.
+*           https://doi.org/10.1257/aer.20240167 Cite it if your
+*           picture keeps them.
 * OPTIONS   reghdfe is faster with many fixed effects; coefplot draws the points.
 * =====================================================================
 version 15

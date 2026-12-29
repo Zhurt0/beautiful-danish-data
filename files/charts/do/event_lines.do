@@ -18,6 +18,12 @@
 *           a comparison group and intervals use event_study.do.
 * RUN       do event_lines.do "folder with the .dta files" ["folder for the picture"]
 *           with _style.do in the current folder
+* COLOURS   As in Figure 1 of: Bertheau, Antoine, Edoardo Maria Acabbi,
+*           Cristina Barceló, Andreas Gulyas, Stefano Lombardi, and
+*           Raffaele Saggio. 2023. "The Unequal Consequences of Job
+*           Loss across Countries." American Economic Review: Insights
+*           5 (3): 393–408. https://doi.org/10.1257/aeri.20220006 Cite
+*           it if your picture keeps them.
 * OPTIONS   None needed.
 * =====================================================================
 version 15

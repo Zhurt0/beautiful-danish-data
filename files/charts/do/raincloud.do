@@ -18,6 +18,12 @@
 *           for your project's rules on densities.
 * RUN       do raincloud.do "folder with the .dta files" ["folder for the picture"]
 *           with _style.do in the current folder
+* COLOURS   As in Figure 1 of: Drupp, Moritz A., Frikk Nesje, and
+*           Robert C. Schmidt. 2024. "Pricing Carbon: Evidence from
+*           Expert Recommendations." American Economic Journal:
+*           Economic Policy 16 (4): 68–99.
+*           https://doi.org/10.1257/pol.20220571 Cite it if your
+*           picture keeps them.
 * OPTIONS   None needed. graph box is the plain box plot.
 * =====================================================================
 version 15

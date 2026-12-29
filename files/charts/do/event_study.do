@@ -22,6 +22,12 @@
 *           not in FTBARN is not seen: its parent counts as childless.
 * RUN       do event_study.do "folder with the .dta files" ["folder for the picture"]
 *           with _style.do in the current folder
+* COLOURS   As in Figure 1 of: Andersen, Steffen, Elin Colmsjö,
+*           Gianpaolo Parise, and Kim Peijnenburg. 2026. "Breaking Bad:
+*           How Health Shocks Prompt Crime." American Economic Journal:
+*           Applied Economics 18 (1): 88–119.
+*           https://doi.org/10.1257/app.20220769 Cite it if your
+*           picture keeps them.
 * OPTIONS   User commands that do parts of this: reghdfe, coefplot.
 * =====================================================================
 version 15

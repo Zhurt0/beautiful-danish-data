@@ -23,6 +23,12 @@
 *           other bin widths.
 * RUN       do threshold_density.do "folder with the .dta files" ["folder for the picture"]
 *           with _style.do in the current folder
+* COLOURS   As in Figure 9 of: Zinovyeva, Natalia, and Maryna
+*           Tverdostup. 2021. "Gender Identity, Coworking Spouses, and
+*           Relative Income within Households." American Economic
+*           Journal: Applied Economics 13 (4): 258–284.
+*           https://doi.org/10.1257/app.20180542 Cite it if your
+*           picture keeps them.
 * OPTIONS   rddensity, a user command, tests the jump without bins.
 * =====================================================================
 version 15

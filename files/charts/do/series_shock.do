@@ -20,6 +20,12 @@
 *           two series is not yet a causal estimate.
 * RUN       do series_shock.do "folder with the .dta files" ["folder for the picture"]
 *           with _style.do in the current folder
+* COLOURS   As in Figure 2 of: Tanaka, Shinsuke, Kensuke Teshima, and
+*           Eric Verhoogen. 2022. "North-South Displacement Effects of
+*           Environmental Regulation: The Case of Battery Recycling."
+*           American Economic Review: Insights 4 (3): 271–288.
+*           https://doi.org/10.1257/aeri.20210201 Cite it if your
+*           picture keeps them.
 * OPTIONS   None needed. lowess gives a curved line on each side.
 * =====================================================================
 version 15

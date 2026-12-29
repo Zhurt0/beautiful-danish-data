@@ -19,6 +19,12 @@
 *           the groups have an order.
 * RUN       do coef_groups.do "folder with the .dta files" ["folder for the picture"]
 *           with _style.do in the current folder
+* COLOURS   As in Figure 9 of: Hankins, Kristine W., Morteza Momeni,
+*           and David Sovich. 2026. "Consumer Credit and the Incidence
+*           of Tariffs: Evidence from the Auto Industry." American
+*           Economic Review 116 (2): 627–673.
+*           https://doi.org/10.1257/aer.20230432 Cite it if your
+*           picture keeps them.
 * OPTIONS   coefplot draws the same from stored estimates.
 * =====================================================================
 version 15

@@ -23,6 +23,12 @@
 *           use a monthly register.
 * RUN       do rd.do "folder with the .dta files" ["folder for the picture"]
 *           with _style.do in the current folder
+* COLOURS   As in Figure 4 of: Akhtari, Mitra, Diana Moreira, and Laura
+*           Trucco. 2022. "Political Turnover, Bureaucratic Turnover,
+*           and the Quality of Public Services." American Economic
+*           Review 112 (2): 442–493.
+*           https://doi.org/10.1257/aer.20171867 Cite it if your
+*           picture keeps them.
 * OPTIONS   rdrobust chooses the bandwidth and corrects the intervals.
 * =====================================================================
 version 15

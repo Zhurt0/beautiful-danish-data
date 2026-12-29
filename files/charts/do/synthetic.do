@@ -23,6 +23,13 @@
 *           reached.
 * RUN       do synthetic.do "folder with the .dta files" ["folder for the picture"]
 *           with _style.do in the current folder
+* COLOURS   As in Figure 5 of: Jardim, Ekaterina, Mark C. Long, Robert
+*           Plotnick, Emma van Inwegen, Jacob Vigdor, and Hilary
+*           Wething. 2022. "Minimum-Wage Increases and Low-Wage
+*           Employment: Evidence from Seattle." American Economic
+*           Journal: Economic Policy 14 (2): 263–314.
+*           https://doi.org/10.1257/pol.20180578 Cite it if your
+*           picture keeps them.
 * OPTIONS   synth, a user command, also matches on other variables.
 * =====================================================================
 version 15

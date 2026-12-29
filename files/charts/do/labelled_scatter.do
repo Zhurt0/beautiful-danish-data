@@ -15,6 +15,12 @@
 *           at random: leave out those under "minpop" and say so.
 * RUN       do labelled_scatter.do "folder with the .dta files" ["folder for the picture"]
 *           with _style.do in the current folder
+* COLOURS   As in Figure 1 of: Clausing, Kimberly A., and Catherine
+*           Wolfram. 2023. "Carbon Border Adjustments, Climate Clubs,
+*           and Subsidy Races When Climate Policies Vary." Journal of
+*           Economic Perspectives 37 (3): 137–162.
+*           https://doi.org/10.1257/jep.37.3.137 Cite it if your
+*           picture keeps them.
 * OPTIONS   None needed.
 * =====================================================================
 version 15

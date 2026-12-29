@@ -19,6 +19,12 @@
 *           are those within the controls, which is another question.
 * RUN       do quantile.do "folder with the .dta files" ["folder for the picture"]
 *           with _style.do in the current folder
+* COLOURS   As in Figure 1 of: Carpenter, Christopher S., Donn Feir,
+*           Krishna Pendakur, and Casey Warman. 2026. "Nonbinary and
+*           Transgender Identities and Earnings: Evidence from a
+*           National Census." American Economic Review: Insights 8 (1):
+*           36–52. https://doi.org/10.1257/aeri.20240571 Cite it if
+*           your picture keeps them.
 * OPTIONS   sqreg gives tests between percentiles (slow). rifhdreg, a user
 *           command, gives effects on the percentiles of all people.
 * =====================================================================

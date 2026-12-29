@@ -18,6 +18,10 @@
 *           a description. The last level holds all higher ones too.
 * RUN       do dose_profile.do "folder with the .dta files" ["folder for the picture"]
 *           with _style.do in the current folder
+* COLOURS   As in Figure 1 of: Oh, Suanna. 2023. "Does Identity Affect
+*           Labor Supply?" American Economic Review 113 (8): 2055–2083.
+*           https://doi.org/10.1257/aer.20211826 Cite it if your
+*           picture keeps them.
 * OPTIONS   marginsplot gives a first look (it comes with Stata).
 * =====================================================================
 version 15

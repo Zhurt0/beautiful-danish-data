@@ -20,6 +20,12 @@
 *           their incomes hardly.
 * RUN       do binscatter.do "folder with the .dta files" ["folder for the picture"]
 *           with _style.do in the current folder
+* COLOURS   As in Figure 3 of: Bloom, Nicholas, Leonardo Iacovone,
+*           Mariana Pereira-López, and John Van Reenen. 2026.
+*           "Management and Misallocation in Mexico." American Economic
+*           Journal: Macroeconomics 18 (2): 429–456.
+*           https://doi.org/10.1257/mac.20220034 Cite it if your
+*           picture keeps them.
 * OPTIONS   binscatter or binsreg.
 * =====================================================================
 version 15
