@@ -129,7 +129,7 @@ NAV_MAIN = [("index.html", "Summary")]
 # Two themes: the people in the data (what the registers record) and the people who work on the data (the economists)
 NAV_GROUPS = [
     ("Registers", [("lifecycle.html", "Life course"), ("survey.html", "Survey"), ("variables.html", "Variables"), ("breaks.html", "What changed, and when"), ("samples.html", "Data & samples")]),
-    ("Economists", [("papers.html", "Papers"), ("network.html", "Author network"), ("schools.html", "Places and fields"), ("publication.html", "Publication analysis"), ("ideas.html", "Ideas to work on")]),
+    ("Economists", [("papers.html", "Papers"), ("packages/index.html", "Inside the replication packages"), ("network.html", "Author network"), ("schools.html", "Places and fields"), ("publication.html", "Publication analysis"), ("ideas.html", "Ideas to work on")]),
 ]
 
 
@@ -329,6 +329,18 @@ def defs_block(p):
             f'                    <ul>\n{items}                    </ul>\n{rep}                    </details>\n')
 
 
+# packages/ holds one page per replication package, made outside this repository from a reading of its code;
+# each page has its own switch between English and Chinese, so there is no copy under zh/.
+PACKAGES = sorted(f.stem for f in (ROOT / "packages").glob("[a-z]*.html") if f.stem != "index")
+
+
+def package_link(p):
+    if p["id"] not in PACKAGES:
+        return ""
+    return f"""                    <p class="defs"><a href="packages/{p['id']}.html">What the replication code does: registers, sample, variables, estimates</a></p>
+"""
+
+
 def paper_card(p, show_themes=True):
     themes = ""
     if show_themes:
@@ -339,7 +351,7 @@ def paper_card(p, show_themes=True):
                     <h4><a href="{scholar(p['title'])}" target="_blank" rel="noopener">{e(p['title'])}</a></h4>
                     <p class="meta">{e(p['authors'])} &middot; <em>{e(p['journal'])}</em>, {p['year']} &middot; <span class="level">{LEVEL_LABEL[p['level']]}</span></p>
                     <p class="summary">{e(p['summary'])}</p>
-{facts(p)}{defs_block(p)}{themes}
+{facts(p)}{defs_block(p)}{package_link(p)}{themes}
                 </article>
 """
 
@@ -4527,6 +4539,7 @@ def zh_page(page, src, tm, js):
     out = re.sub(r'\s*<link href="https://fonts\.googleapis\.com[^>]*>', "", out)
     out = out.replace('src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"', 'src="../vendor/d3.min.js"')
     out = re.sub(r'(?<=["\'(])(css|files|vendor)/', r"../\1/", out)
+    out = re.sub(r'href="(packages/[\w-]+\.html)"', r'href="../\1#zh"', out)
     sw_en = f'<p class="lang-switch"><span class="cur">EN</span><a href="zh/{page}" lang="zh-Hans" hreflang="zh-Hans">中文</a></p>'
     assert sw_en in out, page
     out = out.replace(sw_en, f'<p class="lang-switch"><a href="../{page}" lang="en" hreflang="en">EN</a><span class="cur">中文</span></p>')
@@ -4562,6 +4575,8 @@ def sitemap(pages, with_zh):
         alts = f'    <xhtml:link rel="alternate" hreflang="en" href="{SITE}{path}"/>\n    <xhtml:link rel="alternate" hreflang="zh-Hans" href="{SITE}zh/{path}"/>\n' if with_zh else ""
         for loc in [SITE + path] + ([SITE + "zh/" + path] if with_zh else []):
             out += f"  <url>\n    <loc>{loc}</loc>\n{alts}  </url>\n"
+    for name in ["index"] * bool(PACKAGES) + PACKAGES:
+        out += f"  <url>\n    <loc>{SITE}packages/{'' if name == 'index' else name + '.html'}</loc>\n  </url>\n"
     return out + "</urlset>\n"
 
 

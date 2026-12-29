@@ -12,6 +12,8 @@
   "Survey": "调查",
   "Variable map": "变量地图",
   "Author network": "作者网络",
+  "Inside the replication packages": "复现包里在做什么",
+  "What the replication code does: registers, sample, variables, estimates": "复现代码在做什么：登记库、样本、变量、估计",
   "Copenhagen vs Aarhus": "哥本哈根与奥胡斯",
   "More on this register: history, content, variables and pitfalls": "关于这个登记库的更多内容：历史、记录内容、变量和注意事项",
   "Maintained by <a href=\"https://zhurt0.github.io/rentianzhu/\">Rentian Zhu</a>, Copenhagen Business School. Summaries are my own reading of each paper. Corrections and additions are welcome as pull requests on <a href=\"https://github.com/Zhurt0/beautiful-danish-data\" target=\"_blank\" rel=\"noopener\">GitHub</a>.": "由哥本哈根商学院的 <a href=\"https://zhurt0.github.io/rentianzhu/\">Rentian Zhu（朱任天）</a> 维护。摘要是我本人对每篇论文的理解；欢迎在 <a href=\"https://github.com/Zhurt0/beautiful-danish-data\" target=\"_blank\" rel=\"noopener\">GitHub</a> 上提交 pull request 更正或补充。中文版说明：论文标题、作者、期刊、数据集名称和变量定义保留原文；摘要等内容译自英文版，如有出入以英文版为准。",
