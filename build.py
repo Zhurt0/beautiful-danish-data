@@ -31,7 +31,7 @@ for _s in SURVEYS:
     for _pid in _s.get("papers", []):
         SURVEYS_BY_PAPER.setdefault(_pid, []).append(_s)
 
-SITE = "https://danishdata.dk/"
+SITE = "https://zhurt0.github.io/beautiful-danish-data/"
 HOME = "https://zhurt0.github.io/rentianzhu/"
 
 GROUPS = [
@@ -2818,7 +2818,7 @@ def home_hero():
                 <h2 class="hero-title">What have economists learned from <em>Danish registers</em>?</h2>
                 <p class="hero-lead">{HOME_INTRO}</p>
                 <dl class="stats">{st}</dl>
-                <div class="qr"><img src="files/qr-beautiful-danish-data.svg" width="104" height="104" alt="QR code for danishdata.dk"><p>Scan to open this site on your phone</p></div>
+                <div class="qr"><img src="files/qr-beautiful-danish-data.svg" width="104" height="104" alt="QR code for zhurt0.github.io/beautiful-danish-data"><p>Scan to open this site on your phone</p></div>
             </div>
 {panels}        </div>
     </section>

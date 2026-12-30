@@ -2471,7 +2471,7 @@
   "What changes, row by row": "逐行看变化",
   "Three of the made-up people of Sandbox {0}, each picked by a fixed rule as the most typical of a kind. The same person can be followed from register to register by <code>PNR</code>, which is the point of register data. The table under each lists only what changes: a dated row comes from a date in the files, a row with a year from the file of that year.": "从沙盒 {0} 的虚构人物里挑出三个，每个都按固定规则选出，是某一类人里最典型的一个。同一个人可以凭 <code>PNR</code> 在一个个登记库之间追下去，这正是登记数据的意义所在。每人下面的表只列发生变化的地方：带具体日期的行取自文件里的日期变量，只写年份的行取自该年的文件。",
   "Pages": "页面",
-  "QR code for danishdata.dk": "danishdata.dk 的二维码",
+  "QR code for zhurt0.github.io/beautiful-danish-data": "zhurt0.github.io/beautiful-danish-data 的二维码",
   "published article": "已发表文章",
   "replication package": "复现包",
   "American Economic Review (forthcoming)": "American Economic Review（待刊）",

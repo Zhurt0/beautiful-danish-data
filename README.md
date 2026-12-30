@@ -2,7 +2,7 @@
 
 A field guide to economics published with Danish administrative register data.
 
-Live site: https://danishdata.dk/
+Live site: https://zhurt0.github.io/beautiful-danish-data/
 
 Ten pages, each also in Chinese under `zh/`. The header shows five and puts the rest under "More":
 
@@ -64,6 +64,6 @@ GitHub Pages serves the repository root from the `main` branch through the workf
 
 ## License
 
-The text and code of this repository, and the made-up data of the Danish Register Sandbox in it and in its releases, are released under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) (`LICENSE`). Credit: Rentian Zhu, Beautiful Danish Data, https://danishdata.dk/, or for the data: Rentian Zhu, Danish Register Sandbox, with the version, https://danishdata.dk/sandbox/.
+The text and code of this repository, and the made-up data of the Danish Register Sandbox in it and in its releases, are released under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) (`LICENSE`). Credit: Rentian Zhu, Beautiful Danish Data, https://zhurt0.github.io/beautiful-danish-data/, or for the data: Rentian Zhu, Danish Register Sandbox, with the version, https://zhurt0.github.io/beautiful-danish-data/sandbox/.
 
 The licence does not cover what others made: the questionnaires and codebooks in `files/surveys/`, the logos of other organisations in `files/workflow/`, the papers and replication packages that are described and linked, and `vendor/`, whose parts have their own licences. Summaries are the maintainer's own reading of each paper; always cite the original.

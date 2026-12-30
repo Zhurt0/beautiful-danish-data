@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://danishdata.dk/sitemap.xml
+Sitemap: https://zhurt0.github.io/beautiful-danish-data/sitemap.xml

@@ -6,16 +6,16 @@
     <title>上传前检查 | Danish Register Sandbox</title>
     <meta name="description" content="一份给 AI 编程智能体用的技能：在 Stata do 文件交给丹麦统计局之前，对照 Danish Register Sandbox 复查代码实际算的是什么、试跑一遍、筛查有没有微观数据，并列出仍不确定的事项。">
     <meta name="author" content="Rentian Zhu">
-    <link rel="canonical" href="https://danishdata.dk/zh/sandbox/review.html">
-    <link rel="alternate" hreflang="en" href="https://danishdata.dk/sandbox/review.html">
-    <link rel="alternate" hreflang="zh-Hans" href="https://danishdata.dk/zh/sandbox/review.html">
-    <link rel="alternate" hreflang="x-default" href="https://danishdata.dk/sandbox/review.html">
+    <link rel="canonical" href="https://zhurt0.github.io/beautiful-danish-data/zh/sandbox/review.html">
+    <link rel="alternate" hreflang="en" href="https://zhurt0.github.io/beautiful-danish-data/sandbox/review.html">
+    <link rel="alternate" hreflang="zh-Hans" href="https://zhurt0.github.io/beautiful-danish-data/zh/sandbox/review.html">
+    <link rel="alternate" hreflang="x-default" href="https://zhurt0.github.io/beautiful-danish-data/sandbox/review.html">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Danish Register Sandbox">
     <meta property="og:locale" content="zh_CN">
     <meta property="og:title" content="上传前检查 | Danish Register Sandbox">
     <meta property="og:description" content="一份给 AI 编程智能体用的技能：在 Stata do 文件交给丹麦统计局之前，对照 Danish Register Sandbox 复查代码实际算的是什么、试跑一遍、筛查有没有微观数据，并列出仍不确定的事项。">
-    <meta property="og:url" content="https://danishdata.dk/zh/sandbox/review.html">
+    <meta property="og:url" content="https://zhurt0.github.io/beautiful-danish-data/zh/sandbox/review.html">
     <link rel="stylesheet" href="../../css/styles.css?v=d5a3ed23">
 </head>
 <body class="dm dm-read">
@@ -56,7 +56,7 @@
 <ol>
 <li>Trace every reachable do, run, include and custom ado file. Resolve macros, loops, globals, working directories and filenames. List missing dependencies and unresolved dynamic calls. Check embedded Python, Mata, shell commands, network calls, package installs, file deletion and overwrites. Do not execute code with unresolved unsafe effects.</li>
 <li>Review every proposed attachment, including comments, hardcoded lists, input blocks, labels, filenames and bundled logs. Flag embedded records, identifiers, credentials, data dumps and encoded payloads. Distinguish references to variables such as PNR from actual identifier values. Report file and line numbers with redacted evidence. Exclude synthetic examples and logs from the proposed code-only handoff.</li>
-<li>Build a crosswalk of required files, years, fields, storage types, date units and keys. Prefer observed synthetic file headers and supplied project metadata. Use the <a href="https://danishdata.dk/sandbox/#files" target="_blank" rel="noopener">sandbox dictionary</a> as a reference. Distinguish documented availability from observed files. Do not mix releases or populations.</li>
+<li>Build a crosswalk of required files, years, fields, storage types, date units and keys. Prefer observed synthetic file headers and supplied project metadata. Use the <a href="https://zhurt0.github.io/beautiful-danish-data/sandbox/#files" target="_blank" rel="noopener">sandbox dictionary</a> as a reference. Distinguish documented availability from observed files. Do not mix releases or populations.</li>
 <li>Reconstruct the sample and estimand. Check missing values, numeric versus string comparisons, date conversion, lag gaps, duplicate keys, merge direction, unmatched records, denominators, weights and exclusions. For regressions, check treatment timing, comparison group, omitted periods, fixed effects, clustering and estimation sample. Identify any difference between the question and what the code estimates.</li>
 </ol>
 <p>For example, when merging BEF and IND, verify person uniqueness within each relevant year. In stacked years check PNR and year jointly. Inspect unmatched counts before restricting to matches. Never silently force a key by dropping duplicates or switching to a many-to-many merge. For age-specific wages, distinguish zero earnings from missing wages and check what population the mean covers.</p>
