@@ -125,7 +125,7 @@ def head(title, description, canonical, site="Beautiful Danish Data", body=""):
 """
 
 
-SB_NAME_NAV = "Datamark Sandbox"   # what the field guide calls it in its navigation; the site itself is Datamark
+SB_NAME = "Danish Register Sandbox"   # the name on every page; folders, files and addresses keep the earlier one, datamark
 NAV_MAIN = [("index.html", "Summary")]
 # Two themes: the people in the data (what the registers record) and the people who work on the data (the economists)
 NAV_GROUPS = [
@@ -178,7 +178,7 @@ def dm_nav(active):
         <div class="container head-row">
             <div class="brand">
                 <p class="eyebrow"><a href="{HOME}">Rentian Zhu</a> &rsaquo; Useful links</p>
-                <h1><a href="sandbox.html" translate="no"><em>Data</em>mark</a></h1>
+                <h1><a href="sandbox.html" translate="no"><em>Danish Register</em> Sandbox</a></h1>
             </div>
             <div class="head-right">
                 <p class="lang-switch"><span class="cur">EN</span><a href="zh/{active}" lang="zh-Hans" hreflang="zh-Hans">中文</a></p>
@@ -193,9 +193,9 @@ def dm_nav(active):
 
 DM_FOOTER = f"""    <footer>
         <div class="container">
-            <p>Datamark is made by <a href="{HOME}">Rentian Zhu</a>, Copenhagen Business School. It grew out of <a href="index.html">Beautiful Danish Data</a>, a field guide to economics published with Danish administrative data. The code is on <a href="https://github.com/Zhurt0/beautiful-danish-data/tree/main/sandbox" target="_blank" rel="noopener">GitHub</a>.</p>
+            <p>The Danish Register Sandbox is made by <a href="{HOME}">Rentian Zhu</a>, Copenhagen Business School. It grew out of <a href="index.html">Beautiful Danish Data</a>, a field guide to economics published with Danish administrative data. The code is on <a href="https://github.com/Zhurt0/beautiful-danish-data/tree/main/sandbox" target="_blank" rel="noopener">GitHub</a>.</p>
             <p>The names and codes follow <a href="https://www.dst.dk/en/Statistik/dokumentation/Times" target="_blank" rel="noopener">Statistics Denmark's documentation of its variables</a>, the choice of registers follows the replication packages of published papers, for example in the <a href="https://www.openicpsr.org/openicpsr/search/aea/studies" target="_blank" rel="noopener">AEA Data and Code Repository</a> and on <a href="https://dataverse.harvard.edu/" target="_blank" rel="noopener">Dataverse</a>, and the moments come mainly from <a href="https://www.statbank.dk" target="_blank" rel="noopener">StatBank Denmark</a>.</p>
-            <p>The made-up data, the code and the text are free to use, also for teaching and in published work, under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>: credit Rentian Zhu, Datamark, and name the version.</p>
+            <p>The made-up data, the code and the text are free to use, also for teaching and in published work, under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>: credit Rentian Zhu, Danish Register Sandbox, and name the version.</p>
             <p>AI tokens and funding were supported by Moira Daly and Anders Humlum.</p>
         </div>
     </footer>
@@ -390,7 +390,7 @@ def paper_card(p, show_themes=True):
 
 
 # ---------- selection note on the Summary page ----------
-HOME_INTRO = "Denmark links every resident, firm, hospital visit, tax return and job to a single identifier, and lets researchers work with the whole population from the 1980s onwards. This page is a reading list of the economics that has come out of that infrastructure in 31 leading journals in economics and econometrics: what question each paper asks, what it finds, and which registers it is built from. It tells two stories: <a href=\"lifecycle.html\">the people in the data</a>, the Danes whose lives the registers record, and <a href=\"network.html\">the people who work on the data</a>, the economists who turn those records into research. To try your own code there is <a href=\"sandbox.html\">Datamark</a>, with <a href=\"charts.html\">Stata templates for the charts</a> that papers use. What is written here comes from the papers, from <a href=\"https://www.dst.dk/en/Statistik/dokumentation/Times\" target=\"_blank\" rel=\"noopener\">Statistics Denmark's documentation of its variables</a> and from the replication packages that authors publish, for example in the <a href=\"https://www.openicpsr.org/openicpsr/search/aea/studies\" target=\"_blank\" rel=\"noopener\">AEA Data and Code Repository</a> and on <a href=\"https://dataverse.harvard.edu/\" target=\"_blank\" rel=\"noopener\">Dataverse</a>; the moments that Datamark is fitted to come mainly from <a href=\"https://www.statbank.dk\" target=\"_blank\" rel=\"noopener\">StatBank Denmark</a>."
+HOME_INTRO = "Denmark links every resident, firm, hospital visit, tax return and job to a single identifier, and lets researchers work with the whole population from the 1980s onwards. This page is a reading list of the economics that has come out of that infrastructure in 31 leading journals in economics and econometrics: what question each paper asks, what it finds, and which registers it is built from. It tells two stories: <a href=\"lifecycle.html\">the people in the data</a>, the Danes whose lives the registers record, and <a href=\"network.html\">the people who work on the data</a>, the economists who turn those records into research. To try your own code there is the <a href=\"sandbox.html\">Danish Register Sandbox</a>, with <a href=\"charts.html\">Stata templates for the charts</a> that papers use. What is written here comes from the papers, from <a href=\"https://www.dst.dk/en/Statistik/dokumentation/Times\" target=\"_blank\" rel=\"noopener\">Statistics Denmark's documentation of its variables</a> and from the replication packages that authors publish, for example in the <a href=\"https://www.openicpsr.org/openicpsr/search/aea/studies\" target=\"_blank\" rel=\"noopener\">AEA Data and Code Repository</a> and on <a href=\"https://dataverse.harvard.edu/\" target=\"_blank\" rel=\"noopener\">Dataverse</a>; the moments that the sandbox is fitted to come mainly from <a href=\"https://www.statbank.dk\" target=\"_blank\" rel=\"noopener\">StatBank Denmark</a>."
 SELECTION_AS_OF = "December 2026"
 SELECTION_EXTRA = ("The list was then checked twice. The <em>Review of Economic Studies</em> for 2005&ndash;2018 was screened article by article "
                    "(titles and abstracts of all 710 articles in volumes 72&ndash;85), which added one paper, "
@@ -2745,7 +2745,7 @@ def thumb_datamark():
 RING_STEPS = [
     ("Researcher", "Asks the question", [("researcher.webp", "An economist with a research idea")]),
     ("AI agent", "Writes the do-file", [("claude.svg", "Claude"), ("chatgpt.svg", "ChatGPT")]),
-    ("DATAMARK", "Test run on synthetic data", [("datamark.svg", "Datamark's people as a disc of dots")]),
+    ("Sandbox", "Test run on synthetic data", [("datamark.svg", "The sandbox's people as a disc of dots")]),
     ("analysis.do", "Goes to your DST contact", [("do-file.webp", "A do-file")]),
     ("Statistics Denmark", "Runs it on the real data", [("dst.webp", "The building of Statistics Denmark")]),
 ]
@@ -2764,7 +2764,7 @@ def workflow_ring():
             x, y = at(a + 360 / n - gap - back, r)
             arrows += f"M{x:.2f} {y:.2f}L{x1:.2f} {y1:.2f}"
         x, y = at(a)
-        fixed = ' translate="no"' if name in ("DATAMARK", "analysis.do") else ""
+        fixed = ' translate="no"' if name in ("Sandbox", "analysis.do") else ""
         imgs = "".join(f'<img src="files/workflow/{f}" alt="{e(alt)}">' for f, alt in pics)
         steps += f"""
                         <li style="left:{x:.2f}%;top:{y:.2f}%"><span class="ring-pic">{imgs}</span><b{fixed}>{name}</b><span>{text}</span></li>"""
@@ -2792,7 +2792,7 @@ def home_hero():
             ("lifecycle.html", "Life course", l_svg, "Life course", f"{n_ev} events in a life, from birth to death, and the {n_reg} registers that record them."),
         ]
         if SANDBOX:
-            tabs.append(("sandbox.html", "Datamark", thumb_datamark(), "Datamark",
+            tabs.append(("sandbox.html", "Sandbox", thumb_datamark(), SB_NAME,
                          f"{SANDBOX['start']:,} made-up people whose lives fill files shaped like the real ones. Write and test your code there."))
         inputs = "".join(f'<input type="radio" name="explore" id="ex{i}"{" checked" if i == 1 else ""}>' for i in range(1, len(tabs) + 1))
         labels = "".join(f'<label for="ex{i}">{e(t[1])}</label>' for i, t in enumerate(tabs, 1))
@@ -2822,15 +2822,16 @@ def home_hero():
 
 # ---------- Sandbox: a made-up population in files shaped like the registers (made by sandbox/generate.py) ----------
 _SB = ROOT / "data" / "sandbox.json"
-SANDBOX = json.loads(_SB.read_text()) if _SB.exists() else None
+# The files are named Datamark; where their descriptions of variables use the name, the pages say "the sandbox".
+SANDBOX = json.loads(re.sub(r"\b(in|because) Datamark\b", r"\1 the sandbox", _SB.read_text())) if _SB.exists() else None
 if SANDBOX:   # Datamark is a site of its own in datamark/ (DM_PAGES); the field guide links to it once
-    NAV_MAIN.append(("sandbox.html", SB_NAME_NAV))
+    NAV_MAIN.append(("sandbox.html", SB_NAME))
 SB_CODE = "https://github.com/Zhurt0/beautiful-danish-data/tree/main/sandbox"
 # THE SWITCH. The version that can be downloaded and the day it came out. On the day of a release this line is the only one to change:
 # it picks data/datamark-manifest-<version>.json, and with it every download, size, version number and date on the pages.
 DM_OUT = ("1.2.0", "2026-12-29")
 DM_BEFORE = "1.1.0"          # the version before the one that data/sandbox.json describes: registers and columns that its manifest lacks are marked as new
-DM_FULL, DM_QUICK = (f"Datamark {DM_OUT[0].rsplit('.', 1)[0]}",) * 2, ("Datamark quick", "Datamark 快速版")   # the two versions, English and Chinese
+DM_FULL, DM_QUICK = tuple(f"{n} {DM_OUT[0].rsplit('.', 1)[0]}" for n in ("Sandbox", "沙盒")), ("Sandbox quick", "沙盒快速版")   # the two versions, English and Chinese
 DM_FULL_N, DM_QUICK_N = 100_000, 10_000
 
 
@@ -2865,7 +2866,7 @@ if SANDBOX:
         if _b.get("version") not in ({_v, DM_OUT[0]} if DM_AHEAD else {_v}) or (_b.get("start"), _b.get("is_planted")) != (DM_FULL_N, True):
             _bad.append(f"{_f} is missing or was not made from the full version of {_v}")
     if _bad:
-        raise SystemExit("The Datamark pages cannot be built (sandbox/README.md, \"Run it\"):\n  " + "\n  ".join(_bad))
+        raise SystemExit("The sandbox pages cannot be built (sandbox/README.md, \"Run it\"):\n  " + "\n  ".join(_bad))
 # The people of the municipalities on 31 December 2008, counted from BEF200812. Count these, and SB_MOVED, again when the build changes.
 SB_SMALL = {"largest": 9384, "median": 790, "under100": 3, "under500": 21, "Læsø": 38, "Fanø": 60, "Samsø": 76}
 SB_MOVED = 92_501   # people whose KOM differs between two consecutive BEF files, BEF200712 to BEF202512, summed. The log's "moves" are only the yearly draw per household.
@@ -2990,7 +2991,6 @@ def sb_bench():
 
 
 
-SB_NAME = "Datamark"   # the sandbox's own name, with a subtitle in English and in Danish
 SB_TAG = "Code with agent. Test synthetically. Run at DST."   # the line under the name
 # The picture at the top: one person in ten a point of light on a sunflower spiral, in order of birth, so the oldest sit in
 # the middle and each year's newborns form the rim; with every person of the full version the disc would be solid. The
@@ -3196,7 +3196,7 @@ def dm_soon():
     """The line that says that the pages are ahead of the downloads; nothing once DM_OUT is the version they describe."""
     if not DM_AHEAD:
         return ""
-    return f'<p class="blurb"><b>Datamark {SB_V} is not released yet. These pages describe it; the downloads are still those of {DM_OUT[0]}.</b></p>'
+    return f'<p class="blurb"><b>Sandbox {SB_V} is not released yet. These pages describe it; the downloads are still those of {DM_OUT[0]}.</b></p>'
 
 
 def dm_groups():
@@ -3294,10 +3294,11 @@ def sb_download():
         <div class="container">
             <h2 class="section-title">Download</h2>
             <p class="blurb">{sizes}</p>
+            <p class="note">Until 30 December 2026 the sandbox was called Datamark. The files and the labels in them keep that name.</p>
             <p class="blurb">Fetch only the registers you need. Every group needs the first one, the population, to add age, sex, municipality or family. Each zip unpacks into a folder of its own; put the files you use together in one folder. The CSV files do not say which version they are, so keep the two versions in separate folders.</p>
             <div class="table-wrap">
             <table class="sb-fit sb-dl">
-                <thead><tr><th>Group</th><th>Registers</th><th>{DM_FULL[0]}</th><th>Datamark quick</th></tr></thead>
+                <thead><tr><th>Group</th><th>Registers</th><th>{DM_FULL[0]}</th><th>Sandbox quick</th></tr></thead>
                 <tbody>{rows}</tbody>
             </table>
             </div>
@@ -3622,9 +3623,9 @@ def build_sandbox():
     out += f"""    <section class="hero sb-hero">
         <div class="container hero-grid">
             <div class="hero-text intro">
-                <h2 class="hero-title sb-name" translate="no"><em>{SB_NAME[:4]}</em>{SB_NAME[4:]}</h2>
+                <h2 class="hero-title sb-name" translate="no"><em>Danish Register</em> Sandbox</h2>
                 <p class="sb-sub">{e(SB_TAG)}</p>
-                <p class="hero-lead"><b>Build and test Stata code with synthetic Danish registers before taking your code to Statistics Denmark</b> — on your own or with an AI coding agent. The real registers can only be opened on Statistics Denmark's research machines, so Datamark is {S['start']:,} made-up people, spread over all 98 Danish municipalities in proportion to the real population and living through {y0} to {y1}, written out as {len(S["schema"])} registers with the real dataset names, variable names and codes.</p>
+                <p class="hero-lead"><b>Build and test Stata code with synthetic Danish registers before taking your code to Statistics Denmark</b> — on your own or with an AI coding agent. The real registers can only be opened on Statistics Denmark's research machines, so the sandbox is {S['start']:,} made-up people, spread over all 98 Danish municipalities in proportion to the real population and living through {y0} to {y1}, written out as {len(S["schema"])} registers with the real dataset names, variable names and codes.</p>
                 {dm_soon()}
                 {dm_get()}
             </div>
@@ -3660,7 +3661,7 @@ def build_sandbox():
         n_en, n_zh = {2: ("Two", "两"), 3: ("Three", "三"), 4: ("Four", "四"), 5: ("Five", "五")}[len(shown)]
         rest = {1: ("the other", "另外一个", "it shows", "它显示"), 2: ("the other two", "另外两个", "they show", "它们显示"), 3: ("the other three", "另外三个", "they show", "它们显示"),
                 4: ("the other four", "另外四个", "they show", "它们显示")}[len(shown) - 1]
-        ran = "Datamark " + SB_DESIGNS["build"]["version"].rsplit(".", 1)[0]
+        ran = "Sandbox " + SB_DESIGNS["build"]["version"].rsplit(".", 1)[0]
         d_title = zh_dyn("{n} designs, one planted effect", {"n": n_en}, {"n": n_zh})
         d_blurb = zh_dyn("{n} research designs from published papers were run on {full}. The first should find the effect that is planted. No effect has been built in for {rest}: what {show} is chance, or a side effect of the way the population is made.",
                          {"n": n_en, "full": ran, "rest": rest[0], "show": rest[2]}, {"n": n_zh, "rest": rest[1], "show": rest[3]})
@@ -3854,15 +3855,15 @@ def build_sandbox():
     return {
         "sandbox.html": out,
         "download.html": sub("download.html", "Download", f"Download {DM_FULL[0]} and {DM_QUICK[0]} by group of registers, as Stata or CSV files.", p_download),
-        "files.html": sub("files.html", "Registers", "What is in Datamark's files: every register with its variables, how the people are spread over the 98 municipalities, and three people followed from register to register.", p_files),
-        "code.html": sub("code.html", "Against real code", "How Datamark stands against the code of published papers: which registers and variables the papers use, what runs and what does not yet, and what the sandbox does not do.", p_code),
+        "files.html": sub("files.html", "Registers", "What is in the files of the Danish Register Sandbox: every register with its variables, how the people are spread over the 98 municipalities, and three people followed from register to register.", p_files),
+        "code.html": sub("code.html", "Against real code", "How the Danish Register Sandbox stands against the code of published papers: which registers and variables the papers use, what runs and what does not yet, and what the sandbox does not do.", p_code),
     }
 
 
 # ---------- Teaching: classroom exercises on Datamark ----------
 TEACH_DIR = "files/teaching/"
-TEACH_DESC = "Classroom exercises that rebuild well-known papers on Danish register data with Datamark, a made-up population in files shaped like the research registers of Statistics Denmark. The first exercise is the child penalty."
-TEACH_WARNING = "Datamark is made up. Nobody in it exists. What you find in it is not evidence about Denmark. The exercise teaches the method; the paper tells you the result."
+TEACH_DESC = "Classroom exercises that rebuild well-known papers on Danish register data with the Danish Register Sandbox, a made-up population in files shaped like the research registers of Statistics Denmark. The first exercise is the child penalty."
+TEACH_WARNING = "The sandbox is made up. Nobody in it exists. What you find in it is not evidence about Denmark. The exercise teaches the method; the paper tells you the result."
 # One entry per exercise. Text fields are HTML and are written to the page as they are; each is one key in data/zh.json (keep apostrophes out of them).
 # "files" are looked for in files/teaching/<key>/ and a button is shown only for a file that is there.
 # "box" lists the versions of Datamark that the check numbers in the handout hold for.
@@ -3875,8 +3876,8 @@ TEACHING = [
         "rows": [
             ("Method", "An event study. For each parent, years are counted from the birth of the first child: year 0 is the year of the birth, year &minus;1 the year before. Earnings in each of these years are compared with year &minus;1, for mothers and for fathers apart, after taking out what age and the calendar year explain (equation 1, pp. 187&ndash;188). The child penalty is the gap that opens between fathers and mothers, as a share of what mothers would have earned without the child (equation 2, p. 188)."),
             ("Registers used", "<code>BEF</code>, the population register: who is whose child, dates of birth, sex. <code>IND</code>, the income register: wages of the year before tax (<code>LOENMV_13</code>)."),
-            ("Not as in the paper", "The paper has all of Denmark and keeps only parents who are seen in every year from 5 before the birth to 10 after (p. 187). Datamark covers 2008 to 2025, so that rule would leave first births of three years only, too few to tell the effect of the child from age and calendar year. The exercise therefore uses every year it has for each parent. The handout lists the other differences."),
-            ("What to expect", "In the full version, a lasting gap near the paper&rsquo;s 19.4 percent, because it was <a href=\"https://github.com/Zhurt0/beautiful-danish-data/blob/main/sandbox/README.md#what-is-planted\" target=\"_blank\" rel=\"noopener\">put there on purpose</a>. Finding it says something about the code and nothing about Denmark. A box in the handout gives numbers to check the code against. Datamark quick has no child penalty put in on purpose; an estimate there can still differ from zero, by chance or because of how the program makes its people. In both versions earnings drop in the years right after a birth, because the program gives parents leave."),
+            ("Not as in the paper", "The paper has all of Denmark and keeps only parents who are seen in every year from 5 before the birth to 10 after (p. 187). The sandbox covers 2008 to 2025, so that rule would leave first births of three years only, too few to tell the effect of the child from age and calendar year. The exercise therefore uses every year it has for each parent. The handout lists the other differences."),
+            ("What to expect", "In the full version, a lasting gap near the paper&rsquo;s 19.4 percent, because it was <a href=\"https://github.com/Zhurt0/beautiful-danish-data/blob/main/sandbox/README.md#what-is-planted\" target=\"_blank\" rel=\"noopener\">put there on purpose</a>. Finding it says something about the code and nothing about Denmark. A box in the handout gives numbers to check the code against. Sandbox quick has no child penalty put in on purpose; an estimate there can still differ from zero, by chance or because of how the program makes its people. In both versions earnings drop in the years right after a birth, because the program gives parents leave."),
             ("Time", "90 minutes in class, and half a page of writing as homework."),
             ("You need", "Stata, a first course in regression, and two downloads of the full version: the population files and the income files, put together in one folder."),
         ],
@@ -3894,7 +3895,7 @@ def build_teaching():
     out += f"""    <section class="section intro">
         <div class="container">
             <h2 class="section-title">Teaching</h2>
-            <p>This part of the site is for the classroom. Each exercise takes one well-known paper on Danish register data and asks students to rebuild its main result with their own code. They do this on <a href="sandbox.html">Datamark</a>, the made-up population of this site, because the real registers can only be opened at Statistics Denmark. It is for teachers of applied economics, and for students who want to learn how register data are used before they have access to them.</p>
+            <p>This part of the site is for the classroom. Each exercise takes one well-known paper on Danish register data and asks students to rebuild its main result with their own code. They do this on the <a href="sandbox.html">Danish Register Sandbox</a>, the made-up population of this site, because the real registers can only be opened at Statistics Denmark. It is for teachers of applied economics, and for students who want to learn how register data are used before they have access to them.</p>
             <p class="note">{TEACH_WARNING}</p>
         </div>
     </section>
@@ -3933,10 +3934,10 @@ def build_teaching():
     </section>
     <section class="section" id="honest">
         <div class="container">
-            <h2 class="section-title">What Datamark can and cannot show</h2>
-            <p class="blurb">Datamark is made up. Its people, their children, their jobs and their wages are written by a computer program that was given published statistics and documentation, most of them from Statistics Denmark, and some rules set by hand. No data about real people were used.</p>
-            <p class="blurb">What you find in Datamark comes from the program, not from Denmark. <a href="https://github.com/Zhurt0/beautiful-danish-data/blob/main/sandbox/README.md#what-is-planted" target="_blank" rel="noopener">What is planted</a> says what was put there on purpose; any other gap comes from chance or from the way the program makes its people. Finding the planted effect is a good sign for your code, not proof that it is right. It tells you nothing about Denmark: for that, read the paper.</p>
-            <p class="blurb">Datamark is also much smaller than Denmark. An estimate moves by chance, most of all in the quick version of {DM_QUICK_N:,} people, and an effect can be hard to see even when it is there. Saying how sure you are is part of every exercise.</p>
+            <h2 class="section-title">What the sandbox can and cannot show</h2>
+            <p class="blurb">The sandbox is made up. Its people, their children, their jobs and their wages are written by a computer program that was given published statistics and documentation, most of them from Statistics Denmark, and some rules set by hand. No data about real people were used.</p>
+            <p class="blurb">What you find in the sandbox comes from the program, not from Denmark. <a href="https://github.com/Zhurt0/beautiful-danish-data/blob/main/sandbox/README.md#what-is-planted" target="_blank" rel="noopener">What is planted</a> says what was put there on purpose; any other gap comes from chance or from the way the program makes its people. Finding the planted effect is a good sign for your code, not proof that it is right. It tells you nothing about Denmark: for that, read the paper.</p>
+            <p class="blurb">The sandbox is also much smaller than Denmark. An estimate moves by chance, most of all in the quick version of {DM_QUICK_N:,} people, and an effect can be hard to see even when it is there. Saying how sure you are is part of every exercise.</p>
         </div>
     </section>
 """
@@ -4026,13 +4027,13 @@ def build_review():
     front, body = re.match(r"---\n(.*?)\n---\n(.*)$", raw, re.S).groups()
     meta = dict(l.split(": ", 1) for l in front.split("\n"))
     out = head(f"Pre-upload check | {SB_NAME}",
-               "A skill for AI coding agents that reviews Stata do-files against Datamark before they are sent to Statistics Denmark: what the code computes, a test run, a screen for microdata, and what stays unknown.",
+               "A skill for AI coding agents that reviews Stata do-files against the Danish Register Sandbox before they are sent to Statistics Denmark: what the code computes, a test run, a screen for microdata, and what stays unknown.",
                DM_DIR + "/review.html", site=SB_NAME, body="dm dm-read")
     out += dm_nav("review.html")
     out += f"""    <section class="section intro dm-doc">
         <div class="container">
             <h2 class="section-title">Pre-upload check</h2>
-            <p class="blurb">A skill for AI coding agents. Before a do-file goes to Statistics Denmark, the agent reads it as an independent replication reviewer and tests it on Datamark: what the code computes, whether it runs unchanged on the made-up registers, whether anything to be sent holds microdata, and what stays unknown on the research machine.</p>
+            <p class="blurb">A skill for AI coding agents. Before a do-file goes to Statistics Denmark, the agent reads it as an independent replication reviewer and tests it on the sandbox: what the code computes, whether it runs unchanged on the made-up registers, whether anything to be sent holds microdata, and what stays unknown on the research machine.</p>
             <p><a class="dl-btn" href="{SKILL_FILE}" download>SKILL.md</a></p>
             <p class="blurb">To use it, save the file as <code>{meta["name"]}/SKILL.md</code> in the skills folder of your agent (for Claude Code, <code>~/.claude/skills/</code>), then ask the agent to review your do-file before you send it.</p>
             <p class="note">{zh_dyn('The skill reviews and reports; it sends nothing. What Statistics Denmark asks the sender to confirm (that the files were checked and hold no microdata, what they are for, where they are to be put) is the researcher&rsquo;s to confirm. What the skill says about sending program files follows <a href="{dst}" target="_blank" rel="noopener">Statistics Denmark&rsquo;s guidance</a>, read on {day}.', {"dst": SKILL_DST, "day": f"{SKILL_READ.day} {SKILL_READ:%B %Y}"}, {"day": f"{SKILL_READ.year} 年 {SKILL_READ.month} 月 {SKILL_READ.day} 日"})}</p>

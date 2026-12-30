@@ -3,27 +3,27 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>登记数据 | Datamark</title>
-    <meta name="description" content="Datamark 的文件里有什么：每个登记库及其变量，人口在 98 个市镇的分布，以及在各登记库之间追踪的三个人。">
+    <title>登记数据 | Danish Register Sandbox</title>
+    <meta name="description" content="Danish Register Sandbox 的文件里有什么：每个登记库及其变量，人口在 98 个市镇的分布，以及在各登记库之间追踪的三个人。">
     <meta name="author" content="Rentian Zhu">
     <link rel="canonical" href="https://zhurt0.github.io/beautiful-danish-data/zh/datamark/files.html">
     <link rel="alternate" hreflang="en" href="https://zhurt0.github.io/beautiful-danish-data/datamark/files.html">
     <link rel="alternate" hreflang="zh-Hans" href="https://zhurt0.github.io/beautiful-danish-data/zh/datamark/files.html">
     <link rel="alternate" hreflang="x-default" href="https://zhurt0.github.io/beautiful-danish-data/datamark/files.html">
     <meta property="og:type" content="website">
-    <meta property="og:site_name" content="Datamark">
+    <meta property="og:site_name" content="Danish Register Sandbox">
     <meta property="og:locale" content="zh_CN">
-    <meta property="og:title" content="登记数据 | Datamark">
-    <meta property="og:description" content="Datamark 的文件里有什么：每个登记库及其变量，人口在 98 个市镇的分布，以及在各登记库之间追踪的三个人。">
+    <meta property="og:title" content="登记数据 | Danish Register Sandbox">
+    <meta property="og:description" content="Danish Register Sandbox 的文件里有什么：每个登记库及其变量，人口在 98 个市镇的分布，以及在各登记库之间追踪的三个人。">
     <meta property="og:url" content="https://zhurt0.github.io/beautiful-danish-data/zh/datamark/files.html">
-    <link rel="stylesheet" href="../../css/styles.css?v=2db55793">
+    <link rel="stylesheet" href="../../css/styles.css?v=d5a3ed23">
 </head>
 <body class="dm">
     <header class="dm-head">
         <div class="container head-row">
             <div class="brand">
                 <p class="eyebrow"><a href="https://zhurt0.github.io/rentianzhu/">Rentian Zhu</a> &rsaquo; 实用链接</p>
-                <h1><a href="./" translate="no"><em>Data</em>mark</a></h1>
+                <h1><a href="./" translate="no"><em>Danish Register</em> Sandbox</a></h1>
             </div>
             <div class="head-right">
                 <p class="lang-switch"><a href="../../datamark/files.html" lang="en" hreflang="en">EN</a><span class="cur">中文</span></p>
@@ -578,13 +578,13 @@
                 <div class="table-wrap">
                 <table>
                     <thead><tr><th>变量</th><th>丹麦统计局的标签</th><th>在沙盒中</th></tr></thead>
-                    <tbody><tr><td><code>CPR_BARN</code></td><td lang="da">CPR_BARN</td><td>孩子：BEF 中的 PNR。</td></tr><tr><td><code>CPR_MODER</code></td><td lang="da">CPR_MODER</td><td>母亲：BEF 中的 PNR。</td></tr><tr><td><code>CPR_FADER</code></td><td lang="da">CPR_FADER</td><td>父亲：BEF 中的 PNR；BEF 中没有列出时为空。</td></tr><tr><td><code>FOEDSELSDATO</code></td><td lang="da">FOEDSELSDATO</td><td>孩子的生日。</td></tr><tr><td><code>FOEDSELSAAR</code></td><td lang="da">FOEDSELSAAR</td><td>出生年份。</td></tr><tr><td><code>KOEN_BARN</code></td><td lang="da">KOEN_BARN</td><td>孩子的性别，文本：M 男孩，K 女孩。2019 年起的登记库有文档；对本登记库则依据一篇论文代码的读法。</td></tr><tr><td><code>ALDER_MODER</code></td><td lang="da">ALDER_MODER</td><td>母亲在孩子出生当天的周岁年龄。</td></tr><tr><td><code>ALDER_FADER</code></td><td lang="da">ALDER_FADER</td><td>父亲在孩子出生当天的周岁年龄；没有父亲时为空。</td></tr><tr><td><code>BOPAELSKOMMUNE_MODER</code></td><td lang="da">BOPAELSKOMMUNE_MODER</td><td>母亲在孩子出生当天的市镇，三位数字的文本，算法与 LPR_ADM 中的 C_KOM 相同。形式未经核实。</td></tr><tr><td><code>PARITET</code></td><td lang="da">PARITET</td><td>文本：1 母亲第一次生育，2 第二次，以此类推。这里是到这次为止她的孩子在 FTBARN 中的生日个数；真实变量还计入死产。第四个及以后的孩子太少，因为 Datamark 中的家庭过多地停在三个。</td></tr><tr><td><code>VAEGT_BARN</code></td><td lang="da">VAEGT_BARN</td><td>出生体重，克；未说明则为空。采用当年该性别的公布分布。与父母的任何情况都无关，也不会带来任何后果。体重轻的孩子大多是早产的（人为设定，STYLISED）。</td></tr><tr><td><code>LAENGDE_BARN</code></td><td lang="da">LAENGDE_BARN</td><td>出生身长，厘米；未说明则为空。采用当年该性别的公布分布，次序为体重加随机因素（人为设定，STYLISED）。</td></tr><tr><td><code>GESTATIONSALDER_DAGE</code></td><td lang="da">GESTATIONSALDER_DAGE</td><td>孕期长度，天：280 即 40 周。与父母的任何情况都无关，也不会带来任何后果。每 100 个中有 4 个为空，因为 BEF 中母亲的两次生育相隔太近，容不下 37 周的孕期。</td></tr><tr><td><code>APGARSCORE_EFTER5MINUTTER</code></td><td lang="da">APGARSCORE_EFTER5MINUTTER</td><td>出生 5 分钟后的 Apgar 评分，文本：1 至 10，99 未说明。与父母的任何情况都无关，也不会带来任何后果。低分更多出现在早产的孩子（人为设定，STYLISED）。真实文件中可以为 0，这里不出现。</td></tr><tr><td><code>RYGERSTATUS_MODER</code></td><td lang="da">RYGERSTATUS_MODER</td><td>母亲吸烟情况，两位数字的文本（去掉字母的 DUT 代码）：00 不吸，10 前三个月内戒烟，11 更晚戒烟，20 每天最多 5 支，21 6 至 10 支，22 11 至 20 支，23 更多，99 未说明。29（吸烟但数量不详）这里不出现。各年的水平是公布的；谁吸烟是随机的，并且在同一母亲身上不变（人为设定，STYLISED）。对孩子没有影响。</td></tr><tr><td><code>BMI_MODER</code></td><td lang="da">BMI_MODER</td><td>母亲怀孕前的 BMI，保留一位小数（对本登记库未经核实）；未说明则为空。2008 至 2015 年公布了五个分组；组内为人为设定（STYLISED）。对孩子没有影响。</td></tr><tr><td><code>FOEDSELSDIAGNOSE_MODER</code></td><td lang="da">FOEDSELSDIAGNOSE_MODER</td><td>分娩诊断：母亲在 LPR_ADM 中该次就诊的 C_ADIAG（DO80 至 DO83）。没有对应就诊的出生为空：在家分娩，以及每 100 次中有 6 次在 Datamark 的 LPR_ADM 中缺失。</td></tr><tr><td><code>MARKOER_KEJSERSNIT</code></td><td lang="da">MARKOER_KEJSERSNIT</td><td>文本：1 剖宫产，当且仅当分娩诊断为 DO82；否则为空。母亲以前的剖宫产不起作用。</td></tr><tr><td><code>MARKOER_HJEMMEFOEDSEL_BEREGNET</code></td><td lang="da">MARKOER_HJEMMEFOEDSEL_BEREGNET</td><td>文本：1 在家出生；否则为空。每年的数量公布到 2017 年（2018 年同 2017 年）；孩子在 LPR_ADM 中的就诊有 DZ381（在医院外出生），母亲没有分娩的就诊；具体是哪些出生为人为设定（STYLISED）。</td></tr><tr><td><code>SENGEDAGE_BEREGNET_BARN</code></td><td lang="da">SENGEDAGE_BEREGNET_BARN</td><td>孩子在 LPR_ADM 中从出生当天开始的住院床日，所有病区合计；没有则为空。它几乎不取决于孕周：不能用来研究新生儿护理。真实规则未经核实。</td></tr><tr><td><code>SENGEDAGE_BEREGNET_MODER</code></td><td lang="da">SENGEDAGE_BEREGNET_MODER</td><td>母亲在 LPR_ADM 中分娩住院的床日；没有则为空。真实规则未经核实。</td></tr><tr><td><code>DOEDSDATO_BARN</code></td><td lang="da">DOEDSDATO_BARN</td><td>孩子在第一年内死亡时的死亡日期：DOD 中的 DODDATO。几乎总是为空：在 100,000 人中，2008 至 2018 年出生的孩子只有一个这么早死亡，在 10,000 人中一个也没有，而丹麦约为千分之三。</td></tr><tr><td><code>ALDERVEDDOED_DAGE_BARN</code></td><td lang="da">ALDERVEDDOED_DAGE_BARN</td><td>死亡时的日龄，0 至 364；空缺情况同 DOEDSDATO_BARN。</td></tr></tbody>
+                    <tbody><tr><td><code>CPR_BARN</code></td><td lang="da">CPR_BARN</td><td>孩子：BEF 中的 PNR。</td></tr><tr><td><code>CPR_MODER</code></td><td lang="da">CPR_MODER</td><td>母亲：BEF 中的 PNR。</td></tr><tr><td><code>CPR_FADER</code></td><td lang="da">CPR_FADER</td><td>父亲：BEF 中的 PNR；BEF 中没有列出时为空。</td></tr><tr><td><code>FOEDSELSDATO</code></td><td lang="da">FOEDSELSDATO</td><td>孩子的生日。</td></tr><tr><td><code>FOEDSELSAAR</code></td><td lang="da">FOEDSELSAAR</td><td>出生年份。</td></tr><tr><td><code>KOEN_BARN</code></td><td lang="da">KOEN_BARN</td><td>孩子的性别，文本：M 男孩，K 女孩。2019 年起的登记库有文档；对本登记库则依据一篇论文代码的读法。</td></tr><tr><td><code>ALDER_MODER</code></td><td lang="da">ALDER_MODER</td><td>母亲在孩子出生当天的周岁年龄。</td></tr><tr><td><code>ALDER_FADER</code></td><td lang="da">ALDER_FADER</td><td>父亲在孩子出生当天的周岁年龄；没有父亲时为空。</td></tr><tr><td><code>BOPAELSKOMMUNE_MODER</code></td><td lang="da">BOPAELSKOMMUNE_MODER</td><td>母亲在孩子出生当天的市镇，三位数字的文本，算法与 LPR_ADM 中的 C_KOM 相同。形式未经核实。</td></tr><tr><td><code>PARITET</code></td><td lang="da">PARITET</td><td>文本：1 母亲第一次生育，2 第二次，以此类推。这里是到这次为止她的孩子在 FTBARN 中的生日个数；真实变量还计入死产。第四个及以后的孩子太少，因为沙盒中的家庭过多地停在三个。</td></tr><tr><td><code>VAEGT_BARN</code></td><td lang="da">VAEGT_BARN</td><td>出生体重，克；未说明则为空。采用当年该性别的公布分布。与父母的任何情况都无关，也不会带来任何后果。体重轻的孩子大多是早产的（人为设定，STYLISED）。</td></tr><tr><td><code>LAENGDE_BARN</code></td><td lang="da">LAENGDE_BARN</td><td>出生身长，厘米；未说明则为空。采用当年该性别的公布分布，次序为体重加随机因素（人为设定，STYLISED）。</td></tr><tr><td><code>GESTATIONSALDER_DAGE</code></td><td lang="da">GESTATIONSALDER_DAGE</td><td>孕期长度，天：280 即 40 周。与父母的任何情况都无关，也不会带来任何后果。每 100 个中有 4 个为空，因为 BEF 中母亲的两次生育相隔太近，容不下 37 周的孕期。</td></tr><tr><td><code>APGARSCORE_EFTER5MINUTTER</code></td><td lang="da">APGARSCORE_EFTER5MINUTTER</td><td>出生 5 分钟后的 Apgar 评分，文本：1 至 10，99 未说明。与父母的任何情况都无关，也不会带来任何后果。低分更多出现在早产的孩子（人为设定，STYLISED）。真实文件中可以为 0，这里不出现。</td></tr><tr><td><code>RYGERSTATUS_MODER</code></td><td lang="da">RYGERSTATUS_MODER</td><td>母亲吸烟情况，两位数字的文本（去掉字母的 DUT 代码）：00 不吸，10 前三个月内戒烟，11 更晚戒烟，20 每天最多 5 支，21 6 至 10 支，22 11 至 20 支，23 更多，99 未说明。29（吸烟但数量不详）这里不出现。各年的水平是公布的；谁吸烟是随机的，并且在同一母亲身上不变（人为设定，STYLISED）。对孩子没有影响。</td></tr><tr><td><code>BMI_MODER</code></td><td lang="da">BMI_MODER</td><td>母亲怀孕前的 BMI，保留一位小数（对本登记库未经核实）；未说明则为空。2008 至 2015 年公布了五个分组；组内为人为设定（STYLISED）。对孩子没有影响。</td></tr><tr><td><code>FOEDSELSDIAGNOSE_MODER</code></td><td lang="da">FOEDSELSDIAGNOSE_MODER</td><td>分娩诊断：母亲在 LPR_ADM 中该次就诊的 C_ADIAG（DO80 至 DO83）。没有对应就诊的出生为空：在家分娩，以及每 100 次中有 6 次在沙盒的 LPR_ADM 中缺失。</td></tr><tr><td><code>MARKOER_KEJSERSNIT</code></td><td lang="da">MARKOER_KEJSERSNIT</td><td>文本：1 剖宫产，当且仅当分娩诊断为 DO82；否则为空。母亲以前的剖宫产不起作用。</td></tr><tr><td><code>MARKOER_HJEMMEFOEDSEL_BEREGNET</code></td><td lang="da">MARKOER_HJEMMEFOEDSEL_BEREGNET</td><td>文本：1 在家出生；否则为空。每年的数量公布到 2017 年（2018 年同 2017 年）；孩子在 LPR_ADM 中的就诊有 DZ381（在医院外出生），母亲没有分娩的就诊；具体是哪些出生为人为设定（STYLISED）。</td></tr><tr><td><code>SENGEDAGE_BEREGNET_BARN</code></td><td lang="da">SENGEDAGE_BEREGNET_BARN</td><td>孩子在 LPR_ADM 中从出生当天开始的住院床日，所有病区合计；没有则为空。它几乎不取决于孕周：不能用来研究新生儿护理。真实规则未经核实。</td></tr><tr><td><code>SENGEDAGE_BEREGNET_MODER</code></td><td lang="da">SENGEDAGE_BEREGNET_MODER</td><td>母亲在 LPR_ADM 中分娩住院的床日；没有则为空。真实规则未经核实。</td></tr><tr><td><code>DOEDSDATO_BARN</code></td><td lang="da">DOEDSDATO_BARN</td><td>孩子在第一年内死亡时的死亡日期：DOD 中的 DODDATO。几乎总是为空：在 100,000 人中，2008 至 2018 年出生的孩子只有一个这么早死亡，在 10,000 人中一个也没有，而丹麦约为千分之三。</td></tr><tr><td><code>ALDERVEDDOED_DAGE_BARN</code></td><td lang="da">ALDERVEDDOED_DAGE_BARN</td><td>死亡时的日龄，0 至 364；空缺情况同 DOEDSDATO_BARN。</td></tr></tbody>
                 </table>
                 </div>
             </details>
             <details class="sb-reg">
                 <summary data-label="6,443 行"><code>MFR_NYFOEDTE</code><span class="sb-mark">1.2</span><span class="sb-what">2019 年起的医学出生登记库：每个活产婴儿一行，所有年份合为一个文件</span></summary>
-                <p class="blurb">与 MFR 相比，变量名不同，“未说明”的代码也不同。体重和身长采用 2018 年的分布（人为设定，STYLISED）。需要医院就诊信息的内容这里没有，因为 Datamark 的患者登记库到 2018 年为止。没有双胞胎和死产，所以相关变量各只有一个值。</p><p class="muted">文件：MFR_NYFOEDTE2025，共 6,443 行。</p>
+                <p class="blurb">与 MFR 相比，变量名不同，“未说明”的代码也不同。体重和身长采用 2018 年的分布（人为设定，STYLISED）。需要医院就诊信息的内容这里没有，因为沙盒的患者登记库到 2018 年为止。没有双胞胎和死产，所以相关变量各只有一个值。</p><p class="muted">文件：MFR_NYFOEDTE2025，共 6,443 行。</p>
                 <div class="table-wrap">
                 <table>
                     <thead><tr><th>变量</th><th>丹麦统计局的标签</th><th>在沙盒中</th></tr></thead>
@@ -835,7 +835,7 @@
     <section class="section" id="people">
         <div class="container">
             <h2 class="section-title">人物小传</h2>
-            <p class="blurb">从 Datamark 1.2 的虚构人物里挑出三个，每个都按固定规则选出，是某一类人里最典型的一个。同一个人可以凭 <code>PNR</code> 在一个个登记库之间追下去，这正是登记数据的意义所在。每人下面的表只列发生变化的地方：带具体日期的行取自文件里的日期变量，只写年份的行取自该年的文件。</p>
+            <p class="blurb">从沙盒 1.2 的虚构人物里挑出三个，每个都按固定规则选出，是某一类人里最典型的一个。同一个人可以凭 <code>PNR</code> 在一个个登记库之间追下去，这正是登记数据的意义所在。每人下面的表只列发生变化的地方：带具体日期的行取自文件里的日期变量，只写年份的行取自该年的文件。</p>
             <div class="sb-person" id="person-child">
                 <h3 class="sb-h3">孩子 <code>9939833409</code></h3>
                 <p class="blurb">这个孩子是男孩，2009 年 6 月 8 日出生在 Greve。<code>BEF</code> 里的 <code>MOR_ID</code> 和 <code>FAR_ID</code> 指向父母：一对已婚夫妇，孩子出生时分别 28 岁和 34 岁，从 2007 年起就在文件里（Copenhagen → Slagelse → Greve）。2008 年母亲的工资是 240,639 克朗，父亲是 275,524 克朗；孩子出生那年，母亲只有 35,223 克朗，父亲 251,282 克朗。这一下降不是研究发现，而是人工设定的育儿假规则造成的，母亲这边还叠加了<a href="https://github.com/Zhurt0/beautiful-danish-data/blob/main/sandbox/README.md#what-is-planted" target="_blank" rel="noopener">植入的生育惩罚</a>。到 2015 年家里又添了 2 个孩子，父母于 2021 年 6 月 19 日离婚，此后 <code>FM_MARK</code> 显示孩子与单身母亲同住。孩子在 2010 年 6 月 25 日第一次凭处方取药，2024/2025 学年参加了 8 场必考考试（平均 6.6 分），2025 年 6 月 19 日读完 9 年级，接着开始读 <span lang="da">10. klasse</span>。</p>
@@ -1039,9 +1039,9 @@
     </div>
     <footer>
         <div class="container">
-            <p>Datamark 由哥本哈根商学院的 <a href="https://zhurt0.github.io/rentianzhu/">Rentian Zhu（朱任天）</a> 制作，脱胎于 <a href="../index.html">Beautiful Danish Data</a>，一份用丹麦行政数据做出来的经济学研究指南。代码在 <a href="https://github.com/Zhurt0/beautiful-danish-data/tree/main/sandbox" target="_blank" rel="noopener">GitHub</a> 上。中文版译自英文版，如有出入以英文版为准。</p>
+            <p>Danish Register Sandbox 由哥本哈根商学院的 <a href="https://zhurt0.github.io/rentianzhu/">Rentian Zhu（朱任天）</a> 制作，脱胎于 <a href="../index.html">Beautiful Danish Data</a>，一份用丹麦行政数据做出来的经济学研究指南。代码在 <a href="https://github.com/Zhurt0/beautiful-danish-data/tree/main/sandbox" target="_blank" rel="noopener">GitHub</a> 上。中文版译自英文版，如有出入以英文版为准。</p>
             <p>名称和代码依据<a href="https://www.dst.dk/en/Statistik/dokumentation/Times" target="_blank" rel="noopener">丹麦统计局官网的变量说明</a>；收录哪些登记库，参照已发表论文的复现包，例如 <a href="https://www.openicpsr.org/openicpsr/search/aea/studies" target="_blank" rel="noopener">AEA 数据与代码库</a>和 <a href="https://dataverse.harvard.edu/" target="_blank" rel="noopener">Dataverse</a> 上的；统计矩（moments）主要来自 <a href="https://www.statbank.dk" target="_blank" rel="noopener">StatBank Denmark</a>。</p>
-            <p>虚构数据、代码和文字都可以免费使用，包括用于教学和发表的论文，许可为 <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>：请注明 Rentian Zhu, Datamark 和所用版本。</p>
+            <p>虚构数据、代码和文字都可以免费使用，包括用于教学和发表的论文，许可为 <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>：请注明 Rentian Zhu, Danish Register Sandbox 和所用版本。</p>
             <p>AI token 和经费由 Moira Daly 和 Anders Humlum 支持。</p>
         </div>
     </footer>

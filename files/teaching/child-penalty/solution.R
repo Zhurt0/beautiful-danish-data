@@ -5,7 +5,7 @@
 # Inequality: Evidence from Denmark", American Economic Journal: Applied
 # Economics 11(4), pages 181-209. The method is on pages 187-188.
 #
-# The data are Datamark: a MADE-UP population of 100,000 people, spread
+# The data are the sandbox: a MADE-UP population of 100,000 people, spread
 # over Denmark's municipalities. The files have the shape of Danish
 # register files, but no real person is in them.
 # Nothing you find here is evidence about Denmark.
@@ -21,7 +21,7 @@
 # =====================================================================
 
 # ---------------------------------------------------------------------
-# 0. SETUP. Change one line: the folder with the Datamark files, those of
+# 0. SETUP. Change one line: the folder with the sandbox's files, those of
 #    two downloads (population and income) put together. It can
 #    be the Stata download (bef2007.dta ...) or the CSV download
 #    (BEF200712.csv ...). The file looks which of the two is there.
@@ -41,7 +41,7 @@ if (has_dta && requireNamespace("haven", quietly = TRUE)) {
 } else if (has_csv) {
   kind <- "csv"
 } else {
-  stop("No Datamark files found in ", data, ". Set the folder in step 0. ",
+  stop("No sandbox files found in ", data, ". Set the folder in step 0. ",
        "(For the Stata files the package haven must be installed.)")
 }
 cat("Reading the", kind, "files in", data, "\n")
@@ -74,9 +74,9 @@ if (kind == "dta") {
 } else {
   n0 <- length(readLines(file.path(data, "BEF200712.csv"))) - 1
   datalabel <- if (n0 == 100000) {
-    "CSV, 100,000 people: Datamark 1.1, child penalty PLANTED"
+    "CSV, 100,000 people: sandbox 1.1, child penalty PLANTED"
   } else if (n0 == 10000) {
-    "CSV, 10,000 people: Datamark quick, nothing planted"
+    "CSV, 10,000 people: sandbox quick, nothing planted"
   } else {
     paste("CSV,", n0, "people: not one of the two downloads")
   }
@@ -85,7 +85,7 @@ cat("Version:", datalabel, "\n")
 
 # ---------------------------------------------------------------------
 # 1. THE PEOPLE. bef is the population register: one file per year, one
-#    row per person who lives in Datamark on 31 December.
+#    row per person who lives in the sandbox on 31 December.
 #      pnr       the person's number (links all registers)
 #      foed_dag  date of birth
 #      koen      sex: 1 = man, 2 = woman
@@ -110,7 +110,7 @@ first <- aggregate(child_year ~ parent, data = links, FUN = min)
 names(first) <- c("pnr", "first_year")
 
 # Add the parent's own sex and year of birth. A parent who is in no bef
-# file (who was not in Datamark on any 31 December from 2007 to
+# file (who was not in the sandbox on any 31 December from 2007 to
 # 2025) has none in the files and drops out here.
 cat("Parents who are in no bef file (dropped):",
     sum(!first$pnr %in% people$pnr), "\n")

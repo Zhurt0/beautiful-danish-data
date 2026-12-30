@@ -999,7 +999,10 @@ html[lang^="zh"] :is(.sb-hero ~ .section, .dm-sections .section) .section-title,
 .sb-hero::before { -webkit-mask-image: none; mask-image: none; opacity: 1; }
 .sb-hero .hero-grid { display: grid; position: relative; grid-template-columns: minmax(0, 1.06fr) minmax(0, 1fr); gap: 52px; align-items: start; }
 .sb-hero .hero-text { max-width: none; }
-.sb-hero .hero-title, html[lang^="zh"] .sb-hero .hero-title { font-size: clamp(3rem, 7.2vw, 5.6rem); letter-spacing: 0.01em; line-height: 1; margin-bottom: 24px; }
+.sb-hero .hero-title, html[lang^="zh"] .sb-hero .hero-title { font-size: clamp(1.9rem, 4.3vw, 3.4rem); letter-spacing: 0.01em; line-height: 1.05; margin-bottom: 24px; }
+.sb-name em, body.dm header.dm-head h1 em { display: block; white-space: nowrap; }   /* the name stands on two lines */
+.sb-dl th { white-space: nowrap; }
+@media (max-width: 360px) { body.dm header.dm-head h1 { font-size: 1.05rem; } }
 .sb-hero .sb-sub { letter-spacing: 0.2em; margin-bottom: 30px; }
 .sb-hero .hero-lead { font-size: 1.16rem; line-height: 1.62; max-width: 35em; margin-bottom: 28px; color: var(--secondary-color); }
 .sb-hero .hero-lead b { color: var(--navy); font-weight: 700; }
@@ -1068,7 +1071,7 @@ html[lang^="zh"] .sb-hero .hero-title { font-family: var(--cbs-serif); font-weig
    faces, and its pages use the palette of the Datamark page throughout. */
 body.dm { --cbs: "Inter", -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; --sans: var(--cbs); --navy: #242E70; --blue: #4967AA; --sky: #6793D6; --pale: #C9E0F5; --mist: #E4EFFA; --ink: #242E70; --accent-color: #4967AA; --border-color: #D5E3F3; --section-bg: #EEF4FB; }
 body.dm header.dm-head { margin-bottom: 0; background: #fff; font-family: var(--cbs); }
-body.dm header.dm-head h1 { font-family: "Heuristica", "Utopia", Georgia, serif; font-size: 1.7rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; line-height: 1.1; margin-top: 2px; }
+body.dm header.dm-head h1 { font-family: "Heuristica", "Utopia", Georgia, serif; font-size: 1.2rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; line-height: 1.1; margin-top: 2px; }
 body.dm header.dm-head h1 a { color: var(--blue); }
 body.dm header.dm-head h1 em { font-style: normal; color: var(--navy); }
 body.dm header.dm-head nav li a { font-family: var(--cbs); font-size: 0.88rem; color: var(--navy); padding: 6px; }

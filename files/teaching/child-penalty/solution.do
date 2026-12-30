@@ -5,7 +5,7 @@
 * Inequality: Evidence from Denmark", American Economic Journal: Applied
 * Economics 11(4), pages 181-209. The method is on pages 187-188.
 *
-* The data are Datamark: a MADE-UP population of 100,000 people, spread
+* The data are the sandbox: a MADE-UP population of 100,000 people, spread
 * over Denmark's municipalities. The files have the shape of Danish
 * register files, but no real person is in them.
 * Nothing you find here is evidence about Denmark.
@@ -24,7 +24,7 @@ set more off
 set linesize 120       // wide enough for the tables of step 7
 
 * ---------------------------------------------------------------------
-* 0. SETUP. Change one line: the folder with the Datamark Stata files
+* 0. SETUP. Change one line: the folder with the sandbox's Stata files
 *    (the .dta files of two downloads, population and income, put
 *    together: bef2007.dta, ind2008.dta and so on).
 * ---------------------------------------------------------------------
@@ -47,7 +47,7 @@ display "$datalabel"
 
 * ---------------------------------------------------------------------
 * 1. THE PEOPLE. bef is the population register: one file per year, one
-*    row per person who lives in Datamark on 31 December. We stack all
+*    row per person who lives in the sandbox on 31 December. We stack all
 *    years and keep one row per person.
 *      pnr       the person's number (links all registers)
 *      foed_dag  date of birth
@@ -89,7 +89,7 @@ drop if parent == ""
 collapse (min) first_year = child_year, by(parent)
 
 * 2d. Add the parent's own sex and date of birth. Many people in
-*     Datamark have a mother or a father who is in no bef file: someone
+*     the sandbox have a mother or a father who is in no bef file: someone
 *     who was not there on any 31 December from 2007 to 2025.
 *     Such a parent has no sex, no date of birth and no income in the
 *     files, and drops out here. We count them before we drop them.
@@ -111,7 +111,7 @@ save "$out/ex1_parents.dta", replace
 * 3. EARNINGS. ind is the income register: one file per year, one row
 *    per person aged 15 or more.
 *      loenmv_13  wages before tax, in kroner, for the whole year. In
-*                 Datamark a year with leave after a birth has lower
+*                 the sandbox a year with leave after a birth has lower
 *                 wages. Public transfers are another variable of ind
 *                 (off_overforsel_13); they are not part of loenmv_13.
 *    The year is not a variable in the files. It is in the file name,

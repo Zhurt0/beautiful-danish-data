@@ -1,6 +1,8 @@
-# Datamark 1.2
+# Danish Register Sandbox 1.2
 
-Datamark is 100,000 made-up people, spread over all 98 Danish municipalities in proportion to the real population and
+Until 30 December 2026 this project was called Datamark. The files, the labels in them and the text below keep that name.
+
+The Danish Register Sandbox is 100,000 made-up people, spread over all 98 Danish municipalities in proportion to the real population and
 living through 2008 to 2025, written out as files shaped like Statistics Denmark's research registers. Nobody in these
 files exists. The point is to let you write and test code against files with the real dataset names, variable names and
 codes before you sit at the research machine.
