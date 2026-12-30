@@ -98,7 +98,12 @@ def scholar(title):
     return "https://scholar.google.com/scholar?q=" + urllib.parse.quote_plus(title)
 
 
-def head(title, description, canonical, site="Beautiful Danish Data", body=""):
+def ld_json(data):
+    """What a page is, for search engines (schema.org); Google Dataset Search reads the entry of type Dataset."""
+    return '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", **data}, ensure_ascii=False).replace("</", "<\\/") + "</script>"
+
+
+def head(title, description, canonical, site="Beautiful Danish Data", body="", ld=None):
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -119,7 +124,7 @@ def head(title, description, canonical, site="Beautiful Danish Data", body=""):
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="css/styles.css?v={CSS_VERSION}">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">{chr(10) + "    " + ld_json(ld) if ld else ""}
 </head>
 <body{f' class="{body}"' if body else ""}>
 """
@@ -3611,9 +3616,15 @@ def build_sandbox():
     sb_note = ('Births, deaths and marriages jump more from year to year than in Denmark, most in the smaller areas. Nobody moves in from abroad, so the sandbox grows older than Denmark, with fewer births and more deaths per 1,000 people in the later years. '
                'Employment is a job at the end of November or a firm of one\'s own. Unemployment is full-time unemployment, with people in activation counted, over the people in work and the unemployed. Both lines end in 2024, where the job file <code>IDAN</code> and the unemployment file <code>IDAP</code> end, as the real ones do.')
     out = head(
-        f"{SB_NAME} | {SB_TAG}",
-        f"{SB_NAME}: {S['start']:,} made-up people spread over all 98 Danish municipalities, in files shaped like Statistics Denmark's research registers, for writing the first version of code that will then run on the real data.",
+        f"{SB_NAME} | Synthetic Danish register data for testing Stata code",
+        f"{SB_NAME}: synthetic Danish register data. {S['start']:,} made-up people spread over all 98 Danish municipalities, in files shaped like Statistics Denmark's research registers, for writing the first version of code that will then run on the real data.",
         DM_DIR + "/", site=SB_NAME, body="dm",
+        ld={"@type": "Dataset", "name": SB_NAME, "alternateName": "Datamark", "url": f"{SITE}{DM_DIR}/", "version": DM_OUT[0], "datePublished": DM_OUT[1],
+            "description": f"Synthetic Danish register data: {S['start']:,} made-up people spread over all 98 Danish municipalities, written out as {len(S['schema'])} registers with the dataset names, variable names and codes of Statistics Denmark. For writing and testing Stata code before it runs on the real registers. Nobody in it exists, and nothing found in it is evidence about Denmark.",
+            "creator": {"@type": "Person", "name": "Rentian Zhu", "url": HOME, "affiliation": {"@type": "Organization", "name": "Copenhagen Business School"}},
+            "license": "https://creativecommons.org/licenses/by/4.0/", "isAccessibleForFree": True, "spatialCoverage": "Denmark", "temporalCoverage": f"{y0}/{y1}",
+            "keywords": ["Danish register data", "synthetic data", "Statistics Denmark", "administrative data", "Stata"],
+            "distribution": [{"@type": "DataDownload", "encodingFormat": "application/zip", "contentUrl": dm_zip("100k", "all")["url"]}]},
     )
     out += dm_nav("sandbox.html")
     L = S["lights"]
@@ -4522,6 +4533,7 @@ if __name__ == "__main__":
         (ROOT / DM_DIR / DM_PAGES[name]).write_text(put(src, name, True))
     n_zh = build_zh(built, datamark, put)
     build_packages(put)
+    (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}sitemap.xml\n")
     (ROOT / "sitemap.xml").write_text(sitemap(list(built) + [DM_DIR + "/" + DM_PAGES[n] for n in datamark], n_zh))
     built.update(datamark)
     print(f"built {len(built)} pages from {len(PAPERS)} papers and {len(VARS['individual']) + len(VARS['firm'])} registers" + (f", plus {n_zh} Chinese pages in zh/" if n_zh else ""))
