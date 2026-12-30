@@ -31,7 +31,7 @@ for _s in SURVEYS:
     for _pid in _s.get("papers", []):
         SURVEYS_BY_PAPER.setdefault(_pid, []).append(_s)
 
-SITE = "https://zhurt0.github.io/beautiful-danish-data/"
+SITE = "https://danishdata.dk/"
 HOME = "https://zhurt0.github.io/rentianzhu/"
 
 GROUPS = [
@@ -125,7 +125,7 @@ def head(title, description, canonical, site="Beautiful Danish Data", body=""):
 """
 
 
-SB_NAME = "Danish Register Sandbox"   # the name on every page; folders, files and addresses keep the earlier one, datamark
+SB_NAME = "Danish Register Sandbox"   # the name on every page; the files keep the earlier one, datamark
 NAV_MAIN = [("index.html", "Summary")]
 # Two themes: the people in the data (what the registers record) and the people who work on the data (the economists)
 NAV_GROUPS = [
@@ -163,10 +163,10 @@ def nav(active):
 """ + NAV_SCRIPT
 
 
-# ---------- Datamark is a site of its own inside this one: its pages are written to datamark/ and have their own header ----------
+# ---------- Datamark is a site of its own inside this one: its pages are written to sandbox/ and have their own header ----------
 # In this file its pages keep the names sandbox.html and teaching.html, and every link is written as if all pages lay side
 # by side; place() turns the links into the real ones when a page is written. The old addresses redirect (REDIRECTS).
-DM_DIR = "datamark"
+DM_DIR = "sandbox"      # the folder also holds the programs that make the data
 FIGURES = "https://zhurt0.github.io/figure-out/"      # the charts have a site of their own, Figure Out
 DM_PAGES = {"sandbox.html": "index.html", "download.html": "download.html", "files.html": "files.html", "code.html": "code.html", "review.html": "review.html", "teaching.html": "teaching.html"}
 DM_NAV = [("sandbox.html", "Overview"), ("download.html", "Download"), ("files.html", "Registers"), (FIGURES, "Charts"), ("review.html", "Pre-upload check"), ("code.html", "Real code"), ("teaching.html", "Teaching")]
@@ -227,8 +227,8 @@ def dm_anchors(datamark):
 
 
 def place(src, inside):
-    """A page as it is written to disk. `inside` is true for a page of Datamark, which lies one folder down in datamark/:
-    its links to the rest of the site get ../ in front. A link to a page of Datamark leads into datamark/ from anywhere."""
+    """A page as it is written to disk. `inside` is true for a page of Datamark, which lies one folder down in sandbox/:
+    its links to the rest of the site get ../ in front. A link to a page of Datamark leads into sandbox/ from anywhere."""
     def url(m):
         u = m.group(2)
         if not u or re.match(r"(?:[a-z][a-z0-9+.-]*:|//|#)", u):
@@ -390,7 +390,7 @@ def paper_card(p, show_themes=True):
 
 
 # ---------- selection note on the Summary page ----------
-HOME_INTRO = "Denmark links every resident, firm, hospital visit, tax return and job to a single identifier, and lets researchers work with the whole population from the 1980s onwards. This page is a reading list of the economics that has come out of that infrastructure in 31 leading journals in economics and econometrics: what question each paper asks, what it finds, and which registers it is built from. It tells two stories: <a href=\"lifecycle.html\">the people in the data</a>, the Danes whose lives the registers record, and <a href=\"network.html\">the people who work on the data</a>, the economists who turn those records into research. To try your own code there is the <a href=\"sandbox.html\">Danish Register Sandbox</a>, with <a href=\"charts.html\">Stata templates for the charts</a> that papers use. What is written here comes from the papers, from <a href=\"https://www.dst.dk/en/Statistik/dokumentation/Times\" target=\"_blank\" rel=\"noopener\">Statistics Denmark's documentation of its variables</a> and from the replication packages that authors publish, for example in the <a href=\"https://www.openicpsr.org/openicpsr/search/aea/studies\" target=\"_blank\" rel=\"noopener\">AEA Data and Code Repository</a> and on <a href=\"https://dataverse.harvard.edu/\" target=\"_blank\" rel=\"noopener\">Dataverse</a>; the moments that the sandbox is fitted to come mainly from <a href=\"https://www.statbank.dk\" target=\"_blank\" rel=\"noopener\">StatBank Denmark</a>."
+HOME_INTRO = "Denmark links every resident, firm, hospital visit, tax return and job to a single identifier, and lets researchers work with the whole population from the 1980s onwards. This page is a reading list of the economics that has come out of that infrastructure in 31 leading journals in economics and econometrics: what question each paper asks, what it finds, and which registers it is built from. It tells two stories: <a href=\"lifecycle.html\">the people in the data</a>, the Danes whose lives the registers record, and <a href=\"network.html\">the people who work on the data</a>, the economists who turn those records into research. To try your own code there is the <a href=\"sandbox.html\">Danish Register Sandbox</a>, with <a href=\"https://zhurt0.github.io/figure-out/\">Stata templates for the charts</a> that papers use. What is written here comes from the papers, from <a href=\"https://www.dst.dk/en/Statistik/dokumentation/Times\" target=\"_blank\" rel=\"noopener\">Statistics Denmark's documentation of its variables</a> and from the replication packages that authors publish, for example in the <a href=\"https://www.openicpsr.org/openicpsr/search/aea/studies\" target=\"_blank\" rel=\"noopener\">AEA Data and Code Repository</a> and on <a href=\"https://dataverse.harvard.edu/\" target=\"_blank\" rel=\"noopener\">Dataverse</a>; the moments that the sandbox is fitted to come mainly from <a href=\"https://www.statbank.dk\" target=\"_blank\" rel=\"noopener\">StatBank Denmark</a>."
 SELECTION_AS_OF = "December 2026"
 SELECTION_EXTRA = ("The list was then checked twice. The <em>Review of Economic Studies</em> for 2005&ndash;2018 was screened article by article "
                    "(titles and abstracts of all 710 articles in volumes 72&ndash;85), which added one paper, "
@@ -2813,7 +2813,7 @@ def home_hero():
                 <h2 class="hero-title">What have economists learned from <em>Danish registers</em>?</h2>
                 <p class="hero-lead">{HOME_INTRO}</p>
                 <dl class="stats">{st}</dl>
-                <div class="qr"><img src="files/qr-beautiful-danish-data.svg" width="104" height="104" alt="QR code for zhurt0.github.io/beautiful-danish-data"><p>Scan to open this site on your phone</p></div>
+                <div class="qr"><img src="files/qr-beautiful-danish-data.svg" width="104" height="104" alt="QR code for danishdata.dk"><p>Scan to open this site on your phone</p></div>
             </div>
 {panels}        </div>
     </section>
@@ -2824,7 +2824,7 @@ def home_hero():
 _SB = ROOT / "data" / "sandbox.json"
 # The files are named Datamark; where their descriptions of variables use the name, the pages say "the sandbox".
 SANDBOX = json.loads(re.sub(r"\b(in|because) Datamark\b", r"\1 the sandbox", _SB.read_text())) if _SB.exists() else None
-if SANDBOX:   # Datamark is a site of its own in datamark/ (DM_PAGES); the field guide links to it once
+if SANDBOX:   # Datamark is a site of its own in sandbox/ (DM_PAGES); the field guide links to it once
     NAV_MAIN.append(("sandbox.html", SB_NAME))
 SB_CODE = "https://github.com/Zhurt0/beautiful-danish-data/tree/main/sandbox"
 # THE SWITCH. The version that can be downloaded and the day it came out. On the day of a release this line is the only one to change:
@@ -4480,7 +4480,9 @@ def sitemap(pages, with_zh):
     return out + "</urlset>\n"
 
 
-REDIRECTS = {"sandbox.html": DM_DIR + "/", DM_DIR + "/definitions.html": "../definitions.html", DM_DIR + "/charts.html": FIGURES, "teaching.html": DM_DIR + "/teaching.html", "themes.html": "lifecycle.html", "codebook.html": "variables.html", "assistants.html": "publication.html#assistants", "acknowledgments.html": "publication.html#funding"}
+REDIRECTS = {"sandbox.html": DM_DIR + "/", "datamark/definitions.html": "../definitions.html", "datamark/charts.html": FIGURES,
+             **{"datamark/" + n: "../" + DM_DIR + "/" + ("" if n == "index.html" else n) for n in DM_PAGES.values()},   # the address until 30 December 2026
+             "teaching.html": DM_DIR + "/teaching.html", "themes.html": "lifecycle.html", "codebook.html": "variables.html", "assistants.html": "publication.html#assistants", "acknowledgments.html": "publication.html#funding"}
 
 
 def redirect_page(target):

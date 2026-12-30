@@ -1,6 +1,6 @@
 """Checks that the Chinese Datamark pages say the same as the English ones. Nothing is written. Run after build.py:  python3 check_zh.py
 
-For definitions.html and every page in datamark/, and their copies in zh/: the same elements in the same number, the same links and ids, and no English sentence
+For definitions.html and every page in sandbox/, and their copies in zh/: the same elements in the same number, the same links and ids, and no English sentence
 left in the Chinese page. definitions.html is written in both languages
 by build.py, and review.html quotes an English text: of these only links and ids are compared."""
 import html, re, sys
@@ -24,7 +24,7 @@ def english(text):
 
 
 bad = 0
-for page in [ROOT / "definitions.html"] + [p for p in sorted(ROOT.glob("datamark/[!.]*.html")) if 'http-equiv="refresh"' not in p.read_text(encoding="utf-8")]:      # not the pages that moved
+for page in [ROOT / "definitions.html"] + [p for p in sorted(ROOT.glob("sandbox/[!.]*.html")) if 'http-equiv="refresh"' not in p.read_text(encoding="utf-8")]:      # not the pages that moved
     en, zh = body(page), body(ROOT / "zh" / page.relative_to(ROOT))
     wrong = []
     if page.name not in OWN:
