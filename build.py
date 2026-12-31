@@ -3610,6 +3610,29 @@ def sb_var_row(name, label, what, is_run):
     return f"<tr><td><code>{name}</code></td>{lab}<td>{text}</td></tr>"
 
 
+SB_FILM = """    <section class="section" id="generated-in-code">
+        <div class="container">
+            <h2 class="section-title">From code to Denmark</h2>
+            <p class="blurb">Follow one synthetic life through linked registers &mdash; and watch 100,000 lives weave a synthetic country. An illustration: Maja is made up, and what the film shows is not data from the present release.</p>
+            <iframe id="sb-film" src="files/sandbox/generated-in-code.html?embed=1" title="From code to Denmark: an animation of 19 seconds" loading="lazy" style="width:100%;aspect-ratio:16/9;border:1px solid #CFD7E6;border-radius:10px;background:#FAF9F5;display:block"></iframe>
+        </div>
+    </section>
+    <script>
+    (function () {   // starts the film once, when a third of it is on the screen; not for visitors who asked for less motion
+        var film = document.getElementById('sb-film'), loaded = false, seen = false;
+        if (!window.IntersectionObserver || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        function start() { if (loaded && seen) film.contentWindow.postMessage({ type: 'sandbox-play' }, '*'); }
+        film.addEventListener('load', function () { loaded = true; start(); }, { once: true });
+        var watch = new IntersectionObserver(function (entries) {
+            if (!entries.some(function (en) { return en.isIntersecting; })) return;
+            watch.disconnect(); seen = true; start();
+        }, { threshold: 0.35 });
+        watch.observe(film);
+    })();
+    </script>
+"""
+
+
 def build_sandbox():
     S = SANDBOX
     y0, y1 = S["years"]
@@ -3653,7 +3676,7 @@ def build_sandbox():
             </div>
         </div>
     </section>
-{SB_LIGHTS_JS}"""
+{SB_LIGHTS_JS}{SB_FILM}"""
     # first what shows how good the files are: the sandbox next to Denmark (the dashboard), and jobs, workplaces and firms;
     # then the downloads
     out += f"""    <section class="section" id="fit">
